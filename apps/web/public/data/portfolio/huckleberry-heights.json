@@ -1,0 +1,266 @@
+{
+  "id": "Td302IfrfX8l8NAesLuqtB",
+  "title": "Huckleberry Heights",
+  "slug": "huckleberry-heights",
+  "readableLocation": "Echo Lake, CA",
+  "image": "https://cdn.sanity.io/images/xi1ruvdt/production/6a32c616393a799b4977f0e60deca0ba9f049b85-2048x1152.jpg",
+  "mobileImage": "https://cdn.sanity.io/images/xi1ruvdt/production/0603c7954f0d0bc5d8e4b84887062c182287838b-1080x1920.png",
+  "categories": [
+    {
+      "id": "f91ae3c3-a007-42f9-8841-ba28af9d85f5",
+      "title": "Big L"
+    },
+    {
+      "id": "d2575890-203d-4d49-8b7a-b25ff076c212",
+      "title": "2 Bed"
+    },
+    {
+      "id": "64762308-71d6-4c3e-8888-bbb6ff59c469",
+      "title": "2.5 Bath"
+    },
+    {
+      "id": "bc4c1e10-aee4-42cb-a4cd-1aac04982768",
+      "title": "2,000-3,000 Sqft"
+    },
+    {
+      "id": "07a4e30f-7e47-4c1c-8c19-f1e0b08c53d3",
+      "title": "Forever Home"
+    }
+  ],
+  "location": {
+    "lat": 38.83379,
+    "lng": -120.041
+  },
+  "seo": {
+    "image": {
+      "_type": "image",
+      "asset": {
+        "url": "https://cdn.sanity.io/images/xi1ruvdt/production/6a32c616393a799b4977f0e60deca0ba9f049b85-2048x1152.jpg",
+        "_ref": "image-6a32c616393a799b4977f0e60deca0ba9f049b85-2048x1152-jpg"
+      }
+    },
+    "title": "Huckleberry Heights"
+  },
+  "pageModules": [
+    {
+      "_type": "textBlock",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "In the moon-like Mountains on the south shore of Lake Tahoe, this primary home project is sited along a flat strip of an otherwise steep-sloped parcel.\n\nThe design started from a Big-L Standard, which was modified with a larger living space and a dedicated office space as part of the primary suite."
+            }
+          ],
+          "markDefs": [],
+          "style": "h5"
+        },
+        {
+          "_type": "dataTable",
+          "rows": [
+            {
+              "_type": "row",
+              "label": "Bathrooms",
+              "text": "2.5"
+            },
+            {
+              "_type": "row",
+              "label": "size",
+              "text": " sqft"
+            },
+            {
+              "_type": "row",
+              "label": "Usage",
+              "text": "Primary Home"
+            },
+            {
+              "_type": "row",
+              "label": "Lot Size",
+              "text": "1 Acre"
+            },
+            {
+              "_type": "row",
+              "label": "Environment",
+              "text": "Mountain"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "caption": "Site Plan",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/e68063b5eb9ea45a0599166a3d7c96349d63d51c-2048x1365.jpg",
+            "_ref": "image-e68063b5eb9ea45a0599166a3d7c96349d63d51c-2048x1365-jpg"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "caption": "Ground Floor Plan",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/600c471812d42fc497d759cc429a7aa65c7d0a82-2048x1365.jpg",
+            "_ref": "image-600c471812d42fc497d759cc429a7aa65c7d0a82-2048x1365-jpg"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "caption": "Axonometric View",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/c7bd5cbe888424a2957ba58689b8126a75b264dc-1889x964.jpg",
+            "_ref": "image-c7bd5cbe888424a2957ba58689b8126a75b264dc-1889x964-jpg"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "caption": "[Huckleberry Heights] Axonometric View",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/31f7665a2861daeac1ea58988a7eaeae42281c4a-2048x1045.jpg",
+            "_ref": "image-31f7665a2861daeac1ea58988a7eaeae42281c4a-2048x1045-jpg"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "caption": "Exploded Axonometric View",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/375a6a13f1b3f4db52e41a9d6a9af2f858c92937-1638x1322.jpg",
+            "_ref": "image-375a6a13f1b3f4db52e41a9d6a9af2f858c92937-1638x1322-jpg"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "caption": "Exploded Axonometric View",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/4acb073bf239e3290d1eb88ac91f385bd420429b-1638x1299.jpg",
+            "_ref": "image-4acb073bf239e3290d1eb88ac91f385bd420429b-1638x1299-jpg"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/6246310dc2074e099ec4bd3493f66c64a3eb0a5f-2048x1152.jpg",
+            "_ref": "image-6246310dc2074e099ec4bd3493f66c64a3eb0a5f-2048x1152-jpg"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/d2a133e869d20da28c3a42069f6f7e0b4830fb12-2048x1152.jpg",
+            "_ref": "image-d2a133e869d20da28c3a42069f6f7e0b4830fb12-2048x1152-jpg"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "cardsAcross",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Related Projects"
+            }
+          ],
+          "markDefs": [],
+          "style": "h3"
+        }
+      ],
+      "cards": [
+        {
+          "resolved": {
+            "_type": "portfolio",
+            "title": "Rustic Meadow House",
+            "slug": "/portfolio/rustic-meadow-house"
+          },
+          "_ref": "QU3RHdxo2HOumu8Yeh92yJ",
+          "_type": "projectCard"
+        },
+        {
+          "resolved": {
+            "_type": "portfolio",
+            "title": "Appalachian Retreat",
+            "slug": "/portfolio/appalachian-retreat"
+          },
+          "_ref": "XuTXUZhMCnonpANBvCtOwv",
+          "_type": "projectCard"
+        }
+      ],
+      "cta": {
+        "_type": "button",
+        "entry": {
+          "resolved": {
+            "_type": "portfolioIndex",
+            "title": null,
+            "slug": "/portfolio"
+          },
+          "_ref": "portfolioIndex",
+          "_type": "reference",
+          "_weak": true
+        },
+        "scrollLink": false,
+        "target": false,
+        "text": "All Projects",
+        "textLink": false
+      },
+      "number": "two"
+    }
+  ]
+}

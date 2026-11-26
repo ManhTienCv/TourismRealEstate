@@ -1,0 +1,263 @@
+{
+  "id": "QU3RHdxo2HOumu8Yeh92yJ",
+  "title": "Rustic Meadow House",
+  "slug": "rustic-meadow-house",
+  "readableLocation": "Bovina, NY",
+  "image": "https://cdn.sanity.io/images/xi1ruvdt/production/b99eaba3f3ab982b821556258f52e25906bd6823-1440x810.png",
+  "mobileImage": "https://cdn.sanity.io/images/xi1ruvdt/production/d6015031a4bd78da4bc887dc3702df727341100e-1080x1920.png",
+  "categories": [
+    {
+      "id": "91f68832-4281-4cd0-ae29-87f524ede2f9",
+      "title": "Small Bar"
+    },
+    {
+      "id": "4de89742-b9ca-4bba-ace3-a8583edb8125",
+      "title": "3 Bed"
+    },
+    {
+      "id": "9ad9de0f-6963-4fb8-929e-5a4aabec97d0",
+      "title": "1 Bath"
+    },
+    {
+      "id": "2b2a4cb2-d286-4064-a278-b8b4db9c919f",
+      "title": "1,500-2,000 Sqft"
+    },
+    {
+      "id": "91e6a2be-56da-4d78-b1a3-8dfc42db4ec3",
+      "title": "Second Home"
+    }
+  ],
+  "location": {
+    "lat": 42.276719,
+    "lng": -74.731598
+  },
+  "seo": {
+    "image": {
+      "_type": "image",
+      "asset": {
+        "url": "https://cdn.sanity.io/images/xi1ruvdt/production/b99eaba3f3ab982b821556258f52e25906bd6823-1440x810.png",
+        "_ref": "image-b99eaba3f3ab982b821556258f52e25906bd6823-1440x810-png"
+      }
+    },
+    "title": "Rustic Meadow House"
+  },
+  "pageModules": [
+    {
+      "_type": "textBlock",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Designed for flexibility, this home and property is built to facilitate the varied interests of its owner. Gardening, woodworking, custom van-building, hosting, cooking, and project tinkering. The home and it's outbuildings feature a flexible layout  and a durable material palette that's equal parts rustic and refined."
+            }
+          ],
+          "markDefs": [],
+          "style": "h5"
+        },
+        {
+          "_type": "dataTable",
+          "rows": [
+            {
+              "_type": "row",
+              "label": "Bathroom",
+              "text": "1"
+            },
+            {
+              "_type": "row",
+              "label": "size",
+              "text": "1200 sqft"
+            },
+            {
+              "_type": "row",
+              "label": "Usage",
+              "text": "Second Home"
+            },
+            {
+              "_type": "row",
+              "label": "Lot Size",
+              "text": "5 Acres"
+            },
+            {
+              "_type": "row",
+              "label": "Environment",
+              "text": "Meadow"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "caption": "Ground Floor plan",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/dcb871bf535f9d05040f6e9ba057f0f94b017d33-4240x2207.jpg",
+            "_ref": "image-dcb871bf535f9d05040f6e9ba057f0f94b017d33-4240x2207-jpg"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "caption": "Loft Floor Plan",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/8839695a7aa3dcc0a0c388d8bb372bf3bc9996e4-4240x2207.jpg",
+            "_ref": "image-8839695a7aa3dcc0a0c388d8bb372bf3bc9996e4-4240x2207-jpg"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "caption": "Axonometric View",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/b96a655bd7ac86eedbd73c57c3ca0413545a9752-1152x768.jpg",
+            "_ref": "image-b96a655bd7ac86eedbd73c57c3ca0413545a9752-1152x768-jpg"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/c45fce8bd0ea4597f9b54998459baf46ed6f7edb-1152x768.png",
+            "_ref": "image-c45fce8bd0ea4597f9b54998459baf46ed6f7edb-1152x768-png"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Interiors"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Plywood, metal and concrete forms the basis of the rustic - yet refined - interior palette."
+            }
+          ],
+          "markDefs": [],
+          "style": "largeText"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/d8ac2248bc82ddab7ead4616cbf8cc5d39524e53-758x426.png",
+            "_ref": "image-d8ac2248bc82ddab7ead4616cbf8cc5d39524e53-758x426-png"
+          }
+        },
+        "mediaType": "image"
+      },
+      "mediaSide": "right",
+      "multimedia": false
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/4d46338216dd6f6e331ab8ca3daa59f1b7af3815-1440x810.png",
+            "_ref": "image-4d46338216dd6f6e331ab8ca3daa59f1b7af3815-1440x810-png"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "cardsAcross",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Related Projects"
+            }
+          ],
+          "markDefs": [],
+          "style": "h3"
+        }
+      ],
+      "cards": [
+        {
+          "resolved": {
+            "_type": "portfolio",
+            "title": "Garden Home",
+            "slug": "/portfolio/garden-home"
+          },
+          "_ref": "XuTXUZhMCnonpANBvCtnbT",
+          "_type": "projectCard"
+        },
+        {
+          "resolved": {
+            "_type": "portfolio",
+            "title": "The L House",
+            "slug": "/portfolio/the-l-house"
+          },
+          "_ref": "QU3RHdxo2HOumu8Yeh9dVK",
+          "_type": "projectCard"
+        }
+      ],
+      "cta": {
+        "_type": "button",
+        "entry": {
+          "resolved": {
+            "_type": "portfolioIndex",
+            "title": null,
+            "slug": "/portfolio"
+          },
+          "_ref": "portfolioIndex",
+          "_type": "reference",
+          "_weak": true
+        },
+        "scrollLink": false,
+        "target": false,
+        "text": "All Projects",
+        "textLink": false
+      },
+      "number": "two"
+    }
+  ]
+}

@@ -1,0 +1,261 @@
+{
+  "id": "XuTXUZhMCnonpANBvCu6tt",
+  "title": "The Barn House",
+  "slug": "the-barn-house",
+  "readableLocation": "Swan Lake, NY",
+  "image": "https://cdn.sanity.io/images/xi1ruvdt/production/3110715101dd3b5872d13ee53024420cdc9f06e3-1440x800.png",
+  "mobileImage": "https://cdn.sanity.io/images/xi1ruvdt/production/aa1c72921f4555af58a587c4e6d2720862c400db-1080x1920.png",
+  "categories": [
+    {
+      "id": "2b2cce19-5cd4-4df1-9043-e0009ceb838b",
+      "title": "Village"
+    },
+    {
+      "id": "d2575890-203d-4d49-8b7a-b25ff076c212",
+      "title": "2 Bed"
+    },
+    {
+      "id": "64762308-71d6-4c3e-8888-bbb6ff59c469",
+      "title": "2.5 Bath"
+    },
+    {
+      "id": "bc4c1e10-aee4-42cb-a4cd-1aac04982768",
+      "title": "2,000-3,000 Sqft"
+    },
+    {
+      "id": "da65750e-5902-4353-af41-1b4660511a76",
+      "title": "Investment Property"
+    }
+  ],
+  "location": {
+    "lat": 41.799475,
+    "lng": -74.861825
+  },
+  "seo": {
+    "image": {
+      "_type": "image",
+      "asset": {
+        "url": "https://cdn.sanity.io/images/xi1ruvdt/production/3110715101dd3b5872d13ee53024420cdc9f06e3-1440x800.png",
+        "_ref": "image-3110715101dd3b5872d13ee53024420cdc9f06e3-1440x800-png"
+      }
+    },
+    "title": "The Barn House"
+  },
+  "pageModules": [
+    {
+      "_type": "textBlock",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "The Barn House project combines our Village Standard with a custom-designed barn / garage with a full in-law suite in the loft."
+            }
+          ],
+          "markDefs": [],
+          "style": "h5"
+        },
+        {
+          "_type": "dataTable",
+          "rows": [
+            {
+              "_type": "row",
+              "label": "Bathrooms",
+              "text": "2.5"
+            },
+            {
+              "_type": "row",
+              "label": "size",
+              "text": "2200 sqft"
+            },
+            {
+              "_type": "row",
+              "label": "Usage",
+              "text": "Development"
+            },
+            {
+              "_type": "row",
+              "label": "Lot Size",
+              "text": "4 Acres"
+            },
+            {
+              "_type": "row",
+              "label": "Environment",
+              "text": "Forest"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "caption": "Ground Floor Plan",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/9fa21b0387d46836a3bc8977f67929160c0ed74d-1152x764.svg",
+            "_ref": "image-9fa21b0387d46836a3bc8977f67929160c0ed74d-1152x764-svg"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/0a780a89f3da205006b54b93e2cc13256ef460cd-1152x764.png",
+            "_ref": "image-0a780a89f3da205006b54b93e2cc13256ef460cd-1152x764-png"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/c8ce25180b9f2eaebfa290978a44fa3a2970c9d6-1152x764.png",
+            "_ref": "image-c8ce25180b9f2eaebfa290978a44fa3a2970c9d6-1152x764-png"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Interior Design"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "The interior approach is modern, but warm. Wood ceilings, wide plank oak floors and natural wood framed windows bring a touch of rustic into an otherwise gallery-like space."
+            }
+          ],
+          "markDefs": [],
+          "style": "largeText"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/8ec31b2586d93a8c461bb8dba49f497eed5d5185-564x352.svg",
+            "_ref": "image-8ec31b2586d93a8c461bb8dba49f497eed5d5185-564x352-svg"
+          }
+        },
+        "mediaType": "image"
+      },
+      "mediaSide": "right",
+      "multimedia": false
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/9cf92e2bbda9ddb672f01798017e676cd28d1ef0-1440x810.png",
+            "_ref": "image-9cf92e2bbda9ddb672f01798017e676cd28d1ef0-1440x810-png"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/b4a64f00750f8551f2830ed4dc290f2c77daa28d-1152x764.png",
+            "_ref": "image-b4a64f00750f8551f2830ed4dc290f2c77daa28d-1152x764-png"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "cardsAcross",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Related Projects"
+            }
+          ],
+          "markDefs": [],
+          "style": "h3"
+        }
+      ],
+      "cards": [
+        {
+          "resolved": {
+            "_type": "portfolio",
+            "title": "Kerhonkson",
+            "slug": "/portfolio/kerhonkson"
+          },
+          "_ref": "QU3RHdxo2HOumu8Yeh9kVv",
+          "_type": "projectCard"
+        },
+        {
+          "resolved": {
+            "_type": "portfolio",
+            "title": "Reservoir House",
+            "slug": "/portfolio/reservoir-house"
+          },
+          "_ref": "QU3RHdxo2HOumu8Yeh9rbd",
+          "_type": "projectCard"
+        }
+      ],
+      "cta": {
+        "_type": "button",
+        "entry": {
+          "resolved": {
+            "_type": "portfolioIndex",
+            "title": null,
+            "slug": "/portfolio"
+          },
+          "_ref": "portfolioIndex",
+          "_type": "reference",
+          "_weak": true
+        },
+        "scrollLink": false,
+        "target": false,
+        "text": "All Projects",
+        "textLink": false
+      },
+      "number": "two"
+    }
+  ]
+}

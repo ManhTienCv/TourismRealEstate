@@ -1,0 +1,282 @@
+{
+  "id": "QU3RHdxo2HOumu8Yeh9UBZ",
+  "title": "Mountain View Meadow",
+  "slug": "mountain-view-meadow",
+  "readableLocation": "Saugerties, NY",
+  "image": "https://cdn.sanity.io/images/xi1ruvdt/production/5c3cc3da09c516a2ba6f0339d635553934dcf2aa-2048x1365.jpg",
+  "mobileImage": "https://cdn.sanity.io/images/xi1ruvdt/production/7b4e84de29332fd4ded590b1ac9ad471a6653f6a-1080x1920.png",
+  "categories": [
+    {
+      "id": "f91ae3c3-a007-42f9-8841-ba28af9d85f5",
+      "title": "Big L"
+    },
+    {
+      "id": "d2575890-203d-4d49-8b7a-b25ff076c212",
+      "title": "2 Bed"
+    },
+    {
+      "id": "64762308-71d6-4c3e-8888-bbb6ff59c469",
+      "title": "2.5 Bath"
+    },
+    {
+      "id": "2b2a4cb2-d286-4064-a278-b8b4db9c919f",
+      "title": "1,500-2,000 Sqft"
+    },
+    {
+      "id": "da65750e-5902-4353-af41-1b4660511a76",
+      "title": "Investment Property"
+    }
+  ],
+  "location": {
+    "lat": 42.098415,
+    "lng": -73.970078
+  },
+  "seo": {
+    "image": {
+      "_type": "image",
+      "asset": {
+        "url": "https://cdn.sanity.io/images/xi1ruvdt/production/5c3cc3da09c516a2ba6f0339d635553934dcf2aa-2048x1365.jpg",
+        "_ref": "image-5c3cc3da09c516a2ba6f0339d635553934dcf2aa-2048x1365-jpg"
+      }
+    },
+    "title": "Mountain View Meadow"
+  },
+  "pageModules": [
+    {
+      "_type": "textBlock",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Overview"
+            }
+          ],
+          "markDefs": [],
+          "style": "label"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "At this home in Saugerties, two gable-roofed volumes - one housing a large principal suite and the other housing guest bedrooms and entertaining spaces - are connected by a sleek glass corridor."
+            }
+          ],
+          "markDefs": [],
+          "style": "h5"
+        },
+        {
+          "_type": "dataTable",
+          "rows": [
+            {
+              "_type": "row",
+              "label": "Size",
+              "text": "1,725 sqft"
+            },
+            {
+              "_type": "row",
+              "label": "Lot Size",
+              "text": "2 Acres"
+            },
+            {
+              "_type": "row",
+              "label": "Usage",
+              "text": "Second Home"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/b0441da0462e3d7f45acad11c21f0d03f5c57641-2048x1365.jpg",
+            "_ref": "image-b0441da0462e3d7f45acad11c21f0d03f5c57641-2048x1365-jpg"
+          }
+        },
+        "mediaType": "image"
+      },
+      "parallax": true
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/75c08945d644e47cb8e925a2e511b283a9bb857c-2048x1365.jpg",
+            "_ref": "image-75c08945d644e47cb8e925a2e511b283a9bb857c-2048x1365-jpg"
+          }
+        },
+        "mediaType": "image"
+      },
+      "parallax": true
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/5fb0b5680b6896e526b0efe5d081af6b1ac2d7b4-2048x1365.jpg",
+            "_ref": "image-5fb0b5680b6896e526b0efe5d081af6b1ac2d7b4-2048x1365-jpg"
+          }
+        },
+        "mediaType": "image"
+      },
+      "parallax": true
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/6023c93cb53e01995e187ad6e85eeb08df37fd50-2304x1536.png",
+            "_ref": "image-6023c93cb53e01995e187ad6e85eeb08df37fd50-2304x1536-png",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Interior Palette"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Combining rustic elements with minimal, Scandinavian design, this house is equal parts warm and design-forward. We strategically placed homey, natural wood elements - in the rafters, the interior window frames, the wide plank oak flooring - to draw a connection with the outdoors."
+            }
+          ],
+          "markDefs": [],
+          "style": "largeText"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/712141d697a1b892e97458c341390684b4163876-1900x2589.png",
+            "_ref": "image-712141d697a1b892e97458c341390684b4163876-1900x2589-png"
+          }
+        },
+        "mediaType": "image"
+      },
+      "mediaSide": "right",
+      "multimedia": false
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/6b6eb9a892e033363735e333bc95e8cd5656e713-2048x1365.jpg",
+            "_ref": "image-6b6eb9a892e033363735e333bc95e8cd5656e713-2048x1365-jpg"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/d5a0628a565fe3c6c578122a1acce78228eed0fc-1440x962.png",
+            "_ref": "image-d5a0628a565fe3c6c578122a1acce78228eed0fc-1440x962-png",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "parallax": true
+    },
+    {
+      "_type": "cardsAcross",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Related Projects"
+            }
+          ],
+          "markDefs": [],
+          "style": "h3"
+        }
+      ],
+      "cards": [
+        {
+          "resolved": {
+            "_type": "portfolio",
+            "title": "Elevated Extension",
+            "slug": "/portfolio/elevated-extension"
+          },
+          "_ref": "Td302IfrfX8l8NAesLuGfX",
+          "_type": "projectCard"
+        },
+        {
+          "resolved": {
+            "_type": "portfolio",
+            "title": "Endless Meadow House",
+            "slug": "/portfolio/endless-meadow-house"
+          },
+          "_ref": "XuTXUZhMCnonpANBvCtU0B",
+          "_type": "projectCard"
+        }
+      ],
+      "cta": {
+        "_type": "button",
+        "entry": {
+          "resolved": {
+            "_type": "portfolioIndex",
+            "title": null,
+            "slug": "/portfolio"
+          },
+          "_ref": "portfolioIndex",
+          "_type": "reference",
+          "_weak": true
+        },
+        "scrollLink": false,
+        "target": false,
+        "text": "All Projects",
+        "textLink": false
+      },
+      "number": "two"
+    }
+  ]
+}

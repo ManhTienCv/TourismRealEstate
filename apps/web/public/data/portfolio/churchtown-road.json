@@ -1,0 +1,395 @@
+{
+  "id": "Td302IfrfX8l8NAesLuwIn",
+  "title": "Churchtown Road",
+  "slug": "churchtown-road",
+  "readableLocation": "Copake Lake, NY",
+  "image": "https://cdn.sanity.io/images/xi1ruvdt/production/3e98f80da270b4d4cbc0621256152fcaffcdd726-1440x810.jpg",
+  "mobileImage": "https://cdn.sanity.io/images/xi1ruvdt/production/a817401dada1d8a75d1183a28c19a85506afb90d-1080x1920.png",
+  "categories": [
+    {
+      "id": "f91ae3c3-a007-42f9-8841-ba28af9d85f5",
+      "title": "Big L"
+    },
+    {
+      "id": "3ed52592-1a8e-4837-8860-4ce30cf794e9",
+      "title": "ADU"
+    },
+    {
+      "id": "1833241e-2f57-4778-be6c-16548ed1bb34",
+      "title": "5 Bed"
+    },
+    {
+      "id": "6560ded0-8a5b-432d-a16c-09ab93a6efed",
+      "title": "4 Bath"
+    },
+    {
+      "id": "5da61c56-3f1c-434d-89a1-8356bd8f90ba",
+      "title": "3,000+ Sqft"
+    },
+    {
+      "id": "07a4e30f-7e47-4c1c-8c19-f1e0b08c53d3",
+      "title": "Forever Home"
+    }
+  ],
+  "location": {
+    "lat": 42.149254,
+    "lng": -73.637206
+  },
+  "seo": {
+    "image": {
+      "_type": "image",
+      "asset": {
+        "url": "https://cdn.sanity.io/images/xi1ruvdt/production/3e98f80da270b4d4cbc0621256152fcaffcdd726-1440x810.jpg",
+        "_ref": "image-3e98f80da270b4d4cbc0621256152fcaffcdd726-1440x810-jpg"
+      }
+    },
+    "title": "Churchtown Road"
+  },
+  "pageModules": [
+    {
+      "_type": "textBlock",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Positioned in an open meadow behind our client's existing farm house, this new primary home, garage and art studio combines modern building science based on Passive Principles with nods to traditional forms of the regions. A south-facing, wraparound porch surrounds the T-shaped home, reducing solar gain during the day and bringing the family closer to the beautiful land that surround them."
+            }
+          ],
+          "markDefs": [],
+          "style": "h5"
+        },
+        {
+          "_type": "dataTable",
+          "rows": [
+            {
+              "_type": "row",
+              "label": "Bathrooms",
+              "text": "3"
+            },
+            {
+              "_type": "row",
+              "label": "size",
+              "text": "3,100 sqft"
+            },
+            {
+              "_type": "row",
+              "label": "Usage",
+              "text": "Primary Home"
+            },
+            {
+              "_type": "row",
+              "label": "Lot Size",
+              "text": "8 Acres"
+            },
+            {
+              "_type": "row",
+              "label": "Environment",
+              "text": "Meadow"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "caption": "Site Plan",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/aa94b3bd68e48fe7c810fd7e6d33a03f6610619c-1152x658.png",
+            "_ref": "image-aa94b3bd68e48fe7c810fd7e6d33a03f6610619c-1152x658-png"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "imageSlider",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Floor Plans & Drawings"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        }
+      ],
+      "items": [
+        {
+          "_type": "item",
+          "caption": "Ground Floor Plan",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/8ef992056abb754eef61ff19100683c5f96301bd-5786x4898.jpg",
+              "_ref": "image-8ef992056abb754eef61ff19100683c5f96301bd-5786x4898-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Loft Floor Plan",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/402d4de09629d672dd7cfc14c0dfe8838ebb6fe9-5786x4898.jpg",
+              "_ref": "image-402d4de09629d672dd7cfc14c0dfe8838ebb6fe9-5786x4898-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Elevation Drawing",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/9d94d66dc5ad0a22f2b021e8878a63b97b474501-2304x1536.jpg",
+              "_ref": "image-9d94d66dc5ad0a22f2b021e8878a63b97b474501-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Axonometric Views",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/b18324405524f4614367c04c93b93d854f46a916-2304x1536.jpg",
+              "_ref": "image-b18324405524f4614367c04c93b93d854f46a916-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/924b875b7d007e2037d2584498ce815a6172d88f-1152x768.jpg",
+            "_ref": "image-924b875b7d007e2037d2584498ce815a6172d88f-1152x768-jpg"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "textBlock",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "In-Progress Photos"
+            }
+          ],
+          "markDefs": [],
+          "style": "h3"
+        }
+      ],
+      "isHeadline": true
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/18e296c59b84bed59e2e9d3cf90ce6d6dacc40ee-1152x768.jpg",
+            "_ref": "image-18e296c59b84bed59e2e9d3cf90ce6d6dacc40ee-1152x768-jpg"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "imageGrid",
+      "items": [
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/8507f1df033df0599e7ce141eb4c1328c17af048-4032x3024.jpg",
+              "_ref": "image-8507f1df033df0599e7ce141eb4c1328c17af048-4032x3024-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/92894674ea1b4c21b40bfbe98fce09535b0a9ac9-4032x3024.jpg",
+              "_ref": "image-92894674ea1b4c21b40bfbe98fce09535b0a9ac9-4032x3024-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/11c99c64b9d8ce1fda9beba1db85ed1bb41ef85f-3024x4032.jpg",
+              "_ref": "image-11c99c64b9d8ce1fda9beba1db85ed1bb41ef85f-3024x4032-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/1b7c5961531135d2e4b61939dd2f06510559fff6-4032x3024.jpg",
+              "_ref": "image-1b7c5961531135d2e4b61939dd2f06510559fff6-4032x3024-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/c5be196e3819d53821f7ec3adcf42d8c7fb2b070-3024x4032.jpg",
+              "_ref": "image-c5be196e3819d53821f7ec3adcf42d8c7fb2b070-3024x4032-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/3228b58e3a0ad77e5a5ba153892796ffaf6de1f9-2801x3735.jpg",
+              "_ref": "image-3228b58e3a0ad77e5a5ba153892796ffaf6de1f9-2801x3735-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/fe2009f7ef97882e287550ed0a6be9d92d1489cb-3898x2808.jpg",
+              "_ref": "image-fe2009f7ef97882e287550ed0a6be9d92d1489cb-3898x2808-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/49885ed0538773d2fa80b0ab505ba5c1801e7f98-3024x4032.jpg",
+              "_ref": "image-49885ed0538773d2fa80b0ab505ba5c1801e7f98-3024x4032-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/54f19063b11b42c85fd4c8712d8a010da3281b26-3707x2780.jpg",
+              "_ref": "image-54f19063b11b42c85fd4c8712d8a010da3281b26-3707x2780-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/a9bbdf66b8d235d940a1e58ca08e8be6ebcd7712-4032x3024.jpg",
+              "_ref": "image-a9bbdf66b8d235d940a1e58ca08e8be6ebcd7712-4032x3024-jpg",
+              "_type": "reference"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "_type": "cardsAcross",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Related Projects"
+            }
+          ],
+          "markDefs": [],
+          "style": "h3"
+        }
+      ],
+      "cards": [
+        {
+          "resolved": {
+            "_type": "portfolio",
+            "title": "Appalachian Retreat",
+            "slug": "/portfolio/appalachian-retreat"
+          },
+          "_ref": "XuTXUZhMCnonpANBvCtOwv",
+          "_type": "projectCard"
+        },
+        {
+          "resolved": {
+            "_type": "portfolio",
+            "title": "The L House",
+            "slug": "/portfolio/the-l-house"
+          },
+          "_ref": "QU3RHdxo2HOumu8Yeh9dVK",
+          "_type": "projectCard"
+        }
+      ],
+      "cta": {
+        "_type": "button",
+        "entry": {
+          "resolved": {
+            "_type": "portfolioIndex",
+            "title": null,
+            "slug": "/portfolio"
+          },
+          "_ref": "portfolioIndex",
+          "_type": "reference",
+          "_weak": true
+        },
+        "scrollLink": false,
+        "target": false,
+        "text": "All Projects",
+        "textLink": false
+      },
+      "number": "two"
+    }
+  ]
+}

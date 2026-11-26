@@ -1,0 +1,186 @@
+import React, { useEffect, useMemo } from 'react';
+import { useQuery } from '@tanstack/react-query';
+import portfolioIndexRaw from '../data/portfolioIndex.json';
+import { HutsButton } from '../components/common/HutsButton';
+import { Footer } from '../components/common/Footer';
+import { PreFooterBanner } from '../components/home/PreFooterBanner';
+import {
+  buildSanityImageUrl,
+  navigateSpa,
+  PortfolioDetailData,
+  PortfolioDetailModules,
+} from '../components/portfolio/PortfolioDetailModules';
+import { PortfolioIndexData } from '../components/portfolio/types';
+import { getLenis } from '../utils/smoothScroll';
+
+const PORTFOLIO_INDEX = portfolioIndexRaw as PortfolioIndexData;
+
+export interface PortfolioDetailPageProps {
+  slug: string;
+}
+
+export async function fetchPortfolioDetail(slug: string): Promise<PortfolioDetailData> {
+  const res = await fetch(`/data/portfolio/${encodeURIComponent(slug)}.json`);
+  if (!res.ok) {
+    throw new Error(`Project detail "${slug}" not found (${res.status})`);
+  }
+  const contentType = res.headers.get('content-type') || '';
+  if (contentType.includes('text/html')) {
+    throw new Error(`Project detail "${slug}" does not exist`);
+  }
+  return (await res.json()) as PortfolioDetailData;
+}
+
+export const PortfolioDetailPage: React.FC<PortfolioDetailPageProps> = ({ slug }) => {
+  const cleanSlug = useMemo(() => slug.replace(/^\/+|\/+$/g, '').trim(), [slug]);
+
+  const indexEntry = useMemo(
+    () => PORTFOLIO_INDEX.projects.find((p) => p.slug === cleanSlug),
+    [cleanSlug]
+  );
+
+  const isHiddenPage = Boolean(indexEntry?.hidePage);
+
+  const {
+    data: project,
+    isLoading,
+    isError,
+  } = useQuery<PortfolioDetailData>({
+    queryKey: ['portfolio-detail', cleanSlug],
+    queryFn: () => fetchPortfolioDetail(cleanSlug),
+    enabled: Boolean(cleanSlug) && !isHiddenPage,
+    staleTime: 30 * 60 * 1000,
+    retry: 1,
+  });
+
+  // Cuộn lên đầu trang mỗi khi đổi slug
+  useEffect(() => {
+    const lenis = getLenis();
+    if (lenis) {
+      lenis.scrollTo(0, { immediate: true });
+    } else {
+      window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+    }
+  }, [cleanSlug]);
+
+  // Đồng bộ document.title theo tên dự án
+  useEffect(() => {
+    if (project?.title) {
+      document.title = `${project.title} — TIE`;
+    } else if (isHiddenPage || isError) {
+      document.title = 'Project Not Found — TIE';
+    } else {
+      document.title = 'Portfolio — TIE';
+    }
+  }, [project?.title, isHiddenPage, isError]);
+
+  // Skeleton toàn màn hình sạch sẽ tránh nhấp nháy layout trong lúc tải JSON
+  if (isLoading && !isHiddenPage) {
+    return (
+      <div className="bg-[#FAF7ED]">
+        <section className="relative w-full h-[100dvh] [overflow:clip] bg-[#484631]">
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/0 to-black/40" />
+          <div className="absolute bottom-0 left-0 right-0 z-10 px-[clamp(1.5rem,3.75587vw+0.619718rem,4rem)] py-[clamp(3rem,4.35211rem-1.50235vw,4rem)] max-w-[1060px] space-y-5 animate-pulse">
+            <div className="h-14 md:h-20 w-72 md:w-[460px] rounded-xl bg-[#FFFDF6]/20" />
+            <div className="flex flex-wrap gap-2">
+              <div className="h-7 w-24 rounded-full bg-[#FFFDF6]/15" />
+              <div className="h-7 w-20 rounded-full bg-[#FFFDF6]/15" />
+              <div className="h-7 w-28 rounded-full bg-[#FFFDF6]/15" />
+            </div>
+          </div>
+        </section>
+
+        <div className="py-16 px-[clamp(1.5rem,3.75587vw+0.619718rem,4rem)] space-y-6 animate-pulse">
+          <div className="h-4 w-24 rounded bg-[#0C310A]/10" />
+          <div className="h-8 w-full max-w-2xl rounded bg-[#0C310A]/10" />
+          <div className="h-8 w-3/4 max-w-xl rounded bg-[#0C310A]/10" />
+        </div>
+      </div>
+    );
+  }
+
+  // Trường hợp không tìm thấy JSON hoặc dự án nằm trong danh sách hidePage: true
+  if (isHiddenPage || isError || !project) {
+    return (
+      <div className="bg-[#FAF7ED]">
+        <div className="h-24 md:h-[104px] w-full bg-[#484631]" aria-hidden="true" />
+        <section className="min-h-[65dvh] bg-[#FAF7ED] flex flex-col items-center justify-center px-[clamp(1.5rem,3.75587vw+0.619718rem,4rem)] py-20 text-center">
+          <p className="huts-p !text-[#57772E] mb-4">Portfolio</p>
+          <h1 className="huts-h2 mb-5">Project Not Found</h1>
+          <p className="huts-p max-w-md mb-8">
+            We couldn&apos;t find a published case study for this project yet. Explore our full
+            collection of completed projects and interactive site map below.
+          </p>
+          <HutsButton
+            withArrow
+            href="/portfolio"
+            onClick={(e) => {
+              e.preventDefault();
+              navigateSpa('/portfolio');
+            }}
+          >
+            Back to Portfolio
+          </HutsButton>
+        </section>
+        <PreFooterBanner />
+        <Footer hasPreFooter />
+      </div>
+    );
+  }
+
+  const desktopHeroUrl = buildSanityImageUrl(project.image, 1920, 85);
+  const mobileHeroUrl = project.mobileImage
+    ? buildSanityImageUrl(project.mobileImage, 1080, 85)
+    : desktopHeroUrl;
+
+  const categories = project.categories || [];
+
+  return (
+    <article className="bg-[#FAF7ED]">
+      {/* Section 1: Hero detail-page-header 100dvh */}
+      <section className="detail-page-header relative w-full h-[100dvh] [overflow:clip] bg-[#484631]">
+        <picture className="block w-full h-full">
+          {project.mobileImage && (
+            <source media="(max-width: 767px)" srcSet={mobileHeroUrl} />
+          )}
+          <img
+            src={desktopHeroUrl}
+            alt={project.title}
+            loading="eager"
+            decoding="async"
+            className="w-full h-full object-cover block"
+          />
+        </picture>
+
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/0 to-black/40" />
+
+        <div className="content-wrapper absolute bottom-0 left-0 right-0 z-10 px-[clamp(1.5rem,3.75587vw+0.619718rem,4rem)] py-[clamp(3rem,4.35211rem-1.50235vw,4rem)] max-w-[1060px]">
+          <h1 className="huts-h1 !text-[#FFFDF6]">{project.title}</h1>
+
+          {categories.length > 0 && (
+            <div className="tags mt-4 flex flex-wrap items-start gap-2">
+              {categories.map((cat) => (
+                <span
+                  key={cat.id || cat.title}
+                  className="tag dark px-[clamp(0.5rem,0.323944rem+0.751174vw,1rem)] py-[clamp(0.25rem,0.161972rem+0.375587vw,0.5rem)] rounded-full bg-[#1E1414]/30 backdrop-blur-[8px] border border-[#534E4A] text-[#FFFDF6] text-[clamp(0.625rem,0.580986rem+0.187793vw,0.75rem)] leading-[1.5] tracking-[clamp(-0.0075rem,-0.00580986rem-0.00187793vw,-0.00625rem)] whitespace-nowrap"
+                >
+                  {cat.title}
+                </span>
+              ))}
+            </div>
+          )}
+        </div>
+      </section>
+
+      {/* Thân trang: Render động theo pageModules + PreFooterBanner & Footer */}
+      <div className="bg-[#FAF7ED]">
+        <PortfolioDetailModules modules={project.pageModules || []} />
+      </div>
+
+      <PreFooterBanner />
+      <Footer hasPreFooter />
+    </article>
+  );
+};
+
+export default PortfolioDetailPage;

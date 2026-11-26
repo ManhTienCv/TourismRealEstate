@@ -1,0 +1,1064 @@
+{
+  "id": "c24042b5-81cf-4228-a244-7de270c07e31",
+  "title": "Arrow & Eagle",
+  "slug": "arrow-and-eagle",
+  "readableLocation": "Saugerties, NY",
+  "image": "https://cdn.sanity.io/images/xi1ruvdt/production/b461711d02d74a73f91612738f93428a587243ca-3000x1875.jpg",
+  "mobileImage": "https://cdn.sanity.io/images/xi1ruvdt/production/ea9b4867baaae7502032448b9a78f224a90c78be-1080x1920.png",
+  "categories": [
+    {
+      "id": "f91ae3c3-a007-42f9-8841-ba28af9d85f5",
+      "title": "Big L"
+    },
+    {
+      "id": "d2575890-203d-4d49-8b7a-b25ff076c212",
+      "title": "2 Bed"
+    },
+    {
+      "id": "aaf5ba09-27aa-4205-8df9-4228441d176b",
+      "title": "2 Bath"
+    },
+    {
+      "id": "2b2a4cb2-d286-4064-a278-b8b4db9c919f",
+      "title": "1,500-2,000 Sqft"
+    },
+    {
+      "id": "7e80fb78-0d01-44a3-a6ef-dd1d476c3174",
+      "title": "Starter Home"
+    }
+  ],
+  "location": {
+    "lat": 42.0135028,
+    "lng": -73.9686176
+  },
+  "seo": {
+    "_type": "seo",
+    "image": {
+      "_type": "image",
+      "asset": {
+        "url": "https://cdn.sanity.io/images/xi1ruvdt/production/b461711d02d74a73f91612738f93428a587243ca-3000x1875.jpg",
+        "_ref": "image-b461711d02d74a73f91612738f93428a587243ca-3000x1875-jpg",
+        "_type": "reference"
+      }
+    },
+    "noindex": false,
+    "title": "Arrow & Eagle"
+  },
+  "pageModules": [
+    {
+      "_type": "textBlock",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Overview"
+            }
+          ],
+          "markDefs": [],
+          "style": "label"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "When our client decided to relocate from the West Coast to the Catskills, they wanted more than a change of scenery. They wanted a place that connected their daily life and creative work to the landscape around them."
+            }
+          ],
+          "markDefs": [],
+          "style": "h5"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "TIE helped source the land, guiding the search toward a parcel that balanced privacy, access, and orientation. The result was a 6-acre site framed by hardwood forest and open meadow, perfectly suited for a home that invites light, air, and art."
+            }
+          ],
+          "markDefs": [],
+          "style": "h5"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "From there, we adapted our Big L Standard, shaping it around the slope, solar path, and the client’s creative practice. The home is modern in form, warm in tone, and deeply tied to its setting."
+            }
+          ],
+          "markDefs": [],
+          "style": "h5"
+        },
+        {
+          "_type": "dataTable",
+          "rows": [
+            {
+              "_type": "row",
+              "label": "Bedrooms",
+              "text": "3"
+            },
+            {
+              "_type": "row",
+              "label": "Bathrooms",
+              "text": "2"
+            },
+            {
+              "_type": "row",
+              "label": "Size",
+              "text": "2400 Sqft"
+            },
+            {
+              "_type": "row",
+              "label": "Usage",
+              "text": "Primary Home"
+            },
+            {
+              "_type": "row",
+              "label": "Lot Size",
+              "text": "6 Acres"
+            },
+            {
+              "_type": "row",
+              "label": "Land Type",
+              "text": "Forest"
+            }
+          ]
+        }
+      ],
+      "isHeadline": false
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "caption": "Site Plan",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/3523f9e7119a1a5400be2b94642a557c56e0a23a-2610x1740.jpg",
+            "_ref": "image-3523f9e7119a1a5400be2b94642a557c56e0a23a-2610x1740-jpg",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "parallax": false
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "At Home in the Trees"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "The home sits along a gentle rise, positioned for full southern exposure and long views across the trees. A simple drive loop connects the home, studio, and potential future outbuilding sites without cutting into the forest edge."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "mediaType": "video",
+        "video": {
+          "_type": "file",
+          "asset": {
+            "url": "https://cdn.sanity.io/files/xi1ruvdt/production/8a8e6022f44388ccdf16fd5c3de5b370595ccbb5.mp4",
+            "_ref": "file-8a8e6022f44388ccdf16fd5c3de5b370595ccbb5-mp4",
+            "_type": "reference"
+          }
+        }
+      },
+      "mediaSide": "left",
+      "multimedia": false
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Indoor Outdoor Living"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "The gabled main volume anchors the home, while a studio wing extends off its axis to form an L-shaped footprint that defines a protected outdoor terrace."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "mediaType": "video",
+        "video": {
+          "_type": "file",
+          "asset": {
+            "url": "https://cdn.sanity.io/files/xi1ruvdt/production/a18ba074cdf97282f33155c8be9fc23847a506ba.mp4",
+            "_ref": "file-a18ba074cdf97282f33155c8be9fc23847a506ba-mp4",
+            "_type": "reference"
+          }
+        }
+      },
+      "mediaSide": "right",
+      "multimedia": false
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Picture Perfect"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Natural cedar cladding and dark window frames give the structure a calm, grounded presence."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "mediaType": "video",
+        "video": {
+          "_type": "file",
+          "asset": {
+            "url": "https://cdn.sanity.io/files/xi1ruvdt/production/c99f6012723a8ff9a54de1abad6e210c5826bb59.mp4",
+            "_ref": "file-c99f6012723a8ff9a54de1abad6e210c5826bb59-mp4",
+            "_type": "reference"
+          }
+        }
+      },
+      "mediaSide": "left",
+      "multimedia": false
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Calm Spaces"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Throughout, the materials remain true to the TIE ethos: warm wood, clean detailing, and restrained composition that let the landscape lead."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "mediaType": "video",
+        "video": {
+          "_type": "file",
+          "asset": {
+            "url": "https://cdn.sanity.io/files/xi1ruvdt/production/293bec8af801e3873ec8042151d225a01efa25d4.mp4",
+            "_ref": "file-293bec8af801e3873ec8042151d225a01efa25d4-mp4",
+            "_type": "reference"
+          }
+        }
+      },
+      "mediaSide": "right",
+      "multimedia": false
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Framing the View"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Each window and door is placed with intention, framing a view, capturing light, or creating a sense of pause."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "mediaType": "video",
+        "video": {
+          "_type": "file",
+          "asset": {
+            "url": "https://cdn.sanity.io/files/xi1ruvdt/production/5e23d1d00d3afb19ea7603621de30787b5c6eb95.mp4",
+            "_ref": "file-5e23d1d00d3afb19ea7603621de30787b5c6eb95-mp4",
+            "_type": "reference"
+          }
+        }
+      },
+      "mediaSide": "left",
+      "multimedia": false
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "A Place for Making"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "A custom art studio connects to the main home yet remains acoustically separate. It offers soft indirect light and generous wall space, designed as a creative anchor for the client’s new life on the East Coast."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "mediaType": "video",
+        "video": {
+          "_type": "file",
+          "asset": {
+            "url": "https://cdn.sanity.io/files/xi1ruvdt/production/d56c0a44cb86e33d3002ea93c171995bd3e10dbe.mp4",
+            "_ref": "file-d56c0a44cb86e33d3002ea93c171995bd3e10dbe-mp4",
+            "_type": "reference"
+          }
+        }
+      },
+      "mediaSide": "right",
+      "multimedia": false
+    },
+    {
+      "_type": "accordion",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "text": "Key Features"
+            }
+          ],
+          "style": "h3"
+        }
+      ],
+      "mainMedia": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/a4e2d48147545cb498cad295b6aa62f224ad3f9d-1670x1096.jpg",
+            "_ref": "image-a4e2d48147545cb498cad295b6aa62f224ad3f9d-1670x1096-jpg",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "multiMedia": false,
+      "rows": [
+        {
+          "_type": "row",
+          "blockText": [
+            {
+              "_type": "block",
+              "children": [
+                {
+                  "_type": "span",
+                  "marks": [],
+                  "text": "The home is carefully sited along a gentle slope, allowing the land to guide both its form and its flow. The main living volume sits slightly elevated, giving long views over the meadow, while the art studio steps down with the grade to create a grounded, sheltered space. This subtle split in elevation helps the house feel balanced between lookout and landing."
+                }
+              ],
+              "markDefs": [],
+              "style": "normal"
+            },
+            {
+              "_type": "block",
+              "children": [
+                {
+                  "_type": "span",
+                  "marks": [],
+                  "text": ""
+                }
+              ],
+              "markDefs": [],
+              "style": "label"
+            }
+          ],
+          "headline": "Engaging the Slope",
+          "rowMedia": {
+            "_type": "media",
+            "mediaType": "image"
+          }
+        },
+        {
+          "_type": "row",
+          "blockText": [
+            {
+              "_type": "block",
+              "children": [
+                {
+                  "_type": "span",
+                  "marks": [],
+                  "text": "The exterior palette is simple and enduring. Natural wood siding and a copper-toned metal roof create a soft, monochromatic look that feels calm against the surrounding landscape. Over time, both materials will weather gracefully, deepening in tone and texture. The result is a home that grows more connected to its site each season, settling into the landscape rather than standing apart from it."
+                }
+              ],
+              "markDefs": [],
+              "style": "normal"
+            }
+          ],
+          "headline": "A Natural Palette",
+          "rowMedia": {
+            "_type": "media",
+            "mediaType": "image"
+          }
+        },
+        {
+          "_type": "row",
+          "blockText": [
+            {
+              "_type": "block",
+              "children": [
+                {
+                  "_type": "span",
+                  "marks": [],
+                  "text": "The site plan includes space reserved for a future pool and terrace, positioned to extend the home’s southern exposure and take advantage of afternoon light. This area will connect seamlessly to the main deck, creating a natural flow between interior gathering spaces and outdoor living. Even in its current form, the layout anticipates that future addition, ensuring the landscape and utilities are already prepared for it."
+                }
+              ],
+              "markDefs": [],
+              "style": "normal"
+            }
+          ],
+          "headline": "Future Features",
+          "rowMedia": {
+            "_type": "media",
+            "mediaType": "image"
+          }
+        }
+      ],
+      "wMedia": true
+    },
+    {
+      "_type": "imageSlider",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "text": "Floor Plans & Drawings"
+            }
+          ],
+          "style": "h4"
+        }
+      ],
+      "items": [
+        {
+          "_type": "item",
+          "caption": "Ground Floor Plan",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/e292d9fb827a7dea2f23fcf58e4124c21b4f07b9-2304x1536.jpg",
+              "_ref": "image-e292d9fb827a7dea2f23fcf58e4124c21b4f07b9-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Loft Floor Plan",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/472545ddc831c170a38e1986c5d7695ff6e127a4-2304x1536.jpg",
+              "_ref": "image-472545ddc831c170a38e1986c5d7695ff6e127a4-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/5a163c684d20be79c8470bf4832070f1a11516c4-2304x1536.jpg",
+              "_ref": "image-5a163c684d20be79c8470bf4832070f1a11516c4-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/9bba477a405b7141bf8a754db139f04cab89e347-2304x1536.jpg",
+              "_ref": "image-9bba477a405b7141bf8a754db139f04cab89e347-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/2b75590a3b8e37adb40bb25f9352e0a32f23282d-2304x1536.jpg",
+              "_ref": "image-2b75590a3b8e37adb40bb25f9352e0a32f23282d-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/20b9817374c2a00e3ba441ea48fe8a7bb194eaed-2304x1536.jpg",
+              "_ref": "image-20b9817374c2a00e3ba441ea48fe8a7bb194eaed-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Exploded Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/fd656e4cf437d877730715673e4214284f2ab6cc-2304x1536.jpg",
+              "_ref": "image-fd656e4cf437d877730715673e4214284f2ab6cc-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Exploded Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/08f8f2d819dcaa1ab45bc03a1b164a519b226d9d-2304x1536.jpg",
+              "_ref": "image-08f8f2d819dcaa1ab45bc03a1b164a519b226d9d-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Exploded Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/5576ce2767dcf46e1f2203828647c26f99928bd1-2304x1536.jpg",
+              "_ref": "image-5576ce2767dcf46e1f2203828647c26f99928bd1-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Exploded Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/73d9aee1419c7b535473ea0cb9778b113ca45d4d-2304x1536.jpg",
+              "_ref": "image-73d9aee1419c7b535473ea0cb9778b113ca45d4d-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Elevation Drawing",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/e0ca2c15adf19b0ce5daf00b5b25992561d3ece0-2304x1536.jpg",
+              "_ref": "image-e0ca2c15adf19b0ce5daf00b5b25992561d3ece0-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Elevation Drawing",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/9f6924ba388bafc67f0902405fc2f81a61bdbb98-2304x1536.jpg",
+              "_ref": "image-9f6924ba388bafc67f0902405fc2f81a61bdbb98-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Elevation Drawing",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/743f27deb56ec69d1458451dfbf8cefb9a2de597-2304x1536.jpg",
+              "_ref": "image-743f27deb56ec69d1458451dfbf8cefb9a2de597-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Elevation Drawing",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/c8085537616a35c0d8c0c56e52f467829a242fc4-2304x1536.jpg",
+              "_ref": "image-c8085537616a35c0d8c0c56e52f467829a242fc4-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Interiors"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "The interior palette is dark and rich, creating a sense of warmth and depth that contrasts the light-filled surroundings. Layered materials and deep tones define each space, with walnut and other darker wood species used throughout the millwork to bring texture and weight. The result is a calm, grounded atmosphere that feels both refined and comfortable—an interior that complements the natural quiet of its setting."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/7aa2eb575becbd4f7dff87d4001a7e36d1f71541-1000x1000.jpg",
+            "_ref": "image-7aa2eb575becbd4f7dff87d4001a7e36d1f71541-1000x1000-jpg",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "mediaSide": "right",
+      "multimedia": false
+    },
+    {
+      "_type": "textBlock",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "text": "Interior Elevation Drawings"
+            }
+          ],
+          "style": "h3"
+        }
+      ],
+      "isHeadline": true
+    },
+    {
+      "_type": "imageGrid",
+      "items": [
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/7ea77be21bc076add2713e3dc145c33e3d34abc1-2304x1536.jpg",
+              "_ref": "image-7ea77be21bc076add2713e3dc145c33e3d34abc1-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/0d2b18765db525bf3bfd0bb455f28e994838d436-2304x1536.jpg",
+              "_ref": "image-0d2b18765db525bf3bfd0bb455f28e994838d436-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/b7705b4f815efb42fcc281afd45ed9d432169a1f-2304x1536.jpg",
+              "_ref": "image-b7705b4f815efb42fcc281afd45ed9d432169a1f-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/1f8fad1bdc25c3e8921fcb416e799a257f0b1457-2304x1536.jpg",
+              "_ref": "image-1f8fad1bdc25c3e8921fcb416e799a257f0b1457-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/3a725f109844b6ff6c33706cb381cf58e31bd6ee-2304x1536.jpg",
+              "_ref": "image-3a725f109844b6ff6c33706cb381cf58e31bd6ee-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/caac2b73c34444e3840f1aa36609cbe3f8d8b1c5-2304x1536.jpg",
+              "_ref": "image-caac2b73c34444e3840f1aa36609cbe3f8d8b1c5-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/feec260c981608f135b552998fc826476e6fac10-2304x1536.jpg",
+              "_ref": "image-feec260c981608f135b552998fc826476e6fac10-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/fac1c6ff56a219350c112149b05c8f2a46f12535-2500x1563.jpg",
+            "_ref": "image-fac1c6ff56a219350c112149b05c8f2a46f12535-2500x1563-jpg",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "parallax": false
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/2f880ecd49cde827b6ee940defc28e90bd9aee3c-3000x1876.jpg",
+            "_ref": "image-2f880ecd49cde827b6ee940defc28e90bd9aee3c-3000x1876-jpg",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "parallax": false
+    },
+    {
+      "_type": "textBlock",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "text": "Site Photos"
+            }
+          ],
+          "style": "h3"
+        }
+      ],
+      "isHeadline": true
+    },
+    {
+      "_type": "imageGrid",
+      "items": [
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/54e3063f83fd4ede8ef074a5db37017e4fa4cc32-2048x1536.jpg",
+              "_ref": "image-54e3063f83fd4ede8ef074a5db37017e4fa4cc32-2048x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/dcc26744092bab8305aceebe1aceaa6c443cc554-2048x1536.jpg",
+              "_ref": "image-dcc26744092bab8305aceebe1aceaa6c443cc554-2048x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/b1499cfb46867b53e82d3a1032bb682312f75d82-2048x1536.jpg",
+              "_ref": "image-b1499cfb46867b53e82d3a1032bb682312f75d82-2048x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/2ca2e04269bf8ecfe54a7ed21f44b690de770f3e-4032x3024.jpg",
+              "_ref": "image-2ca2e04269bf8ecfe54a7ed21f44b690de770f3e-4032x3024-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/d3d7f947648cab3321feffba29d36a94218cda92-3024x4032.jpg",
+              "_ref": "image-d3d7f947648cab3321feffba29d36a94218cda92-3024x4032-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/92735e43453cbefc731c43578e29319bc384de5b-5712x4284.jpg",
+              "_ref": "image-92735e43453cbefc731c43578e29319bc384de5b-5712x4284-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/5293b13146ec367aa92974b95d3191ef818beeeb-5712x4284.jpg",
+              "_ref": "image-5293b13146ec367aa92974b95d3191ef818beeeb-5712x4284-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/6008e80b928adcab8c61a560b10007280f77480c-3024x4032.jpg",
+              "_ref": "image-6008e80b928adcab8c61a560b10007280f77480c-3024x4032-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/8b447565f5aedd11c455bc98929ed0349a862ad5-3024x4032.jpg",
+              "_ref": "image-8b447565f5aedd11c455bc98929ed0349a862ad5-3024x4032-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/470fba3c9d361e48cdaf69fd6043d72e37c7fc6f-4032x3024.jpg",
+              "_ref": "image-470fba3c9d361e48cdaf69fd6043d72e37c7fc6f-4032x3024-jpg",
+              "_type": "reference"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "_type": "cardsAcross",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "text": "Related Projects"
+            }
+          ],
+          "style": "h3"
+        }
+      ],
+      "cards": [
+        {
+          "resolved": {
+            "_type": "portfolio",
+            "title": "Roundtop Road",
+            "slug": "/portfolio/roundtop-road"
+          },
+          "_ref": "XuTXUZhMCnonpANBvCtrJh",
+          "_type": "projectCard"
+        },
+        {
+          "resolved": {
+            "_type": "portfolio",
+            "title": "Churchtown Road",
+            "slug": "/portfolio/churchtown-road"
+          },
+          "_ref": "Td302IfrfX8l8NAesLuwIn",
+          "_type": "projectCard"
+        }
+      ],
+      "cta": {
+        "_type": "button",
+        "entry": {
+          "resolved": {
+            "_type": "portfolioIndex",
+            "title": null,
+            "slug": "/portfolio"
+          },
+          "_ref": "portfolioIndex",
+          "_type": "reference",
+          "_weak": true
+        },
+        "scrollLink": false,
+        "target": false,
+        "text": "All Projects",
+        "textLink": false
+      },
+      "number": "two"
+    }
+  ]
+}

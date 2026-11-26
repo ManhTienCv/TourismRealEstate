@@ -1,0 +1,441 @@
+{
+  "id": "QU3RHdxo2HOumu8Yeh9oYS",
+  "title": "Quarry House",
+  "slug": "quarry-house",
+  "readableLocation": "Portland, NY",
+  "image": "https://cdn.sanity.io/images/xi1ruvdt/production/ee76efafc05fcb99217fdd2f8204b0cfa14582f2-1440x810.png",
+  "mobileImage": "https://cdn.sanity.io/images/xi1ruvdt/production/dcdb34a5ba74a18893a2d6e9d29971b082624052-1080x1920.png",
+  "categories": [
+    {
+      "id": "f18acdd5-c8de-4aef-93fa-1c8fe0058281",
+      "title": "Custom"
+    },
+    {
+      "id": "3381386d-05ed-4ea0-98a6-c25c49da4af2",
+      "title": "4 Bed"
+    },
+    {
+      "id": "4fd17562-b8f1-45b7-bda9-41b44a4efa02",
+      "title": "3.5 Bath"
+    },
+    {
+      "id": "bc4c1e10-aee4-42cb-a4cd-1aac04982768",
+      "title": "2,000-3,000 Sqft"
+    },
+    {
+      "id": "b5cd187e-149d-4cc4-aa42-5d3bc195e7d5",
+      "title": "Multi-Generational Compound"
+    }
+  ],
+  "location": {
+    "lat": 42.387303,
+    "lng": -79.491316
+  },
+  "seo": {
+    "description": "A multi-generational family destination sited on a 40 acre parcel along Lake Eerie.",
+    "image": {
+      "_type": "image",
+      "asset": {
+        "url": "https://cdn.sanity.io/images/xi1ruvdt/production/ee76efafc05fcb99217fdd2f8204b0cfa14582f2-1440x810.png",
+        "_ref": "image-ee76efafc05fcb99217fdd2f8204b0cfa14582f2-1440x810-png"
+      }
+    },
+    "title": "Quarry House"
+  },
+  "pageModules": [
+    {
+      "_type": "textBlock",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Overview"
+            }
+          ],
+          "markDefs": [],
+          "style": "label"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "A multi-generational family destination sited on a 40 acre parcel with nearly 2000 feet of frontage along Lake Erie. Designed to disappear into the landscape, the home is invisible from the long driveway approach, with the green roof at grade with the land behind. Dug into the slope, the indoor-outdoor home is fronted by a full-width porch on the upper floor and covered patio area on the lower level."
+            }
+          ],
+          "markDefs": [],
+          "style": "h5"
+        },
+        {
+          "_type": "dataTable",
+          "rows": [
+            {
+              "_type": "row",
+              "label": "Size",
+              "text": "2500 sqft"
+            },
+            {
+              "_type": "row",
+              "label": "Lot Size",
+              "text": "39 acres"
+            },
+            {
+              "_type": "row",
+              "label": "Environment",
+              "text": "Lakefront"
+            },
+            {
+              "_type": "row",
+              "label": "Status",
+              "text": "Completed"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/257a2d688d52d3d08a868bde40f669d4012bd74a-1152x768.png",
+            "_ref": "image-257a2d688d52d3d08a868bde40f669d4012bd74a-1152x768-png"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "imageSlider",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Floor Plans & Elevations"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        }
+      ],
+      "items": [
+        {
+          "_type": "item",
+          "caption": "First Floor Plan",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/efa530da31052173ec95f6c88aeb9e6a6be3fac0-2304x1536.png",
+              "_ref": "image-efa530da31052173ec95f6c88aeb9e6a6be3fac0-2304x1536-png",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Lower Level Floor Plan",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/e976a621e871175b11126322627312e0dff645dc-2304x1536.png",
+              "_ref": "image-e976a621e871175b11126322627312e0dff645dc-2304x1536-png",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Axonometric views of the home",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/153c8c0e98cb242d87ebf8671e6793aed52a59ee-2304x1536.jpg",
+              "_ref": "image-153c8c0e98cb242d87ebf8671e6793aed52a59ee-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Concept model of the main home and retaining wall entry",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/98f740ce094a0f20406039e931ddcbad914f2987-1152x768.png",
+              "_ref": "image-98f740ce094a0f20406039e931ddcbad914f2987-1152x768-png",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "View of the outdoor circulation following the slope from the home site down towards the Lake Erie beachfront",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/10e9a93cc0540cc786e611c3ba798fa1e1f18ebf-1152x768.png",
+              "_ref": "image-10e9a93cc0540cc786e611c3ba798fa1e1f18ebf-1152x768-png",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "View of the covered walkway from the garage to the main house entrance",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/c534c5f968f02545b49ee770660a6be9ec8f4b71-1152x768.png",
+              "_ref": "image-c534c5f968f02545b49ee770660a6be9ec8f4b71-1152x768-png",
+              "_type": "reference"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Interior Design"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "At once sharp and earthy, the interior design palette includes layers of wood, metal, stones, and concrete, each precisely organized to keep the view as the focus of the space."
+            }
+          ],
+          "markDefs": [],
+          "style": "largeText"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/95d1fa701e41198eab05339b775a4e8b2dbceec4-1440x810.jpg",
+            "_ref": "image-95d1fa701e41198eab05339b775a4e8b2dbceec4-1440x810-jpg",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "mediaSide": "left",
+      "multimedia": false
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "The Location"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "An hour's drive south from Buffalo along Lake Erie in an emerging wine producing region, this property has 2000+ feet of direct lake frontage. A mix of agricultural land, dense forest, beaches, and cliffs, this location is a natural wonder."
+            }
+          ],
+          "markDefs": [],
+          "style": "largeText"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/51d617c18d1a3980386a17ad1719a0712e280ff0-1152x768.png",
+            "_ref": "image-51d617c18d1a3980386a17ad1719a0712e280ff0-1152x768-png"
+          }
+        },
+        "mediaType": "image"
+      },
+      "mediaSide": "right",
+      "multimedia": false
+    },
+    {
+      "_type": "imageGrid",
+      "items": [
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/ac4c271f881590b297c43b2160d9a43a63de8367-4032x3024.jpg",
+              "_ref": "image-ac4c271f881590b297c43b2160d9a43a63de8367-4032x3024-jpg"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/73053d4d08a99efc7c16a38d736911f585d06570-4032x3024.jpg",
+              "_ref": "image-73053d4d08a99efc7c16a38d736911f585d06570-4032x3024-jpg"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/be06f94e6930bebbb166afc28246fd2e6533d5fc-4032x3024.jpg",
+              "_ref": "image-be06f94e6930bebbb166afc28246fd2e6533d5fc-4032x3024-jpg"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/1caae8b0aa0928ec855ad717cfccd9a193f7bfe3-4032x3024.jpg",
+              "_ref": "image-1caae8b0aa0928ec855ad717cfccd9a193f7bfe3-4032x3024-jpg"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/1840aa5a8c313359c8ddf92303584afe9357db7e-2160x1620.jpg",
+              "_ref": "image-1840aa5a8c313359c8ddf92303584afe9357db7e-2160x1620-jpg"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/76dc176cf8d87aeace581dd7d60279d013726bd0-2160x1620.jpg",
+              "_ref": "image-76dc176cf8d87aeace581dd7d60279d013726bd0-2160x1620-jpg"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/00f73c17cb7f33be8944a822626b9ece4ce94e8b-2160x1620.jpg",
+              "_ref": "image-00f73c17cb7f33be8944a822626b9ece4ce94e8b-2160x1620-jpg"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/149519d3606c54f3ba293a3390dba887b1bebe71-2160x1620.jpg",
+              "_ref": "image-149519d3606c54f3ba293a3390dba887b1bebe71-2160x1620-jpg"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/1e51cced960fd63113793b535c0f7875f954fee9-2160x1620.jpg",
+              "_ref": "image-1e51cced960fd63113793b535c0f7875f954fee9-2160x1620-jpg"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "_type": "cardsAcross",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Related Projects"
+            }
+          ],
+          "markDefs": [],
+          "style": "h3"
+        }
+      ],
+      "cards": [
+        {
+          "resolved": {
+            "_type": "portfolio",
+            "title": "Chef’s Getaway",
+            "slug": "/portfolio/chefs-getaway"
+          },
+          "_ref": "Td302IfrfX8l8NAesLuQcT",
+          "_type": "projectCard"
+        },
+        {
+          "resolved": {
+            "_type": "portfolio",
+            "title": "Swamp Pond Road",
+            "slug": "/portfolio/swamp-pond-road"
+          },
+          "_ref": "XuTXUZhMCnonpANBvCu3rB",
+          "_type": "projectCard"
+        }
+      ],
+      "cta": {
+        "_type": "button",
+        "entry": {
+          "resolved": {
+            "_type": "portfolioIndex",
+            "title": null,
+            "slug": "/portfolio"
+          },
+          "_ref": "portfolioIndex",
+          "_type": "reference",
+          "_weak": true
+        },
+        "scrollLink": false,
+        "target": false,
+        "text": "All Projects",
+        "textLink": false
+      },
+      "number": "two"
+    }
+  ]
+}

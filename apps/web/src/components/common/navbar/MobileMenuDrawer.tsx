@@ -43,7 +43,14 @@ export const MobileMenuDrawer: React.FC<MobileMenuDrawerProps> = ({
               How It Works
             </button>
             <button
-              onClick={() => onScrollToSection('portfolio-section', 'portfolio')}
+              onClick={() => {
+                onClose();
+                if (typeof window !== 'undefined') {
+                  window.history.pushState({}, '', '/portfolio');
+                  window.dispatchEvent(new PopStateEvent('popstate'));
+                  window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+                }
+              }}
               className="w-full text-left py-2 text-tie-ink font-serif font-bold text-lg"
             >
               Portfolio

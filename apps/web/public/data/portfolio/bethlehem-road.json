@@ -1,0 +1,911 @@
+{
+  "id": "f8318fe6-dc20-4252-bb02-3a0fca457863",
+  "title": "Bethlehem Road",
+  "slug": "bethlehem-road",
+  "readableLocation": "Roscoe, NY",
+  "image": "https://cdn.sanity.io/images/xi1ruvdt/production/89f0c2052f757dd85ba162abdc5e46e33e38e02e-1536x1024.png",
+  "mobileImage": "https://cdn.sanity.io/images/xi1ruvdt/production/637565e1ba634b027efafe743e6a578f719ad3dc-1080x1895.png",
+  "categories": [
+    {
+      "id": "3ed52592-1a8e-4837-8860-4ce30cf794e9",
+      "title": "ADU"
+    },
+    {
+      "id": "c2388cd4-93e6-4cc4-bd0e-202020ad162d",
+      "title": "Big Bar"
+    },
+    {
+      "id": "3381386d-05ed-4ea0-98a6-c25c49da4af2",
+      "title": "4 Bed"
+    },
+    {
+      "id": "4116dfb0-6ada-44fb-904c-10761dba7c43",
+      "title": "3 Bath"
+    },
+    {
+      "id": "2b2a4cb2-d286-4064-a278-b8b4db9c919f",
+      "title": "1,500-2,000 Sqft"
+    },
+    {
+      "id": "ee11aca6-a411-4456-9d23-4f04c9893408",
+      "title": "Hybrid Home"
+    }
+  ],
+  "location": {
+    "lat": 41.882321298928865,
+    "lng": -74.9419891475769
+  },
+  "seo": {
+    "_type": "seo",
+    "noindex": false,
+    "title": "Bethlehem Road"
+  },
+  "pageModules": [
+    {
+      "_type": "textBlock",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Overview"
+            }
+          ],
+          "markDefs": [],
+          "style": "label"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "The site for Bethlehem Road is situated on a serene beaver pond close to Callicoon Center, NY. We sourced the land for our client and designed a main home, an ADU, and some wellness amenities, including two outdoor firepit areas and a sauna. The entire plot is laid out to highlight the views of the pond from both structures."
+            }
+          ],
+          "markDefs": [],
+          "style": "h5"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Our client was a writer who wanted a rental property they could also use as a contemplative retreat to maximize creativity. The ADU serves as an added guest space for renters, but it’s equipped with a writing desk, custom bookshelves, and large windows to create the perfect writer’s retreat when the owner is on-site."
+            }
+          ],
+          "markDefs": [],
+          "style": "h5"
+        },
+        {
+          "_type": "dataTable",
+          "rows": [
+            {
+              "_type": "row",
+              "label": "Bedrooms",
+              "text": "3"
+            },
+            {
+              "_type": "row",
+              "label": "Bathrooms",
+              "text": "2"
+            },
+            {
+              "_type": "row",
+              "label": "Size",
+              "text": "1800 Sqft"
+            },
+            {
+              "_type": "row",
+              "label": "Usage",
+              "text": "Primary Home"
+            },
+            {
+              "_type": "row",
+              "label": "Lot Size",
+              "text": "20 Acres"
+            },
+            {
+              "_type": "row",
+              "label": "Land Type",
+              "text": "Meadow"
+            }
+          ]
+        }
+      ],
+      "isHeadline": false
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "caption": "Site Plan",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/3081658aad4e3c6abbdb96ae535ff4c695b408e4-7199x4799.jpg",
+            "_ref": "image-3081658aad4e3c6abbdb96ae535ff4c695b408e4-7199x4799-jpg",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "parallax": false
+    },
+    {
+      "_type": "accordion",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "text": "Key Features"
+            }
+          ],
+          "style": "h3"
+        }
+      ],
+      "mainMedia": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/92d946c15549f466f9e0578183b3867841a6cd87-1670x1096.jpg",
+            "_ref": "image-92d946c15549f466f9e0578183b3867841a6cd87-1670x1096-jpg",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "multiMedia": false,
+      "rows": [
+        {
+          "_type": "row",
+          "blockText": [
+            {
+              "_type": "block",
+              "children": [
+                {
+                  "_type": "span",
+                  "marks": [],
+                  "text": "The design includes concrete piers that lift the home off the ground to reduce the amount of excavation required and minimize the impact on the land. The natural fern bed can continue to grow right under the home, uninterrupted."
+                }
+              ],
+              "markDefs": [],
+              "style": "normal"
+            },
+            {
+              "_type": "block",
+              "children": [
+                {
+                  "_type": "span",
+                  "marks": [],
+                  "text": ""
+                }
+              ],
+              "markDefs": [],
+              "style": "label"
+            }
+          ],
+          "headline": "Light on the land",
+          "rowMedia": {
+            "_type": "media",
+            "mediaType": "image"
+          }
+        },
+        {
+          "_type": "row",
+          "blockText": [
+            {
+              "_type": "block",
+              "children": [
+                {
+                  "_type": "span",
+                  "marks": [],
+                  "text": "We designed the interiors of Bethlehem Road to bring to mind the English countryside. The heavy millwork and mid-century modern accents create a fairy-tale-like feel, resulting in a truly unique space for the area."
+                }
+              ],
+              "markDefs": [],
+              "style": "normal"
+            }
+          ],
+          "headline": "English styling",
+          "rowMedia": {
+            "_type": "media",
+            "mediaType": "image"
+          }
+        },
+        {
+          "_type": "row",
+          "blockText": [
+            {
+              "_type": "block",
+              "children": [
+                {
+                  "_type": "span",
+                  "marks": [],
+                  "text": "We adapted the ADU to provide a cozy writer’s nook for our client that allows for inspiration from the surrounding nature but also adds square footage and additional sleeping spaces for guests."
+                }
+              ],
+              "markDefs": [],
+              "style": "normal"
+            }
+          ],
+          "headline": "Writer’s cabin",
+          "rowMedia": {
+            "_type": "media",
+            "mediaType": "image"
+          }
+        }
+      ],
+      "wMedia": true
+    },
+    {
+      "_type": "imageSlider",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "text": "Floor Plans & Drawings"
+            }
+          ],
+          "style": "h4"
+        }
+      ],
+      "items": [
+        {
+          "_type": "item",
+          "caption": "Ground Floor Plan",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/fa099ca01b527606f1001a2babf889c7dc81579c-2304x1536.jpg",
+              "_ref": "image-fa099ca01b527606f1001a2babf889c7dc81579c-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Loft Floor Plan",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/e828ad87b70b330de61443d2fe30756c2c5b6b7c-2304x1536.jpg",
+              "_ref": "image-e828ad87b70b330de61443d2fe30756c2c5b6b7c-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/58f1d7d7e7f0a4a19fa0e916de25e1c3ce895633-2304x1536.jpg",
+              "_ref": "image-58f1d7d7e7f0a4a19fa0e916de25e1c3ce895633-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/134f9f30ff0597363585f03e60fbfa1c087b8a36-2304x1536.jpg",
+              "_ref": "image-134f9f30ff0597363585f03e60fbfa1c087b8a36-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/9cbf9ea9d431d57d427bb374d9276b6bafd7e4f6-2304x1536.jpg",
+              "_ref": "image-9cbf9ea9d431d57d427bb374d9276b6bafd7e4f6-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/63a59ecda1264c6f0de1b8eb6634bef65c54857c-2304x1536.jpg",
+              "_ref": "image-63a59ecda1264c6f0de1b8eb6634bef65c54857c-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Elevation Drawing",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/106aa0d789977cfb7a2d17e69a83361161477730-2304x1536.png",
+              "_ref": "image-106aa0d789977cfb7a2d17e69a83361161477730-2304x1536-png",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Elevation Drawing",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/beaa2b944b6eab38b312d67d9f77061acab981f3-2304x1536.jpg",
+              "_ref": "image-beaa2b944b6eab38b312d67d9f77061acab981f3-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Elevation Drawing",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/494ca9e0464630f17817558a0cafd44ab59bd6bb-2304x1536.jpg",
+              "_ref": "image-494ca9e0464630f17817558a0cafd44ab59bd6bb-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Elevation Drawing",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/1fa3b8a697fbe001a86f5876c281f3c03c48161d-2304x1536.jpg",
+              "_ref": "image-1fa3b8a697fbe001a86f5876c281f3c03c48161d-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "_type": "imageSlider",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "ADU Floor Plans & Drawings"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        }
+      ],
+      "items": [
+        {
+          "_type": "item",
+          "caption": "Ground Floor Plan",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/9c275150908d1cef8bd0d5a39f58a6f7283ae426-2304x1536.png",
+              "_ref": "image-9c275150908d1cef8bd0d5a39f58a6f7283ae426-2304x1536-png",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Loft Floor Plan",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/03595f011b95edab2f9044773f4ae11a61843c4b-1152x768.png",
+              "_ref": "image-03595f011b95edab2f9044773f4ae11a61843c4b-1152x768-png",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/b9b664e8cccdbd956b1e78cfea2b415f6d5ed391-1152x768.jpg",
+              "_ref": "image-b9b664e8cccdbd956b1e78cfea2b415f6d5ed391-1152x768-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/b9e8ac85be28f0ecb4c2aae8cf0aeaa9fdec17a1-1152x768.jpg",
+              "_ref": "image-b9e8ac85be28f0ecb4c2aae8cf0aeaa9fdec17a1-1152x768-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/c031e1da978d17cc073fedd1d05a085a73d4a864-1152x768.jpg",
+              "_ref": "image-c031e1da978d17cc073fedd1d05a085a73d4a864-1152x768-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/4f3a41af23a4d61677dc207e3857d32ea13cf44a-1152x768.jpg",
+              "_ref": "image-4f3a41af23a4d61677dc207e3857d32ea13cf44a-1152x768-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Elevation Drawing",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/f6b962f5eaf835fb363582dbe09229ce20c2e525-1152x768.jpg",
+              "_ref": "image-f6b962f5eaf835fb363582dbe09229ce20c2e525-1152x768-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Elevation Drawing",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/0e33cbba305d00e052b9ddc035c946f6a0d45a3e-1152x768.jpg",
+              "_ref": "image-0e33cbba305d00e052b9ddc035c946f6a0d45a3e-1152x768-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Elevation Drawing",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/7888508ef968083e68f1bc711868580b01321af4-1152x768.jpg",
+              "_ref": "image-7888508ef968083e68f1bc711868580b01321af4-1152x768-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Elevation Drawing",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/4ffa420c19a3b88dd2eae2d6593b3a9f8c8cb57e-1152x768.jpg",
+              "_ref": "image-4ffa420c19a3b88dd2eae2d6593b3a9f8c8cb57e-1152x768-jpg",
+              "_type": "reference"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Interiors"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Bethlehem Road merges indoor and outdoor spaces using sophisticated millwork, natural materials like large slab countertops, and massive picture windows. We designed the interior to feel almost Cotswold-y, which adds some whimsy but keeps the picture of the surrounding woods and lake as the focal point."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/0e67d74be6ff926ffd7dca6d7357ec8c32bc30b3-1152x768.png",
+            "_ref": "image-0e67d74be6ff926ffd7dca6d7357ec8c32bc30b3-1152x768-png",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "elements": [
+        {
+          "_type": "element",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/6383083e325146c66be0343da07052e746f65a13-1254x1254.png",
+              "_ref": "image-6383083e325146c66be0343da07052e746f65a13-1254x1254-png",
+              "_type": "reference"
+            }
+          },
+          "mediaType": "image"
+        },
+        {
+          "_type": "element",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/375a62464ac3ca43b881ccf6b0ac325f2cb5dfbf-1254x1254.png",
+              "_ref": "image-375a62464ac3ca43b881ccf6b0ac325f2cb5dfbf-1254x1254-png",
+              "_type": "reference"
+            }
+          },
+          "mediaType": "image"
+        }
+      ],
+      "mediaSide": "right",
+      "multimedia": true
+    },
+    {
+      "_type": "textBlock",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "text": "Interior Elevation Drawings"
+            }
+          ],
+          "style": "h3"
+        }
+      ],
+      "isHeadline": true
+    },
+    {
+      "_type": "imageGrid",
+      "items": [
+        {
+          "_type": "item",
+          "caption": "Interior Elevation Drawing",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/bc3a8fe13bc857dcc46ca9219eec77766b9eec42-7199x4799.jpg",
+              "_ref": "image-bc3a8fe13bc857dcc46ca9219eec77766b9eec42-7199x4799-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "ADU Interior Elevation Drawing",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/5e7b049533c089c02d30e8483d47e053472e6ff7-5399x3599.jpg",
+              "_ref": "image-5e7b049533c089c02d30e8483d47e053472e6ff7-5399x3599-jpg",
+              "_type": "reference"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/14b783cbcb6ca547bdbbee430f0189976d22c7ea-1536x1024.png",
+            "_ref": "image-14b783cbcb6ca547bdbbee430f0189976d22c7ea-1536x1024-png",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "parallax": false
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/0f3903da4526184023a97d0f30a88b4abe03be89-1536x1024.png",
+            "_ref": "image-0f3903da4526184023a97d0f30a88b4abe03be89-1536x1024-png",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "parallax": false
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/2545a09f2e6374e77883114060a21c55b5da688c-1536x1024.jpg",
+            "_ref": "image-2545a09f2e6374e77883114060a21c55b5da688c-1536x1024-jpg",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "parallax": false
+    },
+    {
+      "_type": "textBlock",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "text": "Site Photos"
+            }
+          ],
+          "style": "h3"
+        }
+      ],
+      "isHeadline": true
+    },
+    {
+      "_type": "imageGrid",
+      "items": [
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/0bf43396e3f2ddaea341fccad36f858d3ba76911-1080x1350.png",
+              "_ref": "image-0bf43396e3f2ddaea341fccad36f858d3ba76911-1080x1350-png",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/820d7eabbc2cfb96248ad6d93ec1abebc4accf6f-5712x4284.jpg",
+              "_ref": "image-820d7eabbc2cfb96248ad6d93ec1abebc4accf6f-5712x4284-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/a288249bc9cb92980f35c38d5df5178af6a79386-5712x4284.jpg",
+              "_ref": "image-a288249bc9cb92980f35c38d5df5178af6a79386-5712x4284-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/88bcccdea03a3d5267e16b2e8fbeee37d92b8547-5712x4284.jpg",
+              "_ref": "image-88bcccdea03a3d5267e16b2e8fbeee37d92b8547-5712x4284-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/a414ed5ecd2285e0946f6f93f36a5d2fb2598cfb-5712x4284.jpg",
+              "_ref": "image-a414ed5ecd2285e0946f6f93f36a5d2fb2598cfb-5712x4284-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/ace0f804c0b9ae4da132c83062fd228dee851fc6-5712x4284.jpg",
+              "_ref": "image-ace0f804c0b9ae4da132c83062fd228dee851fc6-5712x4284-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/e2934a5d8a91784ef2bbba656ca8bde9c4af5d43-4032x3024.jpg",
+              "_ref": "image-e2934a5d8a91784ef2bbba656ca8bde9c4af5d43-4032x3024-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/6a755839caef93d9d11c1abcdfb111436654555d-3672x2066.jpg",
+              "_ref": "image-6a755839caef93d9d11c1abcdfb111436654555d-3672x2066-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/afcda31422f1642bef6a8f6022a60d82fdc7b216-4032x3024.jpg",
+              "_ref": "image-afcda31422f1642bef6a8f6022a60d82fdc7b216-4032x3024-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/563859eb7cdeb60a3f786b950e67e82b4c56a2c3-4032x3024.jpg",
+              "_ref": "image-563859eb7cdeb60a3f786b950e67e82b4c56a2c3-4032x3024-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/06c48ba7d7c94660d4da3acc69d5f3a2fedc5cf9-4032x3024.jpg",
+              "_ref": "image-06c48ba7d7c94660d4da3acc69d5f3a2fedc5cf9-4032x3024-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/387a439f20bc8fc2a20300bbe4cb0ac942d9d659-3672x2066.jpg",
+              "_ref": "image-387a439f20bc8fc2a20300bbe4cb0ac942d9d659-3672x2066-jpg",
+              "_type": "reference"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "_type": "stats",
+      "label": "By The Numbers",
+      "layout": "inline",
+      "stats": [
+        {
+          "_type": "stat",
+          "flourish": "shine",
+          "headline": "4,000",
+          "text": "Approximate book storage in the writer’s nook"
+        },
+        {
+          "_type": "stat",
+          "flourish": "stars",
+          "headline": "365",
+          "text": "Optimized for year-round rental"
+        }
+      ]
+    },
+    {
+      "_type": "cardsAcross",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "text": "Related Projects"
+            }
+          ],
+          "style": "h3"
+        }
+      ],
+      "cards": [
+        {
+          "resolved": {
+            "_type": "portfolio",
+            "title": "Roundtop Road",
+            "slug": "/portfolio/roundtop-road"
+          },
+          "_ref": "XuTXUZhMCnonpANBvCtrJh",
+          "_type": "projectCard"
+        },
+        {
+          "resolved": {
+            "_type": "portfolio",
+            "title": "Churchtown Road",
+            "slug": "/portfolio/churchtown-road"
+          },
+          "_ref": "Td302IfrfX8l8NAesLuwIn",
+          "_type": "projectCard"
+        }
+      ],
+      "cta": {
+        "_type": "button",
+        "entry": {
+          "resolved": {
+            "_type": "portfolioIndex",
+            "title": null,
+            "slug": "/portfolio"
+          },
+          "_ref": "portfolioIndex",
+          "_type": "reference",
+          "_weak": true
+        },
+        "scrollLink": false,
+        "target": false,
+        "text": "All Projects",
+        "textLink": false
+      },
+      "number": "two"
+    }
+  ]
+}

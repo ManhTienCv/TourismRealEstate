@@ -1,0 +1,363 @@
+{
+  "id": "Td302IfrfX8l8NAesLujPF",
+  "title": "Bridge House",
+  "slug": "bridge-house",
+  "readableLocation": "Livingston Manor, NY",
+  "image": "https://cdn.sanity.io/images/xi1ruvdt/production/b20e03cb6bf7fb7344696a883228cf4e5bae553d-1440x810.png",
+  "mobileImage": "https://cdn.sanity.io/images/xi1ruvdt/production/64745eb5c70d8de5bc87082b270189ec4dc8b950-1080x1920.png",
+  "categories": [
+    {
+      "id": "f18acdd5-c8de-4aef-93fa-1c8fe0058281",
+      "title": "Custom"
+    },
+    {
+      "id": "d2575890-203d-4d49-8b7a-b25ff076c212",
+      "title": "2 Bed"
+    },
+    {
+      "id": "64762308-71d6-4c3e-8888-bbb6ff59c469",
+      "title": "2.5 Bath"
+    },
+    {
+      "id": "2b2a4cb2-d286-4064-a278-b8b4db9c919f",
+      "title": "1,500-2,000 Sqft"
+    },
+    {
+      "id": "91e6a2be-56da-4d78-b1a3-8dfc42db4ec3",
+      "title": "Second Home"
+    }
+  ],
+  "location": {
+    "lat": 41.854184,
+    "lng": -74.856279
+  },
+  "seo": {
+    "image": {
+      "_type": "image",
+      "asset": {
+        "url": "https://cdn.sanity.io/images/xi1ruvdt/production/b20e03cb6bf7fb7344696a883228cf4e5bae553d-1440x810.png",
+        "_ref": "image-b20e03cb6bf7fb7344696a883228cf4e5bae553d-1440x810-png"
+      }
+    },
+    "title": "Bridge House"
+  },
+  "pageModules": [
+    {
+      "_type": "textBlock",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Spanning between a rock and a hard place. The Bridge House sits on top of the earth on one side and a stout, stone rental unit on the other."
+            }
+          ],
+          "markDefs": [],
+          "style": "h5"
+        },
+        {
+          "_type": "dataTable",
+          "rows": [
+            {
+              "_type": "row",
+              "label": "Bathrooms",
+              "text": "3"
+            },
+            {
+              "_type": "row",
+              "label": "size",
+              "text": "1950 sqft"
+            },
+            {
+              "_type": "row",
+              "label": "Usage",
+              "text": "Second Home"
+            },
+            {
+              "_type": "row",
+              "label": "Lot Size",
+              "text": "16 Acres"
+            },
+            {
+              "_type": "row",
+              "label": "Environment",
+              "text": "Forest, Meadow"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "caption": "Ground Floor Plan",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/03b292657f81611a03e3294cd4d0b1cfcff4a213-2304x1536.png",
+            "_ref": "image-03b292657f81611a03e3294cd4d0b1cfcff4a213-2304x1536-png",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "caption": "Loft Floor Plan",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/9571e59ba269e2f315d81f0f578412a7c20c76ef-2304x1536.png",
+            "_ref": "image-9571e59ba269e2f315d81f0f578412a7c20c76ef-2304x1536-png",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "caption": "Site Plan",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/0890d574226fd29752bcc488b497ba2a96d90e20-1224x1303.png",
+            "_ref": "image-0890d574226fd29752bcc488b497ba2a96d90e20-1224x1303-png"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/809162463fa731e868c599e93409e89511fa5d40-1440x960.jpg",
+            "_ref": "image-809162463fa731e868c599e93409e89511fa5d40-1440x960-jpg"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/b38d123252126faf3887e010f08b6f906bd4e0e6-1440x960.jpg",
+            "_ref": "image-b38d123252126faf3887e010f08b6f906bd4e0e6-1440x960-jpg"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/4bdb2c95028f3561bab0c64a77e9e2369f8f1022-1152x764.png",
+            "_ref": "image-4bdb2c95028f3561bab0c64a77e9e2369f8f1022-1152x764-png"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/35798cdaa008e209ab443f4295bc351b209371c2-1152x764.png",
+            "_ref": "image-35798cdaa008e209ab443f4295bc351b209371c2-1152x764-png"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/83cd017974e951ab6cba5cd7cb05e6778e922776-1152x764.png",
+            "_ref": "image-83cd017974e951ab6cba5cd7cb05e6778e922776-1152x764-png"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/84e142d4a505ea6968a3f5d36330f839cf3c5264-1152x764.png",
+            "_ref": "image-84e142d4a505ea6968a3f5d36330f839cf3c5264-1152x764-png"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Interior Palette"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "The bridge house interior is neutral and subdued, keeping the focus on the remarkable view through the large-scale picture windows and sliding glass wall. The living room is oriented around a custom fireplace wall. The kitchen includes an expansive 12' waterfall island and semi-custom cabinetry and paneled appliances. The bedroom design is minimal, with the attention squarely on the picture window that showcases the weather as it rolls across the distant valley."
+            }
+          ],
+          "markDefs": [],
+          "style": "largeText"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/476ed254573f444fc42c4362c6a604dfad62292f-1242x1541.png",
+            "_ref": "image-476ed254573f444fc42c4362c6a604dfad62292f-1242x1541-png"
+          }
+        },
+        "mediaType": "image"
+      },
+      "mediaSide": "right",
+      "multimedia": false
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/bbd45decf74b4fd437260645debc907e92696130-1440x804.png",
+            "_ref": "image-bbd45decf74b4fd437260645debc907e92696130-1440x804-png"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/1130f03b89f3f7cec217655883828fc085886598-1440x808.png",
+            "_ref": "image-1130f03b89f3f7cec217655883828fc085886598-1440x808-png"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/0327767a7afca302fba53ea6bce8317ece0cc735-1440x811.png",
+            "_ref": "image-0327767a7afca302fba53ea6bce8317ece0cc735-1440x811-png"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "cardsAcross",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Related Projects"
+            }
+          ],
+          "markDefs": [],
+          "style": "h3"
+        }
+      ],
+      "cards": [
+        {
+          "resolved": {
+            "_type": "portfolio",
+            "title": "October Lookout",
+            "slug": "/portfolio/october-lookout"
+          },
+          "_ref": "QU3RHdxo2HOumu8Yeh9f4T",
+          "_type": "projectCard"
+        },
+        {
+          "resolved": {
+            "_type": "portfolio",
+            "title": "Break House",
+            "slug": "/portfolio/break-house"
+          },
+          "_ref": "QU3RHdxo2HOumu8Yeh9G09",
+          "_type": "projectCard"
+        }
+      ],
+      "cta": {
+        "_type": "button",
+        "entry": {
+          "resolved": {
+            "_type": "portfolioIndex",
+            "title": null,
+            "slug": "/portfolio"
+          },
+          "_ref": "portfolioIndex",
+          "_type": "reference",
+          "_weak": true
+        },
+        "scrollLink": false,
+        "target": false,
+        "text": "All Projects",
+        "textLink": false
+      },
+      "number": "two"
+    }
+  ]
+}

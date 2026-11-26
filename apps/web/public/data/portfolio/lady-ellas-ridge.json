@@ -1,0 +1,856 @@
+{
+  "id": "Td302IfrfX8l8NAesLuTPD",
+  "title": "Lady Ella's Ridge",
+  "slug": "lady-ellas-ridge",
+  "readableLocation": "Knox County, TN",
+  "image": "https://cdn.sanity.io/images/xi1ruvdt/production/68927051023c44bd7c29a064afa91ebce5bbf27f-8064x6048.jpg",
+  "mobileImage": "https://cdn.sanity.io/images/xi1ruvdt/production/dc602c52f342c80ebd9a1bfa4c04b683c294c6b7-1080x1920.png",
+  "categories": [
+    {
+      "id": "c2388cd4-93e6-4cc4-bd0e-202020ad162d",
+      "title": "Big Bar"
+    },
+    {
+      "id": "aaf5ba09-27aa-4205-8df9-4228441d176b",
+      "title": "2 Bath"
+    },
+    {
+      "id": "3381386d-05ed-4ea0-98a6-c25c49da4af2",
+      "title": "4 Bed"
+    },
+    {
+      "id": "2b2a4cb2-d286-4064-a278-b8b4db9c919f",
+      "title": "1,500-2,000 Sqft"
+    },
+    {
+      "id": "07a4e30f-7e47-4c1c-8c19-f1e0b08c53d3",
+      "title": "Forever Home"
+    }
+  ],
+  "location": {
+    "lat": 36.115374,
+    "lng": -83.765546
+  },
+  "seo": {
+    "image": {
+      "_type": "image",
+      "asset": {
+        "url": "https://cdn.sanity.io/images/xi1ruvdt/production/68927051023c44bd7c29a064afa91ebce5bbf27f-8064x6048.jpg",
+        "_ref": "image-68927051023c44bd7c29a064afa91ebce5bbf27f-8064x6048-jpg",
+        "_type": "reference"
+      }
+    },
+    "title": "Lady Ella's Ridge"
+  },
+  "pageModules": [
+    {
+      "_type": "textBlock",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Perched on a wooded, 10-acre knoll outside of Knoxville, Tennessee, this full-time family residence is based on our Big Bar Standard. In anticipation of more children on their way, we extended the main living space, raised the roof and added a flexibile loft for a children's playspace."
+            }
+          ],
+          "markDefs": [],
+          "style": "h5"
+        },
+        {
+          "_type": "dataTable",
+          "rows": [
+            {
+              "_type": "row",
+              "label": "Bathrooms",
+              "text": "2"
+            },
+            {
+              "_type": "row",
+              "label": "size",
+              "text": "1600 sqft"
+            },
+            {
+              "_type": "row",
+              "label": "Usage",
+              "text": "Primary Home"
+            },
+            {
+              "_type": "row",
+              "label": "Lot Size",
+              "text": "10 Acres"
+            },
+            {
+              "_type": "row",
+              "label": "Environment",
+              "text": "Forest"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Connected Forms"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "We designed a custom outdoor walkway that provides covered access between the garage and main home. The canopy also creates a protected outdoor diving space."
+            }
+          ],
+          "markDefs": [],
+          "style": "largeText"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "mediaType": "video",
+        "video": {
+          "_id": "file-b53f4b3e62e9ed0c6432b34c54520ead2cd6b61d-mp4",
+          "_type": "sanity.fileAsset",
+          "asset": {
+            "url": "https://cdn.sanity.io/files/xi1ruvdt/production/b53f4b3e62e9ed0c6432b34c54520ead2cd6b61d.mp4",
+            "_ref": "file-b53f4b3e62e9ed0c6432b34c54520ead2cd6b61d-mp4",
+            "_type": "reference"
+          },
+          "assetId": "b53f4b3e62e9ed0c6432b34c54520ead2cd6b61d",
+          "extension": "mp4",
+          "mimeType": "video/mp4",
+          "originalFilename": "video-1749664854548-8uk3v0.mp4",
+          "path": "files/xi1ruvdt/production/b53f4b3e62e9ed0c6432b34c54520ead2cd6b61d.mp4",
+          "sha1hash": "b53f4b3e62e9ed0c6432b34c54520ead2cd6b61d",
+          "size": 4128130,
+          "uploadId": "B17pDm2y8ObGF8nqzd8qoj5MKj1Bno1f",
+          "url": "https://cdn.sanity.io/files/xi1ruvdt/production/b53f4b3e62e9ed0c6432b34c54520ead2cd6b61d.mp4"
+        }
+      },
+      "mediaSide": "left",
+      "multimedia": false
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Standard Openings"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "We controlled costs - and didn't sacrifice natural light or views -  by utilizing standard window and door sizes."
+            }
+          ],
+          "markDefs": [],
+          "style": "largeText"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "mediaType": "video",
+        "video": {
+          "_id": "file-005d566e714b08d89e626a0478bdd2434515103b-mp4",
+          "_type": "sanity.fileAsset",
+          "asset": {
+            "url": "https://cdn.sanity.io/files/xi1ruvdt/production/005d566e714b08d89e626a0478bdd2434515103b.mp4",
+            "_ref": "file-005d566e714b08d89e626a0478bdd2434515103b-mp4",
+            "_type": "reference"
+          },
+          "assetId": "005d566e714b08d89e626a0478bdd2434515103b",
+          "extension": "mp4",
+          "mimeType": "video/mp4",
+          "originalFilename": "video-1749664854549-wiv9v4.mp4",
+          "path": "files/xi1ruvdt/production/005d566e714b08d89e626a0478bdd2434515103b.mp4",
+          "sha1hash": "005d566e714b08d89e626a0478bdd2434515103b",
+          "size": 4281598,
+          "uploadId": "8qV4NURfEMGo4ZBggOWZv8Ky5uLy0wiZ",
+          "url": "https://cdn.sanity.io/files/xi1ruvdt/production/005d566e714b08d89e626a0478bdd2434515103b.mp4"
+        }
+      },
+      "mediaSide": "right",
+      "multimedia": false
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Head Turning Views"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "The property's lot is a 10 acre promontory, and the highest location in the area. The home is positioned at the top of the lot producing miles long views in every direction."
+            }
+          ],
+          "markDefs": [],
+          "style": "largeText"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "mediaType": "video",
+        "video": {
+          "_id": "file-2fd39e0079467d8a21fc52aca58b2d38d3305628-mp4",
+          "_type": "sanity.fileAsset",
+          "asset": {
+            "url": "https://cdn.sanity.io/files/xi1ruvdt/production/eda27b50eba8a5f541c24b0f8cf8aebbecc47e30.mp4",
+            "_ref": "file-eda27b50eba8a5f541c24b0f8cf8aebbecc47e30-mp4",
+            "_type": "reference"
+          },
+          "assetId": "2fd39e0079467d8a21fc52aca58b2d38d3305628",
+          "extension": "mp4",
+          "mimeType": "video/mp4",
+          "originalFilename": "video-1749664854549-12625y.mp4",
+          "path": "files/xi1ruvdt/production/2fd39e0079467d8a21fc52aca58b2d38d3305628.mp4",
+          "sha1hash": "2fd39e0079467d8a21fc52aca58b2d38d3305628",
+          "size": 8207746,
+          "uploadId": "0OKqzdyHkNy6a22HzSzIafwyGvBFH5uI",
+          "url": "https://cdn.sanity.io/files/xi1ruvdt/production/2fd39e0079467d8a21fc52aca58b2d38d3305628.mp4"
+        }
+      },
+      "mediaSide": "left",
+      "multimedia": false
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Precise Millwork"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Wood millwork across the home makes for a home-y consistent interior that doesn't feel cold."
+            }
+          ],
+          "markDefs": [],
+          "style": "largeText"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "mediaType": "video",
+        "video": {
+          "_id": "file-916b90d0a563225e789946b8c0f42477e5407d15-mp4",
+          "_type": "sanity.fileAsset",
+          "asset": {
+            "url": "https://cdn.sanity.io/files/xi1ruvdt/production/916b90d0a563225e789946b8c0f42477e5407d15.mp4",
+            "_ref": "file-916b90d0a563225e789946b8c0f42477e5407d15-mp4",
+            "_type": "reference"
+          },
+          "assetId": "916b90d0a563225e789946b8c0f42477e5407d15",
+          "extension": "mp4",
+          "mimeType": "video/mp4",
+          "originalFilename": "video-1749664854549-q4qc5w.mp4",
+          "path": "files/xi1ruvdt/production/916b90d0a563225e789946b8c0f42477e5407d15.mp4",
+          "sha1hash": "916b90d0a563225e789946b8c0f42477e5407d15",
+          "size": 2585759,
+          "uploadId": "25JUQoLtQ1fwdqQJ7kjjiAGlkLx7CEMr",
+          "url": "https://cdn.sanity.io/files/xi1ruvdt/production/916b90d0a563225e789946b8c0f42477e5407d15.mp4"
+        }
+      },
+      "mediaSide": "right",
+      "multimedia": false
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Open Living"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "The public space combines living, kitchen and dining. An 18' vaulted ceiling and open loft flood the living area with light, air and views."
+            }
+          ],
+          "markDefs": [],
+          "style": "largeText"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "mediaType": "video",
+        "video": {
+          "_id": "file-ee162906a9e8768fc46993b78f24bfa6c2bbe056-mp4",
+          "_type": "sanity.fileAsset",
+          "asset": {
+            "url": "https://cdn.sanity.io/files/xi1ruvdt/production/ee162906a9e8768fc46993b78f24bfa6c2bbe056.mp4",
+            "_ref": "file-ee162906a9e8768fc46993b78f24bfa6c2bbe056-mp4",
+            "_type": "reference"
+          },
+          "assetId": "ee162906a9e8768fc46993b78f24bfa6c2bbe056",
+          "extension": "mp4",
+          "mimeType": "video/mp4",
+          "originalFilename": "video-1749664854549-2u2fxf.mp4",
+          "path": "files/xi1ruvdt/production/ee162906a9e8768fc46993b78f24bfa6c2bbe056.mp4",
+          "sha1hash": "ee162906a9e8768fc46993b78f24bfa6c2bbe056",
+          "size": 2549138,
+          "uploadId": "D3iIbUMzZey8YkAvWf3j8s9oGksALG4l",
+          "url": "https://cdn.sanity.io/files/xi1ruvdt/production/ee162906a9e8768fc46993b78f24bfa6c2bbe056.mp4"
+        }
+      },
+      "mediaSide": "left",
+      "multimedia": false
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Loft View"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "The flexible loft is one-part office, one-part play space. The knee wall creates a connection between the loft and the main living space below."
+            }
+          ],
+          "markDefs": [],
+          "style": "largeText"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "mediaType": "video",
+        "video": {
+          "_id": "file-545fd0de73378b5b4402f178b9b080c048a19bf3-mp4",
+          "_type": "sanity.fileAsset",
+          "asset": {
+            "url": "https://cdn.sanity.io/files/xi1ruvdt/production/545fd0de73378b5b4402f178b9b080c048a19bf3.mp4",
+            "_ref": "file-545fd0de73378b5b4402f178b9b080c048a19bf3-mp4",
+            "_type": "reference"
+          },
+          "assetId": "545fd0de73378b5b4402f178b9b080c048a19bf3",
+          "extension": "mp4",
+          "mimeType": "video/mp4",
+          "originalFilename": "video-1749664854549-kwu3oq.mp4",
+          "path": "files/xi1ruvdt/production/545fd0de73378b5b4402f178b9b080c048a19bf3.mp4",
+          "sha1hash": "545fd0de73378b5b4402f178b9b080c048a19bf3",
+          "size": 371700,
+          "uploadId": "QEuLsWtjiDNoT9OrUMQTiy5aQ3pHTaww",
+          "url": "https://cdn.sanity.io/files/xi1ruvdt/production/545fd0de73378b5b4402f178b9b080c048a19bf3.mp4"
+        }
+      },
+      "mediaSide": "right",
+      "multimedia": false
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "caption": "Site Plan",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/89551c575a6c7a379afdf4a5c53e5ecd3a191811-1152x768.png",
+            "_ref": "image-89551c575a6c7a379afdf4a5c53e5ecd3a191811-1152x768-png"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "imageSlider",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Floor Plans & Drawings"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        }
+      ],
+      "items": [
+        {
+          "_type": "item",
+          "caption": "Ground Floor Plan",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/a0656ceebc07dca2d51caa4a4bbb90172a1e9763-1152x768.png",
+              "_ref": "image-a0656ceebc07dca2d51caa4a4bbb90172a1e9763-1152x768-png",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Loft Floor Plan",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/e046b24ee27eac8038a2994a08f4d9b51c46a128-1152x768.png",
+              "_ref": "image-e046b24ee27eac8038a2994a08f4d9b51c46a128-1152x768-png",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Elevation Drawing",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/3cf20c14e8831f3909087c4e638bdab747be35af-1152x768.png",
+              "_ref": "image-3cf20c14e8831f3909087c4e638bdab747be35af-1152x768-png",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/11c5a89cf17f4c19de4b3ae02d2bdb8f31270524-1152x768.png",
+              "_ref": "image-11c5a89cf17f4c19de4b3ae02d2bdb8f31270524-1152x768-png",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Exploded Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/80d02643ae504f27fc6e103a079d919397e8801d-2304x1536.png",
+              "_ref": "image-80d02643ae504f27fc6e103a079d919397e8801d-2304x1536-png",
+              "_type": "reference"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/a00cd88b8caf58dfb5ce31ad751aaa1797f74701-8064x6048.jpg",
+            "_ref": "image-a00cd88b8caf58dfb5ce31ad751aaa1797f74701-8064x6048-jpg",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "parallax": true
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/bd0e644123ed096c94fa47108018fb207d6012b0-8064x6048.jpg",
+            "_ref": "image-bd0e644123ed096c94fa47108018fb207d6012b0-8064x6048-jpg",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/e32b78054a36f4340b9d133d4a29fab6445e4386-8064x6048.jpg",
+            "_ref": "image-e32b78054a36f4340b9d133d4a29fab6445e4386-8064x6048-jpg",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "parallax": true
+    },
+    {
+      "_type": "imageGrid",
+      "items": [
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/5a4faf8ab243e3bdf68e2143161befd0427b2030-11648x8736.jpg",
+              "_ref": "image-5a4faf8ab243e3bdf68e2143161befd0427b2030-11648x8736-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/21f67e137445ac14c9b7b9fe41249008b8ee491f-11543x8657.jpg",
+              "_ref": "image-21f67e137445ac14c9b7b9fe41249008b8ee491f-11543x8657-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/3828e9a33460af1fbf7f9e5094a5d1aa15a182f7-11648x8736.jpg",
+              "_ref": "image-3828e9a33460af1fbf7f9e5094a5d1aa15a182f7-11648x8736-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/2f44aaa8b34bceb3fe2e27f19281201c3a99bab7-8736x11648.jpg",
+              "_ref": "image-2f44aaa8b34bceb3fe2e27f19281201c3a99bab7-8736x11648-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/739c354a484bf76009cf590c6ee2e9d22623d9c9-8671x11561.jpg",
+              "_ref": "image-739c354a484bf76009cf590c6ee2e9d22623d9c9-8671x11561-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/8dc1ed54b8fd9f47a5afd20b37a0354d490b0549-11648x8736.jpg",
+              "_ref": "image-8dc1ed54b8fd9f47a5afd20b37a0354d490b0549-11648x8736-jpg",
+              "_type": "reference"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/1b5a8d7ed6481dcc71fa15c376e5f46496fd2c03-11648x8736.jpg",
+            "_ref": "image-1b5a8d7ed6481dcc71fa15c376e5f46496fd2c03-11648x8736-jpg",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "parallax": true
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/4dc423ccde7e557a9d2367f105a37e7e4b344a9e-11403x6414.jpg",
+            "_ref": "image-4dc423ccde7e557a9d2367f105a37e7e4b344a9e-11403x6414-jpg",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "parallax": true
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/0cbd4b1c4ab519b33a0f16760d71b4c3b38137fb-11150x8363.jpg",
+            "_ref": "image-0cbd4b1c4ab519b33a0f16760d71b4c3b38137fb-11150x8363-jpg",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "parallax": true
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/5286c4fd174243e3328f432d428d2c69f8bee64b-11648x8736.jpg",
+            "_ref": "image-5286c4fd174243e3328f432d428d2c69f8bee64b-11648x8736-jpg",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "parallax": true
+    },
+    {
+      "_type": "imageGrid",
+      "items": [
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/70cb691b204add82ba009c822af6878682bc8627-11543x8657.jpg",
+              "_ref": "image-70cb691b204add82ba009c822af6878682bc8627-11543x8657-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/851a7d32572ed47ab3be11bc0b879392015cb0c3-11648x8736.jpg",
+              "_ref": "image-851a7d32572ed47ab3be11bc0b879392015cb0c3-11648x8736-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/822c6a66f58820ec8ea1f60a15f28b844f47512d-8736x11648.jpg",
+              "_ref": "image-822c6a66f58820ec8ea1f60a15f28b844f47512d-8736x11648-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/f9f59d775d9d48d6290b269f836dc0e3322d00c2-8736x11648.jpg",
+              "_ref": "image-f9f59d775d9d48d6290b269f836dc0e3322d00c2-8736x11648-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/5b047efa1b260d8424777b5d6961ed372c1680c4-11648x8736.jpg",
+              "_ref": "image-5b047efa1b260d8424777b5d6961ed372c1680c4-11648x8736-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/13f6e14833a83c4aba94054fae61e27c876477f0-8666x11554.jpg",
+              "_ref": "image-13f6e14833a83c4aba94054fae61e27c876477f0-8666x11554-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/0aa295d14c16e5f6d4fae62b86ba2a18caf4bbd1-8736x11648.jpg",
+              "_ref": "image-0aa295d14c16e5f6d4fae62b86ba2a18caf4bbd1-8736x11648-jpg",
+              "_type": "reference"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/578ca43cf324f80909ca0269d4cfdf0a4e2e6fd8-11436x8577.jpg",
+            "_ref": "image-578ca43cf324f80909ca0269d4cfdf0a4e2e6fd8-11436x8577-jpg",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "parallax": true
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/28394a5d556b2ac1740bb6af458b8fc147eb1cc9-8192x5464.jpg",
+            "_ref": "image-28394a5d556b2ac1740bb6af458b8fc147eb1cc9-8192x5464-jpg",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "cardsAcross",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Related Projects"
+            }
+          ],
+          "markDefs": [],
+          "style": "h3"
+        }
+      ],
+      "cards": [
+        {
+          "resolved": {
+            "_type": "portfolio",
+            "title": "Break House",
+            "slug": "/portfolio/break-house"
+          },
+          "_ref": "QU3RHdxo2HOumu8Yeh9G09",
+          "_type": "projectCard"
+        },
+        {
+          "resolved": {
+            "_type": "portfolio",
+            "title": "Rogue Harbor",
+            "slug": "/portfolio/rogue-harbor"
+          },
+          "_ref": "Td302IfrfX8l8NAesLuXhj",
+          "_type": "projectCard"
+        }
+      ],
+      "cta": {
+        "_type": "button",
+        "entry": {
+          "resolved": {
+            "_type": "portfolioIndex",
+            "title": null,
+            "slug": "/portfolio"
+          },
+          "_ref": "portfolioIndex",
+          "_type": "reference",
+          "_weak": true
+        },
+        "scrollLink": false,
+        "target": false,
+        "text": "All Projects",
+        "textLink": false
+      },
+      "number": "two"
+    }
+  ]
+}

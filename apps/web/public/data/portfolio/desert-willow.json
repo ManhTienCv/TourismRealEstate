@@ -1,0 +1,448 @@
+{
+  "id": "Td302IfrfX8l8NAesLuIV3",
+  "title": "Desert Willow",
+  "slug": "desert-willow",
+  "readableLocation": "Reno, NV",
+  "image": "https://cdn.sanity.io/images/xi1ruvdt/production/b6c68f00b0fd05b9b15389a8ad6864b2081079a9-1440x850.png",
+  "mobileImage": "https://cdn.sanity.io/images/xi1ruvdt/production/80f84dcb84e65bb4cc29b943aca7c22f90388d83-1080x1895.png",
+  "categories": [
+    {
+      "id": "902012a3-1db6-4a55-b153-366229e92025",
+      "title": "Medium Bar"
+    },
+    {
+      "id": "4de89742-b9ca-4bba-ace3-a8583edb8125",
+      "title": "3 Bed"
+    },
+    {
+      "id": "aaf5ba09-27aa-4205-8df9-4228441d176b",
+      "title": "2 Bath"
+    },
+    {
+      "id": "d268b8f2-e5f4-4c6f-83ec-8af1b22f0f04",
+      "title": "1,000-1,500 Sqft"
+    },
+    {
+      "id": "bdbe0b53-e452-4350-9c8b-fb4c901321fe",
+      "title": "ADU"
+    }
+  ],
+  "location": {
+    "lat": 39.37339,
+    "lng": -119.824
+  },
+  "seo": {
+    "image": {
+      "_type": "image",
+      "asset": {
+        "url": "https://cdn.sanity.io/images/xi1ruvdt/production/cf24745b476f277c6b7d00d7408ca2d378589cde-2560x1714.jpg",
+        "_ref": "image-cf24745b476f277c6b7d00d7408ca2d378589cde-2560x1714-jpg"
+      }
+    },
+    "title": "Desert Willow"
+  },
+  "pageModules": [
+    {
+      "_type": "textBlock",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Overview"
+            }
+          ],
+          "markDefs": [],
+          "style": "label"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "We designed an ADU for our client's in-laws on the northern shore of Lake Tahoe. \n\nThis innovative interpretation of our Big Bar Standard shrinks the form to stay within a 1,000 maximum square footage requirement. \n\nThe ADU is positioned to take advantage of distant mountain views and create privacy between the main house and ADU. The floorplan includes 2 bedrooms, 2 bathrooms, single-floor living for aging-in-place and a dedicated smoking room for medicinal marijuana use."
+            }
+          ],
+          "markDefs": [],
+          "style": "h5"
+        },
+        {
+          "_type": "dataTable",
+          "rows": [
+            {
+              "_type": "row",
+              "label": "Bathrooms",
+              "text": "2"
+            },
+            {
+              "_type": "row",
+              "label": "Size",
+              "text": "1050 sqft"
+            },
+            {
+              "_type": "row",
+              "label": "Usage",
+              "text": "Outbuilding or ADU"
+            },
+            {
+              "_type": "row",
+              "label": "Lot Size",
+              "text": "1 Acre"
+            },
+            {
+              "_type": "row",
+              "label": "Environment",
+              "text": "Desert"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "_type": "imageGrid",
+      "items": [
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/abcd4af7f1bc5309238ce451f9e225b8aae2cfe2-10825x6806.jpg",
+              "_ref": "image-abcd4af7f1bc5309238ce451f9e225b8aae2cfe2-10825x6806-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/4ffd4294b95931862f643c0759bf122d44a06bc8-5464x8192.jpg",
+              "_ref": "image-4ffd4294b95931862f643c0759bf122d44a06bc8-5464x8192-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/b71621e2fd574f4c049e283c78a4ef479eeb56f9-8188x5459.jpg",
+              "_ref": "image-b71621e2fd574f4c049e283c78a4ef479eeb56f9-8188x5459-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/71d7739c261624bacdb85f4c5c2cd26977472c65-5243x7858.jpg",
+              "_ref": "image-71d7739c261624bacdb85f4c5c2cd26977472c65-5243x7858-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/2813acd6a995efe1883a06d6dbfd205d92c4746e-5941x7087.jpg",
+              "_ref": "image-2813acd6a995efe1883a06d6dbfd205d92c4746e-5941x7087-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/3632638b50aeb7ab8094732fc20306c71bc3b8a6-5450x8178.jpg",
+              "_ref": "image-3632638b50aeb7ab8094732fc20306c71bc3b8a6-5450x8178-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/7fa198daa9b1940603d38b9195ce7cc753c94182-10310x7364.jpg",
+              "_ref": "image-7fa198daa9b1940603d38b9195ce7cc753c94182-10310x7364-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/78a5fef49509f390111c7b9b922e94b64a682423-8171x5450.jpg",
+              "_ref": "image-78a5fef49509f390111c7b9b922e94b64a682423-8171x5450-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/4e94906dbe0eef04602da0e4747e8d61cfd77d92-5450x8182.jpg",
+              "_ref": "image-4e94906dbe0eef04602da0e4747e8d61cfd77d92-5450x8182-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/19059df5382bbcedf59102ee2143b008e8501287-5213x7826.jpg",
+              "_ref": "image-19059df5382bbcedf59102ee2143b008e8501287-5213x7826-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/e82732bef38e807e94d1984efb17d827d4ee3a52-5458x8185.jpg",
+              "_ref": "image-e82732bef38e807e94d1984efb17d827d4ee3a52-5458x8185-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/95a2d0a3e023e47a7ea7481ac9a5b55b4dec0819-5464x8192.jpg",
+              "_ref": "image-95a2d0a3e023e47a7ea7481ac9a5b55b4dec0819-5464x8192-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/d9607ae438ff42c19228a3f9d5bc2edff9eba04a-8150x5433.jpg",
+              "_ref": "image-d9607ae438ff42c19228a3f9d5bc2edff9eba04a-8150x5433-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/08894cdcf57065e0cfa89b5e39034f11b296bcec-5457x8188.jpg",
+              "_ref": "image-08894cdcf57065e0cfa89b5e39034f11b296bcec-5457x8188-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/90f4781dcf44b791a93edb22e93049ec708f3981-8192x5464.jpg",
+              "_ref": "image-90f4781dcf44b791a93edb22e93049ec708f3981-8192x5464-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/8a38f9b549ed62b00eff6e1c7892659295bb7e35-8087x5394.jpg",
+              "_ref": "image-8a38f9b549ed62b00eff6e1c7892659295bb7e35-8087x5394-jpg",
+              "_type": "reference"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "caption": "Site Plan",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/2b3141f0d1e907b0c217aec998000b56fb4cb081-2048x1365.jpg",
+            "_ref": "image-2b3141f0d1e907b0c217aec998000b56fb4cb081-2048x1365-jpg"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "caption": "Ground Floor Plan",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/f81b534ae4969eb65c59ff3903ca2550d2c209c1-1763x1175.jpg",
+            "_ref": "image-f81b534ae4969eb65c59ff3903ca2550d2c209c1-1763x1175-jpg"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "caption": "Axonometric View",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/9937ea881ba7837b5df1dc0ba6ecd57d5fe3aa19-2048x1402.jpg",
+            "_ref": "image-9937ea881ba7837b5df1dc0ba6ecd57d5fe3aa19-2048x1402-jpg"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "caption": "Axonometric View",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/27884ab0ab9a208ac9ce36f3e0a5467244d0eeba-2048x1402.jpg",
+            "_ref": "image-27884ab0ab9a208ac9ce36f3e0a5467244d0eeba-2048x1402-jpg"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/1d0b25a6931e048733ebf0d63322a91ec93002d1-2560x1440.jpg",
+            "_ref": "image-1d0b25a6931e048733ebf0d63322a91ec93002d1-2560x1440-jpg"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "textBlock",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Site Visit"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        }
+      ],
+      "isHeadline": false
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/6983187f980fdb58ffd898f2f3fd7b72a6db60ea-1920x1080.png",
+            "_ref": "image-6983187f980fdb58ffd898f2f3fd7b72a6db60ea-1920x1080-png",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "cardsAcross",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Related Projects"
+            }
+          ],
+          "markDefs": [],
+          "style": "h3"
+        }
+      ],
+      "cards": [
+        {
+          "resolved": {
+            "_type": "portfolio",
+            "title": "Paradise Lake",
+            "slug": "/portfolio/paradise-lake"
+          },
+          "_ref": "QU3RHdxo2HOumu8Yeh99og",
+          "_type": "projectCard"
+        },
+        {
+          "resolved": {
+            "_type": "portfolio",
+            "title": "Evergreen Lane",
+            "slug": "/portfolio/evergreen-lane"
+          },
+          "_ref": "QU3RHdxo2HOumu8Yeh96bH",
+          "_type": "projectCard"
+        }
+      ],
+      "cta": {
+        "_type": "button",
+        "entry": {
+          "resolved": {
+            "_type": "portfolioIndex",
+            "title": null,
+            "slug": "/portfolio"
+          },
+          "_ref": "portfolioIndex",
+          "_type": "reference",
+          "_weak": true
+        },
+        "scrollLink": false,
+        "target": false,
+        "text": "All Projects",
+        "textLink": false
+      },
+      "number": "two"
+    }
+  ]
+}

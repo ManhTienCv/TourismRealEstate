@@ -1,0 +1,553 @@
+{
+  "id": "d2cb1552-d0b9-440f-b41c-47087b550efe",
+  "title": "Watersmeet",
+  "slug": "watersmeet",
+  "readableLocation": "Watersmeet, MI",
+  "image": "https://cdn.sanity.io/images/xi1ruvdt/production/1c4d3749b83003e864b521417a853588b6b413b6-1440x850.png",
+  "mobileImage": "https://cdn.sanity.io/images/xi1ruvdt/production/e5e7aad53ac44c11d2e18af2ab19b7c0150fb064-1080x1895.png",
+  "categories": [
+    {
+      "id": "3381386d-05ed-4ea0-98a6-c25c49da4af2",
+      "title": "4 Bed"
+    },
+    {
+      "id": "aaf5ba09-27aa-4205-8df9-4228441d176b",
+      "title": "2 Bath"
+    },
+    {
+      "id": "ee11aca6-a411-4456-9d23-4f04c9893408",
+      "title": "Hybrid Home"
+    },
+    {
+      "id": "f91ae3c3-a007-42f9-8841-ba28af9d85f5",
+      "title": "Big L"
+    },
+    {
+      "id": "bc4c1e10-aee4-42cb-a4cd-1aac04982768",
+      "title": "2,000-3,000 Sqft"
+    }
+  ],
+  "location": {
+    "lat": 46.2681751,
+    "lng": -89.1782874
+  },
+  "seo": {
+    "_type": "seo",
+    "noindex": false,
+    "title": "Watersmeet"
+  },
+  "pageModules": [
+    {
+      "_type": "textBlock",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Overview"
+            }
+          ],
+          "markDefs": [],
+          "style": "label"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "We designed Watersmeet to serve as a hybrid home for a client in Chicago, who plans to transition to the property full-time in the future. It’s on 26 quiet acres on Michigan’s Upper Peninsula, and the structure is set back just 75 feet from the edge of Clearwater Lake."
+            }
+          ],
+          "markDefs": [],
+          "style": "h5"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "The home is situated on a chain of lakes, providing endless canoeing and kayaking routes. It's secluded enough to feel like an isolated summer camp, but close enough to nearby towns to be convenient and livable year round"
+            }
+          ],
+          "markDefs": [],
+          "style": "h5"
+        },
+        {
+          "_type": "dataTable",
+          "rows": [
+            {
+              "_type": "row",
+              "label": "Bedrooms",
+              "text": "4"
+            },
+            {
+              "_type": "row",
+              "label": "Bathrooms",
+              "text": "2"
+            },
+            {
+              "_type": "row",
+              "label": "Size",
+              "text": "2,180 Sqft"
+            },
+            {
+              "_type": "row",
+              "label": "Usage",
+              "text": "Hybrid Home"
+            },
+            {
+              "_type": "row",
+              "label": "Lot Size",
+              "text": "26 Acres"
+            },
+            {
+              "_type": "row",
+              "label": "Land Type",
+              "text": "Lakefront"
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": ""
+            }
+          ],
+          "markDefs": [],
+          "style": "label"
+        }
+      ],
+      "isHeadline": false
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "We designed a massive wall of windows that opens the primary bedroom up to the outdoor space. This lets the interior flow visually into the nature outside, and the covered enclave just beyond the glass creates an opportunity to enjoy the fresh air regardless of the weather."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/e4f1e2c5453fcc10e4f75128f9d3eb5f39e44866-2259x2096.png",
+            "_ref": "image-e4f1e2c5453fcc10e4f75128f9d3eb5f39e44866-2259x2096-png",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "mediaSide": "left",
+      "multimedia": false
+    },
+    {
+      "_type": "imageSlider",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "text": "Floor Plans & Drawings"
+            }
+          ],
+          "style": "h4"
+        }
+      ],
+      "items": [
+        {
+          "_type": "item",
+          "caption": "Ground Floor Plan",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/6c677aebbd0cb14c054cadf8e34b99da96bfd6f3-2000x1294.png",
+              "_ref": "image-6c677aebbd0cb14c054cadf8e34b99da96bfd6f3-2000x1294-png",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Loft Floor Plan",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/a5e1bd6783b87a65971fad970345e74e9f9dbaa9-2000x1294.png",
+              "_ref": "image-a5e1bd6783b87a65971fad970345e74e9f9dbaa9-2000x1294-png",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/e9f92681e961abd9deb0ff6584b677bff54b3397-2304x1536.jpg",
+              "_ref": "image-e9f92681e961abd9deb0ff6584b677bff54b3397-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/08eb9f7695f715e97e2a2acca434f77ae069ddec-2304x1536.jpg",
+              "_ref": "image-08eb9f7695f715e97e2a2acca434f77ae069ddec-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/76208b1b647cb221cb333f041359140cebf39da1-2304x1536.jpg",
+              "_ref": "image-76208b1b647cb221cb333f041359140cebf39da1-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/62559c5682cf3b45b6ab6abace60cc9d6efd1511-2304x1536.jpg",
+              "_ref": "image-62559c5682cf3b45b6ab6abace60cc9d6efd1511-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Elevation Drawing",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/a67b69921343bb74432264548688656c18b1ee73-2304x1536.png",
+              "_ref": "image-a67b69921343bb74432264548688656c18b1ee73-2304x1536-png",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Elevation Drawing",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/9f14a552b6393953977b80811391ed77b6a2970e-2304x1536.jpg",
+              "_ref": "image-9f14a552b6393953977b80811391ed77b6a2970e-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Locally-sourced building materials on the exterior make the entire structure feel aligned with the surrounding area, as if it were grown from the land rather than being placed on it. Large picture windows and glass doors around the property let natural light into every living space."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/bbb9c592d809a530c015bce8e722732db736f590-2259x2096.png",
+            "_ref": "image-bbb9c592d809a530c015bce8e722732db736f590-2259x2096-png",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "mediaSide": "right",
+      "multimedia": false
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/87e36f978cabe5b88d044ef8b460db112232508e-1440x850.png",
+            "_ref": "image-87e36f978cabe5b88d044ef8b460db112232508e-1440x850-png",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image",
+        "video": {
+          "_type": "file",
+          "asset": {
+            "url": "https://cdn.sanity.io/files/xi1ruvdt/production/ed06931d4d72a40701e5d978e704ebfb3e319461.png",
+            "_ref": "file-ed06931d4d72a40701e5d978e704ebfb3e319461-png",
+            "_type": "reference"
+          }
+        }
+      },
+      "parallax": false
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Interiors"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "We used a soft, natural, and unobtrusive color palette inside to let the surrounding area take center stage. Windows and glass doors are positioned to capture tons of natural light regardless of the season or time of day. White oak mill work sourced from the area creates an elegant appearance but also helps keep the space feeling natural.\n"
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/e455ac6897680d16d035272e20aa018764f7cf88-1254x1254.png",
+            "_ref": "image-e455ac6897680d16d035272e20aa018764f7cf88-1254x1254-png",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "mediaSide": "right",
+      "multimedia": false
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/d03dc37b4c6018c19a0d2fe3715afc06e6235549-1440x850.png",
+            "_ref": "image-d03dc37b4c6018c19a0d2fe3715afc06e6235549-1440x850-png",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image",
+        "video": {
+          "_type": "file",
+          "asset": {
+            "url": "https://cdn.sanity.io/files/xi1ruvdt/production/ed06931d4d72a40701e5d978e704ebfb3e319461.png",
+            "_ref": "file-ed06931d4d72a40701e5d978e704ebfb3e319461-png",
+            "_type": "reference"
+          }
+        }
+      },
+      "parallax": false
+    },
+    {
+      "_type": "textBlock",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "text": "Site Photos"
+            }
+          ],
+          "style": "h3"
+        }
+      ],
+      "isHeadline": true
+    },
+    {
+      "_type": "imageGrid",
+      "items": [
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/d4ac566b4cdf2c0d82c1a62c8ee44ae942cef862-480x640.jpg",
+              "_ref": "image-d4ac566b4cdf2c0d82c1a62c8ee44ae942cef862-480x640-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/5fca3a0fdc99d0cd2f7d565fc337c7ddf32f44bc-640x480.jpg",
+              "_ref": "image-5fca3a0fdc99d0cd2f7d565fc337c7ddf32f44bc-640x480-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/3956926bea4063a1a4bbc4ddaaaa840b8fab7001-1670x1096.jpg",
+              "_ref": "image-3956926bea4063a1a4bbc4ddaaaa840b8fab7001-1670x1096-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/b7543d9b2ec6052cacf6115aaa08e56997f7d769-1670x1096.jpg",
+              "_ref": "image-b7543d9b2ec6052cacf6115aaa08e56997f7d769-1670x1096-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/a12878017f2346c9d42110bbad5603012dc3d767-1670x1096.jpg",
+              "_ref": "image-a12878017f2346c9d42110bbad5603012dc3d767-1670x1096-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/bc27f0823a97bbb317eb1855ad0b3923e1fde6ca-1670x1096.jpg",
+              "_ref": "image-bc27f0823a97bbb317eb1855ad0b3923e1fde6ca-1670x1096-jpg",
+              "_type": "reference"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "_type": "stats",
+      "label": "By The Numbers",
+      "layout": "inline",
+      "stats": [
+        {
+          "_type": "stat",
+          "headline": "1,500",
+          "text": "Feet of lake frontage"
+        },
+        {
+          "_type": "stat",
+          "headline": "01",
+          "text": "Large wall of floor-to-ceiling windows"
+        }
+      ]
+    },
+    {
+      "_type": "cardsAcross",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "text": "Related Projects"
+            }
+          ],
+          "style": "h3"
+        }
+      ],
+      "cards": [
+        {
+          "resolved": {
+            "_type": "portfolio",
+            "title": "Roundtop Road",
+            "slug": "/portfolio/roundtop-road"
+          },
+          "_ref": "XuTXUZhMCnonpANBvCtrJh",
+          "_type": "projectCard"
+        },
+        {
+          "resolved": {
+            "_type": "portfolio",
+            "title": "Churchtown Road",
+            "slug": "/portfolio/churchtown-road"
+          },
+          "_ref": "Td302IfrfX8l8NAesLuwIn",
+          "_type": "projectCard"
+        }
+      ],
+      "cta": {
+        "_type": "button",
+        "entry": {
+          "resolved": {
+            "_type": "portfolioIndex",
+            "title": null,
+            "slug": "/portfolio"
+          },
+          "_ref": "portfolioIndex",
+          "_type": "reference",
+          "_weak": true
+        },
+        "scrollLink": false,
+        "target": false,
+        "text": "All Projects",
+        "textLink": false
+      },
+      "number": "two"
+    }
+  ]
+}

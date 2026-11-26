@@ -1,0 +1,545 @@
+{
+  "id": "d9988a06-b6df-416c-b1e6-5ef524f293ff",
+  "title": "Vagabonds Home Base",
+  "slug": "vagabonds-home-base",
+  "readableLocation": "Andes, NY",
+  "image": "https://cdn.sanity.io/images/xi1ruvdt/production/b0723580a8ae0fa259e844d24a3f3ed935783119-1440x850.png",
+  "mobileImage": "https://cdn.sanity.io/images/xi1ruvdt/production/c7301836905056a2d5bdc6da6e5d1b184c041dd2-1080x1895.png",
+  "categories": [
+    {
+      "id": "4de89742-b9ca-4bba-ace3-a8583edb8125",
+      "title": "3 Bed"
+    },
+    {
+      "id": "aaf5ba09-27aa-4205-8df9-4228441d176b",
+      "title": "2 Bath"
+    },
+    {
+      "id": "902012a3-1db6-4a55-b153-366229e92025",
+      "title": "Medium Bar"
+    },
+    {
+      "id": "07a4e30f-7e47-4c1c-8c19-f1e0b08c53d3",
+      "title": "Forever Home"
+    },
+    {
+      "id": "2b2a4cb2-d286-4064-a278-b8b4db9c919f",
+      "title": "1,500-2,000 Sqft"
+    }
+  ],
+  "location": {
+    "lat": 42.188935,
+    "lng": -74.7858037
+  },
+  "seo": {
+    "_type": "seo",
+    "noindex": false,
+    "title": "Vagabonds Home Base"
+  },
+  "pageModules": [
+    {
+      "_type": "textBlock",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Overview"
+            }
+          ],
+          "markDefs": [],
+          "style": "label"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "We built Vagabonds Home Base for a work-from-anywhere couple that spends a good portion of the year outside the U.S. It serves as a primary home for them when they’re in the country, and we designed everything so that it could bring in rental income when they’re traveling."
+            }
+          ],
+          "markDefs": [],
+          "style": "h5"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "The exterior design of the home echoes the surrounding meadow-like landscape, with deep green siding and natural wood finishes. It’s a modern and more natural take on a traditional eyebrow colonial home style that was popular in the 17th and 18th centuries."
+            }
+          ],
+          "markDefs": [],
+          "style": "h5"
+        },
+        {
+          "_type": "dataTable",
+          "rows": [
+            {
+              "_type": "row",
+              "label": "Bedrooms",
+              "text": "3"
+            },
+            {
+              "_type": "row",
+              "label": "Bathrooms",
+              "text": "2"
+            },
+            {
+              "_type": "row",
+              "label": "Size",
+              "text": "1550 Sqft"
+            },
+            {
+              "_type": "row",
+              "label": "Lot Size",
+              "text": "5.6 Acres"
+            },
+            {
+              "_type": "row",
+              "label": "Land Type",
+              "text": "Meadow"
+            }
+          ]
+        }
+      ],
+      "isHeadline": false
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "caption": "Site Plan",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/a4d8a1d3feddd9cb6f31981818ec9a01037e01cb-2610x1740.jpg",
+            "_ref": "image-a4d8a1d3feddd9cb6f31981818ec9a01037e01cb-2610x1740-jpg",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "parallax": false
+    },
+    {
+      "_type": "accordion",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "text": "Key Features"
+            }
+          ],
+          "style": "h3"
+        }
+      ],
+      "mainMedia": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/a1ae41eed3bc13c7eb70eab4999d713f0a03ecb6-2878x1940.png",
+            "_ref": "image-a1ae41eed3bc13c7eb70eab4999d713f0a03ecb6-2878x1940-png",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "multiMedia": true,
+      "rows": [
+        {
+          "_type": "row",
+          "blockText": [
+            {
+              "_type": "block",
+              "children": [
+                {
+                  "_type": "span",
+                  "marks": [],
+                  "text": "While the exterior calls back to centuries-old farmhouse design, the interiors are modeled after more-recent 1970s decor. The space is full of mustard yellows, burnt siennas, and hunter greens that give it a unique flair, coupled with earthen materials to pay homage to the stunning views outside."
+                }
+              ],
+              "markDefs": [],
+              "style": "normal"
+            },
+            {
+              "_type": "block",
+              "children": [
+                {
+                  "_type": "span",
+                  "marks": [],
+                  "text": ""
+                }
+              ],
+              "markDefs": [],
+              "style": "label"
+            }
+          ],
+          "headline": "Interior Design",
+          "rowMedia": {
+            "_type": "media",
+            "image": {
+              "_type": "image",
+              "asset": {
+                "url": "https://cdn.sanity.io/images/xi1ruvdt/production/34f9ce50b138a3a068ddd0c283b05b7a6b097e03-1670x1096.jpg",
+                "_ref": "image-34f9ce50b138a3a068ddd0c283b05b7a6b097e03-1670x1096-jpg",
+                "_type": "reference"
+              }
+            },
+            "mediaType": "image"
+          }
+        },
+        {
+          "_type": "row",
+          "blockText": [
+            {
+              "_type": "block",
+              "children": [
+                {
+                  "_type": "span",
+                  "marks": [],
+                  "text": "True to retro interior design, we built a bump-out to house a sunken living room, a home feature that dominated in the ‘50s, ‘60s, and ‘70s. This creates a cozy shared area that’s perfect for reconnecting after travel."
+                }
+              ],
+              "markDefs": [],
+              "style": "normal"
+            }
+          ],
+          "headline": "Sunken Living Room",
+          "rowMedia": {
+            "_type": "media",
+            "image": {
+              "_type": "image",
+              "asset": {
+                "url": "https://cdn.sanity.io/images/xi1ruvdt/production/e1efd9b72446c3b35f5ac9254a5320fbf517a87c-1670x1096.jpg",
+                "_ref": "image-e1efd9b72446c3b35f5ac9254a5320fbf517a87c-1670x1096-jpg",
+                "_type": "reference"
+              }
+            },
+            "mediaType": "image"
+          }
+        },
+        {
+          "_type": "row",
+          "blockText": [
+            {
+              "_type": "block",
+              "children": [
+                {
+                  "_type": "span",
+                  "marks": [],
+                  "text": "We added a dormer window on the second floor, not only to give the property that classic eyebrow Colonial look but also to fill the loft area with natural light. The added head height on the slope also makes the loft feel bigger and more usable."
+                }
+              ],
+              "markDefs": [],
+              "style": "normal"
+            }
+          ],
+          "headline": "Dormer Window In The Loft",
+          "rowMedia": {
+            "_type": "media",
+            "image": {
+              "_type": "image",
+              "asset": {
+                "url": "https://cdn.sanity.io/images/xi1ruvdt/production/a036e6c45c43b7b16c591770ef2f95ed3db4a98f-1670x1096.jpg",
+                "_ref": "image-a036e6c45c43b7b16c591770ef2f95ed3db4a98f-1670x1096-jpg",
+                "_type": "reference"
+              }
+            },
+            "mediaType": "image"
+          }
+        }
+      ],
+      "wMedia": true
+    },
+    {
+      "_type": "imageSlider",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "text": "Floor Plans & Drawings"
+            }
+          ],
+          "style": "h4"
+        }
+      ],
+      "items": [
+        {
+          "_type": "item",
+          "caption": "Ground Floor Plan",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/eaf5e39301a202ca548f8f6e9481b6675f9e9400-2304x1536.jpg",
+              "_ref": "image-eaf5e39301a202ca548f8f6e9481b6675f9e9400-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Loft Floor Plan",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/fdb2de107a9af3098745a604611f9c379c3c8393-2304x1536.jpg",
+              "_ref": "image-fdb2de107a9af3098745a604611f9c379c3c8393-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/83f3591a04ad61fd87fcbfccea57ae34ad5bcb4d-2304x1536.jpg",
+              "_ref": "image-83f3591a04ad61fd87fcbfccea57ae34ad5bcb4d-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Interior Elevation ",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/7f0695fdbf250c89c663eb73adaa55d5a42f41f4-2304x1536.jpg",
+              "_ref": "image-7f0695fdbf250c89c663eb73adaa55d5a42f41f4-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Interiors"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "We used a fun, bold color palette and picked some funky materials for the interiors, all to call back to the 1970s theme the owners wanted. To keep the choices from feeling disjointed, we introduced 4x4 tiling in multiple areas to create a cohesive feel and stay true to the retro look."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "The plywood panels in the living room are a modern take on old-school wood paneling, and they help create a standalone rec room that feels both private and connected to the rest of the home."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/2f825d7bf24ab88e90e77615d3711f88aa1ebc26-1254x1254.png",
+            "_ref": "image-2f825d7bf24ab88e90e77615d3711f88aa1ebc26-1254x1254-png",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "mediaSide": "right",
+      "multimedia": false
+    },
+    {
+      "_type": "imageGrid",
+      "items": [
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/d91f1bf9d581b146106d80aa59bcf7c9d3be33c6-1670x1096.jpg",
+              "_ref": "image-d91f1bf9d581b146106d80aa59bcf7c9d3be33c6-1670x1096-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/b0309f054ff565e9cf9b1e93a658ba88541441b2-1670x1096.jpg",
+              "_ref": "image-b0309f054ff565e9cf9b1e93a658ba88541441b2-1670x1096-jpg",
+              "_type": "reference"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/a9b5a35afb76eaee28dade2a9d51de3e543be275-1344x768.png",
+            "_ref": "image-a9b5a35afb76eaee28dade2a9d51de3e543be275-1344x768-png",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "parallax": false
+    },
+    {
+      "_type": "imageGrid",
+      "items": [
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/27922deb6e24eeb1e0bf605e8007f78c7eada818-5712x4284.jpg",
+              "_ref": "image-27922deb6e24eeb1e0bf605e8007f78c7eada818-5712x4284-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/27c75acc41df00e51b36db995720161e3c52a7c4-1209x675.png",
+              "_ref": "image-27c75acc41df00e51b36db995720161e3c52a7c4-1209x675-png",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/fb910acf66e47e83f57125932745a1dd71339d75-963x721.png",
+              "_ref": "image-fb910acf66e47e83f57125932745a1dd71339d75-963x721-png",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/8f41728d54338c9021ae4881210868a4a47df991-964x717.png",
+              "_ref": "image-8f41728d54338c9021ae4881210868a4a47df991-964x717-png",
+              "_type": "reference"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "_type": "stats",
+      "label": "By The Numbers",
+      "layout": "inline",
+      "stats": [
+        {
+          "_type": "stat",
+          "headline": "02",
+          "text": "Feet below grade for the sunken living room"
+        },
+        {
+          "_type": "stat",
+          "headline": "04",
+          "text": "Inches per side of the tile we used to tie the home together"
+        }
+      ]
+    },
+    {
+      "_type": "cardsAcross",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "text": "Related Projects"
+            }
+          ],
+          "style": "h3"
+        }
+      ],
+      "cards": [
+        {
+          "resolved": {
+            "_type": "portfolio",
+            "title": "Devil Track Lake",
+            "slug": "/portfolio/devil-track-lake"
+          },
+          "_ref": "54f0f88f-9c4f-49c0-ba2d-7bc67fabe281",
+          "_type": "projectCard"
+        },
+        {
+          "resolved": {
+            "_type": "portfolio",
+            "title": "Seaward Reach",
+            "slug": "/portfolio/seaward-reach"
+          },
+          "_ref": "6cb6c714-3504-4892-a8c0-90b5b787e5eb",
+          "_type": "projectCard"
+        }
+      ],
+      "cta": {
+        "_type": "button",
+        "entry": {
+          "resolved": {
+            "_type": "portfolioIndex",
+            "title": null,
+            "slug": "/portfolio"
+          },
+          "_ref": "portfolioIndex",
+          "_type": "reference",
+          "_weak": true
+        },
+        "scrollLink": false,
+        "target": false,
+        "text": "All Projects",
+        "textLink": false
+      },
+      "number": "two"
+    }
+  ]
+}

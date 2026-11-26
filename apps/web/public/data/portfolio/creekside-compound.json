@@ -1,0 +1,230 @@
+{
+  "id": "XuTXUZhMCnonpANBvCtuTx",
+  "title": "Creekside Compound",
+  "slug": "creekside-compound",
+  "readableLocation": "Earlton, NY",
+  "image": "https://cdn.sanity.io/images/xi1ruvdt/production/212b49dc352468037ad6e960041b3be578005dcc-1440x810.jpg",
+  "mobileImage": "https://cdn.sanity.io/images/xi1ruvdt/production/e8a6129bd406ce836040a59a6441300975295265-1080x1920.png",
+  "categories": [
+    {
+      "id": "902012a3-1db6-4a55-b153-366229e92025",
+      "title": "Medium Bar"
+    },
+    {
+      "id": "c2388cd4-93e6-4cc4-bd0e-202020ad162d",
+      "title": "Big Bar"
+    },
+    {
+      "id": "a0455486-b1d9-4748-8a98-854025f0436c",
+      "title": "6+ Bed"
+    },
+    {
+      "id": "848a889d-89ce-47eb-9a03-aac336235db3",
+      "title": "4+ Bath"
+    },
+    {
+      "id": "5da61c56-3f1c-434d-89a1-8356bd8f90ba",
+      "title": "3,000+ Sqft"
+    },
+    {
+      "id": "b5cd187e-149d-4cc4-aa42-5d3bc195e7d5",
+      "title": "Multi-Generational Compound"
+    }
+  ],
+  "location": {
+    "lat": 42.337695,
+    "lng": -73.909239
+  },
+  "seo": {
+    "description": "A family compound in the Great Northern Catskills featuring a main house, custom-designed garage, two ADU units, and a pottery studio.",
+    "image": {
+      "_type": "image",
+      "asset": {
+        "url": "https://cdn.sanity.io/images/xi1ruvdt/production/212b49dc352468037ad6e960041b3be578005dcc-1440x810.jpg",
+        "_ref": "image-212b49dc352468037ad6e960041b3be578005dcc-1440x810-jpg"
+      }
+    },
+    "title": "Creekside Compound"
+  },
+  "pageModules": [
+    {
+      "_type": "textBlock",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Overview"
+            }
+          ],
+          "markDefs": [],
+          "style": "label"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "This family compound in the Great Northern Catskills includes a main house based on our Big L Standard, a custom-designed garage with an in-law suite,  two ADU units and a pottery studio. "
+            }
+          ],
+          "markDefs": [],
+          "style": "h5"
+        },
+        {
+          "_type": "dataTable",
+          "rows": [
+            {
+              "_type": "row",
+              "label": "Size",
+              "text": "1800 sqft"
+            },
+            {
+              "_type": "row",
+              "label": "Lot Size",
+              "text": "22 Acres"
+            },
+            {
+              "_type": "row",
+              "label": "Environment",
+              "text": "Forest"
+            },
+            {
+              "_type": "row",
+              "label": "Status",
+              "text": "Completed"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "_type": "imageSlider",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Site & Floor Plans"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        }
+      ],
+      "items": [
+        {
+          "_type": "item",
+          "caption": "Site Plan",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/61515ae4c6335c7d50d85e54e47bd89f57cc5246-2610x1740.jpg",
+              "_ref": "image-61515ae4c6335c7d50d85e54e47bd89f57cc5246-2610x1740-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Floor Plan",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/69c54b5eca67cf471fcdf868e4ba689f7de824f8-3000x1944.png",
+              "_ref": "image-69c54b5eca67cf471fcdf868e4ba689f7de824f8-3000x1944-png",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Axonometric Views",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/218bc24ea968f7f7dd849088afa8ef8d4bd0d673-2304x1536.jpg",
+              "_ref": "image-218bc24ea968f7f7dd849088afa8ef8d4bd0d673-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "caption": "[Creekside Compound] Exterior Elevation",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/0bfecdb36d8a53b7cc47788427b700348ba3157d-1152x768.png",
+            "_ref": "image-0bfecdb36d8a53b7cc47788427b700348ba3157d-1152x768-png"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "cardsAcross",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Related Projects"
+            }
+          ],
+          "markDefs": [],
+          "style": "h3"
+        }
+      ],
+      "cards": [
+        {
+          "resolved": {
+            "_type": "portfolio",
+            "title": "Quarry House",
+            "slug": "/portfolio/quarry-house"
+          },
+          "_ref": "QU3RHdxo2HOumu8Yeh9oYS",
+          "_type": "projectCard"
+        },
+        {
+          "resolved": {
+            "_type": "portfolio",
+            "title": "Long Meadow House",
+            "slug": "/portfolio/long-meadow-house"
+          },
+          "_ref": "Td302IfrfX8l8NAesLupSL",
+          "_type": "projectCard"
+        }
+      ],
+      "cta": {
+        "_type": "button",
+        "entry": {
+          "resolved": {
+            "_type": "portfolioIndex",
+            "title": null,
+            "slug": "/portfolio"
+          },
+          "_ref": "portfolioIndex",
+          "_type": "reference",
+          "_weak": true
+        },
+        "scrollLink": false,
+        "target": false,
+        "text": "All Projects",
+        "textLink": false
+      },
+      "number": "two"
+    }
+  ]
+}

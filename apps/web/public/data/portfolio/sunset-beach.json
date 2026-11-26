@@ -1,0 +1,308 @@
+{
+  "id": "Td302IfrfX8l8NAesLuhFz",
+  "title": "Sunset Beach",
+  "slug": "sunset-beach",
+  "readableLocation": "Westport, WA",
+  "image": "https://cdn.sanity.io/images/xi1ruvdt/production/73464b52d04c9f3e6ced17bf60d03c8c3c4a4e49-2048x1152.jpg",
+  "mobileImage": "https://cdn.sanity.io/images/xi1ruvdt/production/d0f236bbe1303edf412dd260237b8c9f461073f5-1080x1920.png",
+  "categories": [
+    {
+      "id": "f18acdd5-c8de-4aef-93fa-1c8fe0058281",
+      "title": "Custom"
+    },
+    {
+      "id": "d2575890-203d-4d49-8b7a-b25ff076c212",
+      "title": "2 Bed"
+    },
+    {
+      "id": "aaf5ba09-27aa-4205-8df9-4228441d176b",
+      "title": "2 Bath"
+    },
+    {
+      "id": "2b2a4cb2-d286-4064-a278-b8b4db9c919f",
+      "title": "1,500-2,000 Sqft"
+    },
+    {
+      "id": "da65750e-5902-4353-af41-1b4660511a76",
+      "title": "Investment Property"
+    }
+  ],
+  "location": {
+    "lat": 46.89009,
+    "lng": -124.104
+  },
+  "seo": {
+    "image": {
+      "_type": "image",
+      "asset": {
+        "url": "https://cdn.sanity.io/images/xi1ruvdt/production/73464b52d04c9f3e6ced17bf60d03c8c3c4a4e49-2048x1152.jpg",
+        "_ref": "image-73464b52d04c9f3e6ced17bf60d03c8c3c4a4e49-2048x1152-jpg"
+      }
+    },
+    "title": "Sunset Beach"
+  },
+  "pageModules": [
+    {
+      "_type": "textBlock",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Perched above the grassy dunes of this isolated stretch of the Pacific Coast, our Sunset Beach project is designed for durability in face of harsh conditions and taking advantage of endless sunset views over the ocean.\n\nThe property will act as a high-end rental, offering an unmatched way to experience the raw Pacific coast landscape of central Washington."
+            }
+          ],
+          "markDefs": [],
+          "style": "h5"
+        },
+        {
+          "_type": "dataTable",
+          "rows": [
+            {
+              "_type": "row",
+              "label": "Bathrooms",
+              "text": "2"
+            },
+            {
+              "_type": "row",
+              "label": "size",
+              "text": "1800 sqft"
+            },
+            {
+              "_type": "row",
+              "label": "Usage",
+              "text": "Investment Property"
+            },
+            {
+              "_type": "row",
+              "label": "Lot Size",
+              "text": "0.5 Acres"
+            },
+            {
+              "_type": "row",
+              "label": "Environment",
+              "text": "Beachfront"
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": ""
+            }
+          ],
+          "markDefs": [],
+          "style": "label"
+        }
+      ]
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "caption": "Site Plan",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/6cec0edad577f2838cbf84417b7f54fcdf68e5c1-2048x1363.jpg",
+            "_ref": "image-6cec0edad577f2838cbf84417b7f54fcdf68e5c1-2048x1363-jpg"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "caption": "Ground Floor Plan",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/ed8873840ad2c3ec36bac770718c6c36c9357db5-2048x1360.jpg",
+            "_ref": "image-ed8873840ad2c3ec36bac770718c6c36c9357db5-2048x1360-jpg"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "caption": "Basement Floor Plan",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/53b212929195b79af446755b601822bfa0ae4ccb-2048x1360.jpg",
+            "_ref": "image-53b212929195b79af446755b601822bfa0ae4ccb-2048x1360-jpg"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "caption": "Loft Floor Plan",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/e3593fc0914e32f940ed36b5e903fcd52a1fe809-2048x1360.jpg",
+            "_ref": "image-e3593fc0914e32f940ed36b5e903fcd52a1fe809-2048x1360-jpg"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "caption": "Axonometric View",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/be6c4c7df0b9b45f36be22748a43a0a8ac5b18bf-2048x1006.jpg",
+            "_ref": "image-be6c4c7df0b9b45f36be22748a43a0a8ac5b18bf-2048x1006-jpg"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "caption": "Axonometric View",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/0f32856d0844ab994e2b3f13fbb465207c35aaa9-1928x962.jpg",
+            "_ref": "image-0f32856d0844ab994e2b3f13fbb465207c35aaa9-1928x962-jpg"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "caption": "Exploded Axonometric View",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/f95ce32e9f16a2e69def6c20330252ffe92a13f2-1639x2048.jpg",
+            "_ref": "image-f95ce32e9f16a2e69def6c20330252ffe92a13f2-1639x2048-jpg"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "caption": "Exploded Axonometric View",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/96b41fcedfeb3b7b0ddbae313aa2e387067523b2-1639x2048.jpg",
+            "_ref": "image-96b41fcedfeb3b7b0ddbae313aa2e387067523b2-1639x2048-jpg"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/d0cdeb3b23b0246d7eed190dbe99817a37d0ce6a-2048x1161.jpg",
+            "_ref": "image-d0cdeb3b23b0246d7eed190dbe99817a37d0ce6a-2048x1161-jpg"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/0e79389d0aa3f8adbdc0076b5542702660395167-1638x2048.jpg",
+            "_ref": "image-0e79389d0aa3f8adbdc0076b5542702660395167-1638x2048-jpg"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "cardsAcross",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Related Projects"
+            }
+          ],
+          "markDefs": [],
+          "style": "h3"
+        }
+      ],
+      "cards": [
+        {
+          "resolved": {
+            "_type": "portfolio",
+            "title": "Sea Ranch",
+            "slug": "/portfolio/sea-ranch"
+          },
+          "_ref": "QU3RHdxo2HOumu8Yeh9BiH",
+          "_type": "projectCard"
+        },
+        {
+          "resolved": {
+            "_type": "portfolio",
+            "title": "Oak Bluffs House",
+            "slug": "/portfolio/oak-bluffs-house"
+          },
+          "_ref": "Td302IfrfX8l8NAesLuO4X",
+          "_type": "projectCard"
+        }
+      ],
+      "cta": {
+        "_type": "button",
+        "entry": {
+          "resolved": {
+            "_type": "portfolioIndex",
+            "title": null,
+            "slug": "/portfolio"
+          },
+          "_ref": "portfolioIndex",
+          "_type": "reference",
+          "_weak": true
+        },
+        "scrollLink": false,
+        "target": false,
+        "text": "All Projects",
+        "textLink": false
+      },
+      "number": "two"
+    }
+  ]
+}

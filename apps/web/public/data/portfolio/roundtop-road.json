@@ -1,0 +1,366 @@
+{
+  "id": "XuTXUZhMCnonpANBvCtrJh",
+  "title": "Roundtop Road",
+  "slug": "roundtop-road",
+  "readableLocation": "Germantown, NY",
+  "image": "https://cdn.sanity.io/images/xi1ruvdt/production/fa08a6078d1194204890a38277629015496ef662-2048x1152.jpg",
+  "mobileImage": "https://cdn.sanity.io/images/xi1ruvdt/production/5018b04797e024eca58d4dc4c73052f888881c8d-1080x1920.png",
+  "categories": [
+    {
+      "id": "003594a7-2d2b-49cb-a4ce-9ad0a37b405b",
+      "title": "Small L"
+    },
+    {
+      "id": "4de89742-b9ca-4bba-ace3-a8583edb8125",
+      "title": "3 Bed"
+    },
+    {
+      "id": "64762308-71d6-4c3e-8888-bbb6ff59c469",
+      "title": "2.5 Bath"
+    },
+    {
+      "id": "2b2a4cb2-d286-4064-a278-b8b4db9c919f",
+      "title": "1,500-2,000 Sqft"
+    },
+    {
+      "id": "07a4e30f-7e47-4c1c-8c19-f1e0b08c53d3",
+      "title": "Forever Home"
+    }
+  ],
+  "location": {
+    "lat": 42.1194042,
+    "lng": -73.8955348
+  },
+  "seo": {
+    "image": {
+      "_type": "image",
+      "asset": {
+        "url": "https://cdn.sanity.io/images/xi1ruvdt/production/fa08a6078d1194204890a38277629015496ef662-2048x1152.jpg",
+        "_ref": "image-fa08a6078d1194204890a38277629015496ef662-2048x1152-jpg"
+      }
+    },
+    "title": "Roundtop Road"
+  },
+  "pageModules": [
+    {
+      "_type": "textBlock",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "In the Hudson Valley village of Germantown, we designed a primary home based on our Small-L Standard.\n\nThe build site will be built up with several feet of earthwork to open up views of the Catskills Mountains in the west, across the Hudson River."
+            }
+          ],
+          "markDefs": [],
+          "style": "h5"
+        },
+        {
+          "_type": "dataTable",
+          "rows": [
+            {
+              "_type": "row",
+              "label": "Bathrooms",
+              "text": "2.5"
+            },
+            {
+              "_type": "row",
+              "label": "size",
+              "text": "1771 sqft"
+            },
+            {
+              "_type": "row",
+              "label": "Usage",
+              "text": "Primary Home"
+            },
+            {
+              "_type": "row",
+              "label": "Lot Size",
+              "text": "6 Acres"
+            },
+            {
+              "_type": "row",
+              "label": "Environment",
+              "text": "Forest"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "caption": "Site Plan",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/2f396037dee9fbbcaf9fa71369765b7902c76079-1485x990.jpg",
+            "_ref": "image-2f396037dee9fbbcaf9fa71369765b7902c76079-1485x990-jpg"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "caption": "Ground Floor Plan",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/9f02a1cc8961740a3ccef41b36204c1edc9ace29-2048x1450.jpg",
+            "_ref": "image-9f02a1cc8961740a3ccef41b36204c1edc9ace29-2048x1450-jpg"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "caption": "Loft Floor Plan",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/f869664b309037639cae4b35b72968f8bbfcf7ec-2048x1450.jpg",
+            "_ref": "image-f869664b309037639cae4b35b72968f8bbfcf7ec-2048x1450-jpg"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "caption": "Axonometric View",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/02a99737f7ead85e793fe97cd8f59fc6f86a45ea-2048x1114.jpg",
+            "_ref": "image-02a99737f7ead85e793fe97cd8f59fc6f86a45ea-2048x1114-jpg"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "caption": "Axonometric View",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/eb6fb0e91181ab289d9315f63ef784f3acb03764-2048x975.jpg",
+            "_ref": "image-eb6fb0e91181ab289d9315f63ef784f3acb03764-2048x975-jpg"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "caption": "Exploded Axonometric View",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/09e60c7663766c629a863518bfa04ac0be4c4cd8-1718x1756.jpg",
+            "_ref": "image-09e60c7663766c629a863518bfa04ac0be4c4cd8-1718x1756-jpg"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "caption": "Exploded Axonometric View",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/3e72bf04378beb4e1b3fad807ecd48f2c1d544ea-1726x1641.jpg",
+            "_ref": "image-3e72bf04378beb4e1b3fad807ecd48f2c1d544ea-1726x1641-jpg"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "caption": "Elevation Drawing",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/a9da1166492d53df1e4d20911b032765613a2720-2048x777.jpg",
+            "_ref": "image-a9da1166492d53df1e4d20911b032765613a2720-2048x777-jpg"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "caption": "Elevation Drawing",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/fca494b4295e419bc2ef92ca6f8878589d499601-2048x777.jpg",
+            "_ref": "image-fca494b4295e419bc2ef92ca6f8878589d499601-2048x777-jpg"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/37084b12164807bfdfc83aad01fb54d9120b301a-2048x1152.jpg",
+            "_ref": "image-37084b12164807bfdfc83aad01fb54d9120b301a-2048x1152-jpg"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/2b30fa38830568601af09c57b73db217f9148b00-2048x1152.jpg",
+            "_ref": "image-2b30fa38830568601af09c57b73db217f9148b00-2048x1152-jpg"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "imageGrid",
+      "items": [
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/36aead2e1599da4c65461b71e5b6d5ba534fe1d5-4032x3024.jpg",
+              "_ref": "image-36aead2e1599da4c65461b71e5b6d5ba534fe1d5-4032x3024-jpg"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/96f87e1aa18801fb6079511dd03ecf6a0acb62fe-4032x3024.jpg",
+              "_ref": "image-96f87e1aa18801fb6079511dd03ecf6a0acb62fe-4032x3024-jpg"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/6a39e0b8ed0ff0ff8f22d315ccb1bac8f0d58ed0-4032x3024.jpg",
+              "_ref": "image-6a39e0b8ed0ff0ff8f22d315ccb1bac8f0d58ed0-4032x3024-jpg"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/99e50360336b0f59010fd515df234ef2a31efb5e-4032x3024.jpg",
+              "_ref": "image-99e50360336b0f59010fd515df234ef2a31efb5e-4032x3024-jpg"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/7a98941d7bab484f0e834940c58390aec5325b86-3024x4032.jpg",
+              "_ref": "image-7a98941d7bab484f0e834940c58390aec5325b86-3024x4032-jpg"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "_type": "cardsAcross",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Related Projects"
+            }
+          ],
+          "markDefs": [],
+          "style": "h3"
+        }
+      ],
+      "cards": [
+        {
+          "resolved": {
+            "_type": "portfolio",
+            "title": "Huckleberry Heights",
+            "slug": "/portfolio/huckleberry-heights"
+          },
+          "_ref": "Td302IfrfX8l8NAesLuqtB",
+          "_type": "projectCard"
+        },
+        {
+          "resolved": {
+            "_type": "portfolio",
+            "title": "Arrowhead Ridge",
+            "slug": "/portfolio/arrowhead-ridge"
+          },
+          "_ref": "Td302IfrfX8l8NAesLunO1",
+          "_type": "projectCard"
+        }
+      ],
+      "cta": {
+        "_type": "button",
+        "entry": {
+          "resolved": {
+            "_type": "portfolioIndex",
+            "title": null,
+            "slug": "/portfolio"
+          },
+          "_ref": "portfolioIndex",
+          "_type": "reference",
+          "_weak": true
+        },
+        "scrollLink": false,
+        "target": false,
+        "text": "All Projects",
+        "textLink": false
+      },
+      "number": "two"
+    }
+  ]
+}

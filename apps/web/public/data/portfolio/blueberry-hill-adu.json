@@ -1,0 +1,453 @@
+{
+  "id": "XuTXUZhMCnonpANBvCtFon",
+  "title": "Blueberry Hill ADU",
+  "slug": "blueberry-hill-adu",
+  "readableLocation": "Callicoon, NY",
+  "image": "https://cdn.sanity.io/images/xi1ruvdt/production/6015a1a13a97d8b2cf7e19d320b7fc3292d6e5b9-2160x1440.jpg",
+  "mobileImage": "https://cdn.sanity.io/images/xi1ruvdt/production/3195148e971265b62cb87c025616ce89fba994e7-1080x1920.png",
+  "categories": [
+    {
+      "id": "3ed52592-1a8e-4837-8860-4ce30cf794e9",
+      "title": "ADU"
+    },
+    {
+      "id": "a11335c4-7389-404a-9503-aa11209d4a8e",
+      "title": "Studio"
+    },
+    {
+      "id": "9ad9de0f-6963-4fb8-929e-5a4aabec97d0",
+      "title": "1 Bath"
+    },
+    {
+      "id": "41c68a93-5849-45ed-be0c-ccbffcf67997",
+      "title": "<500 Sqft"
+    },
+    {
+      "id": "bdbe0b53-e452-4350-9c8b-fb4c901321fe",
+      "title": "ADU"
+    }
+  ],
+  "location": {
+    "lat": 41.74699,
+    "lng": -74.9564
+  },
+  "seo": {
+    "description": "A completely off-grid ADU built as phase 1 on a multi-structure development.",
+    "image": {
+      "_type": "image",
+      "asset": {
+        "url": "https://cdn.sanity.io/images/xi1ruvdt/production/6015a1a13a97d8b2cf7e19d320b7fc3292d6e5b9-2160x1440.jpg",
+        "_ref": "image-6015a1a13a97d8b2cf7e19d320b7fc3292d6e5b9-2160x1440-jpg"
+      }
+    },
+    "title": "Blueberry Hill ADU"
+  },
+  "pageModules": [
+    {
+      "_type": "textBlock",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Overview"
+            }
+          ],
+          "markDefs": [],
+          "style": "label"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Built as phase 1 on a multi-structure development, this ADU based on our Little Cottage model is completely off-grid. It utilizes a solar array and battery bank to generate power, a water collection system and filtered cistern for water, and low-draw appliances and equipment throughout.\nPositioned in a remote section of this 17 acre lot, the tiny home is positioned over an active stream. The space features a sleeping loft, full kitchenette, outdoor shower, and custom-built millwork and space-specific furniture throughout."
+            }
+          ],
+          "markDefs": [],
+          "style": "h5"
+        },
+        {
+          "_type": "dataTable",
+          "rows": [
+            {
+              "_type": "row",
+              "label": "Size",
+              "text": "200 sqft"
+            },
+            {
+              "_type": "row",
+              "label": "Lot Size",
+              "text": "17 Acres"
+            },
+            {
+              "_type": "row",
+              "label": "Environment",
+              "text": "Forest"
+            },
+            {
+              "_type": "row",
+              "label": "Status",
+              "text": "Completed"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/b2d0b738edcb75defdde1ba8d7dd1732a080055b-2160x1440.jpg",
+            "_ref": "image-b2d0b738edcb75defdde1ba8d7dd1732a080055b-2160x1440-jpg"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/eac3ab68575c811bfc825faeb627244828b3e725-2160x1440.jpg",
+            "_ref": "image-eac3ab68575c811bfc825faeb627244828b3e725-2160x1440-jpg"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/a4da0c8bb8efef6b8fd4257853552251ab5e803f-2160x1440.jpg",
+            "_ref": "image-a4da0c8bb8efef6b8fd4257853552251ab5e803f-2160x1440-jpg"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "imageSlider",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Plans"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        }
+      ],
+      "items": [
+        {
+          "_type": "item",
+          "caption": "Ground Floorplan",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/a6889959718109aafd917e8d0697f9641d2d0db3-1440x981.png",
+              "_ref": "image-a6889959718109aafd917e8d0697f9641d2d0db3-1440x981-png",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Loft Floorplan",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/548e4a35dc3d8753e44882793fa01dd3e8956d37-1440x981.png",
+              "_ref": "image-548e4a35dc3d8753e44882793fa01dd3e8956d37-1440x981-png",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Axonometric",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/66e80fbaa282712699320a78cfe52b3d93f7249e-1440x1376.png",
+              "_ref": "image-66e80fbaa282712699320a78cfe52b3d93f7249e-1440x1376-png",
+              "_type": "reference"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "_type": "imageGrid",
+      "items": [
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/38a00606d403aa28338874a10fd89ea8e7fbe533-3200x2133.jpg",
+              "_ref": "image-38a00606d403aa28338874a10fd89ea8e7fbe533-3200x2133-jpg"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/86d3474d0e0be16524c33c3b51bf4d81edeae65d-2133x3200.jpg",
+              "_ref": "image-86d3474d0e0be16524c33c3b51bf4d81edeae65d-2133x3200-jpg"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/c1782a7c8b87ffd4319910993db93d54233b50bb-2133x3200.jpg",
+              "_ref": "image-c1782a7c8b87ffd4319910993db93d54233b50bb-2133x3200-jpg"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/765fe3628d59b17031d31dd036e31c3bfdfd63e6-2133x3200.jpg",
+              "_ref": "image-765fe3628d59b17031d31dd036e31c3bfdfd63e6-2133x3200-jpg"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/d30ff1cf11fc064136c90501cd6983faf488d561-2133x3200.jpg",
+              "_ref": "image-d30ff1cf11fc064136c90501cd6983faf488d561-2133x3200-jpg"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/9984528db50693c2db76c8cf5c71196d213c7695-2133x3200.jpg",
+              "_ref": "image-9984528db50693c2db76c8cf5c71196d213c7695-2133x3200-jpg"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/4fc0a7e74c637207cc33d8dd996769b2479225db-2133x3200.jpg",
+              "_ref": "image-4fc0a7e74c637207cc33d8dd996769b2479225db-2133x3200-jpg"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/bd910af3fef8375bc720f19e15dd8bdbfe738e41-2133x3200.jpg",
+              "_ref": "image-bd910af3fef8375bc720f19e15dd8bdbfe738e41-2133x3200-jpg"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "_type": "accordion",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Features"
+            }
+          ],
+          "markDefs": [],
+          "style": "h3"
+        }
+      ],
+      "mainMedia": {
+        "_type": "media",
+        "mediaType": "image"
+      },
+      "multiMedia": true,
+      "rows": [
+        {
+          "_type": "row",
+          "blockText": [
+            {
+              "_type": "block",
+              "children": [
+                {
+                  "_type": "span",
+                  "marks": [],
+                  "text": "All water used for bathing and washing is collection on-site, from rainwater and dew. The collected water drains into a 500 gallon cistern, where it is filtered and treated with UV. On on-demand electric heater warms bathing water before it is gravity fed down to the ADU, to be used in the kitchen sink, indoor shower, or outdoor shower."
+                }
+              ],
+              "markDefs": [],
+              "style": "normal"
+            }
+          ],
+          "headline": "Water Collection",
+          "rowMedia": {
+            "_type": "media",
+            "image": {
+              "_type": "image",
+              "asset": {
+                "url": "https://cdn.sanity.io/images/xi1ruvdt/production/91605aa7b5881aeb1830782018b14f71cf1c535a-2560x1706.jpg",
+                "_ref": "image-91605aa7b5881aeb1830782018b14f71cf1c535a-2560x1706-jpg",
+                "_type": "reference"
+              }
+            },
+            "mediaType": "image"
+          }
+        },
+        {
+          "_type": "row",
+          "blockText": [
+            {
+              "_type": "block",
+              "children": [
+                {
+                  "_type": "span",
+                  "marks": [],
+                  "text": "All electric used at the ADU is generated by a 6-panel solar array that's mounted to the powerbank's shed roof. The battery bank is stored in an insulated bay to allow for efficient charging, even in sub-zero temperatures. All lighting, water heating, compost toilet, and outlets are powered by this system."
+                }
+              ],
+              "markDefs": [],
+              "style": "normal"
+            }
+          ],
+          "headline": "Battery Bank",
+          "rowMedia": {
+            "_type": "media",
+            "image": {
+              "_type": "image",
+              "asset": {
+                "url": "https://cdn.sanity.io/images/xi1ruvdt/production/376944fe5b73b684f0e5e5e0ad79dbc5a5e2784a-3200x2133.jpg",
+                "_ref": "image-376944fe5b73b684f0e5e5e0ad79dbc5a5e2784a-3200x2133-jpg",
+                "_type": "reference"
+              }
+            },
+            "mediaType": "image"
+          }
+        },
+        {
+          "_type": "row",
+          "blockText": [
+            {
+              "_type": "block",
+              "children": [
+                {
+                  "_type": "span",
+                  "marks": [],
+                  "text": "The refined interior of this ADU bring together wide plank white oak flooring, handcrafted japanese and zellige tiles, oil-rubbed black hardware, and soapstone countertops."
+                }
+              ],
+              "markDefs": [],
+              "style": "normal"
+            }
+          ],
+          "headline": "Interiors",
+          "rowMedia": {
+            "_type": "media",
+            "image": {
+              "_type": "image",
+              "asset": {
+                "url": "https://cdn.sanity.io/images/xi1ruvdt/production/82db411349670a42d68abf903930e68b6cb58352-2160x1440.jpg",
+                "_ref": "image-82db411349670a42d68abf903930e68b6cb58352-2160x1440-jpg",
+                "_type": "reference"
+              }
+            },
+            "mediaType": "image"
+          }
+        }
+      ],
+      "wMedia": true
+    },
+    {
+      "_type": "cardsAcross",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Related Projects"
+            }
+          ],
+          "markDefs": [],
+          "style": "h3"
+        }
+      ],
+      "cards": [
+        {
+          "resolved": {
+            "_type": "portfolio",
+            "title": "Moose Aly Guest House",
+            "slug": "/portfolio/moose-aly-guest-house"
+          },
+          "_ref": "XuTXUZhMCnonpANBvCtMD5",
+          "_type": "projectCard"
+        },
+        {
+          "resolved": {
+            "_type": "portfolio",
+            "title": "Bloomer Lane",
+            "slug": "/portfolio/bloomer-lane"
+          },
+          "_ref": "XuTXUZhMCnonpANBvCtInj",
+          "_type": "projectCard"
+        }
+      ],
+      "cta": {
+        "_type": "button",
+        "entry": {
+          "resolved": {
+            "_type": "portfolioIndex",
+            "title": null,
+            "slug": "/portfolio"
+          },
+          "_ref": "portfolioIndex",
+          "_type": "reference",
+          "_weak": true
+        },
+        "scrollLink": false,
+        "target": false,
+        "text": "All Projects",
+        "textLink": false
+      },
+      "number": "two"
+    }
+  ]
+}

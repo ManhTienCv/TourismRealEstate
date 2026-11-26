@@ -1,0 +1,514 @@
+{
+  "id": "f3e5719d-4853-4166-9e68-220daf578746",
+  "title": "Landa Road",
+  "slug": "landa-road",
+  "readableLocation": "Fleischmanns, NY",
+  "image": "https://cdn.sanity.io/images/xi1ruvdt/production/31d958ffd9c9f3bff23bf1f4844b2841de3fac63-1440x850.png",
+  "mobileImage": "https://cdn.sanity.io/images/xi1ruvdt/production/abcbbf72795f726964293aedda62c76d3f9d539c-413x731.jpg",
+  "categories": [
+    {
+      "id": "9ad9de0f-6963-4fb8-929e-5a4aabec97d0",
+      "title": "1 Bath"
+    },
+    {
+      "id": "d2575890-203d-4d49-8b7a-b25ff076c212",
+      "title": "2 Bed"
+    },
+    {
+      "id": "41c68a93-5849-45ed-be0c-ccbffcf67997",
+      "title": "<500 Sqft"
+    },
+    {
+      "id": "bdbe0b53-e452-4350-9c8b-fb4c901321fe",
+      "title": "ADU"
+    }
+  ],
+  "location": {
+    "lat": 42.1563741,
+    "lng": -74.5241596
+  },
+  "seo": {
+    "_type": "seo",
+    "noindex": false,
+    "title": "Landa Road"
+  },
+  "pageModules": [
+    {
+      "_type": "textBlock",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Overview"
+            }
+          ],
+          "markDefs": [],
+          "style": "label"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Tucked away on a massive plot of land in the Catskills, Landa Road is an ADU we designed for a client who was looking to add a semi-private space to their existing property for when their children and grandchildren visit."
+            }
+          ],
+          "markDefs": [],
+          "style": "h5"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "At just 850 square feet, we had to be careful with how we utilized interior space to maximize value and make it livable for both short and extended stays. On the exterior, we matched the look of the main home to make the property feel cohesive, as if the ADU had been planned when the initial construction was underway."
+            }
+          ],
+          "markDefs": [],
+          "style": "h5"
+        },
+        {
+          "_type": "dataTable",
+          "rows": [
+            {
+              "_type": "row",
+              "label": "Bedrooms",
+              "text": "2"
+            },
+            {
+              "_type": "row",
+              "label": "Bathrooms",
+              "text": "1"
+            },
+            {
+              "_type": "row",
+              "label": "Size",
+              "text": "850 Sqft"
+            },
+            {
+              "_type": "row",
+              "label": "Usage",
+              "text": "ADU"
+            },
+            {
+              "_type": "row",
+              "label": "Lot Size",
+              "text": "120 Acres"
+            },
+            {
+              "_type": "row",
+              "label": "Land Type",
+              "text": "Forest "
+            }
+          ]
+        }
+      ],
+      "isHeadline": false
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "caption": "Site Plan",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/3c22396c467e2d4af6a14ce006e6eb400668454d-1305x870.jpg",
+            "_ref": "image-3c22396c467e2d4af6a14ce006e6eb400668454d-1305x870-jpg",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "parallax": false
+    },
+    {
+      "_type": "accordion",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "text": "Key Features"
+            }
+          ],
+          "style": "h3"
+        }
+      ],
+      "mainMedia": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/785c5666bce5b280b026a832ee86e82f418cfb52-2259x2096.png",
+            "_ref": "image-785c5666bce5b280b026a832ee86e82f418cfb52-2259x2096-png",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "multiMedia": false,
+      "rows": [
+        {
+          "_type": "row",
+          "blockText": [
+            {
+              "_type": "block",
+              "children": [
+                {
+                  "_type": "span",
+                  "marks": [],
+                  "text": "We designed a small screened-in porch on the side of the ADU, which makes the simple and understated design of the structure a bit more intriguing. There’s also plenty of nature on the 120-acre property, but this two-season room provides access to natural light and fresh air without the threat of rain or bugs."
+                }
+              ],
+              "markDefs": [],
+              "style": "normal"
+            },
+            {
+              "_type": "block",
+              "children": [
+                {
+                  "_type": "span",
+                  "marks": [],
+                  "text": ""
+                }
+              ],
+              "markDefs": [],
+              "style": "label"
+            }
+          ],
+          "headline": "Two-Season Room",
+          "rowMedia": {
+            "_type": "media",
+            "image": {
+              "_type": "image",
+              "asset": {
+                "url": "https://cdn.sanity.io/images/xi1ruvdt/production/785c5666bce5b280b026a832ee86e82f418cfb52-2259x2096.png",
+                "_ref": "image-785c5666bce5b280b026a832ee86e82f418cfb52-2259x2096-png",
+                "_type": "reference"
+              }
+            },
+            "mediaType": "image"
+          }
+        },
+        {
+          "_type": "row",
+          "blockText": [
+            {
+              "_type": "block",
+              "children": [
+                {
+                  "_type": "span",
+                  "marks": [],
+                  "text": "This whole project took place inside a very small frame, so we had to get creative with the layout. We designed a small bunk room for the grandkids when they come to visit, which makes the most efficient use of the space behind the main bedroom without sacrificing the privacy of any of the guests."
+                }
+              ],
+              "markDefs": [],
+              "style": "normal"
+            }
+          ],
+          "headline": "Bunk Room",
+          "rowMedia": {
+            "_type": "media",
+            "mediaType": "image"
+          }
+        },
+        {
+          "_type": "row",
+          "blockText": [
+            {
+              "_type": "block",
+              "children": [
+                {
+                  "_type": "span",
+                  "marks": [],
+                  "text": "The main structure on this property is a 150-year-old farmhouse, and failing to match that aesthetic would have made the property feel off. Instead, we fully embraced it with just a touch of modernity. The board-and-batten siding, the standing seam metal roof, and the understated and utilitarian design make the ADU feel like it’s meant to be a part of the existing property."
+                }
+              ],
+              "markDefs": [],
+              "style": "normal"
+            }
+          ],
+          "headline": "Farmhouse Styling",
+          "rowMedia": {
+            "_type": "media",
+            "mediaType": "image"
+          }
+        }
+      ],
+      "wMedia": true
+    },
+    {
+      "_type": "imageSlider",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "text": "Floor Plans & Drawings"
+            }
+          ],
+          "style": "h4"
+        }
+      ],
+      "items": [
+        {
+          "_type": "item",
+          "caption": "Ground Floor Plan",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/a0f606834b4d6a402516fcbb143219d64ebf83df-2304x1536.jpg",
+              "_ref": "image-a0f606834b4d6a402516fcbb143219d64ebf83df-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Loft Floor Plan",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/84443c4c47103a5539620ba19006f9d6167b5384-2304x1536.jpg",
+              "_ref": "image-84443c4c47103a5539620ba19006f9d6167b5384-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/4c86df8326838be8b0e95a3f103b8792f9415c22-2304x1536.jpg",
+              "_ref": "image-4c86df8326838be8b0e95a3f103b8792f9415c22-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/d05ed6e6be2de193d22ba845b118ec7a407a4a42-2304x1536.jpg",
+              "_ref": "image-d05ed6e6be2de193d22ba845b118ec7a407a4a42-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Exploded Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/25a73c60a3cff2af68ed516d00b93c98158ebc0c-2304x1536.jpg",
+              "_ref": "image-25a73c60a3cff2af68ed516d00b93c98158ebc0c-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Exploded Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/364cf64cf041db2955844ffa1dae0a8cd256e309-2304x1536.jpg",
+              "_ref": "image-364cf64cf041db2955844ffa1dae0a8cd256e309-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/3fa996961300f761bceedeb4ee5a130849cef95d-1305x870.jpg",
+            "_ref": "image-3fa996961300f761bceedeb4ee5a130849cef95d-1305x870-jpg",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "parallax": true
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Interiors"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "The interiors of Landa Road are largely based on our standard designs: light and airy kitchens with richer, darker spaces in the bedrooms and bathrooms, all with natural materials that feel at home on a farmhouse property. Our clients went with most of our recommendations to streamline the decision-making process and move toward a finished ADU they could start putting to good use."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/edb7c8023d2fd4e3f9b51dcb3d3de1f97e858631-1254x1254.png",
+            "_ref": "image-edb7c8023d2fd4e3f9b51dcb3d3de1f97e858631-1254x1254-png",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "mediaSide": "right",
+      "multimedia": false
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/9a5d2c641ee5814e9062cb1bd130e187f8b0e260-1305x870.jpg",
+            "_ref": "image-9a5d2c641ee5814e9062cb1bd130e187f8b0e260-1305x870-jpg",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "parallax": true
+    },
+    {
+      "_type": "textBlock",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "text": "Site Photos"
+            }
+          ],
+          "style": "h3"
+        }
+      ],
+      "isHeadline": true
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/1c16129e606f03fb3440c8d25e5e505bf4465af1-8192x4320.jpg",
+            "_ref": "image-1c16129e606f03fb3440c8d25e5e505bf4465af1-8192x4320-jpg",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "parallax": false
+    },
+    {
+      "_type": "stats",
+      "label": "By The Numbers",
+      "layout": "inline",
+      "stats": [
+        {
+          "_type": "stat",
+          "headline": "06",
+          "text": "Comfortable sleeping capacity"
+        },
+        {
+          "_type": "stat",
+          "headline": "03",
+          "text": "Generations that can enjoy the property together"
+        }
+      ]
+    },
+    {
+      "_type": "cardsAcross",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "text": "Related Projects"
+            }
+          ],
+          "style": "h3"
+        }
+      ],
+      "cards": [
+        {
+          "resolved": {
+            "_type": "portfolio",
+            "title": "Roundtop Road",
+            "slug": "/portfolio/roundtop-road"
+          },
+          "_ref": "XuTXUZhMCnonpANBvCtrJh",
+          "_type": "projectCard"
+        },
+        {
+          "resolved": {
+            "_type": "portfolio",
+            "title": "Churchtown Road",
+            "slug": "/portfolio/churchtown-road"
+          },
+          "_ref": "Td302IfrfX8l8NAesLuwIn",
+          "_type": "projectCard"
+        }
+      ],
+      "cta": {
+        "_type": "button",
+        "entry": {
+          "resolved": {
+            "_type": "portfolioIndex",
+            "title": null,
+            "slug": "/portfolio"
+          },
+          "_ref": "portfolioIndex",
+          "_type": "reference",
+          "_weak": true
+        },
+        "scrollLink": false,
+        "target": false,
+        "text": "All Projects",
+        "textLink": false
+      },
+      "number": "two"
+    }
+  ]
+}

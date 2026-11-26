@@ -1,0 +1,4344 @@
+{
+  "introText": "Selected projects that met our clients lot conditions, lifestyle and budget.",
+  "filterGroups": [
+    {
+      "key": "housingSolution",
+      "title": "Housing Solution",
+      "options": [
+        {
+          "id": "bdbe0b53-e452-4350-9c8b-fb4c901321fe",
+          "label": "ADU"
+        },
+        {
+          "id": "7e80fb78-0d01-44a3-a6ef-dd1d476c3174",
+          "label": "Starter Home"
+        },
+        {
+          "id": "07a4e30f-7e47-4c1c-8c19-f1e0b08c53d3",
+          "label": "Forever Home"
+        },
+        {
+          "id": "91e6a2be-56da-4d78-b1a3-8dfc42db4ec3",
+          "label": "Second Home"
+        },
+        {
+          "id": "ee11aca6-a411-4456-9d23-4f04c9893408",
+          "label": "Hybrid Home"
+        },
+        {
+          "id": "da65750e-5902-4353-af41-1b4660511a76",
+          "label": "Investment Property"
+        },
+        {
+          "id": "24fae7fa-6717-4943-83b1-f76259b7fd14",
+          "label": "Micro Hospitality"
+        },
+        {
+          "id": "b5cd187e-149d-4cc4-aa42-5d3bc195e7d5",
+          "label": "Multi-Generational Compound"
+        }
+      ]
+    },
+    {
+      "key": "bedrooms",
+      "title": "Bedrooms",
+      "options": [
+        {
+          "id": "a11335c4-7389-404a-9503-aa11209d4a8e",
+          "label": "Studio"
+        },
+        {
+          "id": "4b2697b1-f12f-451e-807a-b72882b634c9",
+          "label": "1 Bed"
+        },
+        {
+          "id": "d2575890-203d-4d49-8b7a-b25ff076c212",
+          "label": "2 Bed"
+        },
+        {
+          "id": "4de89742-b9ca-4bba-ace3-a8583edb8125",
+          "label": "3 Bed"
+        },
+        {
+          "id": "3381386d-05ed-4ea0-98a6-c25c49da4af2",
+          "label": "4 Bed"
+        },
+        {
+          "id": "1833241e-2f57-4778-be6c-16548ed1bb34",
+          "label": "5 Bed"
+        },
+        {
+          "id": "a0455486-b1d9-4748-8a98-854025f0436c",
+          "label": "6+ Bed"
+        }
+      ]
+    },
+    {
+      "key": "bathrooms",
+      "title": "Bathrooms",
+      "options": [
+        {
+          "id": "9ad9de0f-6963-4fb8-929e-5a4aabec97d0",
+          "label": "1 Bath"
+        },
+        {
+          "id": "aaf5ba09-27aa-4205-8df9-4228441d176b",
+          "label": "2 Bath"
+        },
+        {
+          "id": "64762308-71d6-4c3e-8888-bbb6ff59c469",
+          "label": "2.5 Bath"
+        },
+        {
+          "id": "4116dfb0-6ada-44fb-904c-10761dba7c43",
+          "label": "3 Bath"
+        },
+        {
+          "id": "4fd17562-b8f1-45b7-bda9-41b44a4efa02",
+          "label": "3.5 Bath"
+        },
+        {
+          "id": "6560ded0-8a5b-432d-a16c-09ab93a6efed",
+          "label": "4 Bath"
+        },
+        {
+          "id": "848a889d-89ce-47eb-9a03-aac336235db3",
+          "label": "4+ Bath"
+        }
+      ]
+    },
+    {
+      "key": "standards",
+      "title": "Standards",
+      "options": [
+        {
+          "id": "f18acdd5-c8de-4aef-93fa-1c8fe0058281",
+          "label": "Custom"
+        },
+        {
+          "id": "3ed52592-1a8e-4837-8860-4ce30cf794e9",
+          "label": "ADU"
+        },
+        {
+          "id": "abd6fe98-e64e-4d4c-a89c-8da4db454842",
+          "label": "Dogtrot"
+        },
+        {
+          "id": "91f68832-4281-4cd0-ae29-87f524ede2f9",
+          "label": "Small Bar"
+        },
+        {
+          "id": "902012a3-1db6-4a55-b153-366229e92025",
+          "label": "Medium Bar"
+        },
+        {
+          "id": "c2388cd4-93e6-4cc4-bd0e-202020ad162d",
+          "label": "Big Bar"
+        },
+        {
+          "id": "2b2cce19-5cd4-4df1-9043-e0009ceb838b",
+          "label": "Village"
+        },
+        {
+          "id": "003594a7-2d2b-49cb-a4ce-9ad0a37b405b",
+          "label": "Small L"
+        },
+        {
+          "id": "f91ae3c3-a007-42f9-8841-ba28af9d85f5",
+          "label": "Big L"
+        }
+      ]
+    },
+    {
+      "key": "area",
+      "title": "Area",
+      "options": [
+        {
+          "id": "41c68a93-5849-45ed-be0c-ccbffcf67997",
+          "label": "<500 Sqft"
+        },
+        {
+          "id": "cb6e6a9d-78ab-4432-b90b-780c838f7087",
+          "label": "500 - 1,000 Sqft"
+        },
+        {
+          "id": "d268b8f2-e5f4-4c6f-83ec-8af1b22f0f04",
+          "label": "1,000-1,500 Sqft"
+        },
+        {
+          "id": "2b2a4cb2-d286-4064-a278-b8b4db9c919f",
+          "label": "1,500-2,000 Sqft"
+        },
+        {
+          "id": "bc4c1e10-aee4-42cb-a4cd-1aac04982768",
+          "label": "2,000-3,000 Sqft"
+        },
+        {
+          "id": "5da61c56-3f1c-434d-89a1-8356bd8f90ba",
+          "label": "3,000+ Sqft"
+        }
+      ]
+    },
+    {
+      "key": "status",
+      "title": "Status",
+      "options": [
+        {
+          "id": "Design & Permitting",
+          "label": "Design & Permitting"
+        },
+        {
+          "id": "In Construction",
+          "label": "In Construction"
+        },
+        {
+          "id": "Completed",
+          "label": "Completed"
+        }
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "id": "0147dfe4-46ee-4feb-a552-3cb94165806d",
+      "title": "Jamaica Compound",
+      "slug": "jamaica-compound",
+      "readableLocation": "Jamaica, VT",
+      "hidePage": true,
+      "orderRank": "0|100008:",
+      "location": {
+        "lat": 43.100236940305045,
+        "lng": -72.78172998891601
+      },
+      "image": "https://cdn.sanity.io/images/xi1ruvdt/production/e1109991fb4b7b282dfadc9dbb27bb0d53b2ad2d-1440x850.png",
+      "mobileImage": "",
+      "categories": [
+        {
+          "id": "b5cd187e-149d-4cc4-aa42-5d3bc195e7d5",
+          "title": "Multi-Generational Compound"
+        }
+      ],
+      "sqft": 1800,
+      "bedroomsNum": -1,
+      "status": "Design & Permitting"
+    },
+    {
+      "id": "01c74a15-ddf1-43bc-b66e-d970f2425795",
+      "title": "Dalewood Road",
+      "slug": "dalewood-road",
+      "readableLocation": "Jamaica, VT",
+      "hidePage": false,
+      "orderRank": "0|100008:",
+      "location": {
+        "lat": 43.1001116,
+        "lng": -72.7781251
+      },
+      "image": "https://cdn.sanity.io/images/xi1ruvdt/production/88fbf5b5ada97c86eba14e5a00850daa94552481-1440x850.png",
+      "mobileImage": "https://cdn.sanity.io/images/xi1ruvdt/production/57fe6360a0d7549748f236e024eea0dfa8cf112a-1080x1920.png",
+      "categories": [
+        {
+          "id": "abd6fe98-e64e-4d4c-a89c-8da4db454842",
+          "title": "Dogtrot"
+        },
+        {
+          "id": "d2575890-203d-4d49-8b7a-b25ff076c212",
+          "title": "2 Bed"
+        },
+        {
+          "id": "aaf5ba09-27aa-4205-8df9-4228441d176b",
+          "title": "2 Bath"
+        },
+        {
+          "id": "ee11aca6-a411-4456-9d23-4f04c9893408",
+          "title": "Hybrid Home"
+        },
+        {
+          "id": "bc4c1e10-aee4-42cb-a4cd-1aac04982768",
+          "title": "2,000-3,000 Sqft"
+        }
+      ],
+      "sqft": 2400,
+      "bedroomsNum": 2,
+      "status": "Design & Permitting"
+    },
+    {
+      "id": "0bf9cd24-2956-420c-9755-c1d8ad26f0f9",
+      "title": "Medicine Bow Road",
+      "slug": "medicine-bow-road",
+      "readableLocation": "Aspen, CO",
+      "hidePage": false,
+      "orderRank": "0|100008:",
+      "location": {
+        "lat": 39.2543965,
+        "lng": -106.9013652
+      },
+      "image": "https://cdn.sanity.io/images/xi1ruvdt/production/1d049bd8643472f1e4b4bb12ca2c86ce0f3333f9-1440x850.png",
+      "mobileImage": "https://cdn.sanity.io/images/xi1ruvdt/production/1312bff5cfac06d3e8287fb6220cb5ff55295f9e-1080x1920.png",
+      "categories": [
+        {
+          "id": "4de89742-b9ca-4bba-ace3-a8583edb8125",
+          "title": "3 Bed"
+        },
+        {
+          "id": "4116dfb0-6ada-44fb-904c-10761dba7c43",
+          "title": "3 Bath"
+        },
+        {
+          "id": "bc4c1e10-aee4-42cb-a4cd-1aac04982768",
+          "title": "2,000-3,000 Sqft"
+        },
+        {
+          "id": "91e6a2be-56da-4d78-b1a3-8dfc42db4ec3",
+          "title": "Second Home"
+        }
+      ],
+      "sqft": 2550,
+      "bedroomsNum": 3,
+      "status": "Design & Permitting"
+    },
+    {
+      "id": "0cca51a5-084d-41fa-a4e5-c1c0d39b3b0d",
+      "title": "Branch Berkeley Springs",
+      "slug": "branch-berkeley-springs",
+      "readableLocation": "Berkeley Springs, WV",
+      "hidePage": false,
+      "orderRank": "0|100008:",
+      "location": {
+        "lat": 39.614163561841984,
+        "lng": -78.24916835625
+      },
+      "image": "https://cdn.sanity.io/images/xi1ruvdt/production/334af504ced666d5f6fdff76e4aa0a5a2d11355a-4000x2250.jpg",
+      "mobileImage": "https://cdn.sanity.io/images/xi1ruvdt/production/da70caecdf4f6109c755ad7afaedb54d16db5703-1080x1920.png",
+      "categories": [
+        {
+          "id": "a0455486-b1d9-4748-8a98-854025f0436c",
+          "title": "6+ Bed"
+        },
+        {
+          "id": "848a889d-89ce-47eb-9a03-aac336235db3",
+          "title": "4+ Bath"
+        },
+        {
+          "id": "f18acdd5-c8de-4aef-93fa-1c8fe0058281",
+          "title": "Custom"
+        },
+        {
+          "id": "5da61c56-3f1c-434d-89a1-8356bd8f90ba",
+          "title": "3,000+ Sqft"
+        },
+        {
+          "id": "24fae7fa-6717-4943-83b1-f76259b7fd14",
+          "title": "Micro Hospitality"
+        }
+      ],
+      "sqft": 3500,
+      "bedroomsNum": 6,
+      "status": "Design & Permitting"
+    },
+    {
+      "id": "173e8cf5-0677-4386-9500-685f338a2ed8",
+      "title": "Cone Orchard Lane",
+      "slug": "cone-orchard-lane",
+      "readableLocation": "Lenoir, NC",
+      "hidePage": true,
+      "orderRank": "0|100008:",
+      "location": {
+        "lat": 36.1176466,
+        "lng": -81.6516937
+      },
+      "image": "https://cdn.sanity.io/images/xi1ruvdt/production/47b18fe60368fafe665b7926189f03a190d3ae4c-3633x2028.png",
+      "mobileImage": "",
+      "categories": [
+        {
+          "id": "4de89742-b9ca-4bba-ace3-a8583edb8125",
+          "title": "3 Bed"
+        },
+        {
+          "id": "4116dfb0-6ada-44fb-904c-10761dba7c43",
+          "title": "3 Bath"
+        },
+        {
+          "id": "ee11aca6-a411-4456-9d23-4f04c9893408",
+          "title": "Hybrid Home"
+        },
+        {
+          "id": "2b2a4cb2-d286-4064-a278-b8b4db9c919f",
+          "title": "1,500-2,000 Sqft"
+        }
+      ],
+      "sqft": 1800,
+      "bedroomsNum": 3,
+      "status": "Design & Permitting"
+    },
+    {
+      "id": "1b40d317-33ef-4baa-bcc6-074f89166bbe",
+      "title": "Valley Farm Road",
+      "slug": "valley-farm-road",
+      "readableLocation": "Millbrook, NY",
+      "hidePage": true,
+      "orderRank": "0|100008:",
+      "location": {
+        "lat": 41.7850937,
+        "lng": -73.6940175
+      },
+      "image": "https://cdn.sanity.io/images/xi1ruvdt/production/3bd4b275185a26db8fe2068e770e84d720d0e1a0-1440x850.png",
+      "mobileImage": "",
+      "categories": [
+        {
+          "id": "91e6a2be-56da-4d78-b1a3-8dfc42db4ec3",
+          "title": "Second Home"
+        },
+        {
+          "id": "f91ae3c3-a007-42f9-8841-ba28af9d85f5",
+          "title": "Big L"
+        }
+      ],
+      "sqft": 1800,
+      "bedroomsNum": -1,
+      "status": "Design & Permitting"
+    },
+    {
+      "id": "1e024e3a-5ebc-417c-9b2f-95eb3f933a35",
+      "title": "Shot Point",
+      "slug": "shot-point",
+      "readableLocation": "Marquette, MI",
+      "hidePage": false,
+      "orderRank": "0|100008:",
+      "location": {
+        "lat": 46.5436199,
+        "lng": -87.3953713
+      },
+      "image": "https://cdn.sanity.io/images/xi1ruvdt/production/2af7cae7d1f661e5ef05d77864938f3f730d683b-1344x768.png",
+      "mobileImage": "https://cdn.sanity.io/images/xi1ruvdt/production/18b2a2368483ed874f0742329edba9e071b181cc-1080x1895.png",
+      "categories": [
+        {
+          "id": "a0455486-b1d9-4748-8a98-854025f0436c",
+          "title": "6+ Bed"
+        },
+        {
+          "id": "24fae7fa-6717-4943-83b1-f76259b7fd14",
+          "title": "Micro Hospitality"
+        },
+        {
+          "id": "5da61c56-3f1c-434d-89a1-8356bd8f90ba",
+          "title": "3,000+ Sqft"
+        }
+      ],
+      "sqft": 3500,
+      "bedroomsNum": 6,
+      "status": "In Construction"
+    },
+    {
+      "id": "2621b363-54ca-4660-a296-2f01c5e1335e",
+      "title": "Lodge House",
+      "slug": "lodge-house",
+      "readableLocation": "Jeffersonville, NY",
+      "hidePage": false,
+      "orderRank": "0|100008:",
+      "location": {
+        "lat": 41.7809217,
+        "lng": -74.9337755
+      },
+      "image": "https://cdn.sanity.io/images/xi1ruvdt/production/dee2050c1831af45130541ea29c67b33a8b24066-1440x850.png",
+      "mobileImage": "https://cdn.sanity.io/images/xi1ruvdt/production/0416c4bdeb4f0bfc9f9f882d6f954780b82eb7fb-1080x1895.png",
+      "categories": [
+        {
+          "id": "2b2cce19-5cd4-4df1-9043-e0009ceb838b",
+          "title": "Village"
+        },
+        {
+          "id": "3381386d-05ed-4ea0-98a6-c25c49da4af2",
+          "title": "4 Bed"
+        },
+        {
+          "id": "848a889d-89ce-47eb-9a03-aac336235db3",
+          "title": "4+ Bath"
+        },
+        {
+          "id": "5da61c56-3f1c-434d-89a1-8356bd8f90ba",
+          "title": "3,000+ Sqft"
+        },
+        {
+          "id": "91e6a2be-56da-4d78-b1a3-8dfc42db4ec3",
+          "title": "Second Home"
+        }
+      ],
+      "sqft": 2900,
+      "bedroomsNum": 4,
+      "status": "Design & Permitting"
+    },
+    {
+      "id": "2eba2b01-c7ee-40a5-89b1-eb41ebff686f",
+      "title": "The Billy",
+      "slug": "the-billy",
+      "readableLocation": "Davis, WV",
+      "hidePage": false,
+      "orderRank": "0|100008:",
+      "location": {
+        "lat": 39.1297504,
+        "lng": -79.4732049
+      },
+      "image": "https://cdn.sanity.io/images/xi1ruvdt/production/c308841445f33b9b7ea9c78120ba381aee20f37b-2044x1358.png",
+      "mobileImage": "https://cdn.sanity.io/images/xi1ruvdt/production/a7a5df310dc4f58831995375133c331bf76c3515-1080x1920.png",
+      "categories": [
+        {
+          "id": "a0455486-b1d9-4748-8a98-854025f0436c",
+          "title": "6+ Bed"
+        },
+        {
+          "id": "848a889d-89ce-47eb-9a03-aac336235db3",
+          "title": "4+ Bath"
+        },
+        {
+          "id": "f18acdd5-c8de-4aef-93fa-1c8fe0058281",
+          "title": "Custom"
+        },
+        {
+          "id": "24fae7fa-6717-4943-83b1-f76259b7fd14",
+          "title": "Micro Hospitality"
+        },
+        {
+          "id": "5da61c56-3f1c-434d-89a1-8356bd8f90ba",
+          "title": "3,000+ Sqft"
+        }
+      ],
+      "sqft": 3500,
+      "bedroomsNum": 6,
+      "status": "Design & Permitting"
+    },
+    {
+      "id": "2eec6a98-c698-4972-91cc-64d161bd321d",
+      "title": "Meeker Hollow Road",
+      "slug": "meeker-hollow-road",
+      "readableLocation": "Roxbury, NY",
+      "hidePage": false,
+      "orderRank": "0|100008:",
+      "location": {
+        "lat": 42.27247670000001,
+        "lng": -74.6265643
+      },
+      "image": "https://cdn.sanity.io/images/xi1ruvdt/production/c010cf77285b234b5fac121eaad4340d8f013132-4000x2250.jpg",
+      "mobileImage": "https://cdn.sanity.io/images/xi1ruvdt/production/f4c904ba96efb537f31c41136847a72730dd32d9-1080x1920.png",
+      "categories": [
+        {
+          "id": "2b2cce19-5cd4-4df1-9043-e0009ceb838b",
+          "title": "Village"
+        },
+        {
+          "id": "abd6fe98-e64e-4d4c-a89c-8da4db454842",
+          "title": "Dogtrot"
+        },
+        {
+          "id": "5da61c56-3f1c-434d-89a1-8356bd8f90ba",
+          "title": "3,000+ Sqft"
+        },
+        {
+          "id": "a0455486-b1d9-4748-8a98-854025f0436c",
+          "title": "6+ Bed"
+        },
+        {
+          "id": "24fae7fa-6717-4943-83b1-f76259b7fd14",
+          "title": "Micro Hospitality"
+        },
+        {
+          "id": "3ed52592-1a8e-4837-8860-4ce30cf794e9",
+          "title": "ADU"
+        }
+      ],
+      "sqft": 5500,
+      "bedroomsNum": 6,
+      "status": "Design & Permitting"
+    },
+    {
+      "id": "42c04853-9daf-4d09-9375-1aee3eaff77b",
+      "title": "Medo Resorts",
+      "slug": "medo-resorts",
+      "readableLocation": "Thompsonville, MI",
+      "hidePage": false,
+      "orderRank": "0|100008:",
+      "location": {
+        "lat": 44.5089589,
+        "lng": -86.0266486
+      },
+      "image": "https://cdn.sanity.io/images/xi1ruvdt/production/969fa392cb0010c3c8669093c8e9957b285708b4-4000x2250.jpg",
+      "mobileImage": "https://cdn.sanity.io/images/xi1ruvdt/production/606ce581058491bd9665f2b84c7c05bc2e65987d-1080x1920.png",
+      "categories": [
+        {
+          "id": "a0455486-b1d9-4748-8a98-854025f0436c",
+          "title": "6+ Bed"
+        },
+        {
+          "id": "91f68832-4281-4cd0-ae29-87f524ede2f9",
+          "title": "Small Bar"
+        },
+        {
+          "id": "902012a3-1db6-4a55-b153-366229e92025",
+          "title": "Medium Bar"
+        },
+        {
+          "id": "5da61c56-3f1c-434d-89a1-8356bd8f90ba",
+          "title": "3,000+ Sqft"
+        },
+        {
+          "id": "24fae7fa-6717-4943-83b1-f76259b7fd14",
+          "title": "Micro Hospitality"
+        }
+      ],
+      "sqft": 3500,
+      "bedroomsNum": 6,
+      "status": "In Construction"
+    },
+    {
+      "id": "456a9eb2-be9d-4f7c-b160-e0f2872ac4ea",
+      "title": "Hemlock Brook Road",
+      "slug": "hemlock-brook-road",
+      "readableLocation": "Bristol, NH",
+      "hidePage": true,
+      "orderRank": "0|100008:",
+      "location": {
+        "lat": 43.6342207,
+        "lng": -71.7345354
+      },
+      "image": "https://cdn.sanity.io/images/xi1ruvdt/production/13965848e30e3c29a6f2d96d0f72d7760100cb78-1344x768.png",
+      "mobileImage": "",
+      "categories": [
+        {
+          "id": "f18acdd5-c8de-4aef-93fa-1c8fe0058281",
+          "title": "Custom"
+        },
+        {
+          "id": "4de89742-b9ca-4bba-ace3-a8583edb8125",
+          "title": "3 Bed"
+        },
+        {
+          "id": "9ad9de0f-6963-4fb8-929e-5a4aabec97d0",
+          "title": "1 Bath"
+        },
+        {
+          "id": "2b2a4cb2-d286-4064-a278-b8b4db9c919f",
+          "title": "1,500-2,000 Sqft"
+        },
+        {
+          "id": "ee11aca6-a411-4456-9d23-4f04c9893408",
+          "title": "Hybrid Home"
+        }
+      ],
+      "sqft": 1800,
+      "bedroomsNum": 3,
+      "status": "Design & Permitting"
+    },
+    {
+      "id": "4a31e50d-ebc6-43c9-a18b-fdaa91d600f1",
+      "title": "Rose Family Retreat",
+      "slug": "rose-family-retreat",
+      "readableLocation": "Ferrum, VA",
+      "hidePage": true,
+      "orderRank": "0|100008:",
+      "location": {
+        "lat": 36.9229159,
+        "lng": -80.01337120000001
+      },
+      "image": "https://cdn.sanity.io/images/xi1ruvdt/production/81b3ebb40ed6045e5ea16cf00083ac3b4b636127-6000x4000.jpg",
+      "mobileImage": "",
+      "categories": [
+        {
+          "id": "a0455486-b1d9-4748-8a98-854025f0436c",
+          "title": "6+ Bed"
+        },
+        {
+          "id": "848a889d-89ce-47eb-9a03-aac336235db3",
+          "title": "4+ Bath"
+        },
+        {
+          "id": "24fae7fa-6717-4943-83b1-f76259b7fd14",
+          "title": "Micro Hospitality"
+        },
+        {
+          "id": "5da61c56-3f1c-434d-89a1-8356bd8f90ba",
+          "title": "3,000+ Sqft"
+        }
+      ],
+      "sqft": 1800,
+      "bedroomsNum": 6,
+      "status": "Design & Permitting"
+    },
+    {
+      "id": "53a16546-b0da-454a-9dc1-7a3f422db828",
+      "title": "The U House",
+      "slug": "the-u-house",
+      "readableLocation": "Pullman, MI",
+      "hidePage": false,
+      "orderRank": "0|100008:",
+      "location": {
+        "lat": 42.4839652,
+        "lng": -86.090609
+      },
+      "image": "https://cdn.sanity.io/images/xi1ruvdt/production/d36f6b7f307db6500b5bc2a71bd81264390defc9-1440x850.png",
+      "mobileImage": "https://cdn.sanity.io/images/xi1ruvdt/production/8ad52eb0ff13806ee192363c3be604b669ba2062-1080x1895.png",
+      "categories": [
+        {
+          "id": "1833241e-2f57-4778-be6c-16548ed1bb34",
+          "title": "5 Bed"
+        },
+        {
+          "id": "848a889d-89ce-47eb-9a03-aac336235db3",
+          "title": "4+ Bath"
+        },
+        {
+          "id": "5da61c56-3f1c-434d-89a1-8356bd8f90ba",
+          "title": "3,000+ Sqft"
+        },
+        {
+          "id": "91e6a2be-56da-4d78-b1a3-8dfc42db4ec3",
+          "title": "Second Home"
+        }
+      ],
+      "sqft": 3100,
+      "bedroomsNum": 5,
+      "status": "Design & Permitting"
+    },
+    {
+      "id": "54f0f88f-9c4f-49c0-ba2d-7bc67fabe281",
+      "title": "Devil Track Lake",
+      "slug": "devil-track-lake",
+      "readableLocation": "Grand Marais, MN",
+      "hidePage": false,
+      "orderRank": "0|100008:",
+      "location": {
+        "lat": 47.81716578891629,
+        "lng": -90.41315462993164
+      },
+      "image": "https://cdn.sanity.io/images/xi1ruvdt/production/0d958888f8ffd13890a14a4993a94235fc690c03-1440x850.png",
+      "mobileImage": "",
+      "categories": [
+        {
+          "id": "3381386d-05ed-4ea0-98a6-c25c49da4af2",
+          "title": "4 Bed"
+        },
+        {
+          "id": "aaf5ba09-27aa-4205-8df9-4228441d176b",
+          "title": "2 Bath"
+        },
+        {
+          "id": "91e6a2be-56da-4d78-b1a3-8dfc42db4ec3",
+          "title": "Second Home"
+        },
+        {
+          "id": "2b2a4cb2-d286-4064-a278-b8b4db9c919f",
+          "title": "1,500-2,000 Sqft"
+        }
+      ],
+      "sqft": 2180,
+      "bedroomsNum": 4,
+      "status": "Design & Permitting"
+    },
+    {
+      "id": "55f55fab-2210-4b84-9701-03fc1a50ed97",
+      "title": "Bate Road",
+      "slug": "bate-road",
+      "readableLocation": "Columbia County, NY",
+      "hidePage": false,
+      "orderRank": "0|100008:",
+      "location": {
+        "lat": 42.196787,
+        "lng": -73.665145
+      },
+      "image": "https://cdn.sanity.io/images/xi1ruvdt/production/8ccefe3383ffac83be1b872dc24d243dc0ccf467-3000x1875.jpg",
+      "mobileImage": "https://cdn.sanity.io/images/xi1ruvdt/production/0371f246fb787d0233324315995b87161e8ce391-1080x1920.png",
+      "categories": [
+        {
+          "id": "f91ae3c3-a007-42f9-8841-ba28af9d85f5",
+          "title": "Big L"
+        },
+        {
+          "id": "3381386d-05ed-4ea0-98a6-c25c49da4af2",
+          "title": "4 Bed"
+        },
+        {
+          "id": "4116dfb0-6ada-44fb-904c-10761dba7c43",
+          "title": "3 Bath"
+        },
+        {
+          "id": "2b2a4cb2-d286-4064-a278-b8b4db9c919f",
+          "title": "1,500-2,000 Sqft"
+        },
+        {
+          "id": "91e6a2be-56da-4d78-b1a3-8dfc42db4ec3",
+          "title": "Second Home"
+        }
+      ],
+      "sqft": 1800,
+      "bedroomsNum": 4,
+      "status": "Design & Permitting"
+    },
+    {
+      "id": "594cb331-c998-4e4a-a506-949bd665a78c",
+      "title": "Floating Farm House",
+      "slug": "floating-farm-house",
+      "readableLocation": "Eldred, NY",
+      "hidePage": false,
+      "orderRank": "0|100008:",
+      "location": {
+        "lat": 41.5391317,
+        "lng": -74.9034337
+      },
+      "image": "https://cdn.sanity.io/images/xi1ruvdt/production/74c8281635a18c4b9f6059e91801acb1f6dfa0eb-3000x1876.jpg",
+      "mobileImage": "https://cdn.sanity.io/images/xi1ruvdt/production/5060960e68b95c41b4afc6e87b814ca3cfb818a2-1080x1920.png",
+      "categories": [
+        {
+          "id": "91f68832-4281-4cd0-ae29-87f524ede2f9",
+          "title": "Small Bar"
+        },
+        {
+          "id": "d2575890-203d-4d49-8b7a-b25ff076c212",
+          "title": "2 Bed"
+        },
+        {
+          "id": "aaf5ba09-27aa-4205-8df9-4228441d176b",
+          "title": "2 Bath"
+        },
+        {
+          "id": "cb6e6a9d-78ab-4432-b90b-780c838f7087",
+          "title": "500 - 1,000 Sqft"
+        },
+        {
+          "id": "bdbe0b53-e452-4350-9c8b-fb4c901321fe",
+          "title": "ADU"
+        }
+      ],
+      "sqft": 900,
+      "bedroomsNum": 2,
+      "status": "Design & Permitting"
+    },
+    {
+      "id": "5b5d0468-f502-4187-867f-5b57d1d51235",
+      "title": "Mamoud Hills Road",
+      "slug": "mamoud-hills-road",
+      "readableLocation": "Kingston, NY",
+      "hidePage": false,
+      "orderRank": "0|100008:",
+      "location": {
+        "lat": 41.9270367,
+        "lng": -73.9973608
+      },
+      "image": "https://cdn.sanity.io/images/xi1ruvdt/production/fcc5ee0e65b4261a6266f68edd2971214d6b63c0-1440x850.png",
+      "mobileImage": "https://cdn.sanity.io/images/xi1ruvdt/production/ffc62564655c25400b1ae5b600a4a2c55cf4ecdc-1080x1895.png",
+      "categories": [
+        {
+          "id": "902012a3-1db6-4a55-b153-366229e92025",
+          "title": "Medium Bar"
+        },
+        {
+          "id": "4de89742-b9ca-4bba-ace3-a8583edb8125",
+          "title": "3 Bed"
+        },
+        {
+          "id": "64762308-71d6-4c3e-8888-bbb6ff59c469",
+          "title": "2.5 Bath"
+        },
+        {
+          "id": "2b2a4cb2-d286-4064-a278-b8b4db9c919f",
+          "title": "1,500-2,000 Sqft"
+        },
+        {
+          "id": "ee11aca6-a411-4456-9d23-4f04c9893408",
+          "title": "Hybrid Home"
+        }
+      ],
+      "sqft": 1800,
+      "bedroomsNum": 3,
+      "status": "Design & Permitting"
+    },
+    {
+      "id": "611fbe56-6a0e-4be3-81e9-a3e745e9e4dc",
+      "title": "Route 17B",
+      "slug": "route-17b",
+      "readableLocation": "Callicoon, NY",
+      "hidePage": false,
+      "orderRank": "0|100008:",
+      "location": {
+        "lat": 41.7671873,
+        "lng": -75.0562193
+      },
+      "image": "https://cdn.sanity.io/images/xi1ruvdt/production/cf2b3947c33fa0bc22a954973c15aedbac23793e-1440x850.png",
+      "mobileImage": "https://cdn.sanity.io/images/xi1ruvdt/production/ff7e8350db02ca89df55ed99bb29d8c8afb7626d-1080x1920.png",
+      "categories": [
+        {
+          "id": "abd6fe98-e64e-4d4c-a89c-8da4db454842",
+          "title": "Dogtrot"
+        },
+        {
+          "id": "4de89742-b9ca-4bba-ace3-a8583edb8125",
+          "title": "3 Bed"
+        },
+        {
+          "id": "aaf5ba09-27aa-4205-8df9-4228441d176b",
+          "title": "2 Bath"
+        },
+        {
+          "id": "bc4c1e10-aee4-42cb-a4cd-1aac04982768",
+          "title": "2,000-3,000 Sqft"
+        },
+        {
+          "id": "91e6a2be-56da-4d78-b1a3-8dfc42db4ec3",
+          "title": "Second Home"
+        }
+      ],
+      "sqft": 2200,
+      "bedroomsNum": 3,
+      "status": "Design & Permitting"
+    },
+    {
+      "id": "69352822-c1df-4991-bf56-096f711ce8a5",
+      "title": "Zebra Haus",
+      "slug": "zebra-haus",
+      "readableLocation": "Freehold, NY",
+      "hidePage": false,
+      "orderRank": "0|100008:",
+      "location": {
+        "lat": 42.3335877,
+        "lng": -73.99532169999999
+      },
+      "image": "https://cdn.sanity.io/images/xi1ruvdt/production/d8b160577c7cef67fe55c1dfe1408d0074f448e3-3000x1688.jpg",
+      "mobileImage": "https://cdn.sanity.io/images/xi1ruvdt/production/8ca50aad8e588aa8dcc7195bc4dedb1a133d9bb5-1080x1920.png",
+      "categories": [
+        {
+          "id": "f91ae3c3-a007-42f9-8841-ba28af9d85f5",
+          "title": "Big L"
+        },
+        {
+          "id": "3381386d-05ed-4ea0-98a6-c25c49da4af2",
+          "title": "4 Bed"
+        },
+        {
+          "id": "6560ded0-8a5b-432d-a16c-09ab93a6efed",
+          "title": "4 Bath"
+        },
+        {
+          "id": "bc4c1e10-aee4-42cb-a4cd-1aac04982768",
+          "title": "2,000-3,000 Sqft"
+        },
+        {
+          "id": "da65750e-5902-4353-af41-1b4660511a76",
+          "title": "Investment Property"
+        }
+      ],
+      "sqft": 2700,
+      "bedroomsNum": 4,
+      "status": "Design & Permitting"
+    },
+    {
+      "id": "6bfe3c71-3a4a-4d0b-a2fe-801bad903102",
+      "title": "New Virginia",
+      "slug": "new-virginia",
+      "readableLocation": "New Virginia, IA",
+      "hidePage": true,
+      "orderRank": "0|100008:",
+      "location": {
+        "lat": 41.13338224978624,
+        "lng": -93.63874302380371
+      },
+      "image": "https://cdn.sanity.io/images/xi1ruvdt/production/989180674fe435eadff7057c8e394c6c26328d0f-5394x3649.jpg",
+      "mobileImage": "",
+      "categories": [
+        {
+          "id": "d2575890-203d-4d49-8b7a-b25ff076c212",
+          "title": "2 Bed"
+        },
+        {
+          "id": "aaf5ba09-27aa-4205-8df9-4228441d176b",
+          "title": "2 Bath"
+        },
+        {
+          "id": "b5cd187e-149d-4cc4-aa42-5d3bc195e7d5",
+          "title": "Multi-Generational Compound"
+        }
+      ],
+      "sqft": 1800,
+      "bedroomsNum": 2,
+      "status": "Design & Permitting"
+    },
+    {
+      "id": "6cb6c714-3504-4892-a8c0-90b5b787e5eb",
+      "title": "Seaward Reach",
+      "slug": "seaward-reach",
+      "readableLocation": "Sea Ranch, CA",
+      "hidePage": false,
+      "orderRank": "0|100008:",
+      "location": {
+        "lat": 38.700409,
+        "lng": -123.432603
+      },
+      "image": "https://cdn.sanity.io/images/xi1ruvdt/production/71207b6795e2d806439ea3a2f756b4749e6c12eb-1440x850.png",
+      "mobileImage": "https://cdn.sanity.io/images/xi1ruvdt/production/485112890fbe83cd9795b9860faf121c5bcd22e3-1080x1920.png",
+      "categories": [
+        {
+          "id": "902012a3-1db6-4a55-b153-366229e92025",
+          "title": "Medium Bar"
+        },
+        {
+          "id": "4de89742-b9ca-4bba-ace3-a8583edb8125",
+          "title": "3 Bed"
+        },
+        {
+          "id": "aaf5ba09-27aa-4205-8df9-4228441d176b",
+          "title": "2 Bath"
+        },
+        {
+          "id": "d268b8f2-e5f4-4c6f-83ec-8af1b22f0f04",
+          "title": "1,000-1,500 Sqft"
+        },
+        {
+          "id": "91e6a2be-56da-4d78-b1a3-8dfc42db4ec3",
+          "title": "Second Home"
+        }
+      ],
+      "sqft": 1100,
+      "bedroomsNum": 3,
+      "status": "Design & Permitting"
+    },
+    {
+      "id": "71976d73-8af4-48af-942a-814f3e257061",
+      "title": "The EL",
+      "slug": "the-el",
+      "readableLocation": "Davis, WV",
+      "hidePage": false,
+      "orderRank": "0|100008:",
+      "location": {
+        "lat": 39.1287189,
+        "lng": -79.4647739
+      },
+      "image": "https://cdn.sanity.io/images/xi1ruvdt/production/c8eaf0b6e1cae6a92f45442dd2ba2587bab62981-1440x850.png",
+      "mobileImage": "https://cdn.sanity.io/images/xi1ruvdt/production/357188f2bfc13749878d0396a25905b36b059ed5-1080x1895.png",
+      "categories": [
+        {
+          "id": "a0455486-b1d9-4748-8a98-854025f0436c",
+          "title": "6+ Bed"
+        },
+        {
+          "id": "848a889d-89ce-47eb-9a03-aac336235db3",
+          "title": "4+ Bath"
+        },
+        {
+          "id": "5da61c56-3f1c-434d-89a1-8356bd8f90ba",
+          "title": "3,000+ Sqft"
+        },
+        {
+          "id": "24fae7fa-6717-4943-83b1-f76259b7fd14",
+          "title": "Micro Hospitality"
+        }
+      ],
+      "sqft": 3000,
+      "bedroomsNum": 6,
+      "status": "Design & Permitting"
+    },
+    {
+      "id": "749cb972-8afc-48b1-af18-19a5388ec25a",
+      "title": "Tennanah Lake",
+      "slug": "tennanah-lake",
+      "readableLocation": "Roscoe, NY",
+      "hidePage": false,
+      "orderRank": "0|100008:",
+      "location": {
+        "lat": 41.9314934,
+        "lng": -74.9230614
+      },
+      "image": "https://cdn.sanity.io/images/xi1ruvdt/production/35dce9e819eda9027674559fe2617c9bb04ace18-3000x1875.jpg",
+      "mobileImage": "https://cdn.sanity.io/images/xi1ruvdt/production/4230908f9ddb828ef06d69fe2e17440196228a72-1080x1920.png",
+      "categories": [
+        {
+          "id": "902012a3-1db6-4a55-b153-366229e92025",
+          "title": "Medium Bar"
+        },
+        {
+          "id": "d2575890-203d-4d49-8b7a-b25ff076c212",
+          "title": "2 Bed"
+        },
+        {
+          "id": "aaf5ba09-27aa-4205-8df9-4228441d176b",
+          "title": "2 Bath"
+        },
+        {
+          "id": "d268b8f2-e5f4-4c6f-83ec-8af1b22f0f04",
+          "title": "1,000-1,500 Sqft"
+        },
+        {
+          "id": "ee11aca6-a411-4456-9d23-4f04c9893408",
+          "title": "Hybrid Home"
+        }
+      ],
+      "sqft": 1060,
+      "bedroomsNum": 2,
+      "status": "Design & Permitting"
+    },
+    {
+      "id": "7946f891-3f98-4c0a-8c6e-99a508d3d1a7",
+      "title": "Goodwives River Road",
+      "slug": "goodwives-river-road",
+      "readableLocation": "Darien, CT",
+      "hidePage": true,
+      "orderRank": "0|100008:",
+      "location": {
+        "lat": 41.0665292,
+        "lng": -73.4752682
+      },
+      "image": "https://cdn.sanity.io/images/xi1ruvdt/production/cd99cc824637bcc681358d7f35dc1f9fb5ad8608-3000x2250.jpg",
+      "mobileImage": "",
+      "categories": [
+        {
+          "id": "f18acdd5-c8de-4aef-93fa-1c8fe0058281",
+          "title": "Custom"
+        },
+        {
+          "id": "3381386d-05ed-4ea0-98a6-c25c49da4af2",
+          "title": "4 Bed"
+        },
+        {
+          "id": "d2575890-203d-4d49-8b7a-b25ff076c212",
+          "title": "2 Bed"
+        },
+        {
+          "id": "bc4c1e10-aee4-42cb-a4cd-1aac04982768",
+          "title": "2,000-3,000 Sqft"
+        },
+        {
+          "id": "07a4e30f-7e47-4c1c-8c19-f1e0b08c53d3",
+          "title": "Forever Home"
+        }
+      ],
+      "sqft": 1800,
+      "bedroomsNum": 4,
+      "status": "Design & Permitting"
+    },
+    {
+      "id": "7a198d0b-f6c2-4d2a-8e49-95f72c5badb0",
+      "title": "Shunpike Road",
+      "slug": "shunpike-road",
+      "readableLocation": "Cape May, NJ",
+      "hidePage": true,
+      "orderRank": "0|100008:",
+      "location": {
+        "lat": 38.9316029,
+        "lng": -74.9107738
+      },
+      "image": "https://cdn.sanity.io/images/xi1ruvdt/production/5c7ffc4a741c05aac2e7b689bb1735515c15ca0b-3158x2105.jpg",
+      "mobileImage": "",
+      "categories": [
+        {
+          "id": "da65750e-5902-4353-af41-1b4660511a76",
+          "title": "Investment Property"
+        }
+      ],
+      "sqft": 1800,
+      "bedroomsNum": -1,
+      "status": "Design & Permitting"
+    },
+    {
+      "id": "7a2a0e6f-9ab0-4c47-9a59-eb0c0c2352c1",
+      "title": "Candlewood Lake",
+      "slug": "candlewood-lake",
+      "readableLocation": "New Milford, CT",
+      "hidePage": true,
+      "orderRank": "0|100008:",
+      "location": {
+        "lat": 41.5770433,
+        "lng": -73.4085463
+      },
+      "image": "https://cdn.sanity.io/images/xi1ruvdt/production/3345229b07cc4ce6046ec788ddbc58574516dace-1440x850.png",
+      "mobileImage": "https://cdn.sanity.io/images/xi1ruvdt/production/bd7ee675e53d48e0d6125b4b315da764b94f85df-1080x1895.png",
+      "categories": [
+        {
+          "id": "ee11aca6-a411-4456-9d23-4f04c9893408",
+          "title": "Hybrid Home"
+        }
+      ],
+      "sqft": 1800,
+      "bedroomsNum": -1,
+      "status": "Design & Permitting"
+    },
+    {
+      "id": "82dc2785-fe16-468a-99d2-ed1b848ea257",
+      "title": "Stone Ridge",
+      "slug": "stone-ridge",
+      "readableLocation": "Stone Ridge, NY",
+      "hidePage": false,
+      "orderRank": "0|100008:",
+      "location": {
+        "lat": 41.84087419999999,
+        "lng": -74.15243939999999
+      },
+      "image": "https://cdn.sanity.io/images/xi1ruvdt/production/aa0e43c1a0b8d22679361daaf24ad51d01424106-1440x850.png",
+      "mobileImage": "https://cdn.sanity.io/images/xi1ruvdt/production/8dd2e8023b008eace9c5a0c9fb74314117c784a8-1080x1895.png",
+      "categories": [
+        {
+          "id": "abd6fe98-e64e-4d4c-a89c-8da4db454842",
+          "title": "Dogtrot"
+        },
+        {
+          "id": "d2575890-203d-4d49-8b7a-b25ff076c212",
+          "title": "2 Bed"
+        },
+        {
+          "id": "aaf5ba09-27aa-4205-8df9-4228441d176b",
+          "title": "2 Bath"
+        },
+        {
+          "id": "2b2a4cb2-d286-4064-a278-b8b4db9c919f",
+          "title": "1,500-2,000 Sqft"
+        },
+        {
+          "id": "bdbe0b53-e452-4350-9c8b-fb4c901321fe",
+          "title": "ADU"
+        }
+      ],
+      "sqft": 1500,
+      "bedroomsNum": 2,
+      "status": "Design & Permitting"
+    },
+    {
+      "id": "8b453a2e-71f4-4888-ac0e-c33995c8a56a",
+      "title": "Pocono Heights Arts Retreat",
+      "slug": "pocono-heights-arts-retreat",
+      "readableLocation": "Tobyhanna, PA",
+      "hidePage": true,
+      "orderRank": "0|100008:",
+      "location": {
+        "lat": 41.1797865,
+        "lng": -75.4178994
+      },
+      "image": "https://cdn.sanity.io/images/xi1ruvdt/production/d541aee536f8855110a3c133b5fad1406055d2df-1440x850.png",
+      "mobileImage": "https://cdn.sanity.io/images/xi1ruvdt/production/b8f984201c251df861571d96dd9157f096267ea5-1080x1895.png",
+      "categories": [
+        {
+          "id": "da65750e-5902-4353-af41-1b4660511a76",
+          "title": "Investment Property"
+        }
+      ],
+      "sqft": 1800,
+      "bedroomsNum": -1,
+      "status": "Design & Permitting"
+    },
+    {
+      "id": "911a6654-0a7d-46a5-b3a9-114f8238a9a9",
+      "title": "Brook Road",
+      "slug": "brook-road",
+      "readableLocation": "Dutchess County, NY",
+      "hidePage": false,
+      "orderRank": "0|100008:",
+      "location": {
+        "lat": 42.2404125,
+        "lng": -74.5460781
+      },
+      "image": "https://cdn.sanity.io/images/xi1ruvdt/production/3e612aa3c6e009c0a8de360ac917fc032c503bf7-3000x2250.jpg",
+      "mobileImage": "https://cdn.sanity.io/images/xi1ruvdt/production/f1639f1974a0ae56e4051b777a523797dc89c3c9-1080x1920.png",
+      "categories": [
+        {
+          "id": "c2388cd4-93e6-4cc4-bd0e-202020ad162d",
+          "title": "Big Bar"
+        },
+        {
+          "id": "4de89742-b9ca-4bba-ace3-a8583edb8125",
+          "title": "3 Bed"
+        },
+        {
+          "id": "4116dfb0-6ada-44fb-904c-10761dba7c43",
+          "title": "3 Bath"
+        },
+        {
+          "id": "2b2a4cb2-d286-4064-a278-b8b4db9c919f",
+          "title": "1,500-2,000 Sqft"
+        },
+        {
+          "id": "07a4e30f-7e47-4c1c-8c19-f1e0b08c53d3",
+          "title": "Forever Home"
+        }
+      ],
+      "sqft": 1800,
+      "bedroomsNum": 3,
+      "status": "Design & Permitting"
+    },
+    {
+      "id": "95bb1fcc-4afc-4773-bca9-c11a09249e0d",
+      "title": "Riders Retreat",
+      "slug": "riders-retreat",
+      "readableLocation": "Cochecton, NY",
+      "hidePage": true,
+      "orderRank": "0|100008:",
+      "location": {
+        "lat": 41.70847678993686,
+        "lng": -75.05907250898437
+      },
+      "image": "https://cdn.sanity.io/images/xi1ruvdt/production/cfe22c35c5e935deed3f496d5f30b710b0ae30d0-1440x850.png",
+      "mobileImage": "https://cdn.sanity.io/images/xi1ruvdt/production/2b3b478c558a8e17fbce0617a6f6f3b5d40623fd-1080x1895.png",
+      "categories": [
+        {
+          "id": "ee11aca6-a411-4456-9d23-4f04c9893408",
+          "title": "Hybrid Home"
+        }
+      ],
+      "sqft": 1800,
+      "bedroomsNum": -1,
+      "status": "Design & Permitting"
+    },
+    {
+      "id": "974274ff-d225-4567-abe1-8d84193bcdfa",
+      "title": "Timber Drive",
+      "slug": "timber-drive",
+      "readableLocation": "Swan Lake, NY",
+      "hidePage": false,
+      "orderRank": "0|100008:",
+      "location": {
+        "lat": 41.7197804,
+        "lng": -74.9060776
+      },
+      "image": "https://cdn.sanity.io/images/xi1ruvdt/production/9e7502b84df5d06490612e687b69d7f369d7aec7-6000x3752.jpg",
+      "mobileImage": "https://cdn.sanity.io/images/xi1ruvdt/production/748716a8c325fc79688a82dabe366fc9701f51a2-1080x1920.png",
+      "categories": [
+        {
+          "id": "f91ae3c3-a007-42f9-8841-ba28af9d85f5",
+          "title": "Big L"
+        },
+        {
+          "id": "d2575890-203d-4d49-8b7a-b25ff076c212",
+          "title": "2 Bed"
+        },
+        {
+          "id": "64762308-71d6-4c3e-8888-bbb6ff59c469",
+          "title": "2.5 Bath"
+        },
+        {
+          "id": "bc4c1e10-aee4-42cb-a4cd-1aac04982768",
+          "title": "2,000-3,000 Sqft"
+        },
+        {
+          "id": "91e6a2be-56da-4d78-b1a3-8dfc42db4ec3",
+          "title": "Second Home"
+        }
+      ],
+      "sqft": 2400,
+      "bedroomsNum": 2,
+      "status": "Design & Permitting"
+    },
+    {
+      "id": "Td302IfrfX8l8NAesLuEg9",
+      "title": "Gulf Road",
+      "slug": "gulf-road",
+      "readableLocation": "Roscoe, NY",
+      "hidePage": false,
+      "orderRank": "0|100008:",
+      "location": {
+        "lat": 41.86229336816923,
+        "lng": -74.92980393081055
+      },
+      "image": "https://cdn.sanity.io/images/xi1ruvdt/production/c9055fc6f8ab4cad9fd1f570ee00fc0f0ba09f88-2048x1229.jpg",
+      "mobileImage": "https://cdn.sanity.io/images/xi1ruvdt/production/f6dcfaab64bb93492a3175b1c55204a05527bca9-1080x1920.png",
+      "categories": [
+        {
+          "id": "3ed52592-1a8e-4837-8860-4ce30cf794e9",
+          "title": "ADU"
+        },
+        {
+          "id": "3381386d-05ed-4ea0-98a6-c25c49da4af2",
+          "title": "4 Bed"
+        },
+        {
+          "id": "848a889d-89ce-47eb-9a03-aac336235db3",
+          "title": "4+ Bath"
+        },
+        {
+          "id": "d268b8f2-e5f4-4c6f-83ec-8af1b22f0f04",
+          "title": "1,000-1,500 Sqft"
+        },
+        {
+          "id": "24fae7fa-6717-4943-83b1-f76259b7fd14",
+          "title": "Micro Hospitality"
+        }
+      ],
+      "sqft": 1250,
+      "bedroomsNum": 4,
+      "status": "In Construction"
+    },
+    {
+      "id": "a7d19f0d-de3e-44f9-b06c-0a3e48083171",
+      "title": "Como Park Blvd",
+      "slug": "como-park-blvd",
+      "readableLocation": "Depew, NY",
+      "hidePage": true,
+      "orderRank": "0|100008:",
+      "location": {
+        "lat": 42.89186489999999,
+        "lng": -78.7007394
+      },
+      "image": "https://cdn.sanity.io/images/xi1ruvdt/production/c29839a50f577cf48eb52790a69706c6d53e2e5e-1152x764.png",
+      "mobileImage": "",
+      "categories": [
+        {
+          "id": "3ed52592-1a8e-4837-8860-4ce30cf794e9",
+          "title": "ADU"
+        },
+        {
+          "id": "4b2697b1-f12f-451e-807a-b72882b634c9",
+          "title": "1 Bed"
+        },
+        {
+          "id": "9ad9de0f-6963-4fb8-929e-5a4aabec97d0",
+          "title": "1 Bath"
+        },
+        {
+          "id": "cb6e6a9d-78ab-4432-b90b-780c838f7087",
+          "title": "500 - 1,000 Sqft"
+        },
+        {
+          "id": "bdbe0b53-e452-4350-9c8b-fb4c901321fe",
+          "title": "ADU"
+        }
+      ],
+      "sqft": 1800,
+      "bedroomsNum": 1,
+      "status": "Design & Permitting"
+    },
+    {
+      "id": "ad960290-322a-4454-a1fb-e7a9634bd208",
+      "title": "Salem Lakes Wisconsin",
+      "slug": "salem-lakes-wisconsin",
+      "readableLocation": "Salem Lakes, WI",
+      "hidePage": true,
+      "orderRank": "0|100008:",
+      "location": {
+        "lat": 42.5542369,
+        "lng": -88.1104802
+      },
+      "image": "https://cdn.sanity.io/images/xi1ruvdt/production/b5baa004c9c885ff99e649664ee9fd82d671c8d6-2592x1944.jpg",
+      "mobileImage": "",
+      "categories": [
+        {
+          "id": "4de89742-b9ca-4bba-ace3-a8583edb8125",
+          "title": "3 Bed"
+        },
+        {
+          "id": "aaf5ba09-27aa-4205-8df9-4228441d176b",
+          "title": "2 Bath"
+        },
+        {
+          "id": "91e6a2be-56da-4d78-b1a3-8dfc42db4ec3",
+          "title": "Second Home"
+        },
+        {
+          "id": "bc4c1e10-aee4-42cb-a4cd-1aac04982768",
+          "title": "2,000-3,000 Sqft"
+        }
+      ],
+      "sqft": 1800,
+      "bedroomsNum": 3,
+      "status": "Design & Permitting"
+    },
+    {
+      "id": "ae685b6f-ce78-4758-93b3-5ddf0dda2e81",
+      "title": "Whitney Point",
+      "slug": "whitney-point",
+      "readableLocation": "Whitney Point, NY",
+      "hidePage": true,
+      "orderRank": "0|100008:",
+      "location": {
+        "lat": 42.3289625,
+        "lng": -75.9677001
+      },
+      "image": "https://cdn.sanity.io/images/xi1ruvdt/production/05a6fb8c51bc8ed9285f07e3b1b646b2f097954a-1440x850.png",
+      "mobileImage": "",
+      "categories": [
+        {
+          "id": "91e6a2be-56da-4d78-b1a3-8dfc42db4ec3",
+          "title": "Second Home"
+        }
+      ],
+      "sqft": 1800,
+      "bedroomsNum": -1,
+      "status": "Design & Permitting"
+    },
+    {
+      "id": "b04894b1-0ac8-4019-a7fe-c7f40f88601f",
+      "title": "Beaver Island",
+      "slug": "beaver-island",
+      "readableLocation": "St James, MI",
+      "hidePage": false,
+      "orderRank": "0|100008:",
+      "location": {
+        "lat": 45.6467627,
+        "lng": -85.5520726
+      },
+      "image": "https://cdn.sanity.io/images/xi1ruvdt/production/0e7b4dc7c273fe30133d007563527528a682c624-1440x850.png",
+      "mobileImage": "https://cdn.sanity.io/images/xi1ruvdt/production/2f6f6ae001a9bca29a830f79f64e3cf8480b345f-1080x1895.png",
+      "categories": [
+        {
+          "id": "4de89742-b9ca-4bba-ace3-a8583edb8125",
+          "title": "3 Bed"
+        },
+        {
+          "id": "9ad9de0f-6963-4fb8-929e-5a4aabec97d0",
+          "title": "1 Bath"
+        },
+        {
+          "id": "d268b8f2-e5f4-4c6f-83ec-8af1b22f0f04",
+          "title": "1,000-1,500 Sqft"
+        },
+        {
+          "id": "ee11aca6-a411-4456-9d23-4f04c9893408",
+          "title": "Hybrid Home"
+        }
+      ],
+      "sqft": 1200,
+      "bedroomsNum": 3,
+      "status": "Design & Permitting"
+    },
+    {
+      "id": "b8be5ef5-2978-4a57-a088-a1577086e95e",
+      "title": "Country Lane",
+      "slug": "country-lane",
+      "readableLocation": "Callicoon, NY",
+      "hidePage": false,
+      "orderRank": "0|100008:",
+      "location": {
+        "lat": 41.7455625,
+        "lng": -75.0403281
+      },
+      "image": "https://cdn.sanity.io/images/xi1ruvdt/production/36131c3e513f2d7158465ee3a08f33ebc3137143-3000x1876.png",
+      "mobileImage": "https://cdn.sanity.io/images/xi1ruvdt/production/04eba46824c7d3dba70e5d3ceceafcbe12113410-1080x1920.png",
+      "categories": [
+        {
+          "id": "c2388cd4-93e6-4cc4-bd0e-202020ad162d",
+          "title": "Big Bar"
+        },
+        {
+          "id": "4de89742-b9ca-4bba-ace3-a8583edb8125",
+          "title": "3 Bed"
+        },
+        {
+          "id": "aaf5ba09-27aa-4205-8df9-4228441d176b",
+          "title": "2 Bath"
+        },
+        {
+          "id": "d268b8f2-e5f4-4c6f-83ec-8af1b22f0f04",
+          "title": "1,000-1,500 Sqft"
+        },
+        {
+          "id": "91e6a2be-56da-4d78-b1a3-8dfc42db4ec3",
+          "title": "Second Home"
+        }
+      ],
+      "sqft": 1265,
+      "bedroomsNum": 3,
+      "status": "Design & Permitting"
+    },
+    {
+      "id": "b8cc1da7-ebc5-4e61-882d-0bfad6a6aed0",
+      "title": "Cornwall",
+      "slug": "cornwall",
+      "readableLocation": "Cornwall, CT",
+      "hidePage": false,
+      "orderRank": "0|100008:",
+      "location": {
+        "lat": 41.8437058,
+        "lng": -73.3292848
+      },
+      "image": "https://cdn.sanity.io/images/xi1ruvdt/production/4a56a7ce8909d7d8d1aba3e7e1c1119b0705efb6-1374x768.jpg",
+      "mobileImage": "https://cdn.sanity.io/images/xi1ruvdt/production/7be034c5d76bd0d0d89be737d6f580e4df039f80-1080x1895.png",
+      "categories": [
+        {
+          "id": "2b2cce19-5cd4-4df1-9043-e0009ceb838b",
+          "title": "Village"
+        },
+        {
+          "id": "07a4e30f-7e47-4c1c-8c19-f1e0b08c53d3",
+          "title": "Forever Home"
+        },
+        {
+          "id": "2b2a4cb2-d286-4064-a278-b8b4db9c919f",
+          "title": "1,500-2,000 Sqft"
+        },
+        {
+          "id": "902012a3-1db6-4a55-b153-366229e92025",
+          "title": "Medium Bar"
+        }
+      ],
+      "sqft": 1500,
+      "bedroomsNum": -1,
+      "status": "Design & Permitting"
+    },
+    {
+      "id": "bc7ee3df-0bbd-4c98-b5aa-4e1004ee47f2",
+      "title": "Ackert Hook Road",
+      "slug": "ackert-hook-road",
+      "readableLocation": "Dutchess County, NY",
+      "hidePage": false,
+      "orderRank": "0|100008:",
+      "location": {
+        "lat": 41.9013114,
+        "lng": -73.8872664
+      },
+      "image": "https://cdn.sanity.io/images/xi1ruvdt/production/9992c84b8f08d1154beaa9019c59303fbc32504f-1776x1024.jpg",
+      "mobileImage": "https://cdn.sanity.io/images/xi1ruvdt/production/0dfc85f6a60412e2bf662b1ade377fa481265740-1080x1920.png",
+      "categories": [
+        {
+          "id": "c2388cd4-93e6-4cc4-bd0e-202020ad162d",
+          "title": "Big Bar"
+        },
+        {
+          "id": "d2575890-203d-4d49-8b7a-b25ff076c212",
+          "title": "2 Bed"
+        },
+        {
+          "id": "aaf5ba09-27aa-4205-8df9-4228441d176b",
+          "title": "2 Bath"
+        },
+        {
+          "id": "2b2a4cb2-d286-4064-a278-b8b4db9c919f",
+          "title": "1,500-2,000 Sqft"
+        },
+        {
+          "id": "07a4e30f-7e47-4c1c-8c19-f1e0b08c53d3",
+          "title": "Forever Home"
+        }
+      ],
+      "sqft": 1800,
+      "bedroomsNum": 2,
+      "status": "Design & Permitting"
+    },
+    {
+      "id": "c24042b5-81cf-4228-a244-7de270c07e31",
+      "title": "Arrow & Eagle",
+      "slug": "arrow-and-eagle",
+      "readableLocation": "Saugerties, NY",
+      "hidePage": false,
+      "orderRank": "0|100008:",
+      "location": {
+        "lat": 42.0135028,
+        "lng": -73.9686176
+      },
+      "image": "https://cdn.sanity.io/images/xi1ruvdt/production/b461711d02d74a73f91612738f93428a587243ca-3000x1875.jpg",
+      "mobileImage": "https://cdn.sanity.io/images/xi1ruvdt/production/ea9b4867baaae7502032448b9a78f224a90c78be-1080x1920.png",
+      "categories": [
+        {
+          "id": "f91ae3c3-a007-42f9-8841-ba28af9d85f5",
+          "title": "Big L"
+        },
+        {
+          "id": "d2575890-203d-4d49-8b7a-b25ff076c212",
+          "title": "2 Bed"
+        },
+        {
+          "id": "aaf5ba09-27aa-4205-8df9-4228441d176b",
+          "title": "2 Bath"
+        },
+        {
+          "id": "2b2a4cb2-d286-4064-a278-b8b4db9c919f",
+          "title": "1,500-2,000 Sqft"
+        },
+        {
+          "id": "7e80fb78-0d01-44a3-a6ef-dd1d476c3174",
+          "title": "Starter Home"
+        }
+      ],
+      "sqft": 2400,
+      "bedroomsNum": 2,
+      "status": "Design & Permitting"
+    },
+    {
+      "id": "cbe59e9d-f7d2-4904-a32b-4f83e43893e2",
+      "title": "The Milk Barn",
+      "slug": "the-milk-barn",
+      "readableLocation": "Roxbury, NY",
+      "hidePage": true,
+      "orderRank": "0|100008:",
+      "location": {
+        "lat": 42.2839281,
+        "lng": -74.5650503
+      },
+      "image": "https://cdn.sanity.io/images/xi1ruvdt/production/287b43106bed0ac6123524e45672df6741fc6fe2-1440x850.png",
+      "mobileImage": "https://cdn.sanity.io/images/xi1ruvdt/production/4aa6f74cd47fdb2ea49768adc8176fc829199a22-1080x1895.png",
+      "categories": [
+        {
+          "id": "91e6a2be-56da-4d78-b1a3-8dfc42db4ec3",
+          "title": "Second Home"
+        }
+      ],
+      "sqft": 1800,
+      "bedroomsNum": -1,
+      "status": "Design & Permitting"
+    },
+    {
+      "id": "cf46dbe5-5e0e-4382-b82e-3692669a644e",
+      "title": "Blue Ridge Mountain Road",
+      "slug": "blue-ridge-mountain-road",
+      "readableLocation": "Paris, VA",
+      "hidePage": true,
+      "orderRank": "0|100008:",
+      "location": {
+        "lat": 39.004686,
+        "lng": -77.9516987
+      },
+      "image": "https://cdn.sanity.io/images/xi1ruvdt/production/e35bed5e207d9a48b0e1a14c0bddfe6e466006a3-6000x4000.jpg",
+      "mobileImage": "",
+      "categories": [
+        {
+          "id": "24fae7fa-6717-4943-83b1-f76259b7fd14",
+          "title": "Micro Hospitality"
+        }
+      ],
+      "sqft": 1800,
+      "bedroomsNum": -1,
+      "status": "Design & Permitting"
+    },
+    {
+      "id": "d2cb1552-d0b9-440f-b41c-47087b550efe",
+      "title": "Watersmeet",
+      "slug": "watersmeet",
+      "readableLocation": "Watersmeet, MI",
+      "hidePage": false,
+      "orderRank": "0|100008:",
+      "location": {
+        "lat": 46.2681751,
+        "lng": -89.1782874
+      },
+      "image": "https://cdn.sanity.io/images/xi1ruvdt/production/1c4d3749b83003e864b521417a853588b6b413b6-1440x850.png",
+      "mobileImage": "https://cdn.sanity.io/images/xi1ruvdt/production/e5e7aad53ac44c11d2e18af2ab19b7c0150fb064-1080x1895.png",
+      "categories": [
+        {
+          "id": "3381386d-05ed-4ea0-98a6-c25c49da4af2",
+          "title": "4 Bed"
+        },
+        {
+          "id": "aaf5ba09-27aa-4205-8df9-4228441d176b",
+          "title": "2 Bath"
+        },
+        {
+          "id": "ee11aca6-a411-4456-9d23-4f04c9893408",
+          "title": "Hybrid Home"
+        },
+        {
+          "id": "f91ae3c3-a007-42f9-8841-ba28af9d85f5",
+          "title": "Big L"
+        },
+        {
+          "id": "bc4c1e10-aee4-42cb-a4cd-1aac04982768",
+          "title": "2,000-3,000 Sqft"
+        }
+      ],
+      "sqft": 2180,
+      "bedroomsNum": 4,
+      "status": "Design & Permitting"
+    },
+    {
+      "id": "d6759a23-8782-4f07-99eb-34ac8b2d43d9",
+      "title": "Wolf Rock",
+      "slug": "wolf-rock",
+      "readableLocation": "Exeter, RI",
+      "hidePage": false,
+      "orderRank": "0|100008:",
+      "location": {
+        "lat": 41.5097387,
+        "lng": -71.5447367
+      },
+      "image": "https://cdn.sanity.io/images/xi1ruvdt/production/2ca4e9611d2e1f2645893253516bb84a31f517a8-3000x1876.jpg",
+      "mobileImage": "https://cdn.sanity.io/images/xi1ruvdt/production/cbe77d9f55f325baea93a7dccd5224ddcb2104d3-1080x1920.png",
+      "categories": [
+        {
+          "id": "902012a3-1db6-4a55-b153-366229e92025",
+          "title": "Medium Bar"
+        },
+        {
+          "id": "4de89742-b9ca-4bba-ace3-a8583edb8125",
+          "title": "3 Bed"
+        },
+        {
+          "id": "aaf5ba09-27aa-4205-8df9-4228441d176b",
+          "title": "2 Bath"
+        },
+        {
+          "id": "d268b8f2-e5f4-4c6f-83ec-8af1b22f0f04",
+          "title": "1,000-1,500 Sqft"
+        },
+        {
+          "id": "07a4e30f-7e47-4c1c-8c19-f1e0b08c53d3",
+          "title": "Forever Home"
+        }
+      ],
+      "sqft": 1500,
+      "bedroomsNum": 3,
+      "status": "Design & Permitting"
+    },
+    {
+      "id": "d9988a06-b6df-416c-b1e6-5ef524f293ff",
+      "title": "Vagabonds Home Base",
+      "slug": "vagabonds-home-base",
+      "readableLocation": "Andes, NY",
+      "hidePage": false,
+      "orderRank": "0|100008:",
+      "location": {
+        "lat": 42.188935,
+        "lng": -74.7858037
+      },
+      "image": "https://cdn.sanity.io/images/xi1ruvdt/production/b0723580a8ae0fa259e844d24a3f3ed935783119-1440x850.png",
+      "mobileImage": "https://cdn.sanity.io/images/xi1ruvdt/production/c7301836905056a2d5bdc6da6e5d1b184c041dd2-1080x1895.png",
+      "categories": [
+        {
+          "id": "4de89742-b9ca-4bba-ace3-a8583edb8125",
+          "title": "3 Bed"
+        },
+        {
+          "id": "aaf5ba09-27aa-4205-8df9-4228441d176b",
+          "title": "2 Bath"
+        },
+        {
+          "id": "902012a3-1db6-4a55-b153-366229e92025",
+          "title": "Medium Bar"
+        },
+        {
+          "id": "07a4e30f-7e47-4c1c-8c19-f1e0b08c53d3",
+          "title": "Forever Home"
+        },
+        {
+          "id": "2b2a4cb2-d286-4064-a278-b8b4db9c919f",
+          "title": "1,500-2,000 Sqft"
+        }
+      ],
+      "sqft": 1550,
+      "bedroomsNum": 3,
+      "status": "Design & Permitting"
+    },
+    {
+      "id": "e442ad99-e522-4a6f-ae0d-eb47333084fd",
+      "title": "Ackert Rhinebeck",
+      "slug": "ackert-rhinebeck",
+      "readableLocation": "Rhinebeck, NY",
+      "hidePage": true,
+      "orderRank": "0|100008:",
+      "location": {
+        "lat": 41.9320569,
+        "lng": -73.9065883
+      },
+      "image": "https://cdn.sanity.io/images/xi1ruvdt/production/6fc64b78130fdac0e3d79d1b5b3208007cc12f10-1870x1066.png",
+      "mobileImage": "",
+      "categories": [
+        {
+          "id": "4b2697b1-f12f-451e-807a-b72882b634c9",
+          "title": "1 Bed"
+        },
+        {
+          "id": "9ad9de0f-6963-4fb8-929e-5a4aabec97d0",
+          "title": "1 Bath"
+        },
+        {
+          "id": "07a4e30f-7e47-4c1c-8c19-f1e0b08c53d3",
+          "title": "Forever Home"
+        }
+      ],
+      "sqft": 1800,
+      "bedroomsNum": 1,
+      "status": "Design & Permitting"
+    },
+    {
+      "id": "e8d48016-7b18-4311-867a-321b7ad9c462",
+      "title": "Lo.vly Earth Farm",
+      "slug": "lovly-earth-farm",
+      "readableLocation": "Roxbury, NY",
+      "hidePage": true,
+      "orderRank": "0|100008:",
+      "location": {
+        "lat": 42.26989320349825,
+        "lng": -74.5687410196045
+      },
+      "image": "https://cdn.sanity.io/images/xi1ruvdt/production/585a6c0731e95a30061139e4df33756adc3b5f58-1440x850.png",
+      "mobileImage": "https://cdn.sanity.io/images/xi1ruvdt/production/b70d298d56536c143c177e6dcbba0d79259d6952-1080x1895.png",
+      "categories": [
+        {
+          "id": "24fae7fa-6717-4943-83b1-f76259b7fd14",
+          "title": "Micro Hospitality"
+        }
+      ],
+      "sqft": 1800,
+      "bedroomsNum": -1,
+      "status": "Design & Permitting"
+    },
+    {
+      "id": "ed580086-1d63-46ec-83f1-3354f17d2fc3",
+      "title": "East Mountain Road",
+      "slug": "east-mountain-road",
+      "readableLocation": "Cold Spring, NY",
+      "hidePage": false,
+      "orderRank": "0|100008:",
+      "location": {
+        "lat": 41.4748191,
+        "lng": -73.899414
+      },
+      "image": "https://cdn.sanity.io/images/xi1ruvdt/production/703393ccfbe57e35fffd5e3ffaaf3be25a9f3072-3000x1876.jpg",
+      "mobileImage": "https://cdn.sanity.io/images/xi1ruvdt/production/bedfcacda26151d14636df69fc8dda57205bb683-1080x1920.png",
+      "categories": [
+        {
+          "id": "f18acdd5-c8de-4aef-93fa-1c8fe0058281",
+          "title": "Custom"
+        },
+        {
+          "id": "4b2697b1-f12f-451e-807a-b72882b634c9",
+          "title": "1 Bed"
+        },
+        {
+          "id": "9ad9de0f-6963-4fb8-929e-5a4aabec97d0",
+          "title": "1 Bath"
+        },
+        {
+          "id": "d268b8f2-e5f4-4c6f-83ec-8af1b22f0f04",
+          "title": "1,000-1,500 Sqft"
+        },
+        {
+          "id": "bdbe0b53-e452-4350-9c8b-fb4c901321fe",
+          "title": "ADU"
+        }
+      ],
+      "sqft": 1000,
+      "bedroomsNum": 1,
+      "status": "Design & Permitting"
+    },
+    {
+      "id": "f1dfe123-7749-4a79-968e-348e8c6ac63e",
+      "title": "West Des Moines",
+      "slug": "west-des-moines",
+      "readableLocation": "West Des Moines, IA",
+      "hidePage": true,
+      "orderRank": "0|100008:",
+      "location": {
+        "lat": 41.5676962,
+        "lng": -93.75658840000001
+      },
+      "image": "https://cdn.sanity.io/images/xi1ruvdt/production/8a70de1c011b017d5c2422948e31abb7fda6a822-4001x2124.jpg",
+      "mobileImage": "",
+      "categories": [
+        {
+          "id": "b5cd187e-149d-4cc4-aa42-5d3bc195e7d5",
+          "title": "Multi-Generational Compound"
+        }
+      ],
+      "sqft": 1800,
+      "bedroomsNum": -1,
+      "status": "Design & Permitting"
+    },
+    {
+      "id": "f3e5719d-4853-4166-9e68-220daf578746",
+      "title": "Landa Road",
+      "slug": "landa-road",
+      "readableLocation": "Fleischmanns, NY",
+      "hidePage": false,
+      "orderRank": "0|100008:",
+      "location": {
+        "lat": 42.1563741,
+        "lng": -74.5241596
+      },
+      "image": "https://cdn.sanity.io/images/xi1ruvdt/production/31d958ffd9c9f3bff23bf1f4844b2841de3fac63-1440x850.png",
+      "mobileImage": "https://cdn.sanity.io/images/xi1ruvdt/production/abcbbf72795f726964293aedda62c76d3f9d539c-413x731.jpg",
+      "categories": [
+        {
+          "id": "9ad9de0f-6963-4fb8-929e-5a4aabec97d0",
+          "title": "1 Bath"
+        },
+        {
+          "id": "d2575890-203d-4d49-8b7a-b25ff076c212",
+          "title": "2 Bed"
+        },
+        {
+          "id": "41c68a93-5849-45ed-be0c-ccbffcf67997",
+          "title": "<500 Sqft"
+        },
+        {
+          "id": "bdbe0b53-e452-4350-9c8b-fb4c901321fe",
+          "title": "ADU"
+        }
+      ],
+      "sqft": 850,
+      "bedroomsNum": 2,
+      "status": "Design & Permitting"
+    },
+    {
+      "id": "f8318fe6-dc20-4252-bb02-3a0fca457863",
+      "title": "Bethlehem Road",
+      "slug": "bethlehem-road",
+      "readableLocation": "Roscoe, NY",
+      "hidePage": false,
+      "orderRank": "0|100008:",
+      "location": {
+        "lat": 41.882321298928865,
+        "lng": -74.9419891475769
+      },
+      "image": "https://cdn.sanity.io/images/xi1ruvdt/production/89f0c2052f757dd85ba162abdc5e46e33e38e02e-1536x1024.png",
+      "mobileImage": "https://cdn.sanity.io/images/xi1ruvdt/production/637565e1ba634b027efafe743e6a578f719ad3dc-1080x1895.png",
+      "categories": [
+        {
+          "id": "3ed52592-1a8e-4837-8860-4ce30cf794e9",
+          "title": "ADU"
+        },
+        {
+          "id": "c2388cd4-93e6-4cc4-bd0e-202020ad162d",
+          "title": "Big Bar"
+        },
+        {
+          "id": "3381386d-05ed-4ea0-98a6-c25c49da4af2",
+          "title": "4 Bed"
+        },
+        {
+          "id": "4116dfb0-6ada-44fb-904c-10761dba7c43",
+          "title": "3 Bath"
+        },
+        {
+          "id": "2b2a4cb2-d286-4064-a278-b8b4db9c919f",
+          "title": "1,500-2,000 Sqft"
+        },
+        {
+          "id": "ee11aca6-a411-4456-9d23-4f04c9893408",
+          "title": "Hybrid Home"
+        }
+      ],
+      "sqft": 1800,
+      "bedroomsNum": 4,
+      "status": "Design & Permitting"
+    },
+    {
+      "id": "fd8c919c-2565-4763-8733-678a515e41b5",
+      "title": "The Dixon Restaurant",
+      "slug": "the-dixon-restaurant",
+      "readableLocation": "Roxbury, NY",
+      "hidePage": false,
+      "orderRank": "0|100008:",
+      "location": {
+        "lat": 42.2839281,
+        "lng": -74.5650503
+      },
+      "image": "https://cdn.sanity.io/images/xi1ruvdt/production/b55ef7082e72a5c3fd2caf1d509890ec167c0812-4000x2250.jpg",
+      "mobileImage": "https://cdn.sanity.io/images/xi1ruvdt/production/4ad251ca63c7861d3871033aa765be2e2f9477a7-1080x1895.png",
+      "categories": [
+        {
+          "id": "24fae7fa-6717-4943-83b1-f76259b7fd14",
+          "title": "Micro Hospitality"
+        }
+      ],
+      "sqft": 1600,
+      "bedroomsNum": -1,
+      "status": "Design & Permitting"
+    },
+    {
+      "id": "QU3RHdxo2HOumu8Yeh8wIA",
+      "title": "Old Gladstone Hollow",
+      "slug": "old-gladstone-hollow",
+      "readableLocation": "Andes, NY",
+      "hidePage": false,
+      "orderRank": "",
+      "location": {
+        "lat": 42.223304,
+        "lng": -74.767206
+      },
+      "image": "https://cdn.sanity.io/images/xi1ruvdt/production/77a01ee01c7585843447b2fb8728b3522db6af8d-1440x850.png",
+      "mobileImage": "https://cdn.sanity.io/images/xi1ruvdt/production/1032f26f491ea43c40cfed36e77e5472eb8247cf-1080x1920.png",
+      "categories": [
+        {
+          "id": "3ed52592-1a8e-4837-8860-4ce30cf794e9",
+          "title": "ADU"
+        },
+        {
+          "id": "a11335c4-7389-404a-9503-aa11209d4a8e",
+          "title": "Studio"
+        },
+        {
+          "id": "9ad9de0f-6963-4fb8-929e-5a4aabec97d0",
+          "title": "1 Bath"
+        },
+        {
+          "id": "41c68a93-5849-45ed-be0c-ccbffcf67997",
+          "title": "<500 Sqft"
+        },
+        {
+          "id": "bdbe0b53-e452-4350-9c8b-fb4c901321fe",
+          "title": "ADU"
+        }
+      ],
+      "sqft": 468,
+      "bedroomsNum": 0,
+      "status": "Completed"
+    },
+    {
+      "id": "QU3RHdxo2HOumu8Yeh8zB7",
+      "title": "High Street",
+      "slug": "high-street",
+      "readableLocation": "Livingston Manor, NY",
+      "hidePage": false,
+      "orderRank": "",
+      "location": {
+        "lat": 41.90739409028902,
+        "lng": -74.84551711120605
+      },
+      "image": "https://cdn.sanity.io/images/xi1ruvdt/production/bed557aac3332a8477adacfaf3feacc896f7e7b9-1440x850.png",
+      "mobileImage": "https://cdn.sanity.io/images/xi1ruvdt/production/f1cbb19c123c17c9d795c883bd13dfbb1dbcc1b5-1080x1895.png",
+      "categories": [
+        {
+          "id": "c2388cd4-93e6-4cc4-bd0e-202020ad162d",
+          "title": "Big Bar"
+        },
+        {
+          "id": "d2575890-203d-4d49-8b7a-b25ff076c212",
+          "title": "2 Bed"
+        },
+        {
+          "id": "aaf5ba09-27aa-4205-8df9-4228441d176b",
+          "title": "2 Bath"
+        },
+        {
+          "id": "d268b8f2-e5f4-4c6f-83ec-8af1b22f0f04",
+          "title": "1,000-1,500 Sqft"
+        },
+        {
+          "id": "91e6a2be-56da-4d78-b1a3-8dfc42db4ec3",
+          "title": "Second Home"
+        }
+      ],
+      "sqft": 1000,
+      "bedroomsNum": 2,
+      "status": "Design & Permitting"
+    },
+    {
+      "id": "QU3RHdxo2HOumu8Yeh90zb",
+      "title": "The Trail House",
+      "slug": "the-trail-house",
+      "readableLocation": "Lake Huntington, NY",
+      "hidePage": false,
+      "orderRank": "",
+      "location": {
+        "lat": 41.6548109,
+        "lng": -74.98266629999999
+      },
+      "image": "https://cdn.sanity.io/images/xi1ruvdt/production/8c963ceba25c36785c663a6ff460e400add60882-3981x2239.jpg",
+      "mobileImage": "https://cdn.sanity.io/images/xi1ruvdt/production/2ecdb4596efbef727672a6d1176fba1e7d299cfd-1080x1920.png",
+      "categories": [
+        {
+          "id": "3ed52592-1a8e-4837-8860-4ce30cf794e9",
+          "title": "ADU"
+        },
+        {
+          "id": "902012a3-1db6-4a55-b153-366229e92025",
+          "title": "Medium Bar"
+        },
+        {
+          "id": "aaf5ba09-27aa-4205-8df9-4228441d176b",
+          "title": "2 Bath"
+        },
+        {
+          "id": "d2575890-203d-4d49-8b7a-b25ff076c212",
+          "title": "2 Bed"
+        },
+        {
+          "id": "d268b8f2-e5f4-4c6f-83ec-8af1b22f0f04",
+          "title": "1,000-1,500 Sqft"
+        },
+        {
+          "id": "ee11aca6-a411-4456-9d23-4f04c9893408",
+          "title": "Hybrid Home"
+        }
+      ],
+      "sqft": 1100,
+      "bedroomsNum": 2,
+      "status": "Completed"
+    },
+    {
+      "id": "QU3RHdxo2HOumu8Yeh92yJ",
+      "title": "Rustic Meadow House",
+      "slug": "rustic-meadow-house",
+      "readableLocation": "Bovina, NY",
+      "hidePage": false,
+      "orderRank": "",
+      "location": {
+        "lat": 42.276719,
+        "lng": -74.731598
+      },
+      "image": "https://cdn.sanity.io/images/xi1ruvdt/production/b99eaba3f3ab982b821556258f52e25906bd6823-1440x810.png",
+      "mobileImage": "https://cdn.sanity.io/images/xi1ruvdt/production/d6015031a4bd78da4bc887dc3702df727341100e-1080x1920.png",
+      "categories": [
+        {
+          "id": "91f68832-4281-4cd0-ae29-87f524ede2f9",
+          "title": "Small Bar"
+        },
+        {
+          "id": "4de89742-b9ca-4bba-ace3-a8583edb8125",
+          "title": "3 Bed"
+        },
+        {
+          "id": "9ad9de0f-6963-4fb8-929e-5a4aabec97d0",
+          "title": "1 Bath"
+        },
+        {
+          "id": "2b2a4cb2-d286-4064-a278-b8b4db9c919f",
+          "title": "1,500-2,000 Sqft"
+        },
+        {
+          "id": "91e6a2be-56da-4d78-b1a3-8dfc42db4ec3",
+          "title": "Second Home"
+        }
+      ],
+      "sqft": 1200,
+      "bedroomsNum": 3,
+      "status": "Design & Permitting"
+    },
+    {
+      "id": "QU3RHdxo2HOumu8Yeh94hg",
+      "title": "Stonewall House",
+      "slug": "stonewall-house",
+      "readableLocation": "Livingston Manor, NY",
+      "hidePage": false,
+      "orderRank": "",
+      "location": {
+        "lat": 41.7334218,
+        "lng": -74.9496094
+      },
+      "image": "https://cdn.sanity.io/images/xi1ruvdt/production/e49727a2dd6f922a5857096b982d068bdfb84990-2048x1152.jpg",
+      "mobileImage": "https://cdn.sanity.io/images/xi1ruvdt/production/1feb4776b2825ba606f41d64dffda62868f359d7-1080x1920.png",
+      "categories": [
+        {
+          "id": "902012a3-1db6-4a55-b153-366229e92025",
+          "title": "Medium Bar"
+        },
+        {
+          "id": "d2575890-203d-4d49-8b7a-b25ff076c212",
+          "title": "2 Bed"
+        },
+        {
+          "id": "aaf5ba09-27aa-4205-8df9-4228441d176b",
+          "title": "2 Bath"
+        },
+        {
+          "id": "d268b8f2-e5f4-4c6f-83ec-8af1b22f0f04",
+          "title": "1,000-1,500 Sqft"
+        },
+        {
+          "id": "7e80fb78-0d01-44a3-a6ef-dd1d476c3174",
+          "title": "Starter Home"
+        }
+      ],
+      "sqft": 1240,
+      "bedroomsNum": 2,
+      "status": "Completed"
+    },
+    {
+      "id": "QU3RHdxo2HOumu8Yeh96bH",
+      "title": "Evergreen Lane",
+      "slug": "evergreen-lane",
+      "readableLocation": "Narrowsburg, NY",
+      "hidePage": false,
+      "orderRank": "",
+      "location": {
+        "lat": 41.58793,
+        "lng": -75.018
+      },
+      "image": "https://cdn.sanity.io/images/xi1ruvdt/production/0154aacc02a959a53c81dc66b1ded4f1e2170a56-2160x1212.jpg",
+      "mobileImage": "https://cdn.sanity.io/images/xi1ruvdt/production/a00f8b9edbd43ac7f961a3f9e552b15c63046a66-1080x1920.png",
+      "categories": [
+        {
+          "id": "902012a3-1db6-4a55-b153-366229e92025",
+          "title": "Medium Bar"
+        },
+        {
+          "id": "d2575890-203d-4d49-8b7a-b25ff076c212",
+          "title": "2 Bed"
+        },
+        {
+          "id": "aaf5ba09-27aa-4205-8df9-4228441d176b",
+          "title": "2 Bath"
+        },
+        {
+          "id": "d268b8f2-e5f4-4c6f-83ec-8af1b22f0f04",
+          "title": "1,000-1,500 Sqft"
+        },
+        {
+          "id": "da65750e-5902-4353-af41-1b4660511a76",
+          "title": "Investment Property"
+        }
+      ],
+      "sqft": 1250,
+      "bedroomsNum": 2,
+      "status": "Design & Permitting"
+    },
+    {
+      "id": "QU3RHdxo2HOumu8Yeh98Zz",
+      "title": "Caretaker's Cottage",
+      "slug": "caretakers-cottage",
+      "readableLocation": "Lorenz Park, NY",
+      "hidePage": false,
+      "orderRank": "",
+      "location": {
+        "lat": 42.2669375,
+        "lng": -73.74381249999999
+      },
+      "image": "https://cdn.sanity.io/images/xi1ruvdt/production/9e4e82ce4f98c9e146da51c300a8e5a3f10fe6a2-1440x810.png",
+      "mobileImage": "https://cdn.sanity.io/images/xi1ruvdt/production/cd01b5607034c62044f9e706134b743d9e24f805-1080x1920.png",
+      "categories": [
+        {
+          "id": "2b2a4cb2-d286-4064-a278-b8b4db9c919f",
+          "title": "1,500-2,000 Sqft"
+        },
+        {
+          "id": "bdbe0b53-e452-4350-9c8b-fb4c901321fe",
+          "title": "ADU"
+        },
+        {
+          "id": "902012a3-1db6-4a55-b153-366229e92025",
+          "title": "Medium Bar"
+        }
+      ],
+      "sqft": 1250,
+      "bedroomsNum": -1,
+      "status": "Design & Permitting"
+    },
+    {
+      "id": "QU3RHdxo2HOumu8Yeh99og",
+      "title": "Paradise Lake",
+      "slug": "paradise-lake",
+      "readableLocation": "Catskill, NY",
+      "hidePage": false,
+      "orderRank": "",
+      "location": {
+        "lat": 42.2355,
+        "lng": -73.957
+      },
+      "image": "https://cdn.sanity.io/images/xi1ruvdt/production/3b4e56ca784a75df9bcc91bf13fcd2c95b87e13b-1440x850.png",
+      "mobileImage": "https://cdn.sanity.io/images/xi1ruvdt/production/bd387ac36c65c512d0bf7f317f5d99133fbb81e8-1080x1895.png",
+      "categories": [
+        {
+          "id": "c2388cd4-93e6-4cc4-bd0e-202020ad162d",
+          "title": "Big Bar"
+        },
+        {
+          "id": "4de89742-b9ca-4bba-ace3-a8583edb8125",
+          "title": "3 Bed"
+        },
+        {
+          "id": "aaf5ba09-27aa-4205-8df9-4228441d176b",
+          "title": "2 Bath"
+        },
+        {
+          "id": "d268b8f2-e5f4-4c6f-83ec-8af1b22f0f04",
+          "title": "1,000-1,500 Sqft"
+        },
+        {
+          "id": "91e6a2be-56da-4d78-b1a3-8dfc42db4ec3",
+          "title": "Second Home"
+        }
+      ],
+      "sqft": 1300,
+      "bedroomsNum": 3,
+      "status": "Design & Permitting"
+    },
+    {
+      "id": "QU3RHdxo2HOumu8Yeh9BiH",
+      "title": "Sea Ranch",
+      "slug": "sea-ranch",
+      "readableLocation": "Sea Ranch, CA",
+      "hidePage": false,
+      "orderRank": "",
+      "location": {
+        "lat": 38.729838,
+        "lng": -123.478157
+      },
+      "image": "https://cdn.sanity.io/images/xi1ruvdt/production/e2cc3422dcd6b11a9237cc1d7c36ee3d453973e5-1440x810.png",
+      "mobileImage": "https://cdn.sanity.io/images/xi1ruvdt/production/8d10b69793d12f431123619fd14d7ddd06bba777-1080x1920.png",
+      "categories": [
+        {
+          "id": "003594a7-2d2b-49cb-a4ce-9ad0a37b405b",
+          "title": "Small L"
+        },
+        {
+          "id": "d2575890-203d-4d49-8b7a-b25ff076c212",
+          "title": "2 Bed"
+        },
+        {
+          "id": "64762308-71d6-4c3e-8888-bbb6ff59c469",
+          "title": "2.5 Bath"
+        },
+        {
+          "id": "2b2a4cb2-d286-4064-a278-b8b4db9c919f",
+          "title": "1,500-2,000 Sqft"
+        },
+        {
+          "id": "ee11aca6-a411-4456-9d23-4f04c9893408",
+          "title": "Hybrid Home"
+        }
+      ],
+      "sqft": 1400,
+      "bedroomsNum": 2,
+      "status": "Design & Permitting"
+    },
+    {
+      "id": "QU3RHdxo2HOumu8Yeh9DwK",
+      "title": "Rhinecliff Road",
+      "slug": "rhinecliff-road",
+      "readableLocation": "Dutchess County, NY",
+      "hidePage": false,
+      "orderRank": "",
+      "location": {
+        "lat": 41.92849,
+        "lng": -73.9241
+      },
+      "image": "https://cdn.sanity.io/images/xi1ruvdt/production/5018fb9d5ee22b0fa48d3c94bb9284340312f246-2048x1281.jpg",
+      "mobileImage": "https://cdn.sanity.io/images/xi1ruvdt/production/fd7b2f3f26d2c34ae6ec3aa5309ae0ebcb398ea0-1080x1920.png",
+      "categories": [
+        {
+          "id": "902012a3-1db6-4a55-b153-366229e92025",
+          "title": "Medium Bar"
+        },
+        {
+          "id": "4de89742-b9ca-4bba-ace3-a8583edb8125",
+          "title": "3 Bed"
+        },
+        {
+          "id": "aaf5ba09-27aa-4205-8df9-4228441d176b",
+          "title": "2 Bath"
+        },
+        {
+          "id": "d268b8f2-e5f4-4c6f-83ec-8af1b22f0f04",
+          "title": "1,000-1,500 Sqft"
+        },
+        {
+          "id": "91e6a2be-56da-4d78-b1a3-8dfc42db4ec3",
+          "title": "Second Home"
+        }
+      ],
+      "sqft": 1400,
+      "bedroomsNum": 3,
+      "status": "Design & Permitting"
+    },
+    {
+      "id": "QU3RHdxo2HOumu8Yeh9G09",
+      "title": "Break House",
+      "slug": "break-house",
+      "readableLocation": "Narrowsburg, NY",
+      "hidePage": false,
+      "orderRank": "",
+      "location": {
+        "lat": 41.641037,
+        "lng": -75.014122
+      },
+      "image": "https://cdn.sanity.io/images/xi1ruvdt/production/dacfea2a387f782e7dfe3b00f40ed7276da964a5-3070x2047.jpg",
+      "mobileImage": "https://cdn.sanity.io/images/xi1ruvdt/production/11040244777a753281df3536e27dd9b04365554c-1080x1920.png",
+      "categories": [
+        {
+          "id": "c2388cd4-93e6-4cc4-bd0e-202020ad162d",
+          "title": "Big Bar"
+        },
+        {
+          "id": "4de89742-b9ca-4bba-ace3-a8583edb8125",
+          "title": "3 Bed"
+        },
+        {
+          "id": "aaf5ba09-27aa-4205-8df9-4228441d176b",
+          "title": "2 Bath"
+        },
+        {
+          "id": "d268b8f2-e5f4-4c6f-83ec-8af1b22f0f04",
+          "title": "1,000-1,500 Sqft"
+        },
+        {
+          "id": "ee11aca6-a411-4456-9d23-4f04c9893408",
+          "title": "Hybrid Home"
+        }
+      ],
+      "sqft": 1300,
+      "bedroomsNum": 3,
+      "status": "Completed"
+    },
+    {
+      "id": "QU3RHdxo2HOumu8Yeh9KI1",
+      "title": "Live-Work House",
+      "slug": "live-work-house",
+      "readableLocation": "Ellenville, NY",
+      "hidePage": false,
+      "orderRank": "",
+      "location": {
+        "lat": 41.732387,
+        "lng": -74.410144
+      },
+      "image": "https://cdn.sanity.io/images/xi1ruvdt/production/d46484e4b60a3acc8cc7d4df39300dd1889ae785-3000x1688.jpg",
+      "mobileImage": "https://cdn.sanity.io/images/xi1ruvdt/production/22f18081911157561acd01b8005df80f25ba43f7-1080x1920.png",
+      "categories": [
+        {
+          "id": "2b2cce19-5cd4-4df1-9043-e0009ceb838b",
+          "title": "Village"
+        },
+        {
+          "id": "64762308-71d6-4c3e-8888-bbb6ff59c469",
+          "title": "2.5 Bath"
+        },
+        {
+          "id": "d2575890-203d-4d49-8b7a-b25ff076c212",
+          "title": "2 Bed"
+        },
+        {
+          "id": "2b2a4cb2-d286-4064-a278-b8b4db9c919f",
+          "title": "1,500-2,000 Sqft"
+        },
+        {
+          "id": "07a4e30f-7e47-4c1c-8c19-f1e0b08c53d3",
+          "title": "Forever Home"
+        }
+      ],
+      "sqft": 1600,
+      "bedroomsNum": 2,
+      "status": "Design & Permitting"
+    },
+    {
+      "id": "QU3RHdxo2HOumu8Yeh9UBZ",
+      "title": "Mountain View Meadow",
+      "slug": "mountain-view-meadow",
+      "readableLocation": "Saugerties, NY",
+      "hidePage": false,
+      "orderRank": "",
+      "location": {
+        "lat": 42.098415,
+        "lng": -73.970078
+      },
+      "image": "https://cdn.sanity.io/images/xi1ruvdt/production/5c3cc3da09c516a2ba6f0339d635553934dcf2aa-2048x1365.jpg",
+      "mobileImage": "https://cdn.sanity.io/images/xi1ruvdt/production/7b4e84de29332fd4ded590b1ac9ad471a6653f6a-1080x1920.png",
+      "categories": [
+        {
+          "id": "f91ae3c3-a007-42f9-8841-ba28af9d85f5",
+          "title": "Big L"
+        },
+        {
+          "id": "d2575890-203d-4d49-8b7a-b25ff076c212",
+          "title": "2 Bed"
+        },
+        {
+          "id": "64762308-71d6-4c3e-8888-bbb6ff59c469",
+          "title": "2.5 Bath"
+        },
+        {
+          "id": "2b2a4cb2-d286-4064-a278-b8b4db9c919f",
+          "title": "1,500-2,000 Sqft"
+        },
+        {
+          "id": "da65750e-5902-4353-af41-1b4660511a76",
+          "title": "Investment Property"
+        }
+      ],
+      "sqft": 1725,
+      "bedroomsNum": 2,
+      "status": "Design & Permitting"
+    },
+    {
+      "id": "QU3RHdxo2HOumu8Yeh9dVK",
+      "title": "The L House",
+      "slug": "the-l-house",
+      "readableLocation": "Accord, NY",
+      "hidePage": false,
+      "orderRank": "",
+      "location": {
+        "lat": 41.8467412,
+        "lng": -74.1966346
+      },
+      "image": "https://cdn.sanity.io/images/xi1ruvdt/production/60cbf68c2c12b797134f1262a2b10d66eaca12f1-1440x800.jpg",
+      "mobileImage": "https://cdn.sanity.io/images/xi1ruvdt/production/5f6453c20043c7d9a1a2b8154cd08d3d7c0f09d2-1080x1920.png",
+      "categories": [
+        {
+          "id": "f91ae3c3-a007-42f9-8841-ba28af9d85f5",
+          "title": "Big L"
+        },
+        {
+          "id": "d2575890-203d-4d49-8b7a-b25ff076c212",
+          "title": "2 Bed"
+        },
+        {
+          "id": "4116dfb0-6ada-44fb-904c-10761dba7c43",
+          "title": "3 Bath"
+        },
+        {
+          "id": "bc4c1e10-aee4-42cb-a4cd-1aac04982768",
+          "title": "2,000-3,000 Sqft"
+        },
+        {
+          "id": "da65750e-5902-4353-af41-1b4660511a76",
+          "title": "Investment Property"
+        }
+      ],
+      "sqft": 2200,
+      "bedroomsNum": 2,
+      "status": "Design & Permitting"
+    },
+    {
+      "id": "QU3RHdxo2HOumu8Yeh9f4T",
+      "title": "October Lookout",
+      "slug": "october-lookout",
+      "readableLocation": "Washington, MA",
+      "hidePage": false,
+      "orderRank": "",
+      "location": {
+        "lat": 42.355904,
+        "lng": -73.148646
+      },
+      "image": "https://cdn.sanity.io/images/xi1ruvdt/production/3713b5d54ab25de631fe99c1a54beba82b49dafa-1440x810.jpg",
+      "mobileImage": "https://cdn.sanity.io/images/xi1ruvdt/production/47f53d781fdeb1ac2f041ee1a18a7f9d72f13d0a-1080x1920.png",
+      "categories": [
+        {
+          "id": "f91ae3c3-a007-42f9-8841-ba28af9d85f5",
+          "title": "Big L"
+        },
+        {
+          "id": "d2575890-203d-4d49-8b7a-b25ff076c212",
+          "title": "2 Bed"
+        },
+        {
+          "id": "64762308-71d6-4c3e-8888-bbb6ff59c469",
+          "title": "2.5 Bath"
+        },
+        {
+          "id": "2b2a4cb2-d286-4064-a278-b8b4db9c919f",
+          "title": "1,500-2,000 Sqft"
+        },
+        {
+          "id": "ee11aca6-a411-4456-9d23-4f04c9893408",
+          "title": "Hybrid Home"
+        }
+      ],
+      "sqft": 1800,
+      "bedroomsNum": 2,
+      "status": "Design & Permitting"
+    },
+    {
+      "id": "QU3RHdxo2HOumu8Yeh9gsx",
+      "title": "Blueberry Hill House",
+      "slug": "blueberry-hill-house",
+      "readableLocation": "Callicoon, NY",
+      "hidePage": false,
+      "orderRank": "",
+      "location": {
+        "lat": 41.74941141215995,
+        "lng": -74.96509683074952
+      },
+      "image": "https://cdn.sanity.io/images/xi1ruvdt/production/7dd63d9c9da5e1e7906c40a22fee8cdfecc34093-2048x1365.jpg",
+      "mobileImage": "https://cdn.sanity.io/images/xi1ruvdt/production/956164fc35e8b012b93bbfb39862ba71457dee68-1080x1920.png",
+      "categories": [
+        {
+          "id": "d2575890-203d-4d49-8b7a-b25ff076c212",
+          "title": "2 Bed"
+        },
+        {
+          "id": "aaf5ba09-27aa-4205-8df9-4228441d176b",
+          "title": "2 Bath"
+        },
+        {
+          "id": "2b2a4cb2-d286-4064-a278-b8b4db9c919f",
+          "title": "1,500-2,000 Sqft"
+        },
+        {
+          "id": "91e6a2be-56da-4d78-b1a3-8dfc42db4ec3",
+          "title": "Second Home"
+        }
+      ],
+      "sqft": 1800,
+      "bedroomsNum": 2,
+      "status": "Design & Permitting"
+    },
+    {
+      "id": "QU3RHdxo2HOumu8Yeh9imY",
+      "title": "Mombaccus Modern",
+      "slug": "mombaccus-modern",
+      "readableLocation": "Accord, NY",
+      "hidePage": false,
+      "orderRank": "",
+      "location": {
+        "lat": 41.78564,
+        "lng": -74.229
+      },
+      "image": "https://cdn.sanity.io/images/xi1ruvdt/production/4137d9155afd3738d014985968936f7f7b3b30a3-2160x1215.jpg",
+      "mobileImage": "https://cdn.sanity.io/images/xi1ruvdt/production/c71af091f96350bd0b1e376a6d95e309bf36e9b1-1080x1920.png",
+      "categories": [
+        {
+          "id": "c2388cd4-93e6-4cc4-bd0e-202020ad162d",
+          "title": "Big Bar"
+        },
+        {
+          "id": "aaf5ba09-27aa-4205-8df9-4228441d176b",
+          "title": "2 Bath"
+        },
+        {
+          "id": "4de89742-b9ca-4bba-ace3-a8583edb8125",
+          "title": "3 Bed"
+        },
+        {
+          "id": "2b2a4cb2-d286-4064-a278-b8b4db9c919f",
+          "title": "1,500-2,000 Sqft"
+        },
+        {
+          "id": "07a4e30f-7e47-4c1c-8c19-f1e0b08c53d3",
+          "title": "Forever Home"
+        }
+      ],
+      "sqft": 1900,
+      "bedroomsNum": 3,
+      "status": "Design & Permitting"
+    },
+    {
+      "id": "QU3RHdxo2HOumu8Yeh9kVv",
+      "title": "Kerhonkson",
+      "slug": "kerhonkson",
+      "readableLocation": "Kerhonkson, NY",
+      "hidePage": false,
+      "orderRank": "",
+      "location": {
+        "lat": 41.810228,
+        "lng": -74.306343
+      },
+      "image": "https://cdn.sanity.io/images/xi1ruvdt/production/fe90a153b38b340201b93841f6f2f73215569bec-1440x810.png",
+      "mobileImage": "https://cdn.sanity.io/images/xi1ruvdt/production/7c5627017043d8b04ecd3b10ad5795fc584c3381-1080x1920.png",
+      "categories": [
+        {
+          "id": "2b2cce19-5cd4-4df1-9043-e0009ceb838b",
+          "title": "Village"
+        },
+        {
+          "id": "d2575890-203d-4d49-8b7a-b25ff076c212",
+          "title": "2 Bed"
+        },
+        {
+          "id": "aaf5ba09-27aa-4205-8df9-4228441d176b",
+          "title": "2 Bath"
+        },
+        {
+          "id": "bc4c1e10-aee4-42cb-a4cd-1aac04982768",
+          "title": "2,000-3,000 Sqft"
+        },
+        {
+          "id": "91e6a2be-56da-4d78-b1a3-8dfc42db4ec3",
+          "title": "Second Home"
+        }
+      ],
+      "sqft": 2200,
+      "bedroomsNum": 2,
+      "status": "Design & Permitting"
+    },
+    {
+      "id": "QU3RHdxo2HOumu8Yeh9mKP",
+      "title": "Hill Top House",
+      "slug": "hill-top-house",
+      "readableLocation": "Prattsville, NY",
+      "hidePage": false,
+      "orderRank": "",
+      "location": {
+        "lat": 42.34592,
+        "lng": -74.392293
+      },
+      "image": "https://cdn.sanity.io/images/xi1ruvdt/production/cd5aca7a968602961bf143ed26569651b33c929f-1998x1124.png",
+      "mobileImage": "https://cdn.sanity.io/images/xi1ruvdt/production/d60ed2fac9f91858537841d2a22dc234cf14241c-1080x1920.png",
+      "categories": [
+        {
+          "id": "f91ae3c3-a007-42f9-8841-ba28af9d85f5",
+          "title": "Big L"
+        },
+        {
+          "id": "d2575890-203d-4d49-8b7a-b25ff076c212",
+          "title": "2 Bed"
+        },
+        {
+          "id": "aaf5ba09-27aa-4205-8df9-4228441d176b",
+          "title": "2 Bath"
+        },
+        {
+          "id": "bc4c1e10-aee4-42cb-a4cd-1aac04982768",
+          "title": "2,000-3,000 Sqft"
+        },
+        {
+          "id": "91e6a2be-56da-4d78-b1a3-8dfc42db4ec3",
+          "title": "Second Home"
+        }
+      ],
+      "sqft": 2400,
+      "bedroomsNum": 2,
+      "status": "Design & Permitting"
+    },
+    {
+      "id": "QU3RHdxo2HOumu8Yeh9oYS",
+      "title": "Quarry House",
+      "slug": "quarry-house",
+      "readableLocation": "Portland, NY",
+      "hidePage": false,
+      "orderRank": "",
+      "location": {
+        "lat": 42.387303,
+        "lng": -79.491316
+      },
+      "image": "https://cdn.sanity.io/images/xi1ruvdt/production/ee76efafc05fcb99217fdd2f8204b0cfa14582f2-1440x810.png",
+      "mobileImage": "https://cdn.sanity.io/images/xi1ruvdt/production/dcdb34a5ba74a18893a2d6e9d29971b082624052-1080x1920.png",
+      "categories": [
+        {
+          "id": "f18acdd5-c8de-4aef-93fa-1c8fe0058281",
+          "title": "Custom"
+        },
+        {
+          "id": "3381386d-05ed-4ea0-98a6-c25c49da4af2",
+          "title": "4 Bed"
+        },
+        {
+          "id": "4fd17562-b8f1-45b7-bda9-41b44a4efa02",
+          "title": "3.5 Bath"
+        },
+        {
+          "id": "bc4c1e10-aee4-42cb-a4cd-1aac04982768",
+          "title": "2,000-3,000 Sqft"
+        },
+        {
+          "id": "b5cd187e-149d-4cc4-aa42-5d3bc195e7d5",
+          "title": "Multi-Generational Compound"
+        }
+      ],
+      "sqft": 2500,
+      "bedroomsNum": 4,
+      "status": "Completed"
+    },
+    {
+      "id": "QU3RHdxo2HOumu8Yeh9rbd",
+      "title": "Reservoir House",
+      "slug": "reservoir-house",
+      "readableLocation": "Smithfield, RI",
+      "hidePage": false,
+      "orderRank": "",
+      "location": {
+        "lat": 41.891721,
+        "lng": -71.538725
+      },
+      "image": "https://cdn.sanity.io/images/xi1ruvdt/production/344ae7e6b8b1cb18635e9b5a00fa0bbd851542de-1440x810.png",
+      "mobileImage": "https://cdn.sanity.io/images/xi1ruvdt/production/733fd499da7da152e50a5b26626f68007d4c510f-1080x1920.png",
+      "categories": [
+        {
+          "id": "003594a7-2d2b-49cb-a4ce-9ad0a37b405b",
+          "title": "Small L"
+        },
+        {
+          "id": "d2575890-203d-4d49-8b7a-b25ff076c212",
+          "title": "2 Bed"
+        },
+        {
+          "id": "64762308-71d6-4c3e-8888-bbb6ff59c469",
+          "title": "2.5 Bath"
+        },
+        {
+          "id": "bc4c1e10-aee4-42cb-a4cd-1aac04982768",
+          "title": "2,000-3,000 Sqft"
+        },
+        {
+          "id": "07a4e30f-7e47-4c1c-8c19-f1e0b08c53d3",
+          "title": "Forever Home"
+        }
+      ],
+      "sqft": 2700,
+      "bedroomsNum": 2,
+      "status": "Completed"
+    },
+    {
+      "id": "Td302IfrfX8l8NAesLuGfX",
+      "title": "Elevated Extension",
+      "slug": "elevated-extension",
+      "readableLocation": "South Salem, NY",
+      "hidePage": false,
+      "orderRank": "",
+      "location": {
+        "lat": 41.276291,
+        "lng": -73.56326
+      },
+      "image": "https://cdn.sanity.io/images/xi1ruvdt/production/0fe92123d52c7a8e49acbf3eeb4907df9a8d5397-1440x810.png",
+      "mobileImage": "https://cdn.sanity.io/images/xi1ruvdt/production/56805377857e4ae523075e4b09f6ea531625be34-1080x1920.png",
+      "categories": [
+        {
+          "id": "f18acdd5-c8de-4aef-93fa-1c8fe0058281",
+          "title": "Custom"
+        },
+        {
+          "id": "4de89742-b9ca-4bba-ace3-a8583edb8125",
+          "title": "3 Bed"
+        },
+        {
+          "id": "4116dfb0-6ada-44fb-904c-10761dba7c43",
+          "title": "3 Bath"
+        },
+        {
+          "id": "2b2a4cb2-d286-4064-a278-b8b4db9c919f",
+          "title": "1,500-2,000 Sqft"
+        },
+        {
+          "id": "07a4e30f-7e47-4c1c-8c19-f1e0b08c53d3",
+          "title": "Forever Home"
+        }
+      ],
+      "sqft": 1600,
+      "bedroomsNum": 3,
+      "status": "Design & Permitting"
+    },
+    {
+      "id": "Td302IfrfX8l8NAesLuIV3",
+      "title": "Desert Willow",
+      "slug": "desert-willow",
+      "readableLocation": "Reno, NV",
+      "hidePage": false,
+      "orderRank": "",
+      "location": {
+        "lat": 39.37339,
+        "lng": -119.824
+      },
+      "image": "https://cdn.sanity.io/images/xi1ruvdt/production/b6c68f00b0fd05b9b15389a8ad6864b2081079a9-1440x850.png",
+      "mobileImage": "https://cdn.sanity.io/images/xi1ruvdt/production/80f84dcb84e65bb4cc29b943aca7c22f90388d83-1080x1895.png",
+      "categories": [
+        {
+          "id": "902012a3-1db6-4a55-b153-366229e92025",
+          "title": "Medium Bar"
+        },
+        {
+          "id": "4de89742-b9ca-4bba-ace3-a8583edb8125",
+          "title": "3 Bed"
+        },
+        {
+          "id": "aaf5ba09-27aa-4205-8df9-4228441d176b",
+          "title": "2 Bath"
+        },
+        {
+          "id": "d268b8f2-e5f4-4c6f-83ec-8af1b22f0f04",
+          "title": "1,000-1,500 Sqft"
+        },
+        {
+          "id": "bdbe0b53-e452-4350-9c8b-fb4c901321fe",
+          "title": "ADU"
+        }
+      ],
+      "sqft": 1050,
+      "bedroomsNum": 3,
+      "status": "Design & Permitting"
+    },
+    {
+      "id": "Td302IfrfX8l8NAesLuK0p",
+      "title": "North Peak",
+      "slug": "north-peak",
+      "readableLocation": "Julian, CA",
+      "hidePage": false,
+      "orderRank": "",
+      "location": {
+        "lat": 33.082598,
+        "lng": -116.578226
+      },
+      "image": "https://cdn.sanity.io/images/xi1ruvdt/production/51419a5688876ba0ca2f0ff4f1c0ac16345a4607-1440x810.png",
+      "mobileImage": "https://cdn.sanity.io/images/xi1ruvdt/production/08a5028899133ded43e1cdd73cc5a37a654ad913-1080x1920.png",
+      "categories": [
+        {
+          "id": "003594a7-2d2b-49cb-a4ce-9ad0a37b405b",
+          "title": "Small L"
+        },
+        {
+          "id": "4de89742-b9ca-4bba-ace3-a8583edb8125",
+          "title": "3 Bed"
+        },
+        {
+          "id": "aaf5ba09-27aa-4205-8df9-4228441d176b",
+          "title": "2 Bath"
+        },
+        {
+          "id": "abd6fe98-e64e-4d4c-a89c-8da4db454842",
+          "title": "Dogtrot"
+        },
+        {
+          "id": "d268b8f2-e5f4-4c6f-83ec-8af1b22f0f04",
+          "title": "1,000-1,500 Sqft"
+        },
+        {
+          "id": "da65750e-5902-4353-af41-1b4660511a76",
+          "title": "Investment Property"
+        }
+      ],
+      "sqft": 1044,
+      "bedroomsNum": 3,
+      "status": "Completed"
+    },
+    {
+      "id": "Td302IfrfX8l8NAesLuO4X",
+      "title": "Oak Bluffs House",
+      "slug": "oak-bluffs-house",
+      "readableLocation": "Oak Bluffs, MA",
+      "hidePage": false,
+      "orderRank": "",
+      "location": {
+        "lat": 41.45775488316963,
+        "lng": -70.55728912353516
+      },
+      "image": "https://cdn.sanity.io/images/xi1ruvdt/production/ee9912cbdab0c67e080162bdde1a50588d4cdf1a-1440x850.png",
+      "mobileImage": "https://cdn.sanity.io/images/xi1ruvdt/production/0ce28182891bc2693a58c3fa3669cdef9df21f63-1080x1895.png",
+      "categories": [
+        {
+          "id": "91f68832-4281-4cd0-ae29-87f524ede2f9",
+          "title": "Small Bar"
+        },
+        {
+          "id": "4b2697b1-f12f-451e-807a-b72882b634c9",
+          "title": "1 Bed"
+        },
+        {
+          "id": "aaf5ba09-27aa-4205-8df9-4228441d176b",
+          "title": "2 Bath"
+        },
+        {
+          "id": "cb6e6a9d-78ab-4432-b90b-780c838f7087",
+          "title": "500 - 1,000 Sqft"
+        },
+        {
+          "id": "ee11aca6-a411-4456-9d23-4f04c9893408",
+          "title": "Hybrid Home"
+        }
+      ],
+      "sqft": 1200,
+      "bedroomsNum": 1,
+      "status": "Completed"
+    },
+    {
+      "id": "Td302IfrfX8l8NAesLuQcT",
+      "title": "Chef’s Getaway",
+      "slug": "chefs-getaway",
+      "readableLocation": "Narrowsburg, NY",
+      "hidePage": false,
+      "orderRank": "",
+      "location": {
+        "lat": 41.673619,
+        "lng": -75.056248
+      },
+      "image": "https://cdn.sanity.io/images/xi1ruvdt/production/c0d736982a984f0c73359a4fcc5acbca28c9da9c-1440x800.png",
+      "mobileImage": "https://cdn.sanity.io/images/xi1ruvdt/production/1e158eec0f1144ed9a47e6e28c89cd35c739aae6-1080x1920.png",
+      "categories": [
+        {
+          "id": "f18acdd5-c8de-4aef-93fa-1c8fe0058281",
+          "title": "Custom"
+        },
+        {
+          "id": "4de89742-b9ca-4bba-ace3-a8583edb8125",
+          "title": "3 Bed"
+        },
+        {
+          "id": "aaf5ba09-27aa-4205-8df9-4228441d176b",
+          "title": "2 Bath"
+        },
+        {
+          "id": "2b2a4cb2-d286-4064-a278-b8b4db9c919f",
+          "title": "1,500-2,000 Sqft"
+        },
+        {
+          "id": "91e6a2be-56da-4d78-b1a3-8dfc42db4ec3",
+          "title": "Second Home"
+        }
+      ],
+      "sqft": 1500,
+      "bedroomsNum": 3,
+      "status": "Design & Permitting"
+    },
+    {
+      "id": "Td302IfrfX8l8NAesLuTPD",
+      "title": "Lady Ella's Ridge",
+      "slug": "lady-ellas-ridge",
+      "readableLocation": "Knox County, TN",
+      "hidePage": false,
+      "orderRank": "",
+      "location": {
+        "lat": 36.115374,
+        "lng": -83.765546
+      },
+      "image": "https://cdn.sanity.io/images/xi1ruvdt/production/68927051023c44bd7c29a064afa91ebce5bbf27f-8064x6048.jpg",
+      "mobileImage": "https://cdn.sanity.io/images/xi1ruvdt/production/dc602c52f342c80ebd9a1bfa4c04b683c294c6b7-1080x1920.png",
+      "categories": [
+        {
+          "id": "c2388cd4-93e6-4cc4-bd0e-202020ad162d",
+          "title": "Big Bar"
+        },
+        {
+          "id": "aaf5ba09-27aa-4205-8df9-4228441d176b",
+          "title": "2 Bath"
+        },
+        {
+          "id": "3381386d-05ed-4ea0-98a6-c25c49da4af2",
+          "title": "4 Bed"
+        },
+        {
+          "id": "2b2a4cb2-d286-4064-a278-b8b4db9c919f",
+          "title": "1,500-2,000 Sqft"
+        },
+        {
+          "id": "07a4e30f-7e47-4c1c-8c19-f1e0b08c53d3",
+          "title": "Forever Home"
+        }
+      ],
+      "sqft": 1600,
+      "bedroomsNum": 4,
+      "status": "Design & Permitting"
+    },
+    {
+      "id": "Td302IfrfX8l8NAesLuVdP",
+      "title": "Penobscot Perch",
+      "slug": "penobscot-perch",
+      "readableLocation": "Islesboro, ME",
+      "hidePage": false,
+      "orderRank": "",
+      "location": {
+        "lat": 44.264877,
+        "lng": -68.914047
+      },
+      "image": "https://cdn.sanity.io/images/xi1ruvdt/production/336046ab1032eb4cf05c3f636baae2ae190d86dd-3000x1688.jpg",
+      "mobileImage": "https://cdn.sanity.io/images/xi1ruvdt/production/6d68ce40e4a0555c524f6e84e3eab7f68df96354-1080x1920.png",
+      "categories": [
+        {
+          "id": "f18acdd5-c8de-4aef-93fa-1c8fe0058281",
+          "title": "Custom"
+        },
+        {
+          "id": "64762308-71d6-4c3e-8888-bbb6ff59c469",
+          "title": "2.5 Bath"
+        },
+        {
+          "id": "d2575890-203d-4d49-8b7a-b25ff076c212",
+          "title": "2 Bed"
+        },
+        {
+          "id": "5da61c56-3f1c-434d-89a1-8356bd8f90ba",
+          "title": "3,000+ Sqft"
+        },
+        {
+          "id": "91e6a2be-56da-4d78-b1a3-8dfc42db4ec3",
+          "title": "Second Home"
+        }
+      ],
+      "sqft": 1600,
+      "bedroomsNum": 2,
+      "status": "Completed"
+    },
+    {
+      "id": "Td302IfrfX8l8NAesLuXhj",
+      "title": "Rogue Harbor",
+      "slug": "rogue-harbor",
+      "readableLocation": "Kerhonkson, NY",
+      "hidePage": false,
+      "orderRank": "",
+      "location": {
+        "lat": 41.79649,
+        "lng": -74.3373
+      },
+      "image": "https://cdn.sanity.io/images/xi1ruvdt/production/f29dfbfe88abc34ddf7732cf102cb8c1a8b803d3-2048x1152.jpg",
+      "mobileImage": "https://cdn.sanity.io/images/xi1ruvdt/production/4c99568048f0bac5f71e842f15ee7c2dab083866-1080x1920.png",
+      "categories": [
+        {
+          "id": "c2388cd4-93e6-4cc4-bd0e-202020ad162d",
+          "title": "Big Bar"
+        },
+        {
+          "id": "d2575890-203d-4d49-8b7a-b25ff076c212",
+          "title": "2 Bed"
+        },
+        {
+          "id": "aaf5ba09-27aa-4205-8df9-4228441d176b",
+          "title": "2 Bath"
+        },
+        {
+          "id": "bc4c1e10-aee4-42cb-a4cd-1aac04982768",
+          "title": "2,000-3,000 Sqft"
+        },
+        {
+          "id": "91e6a2be-56da-4d78-b1a3-8dfc42db4ec3",
+          "title": "Second Home"
+        }
+      ],
+      "sqft": 1600,
+      "bedroomsNum": 2,
+      "status": "Design & Permitting"
+    },
+    {
+      "id": "Td302IfrfX8l8NAesLuhFz",
+      "title": "Sunset Beach",
+      "slug": "sunset-beach",
+      "readableLocation": "Westport, WA",
+      "hidePage": false,
+      "orderRank": "",
+      "location": {
+        "lat": 46.89009,
+        "lng": -124.104
+      },
+      "image": "https://cdn.sanity.io/images/xi1ruvdt/production/73464b52d04c9f3e6ced17bf60d03c8c3c4a4e49-2048x1152.jpg",
+      "mobileImage": "https://cdn.sanity.io/images/xi1ruvdt/production/d0f236bbe1303edf412dd260237b8c9f461073f5-1080x1920.png",
+      "categories": [
+        {
+          "id": "f18acdd5-c8de-4aef-93fa-1c8fe0058281",
+          "title": "Custom"
+        },
+        {
+          "id": "d2575890-203d-4d49-8b7a-b25ff076c212",
+          "title": "2 Bed"
+        },
+        {
+          "id": "aaf5ba09-27aa-4205-8df9-4228441d176b",
+          "title": "2 Bath"
+        },
+        {
+          "id": "2b2a4cb2-d286-4064-a278-b8b4db9c919f",
+          "title": "1,500-2,000 Sqft"
+        },
+        {
+          "id": "da65750e-5902-4353-af41-1b4660511a76",
+          "title": "Investment Property"
+        }
+      ],
+      "sqft": 1800,
+      "bedroomsNum": 2,
+      "status": "Design & Permitting"
+    },
+    {
+      "id": "Td302IfrfX8l8NAesLujPF",
+      "title": "Bridge House",
+      "slug": "bridge-house",
+      "readableLocation": "Livingston Manor, NY",
+      "hidePage": false,
+      "orderRank": "",
+      "location": {
+        "lat": 41.854184,
+        "lng": -74.856279
+      },
+      "image": "https://cdn.sanity.io/images/xi1ruvdt/production/b20e03cb6bf7fb7344696a883228cf4e5bae553d-1440x810.png",
+      "mobileImage": "https://cdn.sanity.io/images/xi1ruvdt/production/64745eb5c70d8de5bc87082b270189ec4dc8b950-1080x1920.png",
+      "categories": [
+        {
+          "id": "f18acdd5-c8de-4aef-93fa-1c8fe0058281",
+          "title": "Custom"
+        },
+        {
+          "id": "d2575890-203d-4d49-8b7a-b25ff076c212",
+          "title": "2 Bed"
+        },
+        {
+          "id": "64762308-71d6-4c3e-8888-bbb6ff59c469",
+          "title": "2.5 Bath"
+        },
+        {
+          "id": "2b2a4cb2-d286-4064-a278-b8b4db9c919f",
+          "title": "1,500-2,000 Sqft"
+        },
+        {
+          "id": "91e6a2be-56da-4d78-b1a3-8dfc42db4ec3",
+          "title": "Second Home"
+        }
+      ],
+      "sqft": 1950,
+      "bedroomsNum": 2,
+      "status": "Design & Permitting"
+    },
+    {
+      "id": "Td302IfrfX8l8NAesLulYV",
+      "title": "Ketchum Modern",
+      "slug": "ketchum-modern",
+      "readableLocation": "Ketchum, ID",
+      "hidePage": false,
+      "orderRank": "",
+      "location": {
+        "lat": 43.68477761069073,
+        "lng": -114.38122235865316
+      },
+      "image": "https://cdn.sanity.io/images/xi1ruvdt/production/57dce8f176b93c3db145ff7f14a6d657d4b37c5c-1440x850.png",
+      "mobileImage": "https://cdn.sanity.io/images/xi1ruvdt/production/2ec72f6d96f2356e1b33dcfc74eaabfa462354e7-1080x1895.png",
+      "categories": [
+        {
+          "id": "003594a7-2d2b-49cb-a4ce-9ad0a37b405b",
+          "title": "Small L"
+        },
+        {
+          "id": "d2575890-203d-4d49-8b7a-b25ff076c212",
+          "title": "2 Bed"
+        },
+        {
+          "id": "64762308-71d6-4c3e-8888-bbb6ff59c469",
+          "title": "2.5 Bath"
+        },
+        {
+          "id": "bc4c1e10-aee4-42cb-a4cd-1aac04982768",
+          "title": "2,000-3,000 Sqft"
+        },
+        {
+          "id": "07a4e30f-7e47-4c1c-8c19-f1e0b08c53d3",
+          "title": "Forever Home"
+        }
+      ],
+      "sqft": 2100,
+      "bedroomsNum": 2,
+      "status": "Completed"
+    },
+    {
+      "id": "Td302IfrfX8l8NAesLunO1",
+      "title": "Arrowhead Ridge",
+      "slug": "arrowhead-ridge",
+      "readableLocation": "Saugerties, NY",
+      "hidePage": false,
+      "orderRank": "",
+      "location": {
+        "lat": 42.104135,
+        "lng": -74.041905
+      },
+      "image": "https://cdn.sanity.io/images/xi1ruvdt/production/2867afd2262b02bd559af982c9d4fccd0d2e08c6-1440x810.png",
+      "mobileImage": "https://cdn.sanity.io/images/xi1ruvdt/production/7a549a05bed6f37b45be1cc499dbe7fb15948a0f-1080x1920.png",
+      "categories": [
+        {
+          "id": "f91ae3c3-a007-42f9-8841-ba28af9d85f5",
+          "title": "Big L"
+        },
+        {
+          "id": "d2575890-203d-4d49-8b7a-b25ff076c212",
+          "title": "2 Bed"
+        },
+        {
+          "id": "64762308-71d6-4c3e-8888-bbb6ff59c469",
+          "title": "2.5 Bath"
+        },
+        {
+          "id": "bc4c1e10-aee4-42cb-a4cd-1aac04982768",
+          "title": "2,000-3,000 Sqft"
+        },
+        {
+          "id": "07a4e30f-7e47-4c1c-8c19-f1e0b08c53d3",
+          "title": "Forever Home"
+        },
+        {
+          "id": "bdbe0b53-e452-4350-9c8b-fb4c901321fe",
+          "title": "ADU"
+        }
+      ],
+      "sqft": 2300,
+      "bedroomsNum": 2,
+      "status": "Completed"
+    },
+    {
+      "id": "Td302IfrfX8l8NAesLupSL",
+      "title": "Long Meadow House",
+      "slug": "long-meadow-house",
+      "readableLocation": "Livingston Manor, NY",
+      "hidePage": false,
+      "orderRank": "",
+      "location": {
+        "lat": 41.929845,
+        "lng": -74.797438
+      },
+      "image": "https://cdn.sanity.io/images/xi1ruvdt/production/2fb154c49b8588eb1ac5ae7729afdb2c5478ef00-1440x800.png",
+      "mobileImage": "https://cdn.sanity.io/images/xi1ruvdt/production/0acd9f35cbf2ce155c20eeda4f31c5877be305e0-1080x1920.png",
+      "categories": [
+        {
+          "id": "2b2cce19-5cd4-4df1-9043-e0009ceb838b",
+          "title": "Village"
+        },
+        {
+          "id": "d2575890-203d-4d49-8b7a-b25ff076c212",
+          "title": "2 Bed"
+        },
+        {
+          "id": "64762308-71d6-4c3e-8888-bbb6ff59c469",
+          "title": "2.5 Bath"
+        },
+        {
+          "id": "bc4c1e10-aee4-42cb-a4cd-1aac04982768",
+          "title": "2,000-3,000 Sqft"
+        },
+        {
+          "id": "91e6a2be-56da-4d78-b1a3-8dfc42db4ec3",
+          "title": "Second Home"
+        }
+      ],
+      "sqft": 2400,
+      "bedroomsNum": 2,
+      "status": "Design & Permitting"
+    },
+    {
+      "id": "Td302IfrfX8l8NAesLuqtB",
+      "title": "Huckleberry Heights",
+      "slug": "huckleberry-heights",
+      "readableLocation": "Echo Lake, CA",
+      "hidePage": false,
+      "orderRank": "",
+      "location": {
+        "lat": 38.83379,
+        "lng": -120.041
+      },
+      "image": "https://cdn.sanity.io/images/xi1ruvdt/production/6a32c616393a799b4977f0e60deca0ba9f049b85-2048x1152.jpg",
+      "mobileImage": "https://cdn.sanity.io/images/xi1ruvdt/production/0603c7954f0d0bc5d8e4b84887062c182287838b-1080x1920.png",
+      "categories": [
+        {
+          "id": "f91ae3c3-a007-42f9-8841-ba28af9d85f5",
+          "title": "Big L"
+        },
+        {
+          "id": "d2575890-203d-4d49-8b7a-b25ff076c212",
+          "title": "2 Bed"
+        },
+        {
+          "id": "64762308-71d6-4c3e-8888-bbb6ff59c469",
+          "title": "2.5 Bath"
+        },
+        {
+          "id": "bc4c1e10-aee4-42cb-a4cd-1aac04982768",
+          "title": "2,000-3,000 Sqft"
+        },
+        {
+          "id": "07a4e30f-7e47-4c1c-8c19-f1e0b08c53d3",
+          "title": "Forever Home"
+        }
+      ],
+      "sqft": 2500,
+      "bedroomsNum": 2,
+      "status": "Design & Permitting"
+    },
+    {
+      "id": "Td302IfrfX8l8NAesLusYp",
+      "title": "Fremont Forever Home",
+      "slug": "fremont-forever-home",
+      "readableLocation": "Fremont Center, NY",
+      "hidePage": false,
+      "orderRank": "",
+      "location": {
+        "lat": 41.84231,
+        "lng": -75.0429
+      },
+      "image": "https://cdn.sanity.io/images/xi1ruvdt/production/5c494328c3c94eea753b3e02732909b31d3b41f5-3000x1688.jpg",
+      "mobileImage": "https://cdn.sanity.io/images/xi1ruvdt/production/ddf2b391244d56a5c8e38abf665265caaa7b254a-1080x1920.png",
+      "categories": [
+        {
+          "id": "f91ae3c3-a007-42f9-8841-ba28af9d85f5",
+          "title": "Big L"
+        },
+        {
+          "id": "3381386d-05ed-4ea0-98a6-c25c49da4af2",
+          "title": "4 Bed"
+        },
+        {
+          "id": "64762308-71d6-4c3e-8888-bbb6ff59c469",
+          "title": "2.5 Bath"
+        },
+        {
+          "id": "5da61c56-3f1c-434d-89a1-8356bd8f90ba",
+          "title": "3,000+ Sqft"
+        },
+        {
+          "id": "07a4e30f-7e47-4c1c-8c19-f1e0b08c53d3",
+          "title": "Forever Home"
+        },
+        {
+          "id": "2b2cce19-5cd4-4df1-9043-e0009ceb838b",
+          "title": "Village"
+        }
+      ],
+      "sqft": 2700,
+      "bedroomsNum": 4,
+      "status": "Completed"
+    },
+    {
+      "id": "Td302IfrfX8l8NAesLuuYD",
+      "title": "Orange Plum Lane",
+      "slug": "orange-plum-lane",
+      "readableLocation": "Asheville, NC",
+      "hidePage": false,
+      "orderRank": "",
+      "location": {
+        "lat": 35.55429,
+        "lng": -82.5035
+      },
+      "image": "https://cdn.sanity.io/images/xi1ruvdt/production/5c0098b48a313cce5e6bd1d718048cb6816624da-2048x1152.jpg",
+      "mobileImage": "https://cdn.sanity.io/images/xi1ruvdt/production/a2b82acfabbd054d7312374793a3e23e9b772bf8-1080x1920.png",
+      "categories": [
+        {
+          "id": "4de89742-b9ca-4bba-ace3-a8583edb8125",
+          "title": "3 Bed"
+        },
+        {
+          "id": "64762308-71d6-4c3e-8888-bbb6ff59c469",
+          "title": "2.5 Bath"
+        },
+        {
+          "id": "07a4e30f-7e47-4c1c-8c19-f1e0b08c53d3",
+          "title": "Forever Home"
+        },
+        {
+          "id": "bc4c1e10-aee4-42cb-a4cd-1aac04982768",
+          "title": "2,000-3,000 Sqft"
+        },
+        {
+          "id": "f91ae3c3-a007-42f9-8841-ba28af9d85f5",
+          "title": "Big L"
+        }
+      ],
+      "sqft": 2900,
+      "bedroomsNum": 3,
+      "status": "Completed"
+    },
+    {
+      "id": "Td302IfrfX8l8NAesLuwIn",
+      "title": "Churchtown Road",
+      "slug": "churchtown-road",
+      "readableLocation": "Copake Lake, NY",
+      "hidePage": false,
+      "orderRank": "",
+      "location": {
+        "lat": 42.149254,
+        "lng": -73.637206
+      },
+      "image": "https://cdn.sanity.io/images/xi1ruvdt/production/3e98f80da270b4d4cbc0621256152fcaffcdd726-1440x810.jpg",
+      "mobileImage": "https://cdn.sanity.io/images/xi1ruvdt/production/a817401dada1d8a75d1183a28c19a85506afb90d-1080x1920.png",
+      "categories": [
+        {
+          "id": "f91ae3c3-a007-42f9-8841-ba28af9d85f5",
+          "title": "Big L"
+        },
+        {
+          "id": "3ed52592-1a8e-4837-8860-4ce30cf794e9",
+          "title": "ADU"
+        },
+        {
+          "id": "1833241e-2f57-4778-be6c-16548ed1bb34",
+          "title": "5 Bed"
+        },
+        {
+          "id": "6560ded0-8a5b-432d-a16c-09ab93a6efed",
+          "title": "4 Bath"
+        },
+        {
+          "id": "5da61c56-3f1c-434d-89a1-8356bd8f90ba",
+          "title": "3,000+ Sqft"
+        },
+        {
+          "id": "07a4e30f-7e47-4c1c-8c19-f1e0b08c53d3",
+          "title": "Forever Home"
+        }
+      ],
+      "sqft": 3100,
+      "bedroomsNum": 5,
+      "status": "Design & Permitting"
+    },
+    {
+      "id": "XuTXUZhMCnonpANBvCtFon",
+      "title": "Blueberry Hill ADU",
+      "slug": "blueberry-hill-adu",
+      "readableLocation": "Callicoon, NY",
+      "hidePage": false,
+      "orderRank": "",
+      "location": {
+        "lat": 41.74699,
+        "lng": -74.9564
+      },
+      "image": "https://cdn.sanity.io/images/xi1ruvdt/production/6015a1a13a97d8b2cf7e19d320b7fc3292d6e5b9-2160x1440.jpg",
+      "mobileImage": "https://cdn.sanity.io/images/xi1ruvdt/production/3195148e971265b62cb87c025616ce89fba994e7-1080x1920.png",
+      "categories": [
+        {
+          "id": "3ed52592-1a8e-4837-8860-4ce30cf794e9",
+          "title": "ADU"
+        },
+        {
+          "id": "a11335c4-7389-404a-9503-aa11209d4a8e",
+          "title": "Studio"
+        },
+        {
+          "id": "9ad9de0f-6963-4fb8-929e-5a4aabec97d0",
+          "title": "1 Bath"
+        },
+        {
+          "id": "41c68a93-5849-45ed-be0c-ccbffcf67997",
+          "title": "<500 Sqft"
+        },
+        {
+          "id": "bdbe0b53-e452-4350-9c8b-fb4c901321fe",
+          "title": "ADU"
+        }
+      ],
+      "sqft": 200,
+      "bedroomsNum": 0,
+      "status": "Completed"
+    },
+    {
+      "id": "XuTXUZhMCnonpANBvCtInj",
+      "title": "Bloomer Lane",
+      "slug": "bloomer-lane",
+      "readableLocation": "Livingston Manor, NY",
+      "hidePage": false,
+      "orderRank": "",
+      "location": {
+        "lat": 41.90036,
+        "lng": -74.8282
+      },
+      "image": "https://cdn.sanity.io/images/xi1ruvdt/production/087912e9b945ca5251ae21835fbfc4e15495cf07-1440x850.png",
+      "mobileImage": "https://cdn.sanity.io/images/xi1ruvdt/production/0fdd34ddf430972439af7c645e460720b63068f5-1080x1895.png",
+      "categories": [
+        {
+          "id": "3ed52592-1a8e-4837-8860-4ce30cf794e9",
+          "title": "ADU"
+        },
+        {
+          "id": "a11335c4-7389-404a-9503-aa11209d4a8e",
+          "title": "Studio"
+        },
+        {
+          "id": "9ad9de0f-6963-4fb8-929e-5a4aabec97d0",
+          "title": "1 Bath"
+        },
+        {
+          "id": "41c68a93-5849-45ed-be0c-ccbffcf67997",
+          "title": "<500 Sqft"
+        },
+        {
+          "id": "bdbe0b53-e452-4350-9c8b-fb4c901321fe",
+          "title": "ADU"
+        }
+      ],
+      "sqft": 416,
+      "bedroomsNum": 0,
+      "status": "Completed"
+    },
+    {
+      "id": "XuTXUZhMCnonpANBvCtKRd",
+      "title": "Hudson Valley Pool House",
+      "slug": "hudson-valley-pool-house",
+      "readableLocation": "Red Hook, NY",
+      "hidePage": false,
+      "orderRank": "",
+      "location": {
+        "lat": 41.99509,
+        "lng": -73.8754
+      },
+      "image": "https://cdn.sanity.io/images/xi1ruvdt/production/41ac6f36ef05d259d30c1ed66d425cb0c6b8175d-1440x810.png",
+      "mobileImage": "https://cdn.sanity.io/images/xi1ruvdt/production/a7ab95882c3565136c2d9044b3548884c9c5f4f4-1080x1920.png",
+      "categories": [
+        {
+          "id": "3ed52592-1a8e-4837-8860-4ce30cf794e9",
+          "title": "ADU"
+        },
+        {
+          "id": "a11335c4-7389-404a-9503-aa11209d4a8e",
+          "title": "Studio"
+        },
+        {
+          "id": "9ad9de0f-6963-4fb8-929e-5a4aabec97d0",
+          "title": "1 Bath"
+        },
+        {
+          "id": "41c68a93-5849-45ed-be0c-ccbffcf67997",
+          "title": "<500 Sqft"
+        },
+        {
+          "id": "bdbe0b53-e452-4350-9c8b-fb4c901321fe",
+          "title": "ADU"
+        }
+      ],
+      "sqft": 421,
+      "bedroomsNum": 0,
+      "status": "Design & Permitting"
+    },
+    {
+      "id": "XuTXUZhMCnonpANBvCtMD5",
+      "title": "Moose Aly Guest House",
+      "slug": "moose-aly-guest-house",
+      "readableLocation": "Johnson, VT",
+      "hidePage": false,
+      "orderRank": "",
+      "location": {
+        "lat": 44.6537,
+        "lng": -72.668363
+      },
+      "image": "https://cdn.sanity.io/images/xi1ruvdt/production/39d6a22295c5e94f66fc02a9278881ce7d60a83d-1440x810.png",
+      "mobileImage": "https://cdn.sanity.io/images/xi1ruvdt/production/189d7a1e5e7b7675fe1fa00fe4a03dbbacbcea40-1080x1920.png",
+      "categories": [
+        {
+          "id": "91f68832-4281-4cd0-ae29-87f524ede2f9",
+          "title": "Small Bar"
+        },
+        {
+          "id": "9ad9de0f-6963-4fb8-929e-5a4aabec97d0",
+          "title": "1 Bath"
+        },
+        {
+          "id": "d268b8f2-e5f4-4c6f-83ec-8af1b22f0f04",
+          "title": "1,000-1,500 Sqft"
+        },
+        {
+          "id": "4de89742-b9ca-4bba-ace3-a8583edb8125",
+          "title": "3 Bed"
+        },
+        {
+          "id": "bdbe0b53-e452-4350-9c8b-fb4c901321fe",
+          "title": "ADU"
+        }
+      ],
+      "sqft": 950,
+      "bedroomsNum": 3,
+      "status": "Design & Permitting"
+    },
+    {
+      "id": "XuTXUZhMCnonpANBvCtOLB",
+      "title": "Forest Escape",
+      "slug": "forest-escape",
+      "readableLocation": "Cherrytown, NY",
+      "hidePage": false,
+      "orderRank": "",
+      "location": {
+        "lat": 41.8301875,
+        "lng": -74.3301875
+      },
+      "image": "https://cdn.sanity.io/images/xi1ruvdt/production/c21ae91b47806e677a2001dc9f24b64dd42393be-1440x960.png",
+      "mobileImage": "https://cdn.sanity.io/images/xi1ruvdt/production/6c268e9e5a8dc5769c416ab7d1461115edee6475-1080x1920.png",
+      "categories": [
+        {
+          "id": "902012a3-1db6-4a55-b153-366229e92025",
+          "title": "Medium Bar"
+        },
+        {
+          "id": "4de89742-b9ca-4bba-ace3-a8583edb8125",
+          "title": "3 Bed"
+        },
+        {
+          "id": "aaf5ba09-27aa-4205-8df9-4228441d176b",
+          "title": "2 Bath"
+        },
+        {
+          "id": "d268b8f2-e5f4-4c6f-83ec-8af1b22f0f04",
+          "title": "1,000-1,500 Sqft"
+        },
+        {
+          "id": "da65750e-5902-4353-af41-1b4660511a76",
+          "title": "Investment Property"
+        }
+      ],
+      "sqft": 1250,
+      "bedroomsNum": 3,
+      "status": "Design & Permitting"
+    },
+    {
+      "id": "XuTXUZhMCnonpANBvCtOwv",
+      "title": "Appalachian Retreat",
+      "slug": "appalachian-retreat",
+      "readableLocation": "Hazard, KY",
+      "hidePage": false,
+      "orderRank": "",
+      "location": {
+        "lat": 37.235422,
+        "lng": -83.154329
+      },
+      "image": "https://cdn.sanity.io/images/xi1ruvdt/production/3d6b3177b98085d0999a62a0670540539c2f6de8-2160x1215.jpg",
+      "mobileImage": "https://cdn.sanity.io/images/xi1ruvdt/production/de57d1578de3604b2399b1b12b89751f59eba70d-1080x1920.png",
+      "categories": [
+        {
+          "id": "003594a7-2d2b-49cb-a4ce-9ad0a37b405b",
+          "title": "Small L"
+        },
+        {
+          "id": "4de89742-b9ca-4bba-ace3-a8583edb8125",
+          "title": "3 Bed"
+        },
+        {
+          "id": "aaf5ba09-27aa-4205-8df9-4228441d176b",
+          "title": "2 Bath"
+        },
+        {
+          "id": "d268b8f2-e5f4-4c6f-83ec-8af1b22f0f04",
+          "title": "1,000-1,500 Sqft"
+        },
+        {
+          "id": "07a4e30f-7e47-4c1c-8c19-f1e0b08c53d3",
+          "title": "Forever Home"
+        }
+      ],
+      "sqft": 1100,
+      "bedroomsNum": 3,
+      "status": "Design & Permitting"
+    },
+    {
+      "id": "XuTXUZhMCnonpANBvCtQTH",
+      "title": "Fisherman's Retreat",
+      "slug": "fishermans-retreat",
+      "readableLocation": "Kenoza Lake, NY",
+      "hidePage": false,
+      "orderRank": "",
+      "location": {
+        "lat": 41.750355,
+        "lng": -74.959325
+      },
+      "image": "https://cdn.sanity.io/images/xi1ruvdt/production/d2fcb349a4bb5bfcc2024e3512adac575c562801-2048x1366.jpg",
+      "mobileImage": "https://cdn.sanity.io/images/xi1ruvdt/production/b8c585daab356a4b7d5f2f06583ea03f2048637e-1080x1920.png",
+      "categories": [
+        {
+          "id": "902012a3-1db6-4a55-b153-366229e92025",
+          "title": "Medium Bar"
+        },
+        {
+          "id": "d2575890-203d-4d49-8b7a-b25ff076c212",
+          "title": "2 Bed"
+        },
+        {
+          "id": "aaf5ba09-27aa-4205-8df9-4228441d176b",
+          "title": "2 Bath"
+        },
+        {
+          "id": "2b2a4cb2-d286-4064-a278-b8b4db9c919f",
+          "title": "1,500-2,000 Sqft"
+        },
+        {
+          "id": "da65750e-5902-4353-af41-1b4660511a76",
+          "title": "Investment Property"
+        }
+      ],
+      "sqft": 1250,
+      "bedroomsNum": 2,
+      "status": "Completed"
+    },
+    {
+      "id": "XuTXUZhMCnonpANBvCtSAx",
+      "title": "Beechnut Road",
+      "slug": "beechnut-road",
+      "readableLocation": "Peru, VT",
+      "hidePage": false,
+      "orderRank": "",
+      "location": {
+        "lat": 43.2368929,
+        "lng": -72.8934166
+      },
+      "image": "https://cdn.sanity.io/images/xi1ruvdt/production/f5e76100efd32c939bdfe725062f840ba9220cc9-2048x1152.jpg",
+      "mobileImage": "https://cdn.sanity.io/images/xi1ruvdt/production/689814f417113d23434de81c533a74792bf83e85-1080x1920.png",
+      "categories": [
+        {
+          "id": "902012a3-1db6-4a55-b153-366229e92025",
+          "title": "Medium Bar"
+        },
+        {
+          "id": "d2575890-203d-4d49-8b7a-b25ff076c212",
+          "title": "2 Bed"
+        },
+        {
+          "id": "aaf5ba09-27aa-4205-8df9-4228441d176b",
+          "title": "2 Bath"
+        },
+        {
+          "id": "d268b8f2-e5f4-4c6f-83ec-8af1b22f0f04",
+          "title": "1,000-1,500 Sqft"
+        },
+        {
+          "id": "91e6a2be-56da-4d78-b1a3-8dfc42db4ec3",
+          "title": "Second Home"
+        }
+      ],
+      "sqft": 1250,
+      "bedroomsNum": 2,
+      "status": "Design & Permitting"
+    },
+    {
+      "id": "XuTXUZhMCnonpANBvCtU0B",
+      "title": "Endless Meadow House",
+      "slug": "endless-meadow-house",
+      "readableLocation": "Hobart, NY",
+      "hidePage": false,
+      "orderRank": "",
+      "location": {
+        "lat": 42.363962,
+        "lng": -74.689482
+      },
+      "image": "https://cdn.sanity.io/images/xi1ruvdt/production/6d3a862d9d5bdd023c5ee3a8f40378c4d26ed2c8-2048x1366.jpg",
+      "mobileImage": "https://cdn.sanity.io/images/xi1ruvdt/production/9c61ba1fcc6645e647b9dd9dba748a88fdf747f2-1080x1920.png",
+      "categories": [
+        {
+          "id": "4de89742-b9ca-4bba-ace3-a8583edb8125",
+          "title": "3 Bed"
+        },
+        {
+          "id": "aaf5ba09-27aa-4205-8df9-4228441d176b",
+          "title": "2 Bath"
+        },
+        {
+          "id": "003594a7-2d2b-49cb-a4ce-9ad0a37b405b",
+          "title": "Small L"
+        },
+        {
+          "id": "d268b8f2-e5f4-4c6f-83ec-8af1b22f0f04",
+          "title": "1,000-1,500 Sqft"
+        },
+        {
+          "id": "da65750e-5902-4353-af41-1b4660511a76",
+          "title": "Investment Property"
+        }
+      ],
+      "sqft": 1400,
+      "bedroomsNum": 3,
+      "status": "Design & Permitting"
+    },
+    {
+      "id": "XuTXUZhMCnonpANBvCtVpP",
+      "title": "The Straw House",
+      "slug": "the-straw-house",
+      "readableLocation": "",
+      "hidePage": false,
+      "orderRank": "",
+      "location": null,
+      "image": "https://cdn.sanity.io/images/xi1ruvdt/production/5a54cf117774acbd5640dac8432bbbcd629ddd8c-2500x1406.jpg",
+      "mobileImage": "https://cdn.sanity.io/images/xi1ruvdt/production/4a67e5bf51207e641205bdde43b77d3549034a5a-1080x1920.png",
+      "categories": [
+        {
+          "id": "902012a3-1db6-4a55-b153-366229e92025",
+          "title": "Medium Bar"
+        },
+        {
+          "id": "4de89742-b9ca-4bba-ace3-a8583edb8125",
+          "title": "3 Bed"
+        },
+        {
+          "id": "9ad9de0f-6963-4fb8-929e-5a4aabec97d0",
+          "title": "1 Bath"
+        },
+        {
+          "id": "2b2a4cb2-d286-4064-a278-b8b4db9c919f",
+          "title": "1,500-2,000 Sqft"
+        },
+        {
+          "id": "91e6a2be-56da-4d78-b1a3-8dfc42db4ec3",
+          "title": "Second Home"
+        }
+      ],
+      "sqft": 1400,
+      "bedroomsNum": 3,
+      "status": "Design & Permitting"
+    },
+    {
+      "id": "XuTXUZhMCnonpANBvCtXPX",
+      "title": "Cochecton Cottage",
+      "slug": "cochecton-cottage",
+      "readableLocation": "Narrowsburg, NY",
+      "hidePage": false,
+      "orderRank": "",
+      "location": {
+        "lat": 41.636678,
+        "lng": -75.02458
+      },
+      "image": "https://cdn.sanity.io/images/xi1ruvdt/production/05794303ef34c3c826659fcfee30bee17b227776-1130x636.png",
+      "mobileImage": "https://cdn.sanity.io/images/xi1ruvdt/production/b8fc5e2a88c01a846ac822d57672b66cd0fae14f-1080x1920.png",
+      "categories": [
+        {
+          "id": "c2388cd4-93e6-4cc4-bd0e-202020ad162d",
+          "title": "Big Bar"
+        },
+        {
+          "id": "3381386d-05ed-4ea0-98a6-c25c49da4af2",
+          "title": "4 Bed"
+        },
+        {
+          "id": "aaf5ba09-27aa-4205-8df9-4228441d176b",
+          "title": "2 Bath"
+        },
+        {
+          "id": "2b2a4cb2-d286-4064-a278-b8b4db9c919f",
+          "title": "1,500-2,000 Sqft"
+        },
+        {
+          "id": "91e6a2be-56da-4d78-b1a3-8dfc42db4ec3",
+          "title": "Second Home"
+        }
+      ],
+      "sqft": 1600,
+      "bedroomsNum": 4,
+      "status": "Design & Permitting"
+    },
+    {
+      "id": "XuTXUZhMCnonpANBvCteiR",
+      "title": "Beaver Brook",
+      "slug": "beaver-brook",
+      "readableLocation": "Eldred, NY",
+      "hidePage": false,
+      "orderRank": "",
+      "location": {
+        "lat": 41.533914,
+        "lng": -74.923796
+      },
+      "image": "https://cdn.sanity.io/images/xi1ruvdt/production/023f15276a079e42e88e7edd021c0306ab47e313-1440x850.png",
+      "mobileImage": "https://cdn.sanity.io/images/xi1ruvdt/production/d561e8b1cc35ea7bbad02509d6f63d214b8c9b86-1080x1895.png",
+      "categories": [
+        {
+          "id": "902012a3-1db6-4a55-b153-366229e92025",
+          "title": "Medium Bar"
+        },
+        {
+          "id": "4de89742-b9ca-4bba-ace3-a8583edb8125",
+          "title": "3 Bed"
+        },
+        {
+          "id": "aaf5ba09-27aa-4205-8df9-4228441d176b",
+          "title": "2 Bath"
+        },
+        {
+          "id": "d268b8f2-e5f4-4c6f-83ec-8af1b22f0f04",
+          "title": "1,000-1,500 Sqft"
+        },
+        {
+          "id": "ee11aca6-a411-4456-9d23-4f04c9893408",
+          "title": "Hybrid Home"
+        }
+      ],
+      "sqft": 1600,
+      "bedroomsNum": 3,
+      "status": "Design & Permitting"
+    },
+    {
+      "id": "XuTXUZhMCnonpANBvCtnbT",
+      "title": "Garden Home",
+      "slug": "garden-home",
+      "readableLocation": "Kingston, NY",
+      "hidePage": false,
+      "orderRank": "",
+      "location": {
+        "lat": 41.985399,
+        "lng": -74.031323
+      },
+      "image": "https://cdn.sanity.io/images/xi1ruvdt/production/c5749355747204a48ad9eee6df922eb1dde33a58-1440x800.png",
+      "mobileImage": "https://cdn.sanity.io/images/xi1ruvdt/production/3393c2f660887df9ee52d2ffa5ed7eab658b336f-1080x1920.png",
+      "categories": [
+        {
+          "id": "2b2cce19-5cd4-4df1-9043-e0009ceb838b",
+          "title": "Village"
+        },
+        {
+          "id": "64762308-71d6-4c3e-8888-bbb6ff59c469",
+          "title": "2.5 Bath"
+        },
+        {
+          "id": "2b2a4cb2-d286-4064-a278-b8b4db9c919f",
+          "title": "1,500-2,000 Sqft"
+        },
+        {
+          "id": "d2575890-203d-4d49-8b7a-b25ff076c212",
+          "title": "2 Bed"
+        },
+        {
+          "id": "07a4e30f-7e47-4c1c-8c19-f1e0b08c53d3",
+          "title": "Forever Home"
+        }
+      ],
+      "sqft": 1800,
+      "bedroomsNum": 2,
+      "status": "Design & Permitting"
+    },
+    {
+      "id": "XuTXUZhMCnonpANBvCtpFN",
+      "title": "Twin Mountain",
+      "slug": "twin-mountain",
+      "readableLocation": "Carroll, NH",
+      "hidePage": false,
+      "orderRank": "",
+      "location": {
+        "lat": 44.291335,
+        "lng": -71.539421
+      },
+      "image": "https://cdn.sanity.io/images/xi1ruvdt/production/1414f42fb2fb2677d706625820fb62a2c26bee84-3000x1688.jpg",
+      "mobileImage": "https://cdn.sanity.io/images/xi1ruvdt/production/1bd72ac6094636f2132dd056de6da827ce4f531f-1080x1920.png",
+      "categories": [
+        {
+          "id": "902012a3-1db6-4a55-b153-366229e92025",
+          "title": "Medium Bar"
+        },
+        {
+          "id": "1833241e-2f57-4778-be6c-16548ed1bb34",
+          "title": "5 Bed"
+        },
+        {
+          "id": "6560ded0-8a5b-432d-a16c-09ab93a6efed",
+          "title": "4 Bath"
+        },
+        {
+          "id": "5da61c56-3f1c-434d-89a1-8356bd8f90ba",
+          "title": "3,000+ Sqft"
+        },
+        {
+          "id": "ee11aca6-a411-4456-9d23-4f04c9893408",
+          "title": "Hybrid Home"
+        }
+      ],
+      "sqft": 1700,
+      "bedroomsNum": 5,
+      "status": "Design & Permitting"
+    },
+    {
+      "id": "XuTXUZhMCnonpANBvCtrJh",
+      "title": "Roundtop Road",
+      "slug": "roundtop-road",
+      "readableLocation": "Germantown, NY",
+      "hidePage": false,
+      "orderRank": "",
+      "location": {
+        "lat": 42.1194042,
+        "lng": -73.8955348
+      },
+      "image": "https://cdn.sanity.io/images/xi1ruvdt/production/fa08a6078d1194204890a38277629015496ef662-2048x1152.jpg",
+      "mobileImage": "https://cdn.sanity.io/images/xi1ruvdt/production/5018b04797e024eca58d4dc4c73052f888881c8d-1080x1920.png",
+      "categories": [
+        {
+          "id": "003594a7-2d2b-49cb-a4ce-9ad0a37b405b",
+          "title": "Small L"
+        },
+        {
+          "id": "4de89742-b9ca-4bba-ace3-a8583edb8125",
+          "title": "3 Bed"
+        },
+        {
+          "id": "64762308-71d6-4c3e-8888-bbb6ff59c469",
+          "title": "2.5 Bath"
+        },
+        {
+          "id": "2b2a4cb2-d286-4064-a278-b8b4db9c919f",
+          "title": "1,500-2,000 Sqft"
+        },
+        {
+          "id": "07a4e30f-7e47-4c1c-8c19-f1e0b08c53d3",
+          "title": "Forever Home"
+        }
+      ],
+      "sqft": 1771,
+      "bedroomsNum": 3,
+      "status": "Design & Permitting"
+    },
+    {
+      "id": "XuTXUZhMCnonpANBvCtt8v",
+      "title": "Hidden Valley Lake",
+      "slug": "hidden-valley-lake",
+      "readableLocation": "Kingston, NY",
+      "hidePage": false,
+      "orderRank": "",
+      "location": {
+        "lat": 41.865278,
+        "lng": -74.070832
+      },
+      "image": "https://cdn.sanity.io/images/xi1ruvdt/production/10270753c349132665b93f591273d70e481dc538-1250x703.jpg",
+      "mobileImage": "https://cdn.sanity.io/images/xi1ruvdt/production/052f0cd65d92040db454c702628dea76560f560c-1080x1920.png",
+      "categories": [
+        {
+          "id": "f91ae3c3-a007-42f9-8841-ba28af9d85f5",
+          "title": "Big L"
+        },
+        {
+          "id": "d2575890-203d-4d49-8b7a-b25ff076c212",
+          "title": "2 Bed"
+        },
+        {
+          "id": "64762308-71d6-4c3e-8888-bbb6ff59c469",
+          "title": "2.5 Bath"
+        },
+        {
+          "id": "bc4c1e10-aee4-42cb-a4cd-1aac04982768",
+          "title": "2,000-3,000 Sqft"
+        },
+        {
+          "id": "da65750e-5902-4353-af41-1b4660511a76",
+          "title": "Investment Property"
+        }
+      ],
+      "sqft": 1800,
+      "bedroomsNum": 2,
+      "status": "Design & Permitting"
+    },
+    {
+      "id": "XuTXUZhMCnonpANBvCtuTx",
+      "title": "Creekside Compound",
+      "slug": "creekside-compound",
+      "readableLocation": "Earlton, NY",
+      "hidePage": false,
+      "orderRank": "",
+      "location": {
+        "lat": 42.337695,
+        "lng": -73.909239
+      },
+      "image": "https://cdn.sanity.io/images/xi1ruvdt/production/212b49dc352468037ad6e960041b3be578005dcc-1440x810.jpg",
+      "mobileImage": "https://cdn.sanity.io/images/xi1ruvdt/production/e8a6129bd406ce836040a59a6441300975295265-1080x1920.png",
+      "categories": [
+        {
+          "id": "902012a3-1db6-4a55-b153-366229e92025",
+          "title": "Medium Bar"
+        },
+        {
+          "id": "c2388cd4-93e6-4cc4-bd0e-202020ad162d",
+          "title": "Big Bar"
+        },
+        {
+          "id": "a0455486-b1d9-4748-8a98-854025f0436c",
+          "title": "6+ Bed"
+        },
+        {
+          "id": "848a889d-89ce-47eb-9a03-aac336235db3",
+          "title": "4+ Bath"
+        },
+        {
+          "id": "5da61c56-3f1c-434d-89a1-8356bd8f90ba",
+          "title": "3,000+ Sqft"
+        },
+        {
+          "id": "b5cd187e-149d-4cc4-aa42-5d3bc195e7d5",
+          "title": "Multi-Generational Compound"
+        }
+      ],
+      "sqft": 1800,
+      "bedroomsNum": 6,
+      "status": "Completed"
+    },
+    {
+      "id": "XuTXUZhMCnonpANBvCtvZt",
+      "title": "Walla Walla",
+      "slug": "walla-walla",
+      "readableLocation": "Walla Walla, WA",
+      "hidePage": false,
+      "orderRank": "",
+      "location": {
+        "lat": 46.0645809,
+        "lng": -118.3430209
+      },
+      "image": "https://cdn.sanity.io/images/xi1ruvdt/production/229bbd46ce998a03c741b1d1f4900e3a5fe551e9-2048x1152.jpg",
+      "mobileImage": "https://cdn.sanity.io/images/xi1ruvdt/production/c0231e9c270885f534bd3e46a6cd1a0e376ba157-1080x1920.png",
+      "categories": [
+        {
+          "id": "abd6fe98-e64e-4d4c-a89c-8da4db454842",
+          "title": "Dogtrot"
+        },
+        {
+          "id": "2b2cce19-5cd4-4df1-9043-e0009ceb838b",
+          "title": "Village"
+        },
+        {
+          "id": "1833241e-2f57-4778-be6c-16548ed1bb34",
+          "title": "5 Bed"
+        },
+        {
+          "id": "848a889d-89ce-47eb-9a03-aac336235db3",
+          "title": "4+ Bath"
+        },
+        {
+          "id": "5da61c56-3f1c-434d-89a1-8356bd8f90ba",
+          "title": "3,000+ Sqft"
+        },
+        {
+          "id": "24fae7fa-6717-4943-83b1-f76259b7fd14",
+          "title": "Micro Hospitality"
+        }
+      ],
+      "sqft": 1800,
+      "bedroomsNum": 5,
+      "status": "In Construction"
+    },
+    {
+      "id": "XuTXUZhMCnonpANBvCu3rB",
+      "title": "Swamp Pond Road",
+      "slug": "swamp-pond-road",
+      "readableLocation": "Narrowsburg, NY",
+      "hidePage": false,
+      "orderRank": "",
+      "location": {
+        "lat": 41.604477,
+        "lng": -74.972639
+      },
+      "image": "https://cdn.sanity.io/images/xi1ruvdt/production/84bd48e38412f3083d1e97d6e9216721de79d567-1440x810.png",
+      "mobileImage": "https://cdn.sanity.io/images/xi1ruvdt/production/fa3dfa06ca96a9a71661c53df1503de84a7f5748-1080x1920.png",
+      "categories": [
+        {
+          "id": "c2388cd4-93e6-4cc4-bd0e-202020ad162d",
+          "title": "Big Bar"
+        },
+        {
+          "id": "4de89742-b9ca-4bba-ace3-a8583edb8125",
+          "title": "3 Bed"
+        },
+        {
+          "id": "64762308-71d6-4c3e-8888-bbb6ff59c469",
+          "title": "2.5 Bath"
+        },
+        {
+          "id": "2b2a4cb2-d286-4064-a278-b8b4db9c919f",
+          "title": "1,500-2,000 Sqft"
+        },
+        {
+          "id": "91e6a2be-56da-4d78-b1a3-8dfc42db4ec3",
+          "title": "Second Home"
+        }
+      ],
+      "sqft": 1900,
+      "bedroomsNum": 3,
+      "status": "Design & Permitting"
+    },
+    {
+      "id": "XuTXUZhMCnonpANBvCu6tt",
+      "title": "The Barn House",
+      "slug": "the-barn-house",
+      "readableLocation": "Swan Lake, NY",
+      "hidePage": false,
+      "orderRank": "",
+      "location": {
+        "lat": 41.799475,
+        "lng": -74.861825
+      },
+      "image": "https://cdn.sanity.io/images/xi1ruvdt/production/3110715101dd3b5872d13ee53024420cdc9f06e3-1440x800.png",
+      "mobileImage": "https://cdn.sanity.io/images/xi1ruvdt/production/aa1c72921f4555af58a587c4e6d2720862c400db-1080x1920.png",
+      "categories": [
+        {
+          "id": "2b2cce19-5cd4-4df1-9043-e0009ceb838b",
+          "title": "Village"
+        },
+        {
+          "id": "d2575890-203d-4d49-8b7a-b25ff076c212",
+          "title": "2 Bed"
+        },
+        {
+          "id": "64762308-71d6-4c3e-8888-bbb6ff59c469",
+          "title": "2.5 Bath"
+        },
+        {
+          "id": "bc4c1e10-aee4-42cb-a4cd-1aac04982768",
+          "title": "2,000-3,000 Sqft"
+        },
+        {
+          "id": "da65750e-5902-4353-af41-1b4660511a76",
+          "title": "Investment Property"
+        }
+      ],
+      "sqft": 2200,
+      "bedroomsNum": 2,
+      "status": "Design & Permitting"
+    },
+    {
+      "id": "XuTXUZhMCnonpANBvCuEw5",
+      "title": "Tanzman Lake",
+      "slug": "tanzman-lake",
+      "readableLocation": "Parksville, NY",
+      "hidePage": false,
+      "orderRank": "",
+      "location": {
+        "lat": 41.85191,
+        "lng": -74.738571
+      },
+      "image": "https://cdn.sanity.io/images/xi1ruvdt/production/65a378b76b8bcd3499fe487aefa83ca5ede654a7-1440x850.png",
+      "mobileImage": "https://cdn.sanity.io/images/xi1ruvdt/production/856b5c53fe69a6e8892a24979fdca3eb68005719-1080x1895.png",
+      "categories": [
+        {
+          "id": "3ed52592-1a8e-4837-8860-4ce30cf794e9",
+          "title": "ADU"
+        },
+        {
+          "id": "2b2cce19-5cd4-4df1-9043-e0009ceb838b",
+          "title": "Village"
+        },
+        {
+          "id": "3381386d-05ed-4ea0-98a6-c25c49da4af2",
+          "title": "4 Bed"
+        },
+        {
+          "id": "4116dfb0-6ada-44fb-904c-10761dba7c43",
+          "title": "3 Bath"
+        },
+        {
+          "id": "5da61c56-3f1c-434d-89a1-8356bd8f90ba",
+          "title": "3,000+ Sqft"
+        },
+        {
+          "id": "da65750e-5902-4353-af41-1b4660511a76",
+          "title": "Investment Property"
+        }
+      ],
+      "sqft": 3200,
+      "bedroomsNum": 4,
+      "status": "Design & Permitting"
+    }
+  ]
+}

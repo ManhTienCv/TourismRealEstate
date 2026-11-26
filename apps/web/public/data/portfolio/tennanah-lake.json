@@ -1,0 +1,608 @@
+{
+  "id": "749cb972-8afc-48b1-af18-19a5388ec25a",
+  "title": "Tennanah Lake",
+  "slug": "tennanah-lake",
+  "readableLocation": "Roscoe, NY",
+  "image": "https://cdn.sanity.io/images/xi1ruvdt/production/35dce9e819eda9027674559fe2617c9bb04ace18-3000x1875.jpg",
+  "mobileImage": "https://cdn.sanity.io/images/xi1ruvdt/production/4230908f9ddb828ef06d69fe2e17440196228a72-1080x1920.png",
+  "categories": [
+    {
+      "id": "902012a3-1db6-4a55-b153-366229e92025",
+      "title": "Medium Bar"
+    },
+    {
+      "id": "d2575890-203d-4d49-8b7a-b25ff076c212",
+      "title": "2 Bed"
+    },
+    {
+      "id": "aaf5ba09-27aa-4205-8df9-4228441d176b",
+      "title": "2 Bath"
+    },
+    {
+      "id": "d268b8f2-e5f4-4c6f-83ec-8af1b22f0f04",
+      "title": "1,000-1,500 Sqft"
+    },
+    {
+      "id": "ee11aca6-a411-4456-9d23-4f04c9893408",
+      "title": "Hybrid Home"
+    }
+  ],
+  "location": {
+    "lat": 41.9314934,
+    "lng": -74.9230614
+  },
+  "seo": {
+    "_type": "seo",
+    "noindex": false,
+    "title": "Tennanah Lake"
+  },
+  "pageModules": [
+    {
+      "_type": "textBlock",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Overview"
+            }
+          ],
+          "markDefs": [],
+          "style": "label"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Set on a quiet parcel in Roscoe, NY, this three-bedroom, two-bathroom second home was designed in close collaboration with our clients to capture the essence of simple living with style. Within a compact 1,060-square-foot footprint, the home balances functionality and character, offering a warm, inviting retreat that feels both efficient and expansive."
+            }
+          ],
+          "markDefs": [],
+          "style": "h5"
+        },
+        {
+          "_type": "dataTable",
+          "rows": [
+            {
+              "_type": "row",
+              "label": "Bedrooms",
+              "text": "3"
+            },
+            {
+              "_type": "row",
+              "label": "Bathrooms",
+              "text": "2"
+            },
+            {
+              "_type": "row",
+              "label": "Size",
+              "text": "1060 Sqft"
+            },
+            {
+              "_type": "row",
+              "label": "Usage",
+              "text": "Second Home"
+            },
+            {
+              "_type": "row",
+              "label": "Lot Size",
+              "text": "7 Acres"
+            },
+            {
+              "_type": "row",
+              "label": "Land Type",
+              "text": "Meadow"
+            }
+          ]
+        }
+      ],
+      "isHeadline": false
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "caption": "Site Plan",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/7480bcab8aa537d26c48164ffd2e396a98a10cae-9900x6600.jpg",
+            "_ref": "image-7480bcab8aa537d26c48164ffd2e396a98a10cae-9900x6600-jpg",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "parallax": false
+    },
+    {
+      "_type": "accordion",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Key Features"
+            }
+          ],
+          "markDefs": [],
+          "style": "h3"
+        }
+      ],
+      "mainMedia": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/3e36ecfe3a4fbcd6cd9606495a46a19869848412-835x548.jpg",
+            "_ref": "image-3e36ecfe3a4fbcd6cd9606495a46a19869848412-835x548-jpg",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "multiMedia": false,
+      "rows": [
+        {
+          "_type": "row",
+          "blockText": [
+            {
+              "_type": "block",
+              "children": [
+                {
+                  "_type": "span",
+                  "marks": [],
+                  "text": "A smart 1,060 sq ft layout that maximizes livability, combining open living areas, private bedrooms, and a roomy loft for added versatility."
+                }
+              ],
+              "markDefs": [],
+              "style": "normal"
+            }
+          ],
+          "headline": "Efficient Footprint",
+          "rowMedia": {
+            "_type": "media",
+            "mediaType": "image"
+          }
+        },
+        {
+          "_type": "row",
+          "blockText": [
+            {
+              "_type": "block",
+              "children": [
+                {
+                  "_type": "span",
+                  "marks": [],
+                  "text": "Designed to function equally well as a family retreat or short-term rental, offering comfort and adaptability for any occasion."
+                }
+              ],
+              "markDefs": [],
+              "style": "normal"
+            }
+          ],
+          "headline": "Flexible Use",
+          "rowMedia": {
+            "_type": "media",
+            "mediaType": "image"
+          }
+        },
+        {
+          "_type": "row",
+          "blockText": [
+            {
+              "_type": "block",
+              "children": [
+                {
+                  "_type": "span",
+                  "marks": [],
+                  "text": "An interiors palette that blends earthy textures with bold contrasts, creating a look that’s both modern and timelessly inviting."
+                }
+              ],
+              "markDefs": [],
+              "style": "normal"
+            }
+          ],
+          "headline": "Bold, Natural Interiors",
+          "rowMedia": {
+            "_type": "media",
+            "mediaType": "image"
+          }
+        }
+      ],
+      "wMedia": true
+    },
+    {
+      "_type": "imageSlider",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Plans & Elevations"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        }
+      ],
+      "items": [
+        {
+          "_type": "item",
+          "caption": "Ground Floor Plan",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/6a8bbc375b0ccfa01857735b5aa742e6c1c9ef29-2304x1536.jpg",
+              "_ref": "image-6a8bbc375b0ccfa01857735b5aa742e6c1c9ef29-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Loft Floor Plan",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/731ca1a034ab02511108f3c31c5c2a50c341174a-2304x1536.jpg",
+              "_ref": "image-731ca1a034ab02511108f3c31c5c2a50c341174a-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/c1ca657329d64f3ea3cc35a4fe0146542458a729-2304x1536.jpg",
+              "_ref": "image-c1ca657329d64f3ea3cc35a4fe0146542458a729-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/d7e75e543246d1e3630473d34ed463a98bc835af-2304x1536.jpg",
+              "_ref": "image-d7e75e543246d1e3630473d34ed463a98bc835af-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/a6c6ff3f60b86411af260d0383548215c1e9f693-2304x1536.jpg",
+              "_ref": "image-a6c6ff3f60b86411af260d0383548215c1e9f693-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/8202ed850eb9c8bf997119eb46f0400fbdcb54a8-2304x1536.jpg",
+              "_ref": "image-8202ed850eb9c8bf997119eb46f0400fbdcb54a8-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Exploded Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/f1084e0b79081d97718694cfc28608cdab06b402-2304x1536.jpg",
+              "_ref": "image-f1084e0b79081d97718694cfc28608cdab06b402-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Exploded Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/dfa9e94bb2862847c9a87608b404fdd23d012def-2304x1536.jpg",
+              "_ref": "image-dfa9e94bb2862847c9a87608b404fdd23d012def-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Exploded Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/4f6917181715e609813d5c447bb1ed712ae10d1b-2304x1536.jpg",
+              "_ref": "image-4f6917181715e609813d5c447bb1ed712ae10d1b-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Exploded Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/c16c9ea46e71e7af1dcc01579b015340fc55832a-2304x1536.jpg",
+              "_ref": "image-c16c9ea46e71e7af1dcc01579b015340fc55832a-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Interiors"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Inside, the material palette strikes a balance between bold accents and natural textures. Wood tones, modern fixtures, and tactile finishes create an atmosphere that’s both grounded and expressive, bringing refinement to everyday comfort."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/0beeca970c1ea0636b731181b156756ba7422458-1000x1000.jpg",
+            "_ref": "image-0beeca970c1ea0636b731181b156756ba7422458-1000x1000-jpg",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "mediaSide": "right",
+      "multimedia": false
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/04514e4d76c9212f16f8c514f4af7cad89997a40-3000x1876.jpg",
+            "_ref": "image-04514e4d76c9212f16f8c514f4af7cad89997a40-3000x1876-jpg",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "parallax": true
+    },
+    {
+      "_type": "textBlock",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Site Photos"
+            }
+          ],
+          "markDefs": [],
+          "style": "h3"
+        }
+      ],
+      "isHeadline": true
+    },
+    {
+      "_type": "imageGrid",
+      "items": [
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/cc9180aa141f84178825639e723215c2f4da21a3-5712x4284.jpg",
+              "_ref": "image-cc9180aa141f84178825639e723215c2f4da21a3-5712x4284-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/23111b51fb775c6c9882e7d75f4a80c1120f092d-5712x4284.jpg",
+              "_ref": "image-23111b51fb775c6c9882e7d75f4a80c1120f092d-5712x4284-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/69ff9a4869c6f26cb153cf4dffc8cab823b4a073-5712x4284.jpg",
+              "_ref": "image-69ff9a4869c6f26cb153cf4dffc8cab823b4a073-5712x4284-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/18c9dac4c79bad1585472f5edbf3975b0c7935f5-5712x4284.jpg",
+              "_ref": "image-18c9dac4c79bad1585472f5edbf3975b0c7935f5-5712x4284-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/0827e9353f5202f25c009e993dbc4f12bd226d24-4032x3024.jpg",
+              "_ref": "image-0827e9353f5202f25c009e993dbc4f12bd226d24-4032x3024-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/2b27350cd01a3c1c35f9603ba80604dda84eb0b0-4032x3024.jpg",
+              "_ref": "image-2b27350cd01a3c1c35f9603ba80604dda84eb0b0-4032x3024-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/c4dc9ed20b509a64e077f289fe56df220c91511f-4032x3024.jpg",
+              "_ref": "image-c4dc9ed20b509a64e077f289fe56df220c91511f-4032x3024-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/0748b399111e2e990ad1aa625b1bc2782b98e295-4032x3024.jpg",
+              "_ref": "image-0748b399111e2e990ad1aa625b1bc2782b98e295-4032x3024-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/607dbeae7ad494c7fba2f55a7db26d398b7f694a-4032x3024.jpg",
+              "_ref": "image-607dbeae7ad494c7fba2f55a7db26d398b7f694a-4032x3024-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/e03fb2d1ed3207821740fbb83c2a22c4d0d91aea-4032x3024.jpg",
+              "_ref": "image-e03fb2d1ed3207821740fbb83c2a22c4d0d91aea-4032x3024-jpg",
+              "_type": "reference"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "_type": "cardsAcross",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Related Projects"
+            }
+          ],
+          "markDefs": [],
+          "style": "h3"
+        }
+      ],
+      "cards": [
+        {
+          "resolved": {
+            "_type": "portfolio",
+            "title": "Blueberry Hill House",
+            "slug": "/portfolio/blueberry-hill-house"
+          },
+          "_ref": "QU3RHdxo2HOumu8Yeh9gsx",
+          "_type": "projectCard"
+        },
+        {
+          "resolved": {
+            "_type": "portfolio",
+            "title": "Break House",
+            "slug": "/portfolio/break-house"
+          },
+          "_ref": "QU3RHdxo2HOumu8Yeh9G09",
+          "_type": "projectCard"
+        }
+      ],
+      "cta": {
+        "_type": "button",
+        "entry": {
+          "resolved": {
+            "_type": "portfolioIndex",
+            "title": null,
+            "slug": "/portfolio"
+          },
+          "_ref": "portfolioIndex",
+          "_type": "reference",
+          "_weak": true
+        },
+        "scrollLink": false,
+        "target": false,
+        "text": "All Projects",
+        "textLink": false
+      },
+      "number": "two"
+    }
+  ]
+}

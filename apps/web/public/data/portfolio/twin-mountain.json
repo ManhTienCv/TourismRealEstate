@@ -1,0 +1,628 @@
+{
+  "id": "XuTXUZhMCnonpANBvCtpFN",
+  "title": "Twin Mountain",
+  "slug": "twin-mountain",
+  "readableLocation": "Carroll, NH",
+  "image": "https://cdn.sanity.io/images/xi1ruvdt/production/1414f42fb2fb2677d706625820fb62a2c26bee84-3000x1688.jpg",
+  "mobileImage": "https://cdn.sanity.io/images/xi1ruvdt/production/1bd72ac6094636f2132dd056de6da827ce4f531f-1080x1920.png",
+  "categories": [
+    {
+      "id": "902012a3-1db6-4a55-b153-366229e92025",
+      "title": "Medium Bar"
+    },
+    {
+      "id": "1833241e-2f57-4778-be6c-16548ed1bb34",
+      "title": "5 Bed"
+    },
+    {
+      "id": "6560ded0-8a5b-432d-a16c-09ab93a6efed",
+      "title": "4 Bath"
+    },
+    {
+      "id": "5da61c56-3f1c-434d-89a1-8356bd8f90ba",
+      "title": "3,000+ Sqft"
+    },
+    {
+      "id": "ee11aca6-a411-4456-9d23-4f04c9893408",
+      "title": "Hybrid Home"
+    }
+  ],
+  "location": {
+    "lat": 44.291335,
+    "lng": -71.539421
+  },
+  "seo": {
+    "image": {
+      "_type": "image",
+      "asset": {
+        "url": "https://cdn.sanity.io/images/xi1ruvdt/production/1414f42fb2fb2677d706625820fb62a2c26bee84-3000x1688.jpg",
+        "_ref": "image-1414f42fb2fb2677d706625820fb62a2c26bee84-3000x1688-jpg"
+      }
+    },
+    "title": "Twin Mountain"
+  },
+  "pageModules": [
+    {
+      "_type": "textBlock",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Our client purchased a subdivisable parcel in the White Mountain for investment purposes, and engaged TIE to design and develop the land for the highest and best use. The first home site will host a modified TIE Medium Bar, with a full walk-out basement, taking advantage of the steep slope. The large deck is positioned to take advantage of sweeping views of the White Mountain range and nearby Mount Washington."
+            }
+          ],
+          "markDefs": [],
+          "style": "h5"
+        },
+        {
+          "_type": "dataTable",
+          "rows": [
+            {
+              "_type": "row",
+              "label": "Bathrooms",
+              "text": "2.5"
+            },
+            {
+              "_type": "row",
+              "label": "size",
+              "text": "1700 sqft"
+            },
+            {
+              "_type": "row",
+              "label": "Usage",
+              "text": "Investment Property"
+            },
+            {
+              "_type": "row",
+              "label": "Lot Size",
+              "text": "22 Acres"
+            },
+            {
+              "_type": "row",
+              "label": "Environment",
+              "text": "Forest"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Oriented Towards the View"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Upon arrival, one enters the home at grade into what, at first, appears to be a modest home. When you walk through and into the great room, the expansive view comes into focus. Exiting out onto the deck, the visitor will be above the treetops, more than 10 feet above the ground below."
+            }
+          ],
+          "markDefs": [],
+          "style": "largeText"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "mediaType": "video",
+        "video": {
+          "_id": "file-11246b8d99b2722c0de1310a84b2539290c3a430-mp4",
+          "_type": "sanity.fileAsset",
+          "asset": {
+            "url": "https://cdn.sanity.io/files/xi1ruvdt/production/807c5b69a9a2d17043f14d5abea967a019bc7b71.mp4",
+            "_ref": "file-807c5b69a9a2d17043f14d5abea967a019bc7b71-mp4",
+            "_type": "reference"
+          },
+          "assetId": "11246b8d99b2722c0de1310a84b2539290c3a430",
+          "extension": "mp4",
+          "mimeType": "video/mp4",
+          "originalFilename": "video-1749664907607-a0lnl2.mp4",
+          "path": "files/xi1ruvdt/production/11246b8d99b2722c0de1310a84b2539290c3a430.mp4",
+          "sha1hash": "11246b8d99b2722c0de1310a84b2539290c3a430",
+          "size": 9098747,
+          "uploadId": "NNjfUo6xCSJTe1tNKqNqsMUVWGFlrGnK",
+          "url": "https://cdn.sanity.io/files/xi1ruvdt/production/11246b8d99b2722c0de1310a84b2539290c3a430.mp4"
+        }
+      },
+      "mediaSide": "left",
+      "multimedia": false
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Aligning the View"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "The experience of this home is as much about living within it as seeing it through it. We carefully aligned all of the window and door openings, treating the home as the frame through which the mountain landscape is viewed."
+            }
+          ],
+          "markDefs": [],
+          "style": "largeText"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "mediaType": "video",
+        "video": {
+          "_id": "file-742fb57b1f14b490e452776cc92dbf36554fc6d9-mp4",
+          "_type": "sanity.fileAsset",
+          "asset": {
+            "url": "https://cdn.sanity.io/files/xi1ruvdt/production/742fb57b1f14b490e452776cc92dbf36554fc6d9.mp4",
+            "_ref": "file-742fb57b1f14b490e452776cc92dbf36554fc6d9-mp4",
+            "_type": "reference"
+          },
+          "assetId": "742fb57b1f14b490e452776cc92dbf36554fc6d9",
+          "extension": "mp4",
+          "mimeType": "video/mp4",
+          "originalFilename": "video-1749664907608-4qihgl.mp4",
+          "path": "files/xi1ruvdt/production/742fb57b1f14b490e452776cc92dbf36554fc6d9.mp4",
+          "sha1hash": "742fb57b1f14b490e452776cc92dbf36554fc6d9",
+          "size": 5550685,
+          "uploadId": "pN4KHADgRAV6lrZI5Pmx4v5HhuODGmpW",
+          "url": "https://cdn.sanity.io/files/xi1ruvdt/production/742fb57b1f14b490e452776cc92dbf36554fc6d9.mp4"
+        }
+      },
+      "mediaSide": "right",
+      "multimedia": false
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Engaging the Slope"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "We worked with the topography, rather than against it. A full walk-out basement adds storage and livable space, while reducing the amount of required site grading."
+            }
+          ],
+          "markDefs": [],
+          "style": "largeText"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "mediaType": "video",
+        "video": {
+          "_id": "file-443dce966b8f5dd3c0c818778c745b26ea8f6edb-mp4",
+          "_type": "sanity.fileAsset",
+          "asset": {
+            "url": "https://cdn.sanity.io/files/xi1ruvdt/production/443dce966b8f5dd3c0c818778c745b26ea8f6edb.mp4",
+            "_ref": "file-443dce966b8f5dd3c0c818778c745b26ea8f6edb-mp4",
+            "_type": "reference"
+          },
+          "assetId": "443dce966b8f5dd3c0c818778c745b26ea8f6edb",
+          "extension": "mp4",
+          "mimeType": "video/mp4",
+          "originalFilename": "video-1749664907608-0o76ul.mp4",
+          "path": "files/xi1ruvdt/production/443dce966b8f5dd3c0c818778c745b26ea8f6edb.mp4",
+          "sha1hash": "443dce966b8f5dd3c0c818778c745b26ea8f6edb",
+          "size": 3445403,
+          "uploadId": "UpsxHCNhqumfQ2wVaD1FbRac7F1lalQy",
+          "url": "https://cdn.sanity.io/files/xi1ruvdt/production/443dce966b8f5dd3c0c818778c745b26ea8f6edb.mp4"
+        }
+      },
+      "mediaSide": "left",
+      "multimedia": false
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Solid Ground"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "A stone-clad wood-burning fireplace grounds one end of the home, creating weight and a focal point in the living / kitchen / dining space. The rock veneer will be locally-sourced from the parcel."
+            }
+          ],
+          "markDefs": [],
+          "style": "largeText"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "mediaType": "video",
+        "video": {
+          "_id": "file-8cd8609d6b647dfe0c390fc48b426bcacffb7c41-mp4",
+          "_type": "sanity.fileAsset",
+          "asset": {
+            "url": "https://cdn.sanity.io/files/xi1ruvdt/production/8cd8609d6b647dfe0c390fc48b426bcacffb7c41.mp4",
+            "_ref": "file-8cd8609d6b647dfe0c390fc48b426bcacffb7c41-mp4",
+            "_type": "reference"
+          },
+          "assetId": "8cd8609d6b647dfe0c390fc48b426bcacffb7c41",
+          "extension": "mp4",
+          "mimeType": "video/mp4",
+          "originalFilename": "video-1749664907608-4dcvnr.mp4",
+          "path": "files/xi1ruvdt/production/8cd8609d6b647dfe0c390fc48b426bcacffb7c41.mp4",
+          "sha1hash": "8cd8609d6b647dfe0c390fc48b426bcacffb7c41",
+          "size": 2182752,
+          "uploadId": "7z5snw19U0MZ9utejNhQpvaWYSdv08JD",
+          "url": "https://cdn.sanity.io/files/xi1ruvdt/production/8cd8609d6b647dfe0c390fc48b426bcacffb7c41.mp4"
+        }
+      },
+      "mediaSide": "right",
+      "multimedia": false
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Big Views"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "We utilized a collection of standard sliding door sizes to create massive views, without the giant price tag (and structural implications) of a full width glass wall."
+            }
+          ],
+          "markDefs": [],
+          "style": "largeText"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "mediaType": "video",
+        "video": {
+          "_id": "file-f3e77fbd870d104fc65f9924a9e3f692872b246e-mp4",
+          "_type": "sanity.fileAsset",
+          "asset": {
+            "url": "https://cdn.sanity.io/files/xi1ruvdt/production/f3e77fbd870d104fc65f9924a9e3f692872b246e.mp4",
+            "_ref": "file-f3e77fbd870d104fc65f9924a9e3f692872b246e-mp4",
+            "_type": "reference"
+          },
+          "assetId": "f3e77fbd870d104fc65f9924a9e3f692872b246e",
+          "extension": "mp4",
+          "mimeType": "video/mp4",
+          "originalFilename": "video-1749664907608-rqs9bq.mp4",
+          "path": "files/xi1ruvdt/production/f3e77fbd870d104fc65f9924a9e3f692872b246e.mp4",
+          "sha1hash": "f3e77fbd870d104fc65f9924a9e3f692872b246e",
+          "size": 3206595,
+          "uploadId": "BnxKjj5FSaXjJyh096Ot6fnwk4WX1eR9",
+          "url": "https://cdn.sanity.io/files/xi1ruvdt/production/f3e77fbd870d104fc65f9924a9e3f692872b246e.mp4"
+        }
+      },
+      "mediaSide": "left",
+      "multimedia": false
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "caption": "Site Plan",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/4c4fa78b6a60802c45e7e7ccbd54e33aa7a01efd-8125x5241.jpg",
+            "_ref": "image-4c4fa78b6a60802c45e7e7ccbd54e33aa7a01efd-8125x5241-jpg"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "caption": "Ground Floor Plan",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/896eee8b4e7d8c03dfaf1913f6f03150333bc64f-2304x1536.jpg",
+            "_ref": "image-896eee8b4e7d8c03dfaf1913f6f03150333bc64f-2304x1536-jpg"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "caption": "Loft Floor Plan",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/ed61499ef786176b247a7b732b6716b9dbdfcb05-2304x1536.jpg",
+            "_ref": "image-ed61499ef786176b247a7b732b6716b9dbdfcb05-2304x1536-jpg"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "caption": "Elevation Drawing",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/e1192100f08697bdedc827b8496e10b2323b5cfa-2304x1536.jpg",
+            "_ref": "image-e1192100f08697bdedc827b8496e10b2323b5cfa-2304x1536-jpg"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "caption": "Axonometric View",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/213d96cb3a3c57a1d9b4b1d158a29214dded4876-2304x1536.jpg",
+            "_ref": "image-213d96cb3a3c57a1d9b4b1d158a29214dded4876-2304x1536-jpg"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "caption": "Exploded Axonometric View",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/f9bf3a8571adf66042344d0aa189db96e0edf2d1-2304x2348.jpg",
+            "_ref": "image-f9bf3a8571adf66042344d0aa189db96e0edf2d1-2304x2348-jpg"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/b9a2e25a9a1d9285242dadc7a0db2c9b77b56c05-3000x1688.jpg",
+            "_ref": "image-b9a2e25a9a1d9285242dadc7a0db2c9b77b56c05-3000x1688-jpg"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Interiors"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "This project's interior finishes started from our Dark & Rich palette, creating a warmer tone that references the historic cabins and lodges of the region."
+            }
+          ],
+          "markDefs": [],
+          "style": "largeText"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/8c34008312f25bd2254e36418ff4898dff2bf6f3-512x512.png",
+            "_ref": "image-8c34008312f25bd2254e36418ff4898dff2bf6f3-512x512-png"
+          }
+        },
+        "mediaType": "image"
+      },
+      "mediaSide": "right",
+      "multimedia": false
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/a35ff2f5f6814ba0c9e5a2c212af497dd6c31f8a-3000x1689.jpg",
+            "_ref": "image-a35ff2f5f6814ba0c9e5a2c212af497dd6c31f8a-3000x1689-jpg"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "imageGrid",
+      "items": [
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/1d8189b51486420a8c706adc40fdae8b2e1848d9-1152x768.jpg",
+              "_ref": "image-1d8189b51486420a8c706adc40fdae8b2e1848d9-1152x768-jpg"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/a57e39dcba87aa78428b33f68897064546eef84a-1152x768.jpg",
+              "_ref": "image-a57e39dcba87aa78428b33f68897064546eef84a-1152x768-jpg"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/d216f2c9b34ed68def352eb7a5053d4f4fe37329-1620x2160.jpg",
+              "_ref": "image-d216f2c9b34ed68def352eb7a5053d4f4fe37329-1620x2160-jpg"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/bb7cfefc1f4bfa4b2d15de9e55d0708772718a11-1152x768.png",
+              "_ref": "image-bb7cfefc1f4bfa4b2d15de9e55d0708772718a11-1152x768-png"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/f245102a92abe3577de8160cfb7e9c9c83c98d8d-1620x2160.jpg",
+              "_ref": "image-f245102a92abe3577de8160cfb7e9c9c83c98d8d-1620x2160-jpg"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "_type": "cardsAcross",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Related Projects"
+            }
+          ],
+          "markDefs": [],
+          "style": "h3"
+        }
+      ],
+      "cards": [
+        {
+          "resolved": {
+            "_type": "portfolio",
+            "title": "Fisherman's Retreat",
+            "slug": "/portfolio/fishermans-retreat"
+          },
+          "_ref": "XuTXUZhMCnonpANBvCtQTH",
+          "_type": "projectCard"
+        },
+        {
+          "resolved": {
+            "_type": "portfolio",
+            "title": "Paradise Lake",
+            "slug": "/portfolio/paradise-lake"
+          },
+          "_ref": "QU3RHdxo2HOumu8Yeh99og",
+          "_type": "projectCard"
+        }
+      ],
+      "cta": {
+        "_type": "button",
+        "entry": {
+          "resolved": {
+            "_type": "portfolioIndex",
+            "title": null,
+            "slug": "/portfolio"
+          },
+          "_ref": "portfolioIndex",
+          "_type": "reference",
+          "_weak": true
+        },
+        "scrollLink": false,
+        "target": false,
+        "text": "All Projects",
+        "textLink": false
+      },
+      "number": "two"
+    }
+  ]
+}

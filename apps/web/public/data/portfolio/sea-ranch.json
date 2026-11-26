@@ -1,0 +1,377 @@
+{
+  "id": "QU3RHdxo2HOumu8Yeh9BiH",
+  "title": "Sea Ranch",
+  "slug": "sea-ranch",
+  "readableLocation": "Sea Ranch, CA",
+  "image": "https://cdn.sanity.io/images/xi1ruvdt/production/e2cc3422dcd6b11a9237cc1d7c36ee3d453973e5-1440x810.png",
+  "mobileImage": "https://cdn.sanity.io/images/xi1ruvdt/production/8d10b69793d12f431123619fd14d7ddd06bba777-1080x1920.png",
+  "categories": [
+    {
+      "id": "003594a7-2d2b-49cb-a4ce-9ad0a37b405b",
+      "title": "Small L"
+    },
+    {
+      "id": "d2575890-203d-4d49-8b7a-b25ff076c212",
+      "title": "2 Bed"
+    },
+    {
+      "id": "64762308-71d6-4c3e-8888-bbb6ff59c469",
+      "title": "2.5 Bath"
+    },
+    {
+      "id": "2b2a4cb2-d286-4064-a278-b8b4db9c919f",
+      "title": "1,500-2,000 Sqft"
+    },
+    {
+      "id": "ee11aca6-a411-4456-9d23-4f04c9893408",
+      "title": "Hybrid Home"
+    }
+  ],
+  "location": {
+    "lat": 38.729838,
+    "lng": -123.478157
+  },
+  "seo": {
+    "image": {
+      "_type": "image",
+      "asset": {
+        "url": "https://cdn.sanity.io/images/xi1ruvdt/production/e2cc3422dcd6b11a9237cc1d7c36ee3d453973e5-1440x810.png",
+        "_ref": "image-e2cc3422dcd6b11a9237cc1d7c36ee3d453973e5-1440x810-png"
+      }
+    },
+    "title": "Sea Ranch"
+  },
+  "pageModules": [
+    {
+      "_type": "textBlock",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "We've worked with our clients to modify and customize our TIE Village Standard to meet the rigid design requirements of this iconic seaside community in Northern California. The design incorporates the hallmark raked roof lines of The Sea Ranch, vernacular barn door details, simple forms, and beautiful cedar cladding."
+            }
+          ],
+          "markDefs": [],
+          "style": "h5"
+        },
+        {
+          "_type": "dataTable",
+          "rows": [
+            {
+              "_type": "row",
+              "label": "Bathrooms",
+              "text": "2"
+            },
+            {
+              "_type": "row",
+              "label": "size",
+              "text": "1400 sqft"
+            },
+            {
+              "_type": "row",
+              "label": "Usage",
+              "text": "Second Home"
+            },
+            {
+              "_type": "row",
+              "label": "Lot Size",
+              "text": "1 Acre"
+            },
+            {
+              "_type": "row",
+              "label": "Environment",
+              "text": "Meadow & Sea Views"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "caption": "Ground Floor Plan",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/038da1c0a2d923ed0350c385ff03e5ee2eff88dc-2304x1536.png",
+            "_ref": "image-038da1c0a2d923ed0350c385ff03e5ee2eff88dc-2304x1536-png",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "caption": "Loft Floor Plan",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/4bb7f6773dae5083c2bf55bf2a72fdeda27c21b5-2304x1536.png",
+            "_ref": "image-4bb7f6773dae5083c2bf55bf2a72fdeda27c21b5-2304x1536-png",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "caption": "Axonometric Views",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/9885ad49a1c8f7505d226eb8685e77e1a91a799d-2304x1536.jpg",
+            "_ref": "image-9885ad49a1c8f7505d226eb8685e77e1a91a799d-2304x1536-jpg"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/61be1bae5b520fe04290256019481b1bcee5ed1b-1152x768.png",
+            "_ref": "image-61be1bae5b520fe04290256019481b1bcee5ed1b-1152x768-png"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/80b23a6ce1fd4f23876781baafa1cf6d127b00f0-1152x768.png",
+            "_ref": "image-80b23a6ce1fd4f23876781baafa1cf6d127b00f0-1152x768-png"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/52d4e094fc0204b2ee2ce08faed356e471b97eab-1152x768.png",
+            "_ref": "image-52d4e094fc0204b2ee2ce08faed356e471b97eab-1152x768-png"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "The Location"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Surround by public meadow space, this lot features views of the Pacific Ocean, southern exposure, and Sea Ranch's famous wildlife traversing the neighborhood. Our siting and building massing is optimized for the context, to be respectful of the neighbors and landscape, and take advantage of the prevailing wind directions, sun path and views."
+            }
+          ],
+          "markDefs": [],
+          "style": "largeText"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/1354b532162f3cd9baf334fe0463ccc73ff98ecf-1440x810.jpg",
+            "_ref": "image-1354b532162f3cd9baf334fe0463ccc73ff98ecf-1440x810-jpg"
+          }
+        },
+        "mediaType": "image"
+      },
+      "mediaSide": "right",
+      "multimedia": false
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/b60ef15a77cab2a93c7c335ceefa788bdb0cf1b9-1440x810.png",
+            "_ref": "image-b60ef15a77cab2a93c7c335ceefa788bdb0cf1b9-1440x810-png"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "In-Progress"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "The project is making its way through The Sea Ranch Design Review process and Sonoma County permitting. We have an approved septic design in progress, are working through interior fixture and finish selections and are onboarding a local build partner."
+            }
+          ],
+          "markDefs": [],
+          "style": "largeText"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/8ec31b2586d93a8c461bb8dba49f497eed5d5185-564x352.svg",
+            "_ref": "image-8ec31b2586d93a8c461bb8dba49f497eed5d5185-564x352-svg"
+          }
+        },
+        "mediaType": "image"
+      },
+      "mediaSide": "right",
+      "multimedia": false
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/7d653bb320aeb2ad99c2d0a013ae5a0a4b2ab1a9-1152x768.png",
+            "_ref": "image-7d653bb320aeb2ad99c2d0a013ae5a0a4b2ab1a9-1152x768-png"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/383870d2ec8831a8fc82510e5145a239ec11d160-1152x768.png",
+            "_ref": "image-383870d2ec8831a8fc82510e5145a239ec11d160-1152x768-png"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/5bdce320a6412758f5f362584cc60cbf7793eda5-1152x768.png",
+            "_ref": "image-5bdce320a6412758f5f362584cc60cbf7793eda5-1152x768-png"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "cardsAcross",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Related Projects"
+            }
+          ],
+          "markDefs": [],
+          "style": "h3"
+        }
+      ],
+      "cards": [
+        {
+          "resolved": {
+            "_type": "portfolio",
+            "title": "Quarry House",
+            "slug": "/portfolio/quarry-house"
+          },
+          "_ref": "QU3RHdxo2HOumu8Yeh9oYS",
+          "_type": "projectCard"
+        },
+        {
+          "resolved": {
+            "_type": "portfolio",
+            "title": "Kerhonkson",
+            "slug": "/portfolio/kerhonkson"
+          },
+          "_ref": "QU3RHdxo2HOumu8Yeh9kVv",
+          "_type": "projectCard"
+        }
+      ],
+      "cta": {
+        "_type": "button",
+        "entry": {
+          "resolved": {
+            "_type": "portfolioIndex",
+            "title": null,
+            "slug": "/portfolio"
+          },
+          "_ref": "portfolioIndex",
+          "_type": "reference",
+          "_weak": true
+        },
+        "scrollLink": false,
+        "target": false,
+        "text": "All Projects",
+        "textLink": false
+      },
+      "number": "two"
+    }
+  ]
+}

@@ -1,0 +1,626 @@
+{
+  "id": "b8cc1da7-ebc5-4e61-882d-0bfad6a6aed0",
+  "title": "Cornwall",
+  "slug": "cornwall",
+  "readableLocation": "Cornwall, CT",
+  "image": "https://cdn.sanity.io/images/xi1ruvdt/production/4a56a7ce8909d7d8d1aba3e7e1c1119b0705efb6-1374x768.jpg",
+  "mobileImage": "https://cdn.sanity.io/images/xi1ruvdt/production/7be034c5d76bd0d0d89be737d6f580e4df039f80-1080x1895.png",
+  "categories": [
+    {
+      "id": "2b2cce19-5cd4-4df1-9043-e0009ceb838b",
+      "title": "Village"
+    },
+    {
+      "id": "07a4e30f-7e47-4c1c-8c19-f1e0b08c53d3",
+      "title": "Forever Home"
+    },
+    {
+      "id": "2b2a4cb2-d286-4064-a278-b8b4db9c919f",
+      "title": "1,500-2,000 Sqft"
+    },
+    {
+      "id": "902012a3-1db6-4a55-b153-366229e92025",
+      "title": "Medium Bar"
+    }
+  ],
+  "location": {
+    "lat": 41.8437058,
+    "lng": -73.3292848
+  },
+  "seo": {
+    "_type": "seo",
+    "noindex": false,
+    "title": "Cornwall"
+  },
+  "pageModules": [
+    {
+      "_type": "textBlock",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Overview"
+            }
+          ],
+          "markDefs": [],
+          "style": "label"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "The design of this primary home in Cornwall, Connecticut, is centered around a unique breezeway that echoes the famed West Cornwall Covered Bridge in the same town. It frames the endless views behind the home, serves as a semi-outdoor space, and creates some separation between private and communal areas inside. This home is as much of a play on modern utility as it is a callback to local historical structures."
+            }
+          ],
+          "markDefs": [],
+          "style": "h5"
+        },
+        {
+          "_type": "dataTable",
+          "rows": [
+            {
+              "_type": "row",
+              "label": "Bedrooms",
+              "text": "2"
+            },
+            {
+              "_type": "row",
+              "label": "Bathrooms",
+              "text": "2"
+            },
+            {
+              "_type": "row",
+              "label": "Size",
+              "text": "1500 Sqft"
+            },
+            {
+              "_type": "row",
+              "label": "Usage",
+              "text": "Primary Home"
+            },
+            {
+              "_type": "row",
+              "label": "Lot Size",
+              "text": "2.4 Acres"
+            },
+            {
+              "_type": "row",
+              "label": "Land Type",
+              "text": "Meadow"
+            }
+          ]
+        }
+      ],
+      "isHeadline": false
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/0339985ab1b6f1afaca6937fbaa7e3e53ac66f2e-1305x870.jpg",
+            "_ref": "image-0339985ab1b6f1afaca6937fbaa7e3e53ac66f2e-1305x870-jpg",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "parallax": false
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/33c457db79577a2d7891bb3f5cc19fbb5a5596ce-5488x3136.jpg",
+            "_ref": "image-33c457db79577a2d7891bb3f5cc19fbb5a5596ce-5488x3136-jpg",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "parallax": false
+    },
+    {
+      "_type": "accordion",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "text": "Key Features"
+            }
+          ],
+          "style": "h3"
+        }
+      ],
+      "mainMedia": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/a96158b47ace01323d5a5f4cb6e917d43ecd2621-1670x1096.jpg",
+            "_ref": "image-a96158b47ace01323d5a5f4cb6e917d43ecd2621-1670x1096-jpg",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "multiMedia": false,
+      "rows": [
+        {
+          "_type": "row",
+          "blockText": [
+            {
+              "_type": "block",
+              "children": [
+                {
+                  "_type": "span",
+                  "marks": [],
+                  "text": "The breezeway acts as a natural sound barrier for the private office on the right side of the home. It also elevates the primary bedroom above the main living area, creating a loft upstairs and double-height ceilings that make the living area below feel larger and more open."
+                }
+              ],
+              "markDefs": [],
+              "style": "normal"
+            },
+            {
+              "_type": "block",
+              "children": [
+                {
+                  "_type": "span",
+                  "marks": [],
+                  "text": ""
+                }
+              ],
+              "markDefs": [],
+              "style": "label"
+            }
+          ],
+          "headline": "Breezeway",
+          "rowMedia": {
+            "_type": "media",
+            "mediaType": "image"
+          }
+        },
+        {
+          "_type": "row",
+          "blockText": [
+            {
+              "_type": "block",
+              "children": [
+                {
+                  "_type": "span",
+                  "marks": [],
+                  "text": "Cornwall has multiple outdoor areas that let the owners soak in the views, the sun, the fresh air, or everything at once. The enclosed porch off the rear, the open breezeway, and the deck create three distinct experiences with varying levels of protection from inclement weather."
+                }
+              ],
+              "markDefs": [],
+              "style": "normal"
+            }
+          ],
+          "headline": "Outdoor Experiences",
+          "rowMedia": {
+            "_type": "media",
+            "mediaType": "image"
+          }
+        },
+        {
+          "_type": "row",
+          "blockText": [
+            {
+              "_type": "block",
+              "children": [
+                {
+                  "_type": "span",
+                  "marks": [],
+                  "text": "The dormer window at the rear of the home provides a full-height space in the primary bathroom upstairs to create a more open feel. The large picture windows bring in tons of natural light and give the owners unhindered views of the spanning landscape while soaking in the tub."
+                }
+              ],
+              "markDefs": [],
+              "style": "normal"
+            }
+          ],
+          "headline": "Dormer Window",
+          "rowMedia": {
+            "_type": "media",
+            "mediaType": "image"
+          }
+        }
+      ],
+      "wMedia": true
+    },
+    {
+      "_type": "imageSlider",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "text": "Floor Plans & Drawings"
+            }
+          ],
+          "style": "h4"
+        }
+      ],
+      "items": [
+        {
+          "_type": "item",
+          "caption": "Ground Floor Plan",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/7c27f397f9b1b6e5e983a6f640f692f0fcd468ff-1152x768.jpg",
+              "_ref": "image-7c27f397f9b1b6e5e983a6f640f692f0fcd468ff-1152x768-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Loft Floor Plan",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/733050c2b42fd60c221e545f9685f2983eebb177-1152x768.jpg",
+              "_ref": "image-733050c2b42fd60c221e545f9685f2983eebb177-1152x768-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/180070e863423273f3219381e043cd1dd1be86f0-1152x768.jpg",
+              "_ref": "image-180070e863423273f3219381e043cd1dd1be86f0-1152x768-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/545720e6a887cb59313694a2e6d66bdaaa26fcbe-1152x768.jpg",
+              "_ref": "image-545720e6a887cb59313694a2e6d66bdaaa26fcbe-1152x768-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/5312d2f6916ddf5939a2f49e941eb293d3c24b17-1152x768.jpg",
+              "_ref": "image-5312d2f6916ddf5939a2f49e941eb293d3c24b17-1152x768-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/6fb07c8c86f87d611f7620e3923d4ad02d8b3714-1152x768.jpg",
+              "_ref": "image-6fb07c8c86f87d611f7620e3923d4ad02d8b3714-1152x768-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Exploded Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/c65a26f6d9d890e5fc750639bd832eab7a5cf46d-1152x768.jpg",
+              "_ref": "image-c65a26f6d9d890e5fc750639bd832eab7a5cf46d-1152x768-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Exploded Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/4b281f6555d7ae818e229a7152e7ca3f70204cdb-1152x768.jpg",
+              "_ref": "image-4b281f6555d7ae818e229a7152e7ca3f70204cdb-1152x768-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Exploded Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/3aec2b1b640b1f5df5dd5e96a1b96d82288b7dcb-1152x768.jpg",
+              "_ref": "image-3aec2b1b640b1f5df5dd5e96a1b96d82288b7dcb-1152x768-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Exploded Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/b14cda9f0cc3a0d75f1b28acb4fde18756d24b58-1152x768.jpg",
+              "_ref": "image-b14cda9f0cc3a0d75f1b28acb4fde18756d24b58-1152x768-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Elevation Drawing",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/8972b53399431781be1bc403b0f550a01814d6a3-1152x768.jpg",
+              "_ref": "image-8972b53399431781be1bc403b0f550a01814d6a3-1152x768-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Elevation Drawing",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/9b9dbab125a9fd11537f7c9c650742dcf29da725-1152x768.jpg",
+              "_ref": "image-9b9dbab125a9fd11537f7c9c650742dcf29da725-1152x768-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Elevation Drawing",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/74526b4e136b75d1f6f0fea22e108cb00e11634b-1152x768.jpg",
+              "_ref": "image-74526b4e136b75d1f6f0fea22e108cb00e11634b-1152x768-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Elevation Drawing",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/2c97ac2eac0fa656f2f8bc7d55c22d4dba1ff8df-1152x768.jpg",
+              "_ref": "image-2c97ac2eac0fa656f2f8bc7d55c22d4dba1ff8df-1152x768-jpg",
+              "_type": "reference"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Interiors"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "The interior design includes materials and textures that call back to the idea that modern and historical can play well together. Dark walnut cabinetry, more traditional upholstery, and organic materials meet the light-filled spaces, functional furniture, and warm minimalism that’s more common in present-day design. This creates a space that is very much at home in historic Cornwall but still feels fresh and inspiring."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/c468ba9e3b20989e3cea955c3f7ec58da0886950-1254x1254.png",
+            "_ref": "image-c468ba9e3b20989e3cea955c3f7ec58da0886950-1254x1254-png",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "mediaSide": "right",
+      "multimedia": false
+    },
+    {
+      "_type": "textBlock",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "text": "Interior Elevation Drawings"
+            }
+          ],
+          "style": "h3"
+        }
+      ],
+      "isHeadline": true
+    },
+    {
+      "_type": "imageGrid",
+      "items": [
+        {
+          "_type": "item",
+          "caption": "Interior Elevation Drawing",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/06bfd0186e49db3e44020419bf4ddec02168cbbd-1152x768.jpg",
+              "_ref": "image-06bfd0186e49db3e44020419bf4ddec02168cbbd-1152x768-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Interior Elevation Drawing",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/fc4cea66cb1fff83bfb763951cf3393b8ef1c617-1152x768.jpg",
+              "_ref": "image-fc4cea66cb1fff83bfb763951cf3393b8ef1c617-1152x768-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Interior Elevation Drawing",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/16b1dedaf19f534c385a3b7a75d4613f64e3d926-1152x768.jpg",
+              "_ref": "image-16b1dedaf19f534c385a3b7a75d4613f64e3d926-1152x768-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Interior Elevation Drawing",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/e7ce351233e8d0742d13dde78a4b7404da205080-1152x768.jpg",
+              "_ref": "image-e7ce351233e8d0742d13dde78a4b7404da205080-1152x768-jpg",
+              "_type": "reference"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/c087d025551e7ac0c574a77aa3c743dd85d57735-1344x768.png",
+            "_ref": "image-c087d025551e7ac0c574a77aa3c743dd85d57735-1344x768-png",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "parallax": false
+    },
+    {
+      "_type": "stats",
+      "label": "By The Numbers",
+      "layout": "inline",
+      "stats": [
+        {
+          "_type": "stat",
+          "headline": "3",
+          "text": "Distinct outdoor spaces"
+        },
+        {
+          "_type": "stat",
+          "headline": "0",
+          "text": "Walls separating the exterior entrance"
+        }
+      ]
+    },
+    {
+      "_type": "cardsAcross",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "text": "Related Projects"
+            }
+          ],
+          "style": "h3"
+        }
+      ],
+      "cards": [
+        {
+          "resolved": {
+            "_type": "portfolio",
+            "title": "Roundtop Road",
+            "slug": "/portfolio/roundtop-road"
+          },
+          "_ref": "XuTXUZhMCnonpANBvCtrJh",
+          "_type": "projectCard"
+        },
+        {
+          "resolved": {
+            "_type": "portfolio",
+            "title": "Churchtown Road",
+            "slug": "/portfolio/churchtown-road"
+          },
+          "_ref": "Td302IfrfX8l8NAesLuwIn",
+          "_type": "projectCard"
+        }
+      ],
+      "cta": {
+        "_type": "button",
+        "entry": {
+          "resolved": {
+            "_type": "portfolioIndex",
+            "title": null,
+            "slug": "/portfolio"
+          },
+          "_ref": "portfolioIndex",
+          "_type": "reference",
+          "_weak": true
+        },
+        "scrollLink": false,
+        "target": false,
+        "text": "All Projects",
+        "textLink": false
+      },
+      "number": "two"
+    }
+  ]
+}

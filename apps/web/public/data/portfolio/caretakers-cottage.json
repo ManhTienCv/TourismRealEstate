@@ -1,0 +1,179 @@
+{
+  "id": "QU3RHdxo2HOumu8Yeh98Zz",
+  "title": "Caretaker's Cottage",
+  "slug": "caretakers-cottage",
+  "readableLocation": "Lorenz Park, NY",
+  "image": "https://cdn.sanity.io/images/xi1ruvdt/production/9e4e82ce4f98c9e146da51c300a8e5a3f10fe6a2-1440x810.png",
+  "mobileImage": "https://cdn.sanity.io/images/xi1ruvdt/production/cd01b5607034c62044f9e706134b743d9e24f805-1080x1920.png",
+  "categories": [
+    {
+      "id": "2b2a4cb2-d286-4064-a278-b8b4db9c919f",
+      "title": "1,500-2,000 Sqft"
+    },
+    {
+      "id": "bdbe0b53-e452-4350-9c8b-fb4c901321fe",
+      "title": "ADU"
+    },
+    {
+      "id": "902012a3-1db6-4a55-b153-366229e92025",
+      "title": "Medium Bar"
+    }
+  ],
+  "location": {
+    "lat": 42.2669375,
+    "lng": -73.74381249999999
+  },
+  "seo": {
+    "image": {
+      "_type": "image",
+      "asset": {
+        "url": "https://cdn.sanity.io/images/xi1ruvdt/production/9e4e82ce4f98c9e146da51c300a8e5a3f10fe6a2-1440x810.png",
+        "_ref": "image-9e4e82ce4f98c9e146da51c300a8e5a3f10fe6a2-1440x810-png"
+      }
+    },
+    "title": "Caretaker's Cottage"
+  },
+  "pageModules": [
+    {
+      "_type": "textBlock",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Imagined as an old stone ruin, resurrected. This stone clad home and garage is the caretaker’s cottage for a Columbia County estate."
+            }
+          ],
+          "markDefs": [],
+          "style": "h5"
+        },
+        {
+          "_type": "dataTable",
+          "rows": [
+            {
+              "_type": "row",
+              "label": "Bathroom",
+              "text": "1"
+            },
+            {
+              "_type": "row",
+              "label": "size",
+              "text": "1250 sqft"
+            },
+            {
+              "_type": "row",
+              "label": "Usage",
+              "text": "Guest House"
+            },
+            {
+              "_type": "row",
+              "label": "Lot Size",
+              "text": "6 Acres"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "caption": "Ground Floor Plan",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/725185675c829e02edde7c2beaa677d40cbb6e58-2304x1536.png",
+            "_ref": "image-725185675c829e02edde7c2beaa677d40cbb6e58-2304x1536-png",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/0cbb5b881f2247d0ebd9546a5aba280769ab0da6-1440x960.png",
+            "_ref": "image-0cbb5b881f2247d0ebd9546a5aba280769ab0da6-1440x960-png"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/8750a3e1db9847c015dc4b998cbf168d7bbfa023-1440x960.jpg",
+            "_ref": "image-8750a3e1db9847c015dc4b998cbf168d7bbfa023-1440x960-jpg"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "cardsAcross",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Related Projects"
+            }
+          ],
+          "markDefs": [],
+          "style": "h3"
+        }
+      ],
+      "cards": [
+        {
+          "resolved": {
+            "_type": "portfolio",
+            "title": "High Street",
+            "slug": "/portfolio/high-street"
+          },
+          "_ref": "QU3RHdxo2HOumu8Yeh8zB7",
+          "_type": "projectCard"
+        },
+        {
+          "resolved": {
+            "_type": "portfolio",
+            "title": "Bridge House",
+            "slug": "/portfolio/bridge-house"
+          },
+          "_ref": "Td302IfrfX8l8NAesLujPF",
+          "_type": "projectCard"
+        }
+      ],
+      "cta": {
+        "_type": "button",
+        "entry": {
+          "resolved": {
+            "_type": "portfolioIndex",
+            "title": null,
+            "slug": "/portfolio"
+          },
+          "_ref": "portfolioIndex",
+          "_type": "reference",
+          "_weak": true
+        },
+        "scrollLink": false,
+        "target": false,
+        "text": "All Projects",
+        "textLink": false
+      },
+      "number": "two"
+    }
+  ]
+}

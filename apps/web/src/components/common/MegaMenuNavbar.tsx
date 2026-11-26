@@ -303,16 +303,40 @@ export const MegaMenuNavbar: React.FC = () => {
     [closeSolutionDetail, setActiveTab]
   );
 
+  const navigateToPortfolio = useCallback(() => {
+    closeSolutionDetail();
+    closeStandardDetail();
+    closeWhatIsAStandard();
+    setActiveTab('portfolio');
+    setMobileMenuOpen(false);
+    setActiveMenu(null);
+    setIsHeaderHovered(false);
+    if (typeof window !== 'undefined') {
+      window.history.pushState({}, '', '/portfolio');
+      window.dispatchEvent(new PopStateEvent('popstate'));
+      window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+    }
+  }, [closeSolutionDetail, closeStandardDetail, closeWhatIsAStandard, setActiveTab]);
+
   const isMenuOpen = activeMenu !== null;
-  const isSolid = isScrolled || isHeaderHovered || isMenuOpen || activeTab !== 'home' || selectedSolutionSlug !== null;
   const currentPathname =
     typeof window !== 'undefined' ? window.location.pathname.replace(/\/$/, '') : '';
+  const isPortfolioIndex = currentPathname === '/portfolio';
+  const isPortfolioDetail = currentPathname.startsWith('/portfolio/');
+  const isSolid =
+    isScrolled ||
+    isHeaderHovered ||
+    isMenuOpen ||
+    mobileMenuOpen ||
+    (!isPortfolioDetail && !isPortfolioIndex && activeTab !== 'home') ||
+    selectedSolutionSlug !== null;
   const isLightHeroPage = [
     '/the-tie-approach',
     '/the-huts-approach',
     '/how-it-works/approach',
     '/our-services',
     '/how-it-works/services',
+    '/portfolio',
   ].includes(currentPathname);
   const isDarkText = isSolid || isLightHeroPage;
 
@@ -347,7 +371,11 @@ export const MegaMenuNavbar: React.FC = () => {
             : isDarkText
               ? 'bg-transparent text-[#1E1414]'
               : 'bg-transparent text-[#FAF7ED]'
-        } ${isMenuOpen || isHeaderHovered ? 'rounded-b-[clamp(16px,13.1831px+0.751174vw,24px)] border-b border-[#E2DDD5]/70' : 'rounded-b-0 border-b-transparent'}`}
+        } ${
+          (isPortfolioIndex && isSolid) || isMenuOpen || isHeaderHovered
+            ? 'rounded-b-[clamp(16px,13.1831px+0.751174vw,24px)] border-b border-[#E2DDD5]/70'
+            : 'rounded-b-0 border-b-transparent'
+        }`}
       >
         {/* Top Navbar Row (HUTS height: ~86px, padding py-6 px-[clamp(1.5rem,3.75587vw+0.619718rem,4rem)]) */}
         <div className="w-full py-6 px-[clamp(1.5rem,3.75587vw+0.619718rem,4rem)] flex items-center justify-between">
@@ -474,7 +502,7 @@ export const MegaMenuNavbar: React.FC = () => {
               {/* 4. Portfolio */}
               <button
                 onMouseEnter={() => handleItemMouseEnter(null)}
-                onClick={() => scrollToSection('portfolio-section', 'portfolio')}
+                onClick={navigateToPortfolio}
                 className={`py-2 cursor-pointer transition-colors duration-150 ease-[cubic-bezier(0.33,1,0.68,1)] ${
                   isDarkText
                     ? 'text-[#1E1414] hover:text-[#0C310A]'

@@ -1,0 +1,258 @@
+{
+  "id": "QU3RHdxo2HOumu8Yeh9KI1",
+  "title": "Live-Work House",
+  "slug": "live-work-house",
+  "readableLocation": "Ellenville, NY",
+  "image": "https://cdn.sanity.io/images/xi1ruvdt/production/d46484e4b60a3acc8cc7d4df39300dd1889ae785-3000x1688.jpg",
+  "mobileImage": "https://cdn.sanity.io/images/xi1ruvdt/production/22f18081911157561acd01b8005df80f25ba43f7-1080x1920.png",
+  "categories": [
+    {
+      "id": "2b2cce19-5cd4-4df1-9043-e0009ceb838b",
+      "title": "Village"
+    },
+    {
+      "id": "64762308-71d6-4c3e-8888-bbb6ff59c469",
+      "title": "2.5 Bath"
+    },
+    {
+      "id": "d2575890-203d-4d49-8b7a-b25ff076c212",
+      "title": "2 Bed"
+    },
+    {
+      "id": "2b2a4cb2-d286-4064-a278-b8b4db9c919f",
+      "title": "1,500-2,000 Sqft"
+    },
+    {
+      "id": "07a4e30f-7e47-4c1c-8c19-f1e0b08c53d3",
+      "title": "Forever Home"
+    }
+  ],
+  "location": {
+    "lat": 41.732387,
+    "lng": -74.410144
+  },
+  "seo": {
+    "image": {
+      "_type": "image",
+      "asset": {
+        "url": "https://cdn.sanity.io/images/xi1ruvdt/production/d46484e4b60a3acc8cc7d4df39300dd1889ae785-3000x1688.jpg",
+        "_ref": "image-d46484e4b60a3acc8cc7d4df39300dd1889ae785-3000x1688-jpg"
+      }
+    },
+    "title": "Live-Work House"
+  },
+  "pageModules": [
+    {
+      "_type": "textBlock",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Designed to grow over time, the initial site plan for this project calls for a workshop, office out-building, and a main house based on the TIE Village.\nOur clients plan to move to their home full-time, bringing together living, working and engaging with nature into one fully realized forest compound."
+            }
+          ],
+          "markDefs": [],
+          "style": "h5"
+        },
+        {
+          "_type": "dataTable",
+          "rows": [
+            {
+              "_type": "row",
+              "label": "Bathrooms",
+              "text": "2.5"
+            },
+            {
+              "_type": "row",
+              "label": "size",
+              "text": "1600 sqft"
+            },
+            {
+              "_type": "row",
+              "label": "Usage",
+              "text": "Primary Home & Office"
+            },
+            {
+              "_type": "row",
+              "label": "Environment",
+              "text": "Forest"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "caption": "Site Plan",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/ab0c0c9507cd6779a3c9fee6ac5ca23c51597fda-1152x768.png",
+            "_ref": "image-ab0c0c9507cd6779a3c9fee6ac5ca23c51597fda-1152x768-png"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "caption": "Ground Floor Plan",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/dbc523f2e9afc49ba223efa229b9c9287b8571c1-3000x1909.jpg",
+            "_ref": "image-dbc523f2e9afc49ba223efa229b9c9287b8571c1-3000x1909-jpg"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "caption": "Axonometric View",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/1fd27803b03310187bc8a5ad34a1806a60f9930e-2304x1536.jpg",
+            "_ref": "image-1fd27803b03310187bc8a5ad34a1806a60f9930e-2304x1536-jpg"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/1cee7d3ad0cbeeac009fccbb9ad33f14bd45b099-3000x1688.jpg",
+            "_ref": "image-1cee7d3ad0cbeeac009fccbb9ad33f14bd45b099-3000x1688-jpg"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Interiors"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "A moody wood palette with pops of brass and copper gives this home a feeling that is at once earthy and elevated."
+            }
+          ],
+          "markDefs": [],
+          "style": "largeText"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/83e6c4e1fb9a4dae9cddb60194ee8e38e578aa37-960x640.jpg",
+            "_ref": "image-83e6c4e1fb9a4dae9cddb60194ee8e38e578aa37-960x640-jpg"
+          }
+        },
+        "mediaType": "image"
+      },
+      "mediaSide": "right",
+      "multimedia": false
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/f3cb747abfd91d4eb80bb0ae38530b4736649016-3000x1689.jpg",
+            "_ref": "image-f3cb747abfd91d4eb80bb0ae38530b4736649016-3000x1689-jpg"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "cardsAcross",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Related Projects"
+            }
+          ],
+          "markDefs": [],
+          "style": "h3"
+        }
+      ],
+      "cards": [
+        {
+          "resolved": {
+            "_type": "portfolio",
+            "title": "Garden Home",
+            "slug": "/portfolio/garden-home"
+          },
+          "_ref": "XuTXUZhMCnonpANBvCtnbT",
+          "_type": "projectCard"
+        },
+        {
+          "resolved": {
+            "_type": "portfolio",
+            "title": "Arrowhead Ridge",
+            "slug": "/portfolio/arrowhead-ridge"
+          },
+          "_ref": "Td302IfrfX8l8NAesLunO1",
+          "_type": "projectCard"
+        }
+      ],
+      "cta": {
+        "_type": "button",
+        "entry": {
+          "resolved": {
+            "_type": "portfolioIndex",
+            "title": null,
+            "slug": "/portfolio"
+          },
+          "_ref": "portfolioIndex",
+          "_type": "reference",
+          "_weak": true
+        },
+        "scrollLink": false,
+        "target": false,
+        "text": "All Projects",
+        "textLink": false
+      },
+      "number": "two"
+    }
+  ]
+}

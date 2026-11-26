@@ -1,0 +1,883 @@
+{
+  "id": "1e024e3a-5ebc-417c-9b2f-95eb3f933a35",
+  "title": "Shot Point",
+  "slug": "shot-point",
+  "readableLocation": "Marquette, MI",
+  "image": "https://cdn.sanity.io/images/xi1ruvdt/production/2af7cae7d1f661e5ef05d77864938f3f730d683b-1344x768.png",
+  "mobileImage": "https://cdn.sanity.io/images/xi1ruvdt/production/18b2a2368483ed874f0742329edba9e071b181cc-1080x1895.png",
+  "categories": [
+    {
+      "id": "a0455486-b1d9-4748-8a98-854025f0436c",
+      "title": "6+ Bed"
+    },
+    {
+      "id": "24fae7fa-6717-4943-83b1-f76259b7fd14",
+      "title": "Micro Hospitality"
+    },
+    {
+      "id": "5da61c56-3f1c-434d-89a1-8356bd8f90ba",
+      "title": "3,000+ Sqft"
+    }
+  ],
+  "location": {
+    "lat": 46.5436199,
+    "lng": -87.3953713
+  },
+  "seo": {
+    "_type": "seo",
+    "noindex": false,
+    "title": "Shot Point"
+  },
+  "pageModules": [
+    {
+      "_type": "textBlock",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Strategy"
+            }
+          ],
+          "markDefs": [],
+          "style": "label"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Shot Point is a hospitality and wellness resort we’re designing to be built out in Michigan’s Upper Peninsula. The focal point of the first project phase was designing responsibly around the land and strategically around the location and access concerns."
+            }
+          ],
+          "markDefs": [],
+          "style": "h5"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "The primary challenge we faced was creating a place that would make financial sense for our client while producing an exciting experience for guests. We needed something guests would book for a week, not just a few days. Something that would be just as desirable in the summer as when the entire 240 acres are covered in four feet of snow. Something that would be the attraction itself rather than just a place to stay in the area."
+            }
+          ],
+          "markDefs": [],
+          "style": "h5"
+        },
+        {
+          "_type": "dataTable",
+          "rows": [
+            {
+              "_type": "row",
+              "label": "Units",
+              "text": "5"
+            },
+            {
+              "_type": "row",
+              "label": "Type",
+              "text": "Microhospitality"
+            },
+            {
+              "_type": "row",
+              "label": "Status",
+              "text": "In Progress"
+            },
+            {
+              "_type": "row",
+              "label": "Acres",
+              "text": "240"
+            },
+            {
+              "_type": "row",
+              "label": "Setting",
+              "text": "Wooded and Lakefront"
+            }
+          ]
+        }
+      ],
+      "isHeadline": false
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/834d2b2c11d4e0ae33e484e1031f66ef60d78e87-1534x862.png",
+            "_ref": "image-834d2b2c11d4e0ae33e484e1031f66ef60d78e87-1534x862-png",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "parallax": false
+    },
+    {
+      "_type": "textBlock",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Unit Design"
+            }
+          ],
+          "markDefs": [],
+          "style": "label"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "We wanted to put as little strain on the land as possible, but we also needed roomy, usable spaces that guests would book for longer stays. We achieved that, in part, by clustering units together so that they can share wells and septic systems. This layout also improves the logistics of guest turnover for the maintenance staff."
+            }
+          ],
+          "markDefs": [],
+          "style": "h5"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Those clusters span out over different biomes. Some are seeded deep in the raw forest, some sit in and around natural wetlands, and some are situated in a beach setting on the shore of Lake Superior."
+            }
+          ],
+          "markDefs": [],
+          "style": "h5"
+        }
+      ],
+      "isHeadline": false
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/483055f29d0aae00fa893dbb9ce1413a2addc0af-1536x864.png",
+            "_ref": "image-483055f29d0aae00fa893dbb9ce1413a2addc0af-1536x864-png",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "parallax": false
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Forest Sitting "
+            }
+          ],
+          "markDefs": [],
+          "style": "h5"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "The forest units will be accessible by primary access roads, which are scarce on the property to limit interruption of the natural landscape. These units are more substantial and will be fitted with lofted sleeping areas, full kitchens, and workspaces to support longer stays. They’re steeped in the serenity of the surrounding woods, and nearby hiking trails and seasonal access roads allow for endless, meandering adventures."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "\n"
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "\n"
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "caption": "Forest Sitting ",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/5b577288f1f2fab0eeb7a6eaad281868be487c3e-2259x2096.png",
+            "_ref": "image-5b577288f1f2fab0eeb7a6eaad281868be487c3e-2259x2096-png",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "mediaSide": "left",
+      "multimedia": false
+    },
+    {
+      "_type": "imageSlider",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Forest Sitting "
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        }
+      ],
+      "items": [
+        {
+          "_type": "item",
+          "caption": "Ground Floor Plan",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/b4eb6acec6609ba2ec75c408db5e1c516b8a2869-2304x1536.jpg",
+              "_ref": "image-b4eb6acec6609ba2ec75c408db5e1c516b8a2869-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Loft Floor Plan",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/649e30892eef924b83062cb7d7cf7703cabbab2f-2304x1536.jpg",
+              "_ref": "image-649e30892eef924b83062cb7d7cf7703cabbab2f-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Axonometric View ",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/e9a4469558ca2fe86aa6f64121cf270d82916849-2304x1536.jpg",
+              "_ref": "image-e9a4469558ca2fe86aa6f64121cf270d82916849-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Axonometric View ",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/96a606c05d15c42df88a92bfc698163277cd721b-2304x1536.jpg",
+              "_ref": "image-96a606c05d15c42df88a92bfc698163277cd721b-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Interior Elevation Drawing",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/b2c8ec5279de480e97c529c294e5fd4ea7187df3-2304x1536.jpg",
+              "_ref": "image-b2c8ec5279de480e97c529c294e5fd4ea7187df3-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Interior Elevation Drawing",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/9e2a523c700c67b9c0939d381b4fdb14762007cf-2304x1536.jpg",
+              "_ref": "image-9e2a523c700c67b9c0939d381b4fdb14762007cf-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Interior Elevation Drawing",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/f4f05f0e5bc525519a6fcce3bee17f63c294bffd-2304x1536.jpg",
+              "_ref": "image-f4f05f0e5bc525519a6fcce3bee17f63c294bffd-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Wetland Sitting "
+            }
+          ],
+          "markDefs": [],
+          "style": "h5"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "The wetland units will only be accessible via gravel roads, so stays are more seasonal. Given foundation constraints, these will be lighter on the land and better suited for shorter stays, too. They provide more direct access to the beach, but guests can also walk to the nearby trails to get swept up in long hikes and outdoor amenities scattered across the resort."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "caption": "Wetland Sitting ",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/047c213499c2c49abd7ee98ed05f7fe9db5080e6-2259x2096.png",
+            "_ref": "image-047c213499c2c49abd7ee98ed05f7fe9db5080e6-2259x2096-png",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "mediaSide": "right",
+      "multimedia": false
+    },
+    {
+      "_type": "imageSlider",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Wetland Sitting"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        }
+      ],
+      "items": [
+        {
+          "_type": "item",
+          "caption": "Ground Floor Plan",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/93b8938092c0cd7c44d283159cca250190d9bf7d-2304x1536.jpg",
+              "_ref": "image-93b8938092c0cd7c44d283159cca250190d9bf7d-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/6353e66a373df417a0aef2abff97a69224e9d977-2304x1536.jpg",
+              "_ref": "image-6353e66a373df417a0aef2abff97a69224e9d977-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/96be44e3469c898676583b0fcd1e2f73becfb5bf-2304x1536.jpg",
+              "_ref": "image-96be44e3469c898676583b0fcd1e2f73becfb5bf-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/a563c29de000e54a8f071ab39ec221a04b28859b-2304x1536.jpg",
+              "_ref": "image-a563c29de000e54a8f071ab39ec221a04b28859b-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/092f241d3ea59bbe082c040f388b165e3713b5cc-2304x1536.jpg",
+              "_ref": "image-092f241d3ea59bbe082c040f388b165e3713b5cc-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/d0499865ffb731d84a4d422990730d013750fdb7-1344x768.png",
+            "_ref": "image-d0499865ffb731d84a4d422990730d013750fdb7-1344x768-png",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "parallax": false
+    },
+    {
+      "_type": "textBlock",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Interiors & Finishes"
+            }
+          ],
+          "markDefs": [],
+          "style": "label"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "The framing of raw land conditions as the core of the guest experience is inspired by the wilderness of Finland, and the interiors of the Shot Point units will echo that inspiration. Rich, natural materials that blend a rustic feel with a touch of elegance create the perfect space to relax and connect deeply to the landscape outside."
+            }
+          ],
+          "markDefs": [],
+          "style": "h5"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "We’ll introduce hard-wearing flooring, furniture, and decor that can stand up to heavy use, long stays, and year-round bookings."
+            }
+          ],
+          "markDefs": [],
+          "style": "h5"
+        }
+      ],
+      "isHeadline": false
+    },
+    {
+      "_type": "imageGrid",
+      "items": [
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/14b34be858a41af5a2b6678b33fcff64748beec1-2259x2096.png",
+              "_ref": "image-14b34be858a41af5a2b6678b33fcff64748beec1-2259x2096-png",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/9c942f46fdc358940d9d3e90c430dd1192288726-2259x2096.png",
+              "_ref": "image-9c942f46fdc358940d9d3e90c430dd1192288726-2259x2096-png",
+              "_type": "reference"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/7bff2ce1bb09400d5dcb681bd2bb9a580314cae0-1374x768.jpg",
+            "_ref": "image-7bff2ce1bb09400d5dcb681bd2bb9a580314cae0-1374x768-jpg",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "parallax": false
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/74cf919f47cc2d91e59e227e99f49bce805897aa-1440x850.png",
+            "_ref": "image-74cf919f47cc2d91e59e227e99f49bce805897aa-1440x850-png",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "parallax": false
+    },
+    {
+      "_type": "textBlock",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Amenities & Guest Experience"
+            }
+          ],
+          "markDefs": [],
+          "style": "label"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Our initial design phase focused on the circulation of guests during their stays. We laid out clusters of units with nearby walking paths, hiking trails, and boardwalks that will make the 240 acres of land accessible while also creating guest spaces that feel private and secluded."
+            }
+          ],
+          "markDefs": [],
+          "style": "h5"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "The future phases of design will introduce specific outdoor amenities, like saunas, outdoor hot tubs, fire pits, and other gathering areas that give guests the opportunity to be fully immersed in nature."
+            }
+          ],
+          "markDefs": [],
+          "style": "h5"
+        }
+      ],
+      "isHeadline": false
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Secluded But Accessible"
+            }
+          ],
+          "markDefs": [],
+          "style": "h5"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Some of the units will only be accessible by walking paths or boardwalks. This instantly creates a unique guest experience where checking in and getting to your unit is exciting, and it allows for units to feel private despite being close enough to others to share utilities."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "\n"
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/a70606f2cc6def213abd82fd26dab5edbd37a31f-2259x2096.png",
+            "_ref": "image-a70606f2cc6def213abd82fd26dab5edbd37a31f-2259x2096-png",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "mediaSide": "left",
+      "multimedia": false
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Steeped in Nature by Design"
+            }
+          ],
+          "markDefs": [],
+          "style": "h5"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Our design choice to avoid overbuilding is an environmental one, but it also allows the guest experience to center around the beauty of the land. The units themselves will be the perfect place to unwind after a day of adventuring, but that immersion in nature is the real draw for Shot Point’s target audience. Outdoor spaces and amenities will help keep the focus where it belongs."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/fc4f0742e3d281d9682f94771cf175698f1f033e-2259x2096.png",
+            "_ref": "image-fc4f0742e3d281d9682f94771cf175698f1f033e-2259x2096-png",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "mediaSide": "right",
+      "multimedia": false
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/66d06ef93f79b8bfb858704c7fc662b2b942b3ba-1440x850.png",
+            "_ref": "image-66d06ef93f79b8bfb858704c7fc662b2b942b3ba-1440x850-png",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image",
+        "video": {
+          "_type": "file",
+          "asset": {
+            "url": "https://cdn.sanity.io/files/xi1ruvdt/production/3a0d4803d02c0c7189d7b157b05c1d0299a4aa5d.mp4",
+            "_ref": "file-3a0d4803d02c0c7189d7b157b05c1d0299a4aa5d-mp4",
+            "_type": "reference"
+          }
+        }
+      },
+      "parallax": false
+    },
+    {
+      "_type": "textBlock",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "text": "In Progress"
+            }
+          ],
+          "style": "h3"
+        }
+      ],
+      "isHeadline": true
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/b9385850c56cc77e693c1dff4a400631a888a64a-4032x3024.jpg",
+            "_ref": "image-b9385850c56cc77e693c1dff4a400631a888a64a-4032x3024-jpg",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "parallax": true
+    },
+    {
+      "_type": "imageGrid",
+      "items": [
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/c73667c0dcd97a9970040e39c8ca5aa40a2fe9a8-2259x2096.png",
+              "_ref": "image-c73667c0dcd97a9970040e39c8ca5aa40a2fe9a8-2259x2096-png",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/10e820bf3adcbbb817829c603c7dde21a54a34e9-2259x2096.png",
+              "_ref": "image-10e820bf3adcbbb817829c603c7dde21a54a34e9-2259x2096-png",
+              "_type": "reference"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "_type": "stats",
+      "label": "Results",
+      "layout": "inline",
+      "stats": [
+        {
+          "_type": "stat",
+          "headline": "240",
+          "text": "Acres of raw land to explore"
+        },
+        {
+          "_type": "stat",
+          "headline": "04",
+          "text": "Acres of raw land to explore"
+        }
+      ]
+    },
+    {
+      "_type": "cardsAcross",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "text": "Related Projects"
+            }
+          ],
+          "style": "h3"
+        }
+      ],
+      "cards": [
+        {
+          "resolved": {
+            "_type": "portfolio",
+            "title": "Medo Resorts",
+            "slug": "/portfolio/medo-resorts"
+          },
+          "_ref": "42c04853-9daf-4d09-9375-1aee3eaff77b",
+          "_type": "projectCard"
+        },
+        {
+          "resolved": {
+            "_type": "portfolio",
+            "title": "Gulf Road",
+            "slug": "/portfolio/gulf-road"
+          },
+          "_ref": "Td302IfrfX8l8NAesLuEg9",
+          "_type": "projectCard"
+        }
+      ],
+      "cta": {
+        "_type": "button",
+        "entry": {
+          "resolved": {
+            "_type": "portfolioIndex",
+            "title": null,
+            "slug": "/portfolio"
+          },
+          "_ref": "portfolioIndex",
+          "_type": "reference",
+          "_weak": true
+        },
+        "scrollLink": false,
+        "target": false,
+        "text": "All Projects",
+        "textLink": false
+      },
+      "number": "two"
+    }
+  ]
+}

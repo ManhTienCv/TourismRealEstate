@@ -1,0 +1,564 @@
+{
+  "id": "0bf9cd24-2956-420c-9755-c1d8ad26f0f9",
+  "title": "Medicine Bow Road",
+  "slug": "medicine-bow-road",
+  "readableLocation": "Aspen, CO",
+  "image": "https://cdn.sanity.io/images/xi1ruvdt/production/1d049bd8643472f1e4b4bb12ca2c86ce0f3333f9-1440x850.png",
+  "mobileImage": "https://cdn.sanity.io/images/xi1ruvdt/production/1312bff5cfac06d3e8287fb6220cb5ff55295f9e-1080x1920.png",
+  "categories": [
+    {
+      "id": "4de89742-b9ca-4bba-ace3-a8583edb8125",
+      "title": "3 Bed"
+    },
+    {
+      "id": "4116dfb0-6ada-44fb-904c-10761dba7c43",
+      "title": "3 Bath"
+    },
+    {
+      "id": "bc4c1e10-aee4-42cb-a4cd-1aac04982768",
+      "title": "2,000-3,000 Sqft"
+    },
+    {
+      "id": "91e6a2be-56da-4d78-b1a3-8dfc42db4ec3",
+      "title": "Second Home"
+    }
+  ],
+  "location": {
+    "lat": 39.2543965,
+    "lng": -106.9013652
+  },
+  "seo": {
+    "_type": "seo",
+    "noindex": false,
+    "title": "Medicine Bow Road"
+  },
+  "pageModules": [
+    {
+      "_type": "textBlock",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Overview"
+            }
+          ],
+          "markDefs": [],
+          "style": "label"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Located in Aspen, Colorado, Medicine Bow Road is a testament to the idea that build costs in high-end markets don’t need to be outlandish."
+            }
+          ],
+          "markDefs": [],
+          "style": "h5"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": ""
+            }
+          ],
+          "markDefs": [],
+          "style": "h5"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "This is a 3-bedroom, 3-bathroom hybrid home that takes advantage of the cascading landscape rather than fighting it. The cantilevered foundation reduces excavation and building costs, provides low-cost carport and basement spaces, and maximizes the impact of the mountain views."
+            }
+          ],
+          "markDefs": [],
+          "style": "h5"
+        },
+        {
+          "_type": "dataTable",
+          "rows": [
+            {
+              "_type": "row",
+              "label": "Bedrooms",
+              "text": "3"
+            },
+            {
+              "_type": "row",
+              "label": "Bathrooms",
+              "text": "3"
+            },
+            {
+              "_type": "row",
+              "label": "Size",
+              "text": "2550 Sqft"
+            },
+            {
+              "_type": "row",
+              "label": "Usage",
+              "text": "Hybrid Home"
+            },
+            {
+              "_type": "row",
+              "label": "Lot Size",
+              "text": "7 Acres"
+            },
+            {
+              "_type": "row",
+              "label": "Land Type",
+              "text": "Mountains"
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": ""
+            }
+          ],
+          "markDefs": [],
+          "style": "label"
+        }
+      ],
+      "isHeadline": false
+    },
+    {
+      "_type": "imageGrid",
+      "items": [
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/18abd38a5d95af32fda7784ccc716e66d7b7774f-1670x1096.jpg",
+              "_ref": "image-18abd38a5d95af32fda7784ccc716e66d7b7774f-1670x1096-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/6e33b4aa5926a8d01bc33ad8ae3c102390c3fa07-1670x1096.jpg",
+              "_ref": "image-6e33b4aa5926a8d01bc33ad8ae3c102390c3fa07-1670x1096-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/2651ced7bf361f1904c9813a30f500e13598548c-1670x1096.jpg",
+              "_ref": "image-2651ced7bf361f1904c9813a30f500e13598548c-1670x1096-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/8652a509e96ea93d28acc0aab33a34d78536a23b-1670x1096.jpg",
+              "_ref": "image-8652a509e96ea93d28acc0aab33a34d78536a23b-1670x1096-jpg",
+              "_type": "reference"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "The unique foundation design creates a partial basement for mechanicals and added living space while also providing a covered parking area without the need for a separate garage build. The result is a home that looks like it grew with the land and forms a symbiotic relationship with it."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "mediaType": "video",
+        "video": {
+          "_type": "file",
+          "asset": {
+            "url": "https://cdn.sanity.io/files/xi1ruvdt/production/d3b3d8273e26ae23d17be07c1ed2a9c3c67054dd.mp4",
+            "_ref": "file-d3b3d8273e26ae23d17be07c1ed2a9c3c67054dd-mp4",
+            "_type": "reference"
+          }
+        }
+      },
+      "mediaSide": "left",
+      "multimedia": false
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "As you move through the house, the ground naturally falls away from it. This creates a dramatic effect as you stand in the main living area, elevated above the ground, and look out at the impossibly open view of the descending mountains."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "mediaType": "video",
+        "video": {
+          "_type": "file",
+          "asset": {
+            "url": "https://cdn.sanity.io/files/xi1ruvdt/production/37245d86b0a1c5325b2fd77b075343d52b07a1c8.mp4",
+            "_ref": "file-37245d86b0a1c5325b2fd77b075343d52b07a1c8-mp4",
+            "_type": "reference"
+          }
+        }
+      },
+      "mediaSide": "right",
+      "multimedia": false
+    },
+    {
+      "_type": "imageSlider",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "text": "Floor Plans & Drawings"
+            }
+          ],
+          "style": "h4"
+        }
+      ],
+      "items": [
+        {
+          "_type": "item",
+          "caption": "Basement Floor Plan",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/6f1e9bf5ddfba71a07520473be52fb0af082786a-2304x1536.jpg",
+              "_ref": "image-6f1e9bf5ddfba71a07520473be52fb0af082786a-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Ground Floor Plan",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/5b526395b71950077dbc91b290cb38002a901469-2304x1536.png",
+              "_ref": "image-5b526395b71950077dbc91b290cb38002a901469-2304x1536-png",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Loft Floor Plan",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/0e00030a8c4eb728d49f2c1376e02fb992c21f81-2304x1536.jpg",
+              "_ref": "image-0e00030a8c4eb728d49f2c1376e02fb992c21f81-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/d8f9a7734671e2f0829829ad833fa636633abacc-2304x1536.jpg",
+              "_ref": "image-d8f9a7734671e2f0829829ad833fa636633abacc-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/b09ce55389c8235fbe73dd519e2cb12055832af7-2304x1536.jpg",
+              "_ref": "image-b09ce55389c8235fbe73dd519e2cb12055832af7-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Interiors"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "The interior design of Medicine Bow Road is minimalistic and features white oak that brings the simplicity of the nature outside to the interior. We also used single-piece stone features on flooring accents and backsplashes that create a call-and-response to the quarry-like look of the land."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/7d724d0c80b05c988259728e4e71beab01bcf70f-1024x1024.png",
+            "_ref": "image-7d724d0c80b05c988259728e4e71beab01bcf70f-1024x1024-png",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "mediaSide": "right",
+      "multimedia": false
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Massive, floor-to-ceiling windows capture maximum natural sunlight and provide unimpeded views of the sprawling mountains. The elevation at the rear of the home makes the space feel naturally secluded and still connected to nature."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/7d724d0c80b05c988259728e4e71beab01bcf70f-1024x1024.png",
+            "_ref": "image-7d724d0c80b05c988259728e4e71beab01bcf70f-1024x1024-png",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "video",
+        "video": {
+          "_type": "file",
+          "asset": {
+            "url": "https://cdn.sanity.io/files/xi1ruvdt/production/7e39c2daa3bf2034d736b9f0d0b6529b3ff51dac.mp4",
+            "_ref": "file-7e39c2daa3bf2034d736b9f0d0b6529b3ff51dac-mp4",
+            "_type": "reference"
+          }
+        }
+      },
+      "mediaSide": "left",
+      "multimedia": false
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/88f395ef531606433c840570e435188a94caf127-3000x1688.jpg",
+            "_ref": "image-88f395ef531606433c840570e435188a94caf127-3000x1688-jpg",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "parallax": false
+    },
+    {
+      "_type": "imageGrid",
+      "items": [
+        {
+          "_type": "item",
+          "caption": "Entry Alcove",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/23c663d6e8c5c42f2cc8c2261def151523dd496a-1920x1080.png",
+              "_ref": "image-23c663d6e8c5c42f2cc8c2261def151523dd496a-1920x1080-png",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Dining Alcove",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/52eac92d043b4862178df23dc2111545385964fe-1920x1080.png",
+              "_ref": "image-52eac92d043b4862178df23dc2111545385964fe-1920x1080-png",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Bathroom Alcove",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/d50011b31d09d392332075765f546d9e28435a97-1920x1080.png",
+              "_ref": "image-d50011b31d09d392332075765f546d9e28435a97-1920x1080-png",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Loft",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/920e050b4d1288df3dca3df7902c5a4b45220493-1920x1080.png",
+              "_ref": "image-920e050b4d1288df3dca3df7902c5a4b45220493-1920x1080-png",
+              "_type": "reference"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/a8fb2cfee9e1e6896f050af9dc991bed1a3e87c4-1920x1080.png",
+            "_ref": "image-a8fb2cfee9e1e6896f050af9dc991bed1a3e87c4-1920x1080-png",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "parallax": false
+    },
+    {
+      "_type": "textBlock",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "The second-story loft features a slatted wall that lets the space expand outward into the main living area while still providing a sense of privacy."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        }
+      ],
+      "isHeadline": false
+    },
+    {
+      "_type": "cardsAcross",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "text": "Related Projects"
+            }
+          ],
+          "style": "h3"
+        }
+      ],
+      "cards": [
+        {
+          "resolved": {
+            "_type": "portfolio",
+            "title": "Roundtop Road",
+            "slug": "/portfolio/roundtop-road"
+          },
+          "_ref": "XuTXUZhMCnonpANBvCtrJh",
+          "_type": "projectCard"
+        },
+        {
+          "resolved": {
+            "_type": "portfolio",
+            "title": "Churchtown Road",
+            "slug": "/portfolio/churchtown-road"
+          },
+          "_ref": "Td302IfrfX8l8NAesLuwIn",
+          "_type": "projectCard"
+        }
+      ],
+      "cta": {
+        "_type": "button",
+        "entry": {
+          "resolved": {
+            "_type": "portfolioIndex",
+            "title": null,
+            "slug": "/portfolio"
+          },
+          "_ref": "portfolioIndex",
+          "_type": "reference",
+          "_weak": true
+        },
+        "scrollLink": false,
+        "target": false,
+        "text": "All Projects",
+        "textLink": false
+      },
+      "number": "two"
+    }
+  ]
+}

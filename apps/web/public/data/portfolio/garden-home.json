@@ -1,0 +1,337 @@
+{
+  "id": "XuTXUZhMCnonpANBvCtnbT",
+  "title": "Garden Home",
+  "slug": "garden-home",
+  "readableLocation": "Kingston, NY",
+  "image": "https://cdn.sanity.io/images/xi1ruvdt/production/c5749355747204a48ad9eee6df922eb1dde33a58-1440x800.png",
+  "mobileImage": "https://cdn.sanity.io/images/xi1ruvdt/production/3393c2f660887df9ee52d2ffa5ed7eab658b336f-1080x1920.png",
+  "categories": [
+    {
+      "id": "2b2cce19-5cd4-4df1-9043-e0009ceb838b",
+      "title": "Village"
+    },
+    {
+      "id": "64762308-71d6-4c3e-8888-bbb6ff59c469",
+      "title": "2.5 Bath"
+    },
+    {
+      "id": "2b2a4cb2-d286-4064-a278-b8b4db9c919f",
+      "title": "1,500-2,000 Sqft"
+    },
+    {
+      "id": "d2575890-203d-4d49-8b7a-b25ff076c212",
+      "title": "2 Bed"
+    },
+    {
+      "id": "07a4e30f-7e47-4c1c-8c19-f1e0b08c53d3",
+      "title": "Forever Home"
+    }
+  ],
+  "location": {
+    "lat": 41.985399,
+    "lng": -74.031323
+  },
+  "seo": {
+    "image": {
+      "_type": "image",
+      "asset": {
+        "url": "https://cdn.sanity.io/images/xi1ruvdt/production/c5749355747204a48ad9eee6df922eb1dde33a58-1440x800.png",
+        "_ref": "image-c5749355747204a48ad9eee6df922eb1dde33a58-1440x800-png"
+      }
+    },
+    "title": "Garden Home"
+  },
+  "pageModules": [
+    {
+      "_type": "textBlock",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "This full-time home near Kingston, NY was designed for a lot with existing improvments, including an excavated foundation. We modified our 3-bedroom Village Standard to include a dedicated office space, a flexible loft, a full basement, and roof overhangs to create weather-protected porch space. The house’s orientation is designed to create a sound barrier from the street while opening up to the rear edible and ornamental gardens."
+            }
+          ],
+          "markDefs": [],
+          "style": "h5"
+        },
+        {
+          "_type": "dataTable",
+          "rows": [
+            {
+              "_type": "row",
+              "label": "Bathrooms",
+              "text": "2.5"
+            },
+            {
+              "_type": "row",
+              "label": "Size",
+              "text": "1800 sqft"
+            },
+            {
+              "_type": "row",
+              "label": "Usage",
+              "text": "Primary Home"
+            },
+            {
+              "_type": "row",
+              "label": "Lot Size",
+              "text": "2.5 Acres"
+            },
+            {
+              "_type": "row",
+              "label": "Environment",
+              "text": "Forest"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "caption": "Ground Floor Plan",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/a8229556f5aac22552a6cec3134ab96dd37fbb1b-2304x1536.png",
+            "_ref": "image-a8229556f5aac22552a6cec3134ab96dd37fbb1b-2304x1536-png",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/5bc7a87251dfc1a6d0156c78605405434bc9d671-1152x764.png",
+            "_ref": "image-5bc7a87251dfc1a6d0156c78605405434bc9d671-1152x764-png"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Interior Design"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "The interiors approach maximizes natural light with natural wood tones and whites throughout."
+            }
+          ],
+          "markDefs": [],
+          "style": "largeText"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/8ec31b2586d93a8c461bb8dba49f497eed5d5185-564x352.svg",
+            "_ref": "image-8ec31b2586d93a8c461bb8dba49f497eed5d5185-564x352-svg"
+          }
+        },
+        "mediaType": "image"
+      },
+      "mediaSide": "right",
+      "multimedia": false
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/a09ccb06611d0a28f8d74700d04143939575ddbb-1440x825.png",
+            "_ref": "image-a09ccb06611d0a28f8d74700d04143939575ddbb-1440x825-png"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/6a19dd29378a15665ac1531ace3882c45f513d3b-1152x764.png",
+            "_ref": "image-6a19dd29378a15665ac1531ace3882c45f513d3b-1152x764-png"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/7ff070ff63a612d05cffb4c7a9c0aa51976741e4-1152x764.png",
+            "_ref": "image-7ff070ff63a612d05cffb4c7a9c0aa51976741e4-1152x764-png"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "imageGrid",
+      "items": [
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/4925f62fdfb362ce1d289bf549b8a6a121e15e32-1152x768.jpg",
+              "_ref": "image-4925f62fdfb362ce1d289bf549b8a6a121e15e32-1152x768-jpg"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/da4a673734209d4bc2e43f7a67faf7dee8599a27-1152x768.jpg",
+              "_ref": "image-da4a673734209d4bc2e43f7a67faf7dee8599a27-1152x768-jpg"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/29900ea47dfba37a8861a58f2cb7741dac252688-1152x768.png",
+              "_ref": "image-29900ea47dfba37a8861a58f2cb7741dac252688-1152x768-png"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/7928e61d7c450ae5be50bd391b1b57d954dc601c-1440x810.jpg",
+              "_ref": "image-7928e61d7c450ae5be50bd391b1b57d954dc601c-1440x810-jpg"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/e676adaaf37f04774f5b0c8e545b3e2e166d823e-1280x960.jpg",
+              "_ref": "image-e676adaaf37f04774f5b0c8e545b3e2e166d823e-1280x960-jpg"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/f389c543e390b62a145641d1b96f4250a77fb0a9-1280x960.jpg",
+              "_ref": "image-f389c543e390b62a145641d1b96f4250a77fb0a9-1280x960-jpg"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/a7e7a5a1976a34ab914de3878cb558921e5a2518-1280x960.jpg",
+              "_ref": "image-a7e7a5a1976a34ab914de3878cb558921e5a2518-1280x960-jpg"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "_type": "cardsAcross",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Related Projects"
+            }
+          ],
+          "markDefs": [],
+          "style": "h3"
+        }
+      ],
+      "cards": [
+        {
+          "resolved": {
+            "_type": "portfolio",
+            "title": "Mountain View Meadow",
+            "slug": "/portfolio/mountain-view-meadow"
+          },
+          "_ref": "QU3RHdxo2HOumu8Yeh9UBZ",
+          "_type": "projectCard"
+        },
+        {
+          "resolved": {
+            "_type": "portfolio",
+            "title": "Hidden Valley Lake",
+            "slug": "/portfolio/hidden-valley-lake"
+          },
+          "_ref": "XuTXUZhMCnonpANBvCtt8v",
+          "_type": "projectCard"
+        }
+      ],
+      "cta": {
+        "_type": "button",
+        "entry": {
+          "resolved": {
+            "_type": "portfolioIndex",
+            "title": null,
+            "slug": "/portfolio"
+          },
+          "_ref": "portfolioIndex",
+          "_type": "reference",
+          "_weak": true
+        },
+        "scrollLink": false,
+        "target": false,
+        "text": "All Projects",
+        "textLink": false
+      },
+      "number": "two"
+    }
+  ]
+}

@@ -1,0 +1,486 @@
+{
+  "id": "QU3RHdxo2HOumu8Yeh90zb",
+  "title": "The Trail House",
+  "slug": "the-trail-house",
+  "readableLocation": "Lake Huntington, NY",
+  "image": "https://cdn.sanity.io/images/xi1ruvdt/production/8c963ceba25c36785c663a6ff460e400add60882-3981x2239.jpg",
+  "mobileImage": "https://cdn.sanity.io/images/xi1ruvdt/production/2ecdb4596efbef727672a6d1176fba1e7d299cfd-1080x1920.png",
+  "categories": [
+    {
+      "id": "3ed52592-1a8e-4837-8860-4ce30cf794e9",
+      "title": "ADU"
+    },
+    {
+      "id": "902012a3-1db6-4a55-b153-366229e92025",
+      "title": "Medium Bar"
+    },
+    {
+      "id": "aaf5ba09-27aa-4205-8df9-4228441d176b",
+      "title": "2 Bath"
+    },
+    {
+      "id": "d2575890-203d-4d49-8b7a-b25ff076c212",
+      "title": "2 Bed"
+    },
+    {
+      "id": "d268b8f2-e5f4-4c6f-83ec-8af1b22f0f04",
+      "title": "1,000-1,500 Sqft"
+    },
+    {
+      "id": "ee11aca6-a411-4456-9d23-4f04c9893408",
+      "title": "Hybrid Home"
+    }
+  ],
+  "location": {
+    "lat": 41.6548109,
+    "lng": -74.98266629999999
+  },
+  "seo": {
+    "description": "A two-building compound for dirt bike and motocross enthusiasts.",
+    "image": {
+      "_type": "image",
+      "asset": {
+        "url": "https://cdn.sanity.io/images/xi1ruvdt/production/9ad5352706dd5fb5e7e0d3d0f6b59533f84a2e63-2500x1406.jpg",
+        "_ref": "image-9ad5352706dd5fb5e7e0d3d0f6b59533f84a2e63-2500x1406-jpg",
+        "_type": "reference"
+      }
+    },
+    "title": "The Trail House"
+  },
+  "pageModules": [
+    {
+      "_type": "textBlock",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Overview"
+            }
+          ],
+          "markDefs": [],
+          "style": "label"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "A two-building compound for dirt bike and motocross enthusiasts. The garage building is designed for bike storage, repairs, and with an eye towards a future phase of converting the loft into an apartment. The home is based on the TIE Medium Bar, and will be this Brooklyn couple's upstate home base."
+            }
+          ],
+          "markDefs": [],
+          "style": "h5"
+        },
+        {
+          "_type": "dataTable",
+          "rows": [
+            {
+              "_type": "row",
+              "label": "Size",
+              "text": "1,100 sqft"
+            },
+            {
+              "_type": "row",
+              "label": "Lot Size",
+              "text": "7 Acres"
+            },
+            {
+              "_type": "row",
+              "label": "Environment",
+              "text": "Forest"
+            },
+            {
+              "_type": "row",
+              "label": "Status",
+              "text": "Completed"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "_type": "imageSlider",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Floor Plans"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        }
+      ],
+      "items": [
+        {
+          "_type": "item",
+          "caption": "Ground Floor Plan",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/eff4b526b5aef56a7e86609f68673eefd8e95c27-2304x1536.png",
+              "_ref": "image-eff4b526b5aef56a7e86609f68673eefd8e95c27-2304x1536-png",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Loft Floor Plan",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/b34ece6a54115e2948b136f579038c6d9d23340d-2304x1536.png",
+              "_ref": "image-b34ece6a54115e2948b136f579038c6d9d23340d-2304x1536-png",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/32687616024a10e277f5b14b0590ebc8a1f9d729-2304x1536.png",
+              "_ref": "image-32687616024a10e277f5b14b0590ebc8a1f9d729-2304x1536-png",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/b69fef3f6635f29ef33e255536ab720c093168a1-2304x1536.png",
+              "_ref": "image-b69fef3f6635f29ef33e255536ab720c093168a1-2304x1536-png",
+              "_type": "reference"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/ec7a673f203772be937a14fd5b71ea3f3a0bad92-5980x3987.jpg",
+            "_ref": "image-ec7a673f203772be937a14fd5b71ea3f3a0bad92-5980x3987-jpg",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "parallax": false
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/e9c2b964316912f33599d7b22312ee3390dec5d3-3980x2239.jpg",
+            "_ref": "image-e9c2b964316912f33599d7b22312ee3390dec5d3-3980x2239-jpg",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/672ed0ab806711f86f1003b6839eb6fbb7f25b38-5979x3986.jpg",
+            "_ref": "image-672ed0ab806711f86f1003b6839eb6fbb7f25b38-5979x3986-jpg",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "parallax": false
+    },
+    {
+      "_type": "imageGrid",
+      "items": [
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/7db05f75723b0b95053f1226865e5eb538de9168-3981x2239.jpg",
+              "_ref": "image-7db05f75723b0b95053f1226865e5eb538de9168-3981x2239-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/c39faab0cf49e48c39d2805ba7551c36d01e97c3-6000x4000.jpg",
+              "_ref": "image-c39faab0cf49e48c39d2805ba7551c36d01e97c3-6000x4000-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/01e2974435bbbf6865654445e7f5c4eb46ce8a72-6000x4000.jpg",
+              "_ref": "image-01e2974435bbbf6865654445e7f5c4eb46ce8a72-6000x4000-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/f26e7dfd33fdfcd8a3eb12c4492e69512ea268d1-3987x5980.jpg",
+              "_ref": "image-f26e7dfd33fdfcd8a3eb12c4492e69512ea268d1-3987x5980-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/ea69e5050ad06938007f4d79b783eeffd415a58f-5979x3986.jpg",
+              "_ref": "image-ea69e5050ad06938007f4d79b783eeffd415a58f-5979x3986-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/0359f52f25a4c2cb3d3ba332fa6ecc45bf37206b-5979x3986.jpg",
+              "_ref": "image-0359f52f25a4c2cb3d3ba332fa6ecc45bf37206b-5979x3986-jpg",
+              "_type": "reference"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/ba84d646679f344a251bcce33779d35eed03ce7f-5983x3989.jpg",
+            "_ref": "image-ba84d646679f344a251bcce33779d35eed03ce7f-5983x3989-jpg",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "parallax": false
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/032e515fd4f508f99cd66c956a4b93fce02a9e8a-5979x3986.jpg",
+            "_ref": "image-032e515fd4f508f99cd66c956a4b93fce02a9e8a-5979x3986-jpg",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "parallax": false
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/516b2bc8e098f47610389e684b3e44b43ba45d09-5979x3986.jpg",
+            "_ref": "image-516b2bc8e098f47610389e684b3e44b43ba45d09-5979x3986-jpg",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "imageGrid",
+      "items": [
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/47445394f9d7769ab6f7042ef8382370bac43628-3985x5977.jpg",
+              "_ref": "image-47445394f9d7769ab6f7042ef8382370bac43628-3985x5977-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/2d3085111597578264e14c9b43792edf8b49b824-5994x3996.jpg",
+              "_ref": "image-2d3085111597578264e14c9b43792edf8b49b824-5994x3996-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/0d103c9ee68f56a755043a5d48717668f4c46eec-5979x3986.jpg",
+              "_ref": "image-0d103c9ee68f56a755043a5d48717668f4c46eec-5979x3986-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/a5d5600394a890c34bc0dc47f5325270b0ede511-3986x5979.jpg",
+              "_ref": "image-a5d5600394a890c34bc0dc47f5325270b0ede511-3986x5979-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/176f1053e7f202ac1e24cc127525856dbbe082f6-4000x6000.jpg",
+              "_ref": "image-176f1053e7f202ac1e24cc127525856dbbe082f6-4000x6000-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/3f5cbb7010a78697a6280e32afb3d204b9cf494b-5979x3986.jpg",
+              "_ref": "image-3f5cbb7010a78697a6280e32afb3d204b9cf494b-5979x3986-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/f59542ce30b22bfa95577355cc50576f583dfc33-5979x3986.jpg",
+              "_ref": "image-f59542ce30b22bfa95577355cc50576f583dfc33-5979x3986-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/899a2190d866a050cb8e2c6de166719425847aab-5018x3345.jpg",
+              "_ref": "image-899a2190d866a050cb8e2c6de166719425847aab-5018x3345-jpg",
+              "_type": "reference"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "_type": "cardsAcross",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Related Projects"
+            }
+          ],
+          "markDefs": [],
+          "style": "h3"
+        }
+      ],
+      "cards": [
+        {
+          "resolved": {
+            "_type": "portfolio",
+            "title": "Fisherman's Retreat",
+            "slug": "/portfolio/fishermans-retreat"
+          },
+          "_ref": "XuTXUZhMCnonpANBvCtQTH",
+          "_type": "projectCard"
+        },
+        {
+          "resolved": {
+            "_type": "portfolio",
+            "title": "Twin Mountain",
+            "slug": "/portfolio/twin-mountain"
+          },
+          "_ref": "XuTXUZhMCnonpANBvCtpFN",
+          "_type": "projectCard"
+        }
+      ],
+      "cta": {
+        "_type": "button",
+        "entry": {
+          "resolved": {
+            "_type": "portfolioIndex",
+            "title": null,
+            "slug": "/portfolio"
+          },
+          "_ref": "portfolioIndex",
+          "_type": "reference",
+          "_weak": true
+        },
+        "scrollLink": false,
+        "target": false,
+        "text": "All Projects",
+        "textLink": false
+      },
+      "number": "two"
+    }
+  ]
+}

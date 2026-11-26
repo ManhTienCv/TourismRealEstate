@@ -1,0 +1,291 @@
+{
+  "id": "QU3RHdxo2HOumu8Yeh94hg",
+  "title": "Stonewall House",
+  "slug": "stonewall-house",
+  "readableLocation": "Livingston Manor, NY",
+  "image": "https://cdn.sanity.io/images/xi1ruvdt/production/e49727a2dd6f922a5857096b982d068bdfb84990-2048x1152.jpg",
+  "mobileImage": "https://cdn.sanity.io/images/xi1ruvdt/production/1feb4776b2825ba606f41d64dffda62868f359d7-1080x1920.png",
+  "categories": [
+    {
+      "id": "902012a3-1db6-4a55-b153-366229e92025",
+      "title": "Medium Bar"
+    },
+    {
+      "id": "d2575890-203d-4d49-8b7a-b25ff076c212",
+      "title": "2 Bed"
+    },
+    {
+      "id": "aaf5ba09-27aa-4205-8df9-4228441d176b",
+      "title": "2 Bath"
+    },
+    {
+      "id": "d268b8f2-e5f4-4c6f-83ec-8af1b22f0f04",
+      "title": "1,000-1,500 Sqft"
+    },
+    {
+      "id": "7e80fb78-0d01-44a3-a6ef-dd1d476c3174",
+      "title": "Starter Home"
+    }
+  ],
+  "location": {
+    "lat": 41.7334218,
+    "lng": -74.9496094
+  },
+  "seo": {
+    "description": "Located in the Western Catskills, this home is positioned at the end of a historic stone wall in a forested lot.",
+    "image": {
+      "_type": "image",
+      "asset": {
+        "url": "https://cdn.sanity.io/images/xi1ruvdt/production/e49727a2dd6f922a5857096b982d068bdfb84990-2048x1152.jpg",
+        "_ref": "image-e49727a2dd6f922a5857096b982d068bdfb84990-2048x1152-jpg"
+      }
+    },
+    "title": "Stonewall House"
+  },
+  "pageModules": [
+    {
+      "_type": "textBlock",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Overview"
+            }
+          ],
+          "markDefs": [],
+          "style": "label"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Located in the Western Catskills, this home is positioned at the end of a historic stone wall in a forested lot. Designed as an efficient primary home for a couple moving out of New York City, the space includes a primary suite, a guest bedroom, an art studio (complete with spray booth) and a dedicated work-from-home office."
+            }
+          ],
+          "markDefs": [],
+          "style": "h5"
+        },
+        {
+          "_type": "dataTable",
+          "rows": [
+            {
+              "_type": "row",
+              "label": "Size",
+              "text": "1240 sqft"
+            },
+            {
+              "_type": "row",
+              "label": "Lot Size",
+              "text": "3.29 Acres"
+            },
+            {
+              "_type": "row",
+              "label": "Environment",
+              "text": "Forest"
+            },
+            {
+              "_type": "row",
+              "label": "Status",
+              "text": "Completed"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "_type": "imageSlider",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Plans"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        }
+      ],
+      "items": [
+        {
+          "_type": "item",
+          "caption": "Site Plan",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/9c201bae39311a49b7743350de05236111437d4a-1646x1097.jpg",
+              "_ref": "image-9c201bae39311a49b7743350de05236111437d4a-1646x1097-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Ground Floor Plan",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/9a8ed476a6a181281f87171574091e915d322ef5-2048x1368.jpg",
+              "_ref": "image-9a8ed476a6a181281f87171574091e915d322ef5-2048x1368-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Loft Floor Plan",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/45cb90ccdc0b875becd3fbdf9c5341baec38368a-2048x1369.jpg",
+              "_ref": "image-45cb90ccdc0b875becd3fbdf9c5341baec38368a-2048x1369-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Axon",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/f51c5b9490ea5146262b975d1dccd4bed383d54e-2048x1367.jpg",
+              "_ref": "image-f51c5b9490ea5146262b975d1dccd4bed383d54e-2048x1367-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Axon Back",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/60a22c9205ae848f742a2033ed8d5127eb256948-2048x1369.jpg",
+              "_ref": "image-60a22c9205ae848f742a2033ed8d5127eb256948-2048x1369-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Exploded Axon",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/7b691753e31432b1a6f319cb9a0b7eb1ae306c5b-1620x1707.jpg",
+              "_ref": "image-7b691753e31432b1a6f319cb9a0b7eb1ae306c5b-1620x1707-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Exploded Axon Back",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/d955cb640b80304651ef965ad8db14172fb7ecd4-1616x1749.jpg",
+              "_ref": "image-d955cb640b80304651ef965ad8db14172fb7ecd4-1616x1749-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Elevation",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/572b7824afa164ad5d3383e1773b38be9c980acb-2048x918.jpg",
+              "_ref": "image-572b7824afa164ad5d3383e1773b38be9c980acb-2048x918-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/fc6527299c8b5580afda12d1b1ee375035606949-2047x918.jpg",
+              "_ref": "image-fc6527299c8b5580afda12d1b1ee375035606949-2047x918-jpg",
+              "_type": "reference"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "caption": "The interior palette includes mixed materials, with pine, birch plywood, velvet, Japanese tile and other elements that reflect the client's eclectic style.",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/c9ff02bd70071154129b5901f4fdafcc808fbb41-2048x1152.jpg",
+            "_ref": "image-c9ff02bd70071154129b5901f4fdafcc808fbb41-2048x1152-jpg"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "imageGrid",
+      "items": [
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/4180e1d4d2db0ccd98191e240bcee76ee4527616-3218x1792.png",
+              "_ref": "image-4180e1d4d2db0ccd98191e240bcee76ee4527616-3218x1792-png",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/1e78a5ce0cce77b1e1f928133d7f47a1e0068375-4032x2268.jpg",
+              "_ref": "image-1e78a5ce0cce77b1e1f928133d7f47a1e0068375-4032x2268-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/9b7ae7f4aa6a39910e73d6df67da155924679172-3320x1856.png",
+              "_ref": "image-9b7ae7f4aa6a39910e73d6df67da155924679172-3320x1856-png",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/56ee62e715f7b462e1571db26640b67494907694-3200x1872.png",
+              "_ref": "image-56ee62e715f7b462e1571db26640b67494907694-3200x1872-png",
+              "_type": "reference"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

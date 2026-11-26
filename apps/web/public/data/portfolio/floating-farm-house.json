@@ -1,0 +1,596 @@
+{
+  "id": "594cb331-c998-4e4a-a506-949bd665a78c",
+  "title": "Floating Farm House",
+  "slug": "floating-farm-house",
+  "readableLocation": "Eldred, NY",
+  "image": "https://cdn.sanity.io/images/xi1ruvdt/production/74c8281635a18c4b9f6059e91801acb1f6dfa0eb-3000x1876.jpg",
+  "mobileImage": "https://cdn.sanity.io/images/xi1ruvdt/production/5060960e68b95c41b4afc6e87b814ca3cfb818a2-1080x1920.png",
+  "categories": [
+    {
+      "id": "91f68832-4281-4cd0-ae29-87f524ede2f9",
+      "title": "Small Bar"
+    },
+    {
+      "id": "d2575890-203d-4d49-8b7a-b25ff076c212",
+      "title": "2 Bed"
+    },
+    {
+      "id": "aaf5ba09-27aa-4205-8df9-4228441d176b",
+      "title": "2 Bath"
+    },
+    {
+      "id": "cb6e6a9d-78ab-4432-b90b-780c838f7087",
+      "title": "500 - 1,000 Sqft"
+    },
+    {
+      "id": "bdbe0b53-e452-4350-9c8b-fb4c901321fe",
+      "title": "ADU"
+    }
+  ],
+  "location": {
+    "lat": 41.5391317,
+    "lng": -74.9034337
+  },
+  "seo": {
+    "_type": "seo",
+    "image": {
+      "_type": "image",
+      "asset": {
+        "url": "https://cdn.sanity.io/images/xi1ruvdt/production/74c8281635a18c4b9f6059e91801acb1f6dfa0eb-3000x1876.jpg",
+        "_ref": "image-74c8281635a18c4b9f6059e91801acb1f6dfa0eb-3000x1876-jpg",
+        "_type": "reference"
+      }
+    },
+    "noindex": false,
+    "title": "Floating Farm House"
+  },
+  "pageModules": [
+    {
+      "_type": "textBlock",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Overview"
+            }
+          ],
+          "markDefs": [],
+          "style": "label"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "This project involved a redesign of a burned-out bunkhouse for a family in Bethel, New York, which sat near a main farmhouse and a barn space. Our clients intended on the new bunkhouse serving as a private space for their kids to entertain and to house overnight guests. The main challenge here was permitting the project as a renovation, as the existing unit was grandfathered in and couldn’t be rebuilt from the ground up."
+            }
+          ],
+          "markDefs": [],
+          "style": "h5"
+        },
+        {
+          "_type": "dataTable",
+          "rows": [
+            {
+              "_type": "row",
+              "label": "Bedrooms",
+              "text": "2"
+            },
+            {
+              "_type": "row",
+              "label": "Bathrooms",
+              "text": "2"
+            },
+            {
+              "_type": "row",
+              "label": "Size",
+              "text": "900 Sq Ft"
+            },
+            {
+              "_type": "row",
+              "label": "Usage",
+              "text": "Investment Property"
+            },
+            {
+              "_type": "row",
+              "label": "Lot Size",
+              "text": "3 Acres"
+            },
+            {
+              "_type": "row",
+              "label": "Land Type",
+              "text": "Meadow"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "caption": "Site Plan",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/a05fffc16ef02e715f3fe6fa552fd16cdff9879e-6507x4759.jpg",
+            "_ref": "image-a05fffc16ef02e715f3fe6fa552fd16cdff9879e-6507x4759-jpg",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "parallax": true
+    },
+    {
+      "_type": "accordion",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Key Features"
+            }
+          ],
+          "markDefs": [],
+          "style": "h3"
+        }
+      ],
+      "mainMedia": {
+        "_type": "media",
+        "caption": "Testing the accordion",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/5bf43c5894124628a1994a74a97621955190c7e6-835x548.jpg",
+            "_ref": "image-5bf43c5894124628a1994a74a97621955190c7e6-835x548-jpg",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "multiMedia": false,
+      "rows": [
+        {
+          "_type": "row",
+          "blockText": [
+            {
+              "_type": "block",
+              "children": [
+                {
+                  "_type": "span",
+                  "marks": [],
+                  "text": "The ADU features a small kitchenette for convenience, but its primary focus includes the two bedrooms, each with an en suite bathroom. This called for a unique floor plan that suited the clients’ exact needs rather than a more universal design."
+                }
+              ],
+              "markDefs": [],
+              "style": "normal"
+            }
+          ],
+          "headline": "Bunkhouse Floorplan",
+          "rowMedia": {
+            "_type": "media",
+            "mediaType": "image"
+          }
+        },
+        {
+          "_type": "row",
+          "blockText": [
+            {
+              "_type": "block",
+              "children": [
+                {
+                  "_type": "span",
+                  "marks": [],
+                  "text": "Since the ADU will replace an existing bunkhouse and sit near the main home and a flexible barn space, we had to create an exterior that looked like it fit with the rest of the property. We went with white clapboard siding and a white metal roof to make the new unit feel like it belonged."
+                }
+              ],
+              "markDefs": [],
+              "style": "normal"
+            }
+          ],
+          "headline": "Vernacular Styling",
+          "rowMedia": {
+            "_type": "media",
+            "mediaType": "image"
+          }
+        },
+        {
+          "_type": "row",
+          "blockText": [
+            {
+              "_type": "block",
+              "children": [
+                {
+                  "_type": "span",
+                  "marks": [],
+                  "text": "Since the owners couldn’t build a new ADU from the ground up due to permitting constraints, we had to work within the existing building footprint and make sure the new unit worked seamlessly with the existing septic and utilities. This allowed us to classify the project as a renovation, making it legal."
+                }
+              ],
+              "markDefs": [],
+              "style": "normal"
+            }
+          ],
+          "headline": "Working Within Constraints",
+          "rowMedia": {
+            "_type": "media",
+            "mediaType": "image"
+          }
+        }
+      ],
+      "wMedia": true
+    },
+    {
+      "_type": "imageSlider",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Floor Plans & Elevations"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        }
+      ],
+      "items": [
+        {
+          "_type": "item",
+          "caption": "Ground Floor Plan",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/08b9d298419ec4e63f7df87737f3fc3fa932352e-2304x1536.jpg",
+              "_ref": "image-08b9d298419ec4e63f7df87737f3fc3fa932352e-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/2cb5238009d0f5719a4f199832656205f0e5fa2c-2304x1536.jpg",
+              "_ref": "image-2cb5238009d0f5719a4f199832656205f0e5fa2c-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/96569b73836f7b4a63f874652f97cc7d83514112-2304x1536.jpg",
+              "_ref": "image-96569b73836f7b4a63f874652f97cc7d83514112-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/a3e4d643dca92fcb56974b03547ff6fe71a96bfc-2304x1536.jpg",
+              "_ref": "image-a3e4d643dca92fcb56974b03547ff6fe71a96bfc-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/78327f3471da5953c72e0fc13ed986d87e12dcad-2304x1536.jpg",
+              "_ref": "image-78327f3471da5953c72e0fc13ed986d87e12dcad-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Exploded Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/eef86ec8783822780cf22dfa79c96ac11ceffe82-2304x1536.jpg",
+              "_ref": "image-eef86ec8783822780cf22dfa79c96ac11ceffe82-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Exploded Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/2ddc198b51be6595330a9e041010657b486554f5-2304x1536.jpg",
+              "_ref": "image-2ddc198b51be6595330a9e041010657b486554f5-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Exploded Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/d1f24097da626bab49933d9da3c8c7d12113562c-2304x1536.jpg",
+              "_ref": "image-d1f24097da626bab49933d9da3c8c7d12113562c-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Exploded Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/130be8e5c441cffb7422200fe9c04fa1c0d2042f-2304x1536.jpg",
+              "_ref": "image-130be8e5c441cffb7422200fe9c04fa1c0d2042f-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Elevation Drawing",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/fa5d2cf3f6516a467674c86845075c9f4b6f9524-2304x1536.jpg",
+              "_ref": "image-fa5d2cf3f6516a467674c86845075c9f4b6f9524-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Elevation Drawing",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/1a8886891a9fb2fccfd349ababdc725d3e6dfbb7-2304x1536.jpg",
+              "_ref": "image-1a8886891a9fb2fccfd349ababdc725d3e6dfbb7-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Elevation Drawing",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/f466cb84607e5c0da21a7760f3b3575b76a2cee8-2304x1536.jpg",
+              "_ref": "image-f466cb84607e5c0da21a7760f3b3575b76a2cee8-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Elevation Drawing",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/9590278c25ba084ffc3e9a1160ecc91af5c087c0-2304x1536.jpg",
+              "_ref": "image-9590278c25ba084ffc3e9a1160ecc91af5c087c0-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Interiors"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "The interiors of Floating Farmhouse feature natural stone, dark walnut wood, and brass hardware accents that are rich and luxurious. These choices create almost an upscale hotel experience, but they’re also extremely durable and can stand up to the heavy use the clients expect the space to see from their kids and their college friends."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/7aa2eb575becbd4f7dff87d4001a7e36d1f71541-1000x1000.jpg",
+            "_ref": "image-7aa2eb575becbd4f7dff87d4001a7e36d1f71541-1000x1000-jpg",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "mediaSide": "right",
+      "multimedia": false
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/04b2385d55dcd24543db71c597a6df9c5173a298-3000x1875.jpg",
+            "_ref": "image-04b2385d55dcd24543db71c597a6df9c5173a298-3000x1875-jpg",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "textBlock",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Site Photos"
+            }
+          ],
+          "markDefs": [],
+          "style": "h3"
+        }
+      ],
+      "isHeadline": true
+    },
+    {
+      "_type": "imageGrid",
+      "items": [
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/6d2da0eab250eba7fef48bcc6d875b26aee9ce0e-4032x3024.jpg",
+              "_ref": "image-6d2da0eab250eba7fef48bcc6d875b26aee9ce0e-4032x3024-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/7da4809530635c926fe17006d6d6f66b9edd37f2-3024x4032.jpg",
+              "_ref": "image-7da4809530635c926fe17006d6d6f66b9edd37f2-3024x4032-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/250dc40fdad18538df2fd46a95eb413d5034a7fe-4032x3024.jpg",
+              "_ref": "image-250dc40fdad18538df2fd46a95eb413d5034a7fe-4032x3024-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/841fe71697d5fd6413b883a2482d49ad1d1f84b3-4032x3024.jpg",
+              "_ref": "image-841fe71697d5fd6413b883a2482d49ad1d1f84b3-4032x3024-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/e4468a6242420ea7e9561029607c486e361f7c18-4032x3024.jpg",
+              "_ref": "image-e4468a6242420ea7e9561029607c486e361f7c18-4032x3024-jpg",
+              "_type": "reference"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "_type": "cardsAcross",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Related Projects"
+            }
+          ],
+          "markDefs": [],
+          "style": "h3"
+        }
+      ],
+      "cards": [
+        {
+          "resolved": {
+            "_type": "portfolio",
+            "title": "Endless Meadow House",
+            "slug": "/portfolio/endless-meadow-house"
+          },
+          "_ref": "XuTXUZhMCnonpANBvCtU0B",
+          "_type": "projectCard"
+        },
+        {
+          "resolved": {
+            "_type": "portfolio",
+            "title": "Fisherman's Retreat",
+            "slug": "/portfolio/fishermans-retreat"
+          },
+          "_ref": "XuTXUZhMCnonpANBvCtQTH",
+          "_type": "projectCard"
+        }
+      ],
+      "cta": {
+        "_type": "button",
+        "entry": {
+          "resolved": {
+            "_type": "portfolioIndex",
+            "title": null,
+            "slug": "/portfolio"
+          },
+          "_ref": "portfolioIndex",
+          "_type": "reference",
+          "_weak": true
+        },
+        "scrollLink": false,
+        "target": false,
+        "text": "All Projects",
+        "textLink": false
+      },
+      "number": "two"
+    }
+  ]
+}

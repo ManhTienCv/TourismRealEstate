@@ -1,0 +1,279 @@
+{
+  "id": "XuTXUZhMCnonpANBvCtOwv",
+  "title": "Appalachian Retreat",
+  "slug": "appalachian-retreat",
+  "readableLocation": "Hazard, KY",
+  "image": "https://cdn.sanity.io/images/xi1ruvdt/production/3d6b3177b98085d0999a62a0670540539c2f6de8-2160x1215.jpg",
+  "mobileImage": "https://cdn.sanity.io/images/xi1ruvdt/production/de57d1578de3604b2399b1b12b89751f59eba70d-1080x1920.png",
+  "categories": [
+    {
+      "id": "003594a7-2d2b-49cb-a4ce-9ad0a37b405b",
+      "title": "Small L"
+    },
+    {
+      "id": "4de89742-b9ca-4bba-ace3-a8583edb8125",
+      "title": "3 Bed"
+    },
+    {
+      "id": "aaf5ba09-27aa-4205-8df9-4228441d176b",
+      "title": "2 Bath"
+    },
+    {
+      "id": "d268b8f2-e5f4-4c6f-83ec-8af1b22f0f04",
+      "title": "1,000-1,500 Sqft"
+    },
+    {
+      "id": "07a4e30f-7e47-4c1c-8c19-f1e0b08c53d3",
+      "title": "Forever Home"
+    }
+  ],
+  "location": {
+    "lat": 37.235422,
+    "lng": -83.154329
+  },
+  "seo": {
+    "image": {
+      "_type": "image",
+      "asset": {
+        "url": "https://cdn.sanity.io/images/xi1ruvdt/production/3d6b3177b98085d0999a62a0670540539c2f6de8-2160x1215.jpg",
+        "_ref": "image-3d6b3177b98085d0999a62a0670540539c2f6de8-2160x1215-jpg"
+      }
+    },
+    "title": "Appalachian Retreat"
+  },
+  "pageModules": [
+    {
+      "_type": "textBlock",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Way off the beaten track in Hazard, KY, you'll find the project we designed as an isolated \"thinking cabin\" for our client. We designed the home around the unique group of travel souvenirs and folk art our client has collected, creating spaces for relaxation, work, and object display."
+            }
+          ],
+          "markDefs": [],
+          "style": "h5"
+        },
+        {
+          "_type": "dataTable",
+          "rows": [
+            {
+              "_type": "row",
+              "label": "Bathrooms",
+              "text": "2"
+            },
+            {
+              "_type": "row",
+              "label": "size",
+              "text": "1100 sqft"
+            },
+            {
+              "_type": "row",
+              "label": "Usage",
+              "text": "Second Home"
+            },
+            {
+              "_type": "row",
+              "label": "Lot Size",
+              "text": "5 Acres"
+            },
+            {
+              "_type": "row",
+              "label": "Environment",
+              "text": "Forest"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "caption": "Site Plan",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/15974b1f0829bf76bef76517040fcdd9bb2d660e-1152x768.png",
+            "_ref": "image-15974b1f0829bf76bef76517040fcdd9bb2d660e-1152x768-png"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "caption": "First Floor Plan",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/de68ab5be3a0e62782194298773f69d6177cae3c-2160x1441.jpg",
+            "_ref": "image-de68ab5be3a0e62782194298773f69d6177cae3c-2160x1441-jpg"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "caption": "Axonometric View",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/42f2036665d2ba91ee7bb8c7077c566a0383276d-2160x1440.jpg",
+            "_ref": "image-42f2036665d2ba91ee7bb8c7077c566a0383276d-2160x1440-jpg"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "caption": "Axonometric View",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/4a40e92285bd33d535f83f5b9207107fe21e669c-2160x1440.jpg",
+            "_ref": "image-4a40e92285bd33d535f83f5b9207107fe21e669c-2160x1440-jpg"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "caption": "Exploded Axonometric View",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/059de39ee4d1ee907583eec16caba9504fb73d85-1726x1428.jpg",
+            "_ref": "image-059de39ee4d1ee907583eec16caba9504fb73d85-1726x1428-jpg"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Interiors"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "The interiors are designed for deep work, with minimal material distractions. Walls and floors are covered with objects from the clients travels and items that inspire his work."
+            }
+          ],
+          "markDefs": [],
+          "style": "largeText"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/d8ac2248bc82ddab7ead4616cbf8cc5d39524e53-758x426.png",
+            "_ref": "image-d8ac2248bc82ddab7ead4616cbf8cc5d39524e53-758x426-png"
+          }
+        },
+        "mediaType": "image"
+      },
+      "mediaSide": "right",
+      "multimedia": false
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/c3820eec32012a08b54b680e763c6f47f7050569-2160x1216.jpg",
+            "_ref": "image-c3820eec32012a08b54b680e763c6f47f7050569-2160x1216-jpg"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "cardsAcross",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Related Projects"
+            }
+          ],
+          "markDefs": [],
+          "style": "h3"
+        }
+      ],
+      "cards": [
+        {
+          "resolved": {
+            "_type": "portfolio",
+            "title": "Rustic Meadow House",
+            "slug": "/portfolio/rustic-meadow-house"
+          },
+          "_ref": "QU3RHdxo2HOumu8Yeh92yJ",
+          "_type": "projectCard"
+        },
+        {
+          "resolved": {
+            "_type": "portfolio",
+            "title": "Endless Meadow House",
+            "slug": "/portfolio/endless-meadow-house"
+          },
+          "_ref": "XuTXUZhMCnonpANBvCtU0B",
+          "_type": "projectCard"
+        }
+      ],
+      "cta": {
+        "_type": "button",
+        "entry": {
+          "resolved": {
+            "_type": "portfolioIndex",
+            "title": null,
+            "slug": "/portfolio"
+          },
+          "_ref": "portfolioIndex",
+          "_type": "reference",
+          "_weak": true
+        },
+        "scrollLink": false,
+        "target": false,
+        "text": "All Projects",
+        "textLink": false
+      },
+      "number": "two"
+    }
+  ]
+}

@@ -1,0 +1,689 @@
+{
+  "id": "Td302IfrfX8l8NAesLunO1",
+  "title": "Arrowhead Ridge",
+  "slug": "arrowhead-ridge",
+  "readableLocation": "Saugerties, NY",
+  "image": "https://cdn.sanity.io/images/xi1ruvdt/production/2867afd2262b02bd559af982c9d4fccd0d2e08c6-1440x810.png",
+  "mobileImage": "https://cdn.sanity.io/images/xi1ruvdt/production/7a549a05bed6f37b45be1cc499dbe7fb15948a0f-1080x1920.png",
+  "categories": [
+    {
+      "id": "f91ae3c3-a007-42f9-8841-ba28af9d85f5",
+      "title": "Big L"
+    },
+    {
+      "id": "d2575890-203d-4d49-8b7a-b25ff076c212",
+      "title": "2 Bed"
+    },
+    {
+      "id": "64762308-71d6-4c3e-8888-bbb6ff59c469",
+      "title": "2.5 Bath"
+    },
+    {
+      "id": "bc4c1e10-aee4-42cb-a4cd-1aac04982768",
+      "title": "2,000-3,000 Sqft"
+    },
+    {
+      "id": "07a4e30f-7e47-4c1c-8c19-f1e0b08c53d3",
+      "title": "Forever Home"
+    },
+    {
+      "id": "bdbe0b53-e452-4350-9c8b-fb4c901321fe",
+      "title": "ADU"
+    }
+  ],
+  "location": {
+    "lat": 42.104135,
+    "lng": -74.041905
+  },
+  "seo": {
+    "description": "This family compound combines a main home, garage, and ADU across a wooded, 7 acre property in the eastern Catskill Mountains, NY.",
+    "image": {
+      "_type": "image",
+      "asset": {
+        "url": "https://cdn.sanity.io/images/xi1ruvdt/production/2867afd2262b02bd559af982c9d4fccd0d2e08c6-1440x810.png",
+        "_ref": "image-2867afd2262b02bd559af982c9d4fccd0d2e08c6-1440x810-png",
+        "_type": "reference"
+      }
+    },
+    "title": "Arrowhead Ridge"
+  },
+  "pageModules": [
+    {
+      "_type": "textBlock",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Overview"
+            }
+          ],
+          "markDefs": [],
+          "style": "label"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "This family compound combines a main home, garage, and ADU across a wooded, 7 acre property in the eastern Catskill Mountains, NY."
+            }
+          ],
+          "markDefs": [],
+          "style": "h5"
+        },
+        {
+          "_type": "dataTable",
+          "rows": [
+            {
+              "_type": "row",
+              "label": "Size",
+              "text": "2,300 sqft"
+            },
+            {
+              "_type": "row",
+              "label": "Lot Size",
+              "text": "5 Acres"
+            },
+            {
+              "_type": "row",
+              "label": "Environment",
+              "text": "Forest"
+            },
+            {
+              "_type": "row",
+              "label": "Status",
+              "text": "Completed"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "caption": "Site Plan",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/4c51e4eaa6491b875dbfd13ed40cb854983a347b-1152x768.png",
+            "_ref": "image-4c51e4eaa6491b875dbfd13ed40cb854983a347b-1152x768-png",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "parallax": false
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Sharp Entry"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "We chose to juxtapose the wooded and hilly parcel with a sharp, rectilinear entry that directs circulation and draws the eye to the glass entryway."
+            }
+          ],
+          "markDefs": [],
+          "style": "largeText"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "mediaType": "video",
+        "video": {
+          "_id": "file-7b9fec67ac3507a11c17d499604514c150ff99c9-mp4",
+          "_type": "sanity.fileAsset",
+          "asset": {
+            "url": "https://cdn.sanity.io/files/xi1ruvdt/production/7b9fec67ac3507a11c17d499604514c150ff99c9.mp4",
+            "_ref": "file-7b9fec67ac3507a11c17d499604514c150ff99c9-mp4",
+            "_type": "reference"
+          },
+          "assetId": "7b9fec67ac3507a11c17d499604514c150ff99c9",
+          "extension": "mp4",
+          "mimeType": "video/mp4",
+          "originalFilename": "video-1749665172643-z8keyb.mp4",
+          "path": "files/xi1ruvdt/production/7b9fec67ac3507a11c17d499604514c150ff99c9.mp4",
+          "sha1hash": "7b9fec67ac3507a11c17d499604514c150ff99c9",
+          "size": 5401667,
+          "uploadId": "4eQGCSVteOcJMKOuru7rtDsF97iuxOaY",
+          "url": "https://cdn.sanity.io/files/xi1ruvdt/production/7b9fec67ac3507a11c17d499604514c150ff99c9.mp4"
+        }
+      },
+      "mediaSide": "left",
+      "multimedia": false
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Outdoor Living"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "The rear deck runs along the length of the public wing of the house. This Outdoor lounge space brings together a fire pit, dining, and perched views over the wooded ravine."
+            }
+          ],
+          "markDefs": [],
+          "style": "largeText"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "mediaType": "video",
+        "video": {
+          "_id": "file-66fee83499525c234b28dcad3689c7bfe5e9a1f1-mp4",
+          "_type": "sanity.fileAsset",
+          "asset": {
+            "url": "https://cdn.sanity.io/files/xi1ruvdt/production/66fee83499525c234b28dcad3689c7bfe5e9a1f1.mp4",
+            "_ref": "file-66fee83499525c234b28dcad3689c7bfe5e9a1f1-mp4",
+            "_type": "reference"
+          },
+          "assetId": "66fee83499525c234b28dcad3689c7bfe5e9a1f1",
+          "extension": "mp4",
+          "mimeType": "video/mp4",
+          "originalFilename": "video-1749665172644-tkjhsi.mp4",
+          "path": "files/xi1ruvdt/production/66fee83499525c234b28dcad3689c7bfe5e9a1f1.mp4",
+          "sha1hash": "66fee83499525c234b28dcad3689c7bfe5e9a1f1",
+          "size": 5111256,
+          "uploadId": "im4WB7UbS0dNUKEx8TZTwdPhYTKHuSRV",
+          "url": "https://cdn.sanity.io/files/xi1ruvdt/production/66fee83499525c234b28dcad3689c7bfe5e9a1f1.mp4"
+        }
+      },
+      "mediaSide": "right",
+      "multimedia": false
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "A Little Village"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "On the approach to the house, you'll see the guest cabin, the two gabled forms of the main house, and the garage with studio space. Together, this collection of buildings give the feeling of entering a charming village nestled among the pines and mature oaks."
+            }
+          ],
+          "markDefs": [],
+          "style": "largeText"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "mediaType": "video",
+        "video": {
+          "_id": "file-bd6c7863dcfa76fc46d50270d06a7c6289d12588-mp4",
+          "_type": "sanity.fileAsset",
+          "asset": {
+            "url": "https://cdn.sanity.io/files/xi1ruvdt/production/bd6c7863dcfa76fc46d50270d06a7c6289d12588.mp4",
+            "_ref": "file-bd6c7863dcfa76fc46d50270d06a7c6289d12588-mp4",
+            "_type": "reference"
+          },
+          "assetId": "bd6c7863dcfa76fc46d50270d06a7c6289d12588",
+          "extension": "mp4",
+          "mimeType": "video/mp4",
+          "originalFilename": "video-1749665172644-qoqinh.mp4",
+          "path": "files/xi1ruvdt/production/bd6c7863dcfa76fc46d50270d06a7c6289d12588.mp4",
+          "sha1hash": "bd6c7863dcfa76fc46d50270d06a7c6289d12588",
+          "size": 3406754,
+          "uploadId": "KhydcWN7p6gG8KXGWDhcMaxuIuD7cfhs",
+          "url": "https://cdn.sanity.io/files/xi1ruvdt/production/bd6c7863dcfa76fc46d50270d06a7c6289d12588.mp4"
+        }
+      },
+      "mediaSide": "left",
+      "multimedia": false
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Forest Views"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "The house is positioned at the top of a knoll, making the interior space four or more feet above the forest surroundings. Each view out and through the building creates the feeling of a suspended tree house."
+            }
+          ],
+          "markDefs": [],
+          "style": "largeText"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "mediaType": "video",
+        "video": {
+          "_id": "file-16aa1e5d56654fa3f232945a37d020fdf4c36f45-mp4",
+          "_type": "sanity.fileAsset",
+          "asset": {
+            "url": "https://cdn.sanity.io/files/xi1ruvdt/production/16aa1e5d56654fa3f232945a37d020fdf4c36f45.mp4",
+            "_ref": "file-16aa1e5d56654fa3f232945a37d020fdf4c36f45-mp4",
+            "_type": "reference"
+          },
+          "assetId": "16aa1e5d56654fa3f232945a37d020fdf4c36f45",
+          "extension": "mp4",
+          "mimeType": "video/mp4",
+          "originalFilename": "video-1749665172644-fv7arn.mp4",
+          "path": "files/xi1ruvdt/production/16aa1e5d56654fa3f232945a37d020fdf4c36f45.mp4",
+          "sha1hash": "16aa1e5d56654fa3f232945a37d020fdf4c36f45",
+          "size": 1404760,
+          "uploadId": "92Fw4dNCjx18RvJVAviOag24fcXFOCGR",
+          "url": "https://cdn.sanity.io/files/xi1ruvdt/production/16aa1e5d56654fa3f232945a37d020fdf4c36f45.mp4"
+        }
+      },
+      "mediaSide": "right",
+      "multimedia": false
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Light & Air"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Between the siting, window and skylight arrangement and layout, this home is a study in how to introduce as much light and air as possible into a home under a thick forest canopy."
+            }
+          ],
+          "markDefs": [],
+          "style": "largeText"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "mediaType": "video",
+        "video": {
+          "_id": "file-8f303c3ec2da9a3f2659cd4b55af9a0ae6455b5f-mp4",
+          "_type": "sanity.fileAsset",
+          "asset": {
+            "url": "https://cdn.sanity.io/files/xi1ruvdt/production/8f303c3ec2da9a3f2659cd4b55af9a0ae6455b5f.mp4",
+            "_ref": "file-8f303c3ec2da9a3f2659cd4b55af9a0ae6455b5f-mp4",
+            "_type": "reference"
+          },
+          "assetId": "8f303c3ec2da9a3f2659cd4b55af9a0ae6455b5f",
+          "extension": "mp4",
+          "mimeType": "video/mp4",
+          "originalFilename": "video-1749665172644-tz6h34.mp4",
+          "path": "files/xi1ruvdt/production/8f303c3ec2da9a3f2659cd4b55af9a0ae6455b5f.mp4",
+          "sha1hash": "8f303c3ec2da9a3f2659cd4b55af9a0ae6455b5f",
+          "size": 4059825,
+          "uploadId": "ADlCEb8DEgq25UsE0xUch8PbaHWC9hmX",
+          "url": "https://cdn.sanity.io/files/xi1ruvdt/production/8f303c3ec2da9a3f2659cd4b55af9a0ae6455b5f.mp4"
+        }
+      },
+      "mediaSide": "left",
+      "multimedia": false
+    },
+    {
+      "_type": "imageSlider",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Site Plans"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        }
+      ],
+      "items": [
+        {
+          "_type": "item",
+          "caption": "Ground Floor",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/ae4140cfd9baa7e24d770f2db4bfe17441b36dc7-1152x768.png",
+              "_ref": "image-ae4140cfd9baa7e24d770f2db4bfe17441b36dc7-1152x768-png",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Front Elevation",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/f0cd1ba7332621c88ce3f85fe5706f39bbfa5066-1152x768.png",
+              "_ref": "image-f0cd1ba7332621c88ce3f85fe5706f39bbfa5066-1152x768-png",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/9797846fadfddab2cbca73812be98323400989f6-1152x768.png",
+              "_ref": "image-9797846fadfddab2cbca73812be98323400989f6-1152x768-png",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/3bd4b5db31f5845e0b2297181bedef680a6ea235-1152x998.png",
+              "_ref": "image-3bd4b5db31f5845e0b2297181bedef680a6ea235-1152x998-png",
+              "_type": "reference"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "caption": "[Arrowhead Ridge] Exterior Render",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/2d7ee4dce139e739297070b4183e8069d6dc4a43-1152x768.png",
+            "_ref": "image-2d7ee4dce139e739297070b4183e8069d6dc4a43-1152x768-png"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "textBlock",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "In-Progress Photos"
+            }
+          ],
+          "markDefs": [],
+          "style": "h3"
+        }
+      ],
+      "isHeadline": true
+    },
+    {
+      "_type": "imageGrid",
+      "items": [
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/2cc53c72fe2ca03d55b2ea616b5e2613f12a8aa3-4032x3024.jpg",
+              "_ref": "image-2cc53c72fe2ca03d55b2ea616b5e2613f12a8aa3-4032x3024-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/031bde5313f9d51abf0729592f072832aaa35f78-4032x3024.jpg",
+              "_ref": "image-031bde5313f9d51abf0729592f072832aaa35f78-4032x3024-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/7fbddc1334708551dbb9e5d04ddafb36ec1c999e-4032x2268.jpg",
+              "_ref": "image-7fbddc1334708551dbb9e5d04ddafb36ec1c999e-4032x2268-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/06719ebd730ae8bbbc4957270eee4904be42ad16-3282x1848.png",
+              "_ref": "image-06719ebd730ae8bbbc4957270eee4904be42ad16-3282x1848-png",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/2bf1f4c5700c8d376ff148fb840624c7e1b43a7d-4032x3024.jpg",
+              "_ref": "image-2bf1f4c5700c8d376ff148fb840624c7e1b43a7d-4032x3024-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/1a1736484c04c70a840616ab84a13046a90bfff8-4032x3024.jpg",
+              "_ref": "image-1a1736484c04c70a840616ab84a13046a90bfff8-4032x3024-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/31f0d784bd21f8b941425df17fe342f36305cc03-4032x3024.jpg",
+              "_ref": "image-31f0d784bd21f8b941425df17fe342f36305cc03-4032x3024-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/39611e149a77376986a0b9604cdea0faf7f621b4-4284x5712.jpg",
+              "_ref": "image-39611e149a77376986a0b9604cdea0faf7f621b4-4284x5712-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/a93f56a8f25ac1f0804419d60b9bf662cab6d986-3024x4032.jpg",
+              "_ref": "image-a93f56a8f25ac1f0804419d60b9bf662cab6d986-3024x4032-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/7bd9d573309752f495ca9afef9ae606e3484452f-4032x3024.jpg",
+              "_ref": "image-7bd9d573309752f495ca9afef9ae606e3484452f-4032x3024-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/bbda53268c32762bc2dfd4edba9328383e5642e8-4032x3024.jpg",
+              "_ref": "image-bbda53268c32762bc2dfd4edba9328383e5642e8-4032x3024-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/9937cb84ac44be9b3a76d817c0243f90d73c0e42-3024x4032.jpg",
+              "_ref": "image-9937cb84ac44be9b3a76d817c0243f90d73c0e42-3024x4032-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/223f17e5a637ed8c1b973a7c2b245350938d5bfe-3024x4032.jpg",
+              "_ref": "image-223f17e5a637ed8c1b973a7c2b245350938d5bfe-3024x4032-jpg",
+              "_type": "reference"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "_type": "cardsAcross",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Related Projects"
+            }
+          ],
+          "markDefs": [],
+          "style": "h3"
+        }
+      ],
+      "cards": [
+        {
+          "resolved": {
+            "_type": "portfolio",
+            "title": "Fremont Forever Home",
+            "slug": "/portfolio/fremont-forever-home"
+          },
+          "_ref": "Td302IfrfX8l8NAesLusYp",
+          "_type": "projectCard"
+        },
+        {
+          "resolved": {
+            "_type": "portfolio",
+            "title": "Endless Meadow House",
+            "slug": "/portfolio/endless-meadow-house"
+          },
+          "_ref": "XuTXUZhMCnonpANBvCtU0B",
+          "_type": "projectCard"
+        }
+      ],
+      "cta": {
+        "_type": "button",
+        "entry": {
+          "resolved": {
+            "_type": "portfolioIndex",
+            "title": null,
+            "slug": "/portfolio"
+          },
+          "_ref": "portfolioIndex",
+          "_type": "reference",
+          "_weak": true
+        },
+        "scrollLink": false,
+        "target": false,
+        "text": "All Projects",
+        "textLink": false
+      },
+      "number": "two"
+    }
+  ]
+}

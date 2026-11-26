@@ -1,0 +1,597 @@
+{
+  "id": "54f0f88f-9c4f-49c0-ba2d-7bc67fabe281",
+  "title": "Devil Track Lake",
+  "slug": "devil-track-lake",
+  "readableLocation": "Grand Marais, MN",
+  "image": "https://cdn.sanity.io/images/xi1ruvdt/production/0d958888f8ffd13890a14a4993a94235fc690c03-1440x850.png",
+  "mobileImage": "",
+  "categories": [
+    {
+      "id": "3381386d-05ed-4ea0-98a6-c25c49da4af2",
+      "title": "4 Bed"
+    },
+    {
+      "id": "aaf5ba09-27aa-4205-8df9-4228441d176b",
+      "title": "2 Bath"
+    },
+    {
+      "id": "91e6a2be-56da-4d78-b1a3-8dfc42db4ec3",
+      "title": "Second Home"
+    },
+    {
+      "id": "2b2a4cb2-d286-4064-a278-b8b4db9c919f",
+      "title": "1,500-2,000 Sqft"
+    }
+  ],
+  "location": {
+    "lat": 47.81716578891629,
+    "lng": -90.41315462993164
+  },
+  "seo": {
+    "_type": "seo",
+    "noindex": false,
+    "title": "Devil Track Lake"
+  },
+  "pageModules": [
+    {
+      "_type": "textBlock",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Overview"
+            }
+          ],
+          "markDefs": [],
+          "style": "label"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Set on four wooded acres along the edge of Lake Superior, Devil Track Lake serves as both a second home for a couple from Minneapolis and also as a family compound. It features a main structure built around our Big L standard, an ADU, and a standalone garage that multiple generations can enjoy together."
+            }
+          ],
+          "markDefs": [],
+          "style": "h5"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": ""
+            }
+          ],
+          "markDefs": [],
+          "style": "h5"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "We optimized for flexible living spaces that allow the client to “downsize on site” when it’s just them and expand into additional living areas and structures when children and grandchildren come to visit."
+            }
+          ],
+          "markDefs": [],
+          "style": "h5"
+        },
+        {
+          "_type": "dataTable",
+          "rows": [
+            {
+              "_type": "row",
+              "label": "Bedrooms",
+              "text": "4"
+            },
+            {
+              "_type": "row",
+              "label": "Bathrooms",
+              "text": "2"
+            },
+            {
+              "_type": "row",
+              "label": "Size",
+              "text": "2180 Sqft"
+            },
+            {
+              "_type": "row",
+              "label": "Lot Size",
+              "text": "03 Acres"
+            },
+            {
+              "_type": "row",
+              "label": "Land Type",
+              "text": "Lakefront"
+            }
+          ]
+        }
+      ],
+      "isHeadline": false
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/94e5144e740f12c6da33a4ec9c305f50eceabda0-1440x850.png",
+            "_ref": "image-94e5144e740f12c6da33a4ec9c305f50eceabda0-1440x850-png",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "parallax": false
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/5d97b3a55aec739be46448af728cb6a011b80a36-2610x1740.jpg",
+            "_ref": "image-5d97b3a55aec739be46448af728cb6a011b80a36-2610x1740-jpg",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "parallax": false
+    },
+    {
+      "_type": "imageSlider",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "text": "Floor Plans & Drawings"
+            }
+          ],
+          "style": "h4"
+        }
+      ],
+      "items": [
+        {
+          "_type": "item",
+          "caption": "Ground Floor Plan",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/c91ea8f4611b4d519c4a4538048063935e480312-2304x1536.jpg",
+              "_ref": "image-c91ea8f4611b4d519c4a4538048063935e480312-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Loft Floor Plan",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/d24eee2dc00df8af4f4c9f42fc2caac6a399302c-2304x1536.jpg",
+              "_ref": "image-d24eee2dc00df8af4f4c9f42fc2caac6a399302c-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/bd454ddf02a62893e21f73b6104a68b053c34de3-2304x1536.jpg",
+              "_ref": "image-bd454ddf02a62893e21f73b6104a68b053c34de3-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/98ff0319ec4dc6eb56301f26f3486d78a783efe9-1200x864.png",
+              "_ref": "image-98ff0319ec4dc6eb56301f26f3486d78a783efe9-1200x864-png",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "ADU Ground Floor Plan ",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/9cadc8c3a8789af054708cc03292aed1f047f214-2304x1536.jpg",
+              "_ref": "image-9cadc8c3a8789af054708cc03292aed1f047f214-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "ADU Loft Floor Plan",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/72ee2ee5e4d263a9d65973f16221bf5f7fb7e0e3-2304x1536.jpg",
+              "_ref": "image-72ee2ee5e4d263a9d65973f16221bf5f7fb7e0e3-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Axonometric View ADU",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/9595babaf40355f27c8c6de012bcc3777fbd3c97-2304x1536.jpg",
+              "_ref": "image-9595babaf40355f27c8c6de012bcc3777fbd3c97-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Axonometric View ADU",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/2e4cab74decab733846f2d9e1e465c752dcc2302-2304x1536.jpg",
+              "_ref": "image-2e4cab74decab733846f2d9e1e465c752dcc2302-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "_type": "textBlock",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Interior Renders"
+            }
+          ],
+          "markDefs": [],
+          "style": "h3"
+        }
+      ],
+      "isHeadline": true
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "caption": "Kitchen Interior",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/31219b58fbdf6313b75837b513d98325720966b6-1440x850.png",
+            "_ref": "image-31219b58fbdf6313b75837b513d98325720966b6-1440x850-png",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "parallax": false
+    },
+    {
+      "_type": "imageGrid",
+      "items": [
+        {
+          "_type": "item",
+          "caption": "Living Interior",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/155516d703544cbfebbf37b0d2d916ad06d18ae1-1670x1096.jpg",
+              "_ref": "image-155516d703544cbfebbf37b0d2d916ad06d18ae1-1670x1096-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "ADU Kitchen Interior",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/2139d09703e666affc51aa8a9bb1a4f8056959a6-1670x1096.jpg",
+              "_ref": "image-2139d09703e666affc51aa8a9bb1a4f8056959a6-1670x1096-jpg",
+              "_type": "reference"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "_type": "accordion",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "text": "Key Features"
+            }
+          ],
+          "style": "h3"
+        }
+      ],
+      "mainMedia": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/a1ae41eed3bc13c7eb70eab4999d713f0a03ecb6-2878x1940.png",
+            "_ref": "image-a1ae41eed3bc13c7eb70eab4999d713f0a03ecb6-2878x1940-png",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "multiMedia": true,
+      "rows": [
+        {
+          "_type": "row",
+          "blockText": [
+            {
+              "_type": "block",
+              "children": [
+                {
+                  "_type": "span",
+                  "marks": [],
+                  "text": "The three-structure design allows for privacy even when hosting family and friends. It also creates a camp-like setting that makes the space feel like an exciting private summer resort rather than a typical lake house."
+                }
+              ],
+              "markDefs": [],
+              "style": "normal"
+            },
+            {
+              "_type": "block",
+              "children": [
+                {
+                  "_type": "span",
+                  "marks": [],
+                  "text": ""
+                }
+              ],
+              "markDefs": [],
+              "style": "label"
+            }
+          ],
+          "headline": "Camp-like Setting",
+          "rowMedia": {
+            "_type": "media",
+            "image": {
+              "_type": "image",
+              "asset": {
+                "url": "https://cdn.sanity.io/images/xi1ruvdt/production/d7176ab4f6bf34bd1076ae54e48d3279220e76e8-1670x1096.jpg",
+                "_ref": "image-d7176ab4f6bf34bd1076ae54e48d3279220e76e8-1670x1096-jpg",
+                "_type": "reference"
+              }
+            },
+            "mediaType": "image"
+          }
+        },
+        {
+          "_type": "row",
+          "blockText": [
+            {
+              "_type": "block",
+              "children": [
+                {
+                  "_type": "span",
+                  "marks": [],
+                  "text": "We added a custom screened-in dining area to extend outdoor use and help make the most of the beautiful scenery, even when bugs would otherwise be a deterrent."
+                }
+              ],
+              "markDefs": [],
+              "style": "normal"
+            }
+          ],
+          "headline": "Screened-in dining area",
+          "rowMedia": {
+            "_type": "media",
+            "image": {
+              "_type": "image",
+              "asset": {
+                "url": "https://cdn.sanity.io/images/xi1ruvdt/production/535cbb15e05d20d293c50bcda1aa71716ef4aedf-1670x1096.jpg",
+                "_ref": "image-535cbb15e05d20d293c50bcda1aa71716ef4aedf-1670x1096-jpg",
+                "_type": "reference"
+              }
+            },
+            "mediaType": "image"
+          }
+        },
+        {
+          "_type": "row",
+          "blockText": [
+            {
+              "_type": "block",
+              "children": [
+                {
+                  "_type": "span",
+                  "marks": [],
+                  "text": "The main home is set right on the edge of a dense forest. The trees make the space feel private, and they block the line of sight to the lake until you’re inside and can fully appreciate the views."
+                }
+              ],
+              "markDefs": [],
+              "style": "normal"
+            }
+          ],
+          "headline": "Delayed views",
+          "rowMedia": {
+            "_type": "media",
+            "image": {
+              "_type": "image",
+              "asset": {
+                "url": "https://cdn.sanity.io/images/xi1ruvdt/production/a4d3b0de23e8e2beb4d466f97dd5ecfc98ae72b7-1670x1096.jpg",
+                "_ref": "image-a4d3b0de23e8e2beb4d466f97dd5ecfc98ae72b7-1670x1096-jpg",
+                "_type": "reference"
+              }
+            },
+            "mediaType": "image"
+          }
+        }
+      ],
+      "wMedia": true
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/10b7a4349391cfe91f36d2e61002aa8065175455-1440x850.png",
+            "_ref": "image-10b7a4349391cfe91f36d2e61002aa8065175455-1440x850-png",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "parallax": false
+    },
+    {
+      "_type": "textBlock",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "text": "Site Photos"
+            }
+          ],
+          "style": "h3"
+        }
+      ],
+      "isHeadline": true
+    },
+    {
+      "_type": "imageGrid",
+      "items": [
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/7230014ebea6055b9ec46935100715ecc85f4268-2048x1536.jpg",
+              "_ref": "image-7230014ebea6055b9ec46935100715ecc85f4268-2048x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/9ed60cb325113e8b0ac1543c4365f6d7ef9d138a-2048x1536.jpg",
+              "_ref": "image-9ed60cb325113e8b0ac1543c4365f6d7ef9d138a-2048x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/db624dca00fe4778ac69ae7a30b5922c8e20a903-1670x1096.jpg",
+              "_ref": "image-db624dca00fe4778ac69ae7a30b5922c8e20a903-1670x1096-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/a67e8ca58864c063e5f3441809a839548dafcd83-1670x1096.jpg",
+              "_ref": "image-a67e8ca58864c063e5f3441809a839548dafcd83-1670x1096-jpg",
+              "_type": "reference"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "_type": "cardsAcross",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "text": "Related Projects"
+            }
+          ],
+          "style": "h3"
+        }
+      ],
+      "cards": [
+        {
+          "resolved": {
+            "_type": "portfolio",
+            "title": "Roundtop Road",
+            "slug": "/portfolio/roundtop-road"
+          },
+          "_ref": "XuTXUZhMCnonpANBvCtrJh",
+          "_type": "projectCard"
+        },
+        {
+          "resolved": {
+            "_type": "portfolio",
+            "title": "Churchtown Road",
+            "slug": "/portfolio/churchtown-road"
+          },
+          "_ref": "Td302IfrfX8l8NAesLuwIn",
+          "_type": "projectCard"
+        }
+      ],
+      "cta": {
+        "_type": "button",
+        "entry": {
+          "resolved": {
+            "_type": "portfolioIndex",
+            "title": null,
+            "slug": "/portfolio"
+          },
+          "_ref": "portfolioIndex",
+          "_type": "reference",
+          "_weak": true
+        },
+        "scrollLink": false,
+        "target": false,
+        "text": "All Projects",
+        "textLink": false
+      },
+      "number": "two"
+    }
+  ]
+}

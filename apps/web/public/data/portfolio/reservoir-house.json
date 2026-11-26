@@ -1,0 +1,371 @@
+{
+  "id": "QU3RHdxo2HOumu8Yeh9rbd",
+  "title": "Reservoir House",
+  "slug": "reservoir-house",
+  "readableLocation": "Smithfield, RI",
+  "image": "https://cdn.sanity.io/images/xi1ruvdt/production/344ae7e6b8b1cb18635e9b5a00fa0bbd851542de-1440x810.png",
+  "mobileImage": "https://cdn.sanity.io/images/xi1ruvdt/production/733fd499da7da152e50a5b26626f68007d4c510f-1080x1920.png",
+  "categories": [
+    {
+      "id": "003594a7-2d2b-49cb-a4ce-9ad0a37b405b",
+      "title": "Small L"
+    },
+    {
+      "id": "d2575890-203d-4d49-8b7a-b25ff076c212",
+      "title": "2 Bed"
+    },
+    {
+      "id": "64762308-71d6-4c3e-8888-bbb6ff59c469",
+      "title": "2.5 Bath"
+    },
+    {
+      "id": "bc4c1e10-aee4-42cb-a4cd-1aac04982768",
+      "title": "2,000-3,000 Sqft"
+    },
+    {
+      "id": "07a4e30f-7e47-4c1c-8c19-f1e0b08c53d3",
+      "title": "Forever Home"
+    }
+  ],
+  "location": {
+    "lat": 41.891721,
+    "lng": -71.538725
+  },
+  "seo": {
+    "description": "A primary home based on our Big-L Standard, with a garage and in-law suite addition.",
+    "image": {
+      "_type": "image",
+      "asset": {
+        "url": "https://cdn.sanity.io/images/xi1ruvdt/production/344ae7e6b8b1cb18635e9b5a00fa0bbd851542de-1440x810.png",
+        "_ref": "image-344ae7e6b8b1cb18635e9b5a00fa0bbd851542de-1440x810-png"
+      }
+    },
+    "title": "Reservoir House"
+  },
+  "pageModules": [
+    {
+      "_type": "textBlock",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Overview"
+            }
+          ],
+          "markDefs": [],
+          "style": "label"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "A primary home based on our Big-L Standard, with a garage and in-law suite addition. The home sits on a point of land with steep topography surrounded on three sides by a reservoir. Each of our modifications are designed to take advantage of water views from each room. From the rear, the home is built into the hillside making an inconspicuous approach, while the water-facing is open with glass across much of the facade."
+            }
+          ],
+          "markDefs": [],
+          "style": "h5"
+        },
+        {
+          "_type": "dataTable",
+          "rows": [
+            {
+              "_type": "row",
+              "label": "Size",
+              "text": "2700 sqft"
+            },
+            {
+              "_type": "row",
+              "label": "Lot Size",
+              "text": "10 Acres"
+            },
+            {
+              "_type": "row",
+              "label": "Environment",
+              "text": "Waterfront"
+            },
+            {
+              "_type": "row",
+              "label": "Status",
+              "text": "Completed"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "caption": "Aerial view from the reservoir",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/0f46f720af86ef5c03130a560503a2b3f6d3e09d-1152x768.png",
+            "_ref": "image-0f46f720af86ef5c03130a560503a2b3f6d3e09d-1152x768-png"
+          }
+        },
+        "mediaType": "image"
+      },
+      "parallax": true
+    },
+    {
+      "_type": "imageSlider",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Floor Plans & Elevations"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        }
+      ],
+      "items": [
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/3ec99b88abe7381cfd00365f59eb02d22f3c3c1a-2048x1447.jpg",
+              "_ref": "image-3ec99b88abe7381cfd00365f59eb02d22f3c3c1a-2048x1447-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/e6e757978fe99616b036e78cddc4ff0be5c12f59-2048x1241.jpg",
+              "_ref": "image-e6e757978fe99616b036e78cddc4ff0be5c12f59-2048x1241-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/de4a820439c1b7af6d8379be03ba2a1dea9077ea-2048x1241.jpg",
+              "_ref": "image-de4a820439c1b7af6d8379be03ba2a1dea9077ea-2048x1241-jpg",
+              "_type": "reference"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Interiors"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "The interior palette for the property is minimal without being cold. We brought together simple, natural materials like stone, wood, concrete and black metal, keeping the focus on the framed views outside."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/c53a09b0eab2a12addea4675dd6dcce27e894a0b-1075x1248.png",
+            "_ref": "image-c53a09b0eab2a12addea4675dd6dcce27e894a0b-1075x1248-png",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "mediaSide": "right",
+      "multimedia": false
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/b123ae6a9887878f8969536d4cefaee2aabca3e1-1440x810.png",
+            "_ref": "image-b123ae6a9887878f8969536d4cefaee2aabca3e1-1440x810-png"
+          }
+        },
+        "mediaType": "image"
+      },
+      "parallax": true
+    },
+    {
+      "_type": "textBlock",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "In-Progress Photos"
+            }
+          ],
+          "markDefs": [],
+          "style": "h3"
+        }
+      ],
+      "isHeadline": true
+    },
+    {
+      "_type": "imageGrid",
+      "items": [
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/8e1db738e90cf1fe650a6507ed6bcd3c506b3fb4-870x655.png",
+              "_ref": "image-8e1db738e90cf1fe650a6507ed6bcd3c506b3fb4-870x655-png",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/3417fb9028e8df09d715f732010a7f2f99a10648-512x687.png",
+              "_ref": "image-3417fb9028e8df09d715f732010a7f2f99a10648-512x687-png",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/ed827431ae20c76a9ce18c6e06758c2d9cad2190-876x642.png",
+              "_ref": "image-ed827431ae20c76a9ce18c6e06758c2d9cad2190-876x642-png",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/81531ca5ea6a39be6aeebc7f374c0885f11d96b8-502x682.png",
+              "_ref": "image-81531ca5ea6a39be6aeebc7f374c0885f11d96b8-502x682-png",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/85e69e54966930cc8ef4c900f4ae9743df6e07ff-872x647.png",
+              "_ref": "image-85e69e54966930cc8ef4c900f4ae9743df6e07ff-872x647-png",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/ba6ac45f62f1c95ed30316e7fa59ee6ca161af28-512x687.png",
+              "_ref": "image-ba6ac45f62f1c95ed30316e7fa59ee6ca161af28-512x687-png",
+              "_type": "reference"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "_type": "cardsAcross",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Related Projects"
+            }
+          ],
+          "markDefs": [],
+          "style": "h3"
+        }
+      ],
+      "cards": [
+        {
+          "resolved": {
+            "_type": "portfolio",
+            "title": "Endless Meadow House",
+            "slug": "/portfolio/endless-meadow-house"
+          },
+          "_ref": "XuTXUZhMCnonpANBvCtU0B",
+          "_type": "projectCard"
+        },
+        {
+          "resolved": {
+            "_type": "portfolio",
+            "title": "Ketchum Modern",
+            "slug": "/portfolio/ketchum-modern"
+          },
+          "_ref": "Td302IfrfX8l8NAesLulYV",
+          "_type": "projectCard"
+        }
+      ],
+      "cta": {
+        "_type": "button",
+        "entry": {
+          "resolved": {
+            "_type": "portfolioIndex",
+            "title": null,
+            "slug": "/portfolio"
+          },
+          "_ref": "portfolioIndex",
+          "_type": "reference",
+          "_weak": true
+        },
+        "scrollLink": false,
+        "target": false,
+        "text": "All Projects",
+        "textLink": false
+      },
+      "number": "two"
+    }
+  ]
+}

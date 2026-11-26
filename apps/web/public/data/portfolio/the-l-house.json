@@ -1,0 +1,260 @@
+{
+  "id": "QU3RHdxo2HOumu8Yeh9dVK",
+  "title": "The L House",
+  "slug": "the-l-house",
+  "readableLocation": "Accord, NY",
+  "image": "https://cdn.sanity.io/images/xi1ruvdt/production/60cbf68c2c12b797134f1262a2b10d66eaca12f1-1440x800.jpg",
+  "mobileImage": "https://cdn.sanity.io/images/xi1ruvdt/production/5f6453c20043c7d9a1a2b8154cd08d3d7c0f09d2-1080x1920.png",
+  "categories": [
+    {
+      "id": "f91ae3c3-a007-42f9-8841-ba28af9d85f5",
+      "title": "Big L"
+    },
+    {
+      "id": "d2575890-203d-4d49-8b7a-b25ff076c212",
+      "title": "2 Bed"
+    },
+    {
+      "id": "4116dfb0-6ada-44fb-904c-10761dba7c43",
+      "title": "3 Bath"
+    },
+    {
+      "id": "bc4c1e10-aee4-42cb-a4cd-1aac04982768",
+      "title": "2,000-3,000 Sqft"
+    },
+    {
+      "id": "da65750e-5902-4353-af41-1b4660511a76",
+      "title": "Investment Property"
+    }
+  ],
+  "location": {
+    "lat": 41.8467412,
+    "lng": -74.1966346
+  },
+  "seo": {
+    "image": {
+      "_type": "image",
+      "asset": {
+        "url": "https://cdn.sanity.io/images/xi1ruvdt/production/60cbf68c2c12b797134f1262a2b10d66eaca12f1-1440x800.jpg",
+        "_ref": "image-60cbf68c2c12b797134f1262a2b10d66eaca12f1-1440x800-jpg"
+      }
+    },
+    "title": "The L House"
+  },
+  "pageModules": [
+    {
+      "_type": "textBlock",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Overview"
+            }
+          ],
+          "markDefs": [],
+          "style": "label"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "With a large principal suite and soaring vaulted ceilings throughout, this second home for a New York-based bachelor makes a big impression with a not-too-big modern cabin. Positioned at the top of a wooded bluff, the home commands views of the Shawangunks, that can be seen from every room in the house through expansive windows."
+            }
+          ],
+          "markDefs": [],
+          "style": "h5"
+        },
+        {
+          "_type": "dataTable",
+          "rows": [
+            {
+              "_type": "row",
+              "label": "Bathrooms",
+              "text": "3"
+            },
+            {
+              "_type": "row",
+              "label": "Usage",
+              "text": "Second Home"
+            },
+            {
+              "_type": "row",
+              "label": "Lot Size",
+              "text": "7 Acres"
+            },
+            {
+              "_type": "row",
+              "label": "Environment",
+              "text": "forest, lake"
+            },
+            {
+              "_type": "row",
+              "label": "size",
+              "text": "2,200 sqft"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "caption": "Ground Floor Plan",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/aa8e300bedcbf2a4bc40486b643530535d12c6eb-2304x1536.png",
+            "_ref": "image-aa8e300bedcbf2a4bc40486b643530535d12c6eb-2304x1536-png",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/583ca867192173e4e009b134702f47597b46cace-1120x747.png",
+            "_ref": "image-583ca867192173e4e009b134702f47597b46cace-1120x747-png"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/154daeee96de0356f38a60707d3704921b89900b-1120x747.png",
+            "_ref": "image-154daeee96de0356f38a60707d3704921b89900b-1120x747-png"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Interior palette"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "A dark, rich palette defines this space. Grey oak cabinetry, black framed window mullions and black hardware is offset by the prime grade, wide-plank white oak flooring. Pops of earth tones in the textiles reflect the forest surroundings."
+            }
+          ],
+          "markDefs": [],
+          "style": "largeText"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/8c34008312f25bd2254e36418ff4898dff2bf6f3-512x512.png",
+            "_ref": "image-8c34008312f25bd2254e36418ff4898dff2bf6f3-512x512-png"
+          }
+        },
+        "mediaType": "image"
+      },
+      "mediaSide": "right",
+      "multimedia": false
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/afab27ede712a0157cb68804a20f9fc073c6cb05-1440x800.png",
+            "_ref": "image-afab27ede712a0157cb68804a20f9fc073c6cb05-1440x800-png"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "cardsAcross",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Related Projects"
+            }
+          ],
+          "markDefs": [],
+          "style": "h3"
+        }
+      ],
+      "cards": [
+        {
+          "resolved": {
+            "_type": "portfolio",
+            "title": "Elevated Extension",
+            "slug": "/portfolio/elevated-extension"
+          },
+          "_ref": "Td302IfrfX8l8NAesLuGfX",
+          "_type": "projectCard"
+        },
+        {
+          "resolved": {
+            "_type": "portfolio",
+            "title": "Live-Work House",
+            "slug": "/portfolio/live-work-house"
+          },
+          "_ref": "QU3RHdxo2HOumu8Yeh9KI1",
+          "_type": "projectCard"
+        }
+      ],
+      "cta": {
+        "_type": "button",
+        "entry": {
+          "resolved": {
+            "_type": "portfolioIndex",
+            "title": null,
+            "slug": "/portfolio"
+          },
+          "_ref": "portfolioIndex",
+          "_type": "reference",
+          "_weak": true
+        },
+        "scrollLink": false,
+        "target": false,
+        "text": "All Projects",
+        "textLink": false
+      },
+      "number": "two"
+    }
+  ]
+}

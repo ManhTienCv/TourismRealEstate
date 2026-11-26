@@ -1,0 +1,220 @@
+{
+  "id": "Td302IfrfX8l8NAesLupSL",
+  "title": "Long Meadow House",
+  "slug": "long-meadow-house",
+  "readableLocation": "Livingston Manor, NY",
+  "image": "https://cdn.sanity.io/images/xi1ruvdt/production/2fb154c49b8588eb1ac5ae7729afdb2c5478ef00-1440x800.png",
+  "mobileImage": "https://cdn.sanity.io/images/xi1ruvdt/production/0acd9f35cbf2ce155c20eeda4f31c5877be305e0-1080x1920.png",
+  "categories": [
+    {
+      "id": "2b2cce19-5cd4-4df1-9043-e0009ceb838b",
+      "title": "Village"
+    },
+    {
+      "id": "d2575890-203d-4d49-8b7a-b25ff076c212",
+      "title": "2 Bed"
+    },
+    {
+      "id": "64762308-71d6-4c3e-8888-bbb6ff59c469",
+      "title": "2.5 Bath"
+    },
+    {
+      "id": "bc4c1e10-aee4-42cb-a4cd-1aac04982768",
+      "title": "2,000-3,000 Sqft"
+    },
+    {
+      "id": "91e6a2be-56da-4d78-b1a3-8dfc42db4ec3",
+      "title": "Second Home"
+    }
+  ],
+  "location": {
+    "lat": 41.929845,
+    "lng": -74.797438
+  },
+  "seo": {
+    "image": {
+      "_type": "image",
+      "asset": {
+        "url": "https://cdn.sanity.io/images/xi1ruvdt/production/2fb154c49b8588eb1ac5ae7729afdb2c5478ef00-1440x800.png",
+        "_ref": "image-2fb154c49b8588eb1ac5ae7729afdb2c5478ef00-1440x800-png"
+      }
+    },
+    "title": "Long Meadow House"
+  },
+  "pageModules": [
+    {
+      "_type": "textBlock",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "A multi-structure family compound, this property in Livingston Manor, NY brings together a modified Village Standard, a custom recreation barn with sleeping loft and a custom two-car garage. The collection of structures cascade down the hillside, providing each with a view over the properties expansive meadow, rambling creek and steep ridge line beyond."
+            }
+          ],
+          "markDefs": [],
+          "style": "h5"
+        },
+        {
+          "_type": "dataTable",
+          "rows": [
+            {
+              "_type": "row",
+              "label": "Bathrooms",
+              "text": "3"
+            },
+            {
+              "_type": "row",
+              "label": "size",
+              "text": "2400 sqft"
+            },
+            {
+              "_type": "row",
+              "label": "Usage",
+              "text": "Second Home"
+            },
+            {
+              "_type": "row",
+              "label": "Lot Size",
+              "text": "100 Acres"
+            },
+            {
+              "_type": "row",
+              "label": "Environment",
+              "text": "Meadow"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "caption": "Ground Floor Plan",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/ec847e4233875ad863ca63c5a45e7c6c39541a82-2304x1536.png",
+            "_ref": "image-ec847e4233875ad863ca63c5a45e7c6c39541a82-2304x1536-png",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/495fc08ba12cd94858cdefb3f1ddcd94770127a3-1152x764.png",
+            "_ref": "image-495fc08ba12cd94858cdefb3f1ddcd94770127a3-1152x764-png"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/92d95e7fceaae0b870053039149e0cff89bcfbad-1152x764.png",
+            "_ref": "image-92d95e7fceaae0b870053039149e0cff89bcfbad-1152x764-png"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/7cc1d10f302ab91f5f840ff89eb45fba7236aa91-1440x825.png",
+            "_ref": "image-7cc1d10f302ab91f5f840ff89eb45fba7236aa91-1440x825-png"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/5dc557269408e6b0bfda9145995967f0f2f3c4a5-1152x764.png",
+            "_ref": "image-5dc557269408e6b0bfda9145995967f0f2f3c4a5-1152x764-png"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "cardsAcross",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Related Projects"
+            }
+          ],
+          "markDefs": [],
+          "style": "h3"
+        }
+      ],
+      "cards": [
+        {
+          "resolved": {
+            "_type": "portfolio",
+            "title": "Chef’s Getaway",
+            "slug": "/portfolio/chefs-getaway"
+          },
+          "_ref": "Td302IfrfX8l8NAesLuQcT",
+          "_type": "projectCard"
+        },
+        {
+          "resolved": {
+            "_type": "portfolio",
+            "title": "Quarry House",
+            "slug": "/portfolio/quarry-house"
+          },
+          "_ref": "QU3RHdxo2HOumu8Yeh9oYS",
+          "_type": "projectCard"
+        }
+      ],
+      "cta": {
+        "_type": "button",
+        "entry": {
+          "resolved": {
+            "_type": "portfolioIndex",
+            "title": null,
+            "slug": "/portfolio"
+          },
+          "_ref": "portfolioIndex",
+          "_type": "reference",
+          "_weak": true
+        },
+        "scrollLink": false,
+        "target": false,
+        "text": "All Projects",
+        "textLink": false
+      },
+      "number": "two"
+    }
+  ]
+}

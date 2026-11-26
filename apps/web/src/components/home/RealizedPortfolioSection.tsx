@@ -1,7 +1,6 @@
 import React, { useRef, useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { useConfiguratorStore } from '../../store/useConfiguratorStore';
-import { smoothScrollTo } from '../../utils/smoothScroll';
 import { PillArrowButton } from '../common/PillArrowButton';
 import { DoubleLoopArrow } from './narrative/DoubleLoopArrow';
 
@@ -206,7 +205,13 @@ export const RealizedPortfolioSection: React.FC = () => {
       <div className="relative z-20 pt-16 pb-12 bg-[#FAF7ED] flex items-center justify-center">
         <PillArrowButton
           label="See More Projects"
-          onClick={() => smoothScrollTo('portfolio-section', { offset: -40, duration: 1.2 })}
+          onClick={() => {
+            if (typeof window !== 'undefined') {
+              window.history.pushState({}, '', '/portfolio');
+              window.dispatchEvent(new PopStateEvent('popstate'));
+              window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+            }
+          }}
           variant="dark"
         />
       </div>

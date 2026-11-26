@@ -1,0 +1,626 @@
+{
+  "id": "XuTXUZhMCnonpANBvCtMD5",
+  "title": "Moose Aly Guest House",
+  "slug": "moose-aly-guest-house",
+  "readableLocation": "Johnson, VT",
+  "image": "https://cdn.sanity.io/images/xi1ruvdt/production/39d6a22295c5e94f66fc02a9278881ce7d60a83d-1440x810.png",
+  "mobileImage": "https://cdn.sanity.io/images/xi1ruvdt/production/189d7a1e5e7b7675fe1fa00fe4a03dbbacbcea40-1080x1920.png",
+  "categories": [
+    {
+      "id": "91f68832-4281-4cd0-ae29-87f524ede2f9",
+      "title": "Small Bar"
+    },
+    {
+      "id": "9ad9de0f-6963-4fb8-929e-5a4aabec97d0",
+      "title": "1 Bath"
+    },
+    {
+      "id": "d268b8f2-e5f4-4c6f-83ec-8af1b22f0f04",
+      "title": "1,000-1,500 Sqft"
+    },
+    {
+      "id": "4de89742-b9ca-4bba-ace3-a8583edb8125",
+      "title": "3 Bed"
+    },
+    {
+      "id": "bdbe0b53-e452-4350-9c8b-fb4c901321fe",
+      "title": "ADU"
+    }
+  ],
+  "location": {
+    "lat": 44.6537,
+    "lng": -72.668363
+  },
+  "seo": {
+    "image": {
+      "_type": "image",
+      "asset": {
+        "url": "https://cdn.sanity.io/images/xi1ruvdt/production/39d6a22295c5e94f66fc02a9278881ce7d60a83d-1440x810.png",
+        "_ref": "image-39d6a22295c5e94f66fc02a9278881ce7d60a83d-1440x810-png"
+      }
+    },
+    "title": "Moose Aly Guest House"
+  },
+  "pageModules": [
+    {
+      "_type": "textBlock",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Part guest house, part rental property, this accessory dwelling for our client in the Northeast Kingdom of Vermont rethink the form and function of a traditional New England cape."
+            }
+          ],
+          "markDefs": [],
+          "style": "h5"
+        },
+        {
+          "_type": "dataTable",
+          "rows": [
+            {
+              "_type": "row",
+              "label": "Bathroom",
+              "text": "1"
+            },
+            {
+              "_type": "row",
+              "label": "size",
+              "text": "950 sqft"
+            },
+            {
+              "_type": "row",
+              "label": "Usage",
+              "text": "Outbuilding or ADU"
+            },
+            {
+              "_type": "row",
+              "label": "Lot Size",
+              "text": "81 Acres"
+            },
+            {
+              "_type": "row",
+              "label": "Environment",
+              "text": "Forest"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "A Private Setting"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Positioned less than 300 feet away form the main house, we positioned this Accessory Dwelling Unit (ADU) among forested stand of trees to create visual separation and privacy."
+            }
+          ],
+          "markDefs": [],
+          "style": "largeText"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "mediaType": "video",
+        "video": {
+          "_id": "file-d9916a417ebfb8727a3acb3680b86ac25b261a23-mp4",
+          "_type": "sanity.fileAsset",
+          "asset": {
+            "url": "https://cdn.sanity.io/files/xi1ruvdt/production/d9916a417ebfb8727a3acb3680b86ac25b261a23.mp4",
+            "_ref": "file-d9916a417ebfb8727a3acb3680b86ac25b261a23-mp4",
+            "_type": "reference"
+          },
+          "assetId": "d9916a417ebfb8727a3acb3680b86ac25b261a23",
+          "extension": "mp4",
+          "mimeType": "video/mp4",
+          "originalFilename": "video-1749664478382-h5cerq.mp4",
+          "path": "files/xi1ruvdt/production/d9916a417ebfb8727a3acb3680b86ac25b261a23.mp4",
+          "sha1hash": "d9916a417ebfb8727a3acb3680b86ac25b261a23",
+          "size": 8062024,
+          "uploadId": "exMg860gvbGM6dJVrZ3ynDC850A1sXCK",
+          "url": "https://cdn.sanity.io/files/xi1ruvdt/production/d9916a417ebfb8727a3acb3680b86ac25b261a23.mp4"
+        }
+      },
+      "mediaSide": "left",
+      "multimedia": false
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Hidden Storage"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Blind doors are clad - seamlessly - with the same yakisugi siding as the rest of the ADU cabin. Maintenance equipment and property management supplies are stored out of sight of guests."
+            }
+          ],
+          "markDefs": [],
+          "style": "largeText"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "mediaType": "video",
+        "video": {
+          "_id": "file-ef1515d7d0c61425551af1e05dfe9247d7478c64-mp4",
+          "_type": "sanity.fileAsset",
+          "asset": {
+            "url": "https://cdn.sanity.io/files/xi1ruvdt/production/ef1515d7d0c61425551af1e05dfe9247d7478c64.mp4",
+            "_ref": "file-ef1515d7d0c61425551af1e05dfe9247d7478c64-mp4",
+            "_type": "reference"
+          },
+          "assetId": "ef1515d7d0c61425551af1e05dfe9247d7478c64",
+          "extension": "mp4",
+          "mimeType": "video/mp4",
+          "originalFilename": "video-1749664478383-awbho9.mp4",
+          "path": "files/xi1ruvdt/production/ef1515d7d0c61425551af1e05dfe9247d7478c64.mp4",
+          "sha1hash": "ef1515d7d0c61425551af1e05dfe9247d7478c64",
+          "size": 4006706,
+          "uploadId": "5Px9nCQoxhGuZentakypjCMJADczy6QU",
+          "url": "https://cdn.sanity.io/files/xi1ruvdt/production/ef1515d7d0c61425551af1e05dfe9247d7478c64.mp4"
+        }
+      },
+      "mediaSide": "right",
+      "multimedia": false
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Indoor / Outdoor"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "A full-width deck creates an indoor / outdoor experience, both from the living / kitchen / dining space and the ground floor bedroom."
+            }
+          ],
+          "markDefs": [],
+          "style": "largeText"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "mediaType": "video",
+        "video": {
+          "_id": "file-2c7c5503fc379bbf4b74962268fa2d392422bd13-mp4",
+          "_type": "sanity.fileAsset",
+          "asset": {
+            "url": "https://cdn.sanity.io/files/xi1ruvdt/production/2c7c5503fc379bbf4b74962268fa2d392422bd13.mp4",
+            "_ref": "file-2c7c5503fc379bbf4b74962268fa2d392422bd13-mp4",
+            "_type": "reference"
+          },
+          "assetId": "2c7c5503fc379bbf4b74962268fa2d392422bd13",
+          "extension": "mp4",
+          "mimeType": "video/mp4",
+          "originalFilename": "video-1749664478383-4l87xn.mp4",
+          "path": "files/xi1ruvdt/production/2c7c5503fc379bbf4b74962268fa2d392422bd13.mp4",
+          "sha1hash": "2c7c5503fc379bbf4b74962268fa2d392422bd13",
+          "size": 3471220,
+          "uploadId": "xyPyM3wNgiBHDLrFxtcPqG0ryrNzptUm",
+          "url": "https://cdn.sanity.io/files/xi1ruvdt/production/2c7c5503fc379bbf4b74962268fa2d392422bd13.mp4"
+        }
+      },
+      "mediaSide": "left",
+      "multimedia": false
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Efficient Living"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "The design of the public space combines a full kitchen, dining area and living room in room within a small footprint."
+            }
+          ],
+          "markDefs": [],
+          "style": "largeText"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "mediaType": "video",
+        "video": {
+          "_id": "file-b0e60965bc14111e88a213e636ebb0f140f223b0-mp4",
+          "_type": "sanity.fileAsset",
+          "asset": {
+            "url": "https://cdn.sanity.io/files/xi1ruvdt/production/b0e60965bc14111e88a213e636ebb0f140f223b0.mp4",
+            "_ref": "file-b0e60965bc14111e88a213e636ebb0f140f223b0-mp4",
+            "_type": "reference"
+          },
+          "assetId": "b0e60965bc14111e88a213e636ebb0f140f223b0",
+          "extension": "mp4",
+          "mimeType": "video/mp4",
+          "originalFilename": "video-1749664478383-8x012w.mp4",
+          "path": "files/xi1ruvdt/production/b0e60965bc14111e88a213e636ebb0f140f223b0.mp4",
+          "sha1hash": "b0e60965bc14111e88a213e636ebb0f140f223b0",
+          "size": 2261599,
+          "uploadId": "EwCFtfa5FHJr1WAZ7Jxii865bSsO2nHS",
+          "url": "https://cdn.sanity.io/files/xi1ruvdt/production/b0e60965bc14111e88a213e636ebb0f140f223b0.mp4"
+        }
+      },
+      "mediaSide": "right",
+      "multimedia": false
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Connection"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "A single corridor creates a visual and circulation connection from one end of the home to the other."
+            }
+          ],
+          "markDefs": [],
+          "style": "largeText"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "mediaType": "video",
+        "video": {
+          "_id": "file-15d808fc62d1d0bb928f4a9495a9b7df58d51dc1-mp4",
+          "_type": "sanity.fileAsset",
+          "asset": {
+            "url": "https://cdn.sanity.io/files/xi1ruvdt/production/15d808fc62d1d0bb928f4a9495a9b7df58d51dc1.mp4",
+            "_ref": "file-15d808fc62d1d0bb928f4a9495a9b7df58d51dc1-mp4",
+            "_type": "reference"
+          },
+          "assetId": "15d808fc62d1d0bb928f4a9495a9b7df58d51dc1",
+          "extension": "mp4",
+          "mimeType": "video/mp4",
+          "originalFilename": "video-1749664478383-s2gldz.mp4",
+          "path": "files/xi1ruvdt/production/15d808fc62d1d0bb928f4a9495a9b7df58d51dc1.mp4",
+          "sha1hash": "15d808fc62d1d0bb928f4a9495a9b7df58d51dc1",
+          "size": 1654863,
+          "uploadId": "vQROBAEhVyPzcOp8PuPZOJhoEvkNwvwi",
+          "url": "https://cdn.sanity.io/files/xi1ruvdt/production/15d808fc62d1d0bb928f4a9495a9b7df58d51dc1.mp4"
+        }
+      },
+      "mediaSide": "left",
+      "multimedia": false
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Office with a View"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Up in the loft, we’ve carved out a dedicated, two-person office area that’s perched above the living, dining and kitchen space. Perfect for work-from-home activities and gaining a new perspective."
+            }
+          ],
+          "markDefs": [],
+          "style": "largeText"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "mediaType": "video",
+        "video": {
+          "_id": "file-afc09ba81520c50e8be9a84bf190f0ec1058a7a6-mp4",
+          "_type": "sanity.fileAsset",
+          "asset": {
+            "url": "https://cdn.sanity.io/files/xi1ruvdt/production/afc09ba81520c50e8be9a84bf190f0ec1058a7a6.mp4",
+            "_ref": "file-afc09ba81520c50e8be9a84bf190f0ec1058a7a6-mp4",
+            "_type": "reference"
+          },
+          "assetId": "afc09ba81520c50e8be9a84bf190f0ec1058a7a6",
+          "extension": "mp4",
+          "mimeType": "video/mp4",
+          "originalFilename": "video-1749664478384-povxsm.mp4",
+          "path": "files/xi1ruvdt/production/afc09ba81520c50e8be9a84bf190f0ec1058a7a6.mp4",
+          "sha1hash": "afc09ba81520c50e8be9a84bf190f0ec1058a7a6",
+          "size": 785859,
+          "uploadId": "Pn23oCup3lxQdIOOhbp4gGfVDiM6wAn8",
+          "url": "https://cdn.sanity.io/files/xi1ruvdt/production/afc09ba81520c50e8be9a84bf190f0ec1058a7a6.mp4"
+        }
+      },
+      "mediaSide": "right",
+      "multimedia": false
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "caption": "Site Map",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/d1d50a8571a4b34e7ad6b501ba4be78a0963255f-1152x768.png",
+            "_ref": "image-d1d50a8571a4b34e7ad6b501ba4be78a0963255f-1152x768-png"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "caption": "Ground Floor Plan",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/28ff671166b1ce62cc5fcec68adf0f76703debf9-1152x768.png",
+            "_ref": "image-28ff671166b1ce62cc5fcec68adf0f76703debf9-1152x768-png"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "caption": "Loft Floor Plan",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/1819fd35cba9ff066e4a274824d26560d5c44469-1152x768.png",
+            "_ref": "image-1819fd35cba9ff066e4a274824d26560d5c44469-1152x768-png"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "caption": "Elevation Drawing",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/182ca4db0a25651847204433db18667302c27950-1152x768.png",
+            "_ref": "image-182ca4db0a25651847204433db18667302c27950-1152x768-png"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "caption": "Axonometric View",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/141b8a79464c4827108cda6b3841876dab21cc94-1152x768.png",
+            "_ref": "image-141b8a79464c4827108cda6b3841876dab21cc94-1152x768-png"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "caption": "Exploded Axonometric View",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/a79fbe8145eccfaa998a64ca9c6a35e253662c75-1152x968.png",
+            "_ref": "image-a79fbe8145eccfaa998a64ca9c6a35e253662c75-1152x968-png"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/25b3b94da0ea43d970709f83fce098fb1dbd459a-1152x768.png",
+            "_ref": "image-25b3b94da0ea43d970709f83fce098fb1dbd459a-1152x768-png"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Interiors"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Clean lines and simple forms. This is a modern space created for our clients, a couple of art directors with sharp taste."
+            }
+          ],
+          "markDefs": [],
+          "style": "largeText"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/7ff7c1b0400e2a387bacdd7311a9392059836be6-1080x1080.png",
+            "_ref": "image-7ff7c1b0400e2a387bacdd7311a9392059836be6-1080x1080-png"
+          }
+        },
+        "mediaType": "image"
+      },
+      "mediaSide": "right",
+      "multimedia": false
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/0cde0c406c6e40f8ccaac271291d2929d8475a88-1440x810.png",
+            "_ref": "image-0cde0c406c6e40f8ccaac271291d2929d8475a88-1440x810-png"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "cardsAcross",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Related Projects"
+            }
+          ],
+          "markDefs": [],
+          "style": "h3"
+        }
+      ],
+      "cards": [
+        {
+          "resolved": {
+            "_type": "portfolio",
+            "title": "North Peak",
+            "slug": "/portfolio/north-peak"
+          },
+          "_ref": "Td302IfrfX8l8NAesLuK0p",
+          "_type": "projectCard"
+        },
+        {
+          "resolved": {
+            "_type": "portfolio",
+            "title": "Oak Bluffs House",
+            "slug": "/portfolio/oak-bluffs-house"
+          },
+          "_ref": "Td302IfrfX8l8NAesLuO4X",
+          "_type": "projectCard"
+        }
+      ],
+      "cta": {
+        "_type": "button",
+        "entry": {
+          "resolved": {
+            "_type": "portfolioIndex",
+            "title": null,
+            "slug": "/portfolio"
+          },
+          "_ref": "portfolioIndex",
+          "_type": "reference",
+          "_weak": true
+        },
+        "scrollLink": false,
+        "target": false,
+        "text": "All Projects",
+        "textLink": false
+      },
+      "number": "two"
+    }
+  ]
+}

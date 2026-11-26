@@ -1,0 +1,283 @@
+{
+  "id": "QU3RHdxo2HOumu8Yeh96bH",
+  "title": "Evergreen Lane",
+  "slug": "evergreen-lane",
+  "readableLocation": "Narrowsburg, NY",
+  "image": "https://cdn.sanity.io/images/xi1ruvdt/production/0154aacc02a959a53c81dc66b1ded4f1e2170a56-2160x1212.jpg",
+  "mobileImage": "https://cdn.sanity.io/images/xi1ruvdt/production/a00f8b9edbd43ac7f961a3f9e552b15c63046a66-1080x1920.png",
+  "categories": [
+    {
+      "id": "902012a3-1db6-4a55-b153-366229e92025",
+      "title": "Medium Bar"
+    },
+    {
+      "id": "d2575890-203d-4d49-8b7a-b25ff076c212",
+      "title": "2 Bed"
+    },
+    {
+      "id": "aaf5ba09-27aa-4205-8df9-4228441d176b",
+      "title": "2 Bath"
+    },
+    {
+      "id": "d268b8f2-e5f4-4c6f-83ec-8af1b22f0f04",
+      "title": "1,000-1,500 Sqft"
+    },
+    {
+      "id": "da65750e-5902-4353-af41-1b4660511a76",
+      "title": "Investment Property"
+    }
+  ],
+  "location": {
+    "lat": 41.58793,
+    "lng": -75.018
+  },
+  "seo": {
+    "image": {
+      "_type": "image",
+      "asset": {
+        "url": "https://cdn.sanity.io/images/xi1ruvdt/production/0154aacc02a959a53c81dc66b1ded4f1e2170a56-2160x1212.jpg",
+        "_ref": "image-0154aacc02a959a53c81dc66b1ded4f1e2170a56-2160x1212-jpg"
+      }
+    },
+    "title": "Evergreen Lane"
+  },
+  "pageModules": [
+    {
+      "_type": "textBlock",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "On a flat, wooded lot perched over the Delaware River, we designed our client's second home in Narrowsburg, NY. Based on our Medium Bar, the project has been modified to include a half bath at the entry, a pantry and under-stair laundry room."
+            }
+          ],
+          "markDefs": [],
+          "style": "h5"
+        },
+        {
+          "_type": "dataTable",
+          "rows": [
+            {
+              "_type": "row",
+              "label": "Bathrooms",
+              "text": "1.5"
+            },
+            {
+              "_type": "row",
+              "label": "size",
+              "text": "1250 sqft"
+            },
+            {
+              "_type": "row",
+              "label": "Usage",
+              "text": "Second Home"
+            },
+            {
+              "_type": "row",
+              "label": "Lot Size",
+              "text": "6 Acres"
+            },
+            {
+              "_type": "row",
+              "label": "Environment",
+              "text": "Forest"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "caption": "Site Plan",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/12c8c869064e53424ab3ccf4cca16640d0fe65cf-2160x1446.jpg",
+            "_ref": "image-12c8c869064e53424ab3ccf4cca16640d0fe65cf-2160x1446-jpg"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "caption": "Ground Floor Plan",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/2c5eeb94c7b6f082b057aa15cca8f2d589e532c8-2160x1436.jpg",
+            "_ref": "image-2c5eeb94c7b6f082b057aa15cca8f2d589e532c8-2160x1436-jpg"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "caption": "Loft Floor Plan",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/d10ad1d0c90c9e926379a0cfa99e2651ead32bfa-2160x1439.jpg",
+            "_ref": "image-d10ad1d0c90c9e926379a0cfa99e2651ead32bfa-2160x1439-jpg"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "caption": "Axonometric View",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/99ed62f6cfc4f98b4c543e1eaf86b3a12ad59e6e-2160x1440.jpg",
+            "_ref": "image-99ed62f6cfc4f98b4c543e1eaf86b3a12ad59e6e-2160x1440-jpg"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "caption": "Axonometric View",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/f23bfd1ef41c863b54952f4544d32be6d097adb4-2160x1440.jpg",
+            "_ref": "image-f23bfd1ef41c863b54952f4544d32be6d097adb4-2160x1440-jpg"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "caption": "Exploded Axonometric View",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/08a04271aceb6fadce75b944eef131106b6ac8bd-1728x2160.jpg",
+            "_ref": "image-08a04271aceb6fadce75b944eef131106b6ac8bd-1728x2160-jpg"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "imageGrid",
+      "items": [
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/fdcd1152c6912dcc46c17e8da5d1acf82ce14551-4032x3024.jpg",
+              "_ref": "image-fdcd1152c6912dcc46c17e8da5d1acf82ce14551-4032x3024-jpg"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/4aac9a464be78ec93b7851ad4479c22a96577b68-4032x3024.jpg",
+              "_ref": "image-4aac9a464be78ec93b7851ad4479c22a96577b68-4032x3024-jpg"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/c9f7f4a4fd3ccaacc46fc1bab86d016a0a2235c1-4032x3024.jpg",
+              "_ref": "image-c9f7f4a4fd3ccaacc46fc1bab86d016a0a2235c1-4032x3024-jpg"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/b0b6b9d85f818cd979e01f63029bac55f4096d42-4032x3024.jpg",
+              "_ref": "image-b0b6b9d85f818cd979e01f63029bac55f4096d42-4032x3024-jpg"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "_type": "cardsAcross",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Related Projects"
+            }
+          ],
+          "markDefs": [],
+          "style": "h3"
+        }
+      ],
+      "cards": [
+        {
+          "resolved": {
+            "_type": "portfolio",
+            "title": "Desert Willow",
+            "slug": "/portfolio/desert-willow"
+          },
+          "_ref": "Td302IfrfX8l8NAesLuIV3",
+          "_type": "projectCard"
+        },
+        {
+          "resolved": {
+            "_type": "portfolio",
+            "title": "Beaver Brook",
+            "slug": "/portfolio/beaver-brook"
+          },
+          "_ref": "XuTXUZhMCnonpANBvCteiR",
+          "_type": "projectCard"
+        }
+      ],
+      "cta": {
+        "_type": "button",
+        "entry": {
+          "resolved": {
+            "_type": "portfolioIndex",
+            "title": null,
+            "slug": "/portfolio"
+          },
+          "_ref": "portfolioIndex",
+          "_type": "reference",
+          "_weak": true
+        },
+        "scrollLink": false,
+        "target": false,
+        "text": "All Projects",
+        "textLink": false
+      },
+      "number": "two"
+    }
+  ]
+}

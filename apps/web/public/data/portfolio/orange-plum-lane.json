@@ -1,0 +1,350 @@
+{
+  "id": "Td302IfrfX8l8NAesLuuYD",
+  "title": "Orange Plum Lane",
+  "slug": "orange-plum-lane",
+  "readableLocation": "Asheville, NC",
+  "image": "https://cdn.sanity.io/images/xi1ruvdt/production/5c0098b48a313cce5e6bd1d718048cb6816624da-2048x1152.jpg",
+  "mobileImage": "https://cdn.sanity.io/images/xi1ruvdt/production/a2b82acfabbd054d7312374793a3e23e9b772bf8-1080x1920.png",
+  "categories": [
+    {
+      "id": "4de89742-b9ca-4bba-ace3-a8583edb8125",
+      "title": "3 Bed"
+    },
+    {
+      "id": "64762308-71d6-4c3e-8888-bbb6ff59c469",
+      "title": "2.5 Bath"
+    },
+    {
+      "id": "07a4e30f-7e47-4c1c-8c19-f1e0b08c53d3",
+      "title": "Forever Home"
+    },
+    {
+      "id": "bc4c1e10-aee4-42cb-a4cd-1aac04982768",
+      "title": "2,000-3,000 Sqft"
+    },
+    {
+      "id": "f91ae3c3-a007-42f9-8841-ba28af9d85f5",
+      "title": "Big L"
+    }
+  ],
+  "location": {
+    "lat": 35.55429,
+    "lng": -82.5035
+  },
+  "seo": {
+    "description": "In the mountains near Asheville, North Carolina, this primary home is organized to take advantage of the 360 degree views from the top of the parcel.",
+    "image": {
+      "_type": "image",
+      "asset": {
+        "url": "https://cdn.sanity.io/images/xi1ruvdt/production/5c0098b48a313cce5e6bd1d718048cb6816624da-2048x1152.jpg",
+        "_ref": "image-5c0098b48a313cce5e6bd1d718048cb6816624da-2048x1152-jpg"
+      }
+    },
+    "title": "Orange Plum Lane"
+  },
+  "pageModules": [
+    {
+      "_type": "textBlock",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Overview"
+            }
+          ],
+          "markDefs": [],
+          "style": "label"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "In the mountains near Asheville, North Carolina, this primary home is organized to take advantage of the 360 degree views from the top of the parcel. During design, we underwent a thorough modification on a Big-L, creating an angled arrangement ideally suited to capture the sun path and expose each room to the most impressive views."
+            }
+          ],
+          "markDefs": [],
+          "style": "h5"
+        },
+        {
+          "_type": "dataTable",
+          "rows": [
+            {
+              "_type": "row",
+              "label": "Bedrooms",
+              "text": "3"
+            },
+            {
+              "_type": "row",
+              "label": "Bathrooms",
+              "text": "2.5"
+            },
+            {
+              "_type": "row",
+              "label": "Size",
+              "text": "2900 sqft"
+            },
+            {
+              "_type": "row",
+              "label": "Lot Size",
+              "text": "10 Acres"
+            },
+            {
+              "_type": "row",
+              "label": "Environment",
+              "text": "Forest"
+            },
+            {
+              "_type": "row",
+              "label": "Status",
+              "text": "Completed"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "caption": "Site Plan",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/a0d1dec3c16f14f73f5c4432c628518c7b0f66b1-2048x1365.jpg",
+            "_ref": "image-a0d1dec3c16f14f73f5c4432c628518c7b0f66b1-2048x1365-jpg",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "parallax": false
+    },
+    {
+      "_type": "imageSlider",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Floor Plans & Elevations"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        }
+      ],
+      "items": [
+        {
+          "_type": "item",
+          "caption": "Ground Floor Plan",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/b16846924c721e593a17534df48b73e23a71ea30-2048x1365.jpg",
+              "_ref": "image-b16846924c721e593a17534df48b73e23a71ea30-2048x1365-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Basement Floor Plan",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/2b0bc9b3fd6322b3fcb157dc7ff3432bc6448f88-2048x1365.jpg",
+              "_ref": "image-2b0bc9b3fd6322b3fcb157dc7ff3432bc6448f88-2048x1365-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Floor Plan Option 2",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/c03d3aea3dc491039d9a288b9e18afb4e7692269-2048x1365.jpg",
+              "_ref": "image-c03d3aea3dc491039d9a288b9e18afb4e7692269-2048x1365-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Axonometric View 1",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/de63ecce88910438df9d4530ce28e313a6103d37-2048x1365.jpg",
+              "_ref": "image-de63ecce88910438df9d4530ce28e313a6103d37-2048x1365-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Axonometric View 2",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/afb44a4d52175375198577739c4e26e1e27da61c-2048x1365.jpg",
+              "_ref": "image-afb44a4d52175375198577739c4e26e1e27da61c-2048x1365-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Exploded View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/0ba91b12c35c89ec96152157bc30808f5709d76d-2304x1536.png",
+              "_ref": "image-0ba91b12c35c89ec96152157bc30808f5709d76d-2304x1536-png",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Exploded View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/9985913de950be252ac402976bd7c7b2971d6025-2304x1536.png",
+              "_ref": "image-9985913de950be252ac402976bd7c7b2971d6025-2304x1536-png",
+              "_type": "reference"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "caption": "[Orange Plum Lane] Exterior Rendering",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/0282766f875b6caeb14f5622a7606582521487da-2048x1152.jpg",
+            "_ref": "image-0282766f875b6caeb14f5622a7606582521487da-2048x1152-jpg"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "imageGrid",
+      "items": [
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/24871c945820c4a04643865dda1784316fea5811-4032x3024.jpg",
+              "_ref": "image-24871c945820c4a04643865dda1784316fea5811-4032x3024-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/b3b7f5fceeca544b68e219df6189efe20c9f8fad-5712x4284.jpg",
+              "_ref": "image-b3b7f5fceeca544b68e219df6189efe20c9f8fad-5712x4284-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/31dc5bef1b53647264807e6da7c2fc27fa93a126-4032x3024.jpg",
+              "_ref": "image-31dc5bef1b53647264807e6da7c2fc27fa93a126-4032x3024-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/810158c59356f07e6ff90be486f5bdbab1fb902c-4032x3024.jpg",
+              "_ref": "image-810158c59356f07e6ff90be486f5bdbab1fb902c-4032x3024-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/932754fed4c3b6fda519dab2a8b2e9fef9daaab3-3024x4032.jpg",
+              "_ref": "image-932754fed4c3b6fda519dab2a8b2e9fef9daaab3-3024x4032-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/a7513ae6b6792510f0a885f472bc7e6cc72e1ffd-3024x4032.jpg",
+              "_ref": "image-a7513ae6b6792510f0a885f472bc7e6cc72e1ffd-3024x4032-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/c6d6f40f271b64d23bc89df0ddc7acc4dcd6b038-4032x3024.jpg",
+              "_ref": "image-c6d6f40f271b64d23bc89df0ddc7acc4dcd6b038-4032x3024-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/b5c5073dffb56277ed3ac97b0bea73a5581319db-3024x4032.jpg",
+              "_ref": "image-b5c5073dffb56277ed3ac97b0bea73a5581319db-3024x4032-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/480f4e7300230f3fed37e41922091bd1ae20a4a4-3024x4032.jpg",
+              "_ref": "image-480f4e7300230f3fed37e41922091bd1ae20a4a4-3024x4032-jpg",
+              "_type": "reference"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

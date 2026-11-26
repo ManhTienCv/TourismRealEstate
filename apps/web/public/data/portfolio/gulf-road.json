@@ -1,0 +1,1146 @@
+{
+  "id": "Td302IfrfX8l8NAesLuEg9",
+  "title": "Gulf Road",
+  "slug": "gulf-road",
+  "readableLocation": "Roscoe, NY",
+  "image": "https://cdn.sanity.io/images/xi1ruvdt/production/c9055fc6f8ab4cad9fd1f570ee00fc0f0ba09f88-2048x1229.jpg",
+  "mobileImage": "https://cdn.sanity.io/images/xi1ruvdt/production/f6dcfaab64bb93492a3175b1c55204a05527bca9-1080x1920.png",
+  "categories": [
+    {
+      "id": "3ed52592-1a8e-4837-8860-4ce30cf794e9",
+      "title": "ADU"
+    },
+    {
+      "id": "3381386d-05ed-4ea0-98a6-c25c49da4af2",
+      "title": "4 Bed"
+    },
+    {
+      "id": "848a889d-89ce-47eb-9a03-aac336235db3",
+      "title": "4+ Bath"
+    },
+    {
+      "id": "d268b8f2-e5f4-4c6f-83ec-8af1b22f0f04",
+      "title": "1,000-1,500 Sqft"
+    },
+    {
+      "id": "24fae7fa-6717-4943-83b1-f76259b7fd14",
+      "title": "Micro Hospitality"
+    }
+  ],
+  "location": {
+    "lat": 41.86229336816923,
+    "lng": -74.92980393081055
+  },
+  "seo": {
+    "_type": "seo",
+    "noindex": false,
+    "title": "Gulf Road"
+  },
+  "pageModules": [
+    {
+      "_type": "textBlock",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "text": "Strategy"
+            }
+          ],
+          "style": "label"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "text": "TIE designed Gulf Road as a small wellness destination in the Western Catskills, just outside Callicoon, NY. We brought two adjacent lots together into a single hospitality concept and used the site itself to shape the guest experience from the start."
+            }
+          ],
+          "style": "h5"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "text": "We organized the project around private cabins, shared outdoor amenities, and a site plan that gives guests room to settle in, spread out, and still feel part of a larger place. Our goal was to make Gulf Road feel calm, clear, and memorable without overbuilding it."
+            }
+          ],
+          "style": "h5"
+        },
+        {
+          "_type": "button",
+          "scrollLink": false,
+          "target": true,
+          "text": "See it on the map",
+          "textLink": false,
+          "url": "/portfolio?project=Gulf+Road"
+        },
+        {
+          "_type": "dataTable",
+          "rows": [
+            {
+              "_type": "row",
+              "label": "Location",
+              "text": "Callicoon, NY"
+            },
+            {
+              "_type": "row",
+              "label": "Units",
+              "text": "4"
+            },
+            {
+              "_type": "row",
+              "label": "Type",
+              "text": "Microhospitality"
+            },
+            {
+              "_type": "row",
+              "label": "Setting",
+              "text": "Forest"
+            },
+            {
+              "_type": "row",
+              "label": "Status",
+              "text": "In Progress"
+            }
+          ]
+        }
+      ],
+      "isHeadline": false
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/0db6825b0f800653e2efd3e51696899e391e073a-2048x1151.jpg",
+            "_ref": "image-0db6825b0f800653e2efd3e51696899e391e073a-2048x1151-jpg",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "parallax": false
+    },
+    {
+      "_type": "textBlock",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "text": "At Gulf Road, we used the small scale of the property to our advantage. We spaced the cabins through the trees, shaped a quieter arrival sequence, and let the experience unfold gradually from the road inward."
+            }
+          ],
+          "style": "h5"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "text": "We also adapted TIE standards for short-stay hospitality use. Some cabins work well for solo travelers and couples. Others give small families or groups more room to spread out. Across all of them, we focused on making the site feel tucked away, usable, and easy to navigate."
+            }
+          ],
+          "style": "h5"
+        }
+      ],
+      "isHeadline": false
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/9258d32e46e30d302c24eaf20d10cc23b477cdc5-1552x1778.jpg",
+            "_ref": "image-9258d32e46e30d302c24eaf20d10cc23b477cdc5-1552x1778-jpg",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "parallax": false
+    },
+    {
+      "_type": "textBlock",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "text": "Master Plan"
+            }
+          ],
+          "style": "label"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "text": "The site plan is designed to balance privacy with the operational efficiencies that come with clustering units. We placed the cabins to limit direct sightlines between units, while exposing each to views of the ridge line."
+            }
+          ],
+          "style": "h5"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "text": "The arrival sequence feels like a hike-in camping experience. Guests part at the lower next to the self check-in station and honesty market, and walk the paths up to their stay. The amenities are sprinkled across the property, treated as a circuit of wellness experiences."
+            }
+          ],
+          "style": "h5"
+        },
+        {
+          "_type": "dataTable",
+          "rows": [
+            {
+              "_type": "row",
+              "label": "Arrival",
+              "text": "Parking handled once, kept out of the way"
+            },
+            {
+              "_type": "row",
+              "label": "Privacy",
+              "text": "Cabins spaced and oriented to avoid direct views"
+            },
+            {
+              "_type": "row",
+              "label": "Circulation",
+              "text": "Simple paths, short walks"
+            },
+            {
+              "_type": "row",
+              "label": "Shared Moments",
+              "text": "A few outdoor anchors for groups"
+            },
+            {
+              "_type": "row",
+              "label": "Wellness",
+              "text": "Placed to work as a loop"
+            }
+          ]
+        }
+      ],
+      "isHeadline": false
+    },
+    {
+      "_type": "imageGrid",
+      "items": [
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/730a25a8f38ae1f4d897e90f3a96b3179deec091-4000x2249.jpg",
+              "_ref": "image-730a25a8f38ae1f4d897e90f3a96b3179deec091-4000x2249-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/d2065a595d0f8c721bd0a43ea48303ad0d9981ce-4000x2249.jpg",
+              "_ref": "image-d2065a595d0f8c721bd0a43ea48303ad0d9981ce-4000x2249-jpg",
+              "_type": "reference"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/c190aa2d3b308696363443e37fa310d0d9cc84a7-4000x2400.jpg",
+            "_ref": "image-c190aa2d3b308696363443e37fa310d0d9cc84a7-4000x2400-jpg",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "parallax": false
+    },
+    {
+      "_type": "textBlock",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "text": "Unit Design"
+            }
+          ],
+          "style": "label"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "text": "For Gulf Road, we adapted TIE ADU and cabin standards into compact hospitality units that feel complete, durable, and easy to use."
+            }
+          ],
+          "style": "h5"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "text": "We designed the cabins to work hard. We gave them real kitchens, integrated storage, efficient bathroom layouts, and sleeping lofts that add flexibility without forcing the buildings into a larger footprint. We also refined the plans for hospitality turnover by tightening circulation, sharpening thresholds, and selecting materials that can handle repeated use. The result is a small cabin that feels generous because every part of it is doing something useful."
+            }
+          ],
+          "style": "h5"
+        },
+        {
+          "_type": "dataTable",
+          "rows": [
+            {
+              "_type": "row",
+              "label": "Basis",
+              "text": "TIE ADUs, customized for hospitality"
+            },
+            {
+              "_type": "row",
+              "label": "Use cases",
+              "text": "One-night stays through week-long stays"
+            },
+            {
+              "_type": "row",
+              "label": "Guest mix",
+              "text": "Individuals, couples, small families"
+            },
+            {
+              "_type": "row",
+              "label": "Operations",
+              "text": "Durable details + quick resets"
+            }
+          ]
+        }
+      ],
+      "isHeadline": false
+    },
+    {
+      "_type": "imageSlider",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "text": ""
+            }
+          ],
+          "style": "normal"
+        }
+      ],
+      "items": [
+        {
+          "_type": "item",
+          "caption": "Ground Floor Plan",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/98e480a5b5936a09b9bbc8744f3f6ba85fcf0864-5400x3599.jpg",
+              "_ref": "image-98e480a5b5936a09b9bbc8744f3f6ba85fcf0864-5400x3599-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Loft Floor Plan",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/20538a2216a2d9fe75631800be9786a34430dd72-5399x3599.jpg",
+              "_ref": "image-20538a2216a2d9fe75631800be9786a34430dd72-5399x3599-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Elevation Drawing",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/9bfedb53b89c72c950dcae2d524f59cd01c74525-6000x3999.jpg",
+              "_ref": "image-9bfedb53b89c72c950dcae2d524f59cd01c74525-6000x3999-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Elevation Drawing",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/a9b57a4fcee006369fa5b79917dffccd799abe32-5999x4011.jpg",
+              "_ref": "image-a9b57a4fcee006369fa5b79917dffccd799abe32-5999x4011-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Elevation Drawing",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/98224235c1e3a7b5b53775537eebd4d13e7d0652-5999x3999.jpg",
+              "_ref": "image-98224235c1e3a7b5b53775537eebd4d13e7d0652-5999x3999-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Elevation Drawing",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/f581f64141e8bf7036e2e33f92fe24c46665c054-6000x3999.jpg",
+              "_ref": "image-f581f64141e8bf7036e2e33f92fe24c46665c054-6000x3999-jpg",
+              "_type": "reference"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "text": "Compact Footprint, Full Experience"
+            }
+          ],
+          "style": "h5"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "text": "TIE designed the cabins to feel bigger than their square footage. We used covered outdoor space, built-in storage, and carefully framed openings to stretch the experience beyond the interior footprint."
+            }
+          ],
+          "style": "normal"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/a1ae41eed3bc13c7eb70eab4999d713f0a03ecb6-2878x1940.png",
+            "_ref": "image-a1ae41eed3bc13c7eb70eab4999d713f0a03ecb6-2878x1940-png",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "video",
+        "video": {
+          "_type": "file",
+          "asset": {
+            "url": "https://cdn.sanity.io/files/xi1ruvdt/production/2f94a2f4918326b18eeb5d4b77e3d9475a1cb030.mp4",
+            "_ref": "file-2f94a2f4918326b18eeb5d4b77e3d9475a1cb030-mp4",
+            "_type": "reference"
+          }
+        }
+      },
+      "mediaSide": "right",
+      "multimedia": false
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "text": "Lofted Living"
+            }
+          ],
+          "style": "h5"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "text": "We used sleeping lofts to expand how each unit works without adding unnecessary bulk. That move let us keep the cabins compact while still making room for different guest mixes and lengths of stay."
+            }
+          ],
+          "style": "normal"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/a1ae41eed3bc13c7eb70eab4999d713f0a03ecb6-2878x1940.png",
+            "_ref": "image-a1ae41eed3bc13c7eb70eab4999d713f0a03ecb6-2878x1940-png",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "video",
+        "video": {
+          "_type": "file",
+          "asset": {
+            "url": "https://cdn.sanity.io/files/xi1ruvdt/production/800778b2e7e75549470add183664d9cd1fcf988e.mp4",
+            "_ref": "file-800778b2e7e75549470add183664d9cd1fcf988e-mp4",
+            "_type": "reference"
+          }
+        }
+      },
+      "mediaSide": "left",
+      "multimedia": false
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "text": "Built from Standards"
+            }
+          ],
+          "style": "h5"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "text": "We started with repeatable TIE building logic, then tailored it to this site and this use. That approach helped us keep the project efficient while still giving Gulf Road its own identity."
+            }
+          ],
+          "style": "normal"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/a1ae41eed3bc13c7eb70eab4999d713f0a03ecb6-2878x1940.png",
+            "_ref": "image-a1ae41eed3bc13c7eb70eab4999d713f0a03ecb6-2878x1940-png",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "video",
+        "video": {
+          "_type": "file",
+          "asset": {
+            "url": "https://cdn.sanity.io/files/xi1ruvdt/production/b8db5bfe4a6adcd5a13ccb2da9f2554d8638d5e4.mp4",
+            "_ref": "file-b8db5bfe4a6adcd5a13ccb2da9f2554d8638d5e4-mp4",
+            "_type": "reference"
+          }
+        }
+      },
+      "mediaSide": "right",
+      "multimedia": false
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "text": "Cozy Loft"
+            }
+          ],
+          "style": "h5"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "text": "The lofted bedrooms fit a queen size bed to accomodate couples and longer stays. The views from upstairs feel like a tree house, perched among the pines."
+            }
+          ],
+          "style": "normal"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/a1ae41eed3bc13c7eb70eab4999d713f0a03ecb6-2878x1940.png",
+            "_ref": "image-a1ae41eed3bc13c7eb70eab4999d713f0a03ecb6-2878x1940-png",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "video",
+        "video": {
+          "_type": "file",
+          "asset": {
+            "url": "https://cdn.sanity.io/files/xi1ruvdt/production/bb6e88a5d0ba0c549db18c40b8c7046eb6d22ee2.mp4",
+            "_ref": "file-bb6e88a5d0ba0c549db18c40b8c7046eb6d22ee2-mp4",
+            "_type": "reference"
+          }
+        }
+      },
+      "mediaSide": "left",
+      "multimedia": false
+    },
+    {
+      "_type": "imageSlider",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "text": ""
+            }
+          ],
+          "style": "normal"
+        }
+      ],
+      "items": [
+        {
+          "_type": "item",
+          "caption": "Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/9dc34cc41315d9319abc4e86a6086c8a7a2c8cf4-2304x1536.jpg",
+              "_ref": "image-9dc34cc41315d9319abc4e86a6086c8a7a2c8cf4-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/dd56a816556de8042d101861da2c19e9e21fc809-2304x1536.jpg",
+              "_ref": "image-dd56a816556de8042d101861da2c19e9e21fc809-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/abe8d67bb34d2bb1326d316ec8565e1ab26bce75-2304x1536.jpg",
+              "_ref": "image-abe8d67bb34d2bb1326d316ec8565e1ab26bce75-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/c426add269d5b9cab1d6a6d2148a4daf23508af3-2304x1536.jpg",
+              "_ref": "image-c426add269d5b9cab1d6a6d2148a4daf23508af3-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "_type": "accordion",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "text": ""
+            }
+          ],
+          "style": "h3"
+        }
+      ],
+      "mainMedia": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/c190aa2d3b308696363443e37fa310d0d9cc84a7-4000x2400.jpg",
+            "_ref": "image-c190aa2d3b308696363443e37fa310d0d9cc84a7-4000x2400-jpg",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image",
+        "video": {
+          "_type": "file",
+          "asset": {
+            "url": "https://cdn.sanity.io/files/xi1ruvdt/production/d2edc59a05ef390a862308a25f70a04b55bc256b.mp4",
+            "_ref": "file-d2edc59a05ef390a862308a25f70a04b55bc256b-mp4",
+            "_type": "reference"
+          }
+        }
+      },
+      "multiMedia": true,
+      "rows": [
+        {
+          "_type": "row",
+          "blockText": [
+            {
+              "_type": "block",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "The efficient kitchenette includes a half-size refrigerator, sink, and cooktop."
+                }
+              ],
+              "style": "normal"
+            },
+            {
+              "_type": "block",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": ""
+                }
+              ],
+              "style": "label"
+            }
+          ],
+          "headline": "Kitchenette",
+          "rowMedia": {
+            "_type": "media",
+            "image": {
+              "_type": "image",
+              "asset": {
+                "url": "https://cdn.sanity.io/images/xi1ruvdt/production/337d3d31628a7cda361eef49ffac34d0634af955-1152x768.png",
+                "_ref": "image-337d3d31628a7cda361eef49ffac34d0634af955-1152x768-png",
+                "_type": "reference"
+              }
+            },
+            "mediaType": "image"
+          }
+        },
+        {
+          "_type": "row",
+          "blockText": [
+            {
+              "_type": "block",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "The three piece bath is closer to a hotel suite than a glamping experience."
+                }
+              ],
+              "style": "normal"
+            }
+          ],
+          "headline": "Bathroom",
+          "rowMedia": {
+            "_type": "media",
+            "image": {
+              "_type": "image",
+              "asset": {
+                "url": "https://cdn.sanity.io/images/xi1ruvdt/production/b6c63e35677384e91320f62f824f7809d9fc32fc-1152x768.png",
+                "_ref": "image-b6c63e35677384e91320f62f824f7809d9fc32fc-1152x768-png",
+                "_type": "reference"
+              }
+            },
+            "mediaType": "image"
+          }
+        },
+        {
+          "_type": "row",
+          "blockText": [
+            {
+              "_type": "block",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "The queen size bed is surrounded by built-in millwork and storage."
+                }
+              ],
+              "style": "normal"
+            }
+          ],
+          "headline": "Sleeping Area",
+          "rowMedia": {
+            "_type": "media",
+            "image": {
+              "_type": "image",
+              "asset": {
+                "url": "https://cdn.sanity.io/images/xi1ruvdt/production/d717ea47517fea022560cb78e61ac4674108cce4-1152x768.png",
+                "_ref": "image-d717ea47517fea022560cb78e61ac4674108cce4-1152x768-png",
+                "_type": "reference"
+              }
+            },
+            "mediaType": "image"
+          }
+        }
+      ],
+      "wMedia": true
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/3ed4dcc1e2a67c149f40110b87857420b1b3043e-1440x850.png",
+            "_ref": "image-3ed4dcc1e2a67c149f40110b87857420b1b3043e-1440x850-png",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "parallax": false
+    },
+    {
+      "_type": "textBlock",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "text": "Amenities & Guest Experience"
+            }
+          ],
+          "style": "label"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "text": "At Gulf Road, TIE built the guest experience around a balance of privacy and shared use. We gave each cabin enough separation to feel self-contained, then layered in shared outdoor moments that encourage people to step outside, slow down, and engage the property."
+            }
+          ],
+          "style": "h5"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "text": "We designed the site to support different modes of stay. Guests can book a single cabin and have a private retreat. A group can book multiple cabins and use the property more collectively. We wanted Gulf Road to flex between those conditions without ever feeling awkward or overprogrammed."
+            }
+          ],
+          "style": "h5"
+        },
+        {
+          "_type": "dataTable",
+          "rows": [
+            {
+              "_type": "row",
+              "label": "Best for",
+              "text": "Couples, friends, small groups renting multiple cabins"
+            },
+            {
+              "_type": "row",
+              "label": "Experience",
+              "text": "Quiet stays, outdoor time, simple wellness loop"
+            },
+            {
+              "_type": "row",
+              "label": "Shared spaces",
+              "text": "Light-touch outdoor gathering moments"
+            }
+          ]
+        }
+      ],
+      "isHeadline": false
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "text": "Fire Pit"
+            }
+          ],
+          "style": "h5"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "text": "Destination outdoor amenities - like the fire pit - are positioned along the amenity circuit. They are places to visit with intentionality, where taking a walk to them across the landscape is part of the experience."
+            }
+          ],
+          "style": "normal"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/b968eb044a1704d6142a2ce7f286cb7035573d8a-835x835.png",
+            "_ref": "image-b968eb044a1704d6142a2ce7f286cb7035573d8a-835x835-png",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "mediaSide": "right",
+      "multimedia": false
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "text": "Wellness Amenities"
+            }
+          ],
+          "style": "h5"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "text": "TIE kept the wellness program intentionally simple. We focused on a small number of elements that invite guests outside and make the landscape part of the stay."
+            }
+          ],
+          "style": "normal"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "text": "Instead of packing the site with too many features, we curated a tighter set of experiences around fire, water, movement, and rest. That gave Gulf Road a stronger identity and made the amenities feel more memorable in actual use."
+            }
+          ],
+          "style": "normal"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/cafd3351609f9de754cc8b21a198e309d4485076-835x835.png",
+            "_ref": "image-cafd3351609f9de754cc8b21a198e309d4485076-835x835-png",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "mediaSide": "left",
+      "multimedia": false
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "text": "Blending With Nature"
+            }
+          ],
+          "style": "h5"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "text": "We used the wooded setting to shape the placement of the buildings, the spacing between them, and the overall feel of the property. TIE worked to keep the architecture quiet enough that the landscape could stay in the foreground."
+            }
+          ],
+          "style": "normal"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "text": "Rather than fight the site, we let the trees, clearings, and edges guide the plan. That helped us make Gulf Road feel settled into its setting instead of dropped onto it."
+            }
+          ],
+          "style": "normal"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/50e799c15cdfcaecc1a92840e8168d9a8cec86dd-835x835.png",
+            "_ref": "image-50e799c15cdfcaecc1a92840e8168d9a8cec86dd-835x835-png",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "mediaSide": "right",
+      "multimedia": false
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "text": "Private Parking"
+            }
+          ],
+          "style": "h5"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "text": "TIE handled parking simply and intentionally. We kept arrival easy and direct, then let the experience shift quickly from car-based access to a quieter, more pedestrian feel inside the property."
+            }
+          ],
+          "style": "normal"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "text": "By placing parking near the front of the site, we made it easy for guests to arrive, unload, and get oriented without letting cars dominate the experience."
+            }
+          ],
+          "style": "normal"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/627fe4d492877b5a75bd5ae37bebd7a93e873bec-835x835.png",
+            "_ref": "image-627fe4d492877b5a75bd5ae37bebd7a93e873bec-835x835-png",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "mediaSide": "left",
+      "multimedia": false
+    },
+    {
+      "_type": "stats",
+      "label": "Stats",
+      "layout": "inline",
+      "stats": [
+        {
+          "_type": "stat",
+          "headline": "04",
+          "text": "Cabins"
+        },
+        {
+          "_type": "stat",
+          "headline": "02",
+          "text": "Lots developed under residential zoning"
+        }
+      ]
+    },
+    {
+      "_type": "cardsAcross",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "text": "Related Projects"
+            }
+          ],
+          "style": "h3"
+        }
+      ],
+      "cards": [
+        {
+          "resolved": {
+            "_type": "portfolio",
+            "title": "Medo Resorts",
+            "slug": "/portfolio/medo-resorts"
+          },
+          "_ref": "42c04853-9daf-4d09-9375-1aee3eaff77b",
+          "_type": "projectCard"
+        },
+        {
+          "resolved": {
+            "_type": "portfolio",
+            "title": "The Billy",
+            "slug": "/portfolio/the-billy"
+          },
+          "_ref": "2eba2b01-c7ee-40a5-89b1-eb41ebff686f",
+          "_type": "projectCard"
+        }
+      ],
+      "cta": {
+        "_type": "button",
+        "entry": {
+          "resolved": {
+            "_type": "portfolioIndex",
+            "title": null,
+            "slug": "/portfolio"
+          },
+          "_ref": "portfolioIndex",
+          "_type": "reference",
+          "_weak": true
+        },
+        "scrollLink": false,
+        "target": false,
+        "text": "All Projects",
+        "textLink": false
+      },
+      "number": "two"
+    }
+  ]
+}

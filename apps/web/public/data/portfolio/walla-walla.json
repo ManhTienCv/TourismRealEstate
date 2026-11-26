@@ -1,0 +1,1252 @@
+{
+  "id": "XuTXUZhMCnonpANBvCtvZt",
+  "title": "Walla Walla",
+  "slug": "walla-walla",
+  "readableLocation": "Walla Walla, WA",
+  "image": "https://cdn.sanity.io/images/xi1ruvdt/production/229bbd46ce998a03c741b1d1f4900e3a5fe551e9-2048x1152.jpg",
+  "mobileImage": "https://cdn.sanity.io/images/xi1ruvdt/production/c0231e9c270885f534bd3e46a6cd1a0e376ba157-1080x1920.png",
+  "categories": [
+    {
+      "id": "abd6fe98-e64e-4d4c-a89c-8da4db454842",
+      "title": "Dogtrot"
+    },
+    {
+      "id": "2b2cce19-5cd4-4df1-9043-e0009ceb838b",
+      "title": "Village"
+    },
+    {
+      "id": "1833241e-2f57-4778-be6c-16548ed1bb34",
+      "title": "5 Bed"
+    },
+    {
+      "id": "848a889d-89ce-47eb-9a03-aac336235db3",
+      "title": "4+ Bath"
+    },
+    {
+      "id": "5da61c56-3f1c-434d-89a1-8356bd8f90ba",
+      "title": "3,000+ Sqft"
+    },
+    {
+      "id": "24fae7fa-6717-4943-83b1-f76259b7fd14",
+      "title": "Micro Hospitality"
+    }
+  ],
+  "location": {
+    "lat": 46.0645809,
+    "lng": -118.3430209
+  },
+  "seo": {
+    "description": "A multi-unit compound designed on a small, non-conforming lot.",
+    "image": {
+      "_type": "image",
+      "asset": {
+        "url": "https://cdn.sanity.io/images/xi1ruvdt/production/229bbd46ce998a03c741b1d1f4900e3a5fe551e9-2048x1152.jpg",
+        "_ref": "image-229bbd46ce998a03c741b1d1f4900e3a5fe551e9-2048x1152-jpg"
+      }
+    },
+    "title": "Walla Walla"
+  },
+  "pageModules": [
+    {
+      "_type": "textBlock",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Strategy"
+            }
+          ],
+          "markDefs": [],
+          "style": "label"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Walla Walla is a small project on a small town lot, which is exactly what made it interesting. The site is a non-conforming parcel surrounded by neighbors. Instead of spreading out, we pulled everything inward."
+            }
+          ],
+          "markDefs": [],
+          "style": "h5"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "The result is a courtyard compound. Buildings define the edges. The middle stays open. From inside the courtyard, the outside world drops away, and the property feels calm, private, and complete."
+            }
+          ],
+          "markDefs": [],
+          "style": "h5"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "We combined our TIE Village and Dogtrot Standards into a flexible, unique micro-hospitality property."
+            }
+          ],
+          "markDefs": [],
+          "style": "h5"
+        },
+        {
+          "_type": "dataTable",
+          "rows": [
+            {
+              "_type": "row",
+              "label": "Size",
+              "text": "1800 sqft"
+            },
+            {
+              "_type": "row",
+              "label": "Lot Size",
+              "text": "1 Acre"
+            },
+            {
+              "_type": "row",
+              "label": "Environment",
+              "text": "Village Lot"
+            },
+            {
+              "_type": "row",
+              "label": "Status",
+              "text": "In-Progress"
+            }
+          ]
+        },
+        {
+          "_type": "button",
+          "scrollLink": false,
+          "target": true,
+          "text": "See It on the Map",
+          "textLink": false,
+          "url": "/portfolio?housing-solution=Micro+Hospitality&project=Walla+Walla"
+        }
+      ]
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/aa9b688f76483c31cc1e2d9aacf84461a079623b-15000x10005.jpg",
+            "_ref": "image-aa9b688f76483c31cc1e2d9aacf84461a079623b-15000x10005-jpg",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "parallax": true
+    },
+    {
+      "_type": "textBlock",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Master Plan"
+            }
+          ],
+          "markDefs": [],
+          "style": "label"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "The master plan is organized around one idea: make a great outdoor room. The buildings are placed to create a defined courtyard with enough sun, enough privacy, and enough structure that it feels like an extension of the interiors."
+            }
+          ],
+          "markDefs": [],
+          "style": "h5"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "A pool sits in the center of the courtyard and sets the tone. It gives the property an obvious “main space,” and it makes the whole development feel like it has a purpose beyond sleeping. Around it, the patios and paths are straightforward. You can walk out your door and be part of the courtyard, or you can keep to your own corner."
+            }
+          ],
+          "markDefs": [],
+          "style": "h5"
+        }
+      ]
+    },
+    {
+      "_type": "imageSlider",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": ""
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        }
+      ],
+      "items": [
+        {
+          "_type": "item",
+          "caption": "Floor Plan ",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/b2ed020793eb43a2b7ee5778aa12ee63387e8efb-8192x5468.jpg",
+              "_ref": "image-b2ed020793eb43a2b7ee5778aa12ee63387e8efb-8192x5468-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/a1ea17b8faf2a90ab9c8e5f4c221e9430a77b370-8192x5477.jpg",
+              "_ref": "image-a1ea17b8faf2a90ab9c8e5f4c221e9430a77b370-8192x5477-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/9ebf6b201d5bdb2aed5dec6dea630177a3a30094-8192x5477.jpg",
+              "_ref": "image-9ebf6b201d5bdb2aed5dec6dea630177a3a30094-8192x5477-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Exploded Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/6e50e2fed637aa5f976190879e5894976f9187ed-2304x1536.jpg",
+              "_ref": "image-6e50e2fed637aa5f976190879e5894976f9187ed-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Courtyard Living"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "\nThis project is really about the middle. The courtyard is where mornings start and evenings end. It’s where people gather, and it’s where the property feels the most like a retreat."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "caption": "Courtyard Living",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/a1ae41eed3bc13c7eb70eab4999d713f0a03ecb6-2878x1940.png",
+            "_ref": "image-a1ae41eed3bc13c7eb70eab4999d713f0a03ecb6-2878x1940-png",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "video",
+        "video": {
+          "_type": "file",
+          "asset": {
+            "url": "https://cdn.sanity.io/files/xi1ruvdt/production/528e03e568c995e94ab3b63b70df992c5c02858a.mp4",
+            "_ref": "file-528e03e568c995e94ab3b63b70df992c5c02858a-mp4",
+            "_type": "reference"
+          }
+        }
+      },
+      "mediaSide": "left",
+      "multimedia": false
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "A Clear Edge Makes Privacy Easier"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "On a village lot, privacy doesn’t come from distance. It comes from placement. These buildings do a lot of quiet work by turning attention inward and controlling views in and out of the site."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/a1ae41eed3bc13c7eb70eab4999d713f0a03ecb6-2878x1940.png",
+            "_ref": "image-a1ae41eed3bc13c7eb70eab4999d713f0a03ecb6-2878x1940-png",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "video",
+        "video": {
+          "_type": "file",
+          "asset": {
+            "url": "https://cdn.sanity.io/files/xi1ruvdt/production/e3a9dad07788407346207c1c2d4c0a22832746b1.mp4",
+            "_ref": "file-e3a9dad07788407346207c1c2d4c0a22832746b1-mp4",
+            "_type": "reference"
+          }
+        }
+      },
+      "mediaSide": "right",
+      "multimedia": false
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/0311ea16646cc53d2f6276f4210b6e5f76933684-1920x1080.png",
+            "_ref": "image-0311ea16646cc53d2f6276f4210b6e5f76933684-1920x1080-png",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "parallax": true
+    },
+    {
+      "_type": "textBlock",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Unit Design "
+            }
+          ],
+          "markDefs": [],
+          "style": "label"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "The unit strategy is brings together two TIE Standards into a cohesive whole. Because the buildings share a common formal and material language, the site reads as one place. And, because the courtyard delivers much of the experience, the interior spaces can remain calm and simple."
+            }
+          ],
+          "markDefs": [],
+          "style": "h5"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Because the buildings share a common language, the site reads as one place. And because the courtyard is doing so much of the experience work, the interiors can stay calm and efficient without feeling spare."
+            }
+          ],
+          "markDefs": [],
+          "style": "h5"
+        }
+      ]
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Dogtrot"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "The Dogtrot is the social piece. It creates covered in-between space that people actually use: shade in summer, shelter in rain, a spot to sit and talk without feeling like you’re hanging out in a driveway. It also helps the courtyard feel finished, like the outdoor room has real walls."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/5f68bdd5329f497b21b195fc24225f6bc3a6535a-1057x761.jpg",
+            "_ref": "image-5f68bdd5329f497b21b195fc24225f6bc3a6535a-1057x761-jpg",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image",
+        "video": {
+          "_type": "file",
+          "asset": {
+            "url": "https://cdn.sanity.io/files/xi1ruvdt/production/c3123ff6eb434b47afadc305b6ce2e0bb44ef324.mp4",
+            "_ref": "file-c3123ff6eb434b47afadc305b6ce2e0bb44ef324-mp4",
+            "_type": "reference"
+          }
+        }
+      },
+      "mediaSide": "right",
+      "multimedia": false
+    },
+    {
+      "_type": "imageSlider",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": ""
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        }
+      ],
+      "items": [
+        {
+          "_type": "item",
+          "caption": "Ground Floor Plan ",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/2533e4f1795e825cf76bd4c9fe1169063965d64e-2304x1536.jpg",
+              "_ref": "image-2533e4f1795e825cf76bd4c9fe1169063965d64e-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/934d57dc1227d136a3eb671cf6a3b0e122d2bc24-2304x1536.jpg",
+              "_ref": "image-934d57dc1227d136a3eb671cf6a3b0e122d2bc24-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/4602f14dc3e59fbab262dd423b16b13419c12dd5-2304x1536.jpg",
+              "_ref": "image-4602f14dc3e59fbab262dd423b16b13419c12dd5-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/6ef5fb68c2213d4e66046d38eddc9b15f2b25dbc-2304x1536.jpg",
+              "_ref": "image-6ef5fb68c2213d4e66046d38eddc9b15f2b25dbc-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/16819e93ea301456576d795d967676081bb834ae-2304x1536.jpg",
+              "_ref": "image-16819e93ea301456576d795d967676081bb834ae-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Exploded Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/e131963390b249f096ad78c21b3609ea65b34dd5-2304x1536.jpg",
+              "_ref": "image-e131963390b249f096ad78c21b3609ea65b34dd5-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Exploded Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/d7749cd0a900c6a4cb38be6a6479dabb0870662c-2304x1536.jpg",
+              "_ref": "image-d7749cd0a900c6a4cb38be6a6479dabb0870662c-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Exploded Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/7516fb813fc3349fc9f7953518f8ce069bea972c-2304x1536.jpg",
+              "_ref": "image-7516fb813fc3349fc9f7953518f8ce069bea972c-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Elevation Drawing",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/49bc6687e0d86652461a98de7540fd386adffab2-2304x1536.png",
+              "_ref": "image-49bc6687e0d86652461a98de7540fd386adffab2-2304x1536-png",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Elevation Drawing",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/5aa487057a3b55322e79cf581bb8d3f0c9e2df5c-2304x1536.jpg",
+              "_ref": "image-5aa487057a3b55322e79cf581bb8d3f0c9e2df5c-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Elevation Drawing",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/c01b9c8d367b9a6b826cbfea7a4e0824e948fec2-2304x1536.jpg",
+              "_ref": "image-c01b9c8d367b9a6b826cbfea7a4e0824e948fec2-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Elevation Drawing",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/8098ecf0c4445ce61ac9a38067ca07d812544ef5-2304x1536.jpg",
+              "_ref": "image-8098ecf0c4445ce61ac9a38067ca07d812544ef5-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Village"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "The Village feels more like a home, with three bedrooms, two bathrooms and a large great room. Each space within the Village offers a different relationship with the courtyard.\n"
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/fe7d8fbe3d0fdfacd285a772f3069e280b1e5a13-1076x905.jpg",
+            "_ref": "image-fe7d8fbe3d0fdfacd285a772f3069e280b1e5a13-1076x905-jpg",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image",
+        "video": {
+          "_type": "file",
+          "asset": {
+            "url": "https://cdn.sanity.io/files/xi1ruvdt/production/48f4a595f0c5087390d7f7581ebe3f4d3161dee9.mp4",
+            "_ref": "file-48f4a595f0c5087390d7f7581ebe3f4d3161dee9-mp4",
+            "_type": "reference"
+          }
+        }
+      },
+      "mediaSide": "left",
+      "multimedia": false
+    },
+    {
+      "_type": "imageSlider",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": ""
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        }
+      ],
+      "items": [
+        {
+          "_type": "item",
+          "caption": "Ground Floor Plan ",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/b2ea586ff6276203052a8728351f86b933c6e3f2-2304x1536.jpg",
+              "_ref": "image-b2ea586ff6276203052a8728351f86b933c6e3f2-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/d5a2fad70429b5047ee4164529d8436f02eca711-2304x1536.jpg",
+              "_ref": "image-d5a2fad70429b5047ee4164529d8436f02eca711-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/7aebbc31cc0d9f3697a9d256df5164ba80181367-2304x1536.jpg",
+              "_ref": "image-7aebbc31cc0d9f3697a9d256df5164ba80181367-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/56c016454696c8a3beae78b8df93e5eb9d5b704c-2304x1536.jpg",
+              "_ref": "image-56c016454696c8a3beae78b8df93e5eb9d5b704c-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/fab254d08b505eb425eb09c220a84343fd4aa01b-2304x1536.jpg",
+              "_ref": "image-fab254d08b505eb425eb09c220a84343fd4aa01b-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Exploded Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/67f147cf5b296ffcb535abe1dc993a3867cb3b6c-2304x1536.jpg",
+              "_ref": "image-67f147cf5b296ffcb535abe1dc993a3867cb3b6c-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Exploded Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/22b484179f474a4900eb3022254cbffebbc0dc42-2304x1536.jpg",
+              "_ref": "image-22b484179f474a4900eb3022254cbffebbc0dc42-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Exploded Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/e2d4b2dfa2895f2df452618465e06a3e70e0d89e-2304x1536.jpg",
+              "_ref": "image-e2d4b2dfa2895f2df452618465e06a3e70e0d89e-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Exploded Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/32a0dc004d00ae4e85951c64f4791906bff2f550-2304x1536.jpg",
+              "_ref": "image-32a0dc004d00ae4e85951c64f4791906bff2f550-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Elevation Drawing",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/bb5396d61b14344defd0cb763cefb5b5b8bb6328-2304x1536.jpg",
+              "_ref": "image-bb5396d61b14344defd0cb763cefb5b5b8bb6328-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Elevation Drawing",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/8f2154927dd05691aaadeee71a1323730e64aaac-2304x1536.jpg",
+              "_ref": "image-8f2154927dd05691aaadeee71a1323730e64aaac-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Elevation Drawing",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/0e7ec86a0718b6b5c947d5cf2de297a547bf14ae-2304x1536.png",
+              "_ref": "image-0e7ec86a0718b6b5c947d5cf2de297a547bf14ae-2304x1536-png",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Elevation Drawing",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/97fe9bab51516fe4b946465c1ed35cfee177cdaa-2304x1536.jpg",
+              "_ref": "image-97fe9bab51516fe4b946465c1ed35cfee177cdaa-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/10b4ffab9cb3720ff10763e91d785a30e5eef973-3000x1688.jpg",
+            "_ref": "image-10b4ffab9cb3720ff10763e91d785a30e5eef973-3000x1688-jpg",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "parallax": true
+    },
+    {
+      "_type": "textBlock",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Interiors & Finishes"
+            }
+          ],
+          "markDefs": [],
+          "style": "label"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "The interiors are warm and straightforward. Natural wood tones, a restrained palette, and details that feel solid without being fussy. The goal is comfort you notice right away: good light, good sightlines, and rooms that feel calm after a day out in wine country."
+            }
+          ],
+          "markDefs": [],
+          "style": "h5"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Everything is chosen with real use in mind. These spaces need to reset quickly between guests, but still feel like a place someone would want to return to."
+            }
+          ],
+          "markDefs": [],
+          "style": "h5"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": ""
+            }
+          ],
+          "markDefs": [],
+          "style": "label"
+        }
+      ],
+      "isHeadline": false
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "A quiet material kit that feels relaxed, durable, and easy to live with."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/a1ae41eed3bc13c7eb70eab4999d713f0a03ecb6-2878x1940.png",
+            "_ref": "image-a1ae41eed3bc13c7eb70eab4999d713f0a03ecb6-2878x1940-png",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "video",
+        "video": {
+          "_type": "file",
+          "asset": {
+            "url": "https://cdn.sanity.io/files/xi1ruvdt/production/7dc50ba063ee45ebcf56661ec5a9dabe6d9340c2.mp4",
+            "_ref": "file-7dc50ba063ee45ebcf56661ec5a9dabe6d9340c2-mp4",
+            "_type": "reference"
+          }
+        }
+      },
+      "mediaSide": "right",
+      "multimedia": false
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Warm woods + soft neutrals"
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/a1ae41eed3bc13c7eb70eab4999d713f0a03ecb6-2878x1940.png",
+            "_ref": "image-a1ae41eed3bc13c7eb70eab4999d713f0a03ecb6-2878x1940-png",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "video",
+        "video": {
+          "_type": "file",
+          "asset": {
+            "url": "https://cdn.sanity.io/files/xi1ruvdt/production/acec104632feb5e424e52ee1b866f1de7192f673.mp4",
+            "_ref": "file-acec104632feb5e424e52ee1b866f1de7192f673-mp4",
+            "_type": "reference"
+          }
+        }
+      },
+      "mediaSide": "left",
+      "multimedia": false
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/ddfccb4fcd81398884c0c7626caae1c116901a3c-1920x1080.png",
+            "_ref": "image-ddfccb4fcd81398884c0c7626caae1c116901a3c-1920x1080-png",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "parallax": true
+    },
+    {
+      "_type": "textBlock",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Amenities & Guest Experience"
+            }
+          ],
+          "markDefs": [],
+          "style": "label"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "This is a courtyard stay. The pool anchors the day, and the outdoor room makes the property feel social without forcing it. Guests can be together around the water, or peel off to quieter edges of the courtyard when they want downtime."
+            }
+          ],
+          "markDefs": [],
+          "style": "h5"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Because the lot is compact, the outdoor space has to be clear and well-shaped. That’s what makes the whole project feel bigger than it is."
+            }
+          ],
+          "markDefs": [],
+          "style": "h5"
+        }
+      ],
+      "isHeadline": false
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Morning light hits the courtyard first. It sets the rhythm of the place."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/c5fa83478fbfb8cd76374e439c46ffae638cd42d-1920x1080.png",
+            "_ref": "image-c5fa83478fbfb8cd76374e439c46ffae638cd42d-1920x1080-png",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "mediaSide": "right",
+      "multimedia": false
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "The courtyard is private enough to feel secluded, even with neighbors nearby."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/09642f336fdb60db8caba9128ee814addc32fb19-835x835.png",
+            "_ref": "image-09642f336fdb60db8caba9128ee814addc32fb19-835x835-png",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "mediaSide": "left",
+      "multimedia": false
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Additional outdoor rooms are defined by the hardscape materials and the planting plan."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/664df7d345781e2575c04b1ed11771043630f3b1-835x835.png",
+            "_ref": "image-664df7d345781e2575c04b1ed11771043630f3b1-835x835-png",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "mediaSide": "right",
+      "multimedia": false
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Simple planting and clear paving keep the middle feeling clean and intentional."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/7c69508e8972f747f247797af2e28aad87711e92-835x835.png",
+            "_ref": "image-7c69508e8972f747f247797af2e28aad87711e92-835x835-png",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "mediaSide": "left",
+      "multimedia": false
+    },
+    {
+      "_type": "stats",
+      "label": "Specs",
+      "layout": "inline",
+      "stats": [
+        {
+          "_type": "stat",
+          "headline": "0",
+          "text": "Variances required to entitle the project"
+        },
+        {
+          "_type": "stat",
+          "headline": "06",
+          "text": "Gable roof structures across the compound"
+        }
+      ]
+    },
+    {
+      "_type": "cardsAcross",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Related Projects"
+            }
+          ],
+          "markDefs": [],
+          "style": "h3"
+        }
+      ],
+      "cards": [
+        {
+          "resolved": {
+            "_type": "portfolio",
+            "title": "Gulf Road",
+            "slug": "/portfolio/gulf-road"
+          },
+          "_ref": "Td302IfrfX8l8NAesLuEg9",
+          "_type": "projectCard"
+        },
+        {
+          "resolved": {
+            "_type": "portfolio",
+            "title": "Medo Resorts",
+            "slug": "/portfolio/medo-resorts"
+          },
+          "_ref": "42c04853-9daf-4d09-9375-1aee3eaff77b",
+          "_type": "projectCard"
+        }
+      ],
+      "cta": {
+        "_type": "button",
+        "scrollLink": false,
+        "target": false,
+        "textLink": false
+      },
+      "number": "two"
+    }
+  ]
+}

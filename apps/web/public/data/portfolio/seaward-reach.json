@@ -1,0 +1,938 @@
+{
+  "id": "6cb6c714-3504-4892-a8c0-90b5b787e5eb",
+  "title": "Seaward Reach",
+  "slug": "seaward-reach",
+  "readableLocation": "Sea Ranch, CA",
+  "image": "https://cdn.sanity.io/images/xi1ruvdt/production/71207b6795e2d806439ea3a2f756b4749e6c12eb-1440x850.png",
+  "mobileImage": "https://cdn.sanity.io/images/xi1ruvdt/production/485112890fbe83cd9795b9860faf121c5bcd22e3-1080x1920.png",
+  "categories": [
+    {
+      "id": "902012a3-1db6-4a55-b153-366229e92025",
+      "title": "Medium Bar"
+    },
+    {
+      "id": "4de89742-b9ca-4bba-ace3-a8583edb8125",
+      "title": "3 Bed"
+    },
+    {
+      "id": "aaf5ba09-27aa-4205-8df9-4228441d176b",
+      "title": "2 Bath"
+    },
+    {
+      "id": "d268b8f2-e5f4-4c6f-83ec-8af1b22f0f04",
+      "title": "1,000-1,500 Sqft"
+    },
+    {
+      "id": "91e6a2be-56da-4d78-b1a3-8dfc42db4ec3",
+      "title": "Second Home"
+    }
+  ],
+  "location": {
+    "lat": 38.700409,
+    "lng": -123.432603
+  },
+  "seo": {
+    "_type": "seo",
+    "noindex": false,
+    "title": "Seaward Reach"
+  },
+  "pageModules": [
+    {
+      "_type": "textBlock",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Overview"
+            }
+          ],
+          "markDefs": [],
+          "style": "label"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Located within The Sea Ranch in Sonoma County, Seaward Reach was conceived as a compact, efficient home that fits naturally into the redwood forest while opening to views of the Pacific Ocean."
+            }
+          ],
+          "markDefs": [],
+          "style": "h5"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "The project began with a challenge: create a place that honors Sea Ranch’s design heritage and passes its famously rigorous review process, while also testing new ways to reduce the cost of building in a complex coastal environment."
+            }
+          ],
+          "markDefs": [],
+          "style": "h5"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Our team worked from the land outward, shaping the form and siting to lightly touch the slope, preserve trees, and frame long views across the property to the sea."
+            }
+          ],
+          "markDefs": [],
+          "style": "h5"
+        },
+        {
+          "_type": "dataTable",
+          "rows": [
+            {
+              "_type": "row",
+              "label": "Bedrooms",
+              "text": "2"
+            },
+            {
+              "_type": "row",
+              "label": "Bathrooms",
+              "text": "2"
+            },
+            {
+              "_type": "row",
+              "label": "Size",
+              "text": "1100 Sqft"
+            },
+            {
+              "_type": "row",
+              "label": "Usage",
+              "text": "Hybrid Home"
+            },
+            {
+              "_type": "row",
+              "label": "Lot Size",
+              "text": "1.5 Acres"
+            },
+            {
+              "_type": "row",
+              "label": "Land Type",
+              "text": "Forest"
+            }
+          ]
+        }
+      ],
+      "isHeadline": false
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "caption": "Site Plan",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/fd03ba7e44e4fb4921c533b34c0e20f61efef0ce-3697x3405.jpg",
+            "_ref": "image-fd03ba7e44e4fb4921c533b34c0e20f61efef0ce-3697x3405-jpg",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "parallax": false
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "A Mini Compound"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "The home occupies a small clearing within dense redwoods, positioned for privacy and filtered light. The orientation balances forest immersion with ocean visibility, allowing the house to open westward while maintaining a sense of protection from the wind."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "mediaType": "video",
+        "video": {
+          "_type": "file",
+          "asset": {
+            "url": "https://cdn.sanity.io/files/xi1ruvdt/production/5e5badc3e25c6cdd7a6ec96a33569ba05fa1e4aa.mp4",
+            "_ref": "file-5e5badc3e25c6cdd7a6ec96a33569ba05fa1e4aa-mp4",
+            "_type": "reference"
+          }
+        }
+      },
+      "mediaSide": "left",
+      "multimedia": false
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Simple Forms"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Seaward Reach uses the Medium Bar Standard as its starting point, adapted for the steep coastal site and Sea Ranch’s design guidelines. The form is simple and geometric, wrapped in vertical cedar siding that will gray naturally."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "mediaType": "video",
+        "video": {
+          "_type": "file",
+          "asset": {
+            "url": "https://cdn.sanity.io/files/xi1ruvdt/production/eaef64a8b5e2e5c4525557b48b4ee2c0750c2f4d.mp4",
+            "_ref": "file-eaef64a8b5e2e5c4525557b48b4ee2c0750c2f4d-mp4",
+            "_type": "reference"
+          }
+        }
+      },
+      "mediaSide": "right",
+      "multimedia": false
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Indoor Outdoor Rhythm"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "A series of large picture windows align with view corridors, creating a rhythm of framed moments rather than continuous glass. The result is a home that feels quietly modern yet deeply contextual—an evolution of the Sea Ranch ethos rather than a departure from it."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "mediaType": "video",
+        "video": {
+          "_type": "file",
+          "asset": {
+            "url": "https://cdn.sanity.io/files/xi1ruvdt/production/562ea8c315413a989bb107213283429a3301ebfb.mp4",
+            "_ref": "file-562ea8c315413a989bb107213283429a3301ebfb-mp4",
+            "_type": "reference"
+          }
+        }
+      },
+      "mediaSide": "left",
+      "multimedia": false
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Up Among the Trees"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "The bedrooms sit at the edge of the site where the land begins to fall away, creating the feeling of being lifted into the trees. From inside, the ground drops out of view and the windows open to branches and sky. This subtle relationship to the slope gives each room a sense of calm elevation—private, quiet, and surrounded by the forest canopy."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "mediaType": "video",
+        "video": {
+          "_type": "file",
+          "asset": {
+            "url": "https://cdn.sanity.io/files/xi1ruvdt/production/f91fd338483244fdc591fb48bcc9c95653d3feb5.mp4",
+            "_ref": "file-f91fd338483244fdc591fb48bcc9c95653d3feb5-mp4",
+            "_type": "reference"
+          }
+        }
+      },
+      "mediaSide": "right",
+      "multimedia": false
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Warm Woods"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Throughout the interior, a thoughtful use of millwork and natural wood creates a unified and inviting palette. Each space is connected by tone and texture, with warm finishes that balance the cool light filtering through the redwoods. Built-ins, cabinetry, and trim are designed as part of the architecture rather than added onto it, giving the home a cohesive feel where craft and material quietly define the atmosphere."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "mediaType": "video",
+        "video": {
+          "_type": "file",
+          "asset": {
+            "url": "https://cdn.sanity.io/files/xi1ruvdt/production/2a95c34b84a0f003035748ccc43258cee54fd275.mp4",
+            "_ref": "file-2a95c34b84a0f003035748ccc43258cee54fd275-mp4",
+            "_type": "reference"
+          }
+        }
+      },
+      "mediaSide": "left",
+      "multimedia": false
+    },
+    {
+      "_type": "accordion",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "text": "Key Features"
+            }
+          ],
+          "style": "h3"
+        }
+      ],
+      "mainMedia": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/1b87f371feeaa466e69e1823d00ff0342c6f2cbc-1024x1024.png",
+            "_ref": "image-1b87f371feeaa466e69e1823d00ff0342c6f2cbc-1024x1024-png",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "multiMedia": false,
+      "rows": [
+        {
+          "_type": "row",
+          "blockText": [
+            {
+              "_type": "block",
+              "children": [
+                {
+                  "_type": "span",
+                  "marks": [],
+                  "text": "The home will be built using a panelized construction system, allowing much of the framing and envelope work to be completed off-site in a controlled environment. This approach will precision, reduced waste, and shorten the on-site build time."
+                }
+              ],
+              "markDefs": [],
+              "style": "normal"
+            },
+            {
+              "_type": "block",
+              "children": [
+                {
+                  "_type": "span",
+                  "marks": [],
+                  "text": ""
+                }
+              ],
+              "markDefs": [],
+              "style": "label"
+            }
+          ],
+          "headline": "Pre-Fab Panels",
+          "rowMedia": {
+            "_type": "media",
+            "mediaType": "image"
+          }
+        },
+        {
+          "_type": "row",
+          "blockText": [
+            {
+              "_type": "block",
+              "children": [
+                {
+                  "_type": "span",
+                  "marks": [],
+                  "text": "The interior aesthetic nods to Sea Ranch’s bohemian origins, where simplicity, natural materials, and creative restraint defined the community’s early homes. Exposed wood, handmade textures, and a lived-in warmth replace ornament with honesty. The spaces feel both refined and relaxed—a modern interpretation of the free-spirited design culture that first shaped this stretch of the Sonoma coast."
+                }
+              ],
+              "markDefs": [],
+              "style": "normal"
+            }
+          ],
+          "headline": "Bohemian Roots",
+          "rowMedia": {
+            "_type": "media",
+            "mediaType": "image"
+          }
+        },
+        {
+          "_type": "row",
+          "blockText": [
+            {
+              "_type": "block",
+              "children": [
+                {
+                  "_type": "span",
+                  "marks": [],
+                  "text": "The property is organized as a small compound, with the house, deck, and shed all enclosed by a simple fence that defines the edge of the clearing. Each element is clad in the same vertical cedar siding, creating a sense of visual continuity and quiet order within the landscape. The consistent material palette ties the structures together, making the ensemble feel intentional and cohesive—like a single composition nestled within the redwoods."
+                }
+              ],
+              "markDefs": [],
+              "style": "normal"
+            }
+          ],
+          "headline": "A Small Forest Compound",
+          "rowMedia": {
+            "_type": "media",
+            "mediaType": "image"
+          }
+        }
+      ],
+      "wMedia": true
+    },
+    {
+      "_type": "imageSlider",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "text": "Floor Plans & Drawings"
+            }
+          ],
+          "style": "h4"
+        }
+      ],
+      "items": [
+        {
+          "_type": "item",
+          "caption": "Ground Floor Plan",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/7e0065650ced142e1176b6e360f9d5efc60977d1-2304x1536.jpg",
+              "_ref": "image-7e0065650ced142e1176b6e360f9d5efc60977d1-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Loft Floor Plan",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/eccd9878f8c8bc5917ce691463b0ac200be5db6f-2304x1536.jpg",
+              "_ref": "image-eccd9878f8c8bc5917ce691463b0ac200be5db6f-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/6d0e43b4cbd8fe1e0eb8c73b91bbcda841d541ea-2304x1536.jpg",
+              "_ref": "image-6d0e43b4cbd8fe1e0eb8c73b91bbcda841d541ea-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/f7203227c561541f051186efd48f11080d041f93-2304x1536.jpg",
+              "_ref": "image-f7203227c561541f051186efd48f11080d041f93-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/cf54f15a74216499050afaf0693357ce33b6a548-2304x1536.jpg",
+              "_ref": "image-cf54f15a74216499050afaf0693357ce33b6a548-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/f5981ee00365f0e3f9cea285acd28a49e5cdd4b0-2304x1536.jpg",
+              "_ref": "image-f5981ee00365f0e3f9cea285acd28a49e5cdd4b0-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Exploded Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/e92f899a75be7e6106f7fa9ada46db0d72db12ab-2304x1536.jpg",
+              "_ref": "image-e92f899a75be7e6106f7fa9ada46db0d72db12ab-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Exploded Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/04ce48f0d2040aa725774a7ee4a5cd1ef1e986c3-2304x1536.jpg",
+              "_ref": "image-04ce48f0d2040aa725774a7ee4a5cd1ef1e986c3-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Exploded Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/ab68a8fe617eff2e0a5e4e47ae92cfddd8653330-2304x1536.jpg",
+              "_ref": "image-ab68a8fe617eff2e0a5e4e47ae92cfddd8653330-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Exploded Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/5c9d62036f1a1ee1887f0daafd76ad9d142b5b1e-2304x1536.jpg",
+              "_ref": "image-5c9d62036f1a1ee1887f0daafd76ad9d142b5b1e-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Elevation Drawing",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/a3f4b203d6e26ff356f12100b32de13704c93c3c-2304x1536.jpg",
+              "_ref": "image-a3f4b203d6e26ff356f12100b32de13704c93c3c-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Elevation Drawing",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/5ff680db757b1a517b247678181c1034cf64df86-2304x1536.jpg",
+              "_ref": "image-5ff680db757b1a517b247678181c1034cf64df86-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Elevation Drawing",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/b0f8fa2f4beea5534077ad8af2d81a6223fa2e54-2304x1536.jpg",
+              "_ref": "image-b0f8fa2f4beea5534077ad8af2d81a6223fa2e54-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Elevation Drawing",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/d04d96fe92bb7aa41030d1a1d09c9b207768a7f1-2304x1536.jpg",
+              "_ref": "image-d04d96fe92bb7aa41030d1a1d09c9b207768a7f1-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Interiors"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "The interiors are light and airy, filled with natural daylight that filters through the surrounding trees. Soft tones and simple finishes keep the spaces open and calm, while the exposed wood structure and tactile materials preserve the cabin character that defines a true Sea Ranch home. The balance of brightness and warmth creates an atmosphere that feels both contemporary and deeply rooted in the coastal forest setting."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/8d4e2dd7a37570e2e154eeffde11c1ecc737d254-900x900.jpg",
+            "_ref": "image-8d4e2dd7a37570e2e154eeffde11c1ecc737d254-900x900-jpg",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "mediaSide": "right",
+      "multimedia": false
+    },
+    {
+      "_type": "textBlock",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "text": "Interior Elevation Drawings"
+            }
+          ],
+          "style": "h3"
+        }
+      ],
+      "isHeadline": true
+    },
+    {
+      "_type": "imageGrid",
+      "items": [
+        {
+          "_type": "item",
+          "caption": "Interior Elevation Drawing",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/7ba3d203493e315d1f282f21c5a8f47a6b1f2bf6-2304x1536.jpg",
+              "_ref": "image-7ba3d203493e315d1f282f21c5a8f47a6b1f2bf6-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Interior Elevation Drawing",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/1f763950a61166cbcedd69f030b0f3524025c878-2304x1536.jpg",
+              "_ref": "image-1f763950a61166cbcedd69f030b0f3524025c878-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/aabd9f2bb660177a47849f187da4611f838f882d-2304x1536.jpg",
+              "_ref": "image-aabd9f2bb660177a47849f187da4611f838f882d-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/160fb4d10ba1b6d17244a753658ecbe09cc1e7a4-2304x1536.jpg",
+              "_ref": "image-160fb4d10ba1b6d17244a753658ecbe09cc1e7a4-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/3ea39976b72c6b73346fc92eec1d7c2f7835396e-2304x1536.jpg",
+              "_ref": "image-3ea39976b72c6b73346fc92eec1d7c2f7835396e-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/be842faae3c0a25eaa9d448c8779644732503fda-2304x1536.jpg",
+              "_ref": "image-be842faae3c0a25eaa9d448c8779644732503fda-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/37757d4f099dbd6e946e36ff6971be3fce80d6c5-1536x1024.png",
+            "_ref": "image-37757d4f099dbd6e946e36ff6971be3fce80d6c5-1536x1024-png",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "parallax": false
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/a302921e28ab163b19c333503255982d8399a09a-1536x1024.png",
+            "_ref": "image-a302921e28ab163b19c333503255982d8399a09a-1536x1024-png",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "parallax": false
+    },
+    {
+      "_type": "imageGrid",
+      "items": [
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/c1f2fe82ad137ab53aeb705d3a56ca5485a01397-1024x1536.png",
+              "_ref": "image-c1f2fe82ad137ab53aeb705d3a56ca5485a01397-1024x1536-png",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/8435dd4de2e298c97eddd7f418dcf28cf86ba817-1024x1024.png",
+              "_ref": "image-8435dd4de2e298c97eddd7f418dcf28cf86ba817-1024x1024-png",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/01b369cd4af996cbe055fb08cb92ad257b129670-1024x1024.png",
+              "_ref": "image-01b369cd4af996cbe055fb08cb92ad257b129670-1024x1024-png",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/68c5ba871fb93377b54c0319eae0b898b65c7f45-1024x1536.png",
+              "_ref": "image-68c5ba871fb93377b54c0319eae0b898b65c7f45-1024x1536-png",
+              "_type": "reference"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/cbc06ca0812ee088348abf4ed433b316cfbd2dae-1536x1024.png",
+            "_ref": "image-cbc06ca0812ee088348abf4ed433b316cfbd2dae-1536x1024-png",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "parallax": false
+    },
+    {
+      "_type": "cardsAcross",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "text": "Related Projects"
+            }
+          ],
+          "style": "h3"
+        }
+      ],
+      "cards": [
+        {
+          "resolved": {
+            "_type": "portfolio",
+            "title": "Roundtop Road",
+            "slug": "/portfolio/roundtop-road"
+          },
+          "_ref": "XuTXUZhMCnonpANBvCtrJh",
+          "_type": "projectCard"
+        },
+        {
+          "resolved": {
+            "_type": "portfolio",
+            "title": "Churchtown Road",
+            "slug": "/portfolio/churchtown-road"
+          },
+          "_ref": "Td302IfrfX8l8NAesLuwIn",
+          "_type": "projectCard"
+        }
+      ],
+      "cta": {
+        "_type": "button",
+        "entry": {
+          "resolved": {
+            "_type": "portfolioIndex",
+            "title": null,
+            "slug": "/portfolio"
+          },
+          "_ref": "portfolioIndex",
+          "_type": "reference",
+          "_weak": true
+        },
+        "scrollLink": false,
+        "target": false,
+        "text": "All Projects",
+        "textLink": false
+      },
+      "number": "two"
+    }
+  ]
+}

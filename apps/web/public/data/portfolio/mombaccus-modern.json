@@ -1,0 +1,258 @@
+{
+  "id": "QU3RHdxo2HOumu8Yeh9imY",
+  "title": "Mombaccus Modern",
+  "slug": "mombaccus-modern",
+  "readableLocation": "Accord, NY",
+  "image": "https://cdn.sanity.io/images/xi1ruvdt/production/4137d9155afd3738d014985968936f7f7b3b30a3-2160x1215.jpg",
+  "mobileImage": "https://cdn.sanity.io/images/xi1ruvdt/production/c71af091f96350bd0b1e376a6d95e309bf36e9b1-1080x1920.png",
+  "categories": [
+    {
+      "id": "c2388cd4-93e6-4cc4-bd0e-202020ad162d",
+      "title": "Big Bar"
+    },
+    {
+      "id": "aaf5ba09-27aa-4205-8df9-4228441d176b",
+      "title": "2 Bath"
+    },
+    {
+      "id": "4de89742-b9ca-4bba-ace3-a8583edb8125",
+      "title": "3 Bed"
+    },
+    {
+      "id": "2b2a4cb2-d286-4064-a278-b8b4db9c919f",
+      "title": "1,500-2,000 Sqft"
+    },
+    {
+      "id": "07a4e30f-7e47-4c1c-8c19-f1e0b08c53d3",
+      "title": "Forever Home"
+    }
+  ],
+  "location": {
+    "lat": 41.78564,
+    "lng": -74.229
+  },
+  "seo": {
+    "image": {
+      "_type": "image",
+      "asset": {
+        "url": "https://cdn.sanity.io/images/xi1ruvdt/production/4137d9155afd3738d014985968936f7f7b3b30a3-2160x1215.jpg",
+        "_ref": "image-4137d9155afd3738d014985968936f7f7b3b30a3-2160x1215-jpg"
+      }
+    },
+    "title": "Mombaccus Modern"
+  },
+  "pageModules": [
+    {
+      "_type": "textBlock",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Near the town of Kerhonkson, this primary home for a couple is set on a 10-acre lot that abuts the Mombaccus Creek. We sited this modified Big Bar along the line the tree line to create to very different viewing experiences from the interior of this linear home. Towards the rear: a dense forest. Towards the front: a natural meadow, full of wild flowers and wildlife."
+            }
+          ],
+          "markDefs": [],
+          "style": "h5"
+        },
+        {
+          "_type": "dataTable",
+          "rows": [
+            {
+              "_type": "row",
+              "label": "Bedrooms",
+              "text": "2"
+            },
+            {
+              "_type": "row",
+              "label": "Bathrooms",
+              "text": "2"
+            },
+            {
+              "_type": "row",
+              "label": "size",
+              "text": "1900 sqft"
+            },
+            {
+              "_type": "row",
+              "label": "Usage",
+              "text": "Primary Home"
+            },
+            {
+              "_type": "row",
+              "label": "Lot Size",
+              "text": "10 Acres"
+            },
+            {
+              "_type": "row",
+              "label": "Environment",
+              "text": "Forest, Meadow"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "caption": "Site Plan",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/4ff7d1b704fdc11346349b81fd3a09dd4a29ea8f-2250x1499.jpg",
+            "_ref": "image-4ff7d1b704fdc11346349b81fd3a09dd4a29ea8f-2250x1499-jpg",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "caption": "Ground Floor Plan",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/b094d865a70f271b5f3c5e66e730f918246b835c-2160x1440.jpg",
+            "_ref": "image-b094d865a70f271b5f3c5e66e730f918246b835c-2160x1440-jpg"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "caption": "Loft Floor Plan",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/6622c7ac8f6f37111eb97da3e164c34059edce9b-2160x1440.jpg",
+            "_ref": "image-6622c7ac8f6f37111eb97da3e164c34059edce9b-2160x1440-jpg"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "caption": "Axonometric View",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/69519ac69574706d96b492ec3ac58423f1fee44c-2160x1440.jpg",
+            "_ref": "image-69519ac69574706d96b492ec3ac58423f1fee44c-2160x1440-jpg"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "caption": "Axonometric View",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/9cc518f0c7247be4619e64e2eabd0f019ad561a4-2160x1440.jpg",
+            "_ref": "image-9cc518f0c7247be4619e64e2eabd0f019ad561a4-2160x1440-jpg"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "caption": "Exploded Axonometric View",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/b0059c956369754234e3d7fcdf4d0e82fb9c5ecd-1725x1344.jpg",
+            "_ref": "image-b0059c956369754234e3d7fcdf4d0e82fb9c5ecd-1725x1344-jpg"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/2da48534b9ab7bba39a6f69e652ed3eefac02ab8-2160x1200.jpg",
+            "_ref": "image-2da48534b9ab7bba39a6f69e652ed3eefac02ab8-2160x1200-jpg"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "cardsAcross",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Related Projects"
+            }
+          ],
+          "markDefs": [],
+          "style": "h3"
+        }
+      ],
+      "cards": [
+        {
+          "resolved": {
+            "_type": "portfolio",
+            "title": "Rogue Harbor",
+            "slug": "/portfolio/rogue-harbor"
+          },
+          "_ref": "Td302IfrfX8l8NAesLuXhj",
+          "_type": "projectCard"
+        },
+        {
+          "resolved": {
+            "_type": "portfolio",
+            "title": "Churchtown Road",
+            "slug": "/portfolio/churchtown-road"
+          },
+          "_ref": "Td302IfrfX8l8NAesLuwIn",
+          "_type": "projectCard"
+        }
+      ],
+      "cta": {
+        "_type": "button",
+        "entry": {
+          "resolved": {
+            "_type": "portfolioIndex",
+            "title": null,
+            "slug": "/portfolio"
+          },
+          "_ref": "portfolioIndex",
+          "_type": "reference",
+          "_weak": true
+        },
+        "scrollLink": false,
+        "target": false,
+        "text": "All Projects",
+        "textLink": false
+      },
+      "number": "two"
+    }
+  ]
+}

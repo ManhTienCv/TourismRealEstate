@@ -1,0 +1,223 @@
+{
+  "id": "Td302IfrfX8l8NAesLuXhj",
+  "title": "Rogue Harbor",
+  "slug": "rogue-harbor",
+  "readableLocation": "Kerhonkson, NY",
+  "image": "https://cdn.sanity.io/images/xi1ruvdt/production/f29dfbfe88abc34ddf7732cf102cb8c1a8b803d3-2048x1152.jpg",
+  "mobileImage": "https://cdn.sanity.io/images/xi1ruvdt/production/4c99568048f0bac5f71e842f15ee7c2dab083866-1080x1920.png",
+  "categories": [
+    {
+      "id": "c2388cd4-93e6-4cc4-bd0e-202020ad162d",
+      "title": "Big Bar"
+    },
+    {
+      "id": "d2575890-203d-4d49-8b7a-b25ff076c212",
+      "title": "2 Bed"
+    },
+    {
+      "id": "aaf5ba09-27aa-4205-8df9-4228441d176b",
+      "title": "2 Bath"
+    },
+    {
+      "id": "bc4c1e10-aee4-42cb-a4cd-1aac04982768",
+      "title": "2,000-3,000 Sqft"
+    },
+    {
+      "id": "91e6a2be-56da-4d78-b1a3-8dfc42db4ec3",
+      "title": "Second Home"
+    }
+  ],
+  "location": {
+    "lat": 41.79649,
+    "lng": -74.3373
+  },
+  "seo": {
+    "image": {
+      "_type": "image",
+      "asset": {
+        "url": "https://cdn.sanity.io/images/xi1ruvdt/production/f29dfbfe88abc34ddf7732cf102cb8c1a8b803d3-2048x1152.jpg",
+        "_ref": "image-f29dfbfe88abc34ddf7732cf102cb8c1a8b803d3-2048x1152-jpg"
+      }
+    },
+    "title": "Rogue Harbor"
+  },
+  "pageModules": [
+    {
+      "_type": "textBlock",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "This modified Big Bar is a study in indoor-outdoor living. The living space seamlessly flows to the outdoor dining, lounge and plunge pool."
+            }
+          ],
+          "markDefs": [],
+          "style": "h5"
+        },
+        {
+          "_type": "dataTable",
+          "rows": [
+            {
+              "_type": "row",
+              "label": "Bathrooms",
+              "text": "2"
+            },
+            {
+              "_type": "row",
+              "label": "Size",
+              "text": "1600 sqft"
+            },
+            {
+              "_type": "row",
+              "label": "Usage",
+              "text": "Second Home"
+            },
+            {
+              "_type": "row",
+              "label": "Lot Size",
+              "text": "6 Acres"
+            },
+            {
+              "_type": "row",
+              "label": "Environment",
+              "text": "Forest"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "caption": "Ground Floor Plan",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/5d901bc3100402f355cfde3f6c3209bd9411fced-2048x1346.jpg",
+            "_ref": "image-5d901bc3100402f355cfde3f6c3209bd9411fced-2048x1346-jpg"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "caption": "Loft Floor Plan",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/b18f41f0fd514fedcf1058d210dbb7e85671d96d-2048x1345.jpg",
+            "_ref": "image-b18f41f0fd514fedcf1058d210dbb7e85671d96d-2048x1345-jpg"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "imageGrid",
+      "items": [
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/669d6178e9c11b8d18fb585de228d64eca0709c9-1440x1080.jpg",
+              "_ref": "image-669d6178e9c11b8d18fb585de228d64eca0709c9-1440x1080-jpg"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/bd9cf3bd6dcf71cdd2481ecc2ae72a6faa2dc12f-1440x1080.jpg",
+              "_ref": "image-bd9cf3bd6dcf71cdd2481ecc2ae72a6faa2dc12f-1440x1080-jpg"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/4599aea3ac7aab1e99d35a4108a1917e9654b16a-1440x1080.jpg",
+              "_ref": "image-4599aea3ac7aab1e99d35a4108a1917e9654b16a-1440x1080-jpg"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/77dd4194d4318533d2d71d8e965afc7c5fa9a76f-1440x1080.jpg",
+              "_ref": "image-77dd4194d4318533d2d71d8e965afc7c5fa9a76f-1440x1080-jpg"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "_type": "cardsAcross",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Related Projects"
+            }
+          ],
+          "markDefs": [],
+          "style": "h3"
+        }
+      ],
+      "cards": [
+        {
+          "resolved": {
+            "_type": "portfolio",
+            "title": "Lady Ella's Ridge",
+            "slug": "/portfolio/lady-ellas-ridge"
+          },
+          "_ref": "Td302IfrfX8l8NAesLuTPD",
+          "_type": "projectCard"
+        },
+        {
+          "resolved": {
+            "_type": "portfolio",
+            "title": "Break House",
+            "slug": "/portfolio/break-house"
+          },
+          "_ref": "QU3RHdxo2HOumu8Yeh9G09",
+          "_type": "projectCard"
+        }
+      ],
+      "cta": {
+        "_type": "button",
+        "entry": {
+          "resolved": {
+            "_type": "portfolioIndex",
+            "title": null,
+            "slug": "/portfolio"
+          },
+          "_ref": "portfolioIndex",
+          "_type": "reference",
+          "_weak": true
+        },
+        "scrollLink": false,
+        "target": false,
+        "text": "All Projects",
+        "textLink": false
+      },
+      "number": "two"
+    }
+  ]
+}

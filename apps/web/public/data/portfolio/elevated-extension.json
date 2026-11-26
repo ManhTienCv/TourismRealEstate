@@ -1,0 +1,262 @@
+{
+  "id": "Td302IfrfX8l8NAesLuGfX",
+  "title": "Elevated Extension",
+  "slug": "elevated-extension",
+  "readableLocation": "South Salem, NY",
+  "image": "https://cdn.sanity.io/images/xi1ruvdt/production/0fe92123d52c7a8e49acbf3eeb4907df9a8d5397-1440x810.png",
+  "mobileImage": "https://cdn.sanity.io/images/xi1ruvdt/production/56805377857e4ae523075e4b09f6ea531625be34-1080x1920.png",
+  "categories": [
+    {
+      "id": "f18acdd5-c8de-4aef-93fa-1c8fe0058281",
+      "title": "Custom"
+    },
+    {
+      "id": "4de89742-b9ca-4bba-ace3-a8583edb8125",
+      "title": "3 Bed"
+    },
+    {
+      "id": "4116dfb0-6ada-44fb-904c-10761dba7c43",
+      "title": "3 Bath"
+    },
+    {
+      "id": "2b2a4cb2-d286-4064-a278-b8b4db9c919f",
+      "title": "1,500-2,000 Sqft"
+    },
+    {
+      "id": "07a4e30f-7e47-4c1c-8c19-f1e0b08c53d3",
+      "title": "Forever Home"
+    }
+  ],
+  "location": {
+    "lat": 41.276291,
+    "lng": -73.56326
+  },
+  "seo": {
+    "image": {
+      "_type": "image",
+      "asset": {
+        "url": "https://cdn.sanity.io/images/xi1ruvdt/production/0fe92123d52c7a8e49acbf3eeb4907df9a8d5397-1440x810.png",
+        "_ref": "image-0fe92123d52c7a8e49acbf3eeb4907df9a8d5397-1440x810-png"
+      }
+    },
+    "title": "Elevated Extension"
+  },
+  "pageModules": [
+    {
+      "_type": "textBlock",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "An inside-out reimagination and modern extension to a 1950s cabin in a lakefront community in northern Westchester County."
+            }
+          ],
+          "markDefs": [],
+          "style": "h5"
+        },
+        {
+          "_type": "dataTable",
+          "rows": [
+            {
+              "_type": "row",
+              "label": "Bathrooms",
+              "text": "2"
+            },
+            {
+              "_type": "row",
+              "label": "size",
+              "text": "1600 sqft"
+            },
+            {
+              "_type": "row",
+              "label": "Usage",
+              "text": "Second Home"
+            },
+            {
+              "_type": "row",
+              "label": "Lot Size",
+              "text": "3 acres"
+            },
+            {
+              "_type": "row",
+              "label": "Environment",
+              "text": "forest, lake"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "caption": "Ground Floor Plan",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/e839fa566192f5e7c363cfee851f4bee96a7a29d-2304x1536.png",
+            "_ref": "image-e839fa566192f5e7c363cfee851f4bee96a7a29d-2304x1536-png",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/7be4c24695f5e4afe6d3f35315ac063a9a5b550b-1440x960.jpg",
+            "_ref": "image-7be4c24695f5e4afe6d3f35315ac063a9a5b550b-1440x960-jpg"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/e77ae11dbcae17839e8f35c6ead035468e9e3608-1441x960.jpg",
+            "_ref": "image-e77ae11dbcae17839e8f35c6ead035468e9e3608-1441x960-jpg"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Elevated Extension"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "The design is meant to accentuate the newly constructed interior height in both the old and new sections of the house. Rich flooring and dark stone counters ground the house, juxtaposed by the soaring 16' vaulted ceilings throughout the public and private spaces of the home."
+            }
+          ],
+          "markDefs": [],
+          "style": "largeText"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/7ff7c1b0400e2a387bacdd7311a9392059836be6-1080x1080.png",
+            "_ref": "image-7ff7c1b0400e2a387bacdd7311a9392059836be6-1080x1080-png"
+          }
+        },
+        "mediaType": "image"
+      },
+      "mediaSide": "right",
+      "multimedia": false
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/a8bbf2eef0664e811c35cc0d2ac8dbdb93f17a67-1440x962.png",
+            "_ref": "image-a8bbf2eef0664e811c35cc0d2ac8dbdb93f17a67-1440x962-png"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/a68c31be6648143f2afd9ba7520ed29c383fa511-1440x1108.png",
+            "_ref": "image-a68c31be6648143f2afd9ba7520ed29c383fa511-1440x1108-png"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "cardsAcross",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Related Projects"
+            }
+          ],
+          "markDefs": [],
+          "style": "h3"
+        }
+      ],
+      "cards": [
+        {
+          "resolved": {
+            "_type": "portfolio",
+            "title": "Appalachian Retreat",
+            "slug": "/portfolio/appalachian-retreat"
+          },
+          "_ref": "XuTXUZhMCnonpANBvCtOwv",
+          "_type": "projectCard"
+        },
+        {
+          "resolved": {
+            "_type": "portfolio",
+            "title": "Rustic Meadow House",
+            "slug": "/portfolio/rustic-meadow-house"
+          },
+          "_ref": "QU3RHdxo2HOumu8Yeh92yJ",
+          "_type": "projectCard"
+        }
+      ],
+      "cta": {
+        "_type": "button",
+        "entry": {
+          "resolved": {
+            "_type": "portfolioIndex",
+            "title": null,
+            "slug": "/portfolio"
+          },
+          "_ref": "portfolioIndex",
+          "_type": "reference",
+          "_weak": true
+        },
+        "scrollLink": false,
+        "target": false,
+        "text": "All Projects",
+        "textLink": false
+      },
+      "number": "two"
+    }
+  ]
+}

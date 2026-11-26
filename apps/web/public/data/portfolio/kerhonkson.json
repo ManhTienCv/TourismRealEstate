@@ -1,0 +1,305 @@
+{
+  "id": "QU3RHdxo2HOumu8Yeh9kVv",
+  "title": "Kerhonkson",
+  "slug": "kerhonkson",
+  "readableLocation": "Kerhonkson, NY",
+  "image": "https://cdn.sanity.io/images/xi1ruvdt/production/fe90a153b38b340201b93841f6f2f73215569bec-1440x810.png",
+  "mobileImage": "https://cdn.sanity.io/images/xi1ruvdt/production/7c5627017043d8b04ecd3b10ad5795fc584c3381-1080x1920.png",
+  "categories": [
+    {
+      "id": "2b2cce19-5cd4-4df1-9043-e0009ceb838b",
+      "title": "Village"
+    },
+    {
+      "id": "d2575890-203d-4d49-8b7a-b25ff076c212",
+      "title": "2 Bed"
+    },
+    {
+      "id": "aaf5ba09-27aa-4205-8df9-4228441d176b",
+      "title": "2 Bath"
+    },
+    {
+      "id": "bc4c1e10-aee4-42cb-a4cd-1aac04982768",
+      "title": "2,000-3,000 Sqft"
+    },
+    {
+      "id": "91e6a2be-56da-4d78-b1a3-8dfc42db4ec3",
+      "title": "Second Home"
+    }
+  ],
+  "location": {
+    "lat": 41.810228,
+    "lng": -74.306343
+  },
+  "seo": {
+    "image": {
+      "_type": "image",
+      "asset": {
+        "url": "https://cdn.sanity.io/images/xi1ruvdt/production/fe90a153b38b340201b93841f6f2f73215569bec-1440x810.png",
+        "_ref": "image-fe90a153b38b340201b93841f6f2f73215569bec-1440x810-png"
+      }
+    },
+    "title": "Kerhonkson"
+  },
+  "pageModules": [
+    {
+      "_type": "textBlock",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Designed to be built in phases, this home based on the TIE Village Standard includes a 3 bedroom home, a poolhouse / ADU, a sauna and an in-ground gunite pool. The amenity-rich home development is purpose built for rental usage."
+            }
+          ],
+          "markDefs": [],
+          "style": "h5"
+        },
+        {
+          "_type": "dataTable",
+          "rows": [
+            {
+              "_type": "row",
+              "label": "Bathrooms",
+              "text": "2.5"
+            },
+            {
+              "_type": "row",
+              "label": "size",
+              "text": "2200 sqft"
+            },
+            {
+              "_type": "row",
+              "label": "Usage",
+              "text": "Second Home"
+            },
+            {
+              "_type": "row",
+              "label": "Lot Size",
+              "text": "7 Acres"
+            },
+            {
+              "_type": "row",
+              "label": "Environment",
+              "text": "Forest"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "caption": "Ground Floor Plan",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/2c7a405637bb5f75b47033b4e9450a5570ba1378-1152x768.png",
+            "_ref": "image-2c7a405637bb5f75b47033b4e9450a5570ba1378-1152x768-png"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "caption": "Axonometric View",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/399a664d2ecae9b170bcbba38b1e408a7adbf425-1152x768.png",
+            "_ref": "image-399a664d2ecae9b170bcbba38b1e408a7adbf425-1152x768-png"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "caption": "Massing and Outbuildings",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/c2ad310fbe6ad55b774c174b4720a58cb13f2f4e-2304x1536.jpg",
+            "_ref": "image-c2ad310fbe6ad55b774c174b4720a58cb13f2f4e-2304x1536-jpg"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/8fc08af1dcddadf7b69e322734afc22926a20824-1152x768.png",
+            "_ref": "image-8fc08af1dcddadf7b69e322734afc22926a20824-1152x768-png"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/3c9112dcf080ba7836830f2db8ee4a558c8279f0-1152x768.png",
+            "_ref": "image-3c9112dcf080ba7836830f2db8ee4a558c8279f0-1152x768-png"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Interior Design"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "The material palette is designed to take a backseat and place the focus on the volume of the space, the way light moves through the interior, and the relationship to the outdoors."
+            }
+          ],
+          "markDefs": [],
+          "style": "largeText"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/4d57858542dca84909f100f04534a3734a9431a3-564x352.png",
+            "_ref": "image-4d57858542dca84909f100f04534a3734a9431a3-564x352-png"
+          }
+        },
+        "mediaType": "image"
+      },
+      "mediaSide": "right",
+      "multimedia": false
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/a649250104f1540d929dc96134387ba9a3b8e6c2-1440x810.jpg",
+            "_ref": "image-a649250104f1540d929dc96134387ba9a3b8e6c2-1440x810-jpg"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/7fe98d6dae20943103e1e681bbf042ed0c765959-1152x768.png",
+            "_ref": "image-7fe98d6dae20943103e1e681bbf042ed0c765959-1152x768-png"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/6361ec96ea18f6a3d83cb3a2de407be5138b8811-1152x768.png",
+            "_ref": "image-6361ec96ea18f6a3d83cb3a2de407be5138b8811-1152x768-png"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "cardsAcross",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Related Projects"
+            }
+          ],
+          "markDefs": [],
+          "style": "h3"
+        }
+      ],
+      "cards": [
+        {
+          "resolved": {
+            "_type": "portfolio",
+            "title": "Creekside Compound",
+            "slug": "/portfolio/creekside-compound"
+          },
+          "_ref": "XuTXUZhMCnonpANBvCtuTx",
+          "_type": "projectCard"
+        },
+        {
+          "resolved": {
+            "_type": "portfolio",
+            "title": "Penobscot Perch",
+            "slug": "/portfolio/penobscot-perch"
+          },
+          "_ref": "Td302IfrfX8l8NAesLuVdP",
+          "_type": "projectCard"
+        }
+      ],
+      "cta": {
+        "_type": "button",
+        "entry": {
+          "resolved": {
+            "_type": "portfolioIndex",
+            "title": null,
+            "slug": "/portfolio"
+          },
+          "_ref": "portfolioIndex",
+          "_type": "reference",
+          "_weak": true
+        },
+        "scrollLink": false,
+        "target": false,
+        "text": "All Projects",
+        "textLink": false
+      },
+      "number": "two"
+    }
+  ]
+}

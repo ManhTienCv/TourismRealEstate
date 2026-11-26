@@ -1,0 +1,364 @@
+{
+  "id": "QU3RHdxo2HOumu8Yeh9gsx",
+  "title": "Blueberry Hill House",
+  "slug": "blueberry-hill-house",
+  "readableLocation": "Callicoon, NY",
+  "image": "https://cdn.sanity.io/images/xi1ruvdt/production/7dd63d9c9da5e1e7906c40a22fee8cdfecc34093-2048x1365.jpg",
+  "mobileImage": "https://cdn.sanity.io/images/xi1ruvdt/production/956164fc35e8b012b93bbfb39862ba71457dee68-1080x1920.png",
+  "categories": [
+    {
+      "id": "d2575890-203d-4d49-8b7a-b25ff076c212",
+      "title": "2 Bed"
+    },
+    {
+      "id": "aaf5ba09-27aa-4205-8df9-4228441d176b",
+      "title": "2 Bath"
+    },
+    {
+      "id": "2b2a4cb2-d286-4064-a278-b8b4db9c919f",
+      "title": "1,500-2,000 Sqft"
+    },
+    {
+      "id": "91e6a2be-56da-4d78-b1a3-8dfc42db4ec3",
+      "title": "Second Home"
+    }
+  ],
+  "location": {
+    "lat": 41.74941141215995,
+    "lng": -74.96509683074952
+  },
+  "seo": {
+    "image": {
+      "_type": "image",
+      "asset": {
+        "url": "https://cdn.sanity.io/images/xi1ruvdt/production/7dd63d9c9da5e1e7906c40a22fee8cdfecc34093-2048x1365.jpg",
+        "_ref": "image-7dd63d9c9da5e1e7906c40a22fee8cdfecc34093-2048x1365-jpg"
+      }
+    },
+    "title": "Blueberry Hill House"
+  },
+  "pageModules": [
+    {
+      "_type": "textBlock",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "The next phase in our Blueberry Hill development, this 3 bedroom home design is based on a wider footprint and includes a true second floor. The boxy massing is material-efficient and produces a lower construction cost per square foot, without deviating from the simple assemblies and clean gable roofed forms that TIE is known for.\n\nThe roof line is broken by a modern dormer and large picture window that frames views of the surrounding farm fields and foothills of the Western Catskills.\n\nThis project will be painted in a sage green, with color-matched metal roofing, window frames and other exterior accessories."
+            }
+          ],
+          "markDefs": [],
+          "style": "h5"
+        },
+        {
+          "_type": "dataTable",
+          "rows": [
+            {
+              "_type": "row",
+              "label": "Bathrooms",
+              "text": "2"
+            },
+            {
+              "_type": "row",
+              "label": "size",
+              "text": "1800 sqft"
+            },
+            {
+              "_type": "row",
+              "label": "Usage",
+              "text": "Second Home"
+            },
+            {
+              "_type": "row",
+              "label": "Lot Size",
+              "text": "17 Acres"
+            },
+            {
+              "_type": "row",
+              "label": "Environment",
+              "text": "Forest"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "caption": "Site Plan",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/c1b1e221960c853d22b81ee6635b28646a36ceb7-2048x1361.jpg",
+            "_ref": "image-c1b1e221960c853d22b81ee6635b28646a36ceb7-2048x1361-jpg"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "caption": "Ground Floor Plan",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/de371a7e44cb0359515ae395c2ab66145356c897-1500x1000.jpg",
+            "_ref": "image-de371a7e44cb0359515ae395c2ab66145356c897-1500x1000-jpg"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "caption": "Second Floor Plan",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/8ac5f2b25634a2b48d8b49c9060e740f65dc4bd6-1311x874.jpg",
+            "_ref": "image-8ac5f2b25634a2b48d8b49c9060e740f65dc4bd6-1311x874-jpg"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "caption": "Axonometric View",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/ed62a341fcc393e2ebf93e9ecb0ee8b0c00b864e-2048x1365.jpg",
+            "_ref": "image-ed62a341fcc393e2ebf93e9ecb0ee8b0c00b864e-2048x1365-jpg"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "caption": "Axonometric View",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/5263c83b40e9f4497b7e5554b80983eaca753407-2048x1365.jpg",
+            "_ref": "image-5263c83b40e9f4497b7e5554b80983eaca753407-2048x1365-jpg"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "caption": "Exploded Axonometric View",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/27b5e16a77b5ce6bed411a1f3cf9be7cd9d2ee92-1525x1659.jpg",
+            "_ref": "image-27b5e16a77b5ce6bed411a1f3cf9be7cd9d2ee92-1525x1659-jpg"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "caption": "Exploded Axonometric View",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/d542d04b5b6b4df8f3dc5539c55cd7c694ad3d6c-1510x1641.jpg",
+            "_ref": "image-d542d04b5b6b4df8f3dc5539c55cd7c694ad3d6c-1510x1641-jpg"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "caption": "Elevation Drawing",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/959f438f3cca15df4dd8a3f55504817cabb840ff-2048x1365.jpg",
+            "_ref": "image-959f438f3cca15df4dd8a3f55504817cabb840ff-2048x1365-jpg"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "caption": "Elevation Drawing",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/0a0038892990aa047fd391b445bae4a222e8b991-2048x1365.jpg",
+            "_ref": "image-0a0038892990aa047fd391b445bae4a222e8b991-2048x1365-jpg"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/4d1051eb7360424cb9fd1238fbaf104bcb173bae-2048x1536.jpg",
+            "_ref": "image-4d1051eb7360424cb9fd1238fbaf104bcb173bae-2048x1536-jpg"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "imageGrid",
+      "items": [
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/43d0a6c374ed624263af8c1eabf16db2b8c4eb28-4032x2268.jpg",
+              "_ref": "image-43d0a6c374ed624263af8c1eabf16db2b8c4eb28-4032x2268-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/dbce0c1f03a179c4c0ffb08d963c00073c061b22-3342x1866.png",
+              "_ref": "image-dbce0c1f03a179c4c0ffb08d963c00073c061b22-3342x1866-png",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/fb3a5f04b5a20527466b684f62532d3410e35249-3336x1864.png",
+              "_ref": "image-fb3a5f04b5a20527466b684f62532d3410e35249-3336x1864-png",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/0ae1d283ac3435f37137fdefbbd586e44cda308c-3330x1866.png",
+              "_ref": "image-0ae1d283ac3435f37137fdefbbd586e44cda308c-3330x1866-png",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/6582f1c022c48aec23790188958e9ca788467c2f-4032x3024.jpg",
+              "_ref": "image-6582f1c022c48aec23790188958e9ca788467c2f-4032x3024-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/55ccee2d74653bdc0057cda5ff4014230a565c8c-4032x3024.jpg",
+              "_ref": "image-55ccee2d74653bdc0057cda5ff4014230a565c8c-4032x3024-jpg",
+              "_type": "reference"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "_type": "cardsAcross",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Related Projects"
+            }
+          ],
+          "markDefs": [],
+          "style": "h3"
+        }
+      ],
+      "cards": [
+        {
+          "resolved": {
+            "_type": "portfolio",
+            "title": "Rhinecliff Road",
+            "slug": "/portfolio/rhinecliff-road"
+          },
+          "_ref": "QU3RHdxo2HOumu8Yeh9DwK",
+          "_type": "projectCard"
+        },
+        {
+          "resolved": {
+            "_type": "portfolio",
+            "title": "Moose Aly Guest House",
+            "slug": "/portfolio/moose-aly-guest-house"
+          },
+          "_ref": "XuTXUZhMCnonpANBvCtMD5",
+          "_type": "projectCard"
+        }
+      ],
+      "cta": {
+        "_type": "button",
+        "entry": {
+          "resolved": {
+            "_type": "portfolioIndex",
+            "title": null,
+            "slug": "/portfolio"
+          },
+          "_ref": "portfolioIndex",
+          "_type": "reference",
+          "_weak": true
+        },
+        "scrollLink": false,
+        "target": false,
+        "text": "All Projects",
+        "textLink": false
+      },
+      "number": "two"
+    }
+  ]
+}

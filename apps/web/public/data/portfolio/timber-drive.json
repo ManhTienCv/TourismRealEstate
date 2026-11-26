@@ -1,0 +1,901 @@
+{
+  "id": "974274ff-d225-4567-abe1-8d84193bcdfa",
+  "title": "Timber Drive",
+  "slug": "timber-drive",
+  "readableLocation": "Swan Lake, NY",
+  "image": "https://cdn.sanity.io/images/xi1ruvdt/production/9e7502b84df5d06490612e687b69d7f369d7aec7-6000x3752.jpg",
+  "mobileImage": "https://cdn.sanity.io/images/xi1ruvdt/production/748716a8c325fc79688a82dabe366fc9701f51a2-1080x1920.png",
+  "categories": [
+    {
+      "id": "f91ae3c3-a007-42f9-8841-ba28af9d85f5",
+      "title": "Big L"
+    },
+    {
+      "id": "d2575890-203d-4d49-8b7a-b25ff076c212",
+      "title": "2 Bed"
+    },
+    {
+      "id": "64762308-71d6-4c3e-8888-bbb6ff59c469",
+      "title": "2.5 Bath"
+    },
+    {
+      "id": "bc4c1e10-aee4-42cb-a4cd-1aac04982768",
+      "title": "2,000-3,000 Sqft"
+    },
+    {
+      "id": "91e6a2be-56da-4d78-b1a3-8dfc42db4ec3",
+      "title": "Second Home"
+    }
+  ],
+  "location": {
+    "lat": 41.7197804,
+    "lng": -74.9060776
+  },
+  "seo": {
+    "_type": "seo",
+    "noindex": false,
+    "title": "Timber Drive"
+  },
+  "pageModules": [
+    {
+      "_type": "textBlock",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Overview"
+            }
+          ],
+          "markDefs": [],
+          "style": "label"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Timber Drive sits in the rolling meadows of the western Catskills, designed as a second home for a client who chose to act as their own general contractor with TIE providing design and development support."
+            }
+          ],
+          "markDefs": [],
+          "style": "h5"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "The home takes the Big Bar Standard as its foundation but introduces a shed roof and a series of customized roofline shifts that give the structure a distinctive profile. The design balances simplicity with precision, responding to the landscape’s open exposure and wide mountain views. "
+            }
+          ],
+          "markDefs": [],
+          "style": "h5"
+        },
+        {
+          "_type": "dataTable",
+          "rows": [
+            {
+              "_type": "row",
+              "label": "Bedrooms",
+              "text": "3"
+            },
+            {
+              "_type": "row",
+              "label": "Bathrooms",
+              "text": "2.5"
+            },
+            {
+              "_type": "row",
+              "label": "Size",
+              "text": "2,400 Sqft"
+            },
+            {
+              "_type": "row",
+              "label": "Usage",
+              "text": "Second Home"
+            },
+            {
+              "_type": "row",
+              "label": "Lot Size",
+              "text": "5.4 Acres"
+            },
+            {
+              "_type": "row",
+              "label": "Land Type",
+              "text": "Meadow"
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": ""
+            }
+          ],
+          "markDefs": [],
+          "style": "label"
+        }
+      ],
+      "isHeadline": false
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "caption": "Site Plan",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/564edd5ff92f92fa328cc17f0a6aba31b1637d3e-2610x1740.jpg",
+            "_ref": "image-564edd5ff92f92fa328cc17f0a6aba31b1637d3e-2610x1740-jpg",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "parallax": false
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Long and Low"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Set within a broad meadow bordered by forest, the home is oriented to maximize light and view while keeping a low profile against the landscape."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "mediaType": "video",
+        "video": {
+          "_type": "file",
+          "asset": {
+            "url": "https://cdn.sanity.io/files/xi1ruvdt/production/5a424c82226d8cb3ec9234c707d7a09c169b883e.mp4",
+            "_ref": "file-5a424c82226d8cb3ec9234c707d7a09c169b883e-mp4",
+            "_type": "reference"
+          }
+        }
+      },
+      "mediaSide": "left",
+      "multimedia": false
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Following the Contours"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "A linear plan follows the contours of the site, and the shed roof lifts toward the south, drawing the eye to the horizon. The pool and terrace extend directly from the main living spaces, creating a strong indoor-outdoor connection that feels natural in the open field setting."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "mediaType": "video",
+        "video": {
+          "_type": "file",
+          "asset": {
+            "url": "https://cdn.sanity.io/files/xi1ruvdt/production/d5f8e3177c2bf54dcdd868c7341f7ea64ed3db8e.mp4",
+            "_ref": "file-d5f8e3177c2bf54dcdd868c7341f7ea64ed3db8e-mp4",
+            "_type": "reference"
+          }
+        }
+      },
+      "mediaSide": "right",
+      "multimedia": false
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Playing with Light & Air"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "The design begins with the recognizable Big Bar form but reinterprets it through a series of roof adjustments that create varied ceiling heights, clerestory windows, and a dynamic rhythm along the façade."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "mediaType": "video",
+        "video": {
+          "_type": "file",
+          "asset": {
+            "url": "https://cdn.sanity.io/files/xi1ruvdt/production/d44cc16888e8ba6ff033ce34f72c0ecc5eaacee6.mp4",
+            "_ref": "file-d44cc16888e8ba6ff033ce34f72c0ecc5eaacee6-mp4",
+            "_type": "reference"
+          }
+        }
+      },
+      "mediaSide": "left",
+      "multimedia": false
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Wide Open"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Simple materials—wood siding, standing-seam metal roofing, and expansive glass—allow the structure to sit quietly in its setting."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "mediaType": "video",
+        "video": {
+          "_type": "file",
+          "asset": {
+            "url": "https://cdn.sanity.io/files/xi1ruvdt/production/28b190ef1419c004ead418497f34273b8a09dc68.mp4",
+            "_ref": "file-28b190ef1419c004ead418497f34273b8a09dc68-mp4",
+            "_type": "reference"
+          }
+        }
+      },
+      "mediaSide": "right",
+      "multimedia": false
+    },
+    {
+      "_type": "accordion",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "text": "Key Features"
+            }
+          ],
+          "style": "h3"
+        }
+      ],
+      "mainMedia": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/e7a6b9172557f6893a289aec7449915712b30306-1670x1096.jpg",
+            "_ref": "image-e7a6b9172557f6893a289aec7449915712b30306-1670x1096-jpg",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "multiMedia": false,
+      "rows": [
+        {
+          "_type": "row",
+          "blockText": [
+            {
+              "_type": "block",
+              "children": [
+                {
+                  "_type": "span",
+                  "marks": [],
+                  "text": "Anchored just off the main living wing, the pool extends the interior experience outward. It's an everyday luxury. Its placement captures long views across the meadow while remaining intimately connected to the house, making it just as inviting for a morning swim as for an evening soak under the stars. Surrounded by a simple deck and framed by open landscape, it becomes a quiet focal point of the property. Where architecture, land, and leisure meet."
+                }
+              ],
+              "markDefs": [],
+              "style": "normal"
+            },
+            {
+              "_type": "block",
+              "children": [
+                {
+                  "_type": "span",
+                  "marks": [],
+                  "text": ""
+                }
+              ],
+              "markDefs": [],
+              "style": "label"
+            }
+          ],
+          "headline": "The Pool",
+          "rowMedia": {
+            "_type": "media",
+            "mediaType": "image"
+          }
+        },
+        {
+          "_type": "row",
+          "blockText": [
+            {
+              "_type": "block",
+              "children": [
+                {
+                  "_type": "span",
+                  "marks": [],
+                  "text": "The home’s shifting rooflines create a sculptural presence in the landscape, with each pitch responding to the function beneath it. Higher volumes mark the shared living areas, filling them with daylight and long views, while lower wings define private spaces that feel sheltered and calm. Together, the varied forms break up the massing, giving the home a sense of movement and evolution, as if it’s grown naturally over time to follow the land and the light."
+                }
+              ],
+              "markDefs": [],
+              "style": "normal"
+            }
+          ],
+          "headline": "Varied Rooflines",
+          "rowMedia": {
+            "_type": "media",
+            "mediaType": "image"
+          }
+        },
+        {
+          "_type": "row",
+          "blockText": [
+            {
+              "_type": "block",
+              "children": [
+                {
+                  "_type": "span",
+                  "marks": [],
+                  "text": "Since the owner will act as their own general contractor, the home was designed for straightforward construction. Details like framing, siding, and roof junctions were simplified to be clear and repeatable while still refined. The result is a design that’s easy for local trades to build and proves that simple, thoughtful detailing can still feel elevated."
+                }
+              ],
+              "markDefs": [],
+              "style": "normal"
+            }
+          ],
+          "headline": "Built for Simplicity",
+          "rowMedia": {
+            "_type": "media",
+            "mediaType": "image"
+          }
+        }
+      ],
+      "wMedia": true
+    },
+    {
+      "_type": "imageSlider",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Floor Plans & Drawings"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        }
+      ],
+      "items": [
+        {
+          "_type": "item",
+          "caption": "Ground Floor Plan",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/fa775f841b7a38e34bda4e720068723fe7d6df74-2304x1536.jpg",
+              "_ref": "image-fa775f841b7a38e34bda4e720068723fe7d6df74-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/9071e9f0a5dd8a4c94d36a78d8a562de05e7bb91-2304x1536.jpg",
+              "_ref": "image-9071e9f0a5dd8a4c94d36a78d8a562de05e7bb91-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/dcb97bf71053be413dc165d8fd871cbf4658dd36-2304x1536.jpg",
+              "_ref": "image-dcb97bf71053be413dc165d8fd871cbf4658dd36-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/5a35664c7b87d5fea85675d74850ec1af0e1c537-2304x1536.jpg",
+              "_ref": "image-5a35664c7b87d5fea85675d74850ec1af0e1c537-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/eeb4fab2626873d8d3e35c537ed954ea45a858de-2304x1536.jpg",
+              "_ref": "image-eeb4fab2626873d8d3e35c537ed954ea45a858de-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Exploded Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/d3216832d89a4e3de4c31195fe5997b3eb19ad62-2304x1536.jpg",
+              "_ref": "image-d3216832d89a4e3de4c31195fe5997b3eb19ad62-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Exploded Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/69b0e31bd17aaaebf6ea0b77927af5412d41a81d-2304x1536.jpg",
+              "_ref": "image-69b0e31bd17aaaebf6ea0b77927af5412d41a81d-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Exploded Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/debe3d563e354c33d677a5d35099e7d0afcdbdaa-2304x1536.jpg",
+              "_ref": "image-debe3d563e354c33d677a5d35099e7d0afcdbdaa-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Exploded Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/1c706712c9874f4b127a7e76b15a2a2b134f06db-2304x1536.jpg",
+              "_ref": "image-1c706712c9874f4b127a7e76b15a2a2b134f06db-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Elevation Drawing",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/8870241c5e33795d3eb4f5050df4d3a825390212-2304x1536.jpg",
+              "_ref": "image-8870241c5e33795d3eb4f5050df4d3a825390212-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Elevation Drawing",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/7a0423765cdd4e35817d3453c1051dc6071bd2d9-2304x1536.jpg",
+              "_ref": "image-7a0423765cdd4e35817d3453c1051dc6071bd2d9-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Elevation Drawing",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/490a01c4ee3da7f040112faec942d7cfeed1f3ca-2304x1536.jpg",
+              "_ref": "image-490a01c4ee3da7f040112faec942d7cfeed1f3ca-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Elevation Drawing",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/9b4c072c58aa7131d8fed939f894ae53ebecb8bf-2304x1536.jpg",
+              "_ref": "image-9b4c072c58aa7131d8fed939f894ae53ebecb8bf-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Interiors"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Inside, the aesthetic is light and minimal, reflecting the open character of the site."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Natural materials and clean lines define the spaces, with exposed wood, concrete floors, and simple detailing that let the architecture breathe."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/30c0f6e8bfd5a664677dcef9ecebe6296ac96d7f-1000x1000.jpg",
+            "_ref": "image-30c0f6e8bfd5a664677dcef9ecebe6296ac96d7f-1000x1000-jpg",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "mediaSide": "right",
+      "multimedia": false
+    },
+    {
+      "_type": "textBlock",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "text": "Interior Elevation Drawings"
+            }
+          ],
+          "style": "h3"
+        }
+      ],
+      "isHeadline": true
+    },
+    {
+      "_type": "imageGrid",
+      "items": [
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/ff5a1a0d7dc64c42305a9bd3109996aee4c2936c-2304x1536.jpg",
+              "_ref": "image-ff5a1a0d7dc64c42305a9bd3109996aee4c2936c-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/addfeacaeed034dc514cdab603735c2e1223ea19-2304x1536.jpg",
+              "_ref": "image-addfeacaeed034dc514cdab603735c2e1223ea19-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/3ef85dfbe4ab1d4f709ce86b2f53c8aaad89f327-2304x1536.jpg",
+              "_ref": "image-3ef85dfbe4ab1d4f709ce86b2f53c8aaad89f327-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/8fd940c0dba71efffca750fd845717dfcc08202b-2304x1536.jpg",
+              "_ref": "image-8fd940c0dba71efffca750fd845717dfcc08202b-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/19a4e7bee1b98a7a79ab8e775664b38eb8db1679-3000x1876.jpg",
+            "_ref": "image-19a4e7bee1b98a7a79ab8e775664b38eb8db1679-3000x1876-jpg",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "parallax": false
+    },
+    {
+      "_type": "textBlock",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "text": "Site Photos"
+            }
+          ],
+          "style": "h3"
+        }
+      ],
+      "isHeadline": true
+    },
+    {
+      "_type": "imageGrid",
+      "items": [
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/7dfbef3d8754365550368d33d0f144442687495c-5712x4284.jpg",
+              "_ref": "image-7dfbef3d8754365550368d33d0f144442687495c-5712x4284-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/ad480ea7073c1b6244737b928e1a70d81fa622db-5712x4284.jpg",
+              "_ref": "image-ad480ea7073c1b6244737b928e1a70d81fa622db-5712x4284-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/c2677f5314ca22efb2c20a32439402b8406d9223-1670x1096.jpg",
+              "_ref": "image-c2677f5314ca22efb2c20a32439402b8406d9223-1670x1096-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/92f7daf13a5401bd028cb75ee68b0a7d10f1c597-1138x687.png",
+              "_ref": "image-92f7daf13a5401bd028cb75ee68b0a7d10f1c597-1138x687-png",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/00c09e5a65ed5812abbedc5f3fd1b84825deb194-4032x3024.jpg",
+              "_ref": "image-00c09e5a65ed5812abbedc5f3fd1b84825deb194-4032x3024-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/e511f22e8dbc02d6141ec40d747f2945a8ee9e3e-4032x3024.jpg",
+              "_ref": "image-e511f22e8dbc02d6141ec40d747f2945a8ee9e3e-4032x3024-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/268a29ce2d66b05a3e47ef6fb53ab22108998698-3310x1776.jpg",
+              "_ref": "image-268a29ce2d66b05a3e47ef6fb53ab22108998698-3310x1776-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/943879866eb71cb689f5a7321110a9405407ad90-3238x1782.jpg",
+              "_ref": "image-943879866eb71cb689f5a7321110a9405407ad90-3238x1782-jpg",
+              "_type": "reference"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "_type": "cardsAcross",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "text": "Related Projects"
+            }
+          ],
+          "style": "h3"
+        }
+      ],
+      "cards": [
+        {
+          "resolved": {
+            "_type": "portfolio",
+            "title": "Break House",
+            "slug": "/portfolio/break-house"
+          },
+          "_ref": "QU3RHdxo2HOumu8Yeh9G09",
+          "_type": "projectCard"
+        },
+        {
+          "resolved": {
+            "_type": "portfolio",
+            "title": "Rogue Harbor",
+            "slug": "/portfolio/rogue-harbor"
+          },
+          "_ref": "Td302IfrfX8l8NAesLuXhj",
+          "_type": "projectCard"
+        }
+      ],
+      "cta": {
+        "_type": "button",
+        "entry": {
+          "resolved": {
+            "_type": "portfolioIndex",
+            "title": null,
+            "slug": "/portfolio"
+          },
+          "_ref": "portfolioIndex",
+          "_type": "reference",
+          "_weak": true
+        },
+        "scrollLink": false,
+        "target": false,
+        "text": "All Projects",
+        "textLink": false
+      },
+      "number": "two"
+    }
+  ]
+}

@@ -1,0 +1,612 @@
+{
+  "id": "XuTXUZhMCnonpANBvCtKRd",
+  "title": "Hudson Valley Pool House",
+  "slug": "hudson-valley-pool-house",
+  "readableLocation": "Red Hook, NY",
+  "image": "https://cdn.sanity.io/images/xi1ruvdt/production/41ac6f36ef05d259d30c1ed66d425cb0c6b8175d-1440x810.png",
+  "mobileImage": "https://cdn.sanity.io/images/xi1ruvdt/production/a7ab95882c3565136c2d9044b3548884c9c5f4f4-1080x1920.png",
+  "categories": [
+    {
+      "id": "3ed52592-1a8e-4837-8860-4ce30cf794e9",
+      "title": "ADU"
+    },
+    {
+      "id": "a11335c4-7389-404a-9503-aa11209d4a8e",
+      "title": "Studio"
+    },
+    {
+      "id": "9ad9de0f-6963-4fb8-929e-5a4aabec97d0",
+      "title": "1 Bath"
+    },
+    {
+      "id": "41c68a93-5849-45ed-be0c-ccbffcf67997",
+      "title": "<500 Sqft"
+    },
+    {
+      "id": "bdbe0b53-e452-4350-9c8b-fb4c901321fe",
+      "title": "ADU"
+    }
+  ],
+  "location": {
+    "lat": 41.99509,
+    "lng": -73.8754
+  },
+  "seo": {
+    "image": {
+      "_type": "image",
+      "asset": {
+        "url": "https://cdn.sanity.io/images/xi1ruvdt/production/41ac6f36ef05d259d30c1ed66d425cb0c6b8175d-1440x810.png",
+        "_ref": "image-41ac6f36ef05d259d30c1ed66d425cb0c6b8175d-1440x810-png"
+      }
+    },
+    "title": "Hudson Valley Pool House"
+  },
+  "pageModules": [
+    {
+      "_type": "textBlock",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Our client's existing property allowed for additional as-of-right development. We designed a phased approach to introduce a new pool house (with sleeping area) and a guest house. The first build phase is the pool house, which is based on a modified version of the TIE Cottage ADU."
+            }
+          ],
+          "markDefs": [],
+          "style": "h5"
+        },
+        {
+          "_type": "dataTable",
+          "rows": [
+            {
+              "_type": "row",
+              "label": "Bathroom",
+              "text": "1"
+            },
+            {
+              "_type": "row",
+              "label": "size",
+              "text": "421 sqft"
+            },
+            {
+              "_type": "row",
+              "label": "Usage",
+              "text": "Pool House"
+            },
+            {
+              "_type": "row",
+              "label": "Lot Size",
+              "text": "4 Acres"
+            },
+            {
+              "_type": "row",
+              "label": "Environment",
+              "text": "Meadow"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Complimentary Structure"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "The form and finish of the pool house outbuilding brings structure to the patio area and compliments the existing buildings on site."
+            }
+          ],
+          "markDefs": [],
+          "style": "largeText"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "mediaType": "video",
+        "video": {
+          "_id": "file-468a5f5e47319f5f5be622d5204827cce16d4762-mp4",
+          "_type": "sanity.fileAsset",
+          "asset": {
+            "url": "https://cdn.sanity.io/files/xi1ruvdt/production/9d20cd6707d4b67b8a57cff26fe45d0c490c5b87.mp4",
+            "_ref": "file-9d20cd6707d4b67b8a57cff26fe45d0c490c5b87-mp4",
+            "_type": "reference"
+          },
+          "assetId": "468a5f5e47319f5f5be622d5204827cce16d4762",
+          "extension": "mp4",
+          "mimeType": "video/mp4",
+          "originalFilename": "video-1749664431017-qwsa0m.mp4",
+          "path": "files/xi1ruvdt/production/468a5f5e47319f5f5be622d5204827cce16d4762.mp4",
+          "sha1hash": "468a5f5e47319f5f5be622d5204827cce16d4762",
+          "size": 6916796,
+          "uploadId": "bQwJ7t1Seh7OsJnT5rwPXUy3dHn12uck",
+          "url": "https://cdn.sanity.io/files/xi1ruvdt/production/468a5f5e47319f5f5be622d5204827cce16d4762.mp4"
+        }
+      },
+      "mediaSide": "left",
+      "multimedia": false
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Simple Composition"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "This modified Cottage ADU was designed with simple window and door openings, and a focus on the composition of the building elevation from every angle."
+            }
+          ],
+          "markDefs": [],
+          "style": "largeText"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "mediaType": "video",
+        "video": {
+          "_id": "file-882562b1465719512bee8c4cde5559c176af285a-mp4",
+          "_type": "sanity.fileAsset",
+          "asset": {
+            "url": "https://cdn.sanity.io/files/xi1ruvdt/production/882562b1465719512bee8c4cde5559c176af285a.mp4",
+            "_ref": "file-882562b1465719512bee8c4cde5559c176af285a-mp4",
+            "_type": "reference"
+          },
+          "assetId": "882562b1465719512bee8c4cde5559c176af285a",
+          "extension": "mp4",
+          "mimeType": "video/mp4",
+          "originalFilename": "video-1749664431023-kq741y.mp4",
+          "path": "files/xi1ruvdt/production/882562b1465719512bee8c4cde5559c176af285a.mp4",
+          "sha1hash": "882562b1465719512bee8c4cde5559c176af285a",
+          "size": 2912382,
+          "uploadId": "tIOZtfxQOrVwWDoAJc4toHR9KX1slEsF",
+          "url": "https://cdn.sanity.io/files/xi1ruvdt/production/882562b1465719512bee8c4cde5559c176af285a.mp4"
+        }
+      },
+      "mediaSide": "right",
+      "multimedia": false
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Simple Construction"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "To reduce excavation and foundation costs, the outbuilding is built on piers."
+            }
+          ],
+          "markDefs": [],
+          "style": "largeText"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "mediaType": "video",
+        "video": {
+          "_id": "file-a1383bbb3a3a005024b5f3a63bb563a235947cb1-mp4",
+          "_type": "sanity.fileAsset",
+          "asset": {
+            "url": "https://cdn.sanity.io/files/xi1ruvdt/production/a1383bbb3a3a005024b5f3a63bb563a235947cb1.mp4",
+            "_ref": "file-a1383bbb3a3a005024b5f3a63bb563a235947cb1-mp4",
+            "_type": "reference"
+          },
+          "assetId": "a1383bbb3a3a005024b5f3a63bb563a235947cb1",
+          "extension": "mp4",
+          "mimeType": "video/mp4",
+          "originalFilename": "video-1749664431024-cif32x.mp4",
+          "path": "files/xi1ruvdt/production/a1383bbb3a3a005024b5f3a63bb563a235947cb1.mp4",
+          "sha1hash": "a1383bbb3a3a005024b5f3a63bb563a235947cb1",
+          "size": 1743286,
+          "uploadId": "jyVbeyfU2QozbN3RBG4UAFTvW6vL7xQX",
+          "url": "https://cdn.sanity.io/files/xi1ruvdt/production/a1383bbb3a3a005024b5f3a63bb563a235947cb1.mp4"
+        }
+      },
+      "mediaSide": "left",
+      "multimedia": false
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Waterfront View"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "With a kitchenette and convertible seating / dining area, the main room in the outbuilding is big on function and small on square footage."
+            }
+          ],
+          "markDefs": [],
+          "style": "largeText"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "mediaType": "video",
+        "video": {
+          "_id": "file-3669ec6b526184b9643caf8b42100b1e373661eb-mp4",
+          "_type": "sanity.fileAsset",
+          "asset": {
+            "url": "https://cdn.sanity.io/files/xi1ruvdt/production/3669ec6b526184b9643caf8b42100b1e373661eb.mp4",
+            "_ref": "file-3669ec6b526184b9643caf8b42100b1e373661eb-mp4",
+            "_type": "reference"
+          },
+          "assetId": "3669ec6b526184b9643caf8b42100b1e373661eb",
+          "extension": "mp4",
+          "mimeType": "video/mp4",
+          "originalFilename": "video-1749664431024-2umi6n.mp4",
+          "path": "files/xi1ruvdt/production/3669ec6b526184b9643caf8b42100b1e373661eb.mp4",
+          "sha1hash": "3669ec6b526184b9643caf8b42100b1e373661eb",
+          "size": 2160859,
+          "uploadId": "dJgYqbfMlZGHUdtfxxY6WKXxFHeSUESG",
+          "url": "https://cdn.sanity.io/files/xi1ruvdt/production/3669ec6b526184b9643caf8b42100b1e373661eb.mp4"
+        }
+      },
+      "mediaSide": "right",
+      "multimedia": false
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Clean Lines"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "A simple palette of pine and baltic birch plywood brings together elevated minimalism with durability and utility."
+            }
+          ],
+          "markDefs": [],
+          "style": "largeText"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "mediaType": "video",
+        "video": {
+          "_id": "file-66a317007a8ed54e760819a0e01b00ea11409c98-mp4",
+          "_type": "sanity.fileAsset",
+          "asset": {
+            "url": "https://cdn.sanity.io/files/xi1ruvdt/production/66a317007a8ed54e760819a0e01b00ea11409c98.mp4",
+            "_ref": "file-66a317007a8ed54e760819a0e01b00ea11409c98-mp4",
+            "_type": "reference"
+          },
+          "assetId": "66a317007a8ed54e760819a0e01b00ea11409c98",
+          "extension": "mp4",
+          "mimeType": "video/mp4",
+          "originalFilename": "video-1749664431024-d9avi1.mp4",
+          "path": "files/xi1ruvdt/production/66a317007a8ed54e760819a0e01b00ea11409c98.mp4",
+          "sha1hash": "66a317007a8ed54e760819a0e01b00ea11409c98",
+          "size": 990051,
+          "uploadId": "4k8hjgUVuXn3buOk6zNSz7NG96UW6NOz",
+          "url": "https://cdn.sanity.io/files/xi1ruvdt/production/66a317007a8ed54e760819a0e01b00ea11409c98.mp4"
+        }
+      },
+      "mediaSide": "left",
+      "multimedia": false
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Everything you Need"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "..and nothing you don't. This outbuilding was designed to adhere to the target build costs without removing any necessary functions."
+            }
+          ],
+          "markDefs": [],
+          "style": "largeText"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "mediaType": "video",
+        "video": {
+          "_id": "file-1ba728aab887e16d33e9c84534a90c045ed491dc-mp4",
+          "_type": "sanity.fileAsset",
+          "asset": {
+            "url": "https://cdn.sanity.io/files/xi1ruvdt/production/1ba728aab887e16d33e9c84534a90c045ed491dc.mp4",
+            "_ref": "file-1ba728aab887e16d33e9c84534a90c045ed491dc-mp4",
+            "_type": "reference"
+          },
+          "assetId": "1ba728aab887e16d33e9c84534a90c045ed491dc",
+          "extension": "mp4",
+          "mimeType": "video/mp4",
+          "originalFilename": "video-1749664431025-jj3p3g.mp4",
+          "path": "files/xi1ruvdt/production/1ba728aab887e16d33e9c84534a90c045ed491dc.mp4",
+          "sha1hash": "1ba728aab887e16d33e9c84534a90c045ed491dc",
+          "size": 1328797,
+          "uploadId": "r5zPRXGtP4a6k9oo1DH2lIpKZ9bqMgmR",
+          "url": "https://cdn.sanity.io/files/xi1ruvdt/production/1ba728aab887e16d33e9c84534a90c045ed491dc.mp4"
+        }
+      },
+      "mediaSide": "right",
+      "multimedia": false
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "caption": "Site plan",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/5fb09802f4e39f454c080edee1ae5b108edc882c-1152x768.png",
+            "_ref": "image-5fb09802f4e39f454c080edee1ae5b108edc882c-1152x768-png"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "caption": "Ground Floor Plan",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/158166d8cc2e7ecf686cabe86bbc2d1b208b7a71-1152x768.png",
+            "_ref": "image-158166d8cc2e7ecf686cabe86bbc2d1b208b7a71-1152x768-png"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "caption": "Loft Floor Plan",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/4fdc1aca72a309757b2a4a33713023d8f8ea4c62-1152x768.png",
+            "_ref": "image-4fdc1aca72a309757b2a4a33713023d8f8ea4c62-1152x768-png"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "caption": "Front Elevation",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/736d7b5e0cf1adce6e65cf2d940003690e1eb8f6-1152x768.png",
+            "_ref": "image-736d7b5e0cf1adce6e65cf2d940003690e1eb8f6-1152x768-png"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "caption": "Axonometric View",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/8ecf9d3c5d38a21646d70dd62439d4a4375e9e76-1152x768.png",
+            "_ref": "image-8ecf9d3c5d38a21646d70dd62439d4a4375e9e76-1152x768-png"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "caption": "Exploded Axonometric View",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/706b767386770bc100217ca95250dd7bf150ac46-1152x1444.png",
+            "_ref": "image-706b767386770bc100217ca95250dd7bf150ac46-1152x1444-png"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Interiors"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "The interior palette is neutral and durable, designed both for long-term guest and high-traffic pool use."
+            }
+          ],
+          "markDefs": [],
+          "style": "largeText"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/6c5c1f97cd32350b4593945c277c47f9cf6dbf60-1080x1080.jpg",
+            "_ref": "image-6c5c1f97cd32350b4593945c277c47f9cf6dbf60-1080x1080-jpg"
+          }
+        },
+        "mediaType": "image"
+      },
+      "mediaSide": "right",
+      "multimedia": false
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/3059f2527bd2c5e014e369fa92653d9a9e68198e-1440x810.png",
+            "_ref": "image-3059f2527bd2c5e014e369fa92653d9a9e68198e-1440x810-png"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "cardsAcross",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Related Projects"
+            }
+          ],
+          "markDefs": [],
+          "style": "h3"
+        }
+      ],
+      "cards": [
+        {
+          "resolved": {
+            "_type": "portfolio",
+            "title": "Blueberry Hill ADU",
+            "slug": "/portfolio/blueberry-hill-adu"
+          },
+          "_ref": "XuTXUZhMCnonpANBvCtFon",
+          "_type": "projectCard"
+        },
+        {
+          "resolved": {
+            "_type": "portfolio",
+            "title": "Old Gladstone Hollow",
+            "slug": "/portfolio/old-gladstone-hollow"
+          },
+          "_ref": "QU3RHdxo2HOumu8Yeh8wIA",
+          "_type": "projectCard"
+        }
+      ],
+      "cta": {
+        "_type": "button",
+        "entry": {
+          "resolved": {
+            "_type": "portfolioIndex",
+            "title": null,
+            "slug": "/portfolio"
+          },
+          "_ref": "portfolioIndex",
+          "_type": "reference",
+          "_weak": true
+        },
+        "scrollLink": false,
+        "target": false,
+        "text": "All Projects",
+        "textLink": false
+      },
+      "number": "two"
+    }
+  ]
+}

@@ -1,0 +1,1838 @@
+{
+  "id": "0cca51a5-084d-41fa-a4e5-c1c0d39b3b0d",
+  "title": "Branch Berkeley Springs",
+  "slug": "branch-berkeley-springs",
+  "readableLocation": "Berkeley Springs, WV",
+  "image": "https://cdn.sanity.io/images/xi1ruvdt/production/334af504ced666d5f6fdff76e4aa0a5a2d11355a-4000x2250.jpg",
+  "mobileImage": "https://cdn.sanity.io/images/xi1ruvdt/production/da70caecdf4f6109c755ad7afaedb54d16db5703-1080x1920.png",
+  "categories": [
+    {
+      "id": "a0455486-b1d9-4748-8a98-854025f0436c",
+      "title": "6+ Bed"
+    },
+    {
+      "id": "848a889d-89ce-47eb-9a03-aac336235db3",
+      "title": "4+ Bath"
+    },
+    {
+      "id": "f18acdd5-c8de-4aef-93fa-1c8fe0058281",
+      "title": "Custom"
+    },
+    {
+      "id": "5da61c56-3f1c-434d-89a1-8356bd8f90ba",
+      "title": "3,000+ Sqft"
+    },
+    {
+      "id": "24fae7fa-6717-4943-83b1-f76259b7fd14",
+      "title": "Micro Hospitality"
+    }
+  ],
+  "location": {
+    "lat": 39.614163561841984,
+    "lng": -78.24916835625
+  },
+  "seo": {
+    "_type": "seo",
+    "noindex": false,
+    "title": "Branch Berkeley Springs"
+  },
+  "pageModules": [
+    {
+      "_type": "textBlock",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "text": "Strategy"
+            }
+          ],
+          "style": "label"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "text": "How do you develop 4 contiguous lots into a singular hospitality experience?"
+            }
+          ],
+          "style": "h5"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "text": "We crafted clusters of units that can be rented individually, booked out by a group, and are permitted as single residences."
+            }
+          ],
+          "style": "h5"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "text": "The existing landscape drove the layout. Instead of forcing a flat \"resort\" plan, the buildings step with the slope, providing a unique experience from each unit and privacy between them."
+            }
+          ],
+          "style": "h5"
+        },
+        {
+          "_type": "button",
+          "scrollLink": false,
+          "target": true,
+          "text": "See it on the map",
+          "textLink": false,
+          "url": "/portfolio?project=Branch+Berkeley+Springs"
+        },
+        {
+          "_type": "dataTable",
+          "rows": [
+            {
+              "_type": "row",
+              "label": "Client",
+              "text": "Branch"
+            },
+            {
+              "_type": "row",
+              "label": "Location",
+              "text": "Berkeley Springs, WV"
+            },
+            {
+              "_type": "row",
+              "label": "Use Case",
+              "text": "STR microhospitality"
+            },
+            {
+              "_type": "row",
+              "label": "Type setting",
+              "text": "11 units"
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "text": ""
+            }
+          ],
+          "style": "label"
+        }
+      ],
+      "isHeadline": false
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/0f4dd0e92124384b75b73479301e4f1ee3311ff4-1440x850.png",
+            "_ref": "image-0f4dd0e92124384b75b73479301e4f1ee3311ff4-1440x850-png",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "parallax": false
+    },
+    {
+      "_type": "textBlock",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "text": "Master Plan"
+            }
+          ],
+          "style": "label"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "text": "The master plan is organized as a small set of clusters, not a single row of units. The road brings you in, then the site opens up into a few distinct pockets. Each pocket has its own feel, and each unit has a clear approach so arrivals don’t feel like you’re walking through someone else’s space."
+            }
+          ],
+          "style": "h5"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "text": "Because the site is sloped, the foundations step down the hill and the buildings follow. That move does two things. It reduces the amount of “one big flat pad” work, and it gives the project a natural separation between units without relying on fences or distance."
+            }
+          ],
+          "style": "h5"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "text": "Wellness moments are placed so they’re easy to find but not in the middle of everything. Guests can opt in. If you want quiet, you can stay quiet. If you want a little loop to your day, it’s there."
+            }
+          ],
+          "style": "h5"
+        },
+        {
+          "_type": "dataTable",
+          "rows": [
+            {
+              "_type": "row",
+              "label": "Site structure",
+              "text": "Clustered clearings"
+            },
+            {
+              "_type": "row",
+              "label": "Access",
+              "text": "Simple arrival + short walks"
+            },
+            {
+              "_type": "row",
+              "label": "Topography",
+              "text": "Stepped foundations following grade"
+            },
+            {
+              "_type": "row",
+              "label": "Experience",
+              "text": "Private stays with optional shared moments"
+            }
+          ]
+        }
+      ],
+      "isHeadline": false
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/df9d793c6de94c1344eb6f49b90cf5a417daa733-1810x1534.png",
+            "_ref": "image-df9d793c6de94c1344eb6f49b90cf5a417daa733-1810x1534-png",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "parallax": false
+    },
+    {
+      "_type": "imageGrid",
+      "items": [
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/d2fbc3b03070101c03efabdc3cbb82989a58280f-2259x2096.png",
+              "_ref": "image-d2fbc3b03070101c03efabdc3cbb82989a58280f-2259x2096-png",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/a08f57b3bc2adc67873f6d4934a847ed47adf320-2259x2096.png",
+              "_ref": "image-a08f57b3bc2adc67873f6d4934a847ed47adf320-2259x2096-png",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/472ad2c3c9bd02e4aa67490a3cbf5799f760d950-2259x2096.png",
+              "_ref": "image-472ad2c3c9bd02e4aa67490a3cbf5799f760d950-2259x2096-png",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/0aa4ed6bac871b725086bf26d137546f3129466d-2259x2096.png",
+              "_ref": "image-0aa4ed6bac871b725086bf26d137546f3129466d-2259x2096-png",
+              "_type": "reference"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "_type": "imageSlider",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "text": ""
+            }
+          ],
+          "style": "normal"
+        }
+      ],
+      "items": [
+        {
+          "_type": "item",
+          "caption": "Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/a4e7362766f1c3b22efd0ac21061eead8bff6c90-2304x1536.jpg",
+              "_ref": "image-a4e7362766f1c3b22efd0ac21061eead8bff6c90-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/ffbf99f9455806fbe8180d4b1c339ff53a45587a-2304x1536.jpg",
+              "_ref": "image-ffbf99f9455806fbe8180d4b1c339ff53a45587a-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/196077c8ee7f8bf4852956a3e9091e0d8f36af55-2304x1536.jpg",
+              "_ref": "image-196077c8ee7f8bf4852956a3e9091e0d8f36af55-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/5f23beb335b3e22d904881e5e05fb59c7dbcb3e0-2304x1536.jpg",
+              "_ref": "image-5f23beb335b3e22d904881e5e05fb59c7dbcb3e0-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/6000079dbe78a9376dcbe3dea17c0da6b3233007-4000x2251.jpg",
+            "_ref": "image-6000079dbe78a9376dcbe3dea17c0da6b3233007-4000x2251-jpg",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "parallax": false
+    },
+    {
+      "_type": "textBlock",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "text": "Unit Design"
+            }
+          ],
+          "style": "label"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "text": "Branch needed a set of units that could serve different groups without making the project feel like a random mix. The solution was a small family of suites that share a common language, then let siting and outdoor space do the differentiating."
+            }
+          ],
+          "style": "h5"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "text": "Every unit is designed around the same basic expectations: a comfortable main room, real light, a strong connection outside, and layouts that work for both a quick weekend and a longer stay. The differences are in scale and use case. Some suites are meant for couples. Some are meant for families. One is meant for groups that want to be together."
+            }
+          ],
+          "style": "h5"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "text": "The result is a property where the experience changes by where you land on the site, not because the architecture is trying to perform."
+            }
+          ],
+          "style": "h5"
+        },
+        {
+          "_type": "dataTable",
+          "rows": [
+            {
+              "_type": "row",
+              "label": "Unit family",
+              "text": "Multiple suite types under one design language"
+            },
+            {
+              "_type": "row",
+              "label": "Siting",
+              "text": "Each unit gets a clear threshold and outdoor space"
+            },
+            {
+              "_type": "row",
+              "label": "Operations",
+              "text": "Built for STR turnover and durability"
+            },
+            {
+              "_type": "row",
+              "label": "Guest mix",
+              "text": "Couples, families, and groups"
+            }
+          ]
+        }
+      ],
+      "isHeadline": false
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "text": "Cluster"
+            }
+          ],
+          "style": "h5"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "text": "The three unit types are clustered together, connected by outdoor decking, boardwalks and amenity spaces."
+            }
+          ],
+          "style": "normal"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/8bae5e4d2cf3db1e13495e5e98167f6aa139a3ae-835x835.png",
+            "_ref": "image-8bae5e4d2cf3db1e13495e5e98167f6aa139a3ae-835x835-png",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "video",
+        "video": {
+          "_type": "file",
+          "asset": {
+            "url": "https://cdn.sanity.io/files/xi1ruvdt/production/0a258c9df71166078b0c0f33aced2cb4222eb861.mp4",
+            "_ref": "file-0a258c9df71166078b0c0f33aced2cb4222eb861-mp4",
+            "_type": "reference"
+          }
+        }
+      },
+      "mediaSide": "left",
+      "multimedia": false
+    },
+    {
+      "_type": "imageSlider",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "text": ""
+            }
+          ],
+          "style": "normal"
+        }
+      ],
+      "items": [
+        {
+          "_type": "item",
+          "caption": "Lower Level Plan",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/9e64e007865d8794ec27f11a5dffd9f31b9a74df-2304x1536.png",
+              "_ref": "image-9e64e007865d8794ec27f11a5dffd9f31b9a74df-2304x1536-png",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Ground Floor Plan",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/35a21022dfbd85e6c4fc8adce2f688bca4787cc0-2304x1536.jpg",
+              "_ref": "image-35a21022dfbd85e6c4fc8adce2f688bca4787cc0-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Upper Level Plan",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/bc596f753c0447dfbdc1d36a0b1ab962a9099767-2304x1536.jpg",
+              "_ref": "image-bc596f753c0447dfbdc1d36a0b1ab962a9099767-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "text": "Hideaway Suite"
+            }
+          ],
+          "style": "h5"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "text": "Hideaway is the smaller, more flexible unit — designed for short stays, quick resets, and year-round use. It sleeps four comfortably with a pull-out sofa, so it works for a couple, a solo trip, or a small family that wants a simple basecamp."
+            }
+          ],
+          "style": "normal"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/8bae5e4d2cf3db1e13495e5e98167f6aa139a3ae-835x835.png",
+            "_ref": "image-8bae5e4d2cf3db1e13495e5e98167f6aa139a3ae-835x835-png",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "mediaSide": "right",
+      "multimedia": false
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "text": "It’s pragmatic in all the right ways"
+            }
+          ],
+          "style": "h5"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "text": "An efficient layout, good storage, and a main room that feels bigger than the footprint because it opens to the outside."
+            }
+          ],
+          "style": "normal"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/8bae5e4d2cf3db1e13495e5e98167f6aa139a3ae-835x835.png",
+            "_ref": "image-8bae5e4d2cf3db1e13495e5e98167f6aa139a3ae-835x835-png",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "video",
+        "video": {
+          "_type": "file",
+          "asset": {
+            "url": "https://cdn.sanity.io/files/xi1ruvdt/production/9e9dea7be739a2cb3e0e77328f625d1c7ce4248c.mp4",
+            "_ref": "file-9e9dea7be739a2cb3e0e77328f625d1c7ce4248c-mp4",
+            "_type": "reference"
+          }
+        }
+      },
+      "mediaSide": "left",
+      "multimedia": false
+    },
+    {
+      "_type": "imageSlider",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "text": ""
+            }
+          ],
+          "style": "normal"
+        }
+      ],
+      "items": [
+        {
+          "_type": "item",
+          "caption": "Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/a56ab79da2d4b8946fc6ae1f09453328c17f6dc7-2304x1536.jpg",
+              "_ref": "image-a56ab79da2d4b8946fc6ae1f09453328c17f6dc7-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Floor Plan",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/76a7ab5ee4f47ffcccaa52751cc55b4a51b7e0b1-2304x1536.jpg",
+              "_ref": "image-76a7ab5ee4f47ffcccaa52751cc55b4a51b7e0b1-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Floor Plan",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/1f7d63c5e991cba948e7c2495512edd7a24b8128-2304x1536.jpg",
+              "_ref": "image-1f7d63c5e991cba948e7c2495512edd7a24b8128-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "text": "Hearth Suite"
+            }
+          ],
+          "style": "h5"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "text": "Hearth is the gathering suite. It’s where a group can spend time together: meals, games, long conversations, and the kind of weekend where nobody’s checking the clock."
+            }
+          ],
+          "style": "normal"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/fd0a4f08b659bc5035ebb9c60c69a4582f171326-835x835.png",
+            "_ref": "image-fd0a4f08b659bc5035ebb9c60c69a4582f171326-835x835-png",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "mediaSide": "right",
+      "multimedia": false
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "text": "Where Life Gathers"
+            }
+          ],
+          "style": "h5"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "text": "As guests arrive, they move naturally from the entry into an open living room, through to the dining room and kitchen — a sequence that invites conversation, shared meals and easy hospitality. This is the social heart of the home, a place that feels both generous and welcoming."
+            }
+          ],
+          "style": "normal"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "text": ""
+            }
+          ],
+          "style": "normal"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/fd0a4f08b659bc5035ebb9c60c69a4582f171326-835x835.png",
+            "_ref": "image-fd0a4f08b659bc5035ebb9c60c69a4582f171326-835x835-png",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "video",
+        "video": {
+          "_type": "file",
+          "asset": {
+            "url": "https://cdn.sanity.io/files/xi1ruvdt/production/d342884be109f6401489c524443e93f8fc479a9f.mp4",
+            "_ref": "file-d342884be109f6401489c524443e93f8fc479a9f-mp4",
+            "_type": "reference"
+          }
+        }
+      },
+      "mediaSide": "left",
+      "multimedia": false
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "text": "Where You Withdraw"
+            }
+          ],
+          "style": "h5"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "text": "Downstairs belongs to rest and quiet. The bedrooms open through wide sliding doors that blur the line between interior and landscape, letting light and views become part of the room itself. It is a level meant for sleeping, for stillness, and for waking up to something worth seeing."
+            }
+          ],
+          "style": "normal"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/fd0a4f08b659bc5035ebb9c60c69a4582f171326-835x835.png",
+            "_ref": "image-fd0a4f08b659bc5035ebb9c60c69a4582f171326-835x835-png",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "video",
+        "video": {
+          "_type": "file",
+          "asset": {
+            "url": "https://cdn.sanity.io/files/xi1ruvdt/production/866a7006239d03c7bbb04491eeb40aeab1340252.mp4",
+            "_ref": "file-866a7006239d03c7bbb04491eeb40aeab1340252-mp4",
+            "_type": "reference"
+          }
+        }
+      },
+      "mediaSide": "right",
+      "multimedia": false
+    },
+    {
+      "_type": "imageSlider",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "text": ""
+            }
+          ],
+          "style": "normal"
+        }
+      ],
+      "items": [
+        {
+          "_type": "item",
+          "caption": "Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/7d9c10de1f54ddf24e359fbb20c8ca9648d2df9a-2304x1536.jpg",
+              "_ref": "image-7d9c10de1f54ddf24e359fbb20c8ca9648d2df9a-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Ground Floor Plan",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/a09aa0594e2b7aa4cf182272dccff8d64de47cba-2304x1536.jpg",
+              "_ref": "image-a09aa0594e2b7aa4cf182272dccff8d64de47cba-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Ground Floor Plan",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/c414ea1e8e5bd52a10ded82d64e2cda4268a6f79-2304x1536.jpg",
+              "_ref": "image-c414ea1e8e5bd52a10ded82d64e2cda4268a6f79-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Loft Floor Plan",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/059cf872bae9b702c1bd81c79b45c2fe958d0e56-2304x1536.jpg",
+              "_ref": "image-059cf872bae9b702c1bd81c79b45c2fe958d0e56-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Loft Floor Plan",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/cbc79af173f7dc294c0d5528a22c76c2b775ad51-2304x1536.jpg",
+              "_ref": "image-cbc79af173f7dc294c0d5528a22c76c2b775ad51-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "text": "Homeaway Suite"
+            }
+          ],
+          "style": "h5"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "text": "A compact 2 bedroom suite perfect for small families, a pair of couples or a couple looking for a longer stay with a dedicated office space."
+            }
+          ],
+          "style": "normal"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/af15424e3c82e3abf7834c46d36faaedf6d814af-835x835.png",
+            "_ref": "image-af15424e3c82e3abf7834c46d36faaedf6d814af-835x835-png",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "mediaSide": "right",
+      "multimedia": false
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "text": "Everything Within Reach"
+            }
+          ],
+          "style": "h5"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "text": "The living room and kitchen share one open, sociable space, while the bedroom sits apart for quiet and rest. A loft above offers a tucked away place to unwind. Throughout, direct access to the outdoors keeps the home connected to the landscape beyond."
+            }
+          ],
+          "style": "normal"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/af15424e3c82e3abf7834c46d36faaedf6d814af-835x835.png",
+            "_ref": "image-af15424e3c82e3abf7834c46d36faaedf6d814af-835x835-png",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "video",
+        "video": {
+          "_type": "file",
+          "asset": {
+            "url": "https://cdn.sanity.io/files/xi1ruvdt/production/0a73b64149a9076727484359bba40678b8a82d61.mp4",
+            "_ref": "file-0a73b64149a9076727484359bba40678b8a82d61-mp4",
+            "_type": "reference"
+          }
+        }
+      },
+      "mediaSide": "left",
+      "multimedia": false
+    },
+    {
+      "_type": "imageSlider",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "text": ""
+            }
+          ],
+          "style": "normal"
+        }
+      ],
+      "items": [
+        {
+          "_type": "item",
+          "caption": "Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/092339dd90f6baca6ff65862bcc033ea2f1bb9d2-2304x1536.jpg",
+              "_ref": "image-092339dd90f6baca6ff65862bcc033ea2f1bb9d2-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Ground Floor Plan",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/65a1873b8e63558f4a920e8b22533abb38db32e8-2304x1536.jpg",
+              "_ref": "image-65a1873b8e63558f4a920e8b22533abb38db32e8-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Ground Floor Plan",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/1a3446277264380a0af5e4d94a12d47381dc59d4-2304x1536.jpg",
+              "_ref": "image-1a3446277264380a0af5e4d94a12d47381dc59d4-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Loft Floor Plan",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/d2f5d94ff89f92bb4acd4dec59361ac79cb54107-2304x1536.jpg",
+              "_ref": "image-d2f5d94ff89f92bb4acd4dec59361ac79cb54107-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Loft Floor Plan",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/73d1fcd527d8262e97be27bfaf2315d6a48c2efc-2304x1536.jpg",
+              "_ref": "image-73d1fcd527d8262e97be27bfaf2315d6a48c2efc-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "_type": "accordion",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "text": ""
+            }
+          ],
+          "style": "h3"
+        }
+      ],
+      "mainMedia": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/a1ae41eed3bc13c7eb70eab4999d713f0a03ecb6-2878x1940.png",
+            "_ref": "image-a1ae41eed3bc13c7eb70eab4999d713f0a03ecb6-2878x1940-png",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image",
+        "video": {
+          "_type": "file",
+          "asset": {
+            "url": "https://cdn.sanity.io/files/xi1ruvdt/production/d2edc59a05ef390a862308a25f70a04b55bc256b.mp4",
+            "_ref": "file-d2edc59a05ef390a862308a25f70a04b55bc256b-mp4",
+            "_type": "reference"
+          }
+        }
+      },
+      "multiMedia": true,
+      "rows": [
+        {
+          "_type": "row",
+          "blockText": [
+            {
+              "_type": "block",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "The Hilltop Suites run parallel to the topography so that the units and decking feel like they define the ridgeline. From this higher elevation, we made surethat each unit is oriented towards the view."
+                }
+              ],
+              "style": "normal"
+            },
+            {
+              "_type": "block",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": ""
+                }
+              ],
+              "style": "label"
+            }
+          ],
+          "headline": "Hilltop Suites",
+          "rowMedia": {
+            "_type": "media",
+            "image": {
+              "_type": "image",
+              "asset": {
+                "url": "https://cdn.sanity.io/images/xi1ruvdt/production/8744a004e2a844cc356649ee8306ac6a4fb06dfa-1670x1096.jpg",
+                "_ref": "image-8744a004e2a844cc356649ee8306ac6a4fb06dfa-1670x1096-jpg",
+                "_type": "reference"
+              }
+            },
+            "mediaType": "image"
+          }
+        },
+        {
+          "_type": "row",
+          "blockText": [
+            {
+              "_type": "block",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "These suites are meant to feel grounded and tucked in. They lean into the near views and the quiet of the woods. They’re the choice for guests who want to arrive, settle, and disappear for a bit."
+                }
+              ],
+              "style": "normal"
+            }
+          ],
+          "headline": "Valley Suites",
+          "rowMedia": {
+            "_type": "media",
+            "image": {
+              "_type": "image",
+              "asset": {
+                "url": "https://cdn.sanity.io/images/xi1ruvdt/production/cc5b15abfc30445c49ee9fc250469736683f0105-1670x1096.jpg",
+                "_ref": "image-cc5b15abfc30445c49ee9fc250469736683f0105-1670x1096-jpg",
+                "_type": "reference"
+              }
+            },
+            "mediaType": "image"
+          }
+        },
+        {
+          "_type": "row",
+          "blockText": [
+            {
+              "_type": "block",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "These suites are placed for the long look outward. Same calm interiors and straightforward plans, but with the view doing more of the work. They’re for guests who want the “wake up and stare” version of Berkeley Springs."
+                }
+              ],
+              "style": "normal"
+            }
+          ],
+          "headline": "Vista Suites",
+          "rowMedia": {
+            "_type": "media",
+            "image": {
+              "_type": "image",
+              "asset": {
+                "url": "https://cdn.sanity.io/images/xi1ruvdt/production/ed1a2da3a488297a8feac5a0695ab8dd422bf9d0-1670x1096.jpg",
+                "_ref": "image-ed1a2da3a488297a8feac5a0695ab8dd422bf9d0-1670x1096-jpg",
+                "_type": "reference"
+              }
+            },
+            "mediaType": "image"
+          }
+        }
+      ],
+      "wMedia": true
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/1d14dd3d98980f7f7b3770428f5445303ab2f6d2-3000x1688.jpg",
+            "_ref": "image-1d14dd3d98980f7f7b3770428f5445303ab2f6d2-3000x1688-jpg",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "parallax": false
+    },
+    {
+      "_type": "textBlock",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "text": "Interiors & Finishes"
+            }
+          ],
+          "style": "label"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "text": "The interior finishes speak to the history of the location. Berkeley Springs is the site of a historic hot springs, and was frequented in Colonial America for its restorative qualities. We wanted to speak to that early American past with a palette that combines hammered metals, Federal-style millwork, and colors that would feel at home 250 years ago."
+            }
+          ],
+          "style": "h5"
+        },
+        {
+          "_type": "dataTable",
+          "rows": [
+            {
+              "_type": "row",
+              "label": "Direction",
+              "text": "Warm, calm, durable"
+            },
+            {
+              "_type": "row",
+              "label": "Material kit",
+              "text": "Wood-forward, muted tones"
+            },
+            {
+              "_type": "row",
+              "label": "Details",
+              "text": "Simple, clean, easy to maintain"
+            },
+            {
+              "_type": "row",
+              "label": "Feel",
+              "text": "Retreat-grade comfort, STR-ready execution"
+            }
+          ]
+        }
+      ],
+      "isHeadline": false
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/19f60c71c0ff25006cb9253e32448317173e144d-1440x850.png",
+            "_ref": "image-19f60c71c0ff25006cb9253e32448317173e144d-1440x850-png",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "parallax": false
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "text": "Interior Approach"
+            }
+          ],
+          "style": "h5"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "text": "Two interior directions, one goal: make the suites feel rooted in the region and easy to live in. Calm spaces that still have personality."
+            }
+          ],
+          "style": "normal"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/f9cb257a8d7484f0b2987b5cf6987f333dcf35c6-1024x1024.png",
+            "_ref": "image-f9cb257a8d7484f0b2987b5cf6987f333dcf35c6-1024x1024-png",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "mediaSide": "right",
+      "multimedia": false
+    },
+    {
+      "_type": "imageGrid",
+      "items": [
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/c701384796df9dfd05eb0c4ad0d651fd896cfa0b-2304x1536.jpg",
+              "_ref": "image-c701384796df9dfd05eb0c4ad0d651fd896cfa0b-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/471f6542910e8a32dfeeda04b859a08cdcbc6442-2304x1536.jpg",
+              "_ref": "image-471f6542910e8a32dfeeda04b859a08cdcbc6442-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/745ba9dafeae7611fcd700f85ee72facc3688cfc-2304x1536.jpg",
+              "_ref": "image-745ba9dafeae7611fcd700f85ee72facc3688cfc-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/b083ef878ec8fa6dbb5c5881fce11dadb7880355-2304x1536.jpg",
+              "_ref": "image-b083ef878ec8fa6dbb5c5881fce11dadb7880355-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/00a93467cd57da2f783abf88ac8fe0fed20426cd-3001x1688.jpg",
+            "_ref": "image-00a93467cd57da2f783abf88ac8fe0fed20426cd-3001x1688-jpg",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "parallax": false
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/2680de1d8bddc12b37dcfbe020cc169bccfa87e0-4000x2251.jpg",
+            "_ref": "image-2680de1d8bddc12b37dcfbe020cc169bccfa87e0-4000x2251-jpg",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "parallax": false
+    },
+    {
+      "_type": "textBlock",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "text": "Amenities & Guest Experience"
+            }
+          ],
+          "style": "label"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "text": "The guest experience is built around simple options. You can come here and do nothing. Or you can build a day out of small rituals: a short walk, a soak, a fire, a late dinner, a slow morning. The property supports both without making either one feel like the “correct” way to stay."
+            }
+          ],
+          "style": "h5"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "text": "Because the units are spread across the hillside, moving through the site is part of the experience. You get little shifts in light and view as you go. It feels natural, not programmed."
+            }
+          ],
+          "style": "h5"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "text": "The shared amenities are there to give the property a pulse, especially when multiple units are booked together. But the baseline experience is still privacy first."
+            }
+          ],
+          "style": "h5"
+        },
+        {
+          "_type": "dataTable",
+          "rows": [
+            {
+              "_type": "row",
+              "label": "Stay modes",
+              "text": "Solo quiet or group weekend"
+            },
+            {
+              "_type": "row",
+              "label": "Wellness",
+              "text": "Optional loop across the site"
+            },
+            {
+              "_type": "row",
+              "label": "Outdoor life",
+              "text": "Decks, fire moments, small clearings"
+            },
+            {
+              "_type": "row",
+              "label": "Flow",
+              "text": "Walkable clusters, not a single strip of units"
+            }
+          ]
+        }
+      ],
+      "isHeadline": false
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "text": "A site that works in every season"
+            }
+          ],
+          "style": "h5"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "text": "In summer, the whole place moves outside. In winter, the cabins pull you back in. The layouts, thresholds, and outdoor moments are designed so both seasons feel like the point."
+            }
+          ],
+          "style": "normal"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/5194a3c41131afd56882996e2f1ad9df69344b30-3200x4000.jpg",
+            "_ref": "image-5194a3c41131afd56882996e2f1ad9df69344b30-3200x4000-jpg",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "mediaSide": "right",
+      "multimedia": false
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "text": "A retreat that still feels close to town"
+            }
+          ],
+          "style": "h5"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "text": "You’re in the woods, but Berkeley Springs is nearby. That mix is part of Branch’s model: nature when you want it, food and culture when you don’t want to cook."
+            }
+          ],
+          "style": "normal"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/181c36e91587d859ff36117dabe712b77a8530b8-3000x3000.jpg",
+            "_ref": "image-181c36e91587d859ff36117dabe712b77a8530b8-3000x3000-jpg",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "mediaSide": "left",
+      "multimedia": false
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "text": "Shared, but not crowded"
+            }
+          ],
+          "style": "h5"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "text": "When multiple units are booked together, the property feels social. When they aren’t, it still feels quiet. That’s mostly a planning problem, and this site plan solves it."
+            }
+          ],
+          "style": "normal"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/fb7d4c1a37b3d021df20877dd35ccf07b6b72ca5-3200x4000.jpg",
+            "_ref": "image-fb7d4c1a37b3d021df20877dd35ccf07b6b72ca5-3200x4000-jpg",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "mediaSide": "right",
+      "multimedia": false
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/334af504ced666d5f6fdff76e4aa0a5a2d11355a-4000x2250.jpg",
+            "_ref": "image-334af504ced666d5f6fdff76e4aa0a5a2d11355a-4000x2250-jpg",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "video",
+        "video": {
+          "_type": "file",
+          "asset": {
+            "url": "https://cdn.sanity.io/files/xi1ruvdt/production/def8370308ca269a51b28c9efb2c5e2bde767f7a.mp4",
+            "_ref": "file-def8370308ca269a51b28c9efb2c5e2bde767f7a-mp4",
+            "_type": "reference"
+          }
+        }
+      },
+      "parallax": false
+    },
+    {
+      "_type": "textBlock",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "text": "In Progress"
+            }
+          ],
+          "style": "h3"
+        }
+      ],
+      "isHeadline": true
+    },
+    {
+      "_type": "imageGrid",
+      "items": [
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/df03a6797534b867a35a7d8bebdaa2f52ffe4001-4032x3024.jpg",
+              "_ref": "image-df03a6797534b867a35a7d8bebdaa2f52ffe4001-4032x3024-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/5bf41a13079d9f0fe93920f93580281df9e7e4fe-3024x4032.jpg",
+              "_ref": "image-5bf41a13079d9f0fe93920f93580281df9e7e4fe-3024x4032-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/eb494e2adc1e4bd59cde67a012f96953b285ec5f-4032x3024.jpg",
+              "_ref": "image-eb494e2adc1e4bd59cde67a012f96953b285ec5f-4032x3024-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/1a4a092321136a15af27b14bba223218986869c1-1278x1378.png",
+              "_ref": "image-1a4a092321136a15af27b14bba223218986869c1-1278x1378-png",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/ba62859d072f1aad7a6318b5b922b31ef4bf3f27-4032x2268.jpg",
+              "_ref": "image-ba62859d072f1aad7a6318b5b922b31ef4bf3f27-4032x2268-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/d98559d56548b6b5e87b91ec2f139775e203e2fa-4032x2268.jpg",
+              "_ref": "image-d98559d56548b6b5e87b91ec2f139775e203e2fa-4032x2268-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/6066d48d1c365e16f21a397538674becc6bb24d4-4032x2268.jpg",
+              "_ref": "image-6066d48d1c365e16f21a397538674becc6bb24d4-4032x2268-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/ac965d4852b2b3b93d5db25bbd90b8591df39bdd-4032x2268.jpg",
+              "_ref": "image-ac965d4852b2b3b93d5db25bbd90b8591df39bdd-4032x2268-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/92a8a27de9782613b0bc01b4aa17f6d5862dff0e-4032x2268.jpg",
+              "_ref": "image-92a8a27de9782613b0bc01b4aa17f6d5862dff0e-4032x2268-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/ef48ef3b4003563ebd69075725805d406c52a58f-4284x5712.jpg",
+              "_ref": "image-ef48ef3b4003563ebd69075725805d406c52a58f-4284x5712-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/2f43dc86876720df2515565546bf2253b7b4648b-4284x5712.jpg",
+              "_ref": "image-2f43dc86876720df2515565546bf2253b7b4648b-4284x5712-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/6df5cf5cc56b7b42fa1d8aff38f78ba89eec6250-4032x2268.jpg",
+              "_ref": "image-6df5cf5cc56b7b42fa1d8aff38f78ba89eec6250-4032x2268-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/12cb64616fd76c3023cdb52aae8ca740b5017b24-4032x2268.jpg",
+              "_ref": "image-12cb64616fd76c3023cdb52aae8ca740b5017b24-4032x2268-jpg",
+              "_type": "reference"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "_type": "stats",
+      "label": "Results",
+      "layout": "inline",
+      "stats": [
+        {
+          "_type": "stat",
+          "headline": "04",
+          "text": "Contiguous Lots"
+        },
+        {
+          "_type": "stat",
+          "headline": "11",
+          "text": "Guest units in 4 clusters"
+        }
+      ]
+    },
+    {
+      "_type": "cardsAcross",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "text": "Related Projects"
+            }
+          ],
+          "style": "h3"
+        }
+      ],
+      "cards": [
+        {
+          "resolved": {
+            "_type": "portfolio",
+            "title": "Medo Resorts",
+            "slug": "/portfolio/medo-resorts"
+          },
+          "_ref": "42c04853-9daf-4d09-9375-1aee3eaff77b",
+          "_type": "projectCard"
+        },
+        {
+          "resolved": {
+            "_type": "portfolio",
+            "title": "Gulf Road",
+            "slug": "/portfolio/gulf-road"
+          },
+          "_ref": "Td302IfrfX8l8NAesLuEg9",
+          "_type": "projectCard"
+        }
+      ],
+      "cta": {
+        "_type": "button",
+        "entry": {
+          "resolved": {
+            "_type": "portfolioIndex",
+            "title": null,
+            "slug": "/portfolio"
+          },
+          "_ref": "portfolioIndex",
+          "_type": "reference",
+          "_weak": true
+        },
+        "scrollLink": false,
+        "target": false,
+        "text": "All Projects",
+        "textLink": false
+      },
+      "number": "two"
+    }
+  ]
+}

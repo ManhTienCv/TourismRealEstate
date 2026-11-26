@@ -1,0 +1,1197 @@
+{
+  "id": "2eec6a98-c698-4972-91cc-64d161bd321d",
+  "title": "Meeker Hollow Road",
+  "slug": "meeker-hollow-road",
+  "readableLocation": "Roxbury, NY",
+  "image": "https://cdn.sanity.io/images/xi1ruvdt/production/c010cf77285b234b5fac121eaad4340d8f013132-4000x2250.jpg",
+  "mobileImage": "https://cdn.sanity.io/images/xi1ruvdt/production/f4c904ba96efb537f31c41136847a72730dd32d9-1080x1920.png",
+  "categories": [
+    {
+      "id": "2b2cce19-5cd4-4df1-9043-e0009ceb838b",
+      "title": "Village"
+    },
+    {
+      "id": "abd6fe98-e64e-4d4c-a89c-8da4db454842",
+      "title": "Dogtrot"
+    },
+    {
+      "id": "5da61c56-3f1c-434d-89a1-8356bd8f90ba",
+      "title": "3,000+ Sqft"
+    },
+    {
+      "id": "a0455486-b1d9-4748-8a98-854025f0436c",
+      "title": "6+ Bed"
+    },
+    {
+      "id": "24fae7fa-6717-4943-83b1-f76259b7fd14",
+      "title": "Micro Hospitality"
+    },
+    {
+      "id": "3ed52592-1a8e-4837-8860-4ce30cf794e9",
+      "title": "ADU"
+    }
+  ],
+  "location": {
+    "lat": 42.27247670000001,
+    "lng": -74.6265643
+  },
+  "seo": {
+    "_type": "seo",
+    "noindex": false,
+    "title": "Meeker Hollow Road"
+  },
+  "pageModules": [
+    {
+      "_type": "textBlock",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Strategy"
+            }
+          ],
+          "markDefs": [],
+          "style": "label"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Meeker Hollow was already a successful wedding venue when we first met our client. The problem was simple: the venue needed more capacity for wedding party guests to stay for the weekend. The owner wanted the added guest rooms to feel intentional, rather than a row of rentals dropped in a field."
+            }
+          ],
+          "markDefs": [],
+          "style": "h5"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "So we approached the expansion like a tiny town. A few buildings grouped around shared outdoor space, with clear paths between them, and enough spacing that each unit still has its own front door moment. When the whole property is booked, it reads as one collective experience. When units are rented individually, guests can keep to themselves."
+            }
+          ],
+          "markDefs": [],
+          "style": "h5"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "The unit mix is built from two ingredients: custom TIE ADUs and our Dogtrot standard. That combination lets the “village” feel varied, while keeping the project buildable and repeatable."
+            }
+          ],
+          "markDefs": [],
+          "style": "h5"
+        },
+        {
+          "_type": "button",
+          "scrollLink": false,
+          "target": true,
+          "text": "See It on the Map",
+          "textLink": false,
+          "url": "/portfolio/?project=Meeker+Hollow+Road"
+        },
+        {
+          "_type": "dataTable",
+          "rows": [
+            {
+              "_type": "row",
+              "label": "Units",
+              "text": "9"
+            },
+            {
+              "_type": "row",
+              "label": "Amenities Space",
+              "text": "Hot Tub and Sauna"
+            },
+            {
+              "_type": "row",
+              "label": "Size",
+              "text": "5500 Sqft"
+            },
+            {
+              "_type": "row",
+              "label": "Usage",
+              "text": "Micro-Hospitality"
+            },
+            {
+              "_type": "row",
+              "label": "Lot Size",
+              "text": "20 Acres"
+            },
+            {
+              "_type": "row",
+              "label": "Land Type",
+              "text": " Meadow + Wooded Edge"
+            }
+          ]
+        }
+      ],
+      "isHeadline": false
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/6f9268df696bf29a1979f05dd4e7cc7f08057f8c-2610x1740.jpg",
+            "_ref": "image-6f9268df696bf29a1979f05dd4e7cc7f08057f8c-2610x1740-jpg",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "parallax": false
+    },
+    {
+      "_type": "textBlock",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Master Plan"
+            }
+          ],
+          "markDefs": [],
+          "style": "label"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "The site plan puts the new units in the meadow, close enough to feel connected, but not so tight that you lose privacy. The buildings create a few outdoor “rooms” that work for different moments: morning coffee, kids running around, a quiet drink after the reception, a place to gather before everyone heads over to the main venue."
+            }
+          ],
+          "markDefs": [],
+          "style": "h5"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Paths are straightforward. You can navigate the cluster without thinking about it. The goal is that a wedding party can take over the whole place and move around as a group, while individual guests still have the option to disappear for a bit."
+            }
+          ],
+          "markDefs": [],
+          "style": "h5"
+        }
+      ],
+      "isHeadline": false
+    },
+    {
+      "_type": "imageSlider",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": ""
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        }
+      ],
+      "items": [
+        {
+          "_type": "item",
+          "caption": "Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/f73ab232a17a56555104a71f2224fa1fdcea31c2-2304x1536.jpg",
+              "_ref": "image-f73ab232a17a56555104a71f2224fa1fdcea31c2-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/e706c4a583b30ad8747ce00437ce21c826a3a7ae-2304x1536.jpg",
+              "_ref": "image-e706c4a583b30ad8747ce00437ce21c826a3a7ae-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/875eb11313c8560e8ad90b04ac41998bcd411e65-2304x1536.jpg",
+              "_ref": "image-875eb11313c8560e8ad90b04ac41998bcd411e65-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/661e9290271c764db18a4be86ff8cb6194f501b2-2304x1536.jpg",
+              "_ref": "image-661e9290271c764db18a4be86ff8cb6194f501b2-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "A Natural Extension of the Property"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "This addition is meant to feel like it was always part of the property. Same rural simplicity, but with a clearer plan and a better guest experience. You arrive, you know where you are, and you can tell there’s a center to the cluster."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "mediaType": "video",
+        "video": {
+          "_type": "file",
+          "asset": {
+            "url": "https://cdn.sanity.io/files/xi1ruvdt/production/f76ad4a56d40d03c2c997186a1e451e468b72105.mp4",
+            "_ref": "file-f76ad4a56d40d03c2c997186a1e451e468b72105-mp4",
+            "_type": "reference"
+          }
+        }
+      },
+      "mediaSide": "left",
+      "multimedia": false
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Connected, Not Crowded"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Some guests will be in “wedding mode” all weekend. Others will want downtime. The layout supports both. You can bump into people when you want to, and you can also shut the door and get quiet."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "mediaType": "video",
+        "video": {
+          "_type": "file",
+          "asset": {
+            "url": "https://cdn.sanity.io/files/xi1ruvdt/production/332f839a247ab4776c0f9f9af8b456a451ff6a18.mp4",
+            "_ref": "file-332f839a247ab4776c0f9f9af8b456a451ff6a18-mp4",
+            "_type": "reference"
+          }
+        }
+      },
+      "mediaSide": "right",
+      "multimedia": false
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/4bb6790eb018b15ada760f2a49cfe3f9816dcd0a-4000x2248.jpg",
+            "_ref": "image-4bb6790eb018b15ada760f2a49cfe3f9816dcd0a-4000x2248-jpg",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "parallax": false
+    },
+    {
+      "_type": "textBlock",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Unit Design"
+            }
+          ],
+          "markDefs": [],
+          "style": "label"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "The units are built from two parts: "
+            },
+            {
+              "_type": "span",
+              "marks": [
+                "strong"
+              ],
+              "text": "custom TIE ADUs"
+            },
+            {
+              "_type": "span",
+              "marks": [],
+              "text": " and the "
+            },
+            {
+              "_type": "span",
+              "marks": [
+                "strong"
+              ],
+              "text": "Dogtrot standard"
+            },
+            {
+              "_type": "span",
+              "marks": [],
+              "text": ". The ADUs give the cluster variety and help the project respond to specific needs of the venue. The Dogtrot pieces add a consistent backbone and create great in-between spaces, especially in warm weather when guests spill outside."
+            }
+          ],
+          "markDefs": [],
+          "style": "h5"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Inside, the layouts stay efficient and guest-ready: real kitchens where they belong, bathrooms that feel durable, and sleeping zones that don’t feel like an afterthought. These are meant to hold up to weddings, weekends, and turnover, without feeling like a hotel."
+            }
+          ],
+          "markDefs": [],
+          "style": "h5"
+        }
+      ],
+      "isHeadline": false
+    },
+    {
+      "_type": "imageSlider",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": ""
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        }
+      ],
+      "items": [
+        {
+          "_type": "item",
+          "caption": "Primary Unit Ground Floor Plan",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/00e420e18d00e6df2254b762364fed041e241d5b-2304x1536.jpg",
+              "_ref": "image-00e420e18d00e6df2254b762364fed041e241d5b-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Loft Floor Plan",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/7c576779a4f9d5ba79b527555bcb0d7aceefcef6-2304x1536.jpg",
+              "_ref": "image-7c576779a4f9d5ba79b527555bcb0d7aceefcef6-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Roof Plan ",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/1576c820f238171064e776af8fed7d0609275cf5-2304x1536.jpg",
+              "_ref": "image-1576c820f238171064e776af8fed7d0609275cf5-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Primary Unit Ground Floor Plan",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/9520901a9d05288855cd9592dfc38f993e00b455-2304x1536.jpg",
+              "_ref": "image-9520901a9d05288855cd9592dfc38f993e00b455-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Primary Unit Loft Floor Plan",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/7bfe73cea9a728965a35a322fa4f1fbed92b82d9-2304x1536.png",
+              "_ref": "image-7bfe73cea9a728965a35a322fa4f1fbed92b82d9-2304x1536-png",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Secondary Unit Ground Floor Plan ",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/107a685862e2d1465a45f9fe36c4ddaf8cec87b2-2304x1536.jpg",
+              "_ref": "image-107a685862e2d1465a45f9fe36c4ddaf8cec87b2-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Secondary Unit Loft Floor Plan ",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/1a3c222efff9500bc6953fd04d96c95ee12bc1f5-2304x1536.png",
+              "_ref": "image-1a3c222efff9500bc6953fd04d96c95ee12bc1f5-2304x1536-png",
+              "_type": "reference"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "_type": "accordion",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": ""
+            }
+          ],
+          "markDefs": [],
+          "style": "h3"
+        }
+      ],
+      "mainMedia": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/b08d5dc749801b008090b112bc371df0809a1ec8-2000x1000.png",
+            "_ref": "image-b08d5dc749801b008090b112bc371df0809a1ec8-2000x1000-png",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "multiMedia": false,
+      "rows": [
+        {
+          "_type": "row",
+          "blockText": [
+            {
+              "_type": "block",
+              "children": [
+                {
+                  "_type": "span",
+                  "marks": [],
+                  "text": "Custom ADUs + Dogtrot standard"
+                }
+              ],
+              "markDefs": [],
+              "style": "normal"
+            },
+            {
+              "_type": "block",
+              "children": [
+                {
+                  "_type": "span",
+                  "marks": [],
+                  "text": ""
+                }
+              ],
+              "markDefs": [],
+              "style": "label"
+            }
+          ],
+          "headline": "Unit Mix",
+          "rowMedia": {
+            "_type": "media",
+            "caption": "Test",
+            "image": {
+              "_type": "image",
+              "asset": {
+                "url": "https://cdn.sanity.io/images/xi1ruvdt/production/bb545b6953e299782623f343e5964714b52dfc44-4000x2248.jpg",
+                "_ref": "image-bb545b6953e299782623f343e5964714b52dfc44-4000x2248-jpg",
+                "_type": "reference"
+              }
+            },
+            "mediaType": "video",
+            "video": {
+              "_type": "file",
+              "asset": {
+                "url": "https://cdn.sanity.io/files/xi1ruvdt/production/d2edc59a05ef390a862308a25f70a04b55bc256b.mp4",
+                "_ref": "file-d2edc59a05ef390a862308a25f70a04b55bc256b-mp4",
+                "_type": "reference"
+              }
+            }
+          }
+        },
+        {
+          "_type": "row",
+          "blockText": [
+            {
+              "_type": "block",
+              "children": [
+                {
+                  "_type": "span",
+                  "marks": [],
+                  "text": "One TIE Dogtrot Standard, Four modified Cottage ADUs, One custom facilities building"
+                }
+              ],
+              "markDefs": [],
+              "style": "normal"
+            }
+          ],
+          "headline": "Guest types",
+          "rowMedia": {
+            "_type": "media",
+            "image": {
+              "_type": "image",
+              "asset": {
+                "url": "https://cdn.sanity.io/images/xi1ruvdt/production/c908246dcd871d315155bc126c0d213f88cea45b-4000x2248.jpg",
+                "_ref": "image-c908246dcd871d315155bc126c0d213f88cea45b-4000x2248-jpg",
+                "_type": "reference"
+              }
+            },
+            "mediaType": "image"
+          }
+        }
+      ],
+      "wMedia": true
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "The Dogtrot Moments"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "The Dogtrot creates small covered zones that provide protected, outdoor spaces. These outdoor rooms are perfect for morning coffee, regrouping between events and getting fresh air even when the weather is moving through."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "mediaType": "video",
+        "video": {
+          "_type": "file",
+          "asset": {
+            "url": "https://cdn.sanity.io/files/xi1ruvdt/production/7295e383f60c16314a3f05150820ef676abff20c.mp4",
+            "_ref": "file-7295e383f60c16314a3f05150820ef676abff20c-mp4",
+            "_type": "reference"
+          }
+        }
+      },
+      "mediaSide": "right",
+      "multimedia": false
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Built for Turnover, Without Feeling Disposable"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "This project has to run like a business. Materials and details are chosen so the units can be cleaned, reset, and used hard. The goal is durability first, and warmth right alongside it."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "mediaType": "video",
+        "video": {
+          "_type": "file",
+          "asset": {
+            "url": "https://cdn.sanity.io/files/xi1ruvdt/production/dd3d3bd30cff3b10bbe0fb744fd4444fad222e91.mp4",
+            "_ref": "file-dd3d3bd30cff3b10bbe0fb744fd4444fad222e91-mp4",
+            "_type": "reference"
+          }
+        }
+      },
+      "mediaSide": "left",
+      "multimedia": false
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/710eeb16b81b89d7e2f6df40d3db8f4ee75f28be-4000x2250.jpg",
+            "_ref": "image-710eeb16b81b89d7e2f6df40d3db8f4ee75f28be-4000x2250-jpg",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "parallax": false
+    },
+    {
+      "_type": "textBlock",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Interiors & Finishes"
+            }
+          ],
+          "markDefs": [],
+          "style": "label"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "The interiors lean simple, warm, and a little rugged. Light wood tones, straightforward cabinetry, and a restrained material palette that can take weekend traffic without looking tired. We focused on the parts guests actually notice: good light, comfortable seating zones, kitchens that work, and bathrooms that feel solid."
+            }
+          ],
+          "markDefs": [],
+          "style": "h5"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "The mood is calm. These are meant to be places people can land between wedding events, or come back to in a different season when the venue is quiet and the valley is covered in snow."
+            }
+          ],
+          "markDefs": [],
+          "style": "h5"
+        }
+      ],
+      "isHeadline": false
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Interiors"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "A warm, straightforward interior kit that can handle a lot of use. Natural wood, dark accents, and simple fixtures. Enough texture to feel good, not so much that it turns into maintenance."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "\n"
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/82e7d38533e9f1b19d49086dee87448a2babb8bf-1024x1024.png",
+            "_ref": "image-82e7d38533e9f1b19d49086dee87448a2babb8bf-1024x1024-png",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "mediaSide": "right",
+      "multimedia": false
+    },
+    {
+      "_type": "imageGrid",
+      "items": [
+        {
+          "_type": "item",
+          "caption": "Interior Elevation Drawing",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/22ce341204b06f4bf0472eaefbc4c0ef8d793398-2304x1536.jpg",
+              "_ref": "image-22ce341204b06f4bf0472eaefbc4c0ef8d793398-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Interior Elevation Drawing",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/ea43a13c6985f1a84c6ffb220c216a4bc1053106-2304x1536.jpg",
+              "_ref": "image-ea43a13c6985f1a84c6ffb220c216a4bc1053106-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/7d8d40036165ece479f60ed4f5e953aeb39cf5f2-4000x2250.jpg",
+            "_ref": "image-7d8d40036165ece479f60ed4f5e953aeb39cf5f2-4000x2250-jpg",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "parallax": false
+    },
+    {
+      "_type": "textBlock",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Amenities & Guest Experience"
+            }
+          ],
+          "markDefs": [],
+          "style": "label"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "The new cluster is designed to plug into the existing venue experience. For wedding weekends, it becomes the on-site neighborhood for the wedding party, families, and close friends. It gives the group a place to gather before and after events, and it cuts down on driving logistics."
+            }
+          ],
+          "markDefs": [],
+          "style": "h5"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "For individual bookings, the same plan still works. You can walk the property, take in the meadow, have your own outdoor space, and feel like you’re staying somewhere with a point of view, not just a stand-alone cabin."
+            }
+          ],
+          "markDefs": [],
+          "style": "h5"
+        }
+      ],
+      "isHeadline": false
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "A Meadow Setting That Can Take a Crowd"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "The meadow gives the cluster breathing room. Big sky, long views, and enough space for the buildings to feel settled. It also makes the shared outdoor spaces work, since groups naturally spill outside."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/b84a7afa7a8cc7c82f4eaa26ef27c85c2a8e6370-3840x2160.jpg",
+            "_ref": "image-b84a7afa7a8cc7c82f4eaa26ef27c85c2a8e6370-3840x2160-jpg",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image",
+        "video": {
+          "_type": "file",
+          "asset": {
+            "url": "https://cdn.sanity.io/files/xi1ruvdt/production/7295e383f60c16314a3f05150820ef676abff20c.mp4",
+            "_ref": "file-7295e383f60c16314a3f05150820ef676abff20c-mp4",
+            "_type": "reference"
+          }
+        }
+      },
+      "mediaSide": "right",
+      "multimedia": false
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Designed for Winter Too"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "This isn’t a summer-only idea. Roxbury gets real weather. The units are designed to feel good when it’s cold and quiet. Warm interiors, protected entries, and simple paths that stay usable when the ground is wet or snowy."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/0edb92392ec545e82c1324b535108371e4d21f67-3840x2160.jpg",
+            "_ref": "image-0edb92392ec545e82c1324b535108371e4d21f67-3840x2160-jpg",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image",
+        "video": {
+          "_type": "file",
+          "asset": {
+            "url": "https://cdn.sanity.io/files/xi1ruvdt/production/dd3d3bd30cff3b10bbe0fb744fd4444fad222e91.mp4",
+            "_ref": "file-dd3d3bd30cff3b10bbe0fb744fd4444fad222e91-mp4",
+            "_type": "reference"
+          }
+        }
+      },
+      "mediaSide": "left",
+      "multimedia": false
+    },
+    {
+      "_type": "textBlock",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "text": "Site Photos"
+            }
+          ],
+          "style": "h3"
+        }
+      ],
+      "isHeadline": true
+    },
+    {
+      "_type": "imageGrid",
+      "items": [
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/d471338bb32ff6279f5a9e6a90d0324fbfcc8534-4032x3024.jpg",
+              "_ref": "image-d471338bb32ff6279f5a9e6a90d0324fbfcc8534-4032x3024-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/0841d8961f3ea68e5f0a0152a4a5a296b8693088-4032x3024.jpg",
+              "_ref": "image-0841d8961f3ea68e5f0a0152a4a5a296b8693088-4032x3024-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/e50ca9277e6394b68c664fb1753bdb632b2017a3-4032x3024.jpg",
+              "_ref": "image-e50ca9277e6394b68c664fb1753bdb632b2017a3-4032x3024-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/ecd6f165f77c904f776fbf2308a843045cd7ee95-4032x3024.jpg",
+              "_ref": "image-ecd6f165f77c904f776fbf2308a843045cd7ee95-4032x3024-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/9e56898d5294005061dcdb759f492459fe9154ca-4032x3024.jpg",
+              "_ref": "image-9e56898d5294005061dcdb759f492459fe9154ca-4032x3024-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/7bd3a2afa574e8c68e0192b67022d9f34ff7cc04-4032x3024.jpg",
+              "_ref": "image-7bd3a2afa574e8c68e0192b67022d9f34ff7cc04-4032x3024-jpg",
+              "_type": "reference"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "_type": "stats",
+      "label": "Specs",
+      "layout": "inline",
+      "stats": [
+        {
+          "_type": "stat",
+          "headline": "20",
+          "text": "Additional Guest Capacity"
+        },
+        {
+          "_type": "stat",
+          "headline": "01",
+          "text": "New Operations Facility"
+        }
+      ]
+    },
+    {
+      "_type": "cardsAcross",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "text": "Related Projects"
+            }
+          ],
+          "style": "h3"
+        }
+      ],
+      "cards": [
+        {
+          "resolved": {
+            "_type": "portfolio",
+            "title": "Walla Walla",
+            "slug": "/portfolio/walla-walla"
+          },
+          "_ref": "XuTXUZhMCnonpANBvCtvZt",
+          "_type": "projectCard"
+        },
+        {
+          "resolved": {
+            "_type": "portfolio",
+            "title": "Branch Berkeley Springs",
+            "slug": "/portfolio/branch-berkeley-springs"
+          },
+          "_ref": "0cca51a5-084d-41fa-a4e5-c1c0d39b3b0d",
+          "_type": "projectCard"
+        }
+      ],
+      "cta": {
+        "_type": "button",
+        "entry": {
+          "resolved": {
+            "_type": "portfolioIndex",
+            "title": null,
+            "slug": "/portfolio"
+          },
+          "_ref": "portfolioIndex",
+          "_type": "reference",
+          "_weak": true
+        },
+        "scrollLink": false,
+        "target": false,
+        "text": "All Projects",
+        "textLink": false
+      },
+      "number": "two"
+    }
+  ]
+}

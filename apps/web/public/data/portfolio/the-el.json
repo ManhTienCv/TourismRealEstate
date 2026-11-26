@@ -1,0 +1,901 @@
+{
+  "id": "71976d73-8af4-48af-942a-814f3e257061",
+  "title": "The EL",
+  "slug": "the-el",
+  "readableLocation": "Davis, WV",
+  "image": "https://cdn.sanity.io/images/xi1ruvdt/production/c8eaf0b6e1cae6a92f45442dd2ba2587bab62981-1440x850.png",
+  "mobileImage": "https://cdn.sanity.io/images/xi1ruvdt/production/357188f2bfc13749878d0396a25905b36b059ed5-1080x1895.png",
+  "categories": [
+    {
+      "id": "a0455486-b1d9-4748-8a98-854025f0436c",
+      "title": "6+ Bed"
+    },
+    {
+      "id": "848a889d-89ce-47eb-9a03-aac336235db3",
+      "title": "4+ Bath"
+    },
+    {
+      "id": "5da61c56-3f1c-434d-89a1-8356bd8f90ba",
+      "title": "3,000+ Sqft"
+    },
+    {
+      "id": "24fae7fa-6717-4943-83b1-f76259b7fd14",
+      "title": "Micro Hospitality"
+    }
+  ],
+  "location": {
+    "lat": 39.1287189,
+    "lng": -79.4647739
+  },
+  "seo": {
+    "_type": "seo",
+    "noindex": false,
+    "title": "The EL"
+  },
+  "pageModules": [
+    {
+      "_type": "textBlock",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Strategy"
+            }
+          ],
+          "markDefs": [],
+          "style": "label"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "The El is an ambitious micro-hospitality destination we designed in Davis, West Virginia, that’s set up to house 15 standalone units sown across the plot. It’s all situated on an 11-acre lot that’s windswept and open but has stunning views of the ridgelines in the distance. The location provides four-season amenities and experiences, making it the perfect backdrop for the project."
+            }
+          ],
+          "markDefs": [],
+          "style": "h5"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": ""
+            }
+          ],
+          "markDefs": [],
+          "style": "h5"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "For us, The El was as much about landscape design and masterplanning as it was about helping our client navigate construction phasing, financing, future planning, and guest experience. We started planning this property so that it would primarily function as a high-performing, cash-flowing asset, and then we designed everything else around that model."
+            }
+          ],
+          "markDefs": [],
+          "style": "h5"
+        },
+        {
+          "_type": "dataTable",
+          "rows": [
+            {
+              "_type": "row",
+              "label": "Acres",
+              "text": "11"
+            },
+            {
+              "_type": "row",
+              "label": "Units",
+              "text": "12"
+            },
+            {
+              "_type": "row",
+              "label": "Size ",
+              "text": "3000+ Sqft"
+            },
+            {
+              "_type": "row",
+              "label": "Land Type",
+              "text": "Meadow"
+            },
+            {
+              "_type": "row",
+              "label": "Usage",
+              "text": "Micro-hospitality"
+            }
+          ]
+        }
+      ],
+      "isHeadline": false
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/e325d54375abedb35edb26836e7ca0964a170fc9-1344x768.jpg",
+            "_ref": "image-e325d54375abedb35edb26836e7ca0964a170fc9-1344x768-jpg",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "parallax": false
+    },
+    {
+      "_type": "textBlock",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Master Plan"
+            }
+          ],
+          "markDefs": [],
+          "style": "label"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "The first phase of construction will include a community center that can promote guest socialization, along with five units that are placed to allow for individual bookings or group bookings. The second phase will add four units in two duos, separated by man-made, planted berms that provide privacy. These will be made from the soil that’s excavated for foundation work during construction. The final phase will include five additional units, each separated by those same berms for a sense of seclusion."
+            }
+          ],
+          "markDefs": [],
+          "style": "h5"
+        },
+        {
+          "_type": "dataTable",
+          "rows": [
+            {
+              "_type": "row",
+              "label": "Site structure",
+              "text": "Social core with units radiating outward"
+            },
+            {
+              "_type": "row",
+              "label": "Phasing",
+              "text": "3 phases: 5 units + community building, then 4, then 5"
+            },
+            {
+              "_type": "row",
+              "label": "Privacy",
+              "text": "Planted berms from excavated soil"
+            },
+            {
+              "_type": "row",
+              "label": "Experience",
+              "text": "Group or private stays, chosen by where you book"
+            }
+          ]
+        }
+      ],
+      "isHeadline": false
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/d6fe47351d04b2c97ac85e9805194709e5b4cfc4-1400x1080.png",
+            "_ref": "image-d6fe47351d04b2c97ac85e9805194709e5b4cfc4-1400x1080-png",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "parallax": true
+    },
+    {
+      "_type": "imageGrid",
+      "items": [
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/bc0883bdf2286c4bd505746a85f16b8b21ef3778-2000x1143.png",
+              "_ref": "image-bc0883bdf2286c4bd505746a85f16b8b21ef3778-2000x1143-png",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/68625d78830a26e165e429bd7e01aaae5b6a010c-2000x1143.png",
+              "_ref": "image-68625d78830a26e165e429bd7e01aaae5b6a010c-2000x1143-png",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/1d47427eca7101edfc9d303f2ed50877800bc073-2000x1143.png",
+              "_ref": "image-1d47427eca7101edfc9d303f2ed50877800bc073-2000x1143-png",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/28c7f1828ae47426709c211bb227a5f513a4607c-2000x1143.png",
+              "_ref": "image-28c7f1828ae47426709c211bb227a5f513a4607c-2000x1143-png",
+              "_type": "reference"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/ab61300dc420ff257532181eec3b960e3c33f9a6-1352x768.jpg",
+            "_ref": "image-ab61300dc420ff257532181eec3b960e3c33f9a6-1352x768-jpg",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "parallax": false
+    },
+    {
+      "_type": "textBlock",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Unit Design"
+            }
+          ],
+          "markDefs": [],
+          "style": "label"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "The units are all based on our small bar standard. Each is situated to capture natural light and to highlight a specific part of the sprawling landscape. The later phases of construction will include pockets of units that create private stays for couples, multi-unit stays for small families, and larger experiences for bigger groups."
+            }
+          ],
+          "markDefs": [],
+          "style": "h5"
+        }
+      ],
+      "isHeadline": false
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Small Bar"
+            }
+          ],
+          "markDefs": [],
+          "style": "label"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "We went with our Small Bar Standard for the primary units on the resort, which pack a ton of value and utility into a small and affordable package. We altered the stock plans to include an alcove carved out of the front of the form, which serves as a small reprieve for guests to enter and exit without battling the intense summer sun or the frequent winter snowfall the area sees."
+            }
+          ],
+          "markDefs": [],
+          "style": "h5"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "We also added a bump-out window on the rear of the units that serves as a serene reading nook, where four-season guests can take in the landscape from the comfort of their cabins."
+            }
+          ],
+          "markDefs": [],
+          "style": "h5"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/40e1b17849a345e1b9e007b0a2fbbb64d7e20ad0-2259x2096.png",
+            "_ref": "image-40e1b17849a345e1b9e007b0a2fbbb64d7e20ad0-2259x2096-png",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image",
+        "video": {
+          "_type": "file",
+          "asset": {
+            "url": "https://cdn.sanity.io/files/xi1ruvdt/production/25da8ce976fc8d03c12777681facd13a93c7d791.mp4",
+            "_ref": "file-25da8ce976fc8d03c12777681facd13a93c7d791-mp4",
+            "_type": "reference"
+          }
+        }
+      },
+      "mediaSide": "left",
+      "multimedia": false
+    },
+    {
+      "_type": "imageSlider",
+      "items": [
+        {
+          "_type": "item",
+          "caption": "Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/5baf799591e36711ba09258dd49c58e93eb06d6e-7200x4799.jpg",
+              "_ref": "image-5baf799591e36711ba09258dd49c58e93eb06d6e-7200x4799-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/40da5e2cdddf915ae724df9a98d64c72de786de7-7199x4799.jpg",
+              "_ref": "image-40da5e2cdddf915ae724df9a98d64c72de786de7-7199x4799-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/c5e12bfef625c4c30ac09bc3121443f46ad1d96b-7199x4799.jpg",
+              "_ref": "image-c5e12bfef625c4c30ac09bc3121443f46ad1d96b-7199x4799-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/140e5c932bad7ac2aa73132788df829e09553221-7199x4799.jpg",
+              "_ref": "image-140e5c932bad7ac2aa73132788df829e09553221-7199x4799-jpg",
+              "_type": "reference"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Medium Bar"
+            }
+          ],
+          "markDefs": [],
+          "style": "label"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "We adopted our Medium Bar to serve as a communal space for the compound. This gives the owner some flexibility in how they approach revenue opportunities, as they can use it to host weddings, group events, company gatherings, and more."
+            }
+          ],
+          "markDefs": [],
+          "style": "h5"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/af2d1db25480a281dbe3abc57a8da2adf2bfe4e2-2259x2096.png",
+            "_ref": "image-af2d1db25480a281dbe3abc57a8da2adf2bfe4e2-2259x2096-png",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image",
+        "video": {
+          "_type": "file",
+          "asset": {
+            "url": "https://cdn.sanity.io/files/xi1ruvdt/production/25da8ce976fc8d03c12777681facd13a93c7d791.mp4",
+            "_ref": "file-25da8ce976fc8d03c12777681facd13a93c7d791-mp4",
+            "_type": "reference"
+          }
+        }
+      },
+      "mediaSide": "left",
+      "multimedia": false
+    },
+    {
+      "_type": "imageSlider",
+      "items": [
+        {
+          "_type": "item",
+          "caption": "Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/b3ad5a35d8d01670314c2af8487bddc088411301-9000x5999.jpg",
+              "_ref": "image-b3ad5a35d8d01670314c2af8487bddc088411301-9000x5999-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/c9843a9226fb750f6191ecb6854fa3c241e1c8a0-8999x5999.jpg",
+              "_ref": "image-c9843a9226fb750f6191ecb6854fa3c241e1c8a0-8999x5999-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/ba2ee7fd73ae4361ef92173fce083a41e6495acc-9000x6000.jpg",
+              "_ref": "image-ba2ee7fd73ae4361ef92173fce083a41e6495acc-9000x6000-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/20a0139bc5df9a5ce0cd38c279a7893c485b3e79-9000x5999.jpg",
+              "_ref": "image-20a0139bc5df9a5ce0cd38c279a7893c485b3e79-9000x5999-jpg",
+              "_type": "reference"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/e3780ec1b7fd227dfa1d5c4974ac84fa81ad20e9-1256x832.png",
+            "_ref": "image-e3780ec1b7fd227dfa1d5c4974ac84fa81ad20e9-1256x832-png",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "parallax": false
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Amenities & Experience"
+            }
+          ],
+          "markDefs": [],
+          "style": "label"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "The El is built around letting the landscape and the four-seasons attractions in the area be the primary draws, but there are also on-site amenities to make every guest’s stay unforgettable. These include a multi-use building to host events and manage the facilities, a trail system for serene walks full of stunning views, and partnerships with local wellness, culinary, and outdoor vendors for a totally unique guest experience."
+            }
+          ],
+          "markDefs": [],
+          "style": "h5"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/9894f809c9a99345c30b6ade4913159891bf6754-2259x2096.png",
+            "_ref": "image-9894f809c9a99345c30b6ade4913159891bf6754-2259x2096-png",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image",
+        "video": {
+          "_type": "file",
+          "asset": {
+            "url": "https://cdn.sanity.io/files/xi1ruvdt/production/25da8ce976fc8d03c12777681facd13a93c7d791.mp4",
+            "_ref": "file-25da8ce976fc8d03c12777681facd13a93c7d791-mp4",
+            "_type": "reference"
+          }
+        }
+      },
+      "mediaSide": "left",
+      "multimedia": false
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/2e0b903e36a785b4ece1929a1a012fff4e011209-1440x850.png",
+            "_ref": "image-2e0b903e36a785b4ece1929a1a012fff4e011209-1440x850-png",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image",
+        "video": {
+          "_type": "file",
+          "asset": {
+            "url": "https://cdn.sanity.io/files/xi1ruvdt/production/3a0d4803d02c0c7189d7b157b05c1d0299a4aa5d.mp4",
+            "_ref": "file-3a0d4803d02c0c7189d7b157b05c1d0299a4aa5d-mp4",
+            "_type": "reference"
+          }
+        }
+      },
+      "parallax": false
+    },
+    {
+      "_type": "textBlock",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Interiors & Finishes"
+            }
+          ],
+          "markDefs": [],
+          "style": "label"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "The El runs on one building, repeated well. Every unit is based on our Small Bar standard, which keeps design, permitting, and construction predictable across all three phases."
+            }
+          ],
+          "markDefs": [],
+          "style": "h5"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "The Small Bar is a one-bedroom, one-bath cabin at 512 sf. It works for a couple's weekend, a solo reset, or as one piece of a larger group booking. Because the plan stays the same, the differences come from placement: which view each unit frames, and who it sits next to."
+            }
+          ],
+          "markDefs": [],
+          "style": "h5"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Couples get private stays at the edges. Small families book a pair. Bigger groups take a cluster. The architecture stays constant; the site plan creates the variety."
+            }
+          ],
+          "markDefs": [],
+          "style": "h5"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": ""
+            }
+          ],
+          "markDefs": [],
+          "style": "label"
+        },
+        {
+          "_type": "dataTable",
+          "rows": [
+            {
+              "_type": "row",
+              "label": "Direction",
+              "text": "Warm, quiet, four-season"
+            },
+            {
+              "_type": "row",
+              "label": "Material kit",
+              "text": "Engineered hardwood, solid wood cabinetry, Caesarstone"
+            },
+            {
+              "_type": "row",
+              "label": "Details",
+              "text": "Micro-bevel millwork, wood-burning fireplace"
+            },
+            {
+              "_type": "row",
+              "label": "Feel",
+              "text": "Cabin comfort, STR-ready execution"
+            }
+          ]
+        }
+      ],
+      "isHeadline": false
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Interiors"
+            }
+          ],
+          "markDefs": [],
+          "style": "label"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "The interior palette for the units is restrained in an effort to let the landscape outside be the primary focus for guests. The materials are all durable and easy to clean and maintain, which will simplify long-term logistics and lend themselves nicely to true four-season rentals."
+            }
+          ],
+          "markDefs": [],
+          "style": "h5"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/964439007db6ce6682f7b5716757fa4e822b981f-2259x2096.png",
+            "_ref": "image-964439007db6ce6682f7b5716757fa4e822b981f-2259x2096-png",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image",
+        "video": {
+          "_type": "file",
+          "asset": {
+            "url": "https://cdn.sanity.io/files/xi1ruvdt/production/25da8ce976fc8d03c12777681facd13a93c7d791.mp4",
+            "_ref": "file-25da8ce976fc8d03c12777681facd13a93c7d791-mp4",
+            "_type": "reference"
+          }
+        }
+      },
+      "mediaSide": "left",
+      "multimedia": false
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Interiors"
+            }
+          ],
+          "markDefs": [],
+          "style": "label"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "The El is geared toward couples with young children, and that plays out in the built-in cribs in the bedrooms. Serving the target demographic very specifically creates demand instead of competing for it, which is important for a micro-hospitality resort that needs to pencil."
+            }
+          ],
+          "markDefs": [],
+          "style": "h5"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/5baee18ddd0662f72bb4c7795b14c16e75ae1f05-3680x4608.png",
+            "_ref": "image-5baee18ddd0662f72bb4c7795b14c16e75ae1f05-3680x4608-png",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image",
+        "video": {
+          "_type": "file",
+          "asset": {
+            "url": "https://cdn.sanity.io/files/xi1ruvdt/production/25da8ce976fc8d03c12777681facd13a93c7d791.mp4",
+            "_ref": "file-25da8ce976fc8d03c12777681facd13a93c7d791-mp4",
+            "_type": "reference"
+          }
+        }
+      },
+      "mediaSide": "right",
+      "multimedia": false
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/ab5300e5ecea3b6550e0a8566ada2b3f42f857fa-1264x843.jpg",
+            "_ref": "image-ab5300e5ecea3b6550e0a8566ada2b3f42f857fa-1264x843-jpg",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image",
+        "video": {
+          "_type": "file",
+          "asset": {
+            "url": "https://cdn.sanity.io/files/xi1ruvdt/production/3a0d4803d02c0c7189d7b157b05c1d0299a4aa5d.mp4",
+            "_ref": "file-3a0d4803d02c0c7189d7b157b05c1d0299a4aa5d-mp4",
+            "_type": "reference"
+          }
+        }
+      },
+      "parallax": false
+    },
+    {
+      "_type": "stats",
+      "label": "Results",
+      "layout": "inline",
+      "stats": [
+        {
+          "_type": "stat",
+          "headline": "03",
+          "text": "Project phases"
+        },
+        {
+          "_type": "stat",
+          "headline": "6,200",
+          "text": "Square feet of new construction"
+        }
+      ]
+    },
+    {
+      "_type": "cardsAcross",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "text": "Related Projects"
+            }
+          ],
+          "style": "h3"
+        }
+      ],
+      "cards": [
+        {
+          "resolved": {
+            "_type": "portfolio",
+            "title": "Medo Resorts",
+            "slug": "/portfolio/medo-resorts"
+          },
+          "_ref": "42c04853-9daf-4d09-9375-1aee3eaff77b",
+          "_type": "projectCard"
+        },
+        {
+          "resolved": {
+            "_type": "portfolio",
+            "title": "Gulf Road",
+            "slug": "/portfolio/gulf-road"
+          },
+          "_ref": "Td302IfrfX8l8NAesLuEg9",
+          "_type": "projectCard"
+        }
+      ],
+      "cta": {
+        "_type": "button",
+        "entry": {
+          "resolved": {
+            "_type": "portfolioIndex",
+            "title": null,
+            "slug": "/portfolio"
+          },
+          "_ref": "portfolioIndex",
+          "_type": "reference",
+          "_weak": true
+        },
+        "scrollLink": false,
+        "target": false,
+        "text": "All Projects",
+        "textLink": false
+      },
+      "number": "two"
+    }
+  ]
+}

@@ -1,0 +1,654 @@
+{
+  "id": "fd8c919c-2565-4763-8733-678a515e41b5",
+  "title": "The Dixon Restaurant",
+  "slug": "the-dixon-restaurant",
+  "readableLocation": "Roxbury, NY",
+  "image": "https://cdn.sanity.io/images/xi1ruvdt/production/b55ef7082e72a5c3fd2caf1d509890ec167c0812-4000x2250.jpg",
+  "mobileImage": "https://cdn.sanity.io/images/xi1ruvdt/production/4ad251ca63c7861d3871033aa765be2e2f9477a7-1080x1895.png",
+  "categories": [
+    {
+      "id": "24fae7fa-6717-4943-83b1-f76259b7fd14",
+      "title": "Micro Hospitality"
+    }
+  ],
+  "location": {
+    "lat": 42.2839281,
+    "lng": -74.5650503
+  },
+  "seo": {
+    "_type": "seo",
+    "noindex": false,
+    "title": "The Dixon Restaurant"
+  },
+  "pageModules": [
+    {
+      "_type": "textBlock",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Overview"
+            }
+          ],
+          "markDefs": [],
+          "style": "label"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "The Dixon is a commercial space we’re designing and building in Roxbury, NY, located just across the street from the TIE showroom. It’s also the first commercial construction project on Main Street in Roxbury in the last 100 years, so we’re working within the constraints of a few local organizations to ensure it suits the historic town."
+            }
+          ],
+          "markDefs": [],
+          "style": "h5"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "One of the big challenges with this project was deciding how to size everything. The restaurant and bar needed to be small enough to feel like a quiet spot for locals to gather year-round, but it also needed to accommodate more people when the town’s seasonality causes occupancy to swell. We arrived at a restaurant that will meet the needs of residents and visitors alike."
+            }
+          ],
+          "markDefs": [],
+          "style": "h5"
+        },
+        {
+          "_type": "dataTable",
+          "rows": [
+            {
+              "_type": "row",
+              "label": "Size",
+              "text": "1600 Sqft"
+            },
+            {
+              "_type": "row",
+              "label": "Usage",
+              "text": "Restaurant / Commercial"
+            },
+            {
+              "_type": "row",
+              "label": "Lot Size",
+              "text": "1 Acre"
+            },
+            {
+              "_type": "row",
+              "label": "Land Type",
+              "text": "Village"
+            }
+          ]
+        }
+      ],
+      "isHeadline": false
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/a910514f3253dea4d963e1305fa922ce849364f8-2610x1740.jpg",
+            "_ref": "image-a910514f3253dea4d963e1305fa922ce849364f8-2610x1740-jpg",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "parallax": false
+    },
+    {
+      "_type": "textBlock",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Site Plan"
+            }
+          ],
+          "markDefs": [],
+          "style": "label"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "In an effort to make the restaurant fit in with the surrounding residential properties, we brought the building forward to match the setback of nearby homes, and we tucked the parking away behind the restaurant."
+            }
+          ],
+          "markDefs": [],
+          "style": "h5"
+        }
+      ],
+      "isHeadline": false
+    },
+    {
+      "_type": "accordion",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "text": "Key Features"
+            }
+          ],
+          "style": "h3"
+        }
+      ],
+      "mainMedia": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/c8d86a3300e74a5c3f397670b0077944dc09e29b-1670x1096.jpg",
+            "_ref": "image-c8d86a3300e74a5c3f397670b0077944dc09e29b-1670x1096-jpg",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "multiMedia": false,
+      "rows": [
+        {
+          "_type": "row",
+          "blockText": [
+            {
+              "_type": "block",
+              "children": [
+                {
+                  "_type": "span",
+                  "marks": [],
+                  "text": "We needed The Dixon to feel like it belonged in the area, not only to abide by regulations from historic preservation groups, but also so that it was a welcome addition for residents. We matched the setbacks of surrounding homes and created a design that looks like a modern renovation of an old barn, something that fits with the surrounding properties."
+                }
+              ],
+              "markDefs": [],
+              "style": "normal"
+            },
+            {
+              "_type": "block",
+              "children": [
+                {
+                  "_type": "span",
+                  "marks": [],
+                  "text": ""
+                }
+              ],
+              "markDefs": [],
+              "style": "label"
+            }
+          ],
+          "headline": "Contextual Design",
+          "rowMedia": {
+            "_type": "media",
+            "mediaType": "image"
+          }
+        },
+        {
+          "_type": "row",
+          "blockText": [
+            {
+              "_type": "block",
+              "children": [
+                {
+                  "_type": "span",
+                  "marks": [],
+                  "text": "Just above Main Street in Roxbury is Paint Mine Road, where red shale was mined and made into the red paint that you can still see on historic structures throughout the area. We chose that same color for our project as an homage to the history of the town and also to help the building blend in with the area."
+                }
+              ],
+              "markDefs": [],
+              "style": "normal"
+            }
+          ],
+          "headline": "Intentional Color Choice",
+          "rowMedia": {
+            "_type": "media",
+            "mediaType": "image"
+          }
+        },
+        {
+          "_type": "row",
+          "blockText": [
+            {
+              "_type": "block",
+              "children": [
+                {
+                  "_type": "span",
+                  "marks": [],
+                  "text": "While our design standards are intended for residential properties, we adapted them for The Dixon to accommodate a commercial dining room, a bar, and an outdoor seating area. This afforded us the predictable pricing and familiar construction process they deliver even for a drastically different project."
+                }
+              ],
+              "markDefs": [],
+              "style": "normal"
+            }
+          ],
+          "headline": "Adapted Design Standards",
+          "rowMedia": {
+            "_type": "media",
+            "mediaType": "image"
+          }
+        }
+      ],
+      "wMedia": true
+    },
+    {
+      "_type": "imageSlider",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "text": "Floor Plans & Drawings"
+            }
+          ],
+          "style": "h4"
+        }
+      ],
+      "items": [
+        {
+          "_type": "item",
+          "caption": "Ground Floor Plan",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/9d685f2e70df573edefe79fe1f1bd7385443aa78-2304x1536.jpg",
+              "_ref": "image-9d685f2e70df573edefe79fe1f1bd7385443aa78-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/d30dd8fe5e771c421b4b249b8d29ebe4be448074-2304x1536.jpg",
+              "_ref": "image-d30dd8fe5e771c421b4b249b8d29ebe4be448074-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/ed7bdcbe77320361eb65c3d79eecbbb9aed55ea2-2304x1536.jpg",
+              "_ref": "image-ed7bdcbe77320361eb65c3d79eecbbb9aed55ea2-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/2ce6809e952a33f9072969ca627b8ca49f1b26a8-2304x1536.jpg",
+              "_ref": "image-2ce6809e952a33f9072969ca627b8ca49f1b26a8-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/9685b6852a1a2dafd84dce3b1631b3cb395deed9-2304x1536.jpg",
+              "_ref": "image-9685b6852a1a2dafd84dce3b1631b3cb395deed9-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Exploded Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/5bc107916f8a7da4acc65755e347427716721f10-2304x1536.jpg",
+              "_ref": "image-5bc107916f8a7da4acc65755e347427716721f10-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Exploded Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/460c515d1b3ef65c99d2f8578f60f4ee2c4fd607-2304x1536.jpg",
+              "_ref": "image-460c515d1b3ef65c99d2f8578f60f4ee2c4fd607-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Exploded Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/3a6b38985537a7d293830f2de14724eae17e075b-2304x1536.jpg",
+              "_ref": "image-3a6b38985537a7d293830f2de14724eae17e075b-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Exploded Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/88a5d4e36ac3edcb279929b913ec93a2a7d02536-2304x1536.jpg",
+              "_ref": "image-88a5d4e36ac3edcb279929b913ec93a2a7d02536-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Elevation Drawing",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/a921477a9f0dd8015db76421dfee4080f22b8f91-2304x1536.jpg",
+              "_ref": "image-a921477a9f0dd8015db76421dfee4080f22b8f91-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Elevation Drawing",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/1ce277a75d45eaf4c30386c864c77aff233aa6c3-2304x1536.jpg",
+              "_ref": "image-1ce277a75d45eaf4c30386c864c77aff233aa6c3-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Elevation Drawing",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/5bb9deb33d161b92d749ab2ad3f5261ae191eb73-2304x1536.jpg",
+              "_ref": "image-5bb9deb33d161b92d749ab2ad3f5261ae191eb73-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Elevation Drawing",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/52f33c378095c15498f4c0eb6086680635af1f21-2304x1536.png",
+              "_ref": "image-52f33c378095c15498f4c0eb6086680635af1f21-2304x1536-png",
+              "_type": "reference"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Interiors"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "The interior of the restaurant is defined by a limited color palette, which helps create a relaxing atmosphere without needing to subscribe to a theme. The Baltic birch and amber glass accents help achieve that, while the bar at the rear features a bit more color and a tiled wall that adds a little intrigue."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/03acd0c9e372b133d84f452dcf854f54b37e3a32-2504x2504.png",
+            "_ref": "image-03acd0c9e372b133d84f452dcf854f54b37e3a32-2504x2504-png",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "mediaSide": "right",
+      "multimedia": false
+    },
+    {
+      "_type": "textBlock",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "text": "Interior Elevation Drawings"
+            }
+          ],
+          "style": "h3"
+        }
+      ],
+      "isHeadline": true
+    },
+    {
+      "_type": "imageGrid",
+      "items": [
+        {
+          "_type": "item",
+          "caption": "Interior Elevation Drawing",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/38f91210aea27295cd7abce14026d004aed05b71-2304x1536.jpg",
+              "_ref": "image-38f91210aea27295cd7abce14026d004aed05b71-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Interior Elevation Drawing",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/fbd2b07ebfaeaa6ff6e449daf9f1f582d48a6e88-2304x1536.jpg",
+              "_ref": "image-fbd2b07ebfaeaa6ff6e449daf9f1f582d48a6e88-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/759915a5cd40e0e49c045f2852a21e74c004b13b-1936x1056.jpg",
+            "_ref": "image-759915a5cd40e0e49c045f2852a21e74c004b13b-1936x1056-jpg",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "parallax": false
+    },
+    {
+      "_type": "imageGrid",
+      "items": [
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/05d3a67e58e13df8dbe2284be76e102f0414169e-4284x5712.jpg",
+              "_ref": "image-05d3a67e58e13df8dbe2284be76e102f0414169e-4284x5712-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/69a9dcfcdf9653ecd955814207d0f40d8791ab3b-2856x2142.jpg",
+              "_ref": "image-69a9dcfcdf9653ecd955814207d0f40d8791ab3b-2856x2142-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/1a3a4195a320089a90e707bf6a0647cbc0db1966-5712x4284.jpg",
+              "_ref": "image-1a3a4195a320089a90e707bf6a0647cbc0db1966-5712x4284-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/f47524a4327b0652508809a6e51788d1e6b51afd-5712x4284.jpg",
+              "_ref": "image-f47524a4327b0652508809a6e51788d1e6b51afd-5712x4284-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/30eacc70d1c18ba7ce306efd228aaaf8a8dd70f2-5712x4284.jpg",
+              "_ref": "image-30eacc70d1c18ba7ce306efd228aaaf8a8dd70f2-5712x4284-jpg",
+              "_type": "reference"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "_type": "stats",
+      "label": "By The Numbers",
+      "layout": "inline",
+      "stats": [
+        {
+          "_type": "stat",
+          "headline": "43",
+          "text": "Total seating capacity"
+        },
+        {
+          "_type": "stat",
+          "headline": "100",
+          "text": "Years since the last commercial construction project on Main Street"
+        }
+      ]
+    },
+    {
+      "_type": "cardsAcross",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "text": "Related Projects"
+            }
+          ],
+          "style": "h3"
+        }
+      ],
+      "cards": [
+        {
+          "resolved": {
+            "_type": "portfolio",
+            "title": "Walla Walla",
+            "slug": "/portfolio/walla-walla"
+          },
+          "_ref": "XuTXUZhMCnonpANBvCtvZt",
+          "_type": "projectCard"
+        },
+        {
+          "resolved": {
+            "_type": "portfolio",
+            "title": "Gulf Road",
+            "slug": "/portfolio/gulf-road"
+          },
+          "_ref": "Td302IfrfX8l8NAesLuEg9",
+          "_type": "projectCard"
+        }
+      ],
+      "cta": {
+        "_type": "button",
+        "entry": {
+          "resolved": {
+            "_type": "portfolioIndex",
+            "title": null,
+            "slug": "/portfolio"
+          },
+          "_ref": "portfolioIndex",
+          "_type": "reference",
+          "_weak": true
+        },
+        "scrollLink": false,
+        "target": false,
+        "text": "All Projects",
+        "textLink": false
+      },
+      "number": "two"
+    }
+  ]
+}

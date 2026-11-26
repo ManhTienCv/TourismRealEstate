@@ -1,0 +1,636 @@
+{
+  "id": "Td302IfrfX8l8NAesLulYV",
+  "title": "Ketchum Modern",
+  "slug": "ketchum-modern",
+  "readableLocation": "Ketchum, ID",
+  "image": "https://cdn.sanity.io/images/xi1ruvdt/production/57dce8f176b93c3db145ff7f14a6d657d4b37c5c-1440x850.png",
+  "mobileImage": "https://cdn.sanity.io/images/xi1ruvdt/production/2ec72f6d96f2356e1b33dcfc74eaabfa462354e7-1080x1895.png",
+  "categories": [
+    {
+      "id": "003594a7-2d2b-49cb-a4ce-9ad0a37b405b",
+      "title": "Small L"
+    },
+    {
+      "id": "d2575890-203d-4d49-8b7a-b25ff076c212",
+      "title": "2 Bed"
+    },
+    {
+      "id": "64762308-71d6-4c3e-8888-bbb6ff59c469",
+      "title": "2.5 Bath"
+    },
+    {
+      "id": "bc4c1e10-aee4-42cb-a4cd-1aac04982768",
+      "title": "2,000-3,000 Sqft"
+    },
+    {
+      "id": "07a4e30f-7e47-4c1c-8c19-f1e0b08c53d3",
+      "title": "Forever Home"
+    }
+  ],
+  "location": {
+    "lat": 43.68477761069073,
+    "lng": -114.38122235865316
+  },
+  "seo": {
+    "description": "A reimagined layout of the existing house footprint, this property in Sun Valley functions as the family's Forever Home.",
+    "image": {
+      "_type": "image",
+      "asset": {
+        "url": "https://cdn.sanity.io/images/xi1ruvdt/production/8defceea5f213508a2e90f0c142c4263bd6bf341-4000x3000.jpg",
+        "_ref": "image-8defceea5f213508a2e90f0c142c4263bd6bf341-4000x3000-jpg",
+        "_type": "reference"
+      }
+    },
+    "title": "Ketchum Modern"
+  },
+  "pageModules": [
+    {
+      "_type": "textBlock",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Overview"
+            }
+          ],
+          "markDefs": [],
+          "style": "label"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "This property in Sun Valley started as a small, 60's era kit home with a poor layout and insufficient space to function as the primary home for out client and her family. We completely reimagined the layout of the existing footprint of the house, raise the roof, and added a new two-story addition to provide indoor parking and an elevated view of the mountains of SunValley."
+            }
+          ],
+          "markDefs": [],
+          "style": "h5"
+        },
+        {
+          "_type": "dataTable",
+          "rows": [
+            {
+              "_type": "row",
+              "label": "Size",
+              "text": "2100 sqft"
+            },
+            {
+              "_type": "row",
+              "label": "Lot Size",
+              "text": "0.5 Acres"
+            },
+            {
+              "_type": "row",
+              "label": "Environment",
+              "text": "Mountains"
+            },
+            {
+              "_type": "row",
+              "label": "Status",
+              "text": "Completed"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/175e0fe00a7523010c734cd45aa67064d580287b-4000x3000.jpg",
+            "_ref": "image-175e0fe00a7523010c734cd45aa67064d580287b-4000x3000-jpg",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "parallax": false
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/42800fc739eb63de947b762bbafe5703ef940261-7056x3976.jpg",
+            "_ref": "image-42800fc739eb63de947b762bbafe5703ef940261-7056x3976-jpg",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "parallax": false
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/04f2c61f697cc1884e59f8cf83a1ffcd1be00ec1-6609x3987.jpg",
+            "_ref": "image-04f2c61f697cc1884e59f8cf83a1ffcd1be00ec1-6609x3987-jpg",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "parallax": false
+    },
+    {
+      "_type": "imageSlider",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Plans"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        }
+      ],
+      "items": [
+        {
+          "_type": "item",
+          "caption": "Ground Floor Plan",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/ddf97cd5a2cdf685d4b4aad605b44cf23c2e0055-1152x768.png",
+              "_ref": "image-ddf97cd5a2cdf685d4b4aad605b44cf23c2e0055-1152x768-png",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Loft Plan",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/554ff7aff90a63d3e196a8bec7588a1df540c2ae-1152x768.png",
+              "_ref": "image-554ff7aff90a63d3e196a8bec7588a1df540c2ae-1152x768-png",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/35fec9ff446a02224764ba1d07ecd55e6cc44c65-1152x768.png",
+              "_ref": "image-35fec9ff446a02224764ba1d07ecd55e6cc44c65-1152x768-png",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Axonometric View 2",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/b8f46e78794fc8a897296d9ca2fc5cc04ea405b8-1152x768.png",
+              "_ref": "image-b8f46e78794fc8a897296d9ca2fc5cc04ea405b8-1152x768-png",
+              "_type": "reference"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Interiors"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "The Ketchum Modern project embodies a mountain modern interior design aesthetic, marrying rustic charm with contemporary flair. It showcases natural materials like wood, stone, and metal, emphasizing clean lines and a minimalist approach to furnishings. Neutral tones complemented by occasional vibrant accents echo the surrounding natural beauty. Expansive windows frame breathtaking vistas, while modern conveniences seamlessly merge with the rustic ambiance, creating an inviting and stylish retreat that harmonizes with its mountainous setting."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/63595fab6a4347b038f2b38e98ac7396bb0d3975-1075x1248.png",
+            "_ref": "image-63595fab6a4347b038f2b38e98ac7396bb0d3975-1075x1248-png",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "mediaSide": "right",
+      "multimedia": false
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/3ca2ae2c83520919b7fa45e98b78336f2e50dd0c-7008x3944.jpg",
+            "_ref": "image-3ca2ae2c83520919b7fa45e98b78336f2e50dd0c-7008x3944-jpg",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "parallax": true
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/c79e4b091ad8ec8874ce6272e91efc9e8b11fe7a-7008x3944.jpg",
+            "_ref": "image-c79e4b091ad8ec8874ce6272e91efc9e8b11fe7a-7008x3944-jpg",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "parallax": true
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/fb7c94df587459f58fbe78dcf2bcdc78004a9a3b-3259x2701.jpg",
+            "_ref": "image-fb7c94df587459f58fbe78dcf2bcdc78004a9a3b-3259x2701-jpg",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "parallax": false
+    },
+    {
+      "_type": "imageGrid",
+      "items": [
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/02a415757db6c3241efb7c4dab44999d488f50d6-4000x3000.jpg",
+              "_ref": "image-02a415757db6c3241efb7c4dab44999d488f50d6-4000x3000-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/90cdbf2fe8b2bc87e713b8c531fffda2342e7d4b-7020x3595.jpg",
+              "_ref": "image-90cdbf2fe8b2bc87e713b8c531fffda2342e7d4b-7020x3595-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/3a46b38f56748fa5f5ed2e272b5c9817892c87ba-7008x3944.jpg",
+              "_ref": "image-3a46b38f56748fa5f5ed2e272b5c9817892c87ba-7008x3944-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/ccd14dd84ad8dcdca6755c8a3e6833c5647e5e91-7019x3962.jpg",
+              "_ref": "image-ccd14dd84ad8dcdca6755c8a3e6833c5647e5e91-7019x3962-jpg",
+              "_type": "reference"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/d8aeae51829e185ed75f5762ec483009e6d3b2b1-7008x3944.jpg",
+            "_ref": "image-d8aeae51829e185ed75f5762ec483009e6d3b2b1-7008x3944-jpg",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "parallax": true
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/69e0694035397195596fe3e813a95fcee449d606-7008x3944.jpg",
+            "_ref": "image-69e0694035397195596fe3e813a95fcee449d606-7008x3944-jpg",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "parallax": true
+    },
+    {
+      "_type": "imageGrid",
+      "items": [
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/e978f9c08cec5ba8fc23d5186f534bc7276d8a64-7008x3944.jpg",
+              "_ref": "image-e978f9c08cec5ba8fc23d5186f534bc7276d8a64-7008x3944-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/f5842ab8859848c9e826aa694222ab70304bda28-7008x3662.jpg",
+              "_ref": "image-f5842ab8859848c9e826aa694222ab70304bda28-7008x3662-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/28a2bf90e6808a531895da2695d94bacf69c0f5c-7008x3944.jpg",
+              "_ref": "image-28a2bf90e6808a531895da2695d94bacf69c0f5c-7008x3944-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/5131d8db492c32002b12b1efa886a1c567d0718b-7008x3944.jpg",
+              "_ref": "image-5131d8db492c32002b12b1efa886a1c567d0718b-7008x3944-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/ac15a3fcf9e72073cb88476d9aa60a7671dff34b-6800x3827.jpg",
+              "_ref": "image-ac15a3fcf9e72073cb88476d9aa60a7671dff34b-6800x3827-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/7367dd9ae29183c29f88d7056a6d5baabd850c02-7008x3944.jpg",
+              "_ref": "image-7367dd9ae29183c29f88d7056a6d5baabd850c02-7008x3944-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/8e731b89ff5adbf2483457d49fb9ab36e156ef11-7008x3944.jpg",
+              "_ref": "image-8e731b89ff5adbf2483457d49fb9ab36e156ef11-7008x3944-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/511bae53e6435b33cb7967da6c1821214a97d531-7008x3944.jpg",
+              "_ref": "image-511bae53e6435b33cb7967da6c1821214a97d531-7008x3944-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/03d3ebc793dbc37fd21b644ca3993d184969134c-6556x3944.jpg",
+              "_ref": "image-03d3ebc793dbc37fd21b644ca3993d184969134c-6556x3944-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/6c1ff8f0c6e2da25816ddffb253c743c5dff7bc3-3944x4631.jpg",
+              "_ref": "image-6c1ff8f0c6e2da25816ddffb253c743c5dff7bc3-3944x4631-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/a2f0d44666f294c510781acb20ca891956dead99-7030x3960.jpg",
+              "_ref": "image-a2f0d44666f294c510781acb20ca891956dead99-7030x3960-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/c04e1670f3348dbb88cc5d031043a3c541e004c7-7008x3944.jpg",
+              "_ref": "image-c04e1670f3348dbb88cc5d031043a3c541e004c7-7008x3944-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/66a3ed7b78c0733737714c73fb147398e5d8684e-7008x3944.jpg",
+              "_ref": "image-66a3ed7b78c0733737714c73fb147398e5d8684e-7008x3944-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/f4e224a799a9eedf089cd8b6098292f6922a5909-7008x3944.jpg",
+              "_ref": "image-f4e224a799a9eedf089cd8b6098292f6922a5909-7008x3944-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/3a61df50de8f015f12021f9e0a4412fed05963c1-7008x3944.jpg",
+              "_ref": "image-3a61df50de8f015f12021f9e0a4412fed05963c1-7008x3944-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/cf25ae1154f8013572633e4388c5eafdbf7e683d-7008x3944.jpg",
+              "_ref": "image-cf25ae1154f8013572633e4388c5eafdbf7e683d-7008x3944-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/6b072d90369015df63bc4e15e02a204d57c6d837-7008x3944.jpg",
+              "_ref": "image-6b072d90369015df63bc4e15e02a204d57c6d837-7008x3944-jpg",
+              "_type": "reference"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "_type": "cardsAcross",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Related Projects"
+            }
+          ],
+          "markDefs": [],
+          "style": "h3"
+        }
+      ],
+      "cards": [
+        {
+          "resolved": {
+            "_type": "portfolio",
+            "title": "Fremont Forever Home",
+            "slug": "/portfolio/fremont-forever-home"
+          },
+          "_ref": "Td302IfrfX8l8NAesLusYp",
+          "_type": "projectCard"
+        },
+        {
+          "resolved": {
+            "_type": "portfolio",
+            "title": "Mountain View Meadow",
+            "slug": "/portfolio/mountain-view-meadow"
+          },
+          "_ref": "QU3RHdxo2HOumu8Yeh9UBZ",
+          "_type": "projectCard"
+        }
+      ],
+      "cta": {
+        "_type": "button",
+        "entry": {
+          "resolved": {
+            "_type": "portfolioIndex",
+            "title": null,
+            "slug": "/portfolio"
+          },
+          "_ref": "portfolioIndex",
+          "_type": "reference",
+          "_weak": true
+        },
+        "scrollLink": false,
+        "target": false,
+        "text": "All Projects",
+        "textLink": false
+      },
+      "number": "two"
+    }
+  ]
+}

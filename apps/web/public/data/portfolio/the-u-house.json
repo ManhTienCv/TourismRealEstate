@@ -1,0 +1,536 @@
+{
+  "id": "53a16546-b0da-454a-9dc1-7a3f422db828",
+  "title": "The U House",
+  "slug": "the-u-house",
+  "readableLocation": "Pullman, MI",
+  "image": "https://cdn.sanity.io/images/xi1ruvdt/production/d36f6b7f307db6500b5bc2a71bd81264390defc9-1440x850.png",
+  "mobileImage": "https://cdn.sanity.io/images/xi1ruvdt/production/8ad52eb0ff13806ee192363c3be604b669ba2062-1080x1895.png",
+  "categories": [
+    {
+      "id": "1833241e-2f57-4778-be6c-16548ed1bb34",
+      "title": "5 Bed"
+    },
+    {
+      "id": "848a889d-89ce-47eb-9a03-aac336235db3",
+      "title": "4+ Bath"
+    },
+    {
+      "id": "5da61c56-3f1c-434d-89a1-8356bd8f90ba",
+      "title": "3,000+ Sqft"
+    },
+    {
+      "id": "91e6a2be-56da-4d78-b1a3-8dfc42db4ec3",
+      "title": "Second Home"
+    }
+  ],
+  "location": {
+    "lat": 42.4839652,
+    "lng": -86.090609
+  },
+  "seo": {
+    "_type": "seo",
+    "noindex": false,
+    "title": "The U-House"
+  },
+  "pageModules": [
+    {
+      "_type": "textBlock",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Overview"
+            }
+          ],
+          "markDefs": [],
+          "style": "label"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "This 3,000-square-foot take on our Village standard started with a tear-down of a second home in Southwest Michigan. The client had been using the property most notably to host big Fourth of July parties for family. We knocked down the structure, which had fallen into disarray, and built a new home to suit their needs whether they were there solo or with relatives."
+            }
+          ],
+          "markDefs": [],
+          "style": "h5"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": ""
+            }
+          ],
+          "markDefs": [],
+          "style": "label"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "We designed the property around the pool and the lake views, and it’s built to flex based on occupancy, so it feels just as comfortable for two people as it does for a dozen."
+            }
+          ],
+          "markDefs": [],
+          "style": "h5"
+        },
+        {
+          "_type": "dataTable",
+          "rows": [
+            {
+              "_type": "row",
+              "label": "Bedrooms",
+              "text": "3"
+            },
+            {
+              "_type": "row",
+              "label": "Bathrooms",
+              "text": "2"
+            },
+            {
+              "_type": "row",
+              "label": "Size",
+              "text": "3100 Sqft"
+            },
+            {
+              "_type": "row",
+              "label": "Usage",
+              "text": "Second Home"
+            },
+            {
+              "_type": "row",
+              "label": "Lot Size",
+              "text": "1.44 Acres"
+            },
+            {
+              "_type": "row",
+              "label": "Land Type",
+              "text": "Lakefront"
+            }
+          ]
+        }
+      ],
+      "isHeadline": false
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "caption": "Site Plan",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/98818467e5cdccfd5857938f79dbbcfc359c01b0-2610x1740.jpg",
+            "_ref": "image-98818467e5cdccfd5857938f79dbbcfc359c01b0-2610x1740-jpg",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "parallax": false
+    },
+    {
+      "_type": "accordion",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "text": "Key Features"
+            }
+          ],
+          "style": "h3"
+        }
+      ],
+      "mainMedia": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/a1ae41eed3bc13c7eb70eab4999d713f0a03ecb6-2878x1940.png",
+            "_ref": "image-a1ae41eed3bc13c7eb70eab4999d713f0a03ecb6-2878x1940-png",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "multiMedia": true,
+      "rows": [
+        {
+          "_type": "row",
+          "blockText": [
+            {
+              "_type": "block",
+              "children": [
+                {
+                  "_type": "span",
+                  "marks": [],
+                  "text": "The home consists of three connected-but-separate structures that all lead out to the hardscaping around the pool. This lets the outdoor space function as the primary focus, which creates a natural communal area for family and friends."
+                }
+              ],
+              "markDefs": [],
+              "style": "normal"
+            },
+            {
+              "_type": "block",
+              "children": [
+                {
+                  "_type": "span",
+                  "marks": [],
+                  "text": ""
+                }
+              ],
+              "markDefs": [],
+              "style": "label"
+            }
+          ],
+          "headline": "U-shape",
+          "rowMedia": {
+            "_type": "media",
+            "image": {
+              "_type": "image",
+              "asset": {
+                "url": "https://cdn.sanity.io/images/xi1ruvdt/production/8b4ba421f622594456d40a81b363140c885a4519-1670x1096.jpg",
+                "_ref": "image-8b4ba421f622594456d40a81b363140c885a4519-1670x1096-jpg",
+                "_type": "reference"
+              }
+            },
+            "mediaType": "image"
+          }
+        },
+        {
+          "_type": "row",
+          "blockText": [
+            {
+              "_type": "block",
+              "children": [
+                {
+                  "_type": "span",
+                  "marks": [],
+                  "text": "The massive picture windows, the large glass doors, and the natural building materials inside and out create a flow between the indoor and outdoor areas, making them feel like one continuous space ideal for gathering."
+                }
+              ],
+              "markDefs": [],
+              "style": "normal"
+            }
+          ],
+          "headline": "Indoor-outdoor flow",
+          "rowMedia": {
+            "_type": "media",
+            "image": {
+              "_type": "image",
+              "asset": {
+                "url": "https://cdn.sanity.io/images/xi1ruvdt/production/c9aea35cbd0bf30e55166bb42aff12afc8e9203d-1670x1096.jpg",
+                "_ref": "image-c9aea35cbd0bf30e55166bb42aff12afc8e9203d-1670x1096-jpg",
+                "_type": "reference"
+              }
+            },
+            "mediaType": "image"
+          }
+        },
+        {
+          "_type": "row",
+          "blockText": [
+            {
+              "_type": "block",
+              "children": [
+                {
+                  "_type": "span",
+                  "marks": [],
+                  "text": "We designed everything to be scalable based on occupancy. The owners can “shut down” two of the three sections of the home when they’re the only ones on-site and then expand the area that’s heated or cooled when family comes to visit."
+                }
+              ],
+              "markDefs": [],
+              "style": "normal"
+            },
+            {
+              "_type": "block",
+              "children": [
+                {
+                  "_type": "span",
+                  "marks": [],
+                  "text": "\n"
+                }
+              ],
+              "markDefs": [],
+              "style": "normal"
+            }
+          ],
+          "headline": "Scalability for Guests",
+          "rowMedia": {
+            "_type": "media",
+            "image": {
+              "_type": "image",
+              "asset": {
+                "url": "https://cdn.sanity.io/images/xi1ruvdt/production/b59397b0be72936bf51caa488f0f9c6f35710d76-1670x1096.jpg",
+                "_ref": "image-b59397b0be72936bf51caa488f0f9c6f35710d76-1670x1096-jpg",
+                "_type": "reference"
+              }
+            },
+            "mediaType": "image"
+          }
+        }
+      ],
+      "wMedia": true
+    },
+    {
+      "_type": "imageSlider",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "text": "Floor Plans & Drawings"
+            }
+          ],
+          "style": "h4"
+        }
+      ],
+      "items": [
+        {
+          "_type": "item",
+          "caption": "Ground Floor Plan",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/3c6c0248568e1750efad6c87b8810bf7407011c1-2304x1536.jpg",
+              "_ref": "image-3c6c0248568e1750efad6c87b8810bf7407011c1-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "ADU Ground Floor Plan",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/35358c2b299b6ad473849799310f03613827db2c-2304x1536.png",
+              "_ref": "image-35358c2b299b6ad473849799310f03613827db2c-2304x1536-png",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/7fc5082e90a6062c288178476f6664e18527158b-2144x1376.jpg",
+              "_ref": "image-7fc5082e90a6062c288178476f6664e18527158b-2144x1376-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/691e1ebf2d1abd8b03808cf9ff5cf731d7e23a86-2304x1536.jpg",
+              "_ref": "image-691e1ebf2d1abd8b03808cf9ff5cf731d7e23a86-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/8f732f28477d341d5807751ee975602e5ed76b6a-2144x1376.jpg",
+              "_ref": "image-8f732f28477d341d5807751ee975602e5ed76b6a-2144x1376-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/b69ad843c52b4de5ddad9a7ae8c59cdadb5a5a1d-2144x1376.jpg",
+              "_ref": "image-b69ad843c52b4de5ddad9a7ae8c59cdadb5a5a1d-2144x1376-jpg",
+              "_type": "reference"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Interiors"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "We chose a light, neutral color palette with clean whites and natural oak millwork to keep the primary focus on the outdoor gathering space. The marble slab countertops, stone fireplace, and copper-look hardware and fixtures make the living areas feel modern and luxurious while still promoting relaxation."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/e3ffbb0fbe0411062c3d2cc88ead26c840e66374-1254x1254.png",
+            "_ref": "image-e3ffbb0fbe0411062c3d2cc88ead26c840e66374-1254x1254-png",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "mediaSide": "right",
+      "multimedia": false
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "caption": "Kitchen",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/3cc546f177d70711e9dd818c04825b0d6d6687f7-1536x864.png",
+            "_ref": "image-3cc546f177d70711e9dd818c04825b0d6d6687f7-1536x864-png",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "parallax": false
+    },
+    {
+      "_type": "imageGrid",
+      "items": [
+        {
+          "_type": "item",
+          "caption": "Primary Bath",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/d865f3c5d3b2b05278e3320d339bb59bf94ebd29-1536x864.png",
+              "_ref": "image-d865f3c5d3b2b05278e3320d339bb59bf94ebd29-1536x864-png",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Guest Bedroom",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/c208bdb7b4f02b01ed65e66ba3cbc4ca54b091f0-1536x864.png",
+              "_ref": "image-c208bdb7b4f02b01ed65e66ba3cbc4ca54b091f0-1536x864-png",
+              "_type": "reference"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "caption": "Living",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/0e2332f6443161eb903baf50d1ef112eab2dc048-1536x864.png",
+            "_ref": "image-0e2332f6443161eb903baf50d1ef112eab2dc048-1536x864-png",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "parallax": false
+    },
+    {
+      "_type": "cardsAcross",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "text": "Related Projects"
+            }
+          ],
+          "style": "h3"
+        }
+      ],
+      "cards": [
+        {
+          "resolved": {
+            "_type": "portfolio",
+            "title": "Roundtop Road",
+            "slug": "/portfolio/roundtop-road"
+          },
+          "_ref": "XuTXUZhMCnonpANBvCtrJh",
+          "_type": "projectCard"
+        },
+        {
+          "resolved": {
+            "_type": "portfolio",
+            "title": "Churchtown Road",
+            "slug": "/portfolio/churchtown-road"
+          },
+          "_ref": "Td302IfrfX8l8NAesLuwIn",
+          "_type": "projectCard"
+        }
+      ],
+      "cta": {
+        "_type": "button",
+        "entry": {
+          "resolved": {
+            "_type": "portfolioIndex",
+            "title": null,
+            "slug": "/portfolio"
+          },
+          "_ref": "portfolioIndex",
+          "_type": "reference",
+          "_weak": true
+        },
+        "scrollLink": false,
+        "target": false,
+        "text": "All Projects",
+        "textLink": false
+      },
+      "number": "two"
+    }
+  ]
+}

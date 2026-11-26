@@ -1,0 +1,1089 @@
+{
+  "id": "2eba2b01-c7ee-40a5-89b1-eb41ebff686f",
+  "title": "The Billy",
+  "slug": "the-billy",
+  "readableLocation": "Davis, WV",
+  "image": "https://cdn.sanity.io/images/xi1ruvdt/production/c308841445f33b9b7ea9c78120ba381aee20f37b-2044x1358.png",
+  "mobileImage": "https://cdn.sanity.io/images/xi1ruvdt/production/a7a5df310dc4f58831995375133c331bf76c3515-1080x1920.png",
+  "categories": [
+    {
+      "id": "a0455486-b1d9-4748-8a98-854025f0436c",
+      "title": "6+ Bed"
+    },
+    {
+      "id": "848a889d-89ce-47eb-9a03-aac336235db3",
+      "title": "4+ Bath"
+    },
+    {
+      "id": "f18acdd5-c8de-4aef-93fa-1c8fe0058281",
+      "title": "Custom"
+    },
+    {
+      "id": "24fae7fa-6717-4943-83b1-f76259b7fd14",
+      "title": "Micro Hospitality"
+    },
+    {
+      "id": "5da61c56-3f1c-434d-89a1-8356bd8f90ba",
+      "title": "3,000+ Sqft"
+    }
+  ],
+  "location": {
+    "lat": 39.1297504,
+    "lng": -79.4732049
+  },
+  "seo": {
+    "_type": "seo",
+    "noindex": false,
+    "title": "The Billy"
+  },
+  "pageModules": [
+    {
+      "_type": "textBlock",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Strategy"
+            }
+          ],
+          "markDefs": [],
+          "style": "label"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Davis is a tiny town with a huge draw. People come for the parks, the scenery, the trails, the water, the winter. The existing motel already had the location and the history. The opportunity was to expand capacity and update the experience without losing the straightforwardness that makes a good motel work."
+            }
+          ],
+          "markDefs": [],
+          "style": "h5"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "The key move was to treat the space between the existing building and the new building as the main event. With two long bars, it would have been easy to end up with a leftover service yard. Instead, we designed that gap as a destination space: a multi-season outdoor room with places to sit, gather, warm up, cool down, and hang out before and after adventures."
+            }
+          ],
+          "markDefs": [],
+          "style": "h5"
+        },
+        {
+          "_type": "button",
+          "scrollLink": false,
+          "target": true,
+          "text": "See it on the map",
+          "textLink": false,
+          "url": "/portfolio/?project=The+Billy"
+        },
+        {
+          "_type": "dataTable",
+          "rows": [
+            {
+              "_type": "row",
+              "label": "Location",
+              "text": "Davis, WV"
+            },
+            {
+              "_type": "row",
+              "label": "Scope",
+              "text": "20-room expansion behind existing motel"
+            },
+            {
+              "_type": "row",
+              "label": "Core move",
+              "text": "The Gulch (outdoor heart between buildings)"
+            },
+            {
+              "_type": "row",
+              "label": "Seasonality",
+              "text": "Designed for four seasons"
+            }
+          ]
+        }
+      ],
+      "isHeadline": false
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/963a9d1630bcb81cebc041d34372696e25d05994-3212x1921.jpg",
+            "_ref": "image-963a9d1630bcb81cebc041d34372696e25d05994-3212x1921-jpg",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "parallax": false
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/1812e565464e0f450b41ffaf7345688d12caa5a7-2610x1740.jpg",
+            "_ref": "image-1812e565464e0f450b41ffaf7345688d12caa5a7-2610x1740-jpg",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "parallax": false
+    },
+    {
+      "_type": "textBlock",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Master Plan"
+            }
+          ],
+          "markDefs": [],
+          "style": "label"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "The site plan is organized around three pieces: the existing motel, the new building, and the space between them. The new wing sits behind the original, keeping the property’s street presence intact while adding a second layer of experience once you arrive."
+            }
+          ],
+          "markDefs": [],
+          "style": "h5"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "The Gulch is the connector. The outdoor space reflects the landscape nearby, a hollow between two peaks. The Gulch can be activated for each season and for different group sizes. It's a courtyard experience that will be core to the future of The Billy"
+            }
+          ],
+          "markDefs": [],
+          "style": "h5"
+        },
+        {
+          "_type": "dataTable",
+          "rows": [
+            {
+              "_type": "row",
+              "label": "Existing + new",
+              "text": "Two buildings, one connected experience"
+            },
+            {
+              "_type": "row",
+              "label": "Outdoor space",
+              "text": "Central courtyard spine (The Gulch)"
+            },
+            {
+              "_type": "row",
+              "label": "Circulation",
+              "text": "Intuitive routes from parking to rooms to courtyard"
+            },
+            {
+              "_type": "row",
+              "label": "Programming",
+              "text": "Seating, fire, shade, winter-friendly zones"
+            }
+          ]
+        }
+      ],
+      "isHeadline": false
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/ae2397757df211af200b7ade160785338b4abf2a-3211x1929.jpg",
+            "_ref": "image-ae2397757df211af200b7ade160785338b4abf2a-3211x1929-jpg",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "parallax": false
+    },
+    {
+      "_type": "imageGrid",
+      "items": [
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/21193a32186466d35ba476f79429f0da529303f0-2304x1536.jpg",
+              "_ref": "image-21193a32186466d35ba476f79429f0da529303f0-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/bb101441c2e9992bf8dd8aee01f07667b6d694e9-2304x1536.jpg",
+              "_ref": "image-bb101441c2e9992bf8dd8aee01f07667b6d694e9-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/9807d4c3b94d9289d44f00ef3dfc775232996abe-2304x1536.jpg",
+              "_ref": "image-9807d4c3b94d9289d44f00ef3dfc775232996abe-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/448fcb4029b7d6fb3ab6b164fb2efdd07eb52df2-2304x1536.jpg",
+              "_ref": "image-448fcb4029b7d6fb3ab6b164fb2efdd07eb52df2-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/3e92c58858ffdff934ce46630a2fe38acc6d3d7b-3441x1400.jpg",
+            "_ref": "image-3e92c58858ffdff934ce46630a2fe38acc6d3d7b-3441x1400-jpg",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "parallax": false
+    },
+    {
+      "_type": "textBlock",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Unit Design"
+            }
+          ],
+          "markDefs": [],
+          "style": "label"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "The new building is designed like a motel should be: efficient, repeatable, easy to run, and still comfortable. Rooms are laid out to keep circulation clean and to make check-in, turnover, and maintenance straightforward."
+            }
+          ],
+          "markDefs": [],
+          "style": "h5"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Within that clear framework, we built in flexibility. There are small double rooms for quick stays, king rooms for couples, and larger suites when guests need more space. A portion of the layout is designed so rooms can connect. That helps families, friends traveling together, and groups that want to spread out without booking an entirely separate house."
+            }
+          ],
+          "markDefs": [],
+          "style": "h5"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Room mix matters here. Some guests arrive as couples for a weekend. Others come with friends, kids, bikes, dogs, and gear. The Billy’s new wing includes a range of room types, and the layout supports flexible booking. Rooms can be rented individually, paired, joined, or bought out all at once for larger events like weddings and retreats."
+            }
+          ],
+          "markDefs": [],
+          "style": "h5"
+        },
+        {
+          "_type": "dataTable",
+          "rows": [
+            {
+              "_type": "row",
+              "label": "Room types",
+              "text": "Double / King / Suite"
+            },
+            {
+              "_type": "row",
+              "label": "Flexibility",
+              "text": "Individual rooms, connected rooms, full buyout"
+            },
+            {
+              "_type": "row",
+              "label": "Guest use",
+              "text": "Couples, families, small groups, events"
+            },
+            {
+              "_type": "row",
+              "label": "Operations",
+              "text": "Efficient planning for turnover and maintenance"
+            }
+          ]
+        }
+      ],
+      "isHeadline": false
+    },
+    {
+      "_type": "imageGrid",
+      "items": [
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/c2850a0a742c78108628ba77f741ddfb473e06ac-2304x1536.jpg",
+              "_ref": "image-c2850a0a742c78108628ba77f741ddfb473e06ac-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/0e49be277db87889e7f6a90d61e928d3ffe13a15-2304x1536.jpg",
+              "_ref": "image-0e49be277db87889e7f6a90d61e928d3ffe13a15-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Double Rooms"
+            }
+          ],
+          "markDefs": [],
+          "style": "h5"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Small, efficient rooms designed for guests who are here to be outside all day and want a solid place to reset at night. Two beds, good storage for gear, and a layout that stays uncluttered."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/407b75d9afe2c085469cc0183ec6b439fd06b988-835x835.png",
+            "_ref": "image-407b75d9afe2c085469cc0183ec6b439fd06b988-835x835-png",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "mediaSide": "right",
+      "multimedia": false
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "King Rooms"
+            }
+          ],
+          "markDefs": [],
+          "style": "h5"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "The default couple’s room. More breathing room, a better lounge zone, and a calmer layout for longer weekends."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/97400050e326e78378ad718a278afc4030ca4cd6-835x835.png",
+            "_ref": "image-97400050e326e78378ad718a278afc4030ca4cd6-835x835-png",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "mediaSide": "left",
+      "multimedia": false
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Suites"
+            }
+          ],
+          "markDefs": [],
+          "style": "h5"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Larger rooms for longer stays and bigger groups. Built for spreading out, with more seating, more storage, and room for the mess that comes with real trips."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/921dfcdf9b71d0d8a6a4ad4026707fdfa5a0ed62-835x835.png",
+            "_ref": "image-921dfcdf9b71d0d8a6a4ad4026707fdfa5a0ed62-835x835-png",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "mediaSide": "right",
+      "multimedia": false
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Connecting / Groupable Rooms"
+            }
+          ],
+          "markDefs": [],
+          "style": "h5"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Select rooms can be booked together so groups can share a trip without sharing a single room. This is what makes the property work for family weekends, wedding parties, and retreats."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/b3134750207a6ca2822a561fee162b953ad778ab-835x835.png",
+            "_ref": "image-b3134750207a6ca2822a561fee162b953ad778ab-835x835-png",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "mediaSide": "left",
+      "multimedia": false
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/37eec798779665a8e05e34b2084c887f0df2575d-5117x3300.jpg",
+            "_ref": "image-37eec798779665a8e05e34b2084c887f0df2575d-5117x3300-jpg",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "parallax": false
+    },
+    {
+      "_type": "textBlock",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Interiors & Finishes"
+            }
+          ],
+          "markDefs": [],
+          "style": "label"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "The interior palette is warm, graphic and a little funky. We leaned on the aesthetics of 70s chalets, creating a direction full of saturated colors, warm metals, and playful patterns."
+            }
+          ],
+          "markDefs": [],
+          "style": "h5"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "We chose materials for the realities of a motel next to a state park: quick resets, wet boots, sandy shoes, bikes, skis, dogs, kids and gear."
+            }
+          ],
+          "markDefs": [],
+          "style": "h5"
+        },
+        {
+          "_type": "dataTable",
+          "rows": [
+            {
+              "_type": "row",
+              "label": "Inspiration",
+              "text": "Funky 70s warmth"
+            },
+            {
+              "_type": "row",
+              "label": "Palette",
+              "text": "Warm tones + greens + neutrals"
+            },
+            {
+              "_type": "row",
+              "label": "Surfaces",
+              "text": "Durable and easy to clean"
+            },
+            {
+              "_type": "row",
+              "label": "Lighting",
+              "text": "Simple fixtures with personality"
+            },
+            {
+              "_type": "row",
+              "label": "Bathrooms",
+              "text": "Bold tile + straightforward layouts"
+            }
+          ]
+        }
+      ],
+      "isHeadline": false
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/6158aaebb278c3957fc9b028aff34c72c88c4a71-3706x2398.jpg",
+            "_ref": "image-6158aaebb278c3957fc9b028aff34c72c88c4a71-3706x2398-jpg",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "parallax": false
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/3bae39f2299f49d8be183032f5340b25137c7087-5100x3300.jpg",
+            "_ref": "image-3bae39f2299f49d8be183032f5340b25137c7087-5100x3300-jpg",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "parallax": false
+    },
+    {
+      "_type": "imageGrid",
+      "items": [
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/a99ed086058210631897219ff5d0a815554f28fa-835x835.png",
+              "_ref": "image-a99ed086058210631897219ff5d0a815554f28fa-835x835-png",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/719151d6e2cece3619d1ca15989019a087bbd59f-835x835.png",
+              "_ref": "image-719151d6e2cece3619d1ca15989019a087bbd59f-835x835-png",
+              "_type": "reference"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/a6875709339d878fa935cc28e92f2c3935659f10-3417x2211.jpg",
+            "_ref": "image-a6875709339d878fa935cc28e92f2c3935659f10-3417x2211-jpg",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "parallax": false
+    },
+    {
+      "_type": "imageGrid",
+      "items": [
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/be86d99d5266b3b667b11766dda8013f3b3fe361-835x835.png",
+              "_ref": "image-be86d99d5266b3b667b11766dda8013f3b3fe361-835x835-png",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/402103f8fd655d14db04c7cd064e896e64c9f36e-835x835.png",
+              "_ref": "image-402103f8fd655d14db04c7cd064e896e64c9f36e-835x835-png",
+              "_type": "reference"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/541992febc80f32f9167eac5d2384a3c0aaa28f5-3230x2090.jpg",
+            "_ref": "image-541992febc80f32f9167eac5d2384a3c0aaa28f5-3230x2090-jpg",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "parallax": false
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/8240dcc40db0e5a2b8dee7416caaa5fe8f4b4e08-3230x2090.jpg",
+            "_ref": "image-8240dcc40db0e5a2b8dee7416caaa5fe8f4b4e08-3230x2090-jpg",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "parallax": false
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/c308841445f33b9b7ea9c78120ba381aee20f37b-2044x1358.png",
+            "_ref": "image-c308841445f33b9b7ea9c78120ba381aee20f37b-2044x1358-png",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "parallax": false
+    },
+    {
+      "_type": "textBlock",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Amenities & Guest Experience"
+            }
+          ],
+          "markDefs": [],
+          "style": "label"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "The Billy is meant to work as a basecamp. You head out early. You come back muddy, tired, and happy. The property needs a place to rinse off, regroup, and hang out that isn’t just your room."
+            }
+          ],
+          "markDefs": [],
+          "style": "h5"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "That’s what The Gulch does. It creates a shared experience without forcing social time. Guests can sit outside with a coffee, watch kids run around, meet friends for a drink, or warm up after a winter day. It’s also what makes the project work for buyouts. When a wedding or retreat takes the whole property, The Gulch becomes the shared “living room” of the site."
+            }
+          ],
+          "markDefs": [],
+          "style": "h5"
+        },
+        {
+          "_type": "dataTable",
+          "rows": [
+            {
+              "_type": "row",
+              "label": "Signature space",
+              "text": "The Gulch (multi-season outdoor room)"
+            },
+            {
+              "_type": "row",
+              "label": "Use cases",
+              "text": "Everyday stays + group events"
+            },
+            {
+              "_type": "row",
+              "label": "Seasonality",
+              "text": "Designed to stay active in winter"
+            }
+          ]
+        }
+      ],
+      "isHeadline": false
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Open Ground"
+            }
+          ],
+          "markDefs": [],
+          "style": "h5"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "The Gulch is the center of the project. It turns an expansion into a new place. The courtyard has sunny zones, shaded zones, and wind-protected edges."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/992744692d97fdaada077f53b142c772c8a2b0b4-1408x736.png",
+            "_ref": "image-992744692d97fdaada077f53b142c772c8a2b0b4-1408x736-png",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "mediaSide": "right",
+      "multimedia": false
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Gather"
+            }
+          ],
+          "markDefs": [],
+          "style": "h5"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Seating is spread out so guests can gather or stay to themselves. For events, it works like the shared “living room” of the whole property."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/bd2e09b6ee09bf7d10741615a41848f4957fcaa0-1408x736.png",
+            "_ref": "image-bd2e09b6ee09bf7d10741615a41848f4957fcaa0-1408x736-png",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "mediaSide": "left",
+      "multimedia": false
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Warm Hold"
+            }
+          ],
+          "markDefs": [],
+          "style": "h5"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Outdoor space is designed for shoulder season, not just perfect summer days. In winter, The Gulch becomes the place you still use—fire, warm light, and space to move. "
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/41617200fbe6e28bf29ae78c48ec19bb471e4100-1408x736.png",
+            "_ref": "image-41617200fbe6e28bf29ae78c48ec19bb471e4100-1408x736-png",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "mediaSide": "right",
+      "multimedia": false
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/09a91ef3b7e1b91d95bd9f7e08db58fbe0af68c4-1325x736.png",
+            "_ref": "image-09a91ef3b7e1b91d95bd9f7e08db58fbe0af68c4-1325x736-png",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "parallax": false
+    },
+    {
+      "_type": "stats",
+      "label": "Stats",
+      "layout": "inline",
+      "stats": [
+        {
+          "_type": "stat",
+          "headline": "01",
+          "text": "Landscape Project"
+        },
+        {
+          "_type": "stat",
+          "headline": "20",
+          "text": "New Rooms Added"
+        }
+      ]
+    },
+    {
+      "_type": "cardsAcross",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "text": "Related Projects"
+            }
+          ],
+          "style": "h3"
+        }
+      ],
+      "cards": [
+        {
+          "resolved": {
+            "_type": "portfolio",
+            "title": "Medo Resorts",
+            "slug": "/portfolio/medo-resorts"
+          },
+          "_ref": "42c04853-9daf-4d09-9375-1aee3eaff77b",
+          "_type": "projectCard"
+        },
+        {
+          "resolved": {
+            "_type": "portfolio",
+            "title": "Gulf Road",
+            "slug": "/portfolio/gulf-road"
+          },
+          "_ref": "Td302IfrfX8l8NAesLuEg9",
+          "_type": "projectCard"
+        }
+      ],
+      "cta": {
+        "_type": "button",
+        "entry": {
+          "resolved": {
+            "_type": "portfolioIndex",
+            "title": null,
+            "slug": "/portfolio"
+          },
+          "_ref": "portfolioIndex",
+          "_type": "reference",
+          "_weak": true
+        },
+        "scrollLink": false,
+        "target": false,
+        "text": "All Projects",
+        "textLink": false
+      },
+      "number": "two"
+    }
+  ]
+}

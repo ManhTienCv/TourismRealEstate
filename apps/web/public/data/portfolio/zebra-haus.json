@@ -1,0 +1,1201 @@
+{
+  "id": "69352822-c1df-4991-bf56-096f711ce8a5",
+  "title": "Zebra Haus",
+  "slug": "zebra-haus",
+  "readableLocation": "Freehold, NY",
+  "image": "https://cdn.sanity.io/images/xi1ruvdt/production/d8b160577c7cef67fe55c1dfe1408d0074f448e3-3000x1688.jpg",
+  "mobileImage": "https://cdn.sanity.io/images/xi1ruvdt/production/8ca50aad8e588aa8dcc7195bc4dedb1a133d9bb5-1080x1920.png",
+  "categories": [
+    {
+      "id": "f91ae3c3-a007-42f9-8841-ba28af9d85f5",
+      "title": "Big L"
+    },
+    {
+      "id": "3381386d-05ed-4ea0-98a6-c25c49da4af2",
+      "title": "4 Bed"
+    },
+    {
+      "id": "6560ded0-8a5b-432d-a16c-09ab93a6efed",
+      "title": "4 Bath"
+    },
+    {
+      "id": "bc4c1e10-aee4-42cb-a4cd-1aac04982768",
+      "title": "2,000-3,000 Sqft"
+    },
+    {
+      "id": "da65750e-5902-4353-af41-1b4660511a76",
+      "title": "Investment Property"
+    }
+  ],
+  "location": {
+    "lat": 42.3335877,
+    "lng": -73.99532169999999
+  },
+  "seo": {
+    "_type": "seo",
+    "image": {
+      "_type": "image",
+      "asset": {
+        "url": "https://cdn.sanity.io/images/xi1ruvdt/production/d8b160577c7cef67fe55c1dfe1408d0074f448e3-3000x1688.jpg",
+        "_ref": "image-d8b160577c7cef67fe55c1dfe1408d0074f448e3-3000x1688-jpg",
+        "_type": "reference"
+      }
+    },
+    "noindex": false,
+    "title": "Zebra Haus"
+  },
+  "pageModules": [
+    {
+      "_type": "textBlock",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Overview"
+            }
+          ],
+          "markDefs": [],
+          "style": "label"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "A four-season wellness retreat in the Catskills designed for restoration, connection, and repeatable revenue. Set in Greene County, NY—between Hunter and Windham Mountains—Route 41 is a purpose-built wellness property that merges architecture, landscape, and hospitality into a single restorative experience. "
+            }
+          ],
+          "markDefs": [],
+          "style": "h5"
+        },
+        {
+          "_type": "dataTable",
+          "rows": [
+            {
+              "_type": "row",
+              "label": "Bedrooms",
+              "text": "4"
+            },
+            {
+              "_type": "row",
+              "label": "Bathrooms",
+              "text": "4"
+            },
+            {
+              "_type": "row",
+              "label": "Size",
+              "text": "2700 Sqft"
+            },
+            {
+              "_type": "row",
+              "label": "Usage",
+              "text": "Investment Property"
+            },
+            {
+              "_type": "row",
+              "label": "Lot Size",
+              "text": "3 Acres"
+            },
+            {
+              "_type": "row",
+              "label": "Land Type",
+              "text": "Forest"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "caption": "Site Plan",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/4fb20ba5651de31a2c7b001dcd1cdcdc1d3b1572-14849x13314.jpg",
+            "_ref": "image-4fb20ba5651de31a2c7b001dcd1cdcdc1d3b1572-14849x13314-jpg",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Compound Layout"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "The main house anchors the site, with accessory units and gathering spaces branching off to form a courtyard-like clearing."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Each structure is oriented to frame specific views of the woods and stream, while preserving privacy and quiet between zones."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "mediaType": "video",
+        "video": {
+          "_type": "file",
+          "asset": {
+            "url": "https://cdn.sanity.io/files/xi1ruvdt/production/d9487c952226f9c662fa61db4f687088e60f3cdc.mp4",
+            "_ref": "file-d9487c952226f9c662fa61db4f687088e60f3cdc-mp4",
+            "_type": "reference"
+          }
+        }
+      },
+      "mediaSide": "left",
+      "multimedia": false
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "A Coherent Collection of Structures"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Route 41 builds from the Big L Standard, reinterpreted into a series of volumes clad in dark-stained wood and standing-seam metal."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "mediaType": "video",
+        "video": {
+          "_type": "file",
+          "asset": {
+            "url": "https://cdn.sanity.io/files/xi1ruvdt/production/51c629c1a1d495e3f293c9a7a476d813c38e16ce.mp4",
+            "_ref": "file-51c629c1a1d495e3f293c9a7a476d813c38e16ce-mp4",
+            "_type": "reference"
+          }
+        }
+      },
+      "mediaSide": "right",
+      "multimedia": false
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "A Four Season Destination"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Conceived as a four-season retreat for rental guests, it’s designed to host everything from weekend getaways to small group wellness sessions, with an emphasis on comfort, calm, and repeatable revenue."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "mediaType": "video",
+        "video": {
+          "_type": "file",
+          "asset": {
+            "url": "https://cdn.sanity.io/files/xi1ruvdt/production/2aa81b87c5798038c6dd78abb78346a840487886.mp4",
+            "_ref": "file-2aa81b87c5798038c6dd78abb78346a840487886-mp4",
+            "_type": "reference"
+          }
+        }
+      },
+      "mediaSide": "left",
+      "multimedia": false
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Slow Spaces"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Soft light, neutral tones, and layered textures contribute to an atmosphere of everyday luxury that invites guests to slow down."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "mediaType": "video",
+        "video": {
+          "_type": "file",
+          "asset": {
+            "url": "https://cdn.sanity.io/files/xi1ruvdt/production/a8932dca8b99331bed1c5dae4b4e6eabae04712f.mp4",
+            "_ref": "file-a8932dca8b99331bed1c5dae4b4e6eabae04712f-mp4",
+            "_type": "reference"
+          }
+        }
+      },
+      "mediaSide": "right",
+      "multimedia": false
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Spa-like Spaces"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "The interior palette is calm and tactile, echoing the tone of a contemporary spa. Natural materials—plaster walls, stone tile, oak millwork, and linen upholstery—create a sensory quietness."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "mediaType": "video",
+        "video": {
+          "_type": "file",
+          "asset": {
+            "url": "https://cdn.sanity.io/files/xi1ruvdt/production/2b157a0f92aefcc3161961048f6ea3152ed6b312.mp4",
+            "_ref": "file-2b157a0f92aefcc3161961048f6ea3152ed6b312-mp4",
+            "_type": "reference"
+          }
+        }
+      },
+      "mediaSide": "left",
+      "multimedia": false
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Elevated & Durable"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Each suite and shared space has been designed for both retreat and routine: spaces that feel elevated enough for guests, yet durable enough for high turnover."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "mediaType": "video",
+        "video": {
+          "_type": "file",
+          "asset": {
+            "url": "https://cdn.sanity.io/files/xi1ruvdt/production/86db3fd8f4570a44d774ef34a69b519f9c6a7ec0.mp4",
+            "_ref": "file-86db3fd8f4570a44d774ef34a69b519f9c6a7ec0-mp4",
+            "_type": "reference"
+          }
+        }
+      },
+      "mediaSide": "right",
+      "multimedia": false
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "A Considered Experience"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "The project is structured as an investment property guided by TIE’ development framework, balancing design quality with operational efficiency. Every element—from the plan layout to the amenity mix—was shaped to create a high-performing asset that also feels deeply personal and place-based."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "mediaType": "video",
+        "video": {
+          "_type": "file",
+          "asset": {
+            "url": "https://cdn.sanity.io/files/xi1ruvdt/production/60184b7c7fad61503206838a7b9beddeec9e5475.mp4",
+            "_ref": "file-60184b7c7fad61503206838a7b9beddeec9e5475-mp4",
+            "_type": "reference"
+          }
+        }
+      },
+      "mediaSide": "left",
+      "multimedia": false
+    },
+    {
+      "_type": "accordion",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Key Features"
+            }
+          ],
+          "markDefs": [],
+          "style": "h3"
+        }
+      ],
+      "mainMedia": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/827f0741ddf92a0a06d329822047ff2dedd0e90f-835x548.jpg",
+            "_ref": "image-827f0741ddf92a0a06d329822047ff2dedd0e90f-835x548-jpg",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "multiMedia": false,
+      "rows": [
+        {
+          "_type": "row",
+          "blockText": [
+            {
+              "_type": "block",
+              "children": [
+                {
+                  "_type": "span",
+                  "marks": [],
+                  "text": "A rhythm of gabled and flat rooflines gives the compound a sculptural, almost monastic presence—modern but warm, designed to age gracefully within its wooded surroundings."
+                }
+              ],
+              "markDefs": [],
+              "style": "normal"
+            }
+          ],
+          "headline": "Varied Roof Lines",
+          "rowMedia": {
+            "_type": "media",
+            "mediaType": "image"
+          }
+        },
+        {
+          "_type": "row",
+          "blockText": [
+            {
+              "_type": "block",
+              "children": [
+                {
+                  "_type": "span",
+                  "marks": [],
+                  "text": "Route 41 was designed with growth in mind. The initial phase establishes the main house and core wellness amenities, while the masterplan allows for future cabins, treatment spaces, and landscape features to be added over time. This phased approach makes the project financially flexible and operationally scalable, turning a single retreat into an evolving destination."
+                }
+              ],
+              "markDefs": [],
+              "style": "normal"
+            }
+          ],
+          "headline": "Phased Planning",
+          "rowMedia": {
+            "_type": "media",
+            "mediaType": "image"
+          }
+        },
+        {
+          "_type": "row",
+          "blockText": [
+            {
+              "_type": "block",
+              "children": [
+                {
+                  "_type": "span",
+                  "marks": [],
+                  "text": "The varied rooflines shape a series of distinct interior experiences—some high and airy, others low and sheltered. Clerestory windows and shifting ceiling heights bring changing patterns of light throughout the day, creating a dynamic relationship between architecture, air, and atmosphere. The result is a home that feels alive to its setting, constantly responding to the light and seasons around it."
+                }
+              ],
+              "markDefs": [],
+              "style": "normal"
+            }
+          ],
+          "headline": "Sculpting Light & Air",
+          "rowMedia": {
+            "_type": "media",
+            "mediaType": "image"
+          }
+        }
+      ],
+      "wMedia": true
+    },
+    {
+      "_type": "imageSlider",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Main House Floor Plans & Drawings"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        }
+      ],
+      "items": [
+        {
+          "_type": "item",
+          "caption": "Ground Floor Plan",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/29fcbff67b6b15e2d1c7390bc2b1e82982c12644-2304x1536.jpg",
+              "_ref": "image-29fcbff67b6b15e2d1c7390bc2b1e82982c12644-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/baf6bc2559e8619ad6e082ccc0939610b4b6ba13-2304x1536.jpg",
+              "_ref": "image-baf6bc2559e8619ad6e082ccc0939610b4b6ba13-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/bbd00b8c69a09c19ba0752efd3582882951d0105-2304x1536.jpg",
+              "_ref": "image-bbd00b8c69a09c19ba0752efd3582882951d0105-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/ebf9f4d32d84f8aedbc701136405311ef29c3f71-2304x1536.jpg",
+              "_ref": "image-ebf9f4d32d84f8aedbc701136405311ef29c3f71-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/6638fdcd3114d3ff7fe6f6cc902fb2de81b0daae-2304x1536.jpg",
+              "_ref": "image-6638fdcd3114d3ff7fe6f6cc902fb2de81b0daae-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Exploded Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/409ae12aedfafcf38ef036d97addec698e8d7338-2304x1536.jpg",
+              "_ref": "image-409ae12aedfafcf38ef036d97addec698e8d7338-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Exploded Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/e2061048b66d5f28b3473ad2d301e6eec886659d-2304x1536.jpg",
+              "_ref": "image-e2061048b66d5f28b3473ad2d301e6eec886659d-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Elevation Drawing",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/3acf2f082b2bd2fa039a85ce2e2602783ef18caa-2304x1536.jpg",
+              "_ref": "image-3acf2f082b2bd2fa039a85ce2e2602783ef18caa-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Elevation Drawing",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/f7ecc068722738549b2416f944041e9af8594d9c-2304x1536.jpg",
+              "_ref": "image-f7ecc068722738549b2416f944041e9af8594d9c-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Elevation Drawing",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/3ad5bdedf8fb2d717ad755c5adbe91285fa3fb9f-2304x1536.jpg",
+              "_ref": "image-3ad5bdedf8fb2d717ad755c5adbe91285fa3fb9f-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Elevation Drawing",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/b3e0b285f36379d56e130028ddfdeecc85d942d0-2304x1536.jpg",
+              "_ref": "image-b3e0b285f36379d56e130028ddfdeecc85d942d0-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "_type": "imageSlider",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "ADU Floor Plans & Drawings"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        }
+      ],
+      "items": [
+        {
+          "_type": "item",
+          "caption": "ADU Ground Floor Plan",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/76c466f69804157b68e3d6867a932f34fcb2eec1-2304x1536.jpg",
+              "_ref": "image-76c466f69804157b68e3d6867a932f34fcb2eec1-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "ADU Loft Floor Plan",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/af89d47f0a10fd1ba4930d857252a1a37bd687a5-2304x1536.jpg",
+              "_ref": "image-af89d47f0a10fd1ba4930d857252a1a37bd687a5-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "ADU Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/59c1de27e50e7b9194f66486063c519b1076f098-2304x1536.jpg",
+              "_ref": "image-59c1de27e50e7b9194f66486063c519b1076f098-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "ADU Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/9d22756c5358c71e2066efa36ff7281181948828-2304x1536.jpg",
+              "_ref": "image-9d22756c5358c71e2066efa36ff7281181948828-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "ADU Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/9e263550245feed0cd1641548dc1a68559590e2f-2304x1536.jpg",
+              "_ref": "image-9e263550245feed0cd1641548dc1a68559590e2f-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "ADU Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/52c8d979b0813d8beeb129f9d0171a4910b19ee3-2304x1536.jpg",
+              "_ref": "image-52c8d979b0813d8beeb129f9d0171a4910b19ee3-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "ADU Exploded Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/773f8e45e1a3df68e16cafdab871b43ae90ea218-2304x1536.jpg",
+              "_ref": "image-773f8e45e1a3df68e16cafdab871b43ae90ea218-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "ADU Exploded Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/b72bc203435c796245a0d683fb0db4920d186db1-2304x1536.jpg",
+              "_ref": "image-b72bc203435c796245a0d683fb0db4920d186db1-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "ADU Elevation Drawing",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/90a340fb4eac0f88da1da9f56c5811603a18b072-2304x1536.jpg",
+              "_ref": "image-90a340fb4eac0f88da1da9f56c5811603a18b072-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "ADU Elevation Drawing",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/942b8cd156d70e569f40fccde76750e4931b5d0e-2304x1536.jpg",
+              "_ref": "image-942b8cd156d70e569f40fccde76750e4931b5d0e-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "ADU Elevation Drawing",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/b9ed0c17f5e696711d902bdc1379861d3d06c062-2304x1536.jpg",
+              "_ref": "image-b9ed0c17f5e696711d902bdc1379861d3d06c062-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "ADU Elevation Drawing",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/d624ccc46171d4f2c4ba1cecbe0563202756952f-2304x1536.jpg",
+              "_ref": "image-d624ccc46171d4f2c4ba1cecbe0563202756952f-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Interiors"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "The interior palette draws from the calming atmosphere of a spa—light, fresh, and softly varied. A mix of natural colors and thoughtfully selected tiles brings gentle contrast and texture to each space. The result is a sequence of rooms that feel serene and restorative, with subtle material shifts that create a sense of rhythm and care throughout the home."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/b14d2252cb7ba3cf9fe49cd98c741aff14c02bc9-1000x1000.jpg",
+            "_ref": "image-b14d2252cb7ba3cf9fe49cd98c741aff14c02bc9-1000x1000-jpg",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "mediaSide": "right",
+      "multimedia": false
+    },
+    {
+      "_type": "textBlock",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Interior Elevation Drawings"
+            }
+          ],
+          "markDefs": [],
+          "style": "h3"
+        }
+      ],
+      "isHeadline": true
+    },
+    {
+      "_type": "imageGrid",
+      "items": [
+        {
+          "_type": "item",
+          "caption": "Interior Elevation Drawing",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/1d43454b7bc148571204aba734d60aed60a2cf0c-2304x1536.jpg",
+              "_ref": "image-1d43454b7bc148571204aba734d60aed60a2cf0c-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Interior Elevation Drawing",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/e8233b430d68e1954a4fe8f4dd0ea94e119dfeb0-2304x1536.jpg",
+              "_ref": "image-e8233b430d68e1954a4fe8f4dd0ea94e119dfeb0-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "ADU Interior Elevation Drawing",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/a45996cdc8d9543afc6afbcb2c5a0f7cb14ccea4-2304x1536.jpg",
+              "_ref": "image-a45996cdc8d9543afc6afbcb2c5a0f7cb14ccea4-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "ADU Interior Elevation Drawing",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/81fe4232c0ce37a8a0d497dbfefe342559e03072-2304x1536.jpg",
+              "_ref": "image-81fe4232c0ce37a8a0d497dbfefe342559e03072-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "_type": "textBlock",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Site Photos"
+            }
+          ],
+          "markDefs": [],
+          "style": "h3"
+        }
+      ],
+      "isHeadline": true
+    },
+    {
+      "_type": "imageGrid",
+      "items": [
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/51f45ff7909f5ddf617d9cdcc30dd1d97e69e3e8-5712x4284.jpg",
+              "_ref": "image-51f45ff7909f5ddf617d9cdcc30dd1d97e69e3e8-5712x4284-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/6f9fe48c919dc51d34974412b44ba76ca76bcdbc-5712x4284.jpg",
+              "_ref": "image-6f9fe48c919dc51d34974412b44ba76ca76bcdbc-5712x4284-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/9571537cdb1f0b96f0a6d03f008fc52b864396b7-5712x4284.jpg",
+              "_ref": "image-9571537cdb1f0b96f0a6d03f008fc52b864396b7-5712x4284-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/b3eb325549e87f75e9683734d699b01b04840948-5712x4284.jpg",
+              "_ref": "image-b3eb325549e87f75e9683734d699b01b04840948-5712x4284-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/7538e40469a5c54bb65d1dd1aa02dc46cdb59f9f-5712x4284.jpg",
+              "_ref": "image-7538e40469a5c54bb65d1dd1aa02dc46cdb59f9f-5712x4284-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/3218e89f5c138e422b3fbe3b10f310c74934c525-5712x4284.jpg",
+              "_ref": "image-3218e89f5c138e422b3fbe3b10f310c74934c525-5712x4284-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/dac9fb0696a1a137b082c3db3580c23c0c379080-1670x1096.jpg",
+              "_ref": "image-dac9fb0696a1a137b082c3db3580c23c0c379080-1670x1096-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/9c7ad7b094d4d3e46597229e8b48dd7cca50bee7-1670x1096.jpg",
+              "_ref": "image-9c7ad7b094d4d3e46597229e8b48dd7cca50bee7-1670x1096-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/1d36888af5ca42250ab50a48c3c064ac30f93c6c-3520x1980.jpg",
+              "_ref": "image-1d36888af5ca42250ab50a48c3c064ac30f93c6c-3520x1980-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/fb7b9577698a316083a71201949cef0b78085dde-3520x1980.jpg",
+              "_ref": "image-fb7b9577698a316083a71201949cef0b78085dde-3520x1980-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/80a25778cf06e1f2da547546d551aa91281ea525-4000x3000.jpg",
+              "_ref": "image-80a25778cf06e1f2da547546d551aa91281ea525-4000x3000-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/02487215a24da78579b2864ffbc1700cc9bbe9e2-4000x3000.jpg",
+              "_ref": "image-02487215a24da78579b2864ffbc1700cc9bbe9e2-4000x3000-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/b078977ddf5d4b083a606cefa10b0c6e3053385d-4000x3000.jpg",
+              "_ref": "image-b078977ddf5d4b083a606cefa10b0c6e3053385d-4000x3000-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/c946267c22d3b3e94451ff26b4552b25b811f2ee-4000x3000.jpg",
+              "_ref": "image-c946267c22d3b3e94451ff26b4552b25b811f2ee-4000x3000-jpg",
+              "_type": "reference"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "_type": "cardsAcross",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Related Projects"
+            }
+          ],
+          "markDefs": [],
+          "style": "h3"
+        }
+      ],
+      "cards": [
+        {
+          "resolved": {
+            "_type": "portfolio",
+            "title": "Twin Mountain",
+            "slug": "/portfolio/twin-mountain"
+          },
+          "_ref": "XuTXUZhMCnonpANBvCtpFN",
+          "_type": "projectCard"
+        },
+        {
+          "resolved": {
+            "_type": "portfolio",
+            "title": "Orange Plum Lane",
+            "slug": "/portfolio/orange-plum-lane"
+          },
+          "_ref": "Td302IfrfX8l8NAesLuuYD",
+          "_type": "projectCard"
+        }
+      ],
+      "cta": {
+        "_type": "button",
+        "entry": {
+          "resolved": {
+            "_type": "portfolioIndex",
+            "title": null,
+            "slug": "/portfolio"
+          },
+          "_ref": "portfolioIndex",
+          "_type": "reference",
+          "_weak": true
+        },
+        "scrollLink": false,
+        "target": false,
+        "text": "All Projects",
+        "textLink": false
+      },
+      "number": "two"
+    }
+  ]
+}

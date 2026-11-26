@@ -65,8 +65,11 @@ export const NarrativeJourneySection: React.FC = () => {
 
   const handleSeeProjects = () => {
     setActiveTab('portfolio');
-    const el = document.getElementById('portfolio-section');
-    if (el) el.scrollIntoView({ behavior: 'smooth' });
+    if (typeof window !== 'undefined') {
+      window.history.pushState({}, '', '/portfolio');
+      window.dispatchEvent(new PopStateEvent('popstate'));
+      window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+    }
   };
 
   const handleHowItWorksClick = () => {

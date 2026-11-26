@@ -1,0 +1,583 @@
+{
+  "id": "611fbe56-6a0e-4be3-81e9-a3e745e9e4dc",
+  "title": "Route 17B",
+  "slug": "route-17b",
+  "readableLocation": "Callicoon, NY",
+  "image": "https://cdn.sanity.io/images/xi1ruvdt/production/cf2b3947c33fa0bc22a954973c15aedbac23793e-1440x850.png",
+  "mobileImage": "https://cdn.sanity.io/images/xi1ruvdt/production/ff7e8350db02ca89df55ed99bb29d8c8afb7626d-1080x1920.png",
+  "categories": [
+    {
+      "id": "abd6fe98-e64e-4d4c-a89c-8da4db454842",
+      "title": "Dogtrot"
+    },
+    {
+      "id": "4de89742-b9ca-4bba-ace3-a8583edb8125",
+      "title": "3 Bed"
+    },
+    {
+      "id": "aaf5ba09-27aa-4205-8df9-4228441d176b",
+      "title": "2 Bath"
+    },
+    {
+      "id": "bc4c1e10-aee4-42cb-a4cd-1aac04982768",
+      "title": "2,000-3,000 Sqft"
+    },
+    {
+      "id": "91e6a2be-56da-4d78-b1a3-8dfc42db4ec3",
+      "title": "Second Home"
+    }
+  ],
+  "location": {
+    "lat": 41.7671873,
+    "lng": -75.0562193
+  },
+  "seo": {
+    "_type": "seo",
+    "noindex": false,
+    "title": "Route 17B"
+  },
+  "pageModules": [
+    {
+      "_type": "textBlock",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Overview"
+            }
+          ],
+          "markDefs": [],
+          "style": "label"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Route 17B is a second home that will replace an existing structure on the same lot. Our biggest challenge with this home was deciding how to let the structures sit on the steep slope. We wanted to preserve the views of the creek below, use the land to naturally block road noise, and create an accessible outdoor area down by the water to extend the home out into nature. We achieved that with a mix of foundation styles and a switchback driveway that allow the home to sit right on the slope."
+            }
+          ],
+          "markDefs": [],
+          "style": "h5"
+        },
+        {
+          "_type": "dataTable",
+          "rows": [
+            {
+              "_type": "row",
+              "label": "Bedrooms",
+              "text": "3"
+            },
+            {
+              "_type": "row",
+              "label": "Bathrooms",
+              "text": "2"
+            },
+            {
+              "_type": "row",
+              "label": "Size",
+              "text": "2200 Sqft"
+            },
+            {
+              "_type": "row",
+              "label": "Usage",
+              "text": "Second Home"
+            },
+            {
+              "_type": "row",
+              "label": "Lot Size",
+              "text": "5.5 Acres"
+            },
+            {
+              "_type": "row",
+              "label": "Land Type",
+              "text": "Stream"
+            }
+          ]
+        }
+      ],
+      "isHeadline": false
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "caption": "Site Plan",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/38765bd582faa5d4c90ee407d9885bf3d318e3a8-2610x1740.jpg",
+            "_ref": "image-38765bd582faa5d4c90ee407d9885bf3d318e3a8-2610x1740-jpg",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "parallax": false
+    },
+    {
+      "_type": "accordion",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "text": "Key Features"
+            }
+          ],
+          "style": "h3"
+        }
+      ],
+      "mainMedia": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/82ceaee770bad963f6f03c05c9a45fa66aad49a2-1920x1080.png",
+            "_ref": "image-82ceaee770bad963f6f03c05c9a45fa66aad49a2-1920x1080-png",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "video",
+        "video": {
+          "_type": "file",
+          "asset": {
+            "url": "https://cdn.sanity.io/files/xi1ruvdt/production/dd4126379c742e4ee001c4a836fedbac93042c40.mp4",
+            "_ref": "file-dd4126379c742e4ee001c4a836fedbac93042c40-mp4",
+            "_type": "reference"
+          }
+        }
+      },
+      "multiMedia": false,
+      "rows": [
+        {
+          "_type": "row",
+          "blockText": [
+            {
+              "_type": "block",
+              "children": [
+                {
+                  "_type": "span",
+                  "marks": [],
+                  "text": "Our Dogtrot standard provides an ideal layout for the owners to enjoy themselves but also to host guests. The centralized living area overlooks the four-season creek below, the quiet bedrooms on either side allow for privacy, and multi-entry bathrooms can either serve as ensuite or shared bathrooms, depending on whether or not the owners have company."
+                }
+              ],
+              "markDefs": [],
+              "style": "normal"
+            },
+            {
+              "_type": "block",
+              "children": [
+                {
+                  "_type": "span",
+                  "marks": [],
+                  "text": "\n"
+                }
+              ],
+              "markDefs": [],
+              "style": "normal"
+            },
+            {
+              "_type": "block",
+              "children": [
+                {
+                  "_type": "span",
+                  "marks": [],
+                  "text": ""
+                }
+              ],
+              "markDefs": [],
+              "style": "label"
+            }
+          ],
+          "headline": "Centralized Living Space",
+          "rowMedia": {
+            "_type": "media",
+            "mediaType": "video",
+            "video": {
+              "_type": "file",
+              "asset": {
+                "url": "https://cdn.sanity.io/files/xi1ruvdt/production/dd4126379c742e4ee001c4a836fedbac93042c40.mp4",
+                "_ref": "file-dd4126379c742e4ee001c4a836fedbac93042c40-mp4",
+                "_type": "reference"
+              }
+            }
+          }
+        },
+        {
+          "_type": "row",
+          "blockText": [
+            {
+              "_type": "block",
+              "children": [
+                {
+                  "_type": "span",
+                  "marks": [],
+                  "text": "Building the home further up the slope on flatter ground would have been much easier, but we’d lose a lot of what makes this property unique. The slope above creates a natural block for road noise, and getting the home closer to the water creates better views and allows natural creek sounds to fill the interior instead."
+                }
+              ],
+              "markDefs": [],
+              "style": "normal"
+            },
+            {
+              "_type": "block",
+              "children": [
+                {
+                  "_type": "span",
+                  "marks": [],
+                  "text": "\n"
+                }
+              ],
+              "markDefs": [],
+              "style": "normal"
+            }
+          ],
+          "headline": "Creative Use of Sound",
+          "rowMedia": {
+            "_type": "media",
+            "mediaType": "video",
+            "video": {
+              "_type": "file",
+              "asset": {
+                "url": "https://cdn.sanity.io/files/xi1ruvdt/production/d2edc59a05ef390a862308a25f70a04b55bc256b.mp4",
+                "_ref": "file-d2edc59a05ef390a862308a25f70a04b55bc256b-mp4",
+                "_type": "reference"
+              }
+            }
+          }
+        },
+        {
+          "_type": "row",
+          "blockText": [
+            {
+              "_type": "block",
+              "children": [
+                {
+                  "_type": "span",
+                  "marks": [],
+                  "text": "We modified our Dogtrot standard to accommodate a wider living area between the two private sections of the home, which allows the owners to host family and friends comfortably. We also used different exterior materials to help keep these spaces visually unique from the outside, too. This creates some natural separation that makes the home feel almost like a small village when guests are staying over."
+                }
+              ],
+              "markDefs": [],
+              "style": "normal"
+            },
+            {
+              "_type": "block",
+              "children": [
+                {
+                  "_type": "span",
+                  "marks": [],
+                  "text": "\n"
+                }
+              ],
+              "markDefs": [],
+              "style": "normal"
+            }
+          ],
+          "headline": "Designed for Company",
+          "rowMedia": {
+            "_type": "media",
+            "image": {
+              "_type": "image",
+              "asset": {
+                "url": "https://cdn.sanity.io/images/xi1ruvdt/production/27f0c29a4c1d0de7ab3ea283d88ea0d422b03b8e-2259x2096.png",
+                "_ref": "image-27f0c29a4c1d0de7ab3ea283d88ea0d422b03b8e-2259x2096-png",
+                "_type": "reference"
+              }
+            },
+            "mediaType": "image"
+          }
+        }
+      ],
+      "wMedia": true
+    },
+    {
+      "_type": "imageSlider",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "text": "Floor Plans & Drawings"
+            }
+          ],
+          "style": "h4"
+        }
+      ],
+      "items": [
+        {
+          "_type": "item",
+          "caption": "Ground Floor Plan",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/a00eb884d3499af78a0239c362a55683abdbab06-2304x1536.jpg",
+              "_ref": "image-a00eb884d3499af78a0239c362a55683abdbab06-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Loft Floor Plan",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/5ad2e7cf9c5305d277b2ffebc65961d7d55df865-2304x1536.jpg",
+              "_ref": "image-5ad2e7cf9c5305d277b2ffebc65961d7d55df865-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/a136833f7815bbefe70f0ff725db9c13051a420e-2304x1536.jpg",
+              "_ref": "image-a136833f7815bbefe70f0ff725db9c13051a420e-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/2db99ad9ca18a83964542928ba281ca98f4597c1-2304x1536.jpg",
+              "_ref": "image-2db99ad9ca18a83964542928ba281ca98f4597c1-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Elevation Drawing",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/4e06501fcddb183036c471b9ab373d76770dafa2-2304x1536.jpg",
+              "_ref": "image-4e06501fcddb183036c471b9ab373d76770dafa2-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Elevation Drawing",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/456d02dd2ec7c0b9eaa63416836d59262692306f-2304x1536.jpg",
+              "_ref": "image-456d02dd2ec7c0b9eaa63416836d59262692306f-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Deck Fly By"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "The deck at the rear of the property overlooks the creek below and provides an outdoor gathering area to enjoy the serenity of Upstate New York. The central living area flows seamlessly into this space through large, glass doors that capture natural light and provide access to the sounds of the running water below."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "mediaType": "video",
+        "video": {
+          "_type": "file",
+          "asset": {
+            "url": "https://cdn.sanity.io/files/xi1ruvdt/production/19c217f55627b32ef40bffa22f89643398072842.mp4",
+            "_ref": "file-19c217f55627b32ef40bffa22f89643398072842-mp4",
+            "_type": "reference"
+          }
+        }
+      },
+      "mediaSide": "left",
+      "multimedia": false
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Roof Fly By"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Route 17B features three distinct roof styles to help solidify the natural separation between the private and shared areas of the interior. We widened the center roof to ensure ample gathering space inside, and we added a slope to shed snow in the winter and to allow the interior to feel like it opens up to the waterview.\n"
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "mediaType": "video",
+        "video": {
+          "_type": "file",
+          "asset": {
+            "url": "https://cdn.sanity.io/files/xi1ruvdt/production/1c7fa5c61fc9985566b3cf40adaf50a6955249c8.mp4",
+            "_ref": "file-1c7fa5c61fc9985566b3cf40adaf50a6955249c8-mp4",
+            "_type": "reference"
+          }
+        }
+      },
+      "mediaSide": "right",
+      "multimedia": false
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Interiors"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "The base palette of the home is neutral and features soft, light wood that echoes the surrounding woods. We also added pops of color to add intrigue, including burnt orange, mixed metal accents, and deep greens in the stone and tile work."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "\n"
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/4a1630d9a5340ee21b84803dd3fdd78738a6c15a-1024x1024.png",
+            "_ref": "image-4a1630d9a5340ee21b84803dd3fdd78738a6c15a-1024x1024-png",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "mediaSide": "left",
+      "multimedia": false
+    },
+    {
+      "_type": "cardsAcross",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "text": "Related Projects"
+            }
+          ],
+          "style": "h3"
+        }
+      ],
+      "cards": [
+        {
+          "resolved": {
+            "_type": "portfolio",
+            "title": "Roundtop Road",
+            "slug": "/portfolio/roundtop-road"
+          },
+          "_ref": "XuTXUZhMCnonpANBvCtrJh",
+          "_type": "projectCard"
+        },
+        {
+          "resolved": {
+            "_type": "portfolio",
+            "title": "Churchtown Road",
+            "slug": "/portfolio/churchtown-road"
+          },
+          "_ref": "Td302IfrfX8l8NAesLuwIn",
+          "_type": "projectCard"
+        }
+      ],
+      "cta": {
+        "_type": "button",
+        "entry": {
+          "resolved": {
+            "_type": "portfolioIndex",
+            "title": null,
+            "slug": "/portfolio"
+          },
+          "_ref": "portfolioIndex",
+          "_type": "reference",
+          "_weak": true
+        },
+        "scrollLink": false,
+        "target": false,
+        "text": "All Projects",
+        "textLink": false
+      },
+      "number": "two"
+    }
+  ]
+}

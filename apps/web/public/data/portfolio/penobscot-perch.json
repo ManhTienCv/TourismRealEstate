@@ -1,0 +1,391 @@
+{
+  "id": "Td302IfrfX8l8NAesLuVdP",
+  "title": "Penobscot Perch",
+  "slug": "penobscot-perch",
+  "readableLocation": "Islesboro, ME",
+  "image": "https://cdn.sanity.io/images/xi1ruvdt/production/336046ab1032eb4cf05c3f636baae2ae190d86dd-3000x1688.jpg",
+  "mobileImage": "https://cdn.sanity.io/images/xi1ruvdt/production/6d68ce40e4a0555c524f6e84e3eab7f68df96354-1080x1920.png",
+  "categories": [
+    {
+      "id": "f18acdd5-c8de-4aef-93fa-1c8fe0058281",
+      "title": "Custom"
+    },
+    {
+      "id": "64762308-71d6-4c3e-8888-bbb6ff59c469",
+      "title": "2.5 Bath"
+    },
+    {
+      "id": "d2575890-203d-4d49-8b7a-b25ff076c212",
+      "title": "2 Bed"
+    },
+    {
+      "id": "5da61c56-3f1c-434d-89a1-8356bd8f90ba",
+      "title": "3,000+ Sqft"
+    },
+    {
+      "id": "91e6a2be-56da-4d78-b1a3-8dfc42db4ec3",
+      "title": "Second Home"
+    }
+  ],
+  "location": {
+    "lat": 44.264877,
+    "lng": -68.914047
+  },
+  "seo": {
+    "description": "A Second Home overlooking the island-dotted Penobscot Bay with modern amenities and a focus on the ocean view.",
+    "image": {
+      "_type": "image",
+      "asset": {
+        "url": "https://cdn.sanity.io/images/xi1ruvdt/production/336046ab1032eb4cf05c3f636baae2ae190d86dd-3000x1688.jpg",
+        "_ref": "image-336046ab1032eb4cf05c3f636baae2ae190d86dd-3000x1688-jpg"
+      }
+    },
+    "title": "Penobscot Perch"
+  },
+  "pageModules": [
+    {
+      "_type": "textBlock",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Overview"
+            }
+          ],
+          "markDefs": [],
+          "style": "label"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Overlooking the island-dotted Penobscot Bay to the east, our client's parcel on Islesboro was raw and remote. We worked to site the project and design a home that is evocative of traditional coastal Maine homes (built over generations, with a rambling floor plan) with modern amenities and a focus on the ocean view."
+            }
+          ],
+          "markDefs": [],
+          "style": "h5"
+        },
+        {
+          "_type": "dataTable",
+          "rows": [
+            {
+              "_type": "row",
+              "label": "Size",
+              "text": "1600 sqft"
+            },
+            {
+              "_type": "row",
+              "label": "Lot Size",
+              "text": "5 Acres"
+            },
+            {
+              "_type": "row",
+              "label": "Environment",
+              "text": "Oceanfront Property"
+            },
+            {
+              "_type": "row",
+              "label": "Status",
+              "text": "Completed"
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": ""
+            }
+          ],
+          "markDefs": [],
+          "style": "label"
+        }
+      ]
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/a90a419bbfb9b4d5fbb2cb213e7b2c309ff1b057-1152x768.png",
+            "_ref": "image-a90a419bbfb9b4d5fbb2cb213e7b2c309ff1b057-1152x768-png"
+          }
+        },
+        "mediaType": "image"
+      },
+      "parallax": true
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/2e17c011221463ee9054102630a1aae4977e914e-1152x768.png",
+            "_ref": "image-2e17c011221463ee9054102630a1aae4977e914e-1152x768-png"
+          }
+        },
+        "mediaType": "image"
+      },
+      "parallax": true
+    },
+    {
+      "_type": "imageSlider",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Floor Plans & Site Plan"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        }
+      ],
+      "items": [
+        {
+          "_type": "item",
+          "caption": "Floor Plan",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/6754735264b1bde0e07ca5e92534c825b6e1579d-2504x1673.png",
+              "_ref": "image-6754735264b1bde0e07ca5e92534c825b6e1579d-2504x1673-png",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Isometric Views",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/4355ffb6d06d29c73dc7f5a0d6fcede6755cb495-2304x1536.jpg",
+              "_ref": "image-4355ffb6d06d29c73dc7f5a0d6fcede6755cb495-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Site Plan",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/09105921b462d003d6a778f36343e5765a6016bc-2000x2327.png",
+              "_ref": "image-09105921b462d003d6a778f36343e5765a6016bc-2000x2327-png",
+              "_type": "reference"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Interiors"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "The interior palette is warm, light, minimal, and refined. It's beachy without being fussy. Airy without being overly precious."
+            }
+          ],
+          "markDefs": [],
+          "style": "largeText"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/fa2b3ad5e1a5148355b5f328fd636c2be0e40e4d-1075x1248.png",
+            "_ref": "image-fa2b3ad5e1a5148355b5f328fd636c2be0e40e4d-1075x1248-png",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "mediaSide": "right",
+      "multimedia": false
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "caption": "Interior Render",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/3fafc1033491f1f4a82dae85b06a71c3ed4844b7-1152x768.png",
+            "_ref": "image-3fafc1033491f1f4a82dae85b06a71c3ed4844b7-1152x768-png"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "The Location"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Accessible only by ferry, our design and development approach for this home takes into account the difficulty of getting materials and manpower to the site. We explored panelization and other construction methods to reduce back-and-forth trips on the ferry and to get more out of each shortened workday on the island."
+            }
+          ],
+          "markDefs": [],
+          "style": "largeText"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/f03da8cbe3f8c580d154cb904fb660c712063b06-1440x810.png",
+            "_ref": "image-f03da8cbe3f8c580d154cb904fb660c712063b06-1440x810-png"
+          }
+        },
+        "mediaType": "image"
+      },
+      "mediaSide": "right",
+      "multimedia": false
+    },
+    {
+      "_type": "imageSlider",
+      "items": [
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/3b8f58780f021c7ef7bbfb0290c80845e719deab-1440x810.png",
+              "_ref": "image-3b8f58780f021c7ef7bbfb0290c80845e719deab-1440x810-png",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/3572d0cc69e1041d0f3d72505207be60234e1d52-1152x768.png",
+              "_ref": "image-3572d0cc69e1041d0f3d72505207be60234e1d52-1152x768-png",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/4952143384d13bc7decbbae01c1893766589d167-1440x810.png",
+              "_ref": "image-4952143384d13bc7decbbae01c1893766589d167-1440x810-png",
+              "_type": "reference"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "_type": "cardsAcross",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Related Projects"
+            }
+          ],
+          "markDefs": [],
+          "style": "h3"
+        }
+      ],
+      "cards": [
+        {
+          "resolved": {
+            "_type": "portfolio",
+            "title": "Oak Bluffs House",
+            "slug": "/portfolio/oak-bluffs-house"
+          },
+          "_ref": "Td302IfrfX8l8NAesLuO4X",
+          "_type": "projectCard"
+        },
+        {
+          "resolved": {
+            "_type": "portfolio",
+            "title": "Chef’s Getaway",
+            "slug": "/portfolio/chefs-getaway"
+          },
+          "_ref": "Td302IfrfX8l8NAesLuQcT",
+          "_type": "projectCard"
+        }
+      ],
+      "cta": {
+        "_type": "button",
+        "entry": {
+          "resolved": {
+            "_type": "portfolioIndex",
+            "title": null,
+            "slug": "/portfolio"
+          },
+          "_ref": "portfolioIndex",
+          "_type": "reference",
+          "_weak": true
+        },
+        "scrollLink": false,
+        "target": false,
+        "text": "All Projects",
+        "textLink": false
+      },
+      "number": "two"
+    }
+  ]
+}

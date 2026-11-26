@@ -1,0 +1,1343 @@
+{
+  "id": "42c04853-9daf-4d09-9375-1aee3eaff77b",
+  "title": "Medo Resorts",
+  "slug": "medo-resorts",
+  "readableLocation": "Thompsonville, MI",
+  "image": "https://cdn.sanity.io/images/xi1ruvdt/production/969fa392cb0010c3c8669093c8e9957b285708b4-4000x2250.jpg",
+  "mobileImage": "https://cdn.sanity.io/images/xi1ruvdt/production/606ce581058491bd9665f2b84c7c05bc2e65987d-1080x1920.png",
+  "categories": [
+    {
+      "id": "a0455486-b1d9-4748-8a98-854025f0436c",
+      "title": "6+ Bed"
+    },
+    {
+      "id": "91f68832-4281-4cd0-ae29-87f524ede2f9",
+      "title": "Small Bar"
+    },
+    {
+      "id": "902012a3-1db6-4a55-b153-366229e92025",
+      "title": "Medium Bar"
+    },
+    {
+      "id": "5da61c56-3f1c-434d-89a1-8356bd8f90ba",
+      "title": "3,000+ Sqft"
+    },
+    {
+      "id": "24fae7fa-6717-4943-83b1-f76259b7fd14",
+      "title": "Micro Hospitality"
+    }
+  ],
+  "location": {
+    "lat": 44.5089589,
+    "lng": -86.0266486
+  },
+  "seo": {
+    "_type": "seo",
+    "noindex": false,
+    "title": "Medo Resorts"
+  },
+  "pageModules": [
+    {
+      "_type": "textBlock",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Strategy "
+            }
+          ],
+          "markDefs": [],
+          "style": "label"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "The layout takes advantage of two very different parts of the land. The meadow buildings sit out in the open with long light and wide views. The forest buildings are more tucked in, quieter, and shaded. "
+            }
+          ],
+          "markDefs": [],
+          "style": "h5"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "A public building sits near the center of the plan and gives the project a shared “living room.” It supports arrivals and gathering, and it gives guests an alternative to staying in their cabin when the weather shifts or when they want a change of pace."
+            }
+          ],
+          "markDefs": [],
+          "style": "h5"
+        },
+        {
+          "_type": "button",
+          "scrollLink": false,
+          "target": true,
+          "text": "See It on the Map",
+          "textLink": false,
+          "url": "/portfolio/?project=Medo+Resorts"
+        },
+        {
+          "_type": "dataTable",
+          "rows": [
+            {
+              "_type": "row",
+              "label": "Units",
+              "text": "5"
+            },
+            {
+              "_type": "row",
+              "label": "Lot Size",
+              "text": "20 Acres"
+            },
+            {
+              "_type": "row",
+              "label": "Location",
+              "text": "Thompsonville, MI"
+            },
+            {
+              "_type": "row",
+              "label": "Usage",
+              "text": "Micro-hospitality"
+            },
+            {
+              "_type": "row",
+              "label": "Land Type",
+              "text": "Meadow + Forest Edge"
+            },
+            {
+              "_type": "row",
+              "label": "Status ",
+              "text": "In Progress"
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": ""
+            }
+          ],
+          "markDefs": [],
+          "style": "label"
+        }
+      ],
+      "isHeadline": false
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/e9c1a4cb0e79ca56203de313a41a670383d52730-2610x1740.jpg",
+            "_ref": "image-e9c1a4cb0e79ca56203de313a41a670383d52730-2610x1740-jpg",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "parallax": false
+    },
+    {
+      "_type": "textBlock",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Master Plan"
+            }
+          ],
+          "markDefs": [],
+          "style": "label"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "The master plan is simple: two cabin clusters and one shared building, connected by short paths. The experience is meant to feel calm and walkable. Vehicles do what they need to do at arrival and service moments, then they fade into the background."
+            }
+          ],
+          "markDefs": [],
+          "style": "h5"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Wellness amenities are placed across the property rather than packed into a single corner. That encourages guests to move around a bit. A short walk becomes part of the stay."
+            }
+          ],
+          "markDefs": [],
+          "style": "h5"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "\n"
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        }
+      ],
+      "isHeadline": false
+    },
+    {
+      "_type": "accordion",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": ""
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        }
+      ],
+      "mainMedia": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/83d747de4a0cd2efccc512d7feae2be449148f7e-2259x2096.png",
+            "_ref": "image-83d747de4a0cd2efccc512d7feae2be449148f7e-2259x2096-png",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "multiMedia": true,
+      "rows": [
+        {
+          "_type": "row",
+          "blockText": [
+            {
+              "_type": "block",
+              "children": [
+                {
+                  "_type": "span",
+                  "marks": [],
+                  "text": "Cabins placed for openness, light, and long views."
+                }
+              ],
+              "markDefs": [],
+              "style": "normal"
+            },
+            {
+              "_type": "block",
+              "children": [
+                {
+                  "_type": "span",
+                  "marks": [],
+                  "text": "\n"
+                }
+              ],
+              "markDefs": [],
+              "style": "normal"
+            }
+          ],
+          "headline": "Meadow Cluster",
+          "rowMedia": {
+            "_type": "media",
+            "image": {
+              "_type": "image",
+              "asset": {
+                "url": "https://cdn.sanity.io/images/xi1ruvdt/production/0fc53b9f8665982fb2db9e7f15ec4a1aebafb594-2000x1000.png",
+                "_ref": "image-0fc53b9f8665982fb2db9e7f15ec4a1aebafb594-2000x1000-png",
+                "_type": "reference"
+              }
+            },
+            "mediaType": "image"
+          }
+        },
+        {
+          "_type": "row",
+          "blockText": [
+            {
+              "_type": "block",
+              "children": [
+                {
+                  "_type": "span",
+                  "marks": [],
+                  "text": "Cabins placed for privacy, shade, and a quieter feeling."
+                }
+              ],
+              "markDefs": [],
+              "style": "normal"
+            }
+          ],
+          "headline": "Forest Cluster",
+          "rowMedia": {
+            "_type": "media",
+            "image": {
+              "_type": "image",
+              "asset": {
+                "url": "https://cdn.sanity.io/images/xi1ruvdt/production/a042930747afb26dcabeb42a7b24dc313237ea06-2000x1000.png",
+                "_ref": "image-a042930747afb26dcabeb42a7b24dc313237ea06-2000x1000-png",
+                "_type": "reference"
+              }
+            },
+            "mediaType": "image"
+          }
+        },
+        {
+          "_type": "row",
+          "blockText": [
+            {
+              "_type": "block",
+              "children": [
+                {
+                  "_type": "span",
+                  "marks": [],
+                  "text": "A shared interior space that anchors the site and supports gathering, arrivals, and all-season use."
+                }
+              ],
+              "markDefs": [],
+              "style": "normal"
+            }
+          ],
+          "headline": "Public Building",
+          "rowMedia": {
+            "_type": "media",
+            "image": {
+              "_type": "image",
+              "asset": {
+                "url": "https://cdn.sanity.io/images/xi1ruvdt/production/672ce44d2a08e33cc746fde44daf2a426e66cd37-2000x1000.png",
+                "_ref": "image-672ce44d2a08e33cc746fde44daf2a426e66cd37-2000x1000-png",
+                "_type": "reference"
+              }
+            },
+            "mediaType": "image"
+          }
+        },
+        {
+          "_type": "row",
+          "blockText": [
+            {
+              "_type": "block",
+              "children": [
+                {
+                  "_type": "span",
+                  "marks": [],
+                  "text": "Amenities distributed across the property so guests naturally move through the landscape."
+                }
+              ],
+              "markDefs": [],
+              "style": "normal"
+            },
+            {
+              "_type": "block",
+              "children": [
+                {
+                  "_type": "span",
+                  "marks": [],
+                  "text": "\n"
+                }
+              ],
+              "markDefs": [],
+              "style": "normal"
+            }
+          ],
+          "headline": "Wellness Loop",
+          "rowMedia": {
+            "_type": "media",
+            "image": {
+              "_type": "image",
+              "asset": {
+                "url": "https://cdn.sanity.io/images/xi1ruvdt/production/9f6618a44666104874bec5a1a4b86e5f8082a638-835x835.png",
+                "_ref": "image-9f6618a44666104874bec5a1a4b86e5f8082a638-835x835-png",
+                "_type": "reference"
+              }
+            },
+            "mediaType": "image"
+          }
+        },
+        {
+          "_type": "row",
+          "blockText": [
+            {
+              "_type": "block",
+              "children": [
+                {
+                  "_type": "span",
+                  "marks": [],
+                  "text": "Clear access for guests and service without turning the site into roads."
+                }
+              ],
+              "markDefs": [],
+              "style": "normal"
+            }
+          ],
+          "headline": "Straightforward Circulation",
+          "rowMedia": {
+            "_type": "media",
+            "image": {
+              "_type": "image",
+              "asset": {
+                "url": "https://cdn.sanity.io/images/xi1ruvdt/production/e03cd27bf74e2fb90d99ef2295cf40331d0381b7-1670x1096.jpg",
+                "_ref": "image-e03cd27bf74e2fb90d99ef2295cf40331d0381b7-1670x1096-jpg",
+                "_type": "reference"
+              }
+            },
+            "mediaType": "image"
+          }
+        }
+      ],
+      "wMedia": true
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/c88195b02b39443e7631ea4dd5996ede7df2a3b8-1440x850.png",
+            "_ref": "image-c88195b02b39443e7631ea4dd5996ede7df2a3b8-1440x850-png",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "parallax": false
+    },
+    {
+      "_type": "textBlock",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Unit Design"
+            }
+          ],
+          "markDefs": [],
+          "style": "label"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "The cabins are designed to be comfortable and efficient, without feeling tight. Each unit has a simple form, generous glazing, and a strong connection to the outdoors. The interiors are organized around the way people actually use a cabin: a good main room, a quiet sleeping zone, and enough storage to keep the place feeling uncluttered."
+            }
+          ],
+          "markDefs": [],
+          "style": "h5"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Medo uses two cabin types. One is smaller and geared toward couples and short stays. The other is larger and works well for small families or longer weekends. The goal isn’t variety for variety’s sake. It’s to match how guests travel."
+            }
+          ],
+          "markDefs": [],
+          "style": "h5"
+        }
+      ],
+      "isHeadline": false
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Small Cabin"
+            }
+          ],
+          "markDefs": [],
+          "style": "h5"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "This is the couples cabin. The footprint stays compact, but the main room feels open and bright. A simple plan keeps circulation tight and puts the view where it belongs: in the living space and at the outdoor threshold. It’s designed to be comfortable in winter, breezy in summer, and easy to maintain between guests."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/7216e1506289af1c605f045ab7d0af5e4ff4e7d8-1443x1545.png",
+            "_ref": "image-7216e1506289af1c605f045ab7d0af5e4ff4e7d8-1443x1545-png",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "video",
+        "video": {
+          "_type": "file",
+          "asset": {
+            "url": "https://cdn.sanity.io/files/xi1ruvdt/production/4d957a9d61aca8ade6725a7063d8614e55e9386d.mp4",
+            "_ref": "file-4d957a9d61aca8ade6725a7063d8614e55e9386d-mp4",
+            "_type": "reference"
+          }
+        }
+      },
+      "mediaSide": "left",
+      "multimedia": false
+    },
+    {
+      "_type": "imageSlider",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": ""
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        }
+      ],
+      "items": [
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/7216e1506289af1c605f045ab7d0af5e4ff4e7d8-1443x1545.png",
+              "_ref": "image-7216e1506289af1c605f045ab7d0af5e4ff4e7d8-1443x1545-png",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Ground Floor Plan",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/631fa374a4d655b046a798d87e0e1cb1aac5ad31-2304x1536.jpg",
+              "_ref": "image-631fa374a4d655b046a798d87e0e1cb1aac5ad31-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/38df993644beb83cb310d1e33798d4aef1f34500-2304x1536.jpg",
+              "_ref": "image-38df993644beb83cb310d1e33798d4aef1f34500-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/f88a9242baeb866926be6f80185d457d5ddb9d39-2304x1536.jpg",
+              "_ref": "image-f88a9242baeb866926be6f80185d457d5ddb9d39-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/ff981cc45a6df96c557074361c51752b91030410-2304x1536.jpg",
+              "_ref": "image-ff981cc45a6df96c557074361c51752b91030410-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/673c2e0edda5db58b6d8b4f84c32935a24d782b5-2304x1536.jpg",
+              "_ref": "image-673c2e0edda5db58b6d8b4f84c32935a24d782b5-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Exploded Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/b32c506cd17fde6884b6b874ed5f57a59344e760-2304x1536.jpg",
+              "_ref": "image-b32c506cd17fde6884b6b874ed5f57a59344e760-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Exploded Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/1081a7ffb7857190d0c45196f27e16a3fbcf0cb8-2304x1536.jpg",
+              "_ref": "image-1081a7ffb7857190d0c45196f27e16a3fbcf0cb8-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Exploded Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/cdb53e91e921d60eeda912b1cc42d61b326bd25d-2304x1536.jpg",
+              "_ref": "image-cdb53e91e921d60eeda912b1cc42d61b326bd25d-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Exploded Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/767796d8d5574d140aff5dea15360d9e91aacb19-2304x1536.jpg",
+              "_ref": "image-767796d8d5574d140aff5dea15360d9e91aacb19-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Family Bar"
+            }
+          ],
+          "markDefs": [],
+          "style": "h5"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "This is the larger cabin type. It’s still a cabin scale, but it has more flexibility: a bigger living area, more storage, and a layout that handles kids, friends, and longer stays without feeling like a house. It’s meant to feel relaxed and durable, not precious."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/a08406f348d684f7a6b0ff39069ce209f5c8eef6-1447x1545.png",
+            "_ref": "image-a08406f348d684f7a6b0ff39069ce209f5c8eef6-1447x1545-png",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "video",
+        "video": {
+          "_type": "file",
+          "asset": {
+            "url": "https://cdn.sanity.io/files/xi1ruvdt/production/e2c3c9d59f40c8e6c326b6c0380adc7d0d5b34a1.mp4",
+            "_ref": "file-e2c3c9d59f40c8e6c326b6c0380adc7d0d5b34a1-mp4",
+            "_type": "reference"
+          }
+        }
+      },
+      "mediaSide": "right",
+      "multimedia": false
+    },
+    {
+      "_type": "imageSlider",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": ""
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        }
+      ],
+      "items": [
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/a08406f348d684f7a6b0ff39069ce209f5c8eef6-1447x1545.png",
+              "_ref": "image-a08406f348d684f7a6b0ff39069ce209f5c8eef6-1447x1545-png",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Ground Floor Plan",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/94e8208e6860d8238b1ed7c5fd20bd2cff07c23f-2304x1536.jpg",
+              "_ref": "image-94e8208e6860d8238b1ed7c5fd20bd2cff07c23f-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Loft Floor Plan",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/d2301f9de6e7793df91d76874864a930b92d9086-2304x1536.jpg",
+              "_ref": "image-d2301f9de6e7793df91d76874864a930b92d9086-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/24d213eb6db4a8496178367e76f964f28be6d1d8-2304x1536.jpg",
+              "_ref": "image-24d213eb6db4a8496178367e76f964f28be6d1d8-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/73f43edeaf1f2e696188b25c61cc6f051b4cff49-2304x1536.jpg",
+              "_ref": "image-73f43edeaf1f2e696188b25c61cc6f051b4cff49-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/0ca2ed7ec529034adf96020e2e61a97f19a67c5b-2304x1536.jpg",
+              "_ref": "image-0ca2ed7ec529034adf96020e2e61a97f19a67c5b-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/6d091060ecb60f3221dc625518168832ca8d7811-2304x1536.jpg",
+              "_ref": "image-6d091060ecb60f3221dc625518168832ca8d7811-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Exploded Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/2e7d7f457dcf09f77fb392f9c46a5c27e66635a3-2304x1536.jpg",
+              "_ref": "image-2e7d7f457dcf09f77fb392f9c46a5c27e66635a3-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Exploded Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/5e407ae010af3a279ad9c3566cba33b3e8ff96e6-2304x1536.jpg",
+              "_ref": "image-5e407ae010af3a279ad9c3566cba33b3e8ff96e6-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Exploded Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/3f18f18f57aaa6321b56b1e24aca33570d9a44f2-2304x1536.jpg",
+              "_ref": "image-3f18f18f57aaa6321b56b1e24aca33570d9a44f2-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Exploded Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/72e0e04089ed354e3339ff85333f06a0874f2f12-2304x1536.jpg",
+              "_ref": "image-72e0e04089ed354e3339ff85333f06a0874f2f12-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/8c807a8d4be55c54ee57535d39954f9a8971b4dc-4000x2250.jpg",
+            "_ref": "image-8c807a8d4be55c54ee57535d39954f9a8971b4dc-4000x2250-jpg",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "parallax": false
+    },
+    {
+      "_type": "textBlock",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Interiors & Finishes"
+            }
+          ],
+          "markDefs": [],
+          "style": "label"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "The interiors are warm, durable, and calm. The palette stays restrained so the site remains the focus. We use materials that can handle real use, and we keep the detailing straightforward so the cabins feel timeless instead of trendy."
+            }
+          ],
+          "markDefs": [],
+          "style": "h5"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Each unit is set up to work for short-term rental operations without feeling like a rental. Built-ins and storage keep things tidy. The kitchen zone is efficient and well-equipped. Lighting is soft and practical. In winter, the cabin should feel like a place you want to stay in all afternoon."
+            }
+          ],
+          "markDefs": [],
+          "style": "h5"
+        }
+      ],
+      "isHeadline": false
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Interiors"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "A quiet material palette, warm wood tones, and simple built-ins. Everything is designed for heavy use, quick resets, and year-round comfort."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/8d4e2dd7a37570e2e154eeffde11c1ecc737d254-900x900.jpg",
+            "_ref": "image-8d4e2dd7a37570e2e154eeffde11c1ecc737d254-900x900-jpg",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "mediaSide": "right",
+      "multimedia": false
+    },
+    {
+      "_type": "imageGrid",
+      "items": [
+        {
+          "_type": "item",
+          "caption": "Interior Elevation Drawing Small Bar",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/f14570b11b6d7d2b37092b25f684e1f0fe0533b8-2304x1536.jpg",
+              "_ref": "image-f14570b11b6d7d2b37092b25f684e1f0fe0533b8-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Interior Elevation Drawing Small Bar",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/1d563fcd17e88c69241453f9d3aef97ea1000cd1-2304x1536.jpg",
+              "_ref": "image-1d563fcd17e88c69241453f9d3aef97ea1000cd1-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Interior Elevation Drawing Mini Bar",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/e4f9c64b1740d0b3ceeb27ab284626f4fa145973-2304x1536.jpg",
+              "_ref": "image-e4f9c64b1740d0b3ceeb27ab284626f4fa145973-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Interior Elevation Drawing Mini Bar",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/b17775ae7c08af68669337b9403fa7b86c4e87f5-2304x1536.jpg",
+              "_ref": "image-b17775ae7c08af68669337b9403fa7b86c4e87f5-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "_type": "textBlock",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Amenities & Experience"
+            }
+          ],
+          "markDefs": [],
+          "style": "label"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "The wellness amenities are spaced across the site. Guests end up taking short walks between experiences, which keeps the stay from turning into cabin-only time. It also makes the property feel larger and more varied without adding more buildings."
+            }
+          ],
+          "markDefs": [],
+          "style": "h5"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "The public building is a key piece. It’s where groups can gather, read, play a game, take a call, or get out of the rain. It gives the property a center without making it feel busy."
+            }
+          ],
+          "markDefs": [],
+          "style": "h5"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "\n"
+            }
+          ],
+          "markDefs": [],
+          "style": "h5"
+        }
+      ],
+      "isHeadline": false
+    },
+    {
+      "_type": "accordion",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": ""
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        }
+      ],
+      "mainMedia": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/83d747de4a0cd2efccc512d7feae2be449148f7e-2259x2096.png",
+            "_ref": "image-83d747de4a0cd2efccc512d7feae2be449148f7e-2259x2096-png",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "multiMedia": true,
+      "rows": [
+        {
+          "_type": "row",
+          "blockText": [
+            {
+              "_type": "block",
+              "children": [
+                {
+                  "_type": "span",
+                  "marks": [],
+                  "text": "Sauna / soaking / outdoor moments placed across the property."
+                }
+              ],
+              "markDefs": [],
+              "style": "normal"
+            }
+          ],
+          "headline": " Wellness Amenities",
+          "rowMedia": {
+            "_type": "media",
+            "image": {
+              "_type": "image",
+              "asset": {
+                "url": "https://cdn.sanity.io/images/xi1ruvdt/production/e3353c562281a31018c552a2f8d5af679d8b1161-2000x1000.png",
+                "_ref": "image-e3353c562281a31018c552a2f8d5af679d8b1161-2000x1000-png",
+                "_type": "reference"
+              }
+            },
+            "mediaType": "image"
+          }
+        },
+        {
+          "_type": "row",
+          "blockText": [
+            {
+              "_type": "block",
+              "children": [
+                {
+                  "_type": "span",
+                  "marks": [],
+                  "text": "Fire circles, small clearings, and seating zones that make the land usable."
+                }
+              ],
+              "markDefs": [],
+              "style": "normal"
+            }
+          ],
+          "headline": "Outdoor Rooms",
+          "rowMedia": {
+            "_type": "media",
+            "image": {
+              "_type": "image",
+              "asset": {
+                "url": "https://cdn.sanity.io/images/xi1ruvdt/production/5302e919ea1964cb0720c80d51b5ab77a9bc3757-2000x1000.png",
+                "_ref": "image-5302e919ea1964cb0720c80d51b5ab77a9bc3757-2000x1000-png",
+                "_type": "reference"
+              }
+            },
+            "mediaType": "image"
+          }
+        },
+        {
+          "_type": "row",
+          "blockText": [
+            {
+              "_type": "block",
+              "children": [
+                {
+                  "_type": "span",
+                  "marks": [],
+                  "text": "A shared interior for arrivals, gathering, and all-season use."
+                }
+              ],
+              "markDefs": [],
+              "style": "normal"
+            },
+            {
+              "_type": "block",
+              "children": [
+                {
+                  "_type": "span",
+                  "marks": [],
+                  "text": "\n"
+                }
+              ],
+              "markDefs": [],
+              "style": "normal"
+            }
+          ],
+          "headline": "Public Building",
+          "rowMedia": {
+            "_type": "media",
+            "image": {
+              "_type": "image",
+              "asset": {
+                "url": "https://cdn.sanity.io/images/xi1ruvdt/production/26b77ad8c1b0d0d1f645b52db2c6178f3f0dee72-1670x1096.jpg",
+                "_ref": "image-26b77ad8c1b0d0d1f645b52db2c6178f3f0dee72-1670x1096-jpg",
+                "_type": "reference"
+              }
+            },
+            "mediaType": "image"
+          }
+        }
+      ],
+      "wMedia": true
+    },
+    {
+      "_type": "textBlock",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Site Photos\n"
+            }
+          ],
+          "markDefs": [],
+          "style": "h3"
+        }
+      ],
+      "isHeadline": true
+    },
+    {
+      "_type": "imageGrid",
+      "items": [
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/e307a207fb0ab0a1bf292c3caf5bb011781b7574-4032x2268.jpg",
+              "_ref": "image-e307a207fb0ab0a1bf292c3caf5bb011781b7574-4032x2268-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/b755da4202eed4730f3035abaa944dd3b129177c-4032x2268.jpg",
+              "_ref": "image-b755da4202eed4730f3035abaa944dd3b129177c-4032x2268-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/98fe3a622489c528864193fd0f4cf30c85cb2654-4032x2268.jpg",
+              "_ref": "image-98fe3a622489c528864193fd0f4cf30c85cb2654-4032x2268-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/711a0c2cc6031978e25499d9ee88c200f0abf37b-4032x2268.jpg",
+              "_ref": "image-711a0c2cc6031978e25499d9ee88c200f0abf37b-4032x2268-jpg",
+              "_type": "reference"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "_type": "stats",
+      "label": "Specs",
+      "layout": "inline",
+      "stats": [
+        {
+          "_type": "stat",
+          "headline": "5",
+          "text": "Total Cabins"
+        },
+        {
+          "_type": "stat",
+          "headline": "2",
+          "text": "Cabin Typologies"
+        }
+      ]
+    },
+    {
+      "_type": "cardsAcross",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "text": "Related Projects"
+            }
+          ],
+          "style": "h3"
+        }
+      ],
+      "cards": [
+        {
+          "resolved": {
+            "_type": "portfolio",
+            "title": "Meeker Hollow Road",
+            "slug": "/portfolio/meeker-hollow-road"
+          },
+          "_ref": "2eec6a98-c698-4972-91cc-64d161bd321d",
+          "_type": "projectCard"
+        },
+        {
+          "resolved": {
+            "_type": "portfolio",
+            "title": "Gulf Road",
+            "slug": "/portfolio/gulf-road"
+          },
+          "_ref": "Td302IfrfX8l8NAesLuEg9",
+          "_type": "projectCard"
+        }
+      ],
+      "cta": {
+        "_type": "button",
+        "entry": {
+          "resolved": {
+            "_type": "portfolioIndex",
+            "title": null,
+            "slug": "/portfolio"
+          },
+          "_ref": "portfolioIndex",
+          "_type": "reference",
+          "_weak": true
+        },
+        "scrollLink": false,
+        "target": false,
+        "text": "All Projects",
+        "textLink": false
+      },
+      "number": "two"
+    }
+  ]
+}

@@ -1,0 +1,395 @@
+{
+  "id": "QU3RHdxo2HOumu8Yeh9mKP",
+  "title": "Hill Top House",
+  "slug": "hill-top-house",
+  "readableLocation": "Prattsville, NY",
+  "image": "https://cdn.sanity.io/images/xi1ruvdt/production/cd5aca7a968602961bf143ed26569651b33c929f-1998x1124.png",
+  "mobileImage": "https://cdn.sanity.io/images/xi1ruvdt/production/d60ed2fac9f91858537841d2a22dc234cf14241c-1080x1920.png",
+  "categories": [
+    {
+      "id": "f91ae3c3-a007-42f9-8841-ba28af9d85f5",
+      "title": "Big L"
+    },
+    {
+      "id": "d2575890-203d-4d49-8b7a-b25ff076c212",
+      "title": "2 Bed"
+    },
+    {
+      "id": "aaf5ba09-27aa-4205-8df9-4228441d176b",
+      "title": "2 Bath"
+    },
+    {
+      "id": "bc4c1e10-aee4-42cb-a4cd-1aac04982768",
+      "title": "2,000-3,000 Sqft"
+    },
+    {
+      "id": "91e6a2be-56da-4d78-b1a3-8dfc42db4ec3",
+      "title": "Second Home"
+    }
+  ],
+  "location": {
+    "lat": 42.34592,
+    "lng": -74.392293
+  },
+  "seo": {
+    "image": {
+      "_type": "image",
+      "asset": {
+        "url": "https://cdn.sanity.io/images/xi1ruvdt/production/cd5aca7a968602961bf143ed26569651b33c929f-1998x1124.png",
+        "_ref": "image-cd5aca7a968602961bf143ed26569651b33c929f-1998x1124-png"
+      }
+    },
+    "title": "Hill Top House"
+  },
+  "pageModules": [
+    {
+      "_type": "textBlock",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "This family compound in the Great Northern Catskills includes a main house based on our Big L Standard, a custom-designed garage with an in-law suite,  two ADU units and a pottery studio. \n"
+            }
+          ],
+          "markDefs": [],
+          "style": "h5"
+        },
+        {
+          "_type": "dataTable",
+          "rows": [
+            {
+              "_type": "row",
+              "label": "Bathrooms",
+              "text": "2"
+            },
+            {
+              "_type": "row",
+              "label": "size",
+              "text": "2400 sqft"
+            },
+            {
+              "_type": "row",
+              "label": "Usage",
+              "text": "Second Home"
+            },
+            {
+              "_type": "row",
+              "label": "Lot Size",
+              "text": "22 Acres"
+            },
+            {
+              "_type": "row",
+              "label": "Environment",
+              "text": "Forest"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "caption": "Ground Floor Plan",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/e6a43d4ff95eb470c3bcc8bbf1b9c0d4b3a1457c-2304x1536.png",
+            "_ref": "image-e6a43d4ff95eb470c3bcc8bbf1b9c0d4b3a1457c-2304x1536-png",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "parallax": false
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "caption": "Loft Floor Plan",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/96d2f66906a542ef8c9a769e09b590bcffc45520-2304x1536.png",
+            "_ref": "image-96d2f66906a542ef8c9a769e09b590bcffc45520-2304x1536-png",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/83427b6c02fd046e4c27edab9a3ff45a39c571a7-1152x764.png",
+            "_ref": "image-83427b6c02fd046e4c27edab9a3ff45a39c571a7-1152x764-png"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/b44f03c70e5e0cb0512770a7b582b8ac1bd1b074-1152x764.png",
+            "_ref": "image-b44f03c70e5e0cb0512770a7b582b8ac1bd1b074-1152x764-png"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/845e27c0fec3e3d4e5eed3eefade18cfc5677df6-1152x764.png",
+            "_ref": "image-845e27c0fec3e3d4e5eed3eefade18cfc5677df6-1152x764-png"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/c5841232282c317e023458a7d2a6409e5373af72-1152x764.png",
+            "_ref": "image-c5841232282c317e023458a7d2a6409e5373af72-1152x764-png"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Interior Design"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "The interior approach is modern, but warm. Wood ceilings, wide plank oak floors and natural wood framed windows bring a touch of rustic into an otherwise gallery-like space."
+            }
+          ],
+          "markDefs": [],
+          "style": "largeText"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/803187f1c7a04a68177bb3ab9ae17a0e83d97689-564x352.png",
+            "_ref": "image-803187f1c7a04a68177bb3ab9ae17a0e83d97689-564x352-png"
+          }
+        },
+        "mediaType": "image"
+      },
+      "mediaSide": "right",
+      "multimedia": false
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/783d513b54ab16c1d64dcfc59815b94ba758f72f-1440x825.png",
+            "_ref": "image-783d513b54ab16c1d64dcfc59815b94ba758f72f-1440x825-png"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "caption": "Axonometric Concept",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/25f2ac7876e9ef48cb84d07d6058676a1bfb0c1e-1152x768.jpg",
+            "_ref": "image-25f2ac7876e9ef48cb84d07d6058676a1bfb0c1e-1152x768-jpg",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/c2d22741e4ba124804569ded309e59dd8b39d805-1152x764.png",
+            "_ref": "image-c2d22741e4ba124804569ded309e59dd8b39d805-1152x764-png"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "In Progress"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "The Hilltop House groundwork is underway, with a new driveway in place and ground clearing established. The design is permitted, a contractor is attached to the project, and the home is ready for construction."
+            }
+          ],
+          "markDefs": [],
+          "style": "largeText"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/f25741df525731323fde8b791fd9cb53f03ce3a2-1066x769.png",
+            "_ref": "image-f25741df525731323fde8b791fd9cb53f03ce3a2-1066x769-png",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "mediaSide": "right",
+      "multimedia": false
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/d3f1d60fac633f09cc7c17ac86e3c871bafc3aa2-1440x810.png",
+            "_ref": "image-d3f1d60fac633f09cc7c17ac86e3c871bafc3aa2-1440x810-png"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "caption": "Site Photo",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/e9447c526bd6c3cc0f2061105e8bcba484bea523-640x426.jpg",
+            "_ref": "image-e9447c526bd6c3cc0f2061105e8bcba484bea523-640x426-jpg"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "cardsAcross",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Related Projects"
+            }
+          ],
+          "markDefs": [],
+          "style": "h3"
+        }
+      ],
+      "cards": [
+        {
+          "resolved": {
+            "_type": "portfolio",
+            "title": "Creekside Compound",
+            "slug": "/portfolio/creekside-compound"
+          },
+          "_ref": "XuTXUZhMCnonpANBvCtuTx",
+          "_type": "projectCard"
+        },
+        {
+          "resolved": {
+            "_type": "portfolio",
+            "title": "The Trail House",
+            "slug": "/portfolio/the-trail-house"
+          },
+          "_ref": "QU3RHdxo2HOumu8Yeh90zb",
+          "_type": "projectCard"
+        }
+      ],
+      "cta": {
+        "_type": "button",
+        "entry": {
+          "resolved": {
+            "_type": "portfolioIndex",
+            "title": null,
+            "slug": "/portfolio"
+          },
+          "_ref": "portfolioIndex",
+          "_type": "reference",
+          "_weak": true
+        },
+        "scrollLink": false,
+        "target": false,
+        "text": "All Projects",
+        "textLink": false
+      },
+      "number": "two"
+    }
+  ]
+}

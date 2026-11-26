@@ -1,0 +1,898 @@
+{
+  "id": "b8be5ef5-2978-4a57-a088-a1577086e95e",
+  "title": "Country Lane",
+  "slug": "country-lane",
+  "readableLocation": "Callicoon, NY",
+  "image": "https://cdn.sanity.io/images/xi1ruvdt/production/36131c3e513f2d7158465ee3a08f33ebc3137143-3000x1876.png",
+  "mobileImage": "https://cdn.sanity.io/images/xi1ruvdt/production/04eba46824c7d3dba70e5d3ceceafcbe12113410-1080x1920.png",
+  "categories": [
+    {
+      "id": "c2388cd4-93e6-4cc4-bd0e-202020ad162d",
+      "title": "Big Bar"
+    },
+    {
+      "id": "4de89742-b9ca-4bba-ace3-a8583edb8125",
+      "title": "3 Bed"
+    },
+    {
+      "id": "aaf5ba09-27aa-4205-8df9-4228441d176b",
+      "title": "2 Bath"
+    },
+    {
+      "id": "d268b8f2-e5f4-4c6f-83ec-8af1b22f0f04",
+      "title": "1,000-1,500 Sqft"
+    },
+    {
+      "id": "91e6a2be-56da-4d78-b1a3-8dfc42db4ec3",
+      "title": "Second Home"
+    }
+  ],
+  "location": {
+    "lat": 41.7455625,
+    "lng": -75.0403281
+  },
+  "seo": {
+    "_type": "seo",
+    "noindex": false,
+    "title": "Country Lane"
+  },
+  "pageModules": [
+    {
+      "_type": "textBlock",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Overview"
+            }
+          ],
+          "markDefs": [],
+          "style": "label"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Country Lane redefines what it means to own a country retreat — a hybrid home designed for both personal enjoyment and financial sustainability. Nestled in the western Catskills, this sleek and low-maintenance residence blends smart planning, flexible design, and durable materials to create a home that’s beautiful, functional, and built to perform. For our clients, it’s the perfect balance: a place to unwind that also supports itself."
+            }
+          ],
+          "markDefs": [],
+          "style": "h5"
+        },
+        {
+          "_type": "dataTable",
+          "rows": [
+            {
+              "_type": "row",
+              "label": "Bedrooms",
+              "text": "2"
+            },
+            {
+              "_type": "row",
+              "label": "Bathrooms",
+              "text": "2"
+            },
+            {
+              "_type": "row",
+              "label": "Size",
+              "text": "1265 Sqft"
+            },
+            {
+              "_type": "row",
+              "label": "Usage",
+              "text": "Second Home"
+            },
+            {
+              "_type": "row",
+              "label": "Lot Size",
+              "text": "5.5 Acres"
+            },
+            {
+              "_type": "row",
+              "label": "Land Type",
+              "text": "Meadow"
+            }
+          ]
+        }
+      ],
+      "isHeadline": false
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "caption": "Site Plan",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/8a7de6f3faa1948c77606c342bf5b2bed3f334d9-1799x1199.jpg",
+            "_ref": "image-8a7de6f3faa1948c77606c342bf5b2bed3f334d9-1799x1199-jpg",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "parallax": false
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "A Retreat With Purpose"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Country Lane redefines the modern country home — a hybrid retreat designed for both personal escape and financial sustainability. Nestled in the western Catskills, the residence pairs sleek aesthetics with low-maintenance practicality, offering a home that is as beautiful as it is efficient."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/0e67d74be6ff926ffd7dca6d7357ec8c32bc30b3-1152x768.png",
+            "_ref": "image-0e67d74be6ff926ffd7dca6d7357ec8c32bc30b3-1152x768-png",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "video",
+        "video": {
+          "_type": "file",
+          "asset": {
+            "url": "https://cdn.sanity.io/files/xi1ruvdt/production/fcea75910f44bd2b69222c7dfab3dc55fb5e67e7.mp4",
+            "_ref": "file-fcea75910f44bd2b69222c7dfab3dc55fb5e67e7-mp4",
+            "_type": "reference"
+          }
+        }
+      },
+      "mediaSide": "left",
+      "multimedia": false
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "The Beauty of “Just Enough”"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "At its heart, Country Lane embraces the idea of perfect proportion. The home’s compact footprint is effortless to maintain yet spacious enough for hosting. With the right mix of beds, baths, and shared spaces, it feels intimate for personal use while remaining highly competitive in the short-term rental market."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/0e67d74be6ff926ffd7dca6d7357ec8c32bc30b3-1152x768.png",
+            "_ref": "image-0e67d74be6ff926ffd7dca6d7357ec8c32bc30b3-1152x768-png",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "video",
+        "video": {
+          "_type": "file",
+          "asset": {
+            "url": "https://cdn.sanity.io/files/xi1ruvdt/production/8978f255cb21b17015be032bd3bb783d79819c00.mp4",
+            "_ref": "file-8978f255cb21b17015be032bd3bb783d79819c00-mp4",
+            "_type": "reference"
+          }
+        }
+      },
+      "mediaSide": "right",
+      "multimedia": false
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "A Destination Built Into the Landscape"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Surrounded by trails, lakes, and the charm of small-town Catskills living, the property offers instant appeal for both renters and owners. A trail system branching from the backyard brings the outdoors directly to the doorstep, transforming the site itself into part of the adventure."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/0e67d74be6ff926ffd7dca6d7357ec8c32bc30b3-1152x768.png",
+            "_ref": "image-0e67d74be6ff926ffd7dca6d7357ec8c32bc30b3-1152x768-png",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "video",
+        "video": {
+          "_type": "file",
+          "asset": {
+            "url": "https://cdn.sanity.io/files/xi1ruvdt/production/a0690e9c23010c07b2a04bb4a705723a271b32f4.mp4",
+            "_ref": "file-a0690e9c23010c07b2a04bb4a705723a271b32f4-mp4",
+            "_type": "reference"
+          }
+        }
+      },
+      "mediaSide": "left",
+      "multimedia": false
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Framed Views and Outdoor Experiences"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Every design decision celebrates connection to the land — from intentional mountain sightlines to an outdoor hot tub tucked beneath the trees. These simple yet memorable moments deepen the sense of place, making each stay feel rooted in the natural environment."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/0e67d74be6ff926ffd7dca6d7357ec8c32bc30b3-1152x768.png",
+            "_ref": "image-0e67d74be6ff926ffd7dca6d7357ec8c32bc30b3-1152x768-png",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "video",
+        "video": {
+          "_type": "file",
+          "asset": {
+            "url": "https://cdn.sanity.io/files/xi1ruvdt/production/a7adf5712c11beb743073098a63711b9bbbb3d18.mp4",
+            "_ref": "file-a7adf5712c11beb743073098a63711b9bbbb3d18-mp4",
+            "_type": "reference"
+          }
+        }
+      },
+      "mediaSide": "right",
+      "multimedia": false
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Durable, Efficient, and Built to Last"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "With resilient materials, efficient systems, and an experience-first design approach, the home is crafted for longevity. Tactile finishes, thoughtful window placement, and low-maintenance choices keep performance high and upkeep minimal — supporting a lifestyle that’s both relaxed and sustainable."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/0e67d74be6ff926ffd7dca6d7357ec8c32bc30b3-1152x768.png",
+            "_ref": "image-0e67d74be6ff926ffd7dca6d7357ec8c32bc30b3-1152x768-png",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "video",
+        "video": {
+          "_type": "file",
+          "asset": {
+            "url": "https://cdn.sanity.io/files/xi1ruvdt/production/d1fe6c44359a60088adaf7ffe6da52c0e05d61df.mp4",
+            "_ref": "file-d1fe6c44359a60088adaf7ffe6da52c0e05d61df-mp4",
+            "_type": "reference"
+          }
+        }
+      },
+      "mediaSide": "left",
+      "multimedia": false
+    },
+    {
+      "_type": "accordion",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "text": "Key Features"
+            }
+          ],
+          "style": "h3"
+        }
+      ],
+      "mainMedia": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/e6fc5222d87e725d7cac68581707a5de1c7c487e-1670x1096.jpg",
+            "_ref": "image-e6fc5222d87e725d7cac68581707a5de1c7c487e-1670x1096-jpg",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "multiMedia": false,
+      "rows": [
+        {
+          "_type": "row",
+          "blockText": [
+            {
+              "_type": "block",
+              "children": [
+                {
+                  "_type": "span",
+                  "marks": [],
+                  "text": "A right-sized footprint that’s efficient to maintain yet spacious enough for guests — blending practicality with hospitality potential."
+                }
+              ],
+              "markDefs": [],
+              "style": "normal"
+            },
+            {
+              "_type": "block",
+              "children": [
+                {
+                  "_type": "span",
+                  "marks": [],
+                  "text": ""
+                }
+              ],
+              "markDefs": [],
+              "style": "label"
+            }
+          ],
+          "headline": "Smart Scale",
+          "rowMedia": {
+            "_type": "media",
+            "caption": "Entrance",
+            "mediaType": "video",
+            "video": {
+              "_type": "file",
+              "asset": {
+                "url": "https://cdn.sanity.io/files/xi1ruvdt/production/f3e81488764d1d444628f3bf7cd1a2c2c600a90c.mp4",
+                "_ref": "file-f3e81488764d1d444628f3bf7cd1a2c2c600a90c-mp4",
+                "_type": "reference"
+              }
+            }
+          }
+        },
+        {
+          "_type": "row",
+          "blockText": [
+            {
+              "_type": "block",
+              "children": [
+                {
+                  "_type": "span",
+                  "marks": [],
+                  "text": "Spaces that adapt between private retreat and income-generating rental, maximizing both livability and value."
+                }
+              ],
+              "markDefs": [],
+              "style": "normal"
+            }
+          ],
+          "headline": "Flexible Design",
+          "rowMedia": {
+            "_type": "media",
+            "caption": "Interior",
+            "mediaType": "video",
+            "video": {
+              "_type": "file",
+              "asset": {
+                "url": "https://cdn.sanity.io/files/xi1ruvdt/production/6fec9d6b03a522a49ccc170e327dcd12a0af3dc5.mp4",
+                "_ref": "file-6fec9d6b03a522a49ccc170e327dcd12a0af3dc5-mp4",
+                "_type": "reference"
+              }
+            }
+          }
+        },
+        {
+          "_type": "row",
+          "blockText": [
+            {
+              "_type": "block",
+              "children": [
+                {
+                  "_type": "span",
+                  "marks": [],
+                  "text": "High-performance finishes and reliable utilities designed to withstand frequent use and simplify upkeep."
+                }
+              ],
+              "markDefs": [],
+              "style": "normal"
+            }
+          ],
+          "headline": "Durable Materials & Systems",
+          "rowMedia": {
+            "_type": "media",
+            "caption": "Interior",
+            "mediaType": "video",
+            "video": {
+              "_type": "file",
+              "asset": {
+                "url": "https://cdn.sanity.io/files/xi1ruvdt/production/a654eea9da0932bb15fd8a179d0bcdf78c39a683.mp4",
+                "_ref": "file-a654eea9da0932bb15fd8a179d0bcdf78c39a683-mp4",
+                "_type": "reference"
+              }
+            }
+          }
+        }
+      ],
+      "wMedia": true
+    },
+    {
+      "_type": "imageSlider",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "text": "Floor Plans & Drawings"
+            }
+          ],
+          "style": "h4"
+        }
+      ],
+      "items": [
+        {
+          "_type": "item",
+          "caption": "Ground Floor Plan",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/7bfffc89fc2db88e0af3a08c921fbce4140d37f5-2304x1536.jpg",
+              "_ref": "image-7bfffc89fc2db88e0af3a08c921fbce4140d37f5-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Loft Floor Plan",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/ae971750f20d2fec5e465eadae18860725eb7428-2304x1536.jpg",
+              "_ref": "image-ae971750f20d2fec5e465eadae18860725eb7428-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/3aee84e6ed520b900c07b93d7eb7986339e1d621-2304x1536.jpg",
+              "_ref": "image-3aee84e6ed520b900c07b93d7eb7986339e1d621-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/98403f47184c1993b3a89a4f1b44e3592d45d5b7-2304x1536.jpg",
+              "_ref": "image-98403f47184c1993b3a89a4f1b44e3592d45d5b7-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/52076f55ad2ac502dfc71353350521f358bb9561-2304x1536.jpg",
+              "_ref": "image-52076f55ad2ac502dfc71353350521f358bb9561-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/baef59b45d256ea6c9b8d335329a0c52ddcbb153-2304x1536.jpg",
+              "_ref": "image-baef59b45d256ea6c9b8d335329a0c52ddcbb153-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Exploded Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/26a528752d4702695996d546a4bc88ee30e459b0-2304x1536.jpg",
+              "_ref": "image-26a528752d4702695996d546a4bc88ee30e459b0-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Exploded Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/e9ec52b5664c5b2e1a876d288d680418db01df84-2304x1536.jpg",
+              "_ref": "image-e9ec52b5664c5b2e1a876d288d680418db01df84-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Exploded Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/59b58d2ba782be724f8b75519ced5a7285ba401d-2304x1536.jpg",
+              "_ref": "image-59b58d2ba782be724f8b75519ced5a7285ba401d-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Exploded Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/c5989935a5765adc9cbc167b13b1ac72f85018bc-2304x1536.jpg",
+              "_ref": "image-c5989935a5765adc9cbc167b13b1ac72f85018bc-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Elevation Drawing",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/ab92ff1c899fabc6bb2305ce8efdc9a6e4770620-2304x1536.jpg",
+              "_ref": "image-ab92ff1c899fabc6bb2305ce8efdc9a6e4770620-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Elevation Drawing",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/a2f6c883bedb3db6a24534eeb697bdbc67bee373-2304x1536.jpg",
+              "_ref": "image-a2f6c883bedb3db6a24534eeb697bdbc67bee373-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Elevation Drawing",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/8133a29c7694d4850a4c5b1db59b2b4613f15749-2304x1536.jpg",
+              "_ref": "image-8133a29c7694d4850a4c5b1db59b2b4613f15749-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Elevation Drawing",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/c6d9c920bb35b185eb1752bc7eeff00ad47bba7f-2304x1536.jpg",
+              "_ref": "image-c6d9c920bb35b185eb1752bc7eeff00ad47bba7f-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Interiors"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "The interiors blend earthy tones, neutral woods, and a rich mix of textures to create a warm, grounded atmosphere. Natural materials add depth and tactility, while the muted palette brings a sense of calm and cohesion."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/e3fb208a73dc9819bace02b7f70f0a05e014de95-1000x1000.jpg",
+            "_ref": "image-e3fb208a73dc9819bace02b7f70f0a05e014de95-1000x1000-jpg",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "mediaSide": "right",
+      "multimedia": false
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/ab8ce025f6b6ce7dc031b0837828094bb96784ac-3000x1876.jpg",
+            "_ref": "image-ab8ce025f6b6ce7dc031b0837828094bb96784ac-3000x1876-jpg",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "parallax": false
+    },
+    {
+      "_type": "textBlock",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "text": "Site Photos"
+            }
+          ],
+          "style": "h3"
+        }
+      ],
+      "isHeadline": true
+    },
+    {
+      "_type": "imageGrid",
+      "items": [
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/ee1d325f5c28a0900ec9c58d12f4460122511f3c-4032x3024.jpg",
+              "_ref": "image-ee1d325f5c28a0900ec9c58d12f4460122511f3c-4032x3024-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/666767a0c06459387a5980281ae0c184062ab044-4032x3024.jpg",
+              "_ref": "image-666767a0c06459387a5980281ae0c184062ab044-4032x3024-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/f4198e2c7b1c2734aee89bcb5843e4f55252b31c-4032x3024.jpg",
+              "_ref": "image-f4198e2c7b1c2734aee89bcb5843e4f55252b31c-4032x3024-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/707ade26f732fbf4b84f31ea8bf9d554ca9c988c-4032x3024.jpg",
+              "_ref": "image-707ade26f732fbf4b84f31ea8bf9d554ca9c988c-4032x3024-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/4e589ebe169a71105576107a1b47e7086a2b3b91-4032x3024.jpg",
+              "_ref": "image-4e589ebe169a71105576107a1b47e7086a2b3b91-4032x3024-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/eb7fc7fab09cdde4bc3d4e0431b6d6f3992fe972-4032x3024.jpg",
+              "_ref": "image-eb7fc7fab09cdde4bc3d4e0431b6d6f3992fe972-4032x3024-jpg",
+              "_type": "reference"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "_type": "cardsAcross",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "text": "Related Projects"
+            }
+          ],
+          "style": "h3"
+        }
+      ],
+      "cards": [
+        {
+          "resolved": {
+            "_type": "portfolio",
+            "title": "Roundtop Road",
+            "slug": "/portfolio/roundtop-road"
+          },
+          "_ref": "XuTXUZhMCnonpANBvCtrJh",
+          "_type": "projectCard"
+        },
+        {
+          "resolved": {
+            "_type": "portfolio",
+            "title": "Churchtown Road",
+            "slug": "/portfolio/churchtown-road"
+          },
+          "_ref": "Td302IfrfX8l8NAesLuwIn",
+          "_type": "projectCard"
+        }
+      ],
+      "cta": {
+        "_type": "button",
+        "entry": {
+          "resolved": {
+            "_type": "portfolioIndex",
+            "title": null,
+            "slug": "/portfolio"
+          },
+          "_ref": "portfolioIndex",
+          "_type": "reference",
+          "_weak": true
+        },
+        "scrollLink": false,
+        "target": false,
+        "text": "All Projects",
+        "textLink": false
+      },
+      "number": "two"
+    }
+  ]
+}

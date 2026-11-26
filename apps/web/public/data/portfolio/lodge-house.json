@@ -1,0 +1,694 @@
+{
+  "id": "2621b363-54ca-4660-a296-2f01c5e1335e",
+  "title": "Lodge House",
+  "slug": "lodge-house",
+  "readableLocation": "Jeffersonville, NY",
+  "image": "https://cdn.sanity.io/images/xi1ruvdt/production/dee2050c1831af45130541ea29c67b33a8b24066-1440x850.png",
+  "mobileImage": "https://cdn.sanity.io/images/xi1ruvdt/production/0416c4bdeb4f0bfc9f9f882d6f954780b82eb7fb-1080x1895.png",
+  "categories": [
+    {
+      "id": "2b2cce19-5cd4-4df1-9043-e0009ceb838b",
+      "title": "Village"
+    },
+    {
+      "id": "3381386d-05ed-4ea0-98a6-c25c49da4af2",
+      "title": "4 Bed"
+    },
+    {
+      "id": "848a889d-89ce-47eb-9a03-aac336235db3",
+      "title": "4+ Bath"
+    },
+    {
+      "id": "5da61c56-3f1c-434d-89a1-8356bd8f90ba",
+      "title": "3,000+ Sqft"
+    },
+    {
+      "id": "91e6a2be-56da-4d78-b1a3-8dfc42db4ec3",
+      "title": "Second Home"
+    }
+  ],
+  "location": {
+    "lat": 41.7809217,
+    "lng": -74.9337755
+  },
+  "seo": {
+    "_type": "seo",
+    "noindex": false,
+    "title": "Lodge House"
+  },
+  "pageModules": [
+    {
+      "_type": "textBlock",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Overview"
+            }
+          ],
+          "markDefs": [],
+          "style": "label"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "The Lodge House, located in Livingston Manor, NY, is a second home for a client who lives full-time in Brooklyn and wanted a space for hosting and getting away from city life. The project calls on modern lodge architecture that makes the space feel like an upscale ski resort."
+            }
+          ],
+          "markDefs": [],
+          "style": "h5"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": ""
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "The Lodge House features floor-to-ceiling windows to bring in natural light and let the views remain the focal point during the day. At night, the warm, Norwegian-Finnish interior design and the massive hearth create the perfect après-ski environment for unwinding and entertaining."
+            }
+          ],
+          "markDefs": [],
+          "style": "h5"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": ""
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_type": "dataTable",
+          "rows": [
+            {
+              "_type": "row",
+              "label": "Bedrooms",
+              "text": "4"
+            },
+            {
+              "_type": "row",
+              "label": "Bathrooms",
+              "text": "4.5"
+            },
+            {
+              "_type": "row",
+              "label": "Size",
+              "text": "2,900 Sqft"
+            },
+            {
+              "_type": "row",
+              "label": "Usage",
+              "text": "Second Home"
+            },
+            {
+              "_type": "row",
+              "label": "Lot Size",
+              "text": "6 Acres"
+            },
+            {
+              "_type": "row",
+              "label": "Land Type",
+              "text": "Meadow"
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": ""
+            }
+          ],
+          "markDefs": [],
+          "style": "label"
+        }
+      ],
+      "isHeadline": false
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/525bd9dc84838dcb27aab970283dd1d8151f20ca-1440x850.png",
+            "_ref": "image-525bd9dc84838dcb27aab970283dd1d8151f20ca-1440x850-png",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "parallax": false
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "caption": "Site Plan",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/d02f2d6e5336af8f4b0ae93463ffed42a9ceacd2-2610x1740.jpg",
+            "_ref": "image-d02f2d6e5336af8f4b0ae93463ffed42a9ceacd2-2610x1740-jpg",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "parallax": false
+    },
+    {
+      "_type": "accordion",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "text": "Key Features"
+            }
+          ],
+          "style": "h3"
+        }
+      ],
+      "mainMedia": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/a1ae41eed3bc13c7eb70eab4999d713f0a03ecb6-2878x1940.png",
+            "_ref": "image-a1ae41eed3bc13c7eb70eab4999d713f0a03ecb6-2878x1940-png",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "multiMedia": true,
+      "rows": [
+        {
+          "_type": "row",
+          "blockText": [
+            {
+              "_type": "block",
+              "children": [
+                {
+                  "_type": "span",
+                  "marks": [],
+                  "text": "We took advantage of the sloped lot by setting the structure on a walk-out basement foundation. This allows the home to sit naturally on the terrain, adds 1,500 square feet of flexible living space, and creates a seamless transition into nature."
+                }
+              ],
+              "markDefs": [],
+              "style": "normal"
+            }
+          ],
+          "headline": "Walk-out Basement",
+          "rowMedia": {
+            "_type": "media",
+            "caption": "Walk-out Basement",
+            "image": {
+              "_type": "image",
+              "asset": {
+                "url": "https://cdn.sanity.io/images/xi1ruvdt/production/7dbe45ca1395c4e3b1319b70d739c8b7705c507b-1670x1096.jpg",
+                "_ref": "image-7dbe45ca1395c4e3b1319b70d739c8b7705c507b-1670x1096-jpg",
+                "_type": "reference"
+              }
+            },
+            "mediaType": "image"
+          }
+        },
+        {
+          "_type": "row",
+          "blockText": [
+            {
+              "_type": "block",
+              "children": [
+                {
+                  "_type": "span",
+                  "marks": [],
+                  "text": "The chunky stone hearth surrounded by elegant white oak millwork makes guests feel like they’ve dropped into a carefully curated commercial ski resort rather than a private home."
+                }
+              ],
+              "markDefs": [],
+              "style": "normal"
+            }
+          ],
+          "headline": "Fireplace",
+          "rowMedia": {
+            "_type": "media",
+            "caption": "Fireplace",
+            "image": {
+              "_type": "image",
+              "asset": {
+                "url": "https://cdn.sanity.io/images/xi1ruvdt/production/92402c18b89b732b082fe4b05839f11ee00f0db3-1670x1096.jpg",
+                "_ref": "image-92402c18b89b732b082fe4b05839f11ee00f0db3-1670x1096-jpg",
+                "_type": "reference"
+              }
+            },
+            "mediaType": "image"
+          }
+        },
+        {
+          "_type": "row",
+          "blockText": [
+            {
+              "_type": "block",
+              "children": [
+                {
+                  "_type": "span",
+                  "marks": [],
+                  "text": "A flying shed roof covering the communal spaces mimics the design of a typical ski lodge. The gable roof over the bedrooms adds some intrigue to the exterior and a calming sense of familiarity in the private areas."
+                }
+              ],
+              "markDefs": [],
+              "style": "normal"
+            },
+            {
+              "_type": "block",
+              "children": [
+                {
+                  "_type": "span",
+                  "marks": [],
+                  "text": ""
+                }
+              ],
+              "markDefs": [],
+              "style": "label"
+            }
+          ],
+          "headline": "Roof Design",
+          "rowMedia": {
+            "_type": "media",
+            "caption": "Roof Design",
+            "image": {
+              "_type": "image",
+              "asset": {
+                "url": "https://cdn.sanity.io/images/xi1ruvdt/production/e0d02c0fb4fcd497c5cb7827ba3938aff6bb9993-1670x1096.jpg",
+                "_ref": "image-e0d02c0fb4fcd497c5cb7827ba3938aff6bb9993-1670x1096-jpg",
+                "_type": "reference"
+              }
+            },
+            "mediaType": "image"
+          }
+        }
+      ],
+      "wMedia": true
+    },
+    {
+      "_type": "imageSlider",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "text": "Floor Plans & Drawings"
+            }
+          ],
+          "style": "h4"
+        }
+      ],
+      "items": [
+        {
+          "_type": "item",
+          "caption": "Ground Floor Plan",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/91c98d657e20033859b9230edadfe471aa67bea5-2304x1536.jpg",
+              "_ref": "image-91c98d657e20033859b9230edadfe471aa67bea5-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Loft Floor Plan",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/4285115ac2284edc437338c1b352f34df6a63a59-2304x1536.jpg",
+              "_ref": "image-4285115ac2284edc437338c1b352f34df6a63a59-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/a7e5bf31b5181e29f8234090f11811ba0437d505-2304x1536.jpg",
+              "_ref": "image-a7e5bf31b5181e29f8234090f11811ba0437d505-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/b3a2b5949cf0f8b02fdf011c11c95b2a5bb307d8-2304x1536.jpg",
+              "_ref": "image-b3a2b5949cf0f8b02fdf011c11c95b2a5bb307d8-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Elevation Drawing",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/5625fb7369f5b8f7d77aba7f6a17883a7fddac64-2304x1536.png",
+              "_ref": "image-5625fb7369f5b8f7d77aba7f6a17883a7fddac64-2304x1536-png",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Elevation Drawing",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/8aa92bc51893fffbcadb4df9a64858876119acc4-2304x1536.jpg",
+              "_ref": "image-8aa92bc51893fffbcadb4df9a64858876119acc4-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Elevation Drawing",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/c9cb9c85cc96367ffba654b990bc5707130e5053-2304x1536.jpg",
+              "_ref": "image-c9cb9c85cc96367ffba654b990bc5707130e5053-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Elevation Drawing",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/f842f40a6fea2e40f581a8bd5948ec206f28cf79-2304x1536.jpg",
+              "_ref": "image-f842f40a6fea2e40f581a8bd5948ec206f28cf79-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Interiors"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "The Lodge House feels like a modern ski retreat, but we still wanted to highlight the beautiful nature just outside the massive windows. We did that by using heavy stone, refined millwork in white oak that we sourced locally, natural materials, and an earthy color palette that blends the exterior with the main living areas."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/9b81c1be2cc0db1cc9b336ce004b1dd1ed52b023-1254x1254.png",
+            "_ref": "image-9b81c1be2cc0db1cc9b336ce004b1dd1ed52b023-1254x1254-png",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "mediaSide": "right",
+      "multimedia": false
+    },
+    {
+      "_type": "imageGrid",
+      "items": [
+        {
+          "_type": "item",
+          "caption": "Kitchen interior",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/27f42f4c170aa1c1ff47880dca26ff62661ea820-2259x2096.png",
+              "_ref": "image-27f42f4c170aa1c1ff47880dca26ff62661ea820-2259x2096-png",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Floating entry bench",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/6f83e59c70b5d3119c8154efa840e5e40bf0b9b4-2259x2096.png",
+              "_ref": "image-6f83e59c70b5d3119c8154efa840e5e40bf0b9b4-2259x2096-png",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Entryway millwork",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/bb0071e456ad098bc006f52b70cd75795c28bc50-2259x2096.png",
+              "_ref": "image-bb0071e456ad098bc006f52b70cd75795c28bc50-2259x2096-png",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Entryway",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/e2a7518a35f9ae6e71e2d82c15a64de86937d723-2259x2096.png",
+              "_ref": "image-e2a7518a35f9ae6e71e2d82c15a64de86937d723-2259x2096-png",
+              "_type": "reference"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "_type": "textBlock",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "text": "Site Photos"
+            }
+          ],
+          "style": "h3"
+        }
+      ],
+      "isHeadline": true
+    },
+    {
+      "_type": "imageGrid",
+      "items": [
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/cf26c22648c181d8d91dc6414216cfa9283c908c-5712x4284.jpg",
+              "_ref": "image-cf26c22648c181d8d91dc6414216cfa9283c908c-5712x4284-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/55358c6118c9df3ca1a4aa0a292c37de89e0a09c-5712x4284.jpg",
+              "_ref": "image-55358c6118c9df3ca1a4aa0a292c37de89e0a09c-5712x4284-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/8db422c135d21ebcea341352cb3f3ae6f1aa2e62-5712x4284.jpg",
+              "_ref": "image-8db422c135d21ebcea341352cb3f3ae6f1aa2e62-5712x4284-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/750fa826ceb4e96c77293c4d3683770a0ef5bc18-2259x2096.png",
+              "_ref": "image-750fa826ceb4e96c77293c4d3683770a0ef5bc18-2259x2096-png",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/f8d5f82e39308fedcc009b0080d7eafab8b6a963-2259x2096.png",
+              "_ref": "image-f8d5f82e39308fedcc009b0080d7eafab8b6a963-2259x2096-png",
+              "_type": "reference"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/47c5dc481fdfa5d93d6bb4d2f0afffc5643a54fd-1440x850.png",
+            "_ref": "image-47c5dc481fdfa5d93d6bb4d2f0afffc5643a54fd-1440x850-png",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "parallax": false
+    },
+    {
+      "_type": "stats",
+      "label": "By The Numbers",
+      "layout": "offset",
+      "stats": [
+        {
+          "_type": "stat",
+          "headline": "2",
+          "text": "Unique Roof Rooms"
+        },
+        {
+          "_type": "stat",
+          "headline": "1,500",
+          "text": "Square Feet of mixed-use basement space"
+        }
+      ]
+    },
+    {
+      "_type": "cardsAcross",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "text": "Related Projects"
+            }
+          ],
+          "style": "h3"
+        }
+      ],
+      "cards": [
+        {
+          "resolved": {
+            "_type": "portfolio",
+            "title": "Roundtop Road",
+            "slug": "/portfolio/roundtop-road"
+          },
+          "_ref": "XuTXUZhMCnonpANBvCtrJh",
+          "_type": "projectCard"
+        },
+        {
+          "resolved": {
+            "_type": "portfolio",
+            "title": "Churchtown Road",
+            "slug": "/portfolio/churchtown-road"
+          },
+          "_ref": "Td302IfrfX8l8NAesLuwIn",
+          "_type": "projectCard"
+        }
+      ],
+      "cta": {
+        "_type": "button",
+        "entry": {
+          "resolved": {
+            "_type": "portfolioIndex",
+            "title": null,
+            "slug": "/portfolio"
+          },
+          "_ref": "portfolioIndex",
+          "_type": "reference",
+          "_weak": true
+        },
+        "scrollLink": false,
+        "target": false,
+        "text": "All Projects",
+        "textLink": false
+      },
+      "number": "two"
+    }
+  ]
+}

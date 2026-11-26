@@ -1,0 +1,493 @@
+{
+  "id": "5b5d0468-f502-4187-867f-5b57d1d51235",
+  "title": "Mamoud Hills Road",
+  "slug": "mamoud-hills-road",
+  "readableLocation": "Kingston, NY",
+  "image": "https://cdn.sanity.io/images/xi1ruvdt/production/fcc5ee0e65b4261a6266f68edd2971214d6b63c0-1440x850.png",
+  "mobileImage": "https://cdn.sanity.io/images/xi1ruvdt/production/ffc62564655c25400b1ae5b600a4a2c55cf4ecdc-1080x1895.png",
+  "categories": [
+    {
+      "id": "902012a3-1db6-4a55-b153-366229e92025",
+      "title": "Medium Bar"
+    },
+    {
+      "id": "4de89742-b9ca-4bba-ace3-a8583edb8125",
+      "title": "3 Bed"
+    },
+    {
+      "id": "64762308-71d6-4c3e-8888-bbb6ff59c469",
+      "title": "2.5 Bath"
+    },
+    {
+      "id": "2b2a4cb2-d286-4064-a278-b8b4db9c919f",
+      "title": "1,500-2,000 Sqft"
+    },
+    {
+      "id": "ee11aca6-a411-4456-9d23-4f04c9893408",
+      "title": "Hybrid Home"
+    }
+  ],
+  "location": {
+    "lat": 41.9270367,
+    "lng": -73.9973608
+  },
+  "seo": {
+    "_type": "seo",
+    "noindex": false,
+    "title": "Mamoud Hills Road"
+  },
+  "pageModules": [
+    {
+      "_type": "textBlock",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Overview"
+            }
+          ],
+          "markDefs": [],
+          "style": "label"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Mamoud Hills Road is a hybrid home we designed for clients living full-time in Manhattan. We coupled the main structure with a detached garage that has an apartment on the second story, which will serve as a guest house for their son. The property is built just as much for the owners as it is for renters, with the idea being that rental income will help pay the mortgage and build equity while the owners aren’t using the home."
+            }
+          ],
+          "markDefs": [],
+          "style": "h5"
+        },
+        {
+          "_type": "dataTable",
+          "rows": [
+            {
+              "_type": "row",
+              "label": "Bedrooms",
+              "text": "3"
+            },
+            {
+              "_type": "row",
+              "label": "Bathrooms",
+              "text": "2.5"
+            },
+            {
+              "_type": "row",
+              "label": "Size",
+              "text": "1800 Sqft"
+            },
+            {
+              "_type": "row",
+              "label": "Usage",
+              "text": "Second Home"
+            },
+            {
+              "_type": "row",
+              "label": "Lot Size",
+              "text": "8 Acres"
+            },
+            {
+              "_type": "row",
+              "label": "Land Type",
+              "text": "Wooded"
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": ""
+            }
+          ],
+          "markDefs": [],
+          "style": "label"
+        }
+      ],
+      "isHeadline": false
+    },
+    {
+      "_type": "accordion",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "text": "Key Features"
+            }
+          ],
+          "style": "h3"
+        }
+      ],
+      "mainMedia": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/a1ae41eed3bc13c7eb70eab4999d713f0a03ecb6-2878x1940.png",
+            "_ref": "image-a1ae41eed3bc13c7eb70eab4999d713f0a03ecb6-2878x1940-png",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "multiMedia": true,
+      "rows": [
+        {
+          "_type": "row",
+          "blockText": [
+            {
+              "_type": "block",
+              "children": [
+                {
+                  "_type": "span",
+                  "marks": [],
+                  "text": "We extended the roof of the main structure beyond the exterior wall to create a private, covered deck area off the primary bedroom. This gives the owners or guests direct access to the abundant nature outside while maintaining some protection from the elements."
+                }
+              ],
+              "markDefs": [],
+              "style": "normal"
+            },
+            {
+              "_type": "block",
+              "children": [
+                {
+                  "_type": "span",
+                  "marks": [],
+                  "text": ""
+                }
+              ],
+              "markDefs": [],
+              "style": "label"
+            }
+          ],
+          "headline": "Primary Bedroom Deck Access",
+          "rowMedia": {
+            "_type": "media",
+            "image": {
+              "_type": "image",
+              "asset": {
+                "url": "https://cdn.sanity.io/images/xi1ruvdt/production/b26ba6a1b283fd783674c1fbad9b609725056e03-2259x2096.png",
+                "_ref": "image-b26ba6a1b283fd783674c1fbad9b609725056e03-2259x2096-png",
+                "_type": "reference"
+              }
+            },
+            "mediaType": "image"
+          }
+        },
+        {
+          "_type": "row",
+          "blockText": [
+            {
+              "_type": "block",
+              "children": [
+                {
+                  "_type": "span",
+                  "marks": [],
+                  "text": "The detached garage has a fully functional living space above it. This will serve as a private space for the clients’ son when they’re on site, and it extends the rentable area and boosts profit margin when they’re not using the property."
+                }
+              ],
+              "markDefs": [],
+              "style": "normal"
+            }
+          ],
+          "headline": "Garage ADU",
+          "rowMedia": {
+            "_type": "media",
+            "image": {
+              "_type": "image",
+              "asset": {
+                "url": "https://cdn.sanity.io/images/xi1ruvdt/production/eb3ca9c843c5e4e4719e6a331620fdb979078abf-2259x2096.png",
+                "_ref": "image-eb3ca9c843c5e4e4719e6a331620fdb979078abf-2259x2096-png",
+                "_type": "reference"
+              }
+            },
+            "mediaType": "image"
+          }
+        },
+        {
+          "_type": "row",
+          "blockText": [
+            {
+              "_type": "block",
+              "children": [
+                {
+                  "_type": "span",
+                  "marks": [],
+                  "text": "The entryway of the main home will be wrapped in locally sourced white pine. This brings the local nature inside, aligns with the clients’ Scandinavian design preferences, and instantly teases the rich, warm feel the rest of the interior offers."
+                }
+              ],
+              "markDefs": [],
+              "style": "normal"
+            }
+          ],
+          "headline": "Wood-Wrapped Entryway",
+          "rowMedia": {
+            "_type": "media",
+            "image": {
+              "_type": "image",
+              "asset": {
+                "url": "https://cdn.sanity.io/images/xi1ruvdt/production/43b53309ea915f6d00e2063353302de7888c1c73-2259x2096.png",
+                "_ref": "image-43b53309ea915f6d00e2063353302de7888c1c73-2259x2096-png",
+                "_type": "reference"
+              }
+            },
+            "mediaType": "image"
+          }
+        }
+      ],
+      "wMedia": true
+    },
+    {
+      "_type": "imageSlider",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "text": "Floor Plans & Drawings"
+            }
+          ],
+          "style": "h4"
+        }
+      ],
+      "items": [
+        {
+          "_type": "item",
+          "caption": "Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/53c61599932fd3719b032140348566fa67396e53-1152x768.jpg",
+              "_ref": "image-53c61599932fd3719b032140348566fa67396e53-1152x768-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/b65cb1b0e47c4b5a4f4c1a6d5b81336b971074b1-1152x768.jpg",
+              "_ref": "image-b65cb1b0e47c4b5a4f4c1a6d5b81336b971074b1-1152x768-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/6b4d21fb673e18e704e5386ce0cc39f0d02708b9-1152x768.jpg",
+              "_ref": "image-6b4d21fb673e18e704e5386ce0cc39f0d02708b9-1152x768-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/b8332d4ca1e0371c84e954249c094fee552f26da-1152x768.jpg",
+              "_ref": "image-b8332d4ca1e0371c84e954249c094fee552f26da-1152x768-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Ground Floor Plan",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/2b465b8730b945046774dd3901baa05ae9711a4b-2144x1376.jpg",
+              "_ref": "image-2b465b8730b945046774dd3901baa05ae9711a4b-2144x1376-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Loft Floor Plan",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/4cc140b3eff641bf19126c84542d54f27165ebbf-2144x1376.jpg",
+              "_ref": "image-4cc140b3eff641bf19126c84542d54f27165ebbf-2144x1376-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Elevation Drawing",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/39e252f0348e19fa49911785decc2ef807e2548d-1152x768.jpg",
+              "_ref": "image-39e252f0348e19fa49911785decc2ef807e2548d-1152x768-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Elevation Drawing",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/cb48448da358c2c132841b5d19c854aef9a16211-2304x1536.jpg",
+              "_ref": "image-cb48448da358c2c132841b5d19c854aef9a16211-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Interiors"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "The interior of the home draws inspiration from a coastal Swedish bunkhouse while remaining true to the locality with materials that are native to the Woodstock area. The space is elegant without feeling like a gallery, and neutral colors and unobtrusive textures let the views through the large picture windows and sliding doors take center stage."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/ad7ee86424cc8019743f1e6a9731e92ef443e08d-1254x1254.png",
+            "_ref": "image-ad7ee86424cc8019743f1e6a9731e92ef443e08d-1254x1254-png",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "mediaSide": "right",
+      "multimedia": false
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/b505b0a47c5f90c87da4185303a6162eff2069fa-1440x850.png",
+            "_ref": "image-b505b0a47c5f90c87da4185303a6162eff2069fa-1440x850-png",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "parallax": false
+    },
+    {
+      "_type": "stats",
+      "label": "By The Numbers",
+      "layout": "inline",
+      "stats": [
+        {
+          "_type": "stat",
+          "headline": "01",
+          "text": "Above-garage ADU"
+        },
+        {
+          "_type": "stat",
+          "headline": "08",
+          "text": "Acres criss-crossed by a trail network"
+        }
+      ]
+    },
+    {
+      "_type": "cardsAcross",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "text": "Related Projects"
+            }
+          ],
+          "style": "h3"
+        }
+      ],
+      "cards": [
+        {
+          "resolved": {
+            "_type": "portfolio",
+            "title": "Roundtop Road",
+            "slug": "/portfolio/roundtop-road"
+          },
+          "_ref": "XuTXUZhMCnonpANBvCtrJh",
+          "_type": "projectCard"
+        },
+        {
+          "resolved": {
+            "_type": "portfolio",
+            "title": "Churchtown Road",
+            "slug": "/portfolio/churchtown-road"
+          },
+          "_ref": "Td302IfrfX8l8NAesLuwIn",
+          "_type": "projectCard"
+        }
+      ],
+      "cta": {
+        "_type": "button",
+        "entry": {
+          "resolved": {
+            "_type": "portfolioIndex",
+            "title": null,
+            "slug": "/portfolio"
+          },
+          "_ref": "portfolioIndex",
+          "_type": "reference",
+          "_weak": true
+        },
+        "scrollLink": false,
+        "target": false,
+        "text": "All Projects",
+        "textLink": false
+      },
+      "number": "two"
+    }
+  ]
+}

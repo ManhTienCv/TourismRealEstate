@@ -1,0 +1,444 @@
+{
+  "id": "QU3RHdxo2HOumu8Yeh9f4T",
+  "title": "October Lookout",
+  "slug": "october-lookout",
+  "readableLocation": "Washington, MA",
+  "image": "https://cdn.sanity.io/images/xi1ruvdt/production/3713b5d54ab25de631fe99c1a54beba82b49dafa-1440x810.jpg",
+  "mobileImage": "https://cdn.sanity.io/images/xi1ruvdt/production/47f53d781fdeb1ac2f041ee1a18a7f9d72f13d0a-1080x1920.png",
+  "categories": [
+    {
+      "id": "f91ae3c3-a007-42f9-8841-ba28af9d85f5",
+      "title": "Big L"
+    },
+    {
+      "id": "d2575890-203d-4d49-8b7a-b25ff076c212",
+      "title": "2 Bed"
+    },
+    {
+      "id": "64762308-71d6-4c3e-8888-bbb6ff59c469",
+      "title": "2.5 Bath"
+    },
+    {
+      "id": "2b2a4cb2-d286-4064-a278-b8b4db9c919f",
+      "title": "1,500-2,000 Sqft"
+    },
+    {
+      "id": "ee11aca6-a411-4456-9d23-4f04c9893408",
+      "title": "Hybrid Home"
+    }
+  ],
+  "location": {
+    "lat": 42.355904,
+    "lng": -73.148646
+  },
+  "seo": {
+    "image": {
+      "_type": "image",
+      "asset": {
+        "url": "https://cdn.sanity.io/images/xi1ruvdt/production/3713b5d54ab25de631fe99c1a54beba82b49dafa-1440x810.jpg",
+        "_ref": "image-3713b5d54ab25de631fe99c1a54beba82b49dafa-1440x810-jpg"
+      }
+    },
+    "title": "October Lookout"
+  },
+  "pageModules": [
+    {
+      "_type": "textBlock",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Located on a west facing bluff in The Berkshires range of Massachussetts, October Lookout was designed for a Boston-based bachelor. The home design starts from our Big-L, and is modified with walk-out basement, wrap-around deck and a host of amenities to entertain family and friends."
+            }
+          ],
+          "markDefs": [],
+          "style": "h5"
+        },
+        {
+          "_type": "dataTable",
+          "rows": [
+            {
+              "_type": "row",
+              "label": "Bathrooms",
+              "text": "2.5"
+            },
+            {
+              "_type": "row",
+              "label": "size",
+              "text": "1800 sqft"
+            },
+            {
+              "_type": "row",
+              "label": "Lot Size",
+              "text": "10 Acres"
+            },
+            {
+              "_type": "row",
+              "label": "Environment",
+              "text": "Mountain"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Grand Views"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "The L-form of the house is designed to capture the South- and West-facing views over the green hills of the Berkshires range."
+            }
+          ],
+          "markDefs": [],
+          "style": "largeText"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "mediaType": "video",
+        "video": {
+          "_id": "file-52dd3eee0169b94920ab265cc26ae3cf01d3ff56-mp4",
+          "_type": "sanity.fileAsset",
+          "asset": {
+            "url": "https://cdn.sanity.io/files/xi1ruvdt/production/52dd3eee0169b94920ab265cc26ae3cf01d3ff56.mp4",
+            "_ref": "file-52dd3eee0169b94920ab265cc26ae3cf01d3ff56-mp4",
+            "_type": "reference"
+          },
+          "assetId": "52dd3eee0169b94920ab265cc26ae3cf01d3ff56",
+          "extension": "mp4",
+          "mimeType": "video/mp4",
+          "originalFilename": "video-1749664990445-jcxyjr.mp4",
+          "path": "files/xi1ruvdt/production/52dd3eee0169b94920ab265cc26ae3cf01d3ff56.mp4",
+          "sha1hash": "52dd3eee0169b94920ab265cc26ae3cf01d3ff56",
+          "size": 2150210,
+          "uploadId": "JxQ7iPbRBSuIAsHwJHKHv3hBB6V7QMAp",
+          "url": "https://cdn.sanity.io/files/xi1ruvdt/production/52dd3eee0169b94920ab265cc26ae3cf01d3ff56.mp4"
+        }
+      },
+      "mediaSide": "left",
+      "multimedia": false
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Indoor / Outdoor"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "The home is positioned on a steep bluff, creating an opportunity for a full basement and a wrap around deck that is up among the tree tops."
+            }
+          ],
+          "markDefs": [],
+          "style": "largeText"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "mediaType": "video",
+        "video": {
+          "_id": "file-c56d73a3ebc47329fba3f159a5cc8050bc00d37d-mp4",
+          "_type": "sanity.fileAsset",
+          "asset": {
+            "url": "https://cdn.sanity.io/files/xi1ruvdt/production/c56d73a3ebc47329fba3f159a5cc8050bc00d37d.mp4",
+            "_ref": "file-c56d73a3ebc47329fba3f159a5cc8050bc00d37d-mp4",
+            "_type": "reference"
+          },
+          "assetId": "c56d73a3ebc47329fba3f159a5cc8050bc00d37d",
+          "extension": "mp4",
+          "mimeType": "video/mp4",
+          "originalFilename": "video-1749664990447-csnx5r.mp4",
+          "path": "files/xi1ruvdt/production/c56d73a3ebc47329fba3f159a5cc8050bc00d37d.mp4",
+          "sha1hash": "c56d73a3ebc47329fba3f159a5cc8050bc00d37d",
+          "size": 3974823,
+          "uploadId": "QsZeH4fbz2i8hgfvRxS34A2VazYSE4xs",
+          "url": "https://cdn.sanity.io/files/xi1ruvdt/production/c56d73a3ebc47329fba3f159a5cc8050bc00d37d.mp4"
+        }
+      },
+      "mediaSide": "right",
+      "multimedia": false
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Gabled Forms"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "On the entry side of the house, you enter at grade. Creating a sensation that the home is more modest in scale than it is, and the views are less spectacular than they are. Both of those first impressions are questions once you enter into the glass foyer."
+            }
+          ],
+          "markDefs": [],
+          "style": "largeText"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "mediaType": "video",
+        "video": {
+          "_id": "file-93711d1768fa58fd2e0f1b45f73801a61d3cf0b5-mp4",
+          "_type": "sanity.fileAsset",
+          "asset": {
+            "url": "https://cdn.sanity.io/files/xi1ruvdt/production/93711d1768fa58fd2e0f1b45f73801a61d3cf0b5.mp4",
+            "_ref": "file-93711d1768fa58fd2e0f1b45f73801a61d3cf0b5-mp4",
+            "_type": "reference"
+          },
+          "assetId": "93711d1768fa58fd2e0f1b45f73801a61d3cf0b5",
+          "extension": "mp4",
+          "mimeType": "video/mp4",
+          "originalFilename": "video-1749664990448-wznk2m.mp4",
+          "path": "files/xi1ruvdt/production/93711d1768fa58fd2e0f1b45f73801a61d3cf0b5.mp4",
+          "sha1hash": "93711d1768fa58fd2e0f1b45f73801a61d3cf0b5",
+          "size": 4605442,
+          "uploadId": "sHhzEZjq9CaFFarF5G0s20Ug8tSjic0x",
+          "url": "https://cdn.sanity.io/files/xi1ruvdt/production/93711d1768fa58fd2e0f1b45f73801a61d3cf0b5.mp4"
+        }
+      },
+      "mediaSide": "left",
+      "multimedia": false
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Working with the Landscape"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Rather than fighting against the steep slope of the parcel, we chose to make it a dramatic feature. The experience of entering at grade, passing through the house, and soaring above the hill on the deck side is a key feature of the property."
+            }
+          ],
+          "markDefs": [],
+          "style": "largeText"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "mediaType": "video",
+        "video": {
+          "_id": "file-cfef4911b808f0203e07b3b1b77cac7437acebd3-mp4",
+          "_type": "sanity.fileAsset",
+          "asset": {
+            "url": "https://cdn.sanity.io/files/xi1ruvdt/production/cfef4911b808f0203e07b3b1b77cac7437acebd3.mp4",
+            "_ref": "file-cfef4911b808f0203e07b3b1b77cac7437acebd3-mp4",
+            "_type": "reference"
+          },
+          "assetId": "cfef4911b808f0203e07b3b1b77cac7437acebd3",
+          "extension": "mp4",
+          "mimeType": "video/mp4",
+          "originalFilename": "video-1749664990449-hfxdth.mp4",
+          "path": "files/xi1ruvdt/production/cfef4911b808f0203e07b3b1b77cac7437acebd3.mp4",
+          "sha1hash": "cfef4911b808f0203e07b3b1b77cac7437acebd3",
+          "size": 1355314,
+          "uploadId": "7bCaUCbjqwdCgpD8z7beNnChrG8csmxy",
+          "url": "https://cdn.sanity.io/files/xi1ruvdt/production/cfef4911b808f0203e07b3b1b77cac7437acebd3.mp4"
+        }
+      },
+      "mediaSide": "right",
+      "multimedia": false
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "caption": "Site Plan",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/a3c2527312c2234f770370e2c1186219ecafe607-1152x768.png",
+            "_ref": "image-a3c2527312c2234f770370e2c1186219ecafe607-1152x768-png"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "caption": "Ground Floor Plan",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/040625aea12287f2967f137b4d71d9645a91d555-1152x768.png",
+            "_ref": "image-040625aea12287f2967f137b4d71d9645a91d555-1152x768-png"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "caption": "Front Elevation Drawing",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/9aeb4e8b421cd5234f6072ef8670363175873c62-1152x768.png",
+            "_ref": "image-9aeb4e8b421cd5234f6072ef8670363175873c62-1152x768-png"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "caption": "Axonometric View",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/44c3e5eeeb38e429d6b0775fb31214815f7fbcab-1152x768.png",
+            "_ref": "image-44c3e5eeeb38e429d6b0775fb31214815f7fbcab-1152x768-png"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "caption": "Exploded Axonometric View",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/c9bda6074f70ae0297570b3e836511a985d9b045-1152x1065.png",
+            "_ref": "image-c9bda6074f70ae0297570b3e836511a985d9b045-1152x1065-png"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/afc46036a10f5fa91224a402fccc171677dfcb1b-1152x768.jpg",
+            "_ref": "image-afc46036a10f5fa91224a402fccc171677dfcb1b-1152x768-jpg"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "cardsAcross",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Related Projects"
+            }
+          ],
+          "markDefs": [],
+          "style": "h3"
+        }
+      ],
+      "cards": [
+        {
+          "resolved": {
+            "_type": "portfolio",
+            "title": "Lady Ella's Ridge",
+            "slug": "/portfolio/lady-ellas-ridge"
+          },
+          "_ref": "Td302IfrfX8l8NAesLuTPD",
+          "_type": "projectCard"
+        },
+        {
+          "resolved": {
+            "_type": "portfolio",
+            "title": "The L House",
+            "slug": "/portfolio/the-l-house"
+          },
+          "_ref": "QU3RHdxo2HOumu8Yeh9dVK",
+          "_type": "projectCard"
+        }
+      ],
+      "cta": {
+        "_type": "button",
+        "entry": {
+          "resolved": {
+            "_type": "portfolioIndex",
+            "title": null,
+            "slug": "/portfolio"
+          },
+          "_ref": "portfolioIndex",
+          "_type": "reference",
+          "_weak": true
+        },
+        "scrollLink": false,
+        "target": false,
+        "text": "All Projects",
+        "textLink": false
+      },
+      "number": "two"
+    }
+  ]
+}

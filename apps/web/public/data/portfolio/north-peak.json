@@ -1,0 +1,452 @@
+{
+  "id": "Td302IfrfX8l8NAesLuK0p",
+  "title": "North Peak",
+  "slug": "north-peak",
+  "readableLocation": "Julian, CA",
+  "image": "https://cdn.sanity.io/images/xi1ruvdt/production/51419a5688876ba0ca2f0ff4f1c0ac16345a4607-1440x810.png",
+  "mobileImage": "https://cdn.sanity.io/images/xi1ruvdt/production/08a5028899133ded43e1cdd73cc5a37a654ad913-1080x1920.png",
+  "categories": [
+    {
+      "id": "003594a7-2d2b-49cb-a4ce-9ad0a37b405b",
+      "title": "Small L"
+    },
+    {
+      "id": "4de89742-b9ca-4bba-ace3-a8583edb8125",
+      "title": "3 Bed"
+    },
+    {
+      "id": "aaf5ba09-27aa-4205-8df9-4228441d176b",
+      "title": "2 Bath"
+    },
+    {
+      "id": "abd6fe98-e64e-4d4c-a89c-8da4db454842",
+      "title": "Dogtrot"
+    },
+    {
+      "id": "d268b8f2-e5f4-4c6f-83ec-8af1b22f0f04",
+      "title": "1,000-1,500 Sqft"
+    },
+    {
+      "id": "da65750e-5902-4353-af41-1b4660511a76",
+      "title": "Investment Property"
+    }
+  ],
+  "location": {
+    "lat": 33.082598,
+    "lng": -116.578226
+  },
+  "seo": {
+    "description": "A crafted rental property that's all about big views and big functionality in a compact package.",
+    "image": {
+      "_type": "image",
+      "asset": {
+        "url": "https://cdn.sanity.io/images/xi1ruvdt/production/51419a5688876ba0ca2f0ff4f1c0ac16345a4607-1440x810.png",
+        "_ref": "image-51419a5688876ba0ca2f0ff4f1c0ac16345a4607-1440x810-png"
+      }
+    },
+    "title": "North Peak"
+  },
+  "pageModules": [
+    {
+      "_type": "textBlock",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Overview"
+            }
+          ],
+          "markDefs": [],
+          "style": "label"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "In the mountains west of San Diego, there's the high desert town of Julian, CA. Our clients purchased a parcel with west facing views and enough altitude to see all the way back to the Pacific Ocean. With a design based on our Dogtrot Standard, we crafted a rental property for our clients that's all about big views and big functionality in a compact package."
+            }
+          ],
+          "markDefs": [],
+          "style": "h5"
+        },
+        {
+          "_type": "dataTable",
+          "rows": [
+            {
+              "_type": "row",
+              "label": "Size",
+              "text": "1044 sqft"
+            },
+            {
+              "_type": "row",
+              "label": "Lot Size",
+              "text": "2 Acres"
+            },
+            {
+              "_type": "row",
+              "label": "Environment",
+              "text": "Desert"
+            },
+            {
+              "_type": "row",
+              "label": "Status",
+              "text": "Completed"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "caption": "The interior design brings together a clean palette and vintage pieces. The black interior frames around the windows emphasize the mountain and distant ocean views.",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/e0c6fde1c25ce8adf6726e986013bf54300360c9-1440x810.png",
+            "_ref": "image-e0c6fde1c25ce8adf6726e986013bf54300360c9-1440x810-png",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "parallax": true
+    },
+    {
+      "_type": "accordion",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Features"
+            }
+          ],
+          "markDefs": [],
+          "style": "h3"
+        }
+      ],
+      "mainMedia": {
+        "_type": "media",
+        "mediaType": "image"
+      },
+      "multiMedia": true,
+      "rows": [
+        {
+          "_type": "row",
+          "blockText": [
+            {
+              "_type": "block",
+              "children": [
+                {
+                  "_type": "span",
+                  "marks": [],
+                  "text": "Above the quaint town of Julian, CA, this home is perched onto a small, high-altitude lot with 50 mile views west towards San Diego and the Pacific Ocean."
+                }
+              ],
+              "markDefs": [],
+              "style": "normal"
+            }
+          ],
+          "headline": "Mountain Top Perch",
+          "rowMedia": {
+            "_type": "media",
+            "mediaType": "video",
+            "video": {
+              "_type": "file",
+              "asset": {
+                "url": "https://cdn.sanity.io/files/xi1ruvdt/production/46b7dcda62ee00da62cd1e0a829e8fed148a3cef.mp4",
+                "_ref": "file-46b7dcda62ee00da62cd1e0a829e8fed148a3cef-mp4",
+                "_type": "reference"
+              }
+            }
+          }
+        },
+        {
+          "_type": "row",
+          "blockText": [
+            {
+              "_type": "block",
+              "children": [
+                {
+                  "_type": "span",
+                  "marks": [],
+                  "text": "The entry side of the house has only one opening: the front door. There are no other windows, purposefully obscuring the remarkable view that will be revealed upon entry."
+                }
+              ],
+              "markDefs": [],
+              "style": "normal"
+            }
+          ],
+          "headline": "A Stark Form",
+          "rowMedia": {
+            "_type": "media",
+            "mediaType": "video",
+            "video": {
+              "_type": "file",
+              "asset": {
+                "url": "https://cdn.sanity.io/files/xi1ruvdt/production/0781687e0b44becbe543ce61e375c827cdb178fb.mp4",
+                "_ref": "file-0781687e0b44becbe543ce61e375c827cdb178fb-mp4",
+                "_type": "reference"
+              }
+            }
+          }
+        },
+        {
+          "_type": "row",
+          "blockText": [
+            {
+              "_type": "block",
+              "children": [
+                {
+                  "_type": "span",
+                  "marks": [],
+                  "text": "On the view side of the house, much of the facade disappears and all of the opaque siding gives ways to huge glass expanses."
+                }
+              ],
+              "markDefs": [],
+              "style": "normal"
+            }
+          ],
+          "headline": "Wide Open",
+          "rowMedia": {
+            "_type": "media",
+            "mediaType": "video",
+            "video": {
+              "_type": "file",
+              "asset": {
+                "url": "https://cdn.sanity.io/files/xi1ruvdt/production/d7731c2905fffb9ef1b22ec86a16e8276ccd5e6e.mp4",
+                "_ref": "file-d7731c2905fffb9ef1b22ec86a16e8276ccd5e6e-mp4",
+                "_type": "reference"
+              }
+            }
+          }
+        },
+        {
+          "_type": "row",
+          "blockText": [
+            {
+              "_type": "block",
+              "children": [
+                {
+                  "_type": "span",
+                  "marks": [],
+                  "text": "The innovative house form is defined by two gable-roofed structures connected by a glass entryway. One side is dedicated to public functions: living, kitchen, and dining spaces. On the other side, the private bedroom and bathroom functions."
+                }
+              ],
+              "markDefs": [],
+              "style": "normal"
+            }
+          ],
+          "headline": "Public and Private Spaces",
+          "rowMedia": {
+            "_type": "media",
+            "mediaType": "video",
+            "video": {
+              "_type": "file",
+              "asset": {
+                "url": "https://cdn.sanity.io/files/xi1ruvdt/production/9d84a067a527ea4dffd65d56e9e53ee44012fa7d.mp4",
+                "_ref": "file-9d84a067a527ea4dffd65d56e9e53ee44012fa7d-mp4",
+                "_type": "reference"
+              }
+            }
+          }
+        },
+        {
+          "_type": "row",
+          "blockText": [
+            {
+              "_type": "block",
+              "children": [
+                {
+                  "_type": "span",
+                  "marks": [],
+                  "text": "Each window and corridor is aligned and purposeful, creating sight lines from one side of the house through to the other."
+                }
+              ],
+              "markDefs": [],
+              "style": "normal"
+            }
+          ],
+          "headline": "Sight Lines",
+          "rowMedia": {
+            "_type": "media",
+            "mediaType": "video",
+            "video": {
+              "_type": "file",
+              "asset": {
+                "url": "https://cdn.sanity.io/files/xi1ruvdt/production/17eaf37b0871299645b9916d76036425eaaaff56.mp4",
+                "_ref": "file-17eaf37b0871299645b9916d76036425eaaaff56-mp4",
+                "_type": "reference"
+              }
+            }
+          }
+        },
+        {
+          "_type": "row",
+          "blockText": [
+            {
+              "_type": "block",
+              "children": [
+                {
+                  "_type": "span",
+                  "marks": [],
+                  "text": "What this house lacks in square footage, it makes up for in intentionality. Each window is trained on a specific view. Each room is designed for its purpose, without any dead space."
+                }
+              ],
+              "markDefs": [],
+              "style": "normal"
+            }
+          ],
+          "headline": "Considered Moments",
+          "rowMedia": {
+            "_type": "media",
+            "mediaType": "video",
+            "video": {
+              "_type": "file",
+              "asset": {
+                "url": "https://cdn.sanity.io/files/xi1ruvdt/production/db0ffa4140857c1e07bde32207d2d78afb7891d2.mp4",
+                "_ref": "file-db0ffa4140857c1e07bde32207d2d78afb7891d2-mp4",
+                "_type": "reference"
+              }
+            }
+          }
+        },
+        {
+          "_type": "row",
+          "blockText": [
+            {
+              "_type": "block",
+              "children": [
+                {
+                  "_type": "span",
+                  "marks": [],
+                  "text": "Skylights throughout provide views of the nigh sky in this area that is world-famous for stargazing."
+                }
+              ],
+              "markDefs": [],
+              "style": "normal"
+            }
+          ],
+          "headline": "Starry Skylights",
+          "rowMedia": {
+            "_type": "media",
+            "mediaType": "video",
+            "video": {
+              "_type": "file",
+              "asset": {
+                "url": "https://cdn.sanity.io/files/xi1ruvdt/production/58d2dbde12575e426b51b229d16a8ba50d723e6c.mp4",
+                "_ref": "file-58d2dbde12575e426b51b229d16a8ba50d723e6c-mp4",
+                "_type": "reference"
+              }
+            }
+          }
+        }
+      ],
+      "wMedia": true
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/a6c72bcdd22b0ba6d7d4901f292681bc53e08720-1152x768.png",
+            "_ref": "image-a6c72bcdd22b0ba6d7d4901f292681bc53e08720-1152x768-png",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "parallax": true
+    },
+    {
+      "_type": "imageSlider",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Floor Plans & Elevations"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        }
+      ],
+      "items": [
+        {
+          "_type": "item",
+          "caption": "Site Plan",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/526269a98f87801471c069c3d42a7ab1a8a453ad-1152x768.png",
+              "_ref": "image-526269a98f87801471c069c3d42a7ab1a8a453ad-1152x768-png",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Ground Floor Plan",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/128386e0785e5dfba4cfc8220e066e722e94b022-1152x970.png",
+              "_ref": "image-128386e0785e5dfba4cfc8220e066e722e94b022-1152x970-png",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Front Elevation",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/feaafb2688e12b9aedb10f0038894d9505239e1d-1152x768.png",
+              "_ref": "image-feaafb2688e12b9aedb10f0038894d9505239e1d-1152x768-png",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Axon",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/f5f208fd58b441ee0feb70d1acbeb10ae31292df-1152x768.png",
+              "_ref": "image-f5f208fd58b441ee0feb70d1acbeb10ae31292df-1152x768-png",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Exploded Axon",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/4d3d846275b491b9c131c2b4a32c33582b96dc52-1152x873.png",
+              "_ref": "image-4d3d846275b491b9c131c2b4a32c33582b96dc52-1152x873-png",
+              "_type": "reference"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,915 @@
+{
+  "id": "55f55fab-2210-4b84-9701-03fc1a50ed97",
+  "title": "Bate Road",
+  "slug": "bate-road",
+  "readableLocation": "Columbia County, NY",
+  "image": "https://cdn.sanity.io/images/xi1ruvdt/production/8ccefe3383ffac83be1b872dc24d243dc0ccf467-3000x1875.jpg",
+  "mobileImage": "https://cdn.sanity.io/images/xi1ruvdt/production/0371f246fb787d0233324315995b87161e8ce391-1080x1920.png",
+  "categories": [
+    {
+      "id": "f91ae3c3-a007-42f9-8841-ba28af9d85f5",
+      "title": "Big L"
+    },
+    {
+      "id": "3381386d-05ed-4ea0-98a6-c25c49da4af2",
+      "title": "4 Bed"
+    },
+    {
+      "id": "4116dfb0-6ada-44fb-904c-10761dba7c43",
+      "title": "3 Bath"
+    },
+    {
+      "id": "2b2a4cb2-d286-4064-a278-b8b4db9c919f",
+      "title": "1,500-2,000 Sqft"
+    },
+    {
+      "id": "91e6a2be-56da-4d78-b1a3-8dfc42db4ec3",
+      "title": "Second Home"
+    }
+  ],
+  "location": {
+    "lat": 42.196787,
+    "lng": -73.665145
+  },
+  "seo": {
+    "_type": "seo",
+    "noindex": false,
+    "title": "Bate Road"
+  },
+  "pageModules": [
+    {
+      "_type": "textBlock",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Overview"
+            }
+          ],
+          "markDefs": [],
+          "style": "label"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Bate Road is a serene retreat for a Manhattan-based family — a sun-filled escape immersed in the beauty of the Hudson Valley, where natural simplicity and wabi-sabi sensibilities shape a home of quiet elegance and effortless comfort."
+            }
+          ],
+          "markDefs": [],
+          "style": "h5"
+        },
+        {
+          "_type": "dataTable",
+          "rows": [
+            {
+              "_type": "row",
+              "label": "Bedrooms",
+              "text": "4"
+            },
+            {
+              "_type": "row",
+              "label": "Bathrooms",
+              "text": "3"
+            },
+            {
+              "_type": "row",
+              "label": "Size",
+              "text": "1800 Sqft"
+            },
+            {
+              "_type": "row",
+              "label": "Usage",
+              "text": "Second Home"
+            },
+            {
+              "_type": "row",
+              "label": "Lot Size",
+              "text": "7 Acres"
+            },
+            {
+              "_type": "row",
+              "label": "Land Type",
+              "text": "Forest Clearing"
+            }
+          ]
+        }
+      ],
+      "isHeadline": false
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "caption": "Site Plan",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/e26866dd6a3fc3aded2f64e91f015d1cc646cebd-9593x6395.jpg",
+            "_ref": "image-e26866dd6a3fc3aded2f64e91f015d1cc646cebd-9593x6395-jpg",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "parallax": false
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "A Hudson Valley Haven"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "The landscape leads the way, and the architecture follows, favoring natural textures, honest materials, and a sense of ease that only the Hudson Valley can offer. It is a retreat shaped by time, weather, and the simple pleasure of living well."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "mediaType": "video",
+        "video": {
+          "_type": "file",
+          "asset": {
+            "url": "https://cdn.sanity.io/files/xi1ruvdt/production/be79a7940f1b12b7438cabc44102523f150bee69.mp4",
+            "_ref": "file-be79a7940f1b12b7438cabc44102523f150bee69-mp4",
+            "_type": "reference"
+          }
+        }
+      },
+      "mediaSide": "left",
+      "multimedia": false
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Thoughtful Flow, Inside and Out"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "A modified Big L Standard creates a harmonious balance between private, intimate spaces and open, communal zones. The plan extends naturally to a lush outdoor living area and poolside retreat, echoing the relaxed sophistication of a landscape hotel."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "mediaType": "video",
+        "video": {
+          "_type": "file",
+          "asset": {
+            "url": "https://cdn.sanity.io/files/xi1ruvdt/production/1844cc205e90411291585db9007fb74d77cb44fd.mp4",
+            "_ref": "file-1844cc205e90411291585db9007fb74d77cb44fd-mp4",
+            "_type": "reference"
+          }
+        }
+      },
+      "mediaSide": "right",
+      "multimedia": false
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Where Architecture Meets Landscape"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Large openings, controlled sightlines, and a soft material palette allow the home to dissolve gently into its surroundings. Every space feels connected to the outdoors, offering a sense of calm rooted in the rhythms of nature."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "mediaType": "video",
+        "video": {
+          "_type": "file",
+          "asset": {
+            "url": "https://cdn.sanity.io/files/xi1ruvdt/production/c5baea322ca6757791c644f8395397eb13fa76d9.mp4",
+            "_ref": "file-c5baea322ca6757791c644f8395397eb13fa76d9-mp4",
+            "_type": "reference"
+          }
+        }
+      },
+      "mediaSide": "left",
+      "multimedia": false
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Understated Luxury, Warmly Defined"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Working closely with our clients, we crafted an interior palette that is equal parts refined and inviting. Natural textures, soft neutrals, and subtle contrasts create an elevated yet deeply livable environment."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "mediaType": "video",
+        "video": {
+          "_type": "file",
+          "asset": {
+            "url": "https://cdn.sanity.io/files/xi1ruvdt/production/cf5ee4d597487edcb96d52dd48c4a49d246e588d.mp4",
+            "_ref": "file-cf5ee4d597487edcb96d52dd48c4a49d246e588d-mp4",
+            "_type": "reference"
+          }
+        }
+      },
+      "mediaSide": "right",
+      "multimedia": false
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Designed for Rest and Togetherness"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Whether gathering in sun-filled communal rooms or retreating to peaceful private zones, the layout supports both connection and restorative solitude. Bate Road offers a rhythm of living that feels intuitive, gentle, and deeply restorative."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "mediaType": "video",
+        "video": {
+          "_type": "file",
+          "asset": {
+            "url": "https://cdn.sanity.io/files/xi1ruvdt/production/0db4c1a58c3496ecb6aa4f0f69ab76fe3b8f90da.mp4",
+            "_ref": "file-0db4c1a58c3496ecb6aa4f0f69ab76fe3b8f90da-mp4",
+            "_type": "reference"
+          }
+        }
+      },
+      "mediaSide": "left",
+      "multimedia": false
+    },
+    {
+      "_type": "accordion",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "text": "Key Features"
+            }
+          ],
+          "style": "h3"
+        }
+      ],
+      "mainMedia": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/255c383db72bd2f8b9dea757cac0d67056848a29-1670x1096.jpg",
+            "_ref": "image-255c383db72bd2f8b9dea757cac0d67056848a29-1670x1096-jpg",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "multiMedia": false,
+      "rows": [
+        {
+          "_type": "row",
+          "blockText": [
+            {
+              "_type": "block",
+              "children": [
+                {
+                  "_type": "span",
+                  "marks": [],
+                  "text": "The modified Big L Standard plan balances private, quiet zones with open, communal spaces, creating a seamless indoor-outdoor connection. The design extends naturally to a lush outdoor living area and pool retreat, evoking the relaxed sophistication of a landscape hotel."
+                }
+              ],
+              "markDefs": [],
+              "style": "normal"
+            },
+            {
+              "_type": "block",
+              "children": [
+                {
+                  "_type": "span",
+                  "marks": [],
+                  "text": ""
+                }
+              ],
+              "markDefs": [],
+              "style": "label"
+            }
+          ],
+          "headline": "Seamless Living Flow",
+          "rowMedia": {
+            "_type": "media",
+            "mediaType": "image"
+          }
+        },
+        {
+          "_type": "row",
+          "blockText": [
+            {
+              "_type": "block",
+              "children": [
+                {
+                  "_type": "span",
+                  "marks": [],
+                  "text": "A sophisticated yet welcoming interior features natural textures, soft neutrals, and subtle contrasts, achieving understated luxury. The result is a warm, livable space that feels both elegant and deeply personal."
+                }
+              ],
+              "markDefs": [],
+              "style": "normal"
+            }
+          ],
+          "headline": "Refined Interior Palette",
+          "rowMedia": {
+            "_type": "media",
+            "mediaType": "image"
+          }
+        },
+        {
+          "_type": "row",
+          "blockText": [
+            {
+              "_type": "block",
+              "children": [
+                {
+                  "_type": "span",
+                  "marks": [],
+                  "text": "Every element of Bate Road’s design embraces the natural rhythm and material honesty of the Hudson Valley — a home that feels rooted, balanced, and timeless in its setting."
+                }
+              ],
+              "markDefs": [],
+              "style": "normal"
+            }
+          ],
+          "headline": "Harmony with Nature",
+          "rowMedia": {
+            "_type": "media",
+            "mediaType": "image"
+          }
+        }
+      ],
+      "wMedia": true
+    },
+    {
+      "_type": "imageSlider",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "text": "Floor Plans & Drawings"
+            }
+          ],
+          "style": "h4"
+        }
+      ],
+      "items": [
+        {
+          "_type": "item",
+          "caption": "Ground Floor Plan",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/392eaada4af0dbed70bcded5cf11aa0694dc6b1e-2304x1536.jpg",
+              "_ref": "image-392eaada4af0dbed70bcded5cf11aa0694dc6b1e-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Loft Floor Plan",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/4483d7b16db647615a7690ecc8c3c57aea77877e-2304x1536.jpg",
+              "_ref": "image-4483d7b16db647615a7690ecc8c3c57aea77877e-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/623fb0fd2a93485e0508aa643105bec47b24a053-2304x1536.jpg",
+              "_ref": "image-623fb0fd2a93485e0508aa643105bec47b24a053-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/8f46ace0d19a080eee8af8b01c9c1c5f9f2f1ecf-2304x1536.jpg",
+              "_ref": "image-8f46ace0d19a080eee8af8b01c9c1c5f9f2f1ecf-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/3af44d280cc641422b782ae8536df1ff34c52f81-2304x1536.jpg",
+              "_ref": "image-3af44d280cc641422b782ae8536df1ff34c52f81-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/d4f50e885817a459e74c0e8e66e8fdf37a71b2e5-2304x1536.jpg",
+              "_ref": "image-d4f50e885817a459e74c0e8e66e8fdf37a71b2e5-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Exploded Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/6f1ac9cbf9a527182feaaf1f27478145c3153a99-2304x1536.jpg",
+              "_ref": "image-6f1ac9cbf9a527182feaaf1f27478145c3153a99-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Exploded Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/924ccd8c9d3c60085ca246824290faeb196f81c2-2304x1536.jpg",
+              "_ref": "image-924ccd8c9d3c60085ca246824290faeb196f81c2-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Exploded Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/4db8aa39629752bd4b3bc15b470380db4a72c869-2304x1536.jpg",
+              "_ref": "image-4db8aa39629752bd4b3bc15b470380db4a72c869-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "caption": "Exploded Axonometric View",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/c9f7824440790638b5d694dfdea46b64ea5e4f18-2304x1536.jpg",
+              "_ref": "image-c9f7824440790638b5d694dfdea46b64ea5e4f18-2304x1536-jpg",
+              "_type": "reference"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Interiors"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "The home’s interiors draw from wabi-sabi principles — celebrating organic materials, quiet imperfections, and a grounded sense of ease. This thoughtful restraint brings a warmth and authenticity that complements the home’s modern form."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/a2eda16fc3fcd600f13211bbd0c67d3408a9a6c9-900x900.jpg",
+            "_ref": "image-a2eda16fc3fcd600f13211bbd0c67d3408a9a6c9-900x900-jpg",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "mediaSide": "right",
+      "multimedia": false
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/19636683af0bf8fdf4af2584f1ceeb0336bed0ef-3000x1875.jpg",
+            "_ref": "image-19636683af0bf8fdf4af2584f1ceeb0336bed0ef-3000x1875-jpg",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "parallax": false
+    },
+    {
+      "_type": "textBlock",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "text": "Site Photos"
+            }
+          ],
+          "style": "h3"
+        }
+      ],
+      "isHeadline": true
+    },
+    {
+      "_type": "imageGrid",
+      "items": [
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/7619dd64935cfebbb832cdb60f8c040df5327163-855x480.png",
+              "_ref": "image-7619dd64935cfebbb832cdb60f8c040df5327163-855x480-png",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/55da82c407147b21b5e99f60c03a40b559288027-857x480.png",
+              "_ref": "image-55da82c407147b21b5e99f60c03a40b559288027-857x480-png",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/b84a4bcc49003d79f4b175be89df784f2d56b925-959x723.png",
+              "_ref": "image-b84a4bcc49003d79f4b175be89df784f2d56b925-959x723-png",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/6e95d8e8b1b91e10f54408ccb90ff2ba34a049dd-966x723.png",
+              "_ref": "image-6e95d8e8b1b91e10f54408ccb90ff2ba34a049dd-966x723-png",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/c6997618fe48790017b8b0d022eb9dd1d8d14fa2-5712x4284.jpg",
+              "_ref": "image-c6997618fe48790017b8b0d022eb9dd1d8d14fa2-5712x4284-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/27598d62b7e031116d344b86d111cfdaf73f49b0-5712x4284.jpg",
+              "_ref": "image-27598d62b7e031116d344b86d111cfdaf73f49b0-5712x4284-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/694ffdafa19093e2b7ca4bac33213147343e1e2e-4000x2250.jpg",
+              "_ref": "image-694ffdafa19093e2b7ca4bac33213147343e1e2e-4000x2250-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/3e02f9ecec7d65bd45cc18cc5b809e25135bb70c-5712x4284.jpg",
+              "_ref": "image-3e02f9ecec7d65bd45cc18cc5b809e25135bb70c-5712x4284-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/0865cbea30922ab88883e1a3fa08e6e759163765-480x640.jpg",
+              "_ref": "image-0865cbea30922ab88883e1a3fa08e6e759163765-480x640-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/56708bdc8a97e3bd0afe99fd3f1931b79675fffe-640x480.jpg",
+              "_ref": "image-56708bdc8a97e3bd0afe99fd3f1931b79675fffe-640x480-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/2f0f2cc2e9ed0881fcc5cdda69695251246220dd-1080x720.png",
+              "_ref": "image-2f0f2cc2e9ed0881fcc5cdda69695251246220dd-1080x720-png",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/9e185368c226ccb383de3620f1f99a857e957128-1080x720.png",
+              "_ref": "image-9e185368c226ccb383de3620f1f99a857e957128-1080x720-png",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/7571983a32eb7831397ddc3ecd475955f2fa197f-1670x1096.jpg",
+              "_ref": "image-7571983a32eb7831397ddc3ecd475955f2fa197f-1670x1096-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/bdafa71a0e91efabfc3cd8e86a34db9e481f30e6-1670x1096.jpg",
+              "_ref": "image-bdafa71a0e91efabfc3cd8e86a34db9e481f30e6-1670x1096-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/6ecb25277f9d14c9993964bfbca10189c09c4663-3328x1712.jpg",
+              "_ref": "image-6ecb25277f9d14c9993964bfbca10189c09c4663-3328x1712-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/1dd986fa6f80072a6546031dde34704d012927de-3310x1706.jpg",
+              "_ref": "image-1dd986fa6f80072a6546031dde34704d012927de-3310x1706-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/db1539146220ce01757ddfae7ef25611b1388172-3672x2066.jpg",
+              "_ref": "image-db1539146220ce01757ddfae7ef25611b1388172-3672x2066-jpg",
+              "_type": "reference"
+            }
+          }
+        },
+        {
+          "_type": "item",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/289e1c997764f89ba61a73ec0e0e01c964623c7d-4032x3024.jpg",
+              "_ref": "image-289e1c997764f89ba61a73ec0e0e01c964623c7d-4032x3024-jpg",
+              "_type": "reference"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "_type": "cardsAcross",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "text": "Related Projects"
+            }
+          ],
+          "style": "h3"
+        }
+      ],
+      "cards": [
+        {
+          "resolved": {
+            "_type": "portfolio",
+            "title": "Swamp Pond Road",
+            "slug": "/portfolio/swamp-pond-road"
+          },
+          "_ref": "XuTXUZhMCnonpANBvCu3rB",
+          "_type": "projectCard"
+        },
+        {
+          "resolved": {
+            "_type": "portfolio",
+            "title": "Paradise Lake",
+            "slug": "/portfolio/paradise-lake"
+          },
+          "_ref": "QU3RHdxo2HOumu8Yeh99og",
+          "_type": "projectCard"
+        }
+      ],
+      "cta": {
+        "_type": "button",
+        "entry": {
+          "resolved": {
+            "_type": "portfolioIndex",
+            "title": null,
+            "slug": "/portfolio"
+          },
+          "_ref": "portfolioIndex",
+          "_type": "reference",
+          "_weak": true
+        },
+        "scrollLink": false,
+        "target": false,
+        "text": "All Projects",
+        "textLink": false
+      },
+      "number": "two"
+    }
+  ]
+}

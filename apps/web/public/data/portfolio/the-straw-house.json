@@ -1,0 +1,305 @@
+{
+  "id": "XuTXUZhMCnonpANBvCtVpP",
+  "title": "The Straw House",
+  "slug": "the-straw-house",
+  "readableLocation": "",
+  "image": "https://cdn.sanity.io/images/xi1ruvdt/production/5a54cf117774acbd5640dac8432bbbcd629ddd8c-2500x1406.jpg",
+  "mobileImage": "https://cdn.sanity.io/images/xi1ruvdt/production/4a67e5bf51207e641205bdde43b77d3549034a5a-1080x1920.png",
+  "categories": [
+    {
+      "id": "902012a3-1db6-4a55-b153-366229e92025",
+      "title": "Medium Bar"
+    },
+    {
+      "id": "4de89742-b9ca-4bba-ace3-a8583edb8125",
+      "title": "3 Bed"
+    },
+    {
+      "id": "9ad9de0f-6963-4fb8-929e-5a4aabec97d0",
+      "title": "1 Bath"
+    },
+    {
+      "id": "2b2a4cb2-d286-4064-a278-b8b4db9c919f",
+      "title": "1,500-2,000 Sqft"
+    },
+    {
+      "id": "91e6a2be-56da-4d78-b1a3-8dfc42db4ec3",
+      "title": "Second Home"
+    }
+  ],
+  "location": null,
+  "seo": {
+    "image": {
+      "_type": "image",
+      "asset": {
+        "url": "https://cdn.sanity.io/images/xi1ruvdt/production/5a54cf117774acbd5640dac8432bbbcd629ddd8c-2500x1406.jpg",
+        "_ref": "image-5a54cf117774acbd5640dac8432bbbcd629ddd8c-2500x1406-jpg"
+      }
+    },
+    "title": "The Straw House"
+  },
+  "pageModules": [
+    {
+      "_type": "textBlock",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Located near Minnewaska State Park, this second home for an NYC-based family is all about efficiency and modern building science. Leaning on Passive Principles, this home design utilizes innovative straw insulation systems, panelization and triple-glazed windows and other elements to achieve a super high performance building envelope."
+            }
+          ],
+          "markDefs": [],
+          "style": "h5"
+        },
+        {
+          "_type": "dataTable",
+          "rows": [
+            {
+              "_type": "row",
+              "label": "Bathrooms",
+              "text": "2"
+            },
+            {
+              "_type": "row",
+              "label": "size",
+              "text": "1400 sqft"
+            },
+            {
+              "_type": "row",
+              "label": "Usage",
+              "text": "Second Home"
+            },
+            {
+              "_type": "row",
+              "label": "Lot Size",
+              "text": "5 Acres"
+            },
+            {
+              "_type": "row",
+              "label": "Environment",
+              "text": "Forest"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "caption": "Site Plan",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/dbd23be8b80ea44877b40e1363aacf17f2758675-2250x1499.jpg",
+            "_ref": "image-dbd23be8b80ea44877b40e1363aacf17f2758675-2250x1499-jpg"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "caption": "Ground Floor Plan",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/cd249a7e3ed18f7938ac02f72565495242a3fcf5-3450x2306.jpg",
+            "_ref": "image-cd249a7e3ed18f7938ac02f72565495242a3fcf5-3450x2306-jpg"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "caption": "Loft Floor Plan",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/66b5c0fcc86ece5cb642765f67ba39ed8cb72bf6-3449x2305.jpg",
+            "_ref": "image-66b5c0fcc86ece5cb642765f67ba39ed8cb72bf6-3449x2305-jpg"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "caption": "Axonometric View",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/d0f6e66a488417800491e11d159126466304f014-3449x2305.jpg",
+            "_ref": "image-d0f6e66a488417800491e11d159126466304f014-3449x2305-jpg"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "caption": "Axonometric View",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/311c122ee34a47abd27cabcc6bd877002154a5f3-3450x2306.jpg",
+            "_ref": "image-311c122ee34a47abd27cabcc6bd877002154a5f3-3450x2306-jpg"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "caption": "Exploded Axonometric View",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/db53415908942e695c547beab9d98f3984ad363d-3449x4318.jpg",
+            "_ref": "image-db53415908942e695c547beab9d98f3984ad363d-3449x4318-jpg"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Interiors"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Clean, minimal lines with deep material contrasts make this home a study in restraint, placing the focus on the play of light across the interior volume."
+            }
+          ],
+          "markDefs": [],
+          "style": "largeText"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/945452ffaa2deef7d09ad595cc4678da22a7c48a-758x426.png",
+            "_ref": "image-945452ffaa2deef7d09ad595cc4678da22a7c48a-758x426-png"
+          }
+        },
+        "mediaType": "image"
+      },
+      "mediaSide": "right",
+      "multimedia": false
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/20540cef47d1c15bf9db4edad7a6b41ea9462469-2000x1125.jpg",
+            "_ref": "image-20540cef47d1c15bf9db4edad7a6b41ea9462469-2000x1125-jpg"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/9c798630a9396024a7ec3f1e6959cde9baa7f405-2500x1406.jpg",
+            "_ref": "image-9c798630a9396024a7ec3f1e6959cde9baa7f405-2500x1406-jpg"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "cardsAcross",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Related Projects"
+            }
+          ],
+          "markDefs": [],
+          "style": "h3"
+        }
+      ],
+      "cards": [
+        {
+          "resolved": {
+            "_type": "portfolio",
+            "title": "Fisherman's Retreat",
+            "slug": "/portfolio/fishermans-retreat"
+          },
+          "_ref": "XuTXUZhMCnonpANBvCtQTH",
+          "_type": "projectCard"
+        },
+        {
+          "resolved": {
+            "_type": "portfolio",
+            "title": "Rhinecliff Road",
+            "slug": "/portfolio/rhinecliff-road"
+          },
+          "_ref": "QU3RHdxo2HOumu8Yeh9DwK",
+          "_type": "projectCard"
+        }
+      ],
+      "cta": {
+        "_type": "button",
+        "entry": {
+          "resolved": {
+            "_type": "portfolioIndex",
+            "title": null,
+            "slug": "/portfolio"
+          },
+          "_ref": "portfolioIndex",
+          "_type": "reference",
+          "_weak": true
+        },
+        "scrollLink": false,
+        "target": false,
+        "text": "All Projects",
+        "textLink": false
+      },
+      "number": "two"
+    }
+  ]
+}

@@ -1,0 +1,318 @@
+{
+  "id": "XuTXUZhMCnonpANBvCtXPX",
+  "title": "Cochecton Cottage",
+  "slug": "cochecton-cottage",
+  "readableLocation": "Narrowsburg, NY",
+  "image": "https://cdn.sanity.io/images/xi1ruvdt/production/05794303ef34c3c826659fcfee30bee17b227776-1130x636.png",
+  "mobileImage": "https://cdn.sanity.io/images/xi1ruvdt/production/b8fc5e2a88c01a846ac822d57672b66cd0fae14f-1080x1920.png",
+  "categories": [
+    {
+      "id": "c2388cd4-93e6-4cc4-bd0e-202020ad162d",
+      "title": "Big Bar"
+    },
+    {
+      "id": "3381386d-05ed-4ea0-98a6-c25c49da4af2",
+      "title": "4 Bed"
+    },
+    {
+      "id": "aaf5ba09-27aa-4205-8df9-4228441d176b",
+      "title": "2 Bath"
+    },
+    {
+      "id": "2b2a4cb2-d286-4064-a278-b8b4db9c919f",
+      "title": "1,500-2,000 Sqft"
+    },
+    {
+      "id": "91e6a2be-56da-4d78-b1a3-8dfc42db4ec3",
+      "title": "Second Home"
+    }
+  ],
+  "location": {
+    "lat": 41.636678,
+    "lng": -75.02458
+  },
+  "seo": {
+    "image": {
+      "_type": "image",
+      "asset": {
+        "url": "https://cdn.sanity.io/images/xi1ruvdt/production/05794303ef34c3c826659fcfee30bee17b227776-1130x636.png",
+        "_ref": "image-05794303ef34c3c826659fcfee30bee17b227776-1130x636-png"
+      }
+    },
+    "title": "Cochecton Cottage"
+  },
+  "pageModules": [
+    {
+      "_type": "textBlock",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Overview"
+            }
+          ],
+          "markDefs": [],
+          "style": "label"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Nestled in a wooded dell at the end of a dead-end road, this cottage is a modified version of the TIE Big Bar Standard. Organized as wings with bedrooms on either side of the living / kitchen / dining space, this black cabin utilizes simple forms and efficient space planning to maximize usability.\n\n__Consultant: Da-Ko Architects__"
+            }
+          ],
+          "markDefs": [],
+          "style": "h5"
+        },
+        {
+          "_type": "dataTable",
+          "rows": [
+            {
+              "_type": "row",
+              "label": "Bathrooms",
+              "text": "2"
+            },
+            {
+              "_type": "row",
+              "label": "size",
+              "text": "1600 sqft"
+            },
+            {
+              "_type": "row",
+              "label": "Usage",
+              "text": "Second Home"
+            },
+            {
+              "_type": "row",
+              "label": "Lot Size",
+              "text": "6 Acres"
+            },
+            {
+              "_type": "row",
+              "label": "Environment",
+              "text": "Forest"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "caption": "Ground Floor Plan",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/f8ff094b9256e86f4faf6755429a716244974653-2304x1536.png",
+            "_ref": "image-f8ff094b9256e86f4faf6755429a716244974653-2304x1536-png",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "caption": "Elevation Drawing",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/7f81215dc04e2f14a30a15038aa2ab59e0687aae-2304x1536.png",
+            "_ref": "image-7f81215dc04e2f14a30a15038aa2ab59e0687aae-2304x1536-png",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/a3719498b9aeedb7cb9cd85d2e99e4fcafa7b072-1152x764.png",
+            "_ref": "image-a3719498b9aeedb7cb9cd85d2e99e4fcafa7b072-1152x764-png"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/241d4f8cf4f39e81b443bda5714d1b7e6c44d3d2-1152x764.png",
+            "_ref": "image-241d4f8cf4f39e81b443bda5714d1b7e6c44d3d2-1152x764-png"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "In-Progress"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "The Cochecton Cottage groundwork is underway, with a new driveway in place and ground clearing established. The design is permitted, a contractor is attached to the project, and the home is ready for construction."
+            }
+          ],
+          "markDefs": [],
+          "style": "largeText"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/a3b6857265a6d47d0893f826cfa01dc7112eb714-564x352.png",
+            "_ref": "image-a3b6857265a6d47d0893f826cfa01dc7112eb714-564x352-png"
+          }
+        },
+        "mediaType": "image"
+      },
+      "mediaSide": "right",
+      "multimedia": false
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/46238a8f329b37c51a4e53f6290dd9d18c7c21a0-1152x764.png",
+            "_ref": "image-46238a8f329b37c51a4e53f6290dd9d18c7c21a0-1152x764-png"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/423b6d0493a98d157a10baa1cf1eeff6545ae730-1152x764.png",
+            "_ref": "image-423b6d0493a98d157a10baa1cf1eeff6545ae730-1152x764-png"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/ce4f08b1034dbf8b573e894b92fb52d08bd24f4f-1152x764.png",
+            "_ref": "image-ce4f08b1034dbf8b573e894b92fb52d08bd24f4f-1152x764-png"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/ca6e865610d563ac510a300d3edf34484d797e7f-1152x800.png",
+            "_ref": "image-ca6e865610d563ac510a300d3edf34484d797e7f-1152x800-png"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "cardsAcross",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Related Projects"
+            }
+          ],
+          "markDefs": [],
+          "style": "h3"
+        }
+      ],
+      "cards": [
+        {
+          "resolved": {
+            "_type": "portfolio",
+            "title": "Beaver Brook",
+            "slug": "/portfolio/beaver-brook"
+          },
+          "_ref": "XuTXUZhMCnonpANBvCteiR",
+          "_type": "projectCard"
+        },
+        {
+          "resolved": {
+            "_type": "portfolio",
+            "title": "Rogue Harbor",
+            "slug": "/portfolio/rogue-harbor"
+          },
+          "_ref": "Td302IfrfX8l8NAesLuXhj",
+          "_type": "projectCard"
+        }
+      ],
+      "cta": {
+        "_type": "button",
+        "entry": {
+          "resolved": {
+            "_type": "portfolioIndex",
+            "title": null,
+            "slug": "/portfolio"
+          },
+          "_ref": "portfolioIndex",
+          "_type": "reference",
+          "_weak": true
+        },
+        "scrollLink": false,
+        "target": false,
+        "text": "All Projects",
+        "textLink": false
+      },
+      "number": "two"
+    }
+  ]
+}

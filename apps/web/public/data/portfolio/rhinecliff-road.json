@@ -1,0 +1,297 @@
+{
+  "id": "QU3RHdxo2HOumu8Yeh9DwK",
+  "title": "Rhinecliff Road",
+  "slug": "rhinecliff-road",
+  "readableLocation": "Dutchess County, NY",
+  "image": "https://cdn.sanity.io/images/xi1ruvdt/production/5018fb9d5ee22b0fa48d3c94bb9284340312f246-2048x1281.jpg",
+  "mobileImage": "https://cdn.sanity.io/images/xi1ruvdt/production/fd7b2f3f26d2c34ae6ec3aa5309ae0ebcb398ea0-1080x1920.png",
+  "categories": [
+    {
+      "id": "902012a3-1db6-4a55-b153-366229e92025",
+      "title": "Medium Bar"
+    },
+    {
+      "id": "4de89742-b9ca-4bba-ace3-a8583edb8125",
+      "title": "3 Bed"
+    },
+    {
+      "id": "aaf5ba09-27aa-4205-8df9-4228441d176b",
+      "title": "2 Bath"
+    },
+    {
+      "id": "d268b8f2-e5f4-4c6f-83ec-8af1b22f0f04",
+      "title": "1,000-1,500 Sqft"
+    },
+    {
+      "id": "91e6a2be-56da-4d78-b1a3-8dfc42db4ec3",
+      "title": "Second Home"
+    }
+  ],
+  "location": {
+    "lat": 41.92849,
+    "lng": -73.9241
+  },
+  "seo": {
+    "image": {
+      "_type": "image",
+      "asset": {
+        "url": "https://cdn.sanity.io/images/xi1ruvdt/production/5018fb9d5ee22b0fa48d3c94bb9284340312f246-2048x1281.jpg",
+        "_ref": "image-5018fb9d5ee22b0fa48d3c94bb9284340312f246-2048x1281-jpg"
+      }
+    },
+    "title": "Rhinecliff Road"
+  },
+  "pageModules": [
+    {
+      "_type": "textBlock",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "We completely re-imagined this village lot. When our client came to us, the parcel included a 1950s ranch that had been neglected. TIE designed a wellness-oriented retreat with sustainable materials and a smart layout to maximize rental potential."
+            }
+          ],
+          "markDefs": [],
+          "style": "h5"
+        },
+        {
+          "_type": "dataTable",
+          "rows": [
+            {
+              "_type": "row",
+              "label": "Bathrooms",
+              "text": "2"
+            },
+            {
+              "_type": "row",
+              "label": "size",
+              "text": "1400 sqft"
+            },
+            {
+              "_type": "row",
+              "label": "Usage",
+              "text": "Second Home"
+            },
+            {
+              "_type": "row",
+              "label": "Lot Size",
+              "text": "1 Acre"
+            },
+            {
+              "_type": "row",
+              "label": "Environment",
+              "text": "Meadow"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "caption": "Site Plan",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/8be2019316d5e95600e8f83dcf57a39632396ab5-2048x1360.jpg",
+            "_ref": "image-8be2019316d5e95600e8f83dcf57a39632396ab5-2048x1360-jpg"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "caption": "Ground Floor Plan",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/e192717c4963c1dfc3e3123e598bff38f733559a-2048x1365.jpg",
+            "_ref": "image-e192717c4963c1dfc3e3123e598bff38f733559a-2048x1365-jpg"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "caption": "Loft Floor Plan",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/505826029adf2378b07829d69682b3a5bfd19750-2048x1363.jpg",
+            "_ref": "image-505826029adf2378b07829d69682b3a5bfd19750-2048x1363-jpg"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "caption": "Axonometric View",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/8a7f3894a111ee15431560d3954ec56a4f3e02af-2048x1365.jpg",
+            "_ref": "image-8a7f3894a111ee15431560d3954ec56a4f3e02af-2048x1365-jpg"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "caption": "Axonometric View",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/1e3d2fd538eacbb2114119858c6cd7ad2bd1a27c-2048x1365.jpg",
+            "_ref": "image-1e3d2fd538eacbb2114119858c6cd7ad2bd1a27c-2048x1365-jpg"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "caption": "Exploded Axonometric View",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/b5d8d582414fc2dc98b8abf274dbfde19e763924-1639x2048.jpg",
+            "_ref": "image-b5d8d582414fc2dc98b8abf274dbfde19e763924-1639x2048-jpg"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "caption": "[Rhinecliff Road] Exploded View",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/2f6c2101e5f7276223bdf30832e96e5f299bba62-1638x2048.jpg",
+            "_ref": "image-2f6c2101e5f7276223bdf30832e96e5f299bba62-1638x2048-jpg"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "caption": "Elevation Drawing",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/357f6c0919b27800452235772bfb2b23ebc45698-2048x1363.jpg",
+            "_ref": "image-357f6c0919b27800452235772bfb2b23ebc45698-2048x1363-jpg"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "caption": "Elevation Drawing",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/7760b53a32f81c8bfbcd6e7b7ba0bffe6225e142-2048x1365.jpg",
+            "_ref": "image-7760b53a32f81c8bfbcd6e7b7ba0bffe6225e142-2048x1365-jpg"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/ecdb40620a621d4587990dc1562d79663e8bc1d9-2048x1280.jpg",
+            "_ref": "image-ecdb40620a621d4587990dc1562d79663e8bc1d9-2048x1280-jpg"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "cardsAcross",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Related Projects"
+            }
+          ],
+          "markDefs": [],
+          "style": "h3"
+        }
+      ],
+      "cards": [
+        {
+          "resolved": {
+            "_type": "portfolio",
+            "title": "Twin Mountain",
+            "slug": "/portfolio/twin-mountain"
+          },
+          "_ref": "XuTXUZhMCnonpANBvCtpFN",
+          "_type": "projectCard"
+        },
+        {
+          "resolved": {
+            "_type": "portfolio",
+            "title": "The Straw House",
+            "slug": "/portfolio/the-straw-house"
+          },
+          "_ref": "XuTXUZhMCnonpANBvCtVpP",
+          "_type": "projectCard"
+        }
+      ],
+      "cta": {
+        "_type": "button",
+        "entry": {
+          "resolved": {
+            "_type": "portfolioIndex",
+            "title": null,
+            "slug": "/portfolio"
+          },
+          "_ref": "portfolioIndex",
+          "_type": "reference",
+          "_weak": true
+        },
+        "scrollLink": false,
+        "target": false,
+        "text": "All Projects",
+        "textLink": false
+      },
+      "number": "two"
+    }
+  ]
+}
