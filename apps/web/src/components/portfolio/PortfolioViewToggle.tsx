@@ -11,7 +11,7 @@ export const PortfolioViewToggle: React.FC<PortfolioViewToggleProps> = ({ view, 
     <div
       role="tablist"
       aria-label="Portfolio view mode"
-      className="fixed bottom-5 min-[940px]:bottom-8 left-1/2 -translate-x-1/2 z-[100] flex items-center gap-x-1 p-1 rounded-[104px] bg-[#FFFDF6] shadow-[inset_0_0_0_1px_#D0D4C8,0_0.5rem_1.5rem_rgba(30,20,20,0.18)]"
+      className="fixed bottom-5 min-[940px]:bottom-8 left-1/2 -translate-x-1/2 z-[35] flex items-center gap-x-1 p-1 rounded-[104px] bg-[#FFFDF6] shadow-[inset_0_0_0_1px_#D0D4C8,0_0.5rem_1.5rem_rgba(30,20,20,0.18)]"
     >
       <button
         type="button"

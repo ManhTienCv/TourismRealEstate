@@ -417,7 +417,7 @@ export const PortfolioPage: React.FC = () => {
           <button
             type="button"
             onClick={() => setIsFilterOpen(true)}
-            className="fixed bottom-[5.25rem] min-[640px]:bottom-8 right-[clamp(1.5rem,3.75587vw+0.619718rem,4rem)] z-[100] h-[46px] px-8 rounded-[104px] bg-[#FFFDF6] text-[#0C310A] text-[14px] leading-none shadow-[inset_0_0_0_1px_#0C310A,0_0.5rem_1.5rem_rgba(30,20,20,0.12)] hover:bg-[#D5E798] transition-colors inline-flex items-center gap-1.5 cursor-pointer"
+            className="fixed bottom-[5.25rem] min-[640px]:bottom-8 right-[clamp(1.5rem,3.75587vw+0.619718rem,4rem)] z-[35] h-[46px] px-8 rounded-[104px] bg-[#FFFDF6] text-[#0C310A] text-[14px] leading-none shadow-[inset_0_0_0_1px_#0C310A,0_0.5rem_1.5rem_rgba(30,20,20,0.12)] hover:bg-[#D5E798] transition-colors inline-flex items-center gap-1.5 cursor-pointer"
           >
             <span>Filter</span>
             {activeFilterCount > 0 && (

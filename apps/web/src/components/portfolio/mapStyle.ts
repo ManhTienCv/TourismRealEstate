@@ -1,8 +1,10 @@
 import type { Map as MapLibreMap, StyleSpecification } from 'maplibre-gl';
 
-export const PRIMARY_MAP_STYLE_URL =
+export const PRIMARY_MAP_STYLE_URL = 'https://tiles.openfreemap.org/styles/bright';
+export const FALLBACK_MAP_STYLE_URL =
   'https://basemaps.cartocdn.com/gl/positron-gl-style/style.json';
-export const FALLBACK_MAP_STYLE_URL = 'https://tiles.openfreemap.org/styles/positron';
+
+export const CLUSTER_TEXT_OFFSET: [number, number] = [-0.5, -3.17];
 
 export interface CanvasImageData {
   width: number;
@@ -19,14 +21,16 @@ interface VectorSourceInfo {
 }
 
 /**
- * Tìm tên vector source chính của style đang tải (CARTO dùng "protomaps", OpenFreeMap dùng "openmaptiles").
+ * Tìm tên vector source chính của style đang tải (OpenFreeMap Bright dùng "openmaptiles", CARTO dùng "protomaps").
  */
 function detectVectorSource(style: StyleSpecification): VectorSourceInfo | null {
   const sources = style.sources || {};
   for (const [name, sourceDef] of Object.entries(sources)) {
     if (sourceDef && sourceDef.type === 'vector') {
       const hasProtomapsBoundaries = style.layers?.some(
-        (l) => 'source-layer' in l && (l['source-layer'] === 'boundaries' || l['source-layer'] === 'places')
+        (l) =>
+          'source-layer' in l &&
+          (l['source-layer'] === 'boundaries' || l['source-layer'] === 'places')
       );
       return {
         name,
@@ -51,7 +55,11 @@ export function getStyleSymbolFont(map: MapLibreMap): string[] {
     if (layer.type !== 'symbol') continue;
     const layout = layer.layout as Record<string, unknown> | undefined;
     const rawFont = layout?.['text-font'];
-    if (Array.isArray(rawFont) && rawFont.length > 0 && rawFont.every((f) => typeof f === 'string')) {
+    if (
+      Array.isArray(rawFont) &&
+      rawFont.length > 0 &&
+      rawFont.every((f) => typeof f === 'string')
+    ) {
       const fontList = rawFont as string[];
       if (!fallbackFont) fallbackFont = fontList;
       if (
@@ -71,10 +79,11 @@ function getFirstSymbolLayerId(style: StyleSpecification): string | undefined {
 }
 
 /**
- * Tô lại bảng màu vector MapLibre chuẩn pastel HUTS:
- * - Đất sáng phẳng (#F8F7F3), nước xanh ngọc dịu (#A5D8D6), mảng cây rất nhẹ (#EDF3DF, opacity 0.25)
- * - Ranh giới quốc gia (#8A928E) & ranh giới các bang (#BCC2BE) hiện rõ từ zoom 0–24
- * - Tên bang IN HOA (#6B716E) và thành phố lớn (#383D3B) đầy đủ như HUTS.
+ * Tô lại bảng màu Cartography tự nhiên chuẩn HUTS trên nền OpenFreeMap Bright (hoặc CARTO Positron fallback):
+ * - Đất kem giấy #FAF9F5, nước #A8D8D6, sông suối #98CECC
+ * - Mảng xanh rừng/công viên #E4F0CA chuyển độ mờ mượt theo zoom
+ * - Đường cao tốc chính từ zoom >= 5, đường phụ từ zoom >= 8
+ * - Ranh giới bang mảnh #CED3CE, tên bang IN HOA #7B817E, tên thành phố giữ Title Case tự nhiên.
  */
 export function applyHutsPastelTheme(map: MapLibreMap): void {
   const style = map.getStyle();
@@ -94,13 +103,20 @@ export function applyHutsPastelTheme(map: MapLibreMap): void {
         ? layer['source-layer'].toLowerCase()
         : '';
 
-    // Ẩn POI, sân bay, trạm trung chuyển, số nhà gây nhiễu
+    // Ẩn các symbol gây rối (POI, sân bay, trạm trung chuyển, biển số cao tốc dày đặc, số nhà)
     if (
       id.includes('poi') ||
-      id.includes('aerodrome') ||
+      id.includes('shop') ||
       id.includes('transit') ||
+      id.includes('bus') ||
+      id.includes('rail_station') ||
+      id.includes('aerodrome') ||
       id.includes('airport') ||
-      id.includes('housenumber')
+      id.includes('housenumber') ||
+      id.includes('highway-shield') ||
+      id.includes('highway_shield') ||
+      id.includes('road_shield') ||
+      id.includes('road_oneway')
     ) {
       try {
         map.setLayoutProperty(layer.id, 'visibility', 'none');
@@ -112,7 +128,7 @@ export function applyHutsPastelTheme(map: MapLibreMap): void {
 
     if (type === 'background') {
       try {
-        map.setPaintProperty(layer.id, 'background-color', '#F8F7F3');
+        map.setPaintProperty(layer.id, 'background-color', '#FAF9F5');
       } catch {
         // Ignore unsupported paint property
       }
@@ -120,18 +136,13 @@ export function applyHutsPastelTheme(map: MapLibreMap): void {
     }
 
     if (type === 'fill') {
-      if (
-        id.includes('water_shadow') ||
-        id.includes('ice_shelf') ||
-        id.includes('glacier') ||
-        /(^|[_-])(land|earth)($|[_-])/.test(id)
-      ) {
+      if (id.includes('water_shadow') || /(^|[_-])(land|earth)($|[_-])/.test(id)) {
         continue;
       }
 
       if (id.includes('water') || id.includes('ocean') || id.includes('lake')) {
         try {
-          map.setPaintProperty(layer.id, 'fill-color', '#A5D8D6');
+          map.setPaintProperty(layer.id, 'fill-color', '#A8D8D6');
         } catch {
           // Ignore unsupported paint property
         }
@@ -139,23 +150,32 @@ export function applyHutsPastelTheme(map: MapLibreMap): void {
       }
 
       if (
-        id === 'landcover' ||
-        id === 'landcover_wood' ||
-        /(park|wood|forest|grass|national_park|nature_reserve)/.test(id)
+        /(park|landcover|wood|forest|grass|national_park|nature_reserve|glacier)/.test(id) ||
+        sourceLayer === 'park' ||
+        sourceLayer === 'landcover'
       ) {
-        try {
-          map.setPaintProperty(layer.id, 'fill-color', '#EDF3DF');
-          map.setPaintProperty(layer.id, 'fill-opacity', 0.25);
-        } catch {
-          // Ignore unsupported paint property
+        if (id.includes('sand')) {
+          try {
+            map.setPaintProperty(layer.id, 'fill-color', '#F4F1E6');
+            map.setPaintProperty(layer.id, 'fill-opacity', 0.45);
+          } catch {
+            // Ignore unsupported paint property
+          }
+          continue;
         }
-        continue;
-      }
-
-      if (id.includes('residential') || id === 'landuse') {
         try {
-          map.setPaintProperty(layer.id, 'fill-color', '#F3F1EA');
-          map.setPaintProperty(layer.id, 'fill-opacity', 0.35);
+          map.setPaintProperty(layer.id, 'fill-color', '#E4F0CA');
+          map.setPaintProperty(layer.id, 'fill-opacity', [
+            'interpolate',
+            ['linear'],
+            ['zoom'],
+            3,
+            0.35,
+            6,
+            0.65,
+            10,
+            0.75,
+          ]);
         } catch {
           // Ignore unsupported paint property
         }
@@ -164,8 +184,27 @@ export function applyHutsPastelTheme(map: MapLibreMap): void {
 
       if (id.includes('building')) {
         try {
-          map.setPaintProperty(layer.id, 'fill-color', '#EFECE3');
+          map.setPaintProperty(layer.id, 'fill-color', '#EFECE4');
+          map.setPaintProperty(layer.id, 'fill-opacity', 0.6);
+        } catch {
+          // Ignore unsupported paint property
+        }
+        continue;
+      }
+
+      if (id.includes('residential') || id.includes('landuse') || sourceLayer === 'landuse') {
+        try {
+          map.setPaintProperty(layer.id, 'fill-color', '#F4F2EA');
           map.setPaintProperty(layer.id, 'fill-opacity', 0.45);
+        } catch {
+          // Ignore unsupported paint property
+        }
+        continue;
+      }
+
+      if (id.includes('highway-area') || id.includes('road_area')) {
+        try {
+          map.setPaintProperty(layer.id, 'fill-color', '#ECEAE1');
         } catch {
           // Ignore unsupported paint property
         }
@@ -174,9 +213,10 @@ export function applyHutsPastelTheme(map: MapLibreMap): void {
     }
 
     if (type === 'line') {
-      if (id.includes('water') || id.includes('river')) {
+      if (id.includes('waterway') || id.includes('water') || id.includes('river')) {
         try {
-          map.setPaintProperty(layer.id, 'line-color', '#9CD1CF');
+          map.setPaintProperty(layer.id, 'line-color', '#98CECC');
+          map.setPaintProperty(layer.id, 'line-opacity', 0.85);
         } catch {
           // Ignore unsupported paint property
         }
@@ -184,13 +224,21 @@ export function applyHutsPastelTheme(map: MapLibreMap): void {
       }
 
       if (id.includes('boundary') || id.includes('admin') || sourceLayer.includes('boundar')) {
-        // Giữ ranh giới hạt (county) ở mức zoom sâu để không làm rối bản đồ toàn nước Mỹ
         if (id.includes('county')) {
           try {
-            map.setPaintProperty(layer.id, 'line-color', '#D8DDD7');
+            map.setPaintProperty(layer.id, 'line-color', '#DCE0DB');
             map.setPaintProperty(layer.id, 'line-opacity', 0.45);
           } catch {
             // Ignore unsupported paint property
+          }
+          continue;
+        }
+
+        if (id.includes('outline')) {
+          try {
+            map.setLayoutProperty(layer.id, 'visibility', 'none');
+          } catch {
+            // Ignore unsupported layout property
           }
           continue;
         }
@@ -203,21 +251,6 @@ export function applyHutsPastelTheme(map: MapLibreMap): void {
           id.includes('boundary_3') ||
           id.includes('admin_4');
 
-        if (id.includes('outline')) {
-          // Tắt viền halo mờ để đường biên giới sắc nét chuẩn HUTS
-          try {
-            map.setLayoutProperty(layer.id, 'visibility', 'none');
-          } catch {
-            // Ignore unsupported layout property
-          }
-          continue;
-        }
-
-        try {
-          map.setLayerZoomRange(layer.id, 0, 24);
-        } catch {
-          // Ignore unsupported zoom range
-        }
         try {
           map.setLayoutProperty(layer.id, 'visibility', 'visible');
         } catch {
@@ -226,7 +259,12 @@ export function applyHutsPastelTheme(map: MapLibreMap): void {
 
         if (isCountryBorder) {
           try {
-            map.setPaintProperty(layer.id, 'line-color', '#8A928E');
+            map.setLayerZoomRange(layer.id, 0, 24);
+          } catch {
+            // Ignore unsupported zoom range
+          }
+          try {
+            map.setPaintProperty(layer.id, 'line-color', '#9AA29E');
             map.setPaintProperty(layer.id, 'line-width', 1.15);
             map.setPaintProperty(layer.id, 'line-opacity', 0.9);
           } catch {
@@ -234,7 +272,11 @@ export function applyHutsPastelTheme(map: MapLibreMap): void {
           }
         } else if (isStateBorder) {
           hasStateBorderLayer = true;
-          // CARTO Positron gốc ẩn boundary_state dưới zoom 6 bằng filter macroregion -> mở khóa kind_detail === 4 ở mọi zoom
+          try {
+            map.setLayerZoomRange(layer.id, 2.5, 24);
+          } catch {
+            // Ignore unsupported zoom range
+          }
           if (vectorSource?.schema === 'protomaps' && id === 'boundary_state') {
             try {
               map.setFilter(layer.id, [
@@ -247,16 +289,21 @@ export function applyHutsPastelTheme(map: MapLibreMap): void {
             }
           }
           try {
-            map.setPaintProperty(layer.id, 'line-color', '#BCC2BE');
-            map.setPaintProperty(layer.id, 'line-width', 0.9);
+            map.setPaintProperty(layer.id, 'line-color', '#CED3CE');
+            map.setPaintProperty(layer.id, 'line-width', 0.85);
             map.setPaintProperty(layer.id, 'line-opacity', 0.9);
           } catch {
             // Ignore unsupported paint property
           }
         } else {
           try {
-            map.setPaintProperty(layer.id, 'line-color', '#BCC2BE');
-            map.setPaintProperty(layer.id, 'line-width', 0.9);
+            map.setLayerZoomRange(layer.id, 2.5, 24);
+          } catch {
+            // Ignore unsupported zoom range
+          }
+          try {
+            map.setPaintProperty(layer.id, 'line-color', '#CED3CE');
+            map.setPaintProperty(layer.id, 'line-width', 0.85);
             map.setPaintProperty(layer.id, 'line-opacity', 0.85);
           } catch {
             // Ignore unsupported paint property
@@ -265,24 +312,74 @@ export function applyHutsPastelTheme(map: MapLibreMap): void {
         continue;
       }
 
+      // Hệ thống đường cao tốc, quốc lộ và đường nhánh tự nhiên theo mức zoom
       if (
         !id.includes('rail') &&
         !id.includes('ferry') &&
         !id.includes('aeroway') &&
-        /(road|highway|transportation|bridge|tunnel|street|motorway|trunk|primary|secondary|tertiary|path)/.test(
-          id
-        )
+        !id.includes('cablecar') &&
+        (sourceLayer === 'transportation' ||
+          /(road|highway|motorway|trunk|primary|secondary|tertiary|minor|street|bridge|tunnel|link|path)/.test(
+            id
+          ))
       ) {
-        const isMajorRoad =
-          /(motorway|mot|trunk|pri|primary|highway)/.test(id) &&
-          !id.includes('casing') &&
-          !id.includes('_case');
+        const isCasing = id.includes('casing') || id.includes('_case');
+        const isMajor =
+          /(motorway|trunk|primary|mot|pri|highway-area)/.test(id) &&
+          !/(secondary|tertiary|minor|service|track|path|link)/.test(id);
+
+        if (isMajor) {
+          try {
+            map.setLayerZoomRange(layer.id, 4.5, 24);
+          } catch {
+            // Ignore unsupported zoom range
+          }
+          try {
+            map.setPaintProperty(layer.id, 'line-color', isCasing ? '#DFDDD3' : '#FFFFFF');
+            map.setPaintProperty(layer.id, 'line-opacity', [
+              'interpolate',
+              ['linear'],
+              ['zoom'],
+              4.5,
+              0,
+              6,
+              0.85,
+              10,
+              1,
+            ]);
+          } catch {
+            // Ignore unsupported paint property
+          }
+        } else {
+          try {
+            map.setLayerZoomRange(layer.id, 8, 24);
+          } catch {
+            // Ignore unsupported zoom range
+          }
+          try {
+            map.setPaintProperty(layer.id, 'line-color', isCasing ? '#E5E3DA' : '#F0EEE6');
+            map.setPaintProperty(layer.id, 'line-opacity', [
+              'interpolate',
+              ['linear'],
+              ['zoom'],
+              8,
+              0,
+              9.5,
+              0.85,
+              12,
+              1,
+            ]);
+          } catch {
+            // Ignore unsupported paint property
+          }
+        }
+        continue;
+      }
+
+      if (id.includes('ferry')) {
         try {
-          map.setPaintProperty(
-            layer.id,
-            'line-color',
-            isMajorRoad ? '#FFFFFF' : '#EAE9E2'
-          );
+          map.setPaintProperty(layer.id, 'line-color', '#94C9C7');
+          map.setPaintProperty(layer.id, 'line-opacity', 0.45);
         } catch {
           // Ignore unsupported paint property
         }
@@ -291,11 +388,11 @@ export function applyHutsPastelTheme(map: MapLibreMap): void {
     }
 
     if (type === 'symbol') {
-      // 1) Nhãn tên bang / tỉnh -> IN HOA rõ nét ở zoom 2.5 - 9
+      // 1) Tên bang / tỉnh -> IN HOA mảnh tinh tế ở zoom 3..8
       if (id.includes('state') || id.includes('province') || id.includes('admin_1')) {
         hasStateLabelLayer = true;
         try {
-          map.setLayerZoomRange(layer.id, 2.5, 9);
+          map.setLayerZoomRange(layer.id, 3, 8);
         } catch {
           // Ignore unsupported zoom range
         }
@@ -316,9 +413,9 @@ export function applyHutsPastelTheme(map: MapLibreMap): void {
           // Ignore unsupported layout property
         }
         try {
-          map.setPaintProperty(layer.id, 'text-color', '#6B716E');
-          map.setPaintProperty(layer.id, 'text-halo-color', '#F8F7F3');
-          map.setPaintProperty(layer.id, 'text-halo-width', 1.6);
+          map.setPaintProperty(layer.id, 'text-color', '#7B817E');
+          map.setPaintProperty(layer.id, 'text-halo-color', '#FAF9F5');
+          map.setPaintProperty(layer.id, 'text-halo-width', 1.5);
           map.setPaintProperty(layer.id, 'text-opacity', 0.95);
         } catch {
           // Ignore unsupported paint property
@@ -326,33 +423,62 @@ export function applyHutsPastelTheme(map: MapLibreMap): void {
         continue;
       }
 
-      // 2) Nhãn thành phố & thủ phủ -> hiện từ zoom 3
-      if (id.includes('place_city') || id.includes('place_capital') || id.includes('label_city')) {
+      // 2) Tên quốc gia
+      if (id.includes('country')) {
         try {
-          map.setLayerZoomRange(layer.id, 3, 24);
-        } catch {
-          // Ignore unsupported zoom range
-        }
-        try {
-          map.setLayoutProperty(layer.id, 'visibility', 'visible');
-        } catch {
-          // Ignore unsupported layout property
-        }
-        try {
-          map.setPaintProperty(layer.id, 'text-color', '#383D3B');
-          map.setPaintProperty(layer.id, 'text-halo-color', '#F8F7F3');
-          map.setPaintProperty(layer.id, 'text-halo-width', 1.5);
+          map.setPaintProperty(layer.id, 'text-color', '#3A3F3C');
+          map.setPaintProperty(layer.id, 'text-halo-color', '#FAF9F5');
+          map.setPaintProperty(layer.id, 'text-halo-width', 1.8);
         } catch {
           // Ignore unsupported paint property
         }
         continue;
       }
 
-      // 3) Các nhãn địa danh còn lại (country, town, continent...)
-      if (/(place|country|town|village|continent|label)/.test(id)) {
+      // 3) Tên thành phố, thủ phủ, thị trấn & làng -> Title Case tự nhiên (BẮT BUỘC text-transform: "none")
+      if (
+        id.includes('city') ||
+        id.includes('town') ||
+        id.includes('village') ||
+        id.includes('capital') ||
+        id.includes('hamlet') ||
+        id.includes('suburb') ||
+        id === 'label_other'
+      ) {
+        const isSmallTown =
+          id.includes('town') ||
+          id.includes('village') ||
+          id.includes('hamlet') ||
+          id.includes('suburb');
+
+        if (id.includes('city') || id.includes('capital')) {
+          try {
+            map.setLayerZoomRange(layer.id, 3, 24);
+          } catch {
+            // Ignore unsupported zoom range
+          }
+        }
         try {
-          map.setPaintProperty(layer.id, 'text-color', '#545956');
-          map.setPaintProperty(layer.id, 'text-halo-color', '#F8F7F3');
+          map.setLayoutProperty(layer.id, 'visibility', 'visible');
+          map.setLayoutProperty(layer.id, 'text-transform', 'none');
+        } catch {
+          // Ignore unsupported layout property
+        }
+        try {
+          map.setPaintProperty(layer.id, 'text-color', isSmallTown ? '#666C68' : '#3B403D');
+          map.setPaintProperty(layer.id, 'text-halo-color', '#FAF9F5');
+          map.setPaintProperty(layer.id, 'text-halo-width', 1.6);
+        } catch {
+          // Ignore unsupported paint property
+        }
+        continue;
+      }
+
+      // 4) Nhãn sông hồ / đại dương / địa danh khác
+      if (/(water|place|continent|label)/.test(id)) {
+        try {
+          map.setPaintProperty(layer.id, 'text-color', '#5D6C6B');
+          map.setPaintProperty(layer.id, 'text-halo-color', '#FAF9F5');
           map.setPaintProperty(layer.id, 'text-halo-width', 1.5);
         } catch {
           // Ignore unsupported paint property
@@ -363,7 +489,7 @@ export function applyHutsPastelTheme(map: MapLibreMap): void {
 
   const beforeSymbolId = getFirstSymbolLayerId(style);
 
-  // Chủ động thêm layer ranh giới bang nếu style JSON thiếu layer hiển thị ở zoom thấp
+  // Chủ động thêm ranh giới bang (admin_level == 4) nếu style JSON thiếu layer hiển thị
   if (!hasStateBorderLayer && vectorSource && !map.getLayer(CUSTOM_STATE_BORDER_LAYER_ID)) {
     try {
       map.addLayer(
@@ -372,15 +498,15 @@ export function applyHutsPastelTheme(map: MapLibreMap): void {
           type: 'line',
           source: vectorSource.name,
           'source-layer': vectorSource.schema === 'protomaps' ? 'boundaries' : 'boundary',
-          minzoom: 2,
+          minzoom: 2.5,
           maxzoom: 24,
           filter:
             vectorSource.schema === 'protomaps'
               ? ['==', ['get', 'kind_detail'], 4]
               : ['==', ['get', 'admin_level'], 4],
           paint: {
-            'line-color': '#BCC2BE',
-            'line-width': 0.9,
+            'line-color': '#CED3CE',
+            'line-width': 0.85,
             'line-opacity': 0.9,
           },
         },
@@ -391,7 +517,7 @@ export function applyHutsPastelTheme(map: MapLibreMap): void {
     }
   }
 
-  // Chủ động thêm layer tên bang IN HOA nếu style JSON chưa có layer tên bang riêng
+  // Chủ động thêm nhãn tên bang IN HOA nếu style JSON chưa có layer tên bang riêng
   if (!hasStateLabelLayer && vectorSource && !map.getLayer(CUSTOM_STATE_LABEL_LAYER_ID)) {
     try {
       map.addLayer({
@@ -413,9 +539,9 @@ export function applyHutsPastelTheme(map: MapLibreMap): void {
           'text-letter-spacing': 0.08,
         },
         paint: {
-          'text-color': '#6B716E',
-          'text-halo-color': '#F8F7F3',
-          'text-halo-width': 1.6,
+          'text-color': '#7B817E',
+          'text-halo-color': '#FAF9F5',
+          'text-halo-width': 1.5,
           'text-opacity': 0.95,
         },
       });
@@ -509,7 +635,8 @@ export function createPinImageData(active = false): CanvasImageData {
 
 /**
  * Sinh ảnh nền tĩnh cho ghim cụm xếp lớp 2x (54x58px tại pixelRatio: 2),
- * để trống vòng tròn trắng #FFFDF6 ở tâm cho MapLibre render native text-field sắc nét.
+ * tâm vòng tròn trắng đặt chuẩn tại (cx = 21, cy = 20) với bán kính 12.5px
+ * để khớp chính xác text-offset [-0.5, -3.17] khi text-size = 12.
  */
 export function createClusterBgImageData(): CanvasImageData {
   const width = 108;
@@ -525,8 +652,8 @@ export function createClusterBgImageData(): CanvasImageData {
 
   ctx.scale(2, 2);
 
-  const cx = 21.5;
-  const cy = 23;
+  const cx = 21;
+  const cy = 20;
   const r = 18;
   const tipY = 56.5;
 
@@ -557,9 +684,9 @@ export function createClusterBgImageData(): CanvasImageData {
   ctx.fillStyle = '#57772E';
   ctx.fill();
 
-  // Vòng tròn trắng lớn #FFFDF6 để trống ở giữa cho native text-field
+  // Vòng tròn trắng nới rộng (r = 12.5px) để số cụm 2 chữ số nằm thoáng giữa tâm
   ctx.beginPath();
-  ctx.arc(cx, cy, 12, 0, Math.PI * 2);
+  ctx.arc(cx, cy, 12.5, 0, Math.PI * 2);
   ctx.fillStyle = '#FFFDF6';
   ctx.fill();
 

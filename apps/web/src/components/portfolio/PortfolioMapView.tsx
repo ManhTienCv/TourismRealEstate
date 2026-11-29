@@ -12,6 +12,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { PortfolioProjectItem } from './types';
 import {
   applyHutsPastelTheme,
+  CLUSTER_TEXT_OFFSET,
   createClusterBgImageData,
   createPinImageData,
   FALLBACK_MAP_STYLE_URL,
@@ -185,15 +186,19 @@ export const PortfolioMapView: React.FC<PortfolioMapViewProps> = ({
     maplibregl.setWorkerUrl(maplibreWorkerUrl);
 
     const width = window.innerWidth;
-    const initialZoom = width >= 1100 ? 4.0 : width >= 768 ? 3.5 : 2.6;
+    const isMobileInit = width < 768;
+    const initialZoom = width >= 1100 ? 4.0 : isMobileInit ? 2.6 : 3.5;
+    const minZoomLimit = isMobileInit ? 2.4 : 3.0;
+    const maxZoomLimit = 16;
 
     const map = new maplibregl.Map({
       container: containerEl,
       style: PRIMARY_MAP_STYLE_URL,
       center: [-96.2, 39.2],
       zoom: initialZoom,
-      minZoom: 2,
-      maxZoom: 16,
+      minZoom: minZoomLimit,
+      maxZoom: maxZoomLimit,
+      scrollZoom: false,
       pitch: 0,
       bearing: 0,
       dragRotate: false,
@@ -204,6 +209,125 @@ export const PortfolioMapView: React.FC<PortfolioMapViewProps> = ({
 
     map.addControl(new maplibregl.AttributionControl({ compact: true }), 'bottom-left');
     mapRef.current = map;
+
+    // Bộ Smooth Damped Wheel Zoom 60fps chạy bằng requestAnimationFrame bám dính tâm con trỏ chuột
+    let targetZoom = initialZoom;
+    let wheelRafId: number | null = null;
+    let lastWheelFrameAt = 0;
+    let anchorLngLat: maplibregl.LngLat | null = null;
+    let anchorScreenPoint: [number, number] | null = null;
+    let lastPointerClientX = Number.NaN;
+    let lastPointerClientY = Number.NaN;
+
+    const cancelWheelZoom = () => {
+      if (wheelRafId !== null) {
+        window.cancelAnimationFrame(wheelRafId);
+        wheelRafId = null;
+      }
+      lastWheelFrameAt = 0;
+      targetZoom = map.getZoom();
+      anchorLngLat = null;
+      anchorScreenPoint = null;
+    };
+
+    const stepWheelZoom = (now: number) => {
+      if (!mapRef.current) {
+        wheelRafId = null;
+        return;
+      }
+
+      const dt = lastWheelFrameAt ? Math.min((now - lastWheelFrameAt) / 1000, 0.05) : 1 / 60;
+      lastWheelFrameAt = now;
+
+      const currentZoom = map.getZoom();
+      const diff = targetZoom - currentZoom;
+
+      if (Math.abs(diff) < 0.0015) {
+        const finalZoom = Math.max(minZoomLimit, Math.min(maxZoomLimit, targetZoom));
+        if (anchorLngLat && anchorScreenPoint) {
+          const cameraOptions = map.calculateAnchoredCameraOptions({
+            anchorLocation: anchorLngLat,
+            anchorScreenPoint,
+            zoom: finalZoom,
+          });
+          map.jumpTo(cameraOptions);
+        } else {
+          map.jumpTo({ zoom: finalZoom });
+        }
+        wheelRafId = null;
+        lastWheelFrameAt = 0;
+        return;
+      }
+
+      const nextZoom = Math.max(
+        minZoomLimit,
+        Math.min(maxZoomLimit, currentZoom + diff * (1 - Math.exp(-9.5 * dt)))
+      );
+
+      if (anchorLngLat && anchorScreenPoint) {
+        const cameraOptions = map.calculateAnchoredCameraOptions({
+          anchorLocation: anchorLngLat,
+          anchorScreenPoint,
+          zoom: nextZoom,
+        });
+        map.jumpTo(cameraOptions);
+      } else {
+        map.jumpTo({ zoom: nextZoom });
+      }
+
+      wheelRafId = window.requestAnimationFrame(stepWheelZoom);
+    };
+
+    const canvasContainer = map.getCanvasContainer();
+    const handleWheel = (e: WheelEvent) => {
+      e.preventDefault();
+      e.stopPropagation();
+
+      let deltaY = e.deltaY;
+      if (e.deltaMode === 1) deltaY *= 32;
+      else if (e.deltaMode === 2) deltaY *= 400;
+      if (deltaY === 0) return;
+
+      const rect = canvasContainer.getBoundingClientRect();
+      const px = e.clientX - rect.left;
+      const py = e.clientY - rect.top;
+
+      // Neo điểm địa lý dưới con trỏ chuột khi bắt đầu chuỗi zoom hoặc khi chuột dịch chuyển
+      if (
+        wheelRafId === null ||
+        !anchorLngLat ||
+        !anchorScreenPoint ||
+        Math.abs(e.clientX - lastPointerClientX) > 1.5 ||
+        Math.abs(e.clientY - lastPointerClientY) > 1.5
+      ) {
+        anchorScreenPoint = [px, py];
+        anchorLngLat = map.unproject(anchorScreenPoint);
+        lastPointerClientX = e.clientX;
+        lastPointerClientY = e.clientY;
+      }
+
+      const zoomDelta = e.ctrlKey
+        ? -deltaY * 0.01
+        : Math.abs(deltaY) >= 40
+          ? Math.sign(-deltaY) * 0.68
+          : -deltaY * 0.0085;
+
+      const baseZoom = wheelRafId === null ? map.getZoom() : targetZoom;
+      const clampedTarget = Math.max(minZoomLimit, Math.min(maxZoomLimit, baseZoom + zoomDelta));
+      targetZoom = clampedTarget;
+
+      if (Math.abs(targetZoom - map.getZoom()) < 0.0015 && wheelRafId === null) {
+        return;
+      }
+
+      if (wheelRafId === null) {
+        lastWheelFrameAt = 0;
+        wheelRafId = window.requestAnimationFrame(stepWheelZoom);
+      }
+    };
+
+    canvasContainer.addEventListener('wheel', handleWheel, { passive: false });
+    map.on('dragstart', cancelWheelZoom);
 
     const setupProjectLayers = () => {
       applyHutsPastelTheme(map);
@@ -259,7 +383,7 @@ export const PortfolioMapView: React.FC<PortfolioMapViewProps> = ({
             'text-font': symbolFont,
             'text-size': 12,
             'text-anchor': 'center',
-            'text-offset': [-0.45, -2.75],
+            'text-offset': CLUSTER_TEXT_OFFSET,
             'text-allow-overlap': true,
             'text-ignore-placement': true,
           },
@@ -309,6 +433,7 @@ export const PortfolioMapView: React.FC<PortfolioMapViewProps> = ({
       const initialActive = activeProjectRef.current;
       if (initialActive && !initialDeepLinkHandledRef.current) {
         initialDeepLinkHandledRef.current = true;
+        cancelWheelZoom();
         map.flyTo({
           center: [initialActive.location.lng, initialActive.location.lat],
           zoom: 11,
@@ -379,6 +504,7 @@ export const PortfolioMapView: React.FC<PortfolioMapViewProps> = ({
         try {
           const expansionZoom = await source.getClusterExpansionZoom(clusterId);
           const coords = (topFeature.geometry as GeoJSON.Point).coordinates as [number, number];
+          cancelWheelZoom();
           map.easeTo({
             center: coords,
             zoom: Math.min(expansionZoom + 0.6, 14),
@@ -395,6 +521,7 @@ export const PortfolioMapView: React.FC<PortfolioMapViewProps> = ({
 
       onSelectProjectRef.current(matched);
       const isDesktopNow = window.innerWidth >= 768;
+      cancelWheelZoom();
       map.easeTo({
         center: [matched.location.lng, matched.location.lat],
         zoom: Math.max(map.getZoom(), 9.5),
@@ -410,6 +537,8 @@ export const PortfolioMapView: React.FC<PortfolioMapViewProps> = ({
     map.on('resize', handleMove);
 
     return () => {
+      cancelWheelZoom();
+      canvasContainer.removeEventListener('wheel', handleWheel);
       window.clearTimeout(styleFallbackTimer);
       resizeObserver?.disconnect();
       mapRef.current = null;
