@@ -1,4 +1,5 @@
 import React, { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { getLenis } from '../utils/smoothScroll';
 import portfolioIndexRaw from '../data/portfolioIndex.json';
 import { HutsButton } from '../components/common/HutsButton';
 import { PortfolioProjectCard } from '../components/portfolio/PortfolioProjectCard';
@@ -46,24 +47,41 @@ function readSearchState(): {
 
 function syncPortfolioUrl(nextView: PortfolioViewMode, projectTitle: string | null): void {
   if (typeof window === 'undefined') return;
-  const params = new URLSearchParams();
+  if (window.location.pathname.replace(/\/+$/, '') !== '/portfolio') return;
+
+  let nextUrl = '/portfolio';
   if (nextView === 'grid') {
-    params.set('view', 'grid');
-  } else {
-    params.set('view', 'map');
-    if (projectTitle) {
-      params.set('project', projectTitle);
-    }
+    nextUrl = '/portfolio?view=grid';
+  } else if (projectTitle) {
+    nextUrl = `/portfolio?project=${encodeURIComponent(projectTitle)}`;
   }
-  const qs = params.toString();
-  const nextUrl = qs ? `/portfolio?${qs}` : '/portfolio';
   window.history.replaceState({}, '', nextUrl);
+}
+
+function projectMatchesTitleOrSlug(project: PortfolioProjectItem, titleOrSlug: string): boolean {
+  const normalized = titleOrSlug.trim().toLowerCase();
+  if (!normalized) return false;
+  return (
+    project.title.trim().toLowerCase() === normalized ||
+    project.slug.trim().toLowerCase() === normalized
+  );
+}
+
+function scrollPortfolioTop(): void {
+  if (typeof window === 'undefined') return;
+  const lenis = getLenis();
+  if (lenis) {
+    lenis.scrollTo(0, { immediate: true });
+  } else {
+    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+  }
 }
 
 export const PortfolioPage: React.FC = () => {
   const initialState = useMemo(() => readSearchState(), []);
 
   const [view, setView] = useState<PortfolioViewMode>(initialState.view);
+  const [hasMountedMap, setHasMountedMap] = useState<boolean>(initialState.view === 'map');
   const [activeProjectTitle, setActiveProjectTitle] = useState<string | null>(
     initialState.projectTitle
   );
@@ -74,41 +92,84 @@ export const PortfolioPage: React.FC = () => {
   const [visibleCount, setVisibleCount] = useState(BATCH_SIZE);
 
   const sortContainerRef = useRef<HTMLDivElement>(null);
+  const viewRef = useRef<PortfolioViewMode>(view);
+  viewRef.current = view;
 
-  const handleViewChange = useCallback((nextView: PortfolioViewMode) => {
-    setView(nextView);
-    setIsSortOpen(false);
-    if (nextView === 'grid') {
-      setActiveProjectTitle(null);
-      syncPortfolioUrl('grid', null);
-    } else {
-      syncPortfolioUrl('map', null);
+  // Multi-facet filter dùng chung: OR trong cùng nhóm, AND giữa các nhóm (tính trên toàn bộ 112 dự án)
+  const mapFilteredProjects = useMemo(() => {
+    const activeEntries = Object.entries(selectedByGroup).filter(
+      ([, values]) => values.length > 0
+    );
+
+    if (activeEntries.length === 0) {
+      return portfolioIndex.projects;
     }
-    if (typeof window !== 'undefined') {
-      window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
-    }
-  }, []);
+
+    return portfolioIndex.projects.filter((project) =>
+      activeEntries.every(([groupKey, selectedValues]) => {
+        if (groupKey === 'status') {
+          return selectedValues.includes(project.status);
+        }
+        return project.categories.some((cat) => selectedValues.includes(cat.id));
+      })
+    );
+  }, [selectedByGroup]);
+
+  // Grid lọc trên 93 dự án có trang chi tiết
+  const gridFilteredProjects = useMemo(
+    () => mapFilteredProjects.filter((p) => !p.hidePage),
+    [mapFilteredProjects]
+  );
+
+  const handleViewChange = useCallback(
+    (nextView: PortfolioViewMode) => {
+      setView(nextView);
+      setIsSortOpen(false);
+      if (nextView === 'grid') {
+        // Giữ nguyên activeProjectTitle trong React state để khôi phục khi quay về Map
+        syncPortfolioUrl('grid', null);
+      } else {
+        setHasMountedMap(true);
+        const stillInFilter =
+          activeProjectTitle !== null &&
+          mapFilteredProjects.some((p) => projectMatchesTitleOrSlug(p, activeProjectTitle));
+        const resolvedTitle = stillInFilter ? activeProjectTitle : null;
+        if (!stillInFilter && activeProjectTitle !== null) {
+          setActiveProjectTitle(null);
+        }
+        syncPortfolioUrl('map', resolvedTitle);
+      }
+      scrollPortfolioTop();
+    },
+    [activeProjectTitle, mapFilteredProjects]
+  );
 
   const handleSelectProject = useCallback((project: PortfolioProjectItem | null) => {
     const nextTitle = project ? project.title : null;
     setActiveProjectTitle(nextTitle);
-    syncPortfolioUrl('map', nextTitle);
+    if (viewRef.current === 'map') {
+      syncPortfolioUrl('map', nextTitle);
+    }
   }, []);
 
   const handleNavigateDetail = useCallback((slug: string) => {
     if (typeof window !== 'undefined') {
       window.history.pushState({}, '', `/portfolio/${slug}`);
       window.dispatchEvent(new PopStateEvent('popstate'));
-      window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+      scrollPortfolioTop();
     }
   }, []);
 
   // Đồng bộ view & ?project= khi điều hướng browser Back/Forward
   useEffect(() => {
     const syncFromSearch = () => {
+      if (window.location.pathname.replace(/\/+$/, '') !== '/portfolio') return;
       const next = readSearchState();
       setView(next.view);
-      setActiveProjectTitle(next.projectTitle);
+      if (next.view === 'map') {
+        setHasMountedMap(true);
+        setActiveProjectTitle(next.projectTitle);
+      }
     };
     window.addEventListener('popstate', syncFromSearch);
     return () => window.removeEventListener('popstate', syncFromSearch);
@@ -116,9 +177,7 @@ export const PortfolioPage: React.FC = () => {
 
   // Cuộn về đỉnh trang khi mới vào /portfolio
   useEffect(() => {
-    if (typeof window !== 'undefined') {
-      window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
-    }
+    scrollPortfolioTop();
   }, []);
 
   // Đóng dropdown Sort khi click ra ngoài hoặc nhấn Escape
@@ -174,37 +233,9 @@ export const PortfolioPage: React.FC = () => {
     [selectedByGroup]
   );
 
-  // Grid lọc trên 93 dự án hiển thị trang chi tiết; Map lọc trên toàn bộ 112 dự án
-  const sourceProjects = useMemo(() => {
-    if (view === 'map') {
-      return portfolioIndex.projects;
-    }
-    return portfolioIndex.projects.filter((p) => !p.hidePage);
-  }, [view]);
-
-  // Multi-facet filter: OR trong cùng nhóm, AND giữa các nhóm
-  const filteredProjects = useMemo(() => {
-    const activeEntries = Object.entries(selectedByGroup).filter(
-      ([, values]) => values.length > 0
-    );
-
-    if (activeEntries.length === 0) {
-      return sourceProjects;
-    }
-
-    return sourceProjects.filter((project) =>
-      activeEntries.every(([groupKey, selectedValues]) => {
-        if (groupKey === 'status') {
-          return selectedValues.includes(project.status);
-        }
-        return project.categories.some((cat) => selectedValues.includes(cat.id));
-      })
-    );
-  }, [sourceProjects, selectedByGroup]);
-
   // Sắp xếp Grid theo sqft / bedrooms
   const sortedProjects = useMemo(() => {
-    const list = [...filteredProjects];
+    const list = [...gridFilteredProjects];
 
     list.sort((a, b) => {
       if (sortBy === 'sqft-asc') {
@@ -237,7 +268,7 @@ export const PortfolioPage: React.FC = () => {
     });
 
     return list;
-  }, [filteredProjects, sortBy]);
+  }, [gridFilteredProjects, sortBy]);
 
   const visibleProjects = useMemo(
     () => sortedProjects.slice(0, visibleCount),
@@ -245,10 +276,12 @@ export const PortfolioPage: React.FC = () => {
   );
 
   const hasMore = visibleCount < sortedProjects.length;
+  const drawerFilteredCount =
+    view === 'map' ? mapFilteredProjects.length : gridFilteredProjects.length;
 
   return (
     <div className="w-full bg-[#FAF7ED] text-[#1E1414] font-sans selection:bg-[#CBE282] selection:text-[#0C310A] min-h-screen">
-      {view === 'grid' ? (
+      {view === 'grid' && (
         <section className="bg-[#FAF7ED] px-[clamp(1.5rem,3.75587vw+0.619718rem,4rem)] pt-[clamp(7.5rem,6.5rem+3vw,10rem)] pb-28">
           {/* Header 2 Columns */}
           <div className="header relative z-[2] grid grid-cols-1 min-[940px]:grid-cols-2 items-end gap-6">
@@ -401,30 +434,37 @@ export const PortfolioPage: React.FC = () => {
             </>
           )}
         </section>
-      ) : (
-        /* Interactive MapLibre GL JS Map Mode (Lazy-loaded chunk) */
-        <div className="relative w-full h-[100dvh]">
-          <Suspense fallback={<div className="w-full h-[100dvh] bg-[#FAF7ED]" />}>
-            <PortfolioMapView
-              projects={filteredProjects}
-              activeProjectTitle={activeProjectTitle}
-              onSelectProject={handleSelectProject}
-              onNavigateDetail={handleNavigateDetail}
-            />
-          </Suspense>
+      )}
 
-          {/* Floating Filter + button at bottom right in Map mode */}
-          <button
-            type="button"
-            onClick={() => setIsFilterOpen(true)}
-            className="fixed bottom-[5.25rem] min-[640px]:bottom-8 right-[clamp(1.5rem,3.75587vw+0.619718rem,4rem)] z-[35] h-[46px] px-8 rounded-[104px] bg-[#FFFDF6] text-[#0C310A] text-[14px] leading-none shadow-[inset_0_0_0_1px_#0C310A,0_0.5rem_1.5rem_rgba(30,20,20,0.12)] hover:bg-[#D5E798] transition-colors inline-flex items-center gap-1.5 cursor-pointer"
-          >
-            <span>Filter</span>
-            {activeFilterCount > 0 && (
-              <span className="text-[#57772E] font-medium">({activeFilterCount})</span>
+      {/* Keep-alive Interactive MapLibre GL JS Map Mode: giữ nguyên 100% center, zoom & Popup khi đổi Map <-> Grid */}
+      {hasMountedMap && (
+        <div className={view === 'map' ? 'block' : 'hidden'} aria-hidden={view !== 'map'}>
+          <div className="relative w-full h-[100dvh]">
+            <Suspense fallback={<div className="w-full h-[100dvh] bg-[#FAF7ED]" />}>
+              <PortfolioMapView
+                projects={mapFilteredProjects}
+                activeProjectTitle={activeProjectTitle}
+                isVisible={view === 'map'}
+                onSelectProject={handleSelectProject}
+                onNavigateDetail={handleNavigateDetail}
+              />
+            </Suspense>
+
+            {/* Floating Filter + button at bottom right in Map mode */}
+            {view === 'map' && (
+              <button
+                type="button"
+                onClick={() => setIsFilterOpen(true)}
+                className="fixed bottom-[5.25rem] min-[640px]:bottom-8 right-[clamp(1.5rem,3.75587vw+0.619718rem,4rem)] z-[35] h-[46px] px-8 rounded-[104px] bg-[#FFFDF6] text-[#0C310A] text-[14px] leading-none shadow-[inset_0_0_0_1px_#0C310A,0_0.5rem_1.5rem_rgba(30,20,20,0.12)] hover:bg-[#D5E798] transition-colors inline-flex items-center gap-1.5 cursor-pointer"
+              >
+                <span>Filter</span>
+                {activeFilterCount > 0 && (
+                  <span className="text-[#57772E] font-medium">({activeFilterCount})</span>
+                )}
+                <span aria-hidden="true">+</span>
+              </button>
             )}
-            <span aria-hidden="true">+</span>
-          </button>
+          </div>
         </div>
       )}
 
@@ -439,7 +479,7 @@ export const PortfolioPage: React.FC = () => {
         selectedByGroup={selectedByGroup}
         onToggleFilter={handleToggleFilter}
         onClearFilters={handleClearFilters}
-        totalFilteredCount={filteredProjects.length}
+        totalFilteredCount={drawerFilteredCount}
       />
     </div>
   );

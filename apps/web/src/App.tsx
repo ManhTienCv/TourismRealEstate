@@ -51,6 +51,20 @@ const PortfolioDetailPage = lazy(() =>
 const APPROACH_ROUTES = ['/the-tie-approach', '/the-huts-approach', '/how-it-works/approach'];
 const SERVICES_ROUTES = ['/our-services', '/how-it-works/services'];
 
+function parsePortfolioDetailSlug(pathname: string): string | null {
+  const clean = pathname.replace(/\/+$/, '') || '/';
+  if (clean === '/portfolio' || !clean.startsWith('/portfolio/')) {
+    return null;
+  }
+  const rawSlug = clean.slice('/portfolio/'.length).trim();
+  if (!rawSlug) return null;
+  try {
+    return decodeURIComponent(rawSlug);
+  } catch {
+    return rawSlug;
+  }
+}
+
 export const App: React.FC = () => {
   const activeTab = useConfiguratorStore((s) => s.activeTab);
   const selectedSolutionSlug = useConfiguratorStore((s) => s.selectedSolutionSlug);
@@ -74,14 +88,14 @@ export const App: React.FC = () => {
   const [search, setSearch] = React.useState<string>(() =>
     typeof window !== 'undefined' ? window.location.search : ''
   );
-  const normalizedPath = pathname.replace(/\/$/, '') || '/';
+  const [portfolioDetailSlug, setPortfolioDetailSlug] = React.useState<string | null>(() =>
+    typeof window !== 'undefined' ? parsePortfolioDetailSlug(window.location.pathname) : null
+  );
+  const normalizedPath = pathname.replace(/\/+$/, '') || '/';
   const isGetStarted = normalizedPath.startsWith('/get-started');
   const isApproachPage = APPROACH_ROUTES.includes(normalizedPath);
   const isServicesPage = SERVICES_ROUTES.includes(normalizedPath);
-  const portfolioDetailSlug = normalizedPath.startsWith('/portfolio/')
-    ? normalizedPath.slice('/portfolio/'.length)
-    : null;
-  const isPortfolioIndexPage = normalizedPath === '/portfolio';
+  const isPortfolioIndexPage = normalizedPath === '/portfolio' && !portfolioDetailSlug;
   const isPortfolioMapView = React.useMemo(() => {
     if (!isPortfolioIndexPage) return false;
     const params = new URLSearchParams(search);
@@ -89,14 +103,27 @@ export const App: React.FC = () => {
     return params.get('view') !== 'grid';
   }, [isPortfolioIndexPage, search]);
 
-  // Sync route /housing-solutions/:slug, /standards/:slug, /what-is-a-standard, /the-tie-approach, /our-services, /portfolio, /field-report, and /get-started with browser history
+  // Sync route /housing-solutions/:slug, /standards/:slug, /what-is-a-standard, /the-tie-approach, /our-services, /portfolio, /portfolio/:slug, /field-report, and /get-started with browser history
   useEffect(() => {
     const handlePopState = () => {
       const path = window.location.pathname;
-      const cleanPath = path.replace(/\/$/, '') || '/';
+      const cleanPath = path.replace(/\/+$/, '') || '/';
+      const detailSlug = parsePortfolioDetailSlug(path);
       setPathname(path);
       setSearch(window.location.search);
-      if (path.startsWith('/housing-solutions/')) {
+      setPortfolioDetailSlug(detailSlug);
+
+      if (detailSlug) {
+        closeSolutionDetail();
+        closeStandardDetail();
+        closeWhatIsAStandard();
+        setActiveTab('portfolio');
+      } else if (cleanPath === '/portfolio') {
+        closeSolutionDetail();
+        closeStandardDetail();
+        closeWhatIsAStandard();
+        setActiveTab('portfolio');
+      } else if (path.startsWith('/housing-solutions/')) {
         const slug = path.replace('/housing-solutions/', '').replace(/\/$/, '');
         if (slug) {
           openSolutionDetail(slug);
@@ -109,16 +136,6 @@ export const App: React.FC = () => {
         if (slug) {
           openStandardDetail(slug);
         }
-      } else if (cleanPath === '/portfolio') {
-        closeSolutionDetail();
-        closeStandardDetail();
-        closeWhatIsAStandard();
-        setActiveTab('portfolio');
-      } else if (cleanPath.startsWith('/portfolio/')) {
-        closeSolutionDetail();
-        closeStandardDetail();
-        closeWhatIsAStandard();
-        setActiveTab('home');
       } else if (APPROACH_ROUTES.includes(cleanPath) || SERVICES_ROUTES.includes(cleanPath)) {
         closeSolutionDetail();
         closeStandardDetail();
@@ -135,15 +152,19 @@ export const App: React.FC = () => {
     const originalPushState = window.history.pushState;
     window.history.pushState = function (...args) {
       originalPushState.apply(this, args);
-      setPathname(window.location.pathname);
+      const nextPath = window.location.pathname;
+      setPathname(nextPath);
       setSearch(window.location.search);
+      setPortfolioDetailSlug(parsePortfolioDetailSlug(nextPath));
     };
 
     const originalReplaceState = window.history.replaceState;
     window.history.replaceState = function (...args) {
       originalReplaceState.apply(this, args);
-      setPathname(window.location.pathname);
+      const nextPath = window.location.pathname;
+      setPathname(nextPath);
       setSearch(window.location.search);
+      setPortfolioDetailSlug(parsePortfolioDetailSlug(nextPath));
     };
 
     handlePopState();
@@ -166,8 +187,10 @@ export const App: React.FC = () => {
 
   // Keep pathname updated with internal store changes
   useEffect(() => {
-    setPathname(window.location.pathname);
+    const nextPath = window.location.pathname;
+    setPathname(nextPath);
     setSearch(window.location.search);
+    setPortfolioDetailSlug(parsePortfolioDetailSlug(nextPath));
   }, [activeTab, selectedSolutionSlug, selectedStandardSlug, isWhatIsAStandard]);
 
   // Initialize Lenis Momentum / Inertia Scrolling (Matches Huts.com smooth luxury scroll physics)

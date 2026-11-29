@@ -10,7 +10,7 @@ import type {
 } from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import { AnimatePresence, motion } from 'framer-motion';
-import { PortfolioProjectItem } from './types';
+import { PortfolioCategory, PortfolioProjectItem } from './types';
 import {
   applyHutsPastelTheme,
   CLUSTER_TEXT_OFFSET,
@@ -21,9 +21,22 @@ import {
   PRIMARY_MAP_STYLE_URL,
 } from './mapStyle';
 
+function getUniqueCategories(categories: PortfolioCategory[]): PortfolioCategory[] {
+  const seen = new Set<string>();
+  return categories.filter((cat) => {
+    const normalizedTitle = cat.title.trim().toLowerCase();
+    if (!normalizedTitle || seen.has(normalizedTitle)) {
+      return false;
+    }
+    seen.add(normalizedTitle);
+    return true;
+  });
+}
+
 export interface PortfolioMapViewProps {
   projects: PortfolioProjectItem[];
   activeProjectTitle: string | null;
+  isVisible?: boolean;
   onSelectProject: (project: PortfolioProjectItem | null) => void;
   onNavigateDetail: (slug: string) => void;
 }
@@ -82,6 +95,7 @@ function toGeoJSON(
 export const PortfolioMapView: React.FC<PortfolioMapViewProps> = ({
   projects,
   activeProjectTitle,
+  isVisible = true,
   onSelectProject,
   onNavigateDetail,
 }) => {
@@ -144,12 +158,24 @@ export const PortfolioMapView: React.FC<PortfolioMapViewProps> = ({
     return () => mq.removeEventListener('change', handleChange);
   }, []);
 
-  // Nếu filter làm activeProject không còn nằm trong danh sách lọc -> tự đóng Popup
+  // Khi chuyển từ Grid -> Map (isVisible false -> true), ép canvas vẽ lại sắc nét giữ nguyên 100% camera
+  const prevVisibleRef = useRef<boolean>(isVisible);
   useEffect(() => {
-    if (activeProjectTitle && !activeProject) {
+    const wasVisible = prevVisibleRef.current;
+    prevVisibleRef.current = isVisible;
+    if (!wasVisible && isVisible && mapRef.current) {
+      window.requestAnimationFrame(() => {
+        mapRef.current?.resize();
+      });
+    }
+  }, [isVisible]);
+
+  // Nếu filter làm activeProject không còn nằm trong danh sách lọc khi Map đang hiện -> tự đóng Popup
+  useEffect(() => {
+    if (isVisible && activeProjectTitle && !activeProject) {
       onSelectProjectRef.current(null);
     }
-  }, [activeProjectTitle, activeProject]);
+  }, [isVisible, activeProjectTitle, activeProject]);
 
   // Khởi tạo MapLibre GL JS (chạy 1 lần khi mount)
   useEffect(() => {
@@ -620,84 +646,88 @@ export const PortfolioMapView: React.FC<PortfolioMapViewProps> = ({
       : `${activeProject.image}?w=700&q=80&auto=format`
     : '';
 
-  const renderPopupBody = (project: PortfolioProjectItem) => (
-    <>
-      <figure className="w-full aspect-[5/3.5] shrink-0 rounded-[8px] overflow-hidden bg-[#E9E4D4] relative">
-        {activeImageSrc ? (
-          <img
-            src={activeImageSrc}
-            alt={project.title}
-            draggable={false}
-            className="w-full h-full object-cover block select-none pointer-events-none"
-          />
-        ) : (
-          <div className="w-full h-full bg-[#E9E4D4]" />
-        )}
+  const renderPopupBody = (project: PortfolioProjectItem) => {
+    const uniqueCategories = getUniqueCategories(project.categories || []);
 
-        {!isDesktop && (
-          <button
-            type="button"
-            onClick={() => onSelectProject(null)}
-            aria-label="Close project preview"
-            className="absolute top-3 right-3 w-8 h-8 rounded-full bg-[#FFFDF6]/90 text-[#1E1414] flex items-center justify-center shadow-sm cursor-pointer hover:bg-[#FFFDF6]"
-          >
-            <svg viewBox="0 0 18 18" className="w-4 h-4" fill="none" aria-hidden="true">
-              <path
-                d="M2 2L16 16M16 2L2 16"
-                stroke="currentColor"
-                strokeWidth="1.6"
-                strokeLinecap="round"
-              />
-            </svg>
-          </button>
-        )}
-      </figure>
+    return (
+      <>
+        <figure className="w-full aspect-[5/3.5] shrink-0 rounded-[8px] overflow-hidden bg-[#E9E4D4] relative">
+          {activeImageSrc ? (
+            <img
+              src={activeImageSrc}
+              alt={project.title}
+              draggable={false}
+              className="w-full h-full object-cover block select-none pointer-events-none"
+            />
+          ) : (
+            <div className="w-full h-full bg-[#E9E4D4]" />
+          )}
 
-      <div className="flex flex-col gap-y-2">
-        <p className="font-sans text-[18px] leading-[1.3] font-normal text-[#1E1414]">
-          {project.title}
-        </p>
-        {project.readableLocation && (
-          <p className="font-sans text-[13.5px] leading-[1.35] text-[#664A42]">
-            {project.readableLocation}
+          {!isDesktop && (
+            <button
+              type="button"
+              onClick={() => onSelectProject(null)}
+              aria-label="Close project preview"
+              className="absolute top-3 right-3 w-8 h-8 rounded-full bg-[#FFFDF6]/90 text-[#1E1414] flex items-center justify-center shadow-sm cursor-pointer hover:bg-[#FFFDF6]"
+            >
+              <svg viewBox="0 0 18 18" className="w-4 h-4" fill="none" aria-hidden="true">
+                <path
+                  d="M2 2L16 16M16 2L2 16"
+                  stroke="currentColor"
+                  strokeWidth="1.6"
+                  strokeLinecap="round"
+                />
+              </svg>
+            </button>
+          )}
+        </figure>
+
+        <div className="flex flex-col gap-y-2">
+          <p className="font-sans text-[18px] leading-[1.3] font-normal text-[#1E1414]">
+            {project.title}
           </p>
-        )}
-        {project.categories.length > 0 && (
-          <div className="inline-flex flex-wrap gap-2 mt-2">
-            {project.categories.map((cat) => (
-              <span
-                key={cat.id}
-                className="text-[11.5px] text-[#1E1414] border border-[#D0D4C8] bg-[#FFFDF6]/40 rounded-full px-3 py-1 whitespace-nowrap"
-              >
-                {cat.title}
-              </span>
-            ))}
+          {project.readableLocation && (
+            <p className="font-sans text-[13.5px] leading-[1.35] text-[#664A42]">
+              {project.readableLocation}
+            </p>
+          )}
+          {uniqueCategories.length > 0 && (
+            <div className="inline-flex flex-wrap gap-2 mt-2">
+              {uniqueCategories.map((cat) => (
+                <span
+                  key={cat.id}
+                  className="text-[11.5px] text-[#1E1414] border border-[#D0D4C8] bg-[#FFFDF6]/40 rounded-full px-3 py-1 whitespace-nowrap"
+                >
+                  {cat.title}
+                </span>
+              ))}
+            </div>
+          )}
+        </div>
+
+        {!project.hidePage && (
+          <div className="border-t border-[#D0D4C8] pt-4 flex justify-center">
+            <a
+              href={`/portfolio/${project.slug}`}
+              onMouseDown={(e) => e.stopPropagation()}
+              onClick={(e) => {
+                if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
+                  return;
+                }
+                e.preventDefault();
+                e.stopPropagation();
+                onNavigateDetail(project.slug);
+              }}
+              className="inline-flex items-center gap-2 text-[14px] text-[#0C310A] hover:text-[#57772E] transition-colors cursor-pointer no-underline"
+            >
+              <span>Explore</span>
+              <span aria-hidden="true">→</span>
+            </a>
           </div>
         )}
-      </div>
-
-      {!project.hidePage && (
-        <div className="border-t border-[#D0D4C8] pt-4 flex justify-center">
-          <a
-            href={`/portfolio/${project.slug}`}
-            onMouseDown={(e) => e.stopPropagation()}
-            onClick={(e) => {
-              if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
-                return;
-              }
-              e.preventDefault();
-              e.stopPropagation();
-              onNavigateDetail(project.slug);
-            }}
-            className="inline-flex items-center gap-2 text-[14px] text-[#0C310A] hover:text-[#57772E] transition-colors cursor-pointer no-underline"
-          >
-            <span>Explore</span>
-            <span aria-hidden="true">→</span>
-          </a>
-        </div>
-      )}
-    </>
-  );
+      </>
+    );
+  };
 
   return (
     <section
@@ -730,7 +760,7 @@ export const PortfolioMapView: React.FC<PortfolioMapViewProps> = ({
       {typeof document !== 'undefined' &&
         createPortal(
           <AnimatePresence>
-            {!isDesktop && activeProject && (
+            {isVisible && !isDesktop && activeProject && (
               <motion.div
                 key={`mobile-popup-${activeProject.id}`}
                 data-lenis-prevent
