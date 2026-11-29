@@ -1,5 +1,6 @@
 /// <reference types="vite/client" />
-import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import * as maplibregl from 'maplibre-gl';
 import maplibreWorkerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url';
 import type {
@@ -86,7 +87,14 @@ export const PortfolioMapView: React.FC<PortfolioMapViewProps> = ({
 }) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<MapLibreMap | null>(null);
-  const popupRef = useRef<HTMLDivElement>(null);
+  const popupMarkerRef = useRef<maplibregl.Marker | null>(null);
+
+  const [markerEl] = useState<HTMLDivElement | null>(() => {
+    if (typeof document === 'undefined') return null;
+    const el = document.createElement('div');
+    el.className = 'tie-map-popup-marker';
+    return el;
+  });
 
   const [isMapReady, setIsMapReady] = useState(false);
   const [isDesktop, setIsDesktop] = useState<boolean>(() =>
@@ -142,20 +150,6 @@ export const PortfolioMapView: React.FC<PortfolioMapViewProps> = ({
       onSelectProjectRef.current(null);
     }
   }, [activeProjectTitle, activeProject]);
-
-  // Neo cứng tọa độ thẻ Popup 1:1 trực tiếp theo ghim trên Desktop bằng DOM transform 60fps (không kẹp mép màn hình)
-  const updatePopupPosition = useCallback(() => {
-    const map = mapRef.current;
-    const popupEl = popupRef.current;
-    const currentActive = activeProjectRef.current;
-
-    if (!map || !popupEl || !currentActive) {
-      return;
-    }
-
-    const pt = map.project([currentActive.location.lng, currentActive.location.lat]);
-    popupEl.style.transform = `translate3d(${pt.x + 24}px, ${pt.y - 28}px, 0) translateY(-50%)`;
-  }, []);
 
   // Khởi tạo MapLibre GL JS (chạy 1 lần khi mount)
   useEffect(() => {
@@ -264,10 +258,7 @@ export const PortfolioMapView: React.FC<PortfolioMapViewProps> = ({
     const canvasContainer = map.getCanvasContainer();
     const handleWheel = (e: WheelEvent) => {
       const targetEl = e.target as HTMLElement | null;
-      if (
-        targetEl &&
-        (!canvasContainer.contains(targetEl) || targetEl.closest('.marker-popup'))
-      ) {
+      if (targetEl && !canvasContainer.contains(targetEl)) {
         return;
       }
 
@@ -520,75 +511,39 @@ export const PortfolioMapView: React.FC<PortfolioMapViewProps> = ({
       if (!matched) return;
 
       onSelectProjectRef.current(matched);
-      const viewportW = containerEl.clientWidth;
       const viewportH = containerEl.clientHeight;
       const isDesktopNow = window.innerWidth >= 768;
       cancelWheelZoom();
 
       if (isDesktopNow) {
-        const pt = map.project([matched.location.lng, matched.location.lat]);
-        const popupEl = popupRef.current;
-        const popupW = popupEl?.offsetWidth || Math.min(340, Math.max(275, viewportW * 0.23));
-        const popupH = popupEl?.offsetHeight || 420;
-        const halfH = popupH / 2;
-
-        const safeLeft = 24;
-        const safeRight = viewportW - 28;
-        const safeTop = 104;
-        const safeBottom = viewportH - 108;
-
-        const pinLeft = pt.x - 24;
-        const popupRight = pt.x + 24 + popupW;
-        const centerY = pt.y - 28;
-        const popupTop = centerY - halfH;
-        const popupBottom = centerY + halfH;
-
-        let panX = 0;
-        if (popupRight > safeRight) {
-          panX = popupRight - safeRight;
-        }
-        if (pinLeft - panX < safeLeft) {
-          panX = pinLeft - safeLeft;
-        }
-
-        let panY = 0;
-        if (popupBottom > safeBottom) {
-          panY = popupBottom - safeBottom;
-        } else if (popupTop < safeTop) {
-          panY = popupTop - safeTop;
-        }
-
-        if (Math.abs(panX) >= 1 || Math.abs(panY) >= 1) {
-          map.panBy([panX, panY], {
-            duration: 480,
-            easing: (t) => 1 - Math.pow(1 - t, 3),
-          });
-        }
+        map.easeTo({
+          center: [matched.location.lng, matched.location.lat],
+          offset: [-175, 10],
+          duration: 850,
+          easing: (t) => 1 - Math.pow(1 - t, 3),
+        });
       } else {
         map.easeTo({
           center: [matched.location.lng, matched.location.lat],
           offset: [0, -Math.round(viewportH * 0.16)],
-          duration: 480,
+          duration: 800,
+          easing: (t) => 1 - Math.pow(1 - t, 3),
         });
       }
     });
-
-    const handleMove = () => {
-      updatePopupPosition();
-    };
-    map.on('move', handleMove);
-    map.on('resize', handleMove);
 
     return () => {
       cancelWheelZoom();
       canvasContainer.removeEventListener('wheel', handleWheel);
       window.clearTimeout(styleFallbackTimer);
       resizeObserver?.disconnect();
+      popupMarkerRef.current?.remove();
+      popupMarkerRef.current = null;
       mapRef.current = null;
       setIsMapReady(false);
       map.remove();
     };
-  }, [updatePopupPosition]);
+  }, []);
 
   // Cập nhật GeoJSON source mượt mà khi danh sách dự án sau lọc thay đổi
   useEffect(() => {
@@ -620,15 +575,32 @@ export const PortfolioMapView: React.FC<PortfolioMapViewProps> = ({
     }
   }, [activeId, isMapReady]);
 
-  // Đồng bộ tọa độ Popup 1:1 ngay khi chọn / bỏ chọn dự án hoặc thay đổi kích thước desktop
+  // Neo Desktop Popup bằng native maplibregl.Marker bám chặt [lng, lat] ở 60fps mọi mức zoom
   useEffect(() => {
-    if (!isDesktop || !activeProject) {
+    const map = mapRef.current;
+    if (isDesktop && isMapReady && activeProject?.location && map && markerEl) {
+      if (!popupMarkerRef.current) {
+        popupMarkerRef.current = new maplibregl.Marker({
+          element: markerEl,
+          anchor: 'left',
+          offset: [26, -28],
+        })
+          .setLngLat([activeProject.location.lng, activeProject.location.lat])
+          .addTo(map);
+      } else {
+        popupMarkerRef.current.setLngLat([
+          activeProject.location.lng,
+          activeProject.location.lat,
+        ]);
+      }
       return;
     }
-    updatePopupPosition();
-    const rafId = window.requestAnimationFrame(updatePopupPosition);
-    return () => window.cancelAnimationFrame(rafId);
-  }, [activeProject, isDesktop, isMapReady, updatePopupPosition]);
+
+    if (popupMarkerRef.current) {
+      popupMarkerRef.current.remove();
+      popupMarkerRef.current = null;
+    }
+  }, [activeProject, isDesktop, isMapReady, markerEl]);
 
   // Phím Escape đóng Popup (nhưng nhường ưu tiên nếu Filter Drawer đang mở)
   useEffect(() => {
@@ -650,13 +622,13 @@ export const PortfolioMapView: React.FC<PortfolioMapViewProps> = ({
 
   const renderPopupBody = (project: PortfolioProjectItem) => (
     <>
-      <figure className="relative rounded-[8px] overflow-hidden bg-[#E9E4D4] aspect-[5/3.5]">
+      <figure className="w-full aspect-[5/3.5] shrink-0 rounded-[8px] overflow-hidden bg-[#E9E4D4] relative">
         {activeImageSrc ? (
           <img
             src={activeImageSrc}
             alt={project.title}
             draggable={false}
-            className="w-full h-full object-cover block select-none"
+            className="w-full h-full object-cover block select-none pointer-events-none"
           />
         ) : (
           <div className="w-full h-full bg-[#E9E4D4]" />
@@ -708,11 +680,13 @@ export const PortfolioMapView: React.FC<PortfolioMapViewProps> = ({
         <div className="border-t border-[#D0D4C8] pt-4 flex justify-center">
           <a
             href={`/portfolio/${project.slug}`}
+            onMouseDown={(e) => e.stopPropagation()}
             onClick={(e) => {
               if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
                 return;
               }
               e.preventDefault();
+              e.stopPropagation();
               onNavigateDetail(project.slug);
             }}
             className="inline-flex items-center gap-2 text-[14px] text-[#0C310A] hover:text-[#57772E] transition-colors cursor-pointer no-underline"
@@ -725,63 +699,55 @@ export const PortfolioMapView: React.FC<PortfolioMapViewProps> = ({
     </>
   );
 
-  const initialDesktopTransform = (() => {
-    const map = mapRef.current;
-    if (!isDesktop || !activeProject || !map) return undefined;
-    const pt = map.project([activeProject.location.lng, activeProject.location.lat]);
-    return `translate3d(${pt.x + 24}px, ${pt.y - 28}px, 0) translateY(-50%)`;
-  })();
-
   return (
     <section
       data-lenis-prevent
-      className="relative w-full h-[100dvh] [overflow:clip] bg-[#F8F7F3]"
+      className="relative z-0 isolate w-full h-[100dvh] [overflow:clip] bg-[#FAF9F5]"
     >
       {/* MapLibre WebGL Container */}
       <div ref={containerRef} className="absolute inset-0 w-full h-full" />
 
-      {/* Desktop Marker Popup (Neo cứng 1:1 theo ghim qua wrapper transform, chống bôi đen chữ) */}
-      <AnimatePresence>
-        {isDesktop && activeProject && (
-          <div
-            key={`desktop-popup-${activeProject.id}`}
-            ref={popupRef}
-            style={initialDesktopTransform ? { transform: initialDesktopTransform } : undefined}
-            className="fixed top-0 left-0 z-[95] pointer-events-none will-change-transform"
-          >
-            <motion.div
-              initial={{ opacity: 0, scale: 0.96, y: 6 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.96, y: 6 }}
-              transition={{ duration: 0.2, ease: [0.33, 1, 0.68, 1] }}
-              onMouseDown={(e) => e.stopPropagation()}
-              onClick={(e) => e.stopPropagation()}
-              className="marker-popup pointer-events-auto select-none w-[clamp(275px,23vw,340px)] bg-[#FFFDF6] rounded-[24px] p-4 flex flex-col gap-y-3.5 shadow-[0_93px_26px_rgba(0,0,0,0),0_60px_24px_rgba(0,0,0,0.01),0_34px_20px_rgba(0,0,0,0.05),0_15px_15px_rgba(0,0,0,0.09),0_4px_8px_rgba(0,0,0,0.1)]"
-            >
-              {renderPopupBody(activeProject)}
-            </motion.div>
-          </div>
-        )}
-      </AnimatePresence>
-
-      {/* Mobile Bottom Sheet Marker Popup */}
-      <AnimatePresence>
-        {!isDesktop && activeProject && (
+      {/* Desktop Marker Popup (Render Portal thẳng vào native MapLibre Marker bám dính [lng, lat]) */}
+      {isDesktop &&
+        activeProject &&
+        markerEl &&
+        createPortal(
           <motion.div
-            key={`mobile-popup-${activeProject.id}`}
-            data-lenis-prevent
-            initial={{ y: '125%' }}
-            animate={{ y: '0%' }}
-            exit={{ y: '125%' }}
-            transition={{ duration: 0.4, ease: [0.645, 0.045, 0.355, 1] }}
-            onMouseDown={(e) => e.stopPropagation()}
+            key={activeProject.id}
+            initial={{ opacity: 0, scale: 0.97 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.18, ease: [0.33, 1, 0.68, 1] }}
+            onDragStart={(e) => e.preventDefault()}
             onClick={(e) => e.stopPropagation()}
-            className="marker-popup select-none fixed bottom-0 left-0 right-0 z-[110] w-full bg-[#FFFDF6] rounded-t-[24px] p-4 pb-12 flex flex-col gap-y-4 shadow-[0_-12px_36px_rgba(30,20,20,0.16)] max-h-[82dvh] overflow-y-auto"
+            className="marker-popup cursor-grab active:cursor-grabbing select-none w-[clamp(275px,23vw,340px)] bg-[#FFFDF6] rounded-[24px] p-4 flex flex-col gap-y-3.5 shadow-[0_93px_26px_rgba(0,0,0,0),0_60px_24px_rgba(0,0,0,0.01),0_34px_20px_rgba(0,0,0,0.05),0_15px_15px_rgba(0,0,0,0.09),0_4px_8px_rgba(0,0,0,0.1)]"
           >
             {renderPopupBody(activeProject)}
-          </motion.div>
+          </motion.div>,
+          markerEl
         )}
-      </AnimatePresence>
+
+      {/* Mobile Bottom Sheet Marker Popup (Portal ra document.body để trượt đè thanh đáy) */}
+      {typeof document !== 'undefined' &&
+        createPortal(
+          <AnimatePresence>
+            {!isDesktop && activeProject && (
+              <motion.div
+                key={`mobile-popup-${activeProject.id}`}
+                data-lenis-prevent
+                initial={{ y: '125%' }}
+                animate={{ y: '0%' }}
+                exit={{ y: '125%' }}
+                transition={{ duration: 0.4, ease: [0.645, 0.045, 0.355, 1] }}
+                onMouseDown={(e) => e.stopPropagation()}
+                onClick={(e) => e.stopPropagation()}
+                className="marker-popup select-none fixed bottom-0 left-0 right-0 z-[110] w-full bg-[#FFFDF6] rounded-t-[24px] p-4 pb-12 flex flex-col gap-y-4 shadow-[0_-12px_36px_rgba(30,20,20,0.16)] max-h-[82dvh] overflow-y-auto"
+              >
+                {renderPopupBody(activeProject)}
+              </motion.div>
+            )}
+          </AnimatePresence>,
+          document.body
+        )}
     </section>
   );
 };
