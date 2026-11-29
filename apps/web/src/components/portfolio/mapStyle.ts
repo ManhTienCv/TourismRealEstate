@@ -170,11 +170,11 @@ export function applyHutsPastelTheme(map: MapLibreMap): void {
             ['linear'],
             ['zoom'],
             3,
-            0.35,
+            0.32,
             6,
-            0.65,
+            0.62,
             10,
-            0.75,
+            0.72,
           ]);
         } catch {
           // Ignore unsupported paint property
@@ -185,7 +185,7 @@ export function applyHutsPastelTheme(map: MapLibreMap): void {
       if (id.includes('building')) {
         try {
           map.setPaintProperty(layer.id, 'fill-color', '#EFECE4');
-          map.setPaintProperty(layer.id, 'fill-opacity', 0.6);
+          map.setPaintProperty(layer.id, 'fill-opacity', 0.55);
         } catch {
           // Ignore unsupported paint property
         }
@@ -335,7 +335,7 @@ export function applyHutsPastelTheme(map: MapLibreMap): void {
             // Ignore unsupported zoom range
           }
           try {
-            map.setPaintProperty(layer.id, 'line-color', isCasing ? '#DFDDD3' : '#FFFFFF');
+            map.setPaintProperty(layer.id, 'line-color', isCasing ? '#DFDDD3' : '#ECEAE1');
             map.setPaintProperty(layer.id, 'line-opacity', [
               'interpolate',
               ['linear'],
