@@ -88,3 +88,9 @@ Dự án là một nền tảng PropTech tích hợp 2 phân hệ gắn kết ch
   - Ví dụ chuẩn:
     + `fix(cuon-ngang): tinh chỉnh công thức lưới 12 cột khớp 3 thẻ và tính động biên trượt cuối`
     + `refactor(don-dep): xóa bỏ 22 file ảnh raster thừa và 6 component không còn dùng`
+
+---
+
+# QUY TRÌNH SELF-REVIEW & KIỂM THỬ BẮT BUỘC
+
+- Sau mỗi lần thêm/sửa code, **TUYỆT ĐỐI KHÔNG** báo hoàn thành hoặc tự ý `git commit` ngay trước khi thực hiện trọn vẹn 5 bước (Đối chiếu diff & callers → Static Self-Review → Runtime Verification Gate gồm Typecheck/Build + Test/Script + Browser/Playwright kiểm 0 console/page/404 error → Vòng lặp tự sửa tối đa 3 vòng → Báo cáo đúng 4 mục) được quy định chi tiết tại `.agent/rules/self-review.md` và `.gemini/rules/self-review.md`.
