@@ -10,10 +10,22 @@ import {
   PortfolioDetailData,
   PortfolioDetailModules,
 } from '../components/portfolio/PortfolioDetailModules';
-import { PortfolioIndexData } from '../components/portfolio/types';
+import { PortfolioCategory, PortfolioIndexData } from '../components/portfolio/types';
 import { getLenis } from '../utils/smoothScroll';
 
 const PORTFOLIO_INDEX = portfolioIndexRaw as PortfolioIndexData;
+
+function getUniqueCategories(categories: PortfolioCategory[]): PortfolioCategory[] {
+  const seen = new Set<string>();
+  return categories.filter((cat) => {
+    const normalizedTitle = cat.title.trim().toLowerCase();
+    if (!normalizedTitle || seen.has(normalizedTitle)) {
+      return false;
+    }
+    seen.add(normalizedTitle);
+    return true;
+  });
+}
 
 export interface PortfolioDetailPageProps {
   slug: string;
@@ -52,6 +64,11 @@ export const PortfolioDetailPage: React.FC<PortfolioDetailPageProps> = ({ slug }
     staleTime: 30 * 60 * 1000,
     retry: 1,
   });
+
+  const categories = useMemo(
+    () => getUniqueCategories(project?.categories || []),
+    [project?.categories]
+  );
 
   // Cuộn lên đầu trang mỗi khi đổi slug
   useEffect(() => {
@@ -133,8 +150,6 @@ export const PortfolioDetailPage: React.FC<PortfolioDetailPageProps> = ({ slug }
     ? buildSanityImageUrl(project.mobileImage, 1080, 85)
     : desktopHeroUrl;
 
-  const categories = project.categories || [];
-
   return (
     <article className="bg-[#FAF7ED]">
       {/* Section 1: Hero detail-page-header 100dvh */}
@@ -162,7 +177,7 @@ export const PortfolioDetailPage: React.FC<PortfolioDetailPageProps> = ({ slug }
               {categories.map((cat) => (
                 <span
                   key={cat.id || cat.title}
-                  className="tag dark px-[clamp(0.5rem,0.323944rem+0.751174vw,1rem)] py-[clamp(0.25rem,0.161972rem+0.375587vw,0.5rem)] rounded-full bg-[#1E1414]/30 backdrop-blur-[8px] border border-[#534E4A] text-[#FFFDF6] text-[clamp(0.625rem,0.580986rem+0.187793vw,0.75rem)] leading-[1.5] tracking-[clamp(-0.0075rem,-0.00580986rem-0.00187793vw,-0.00625rem)] whitespace-nowrap"
+                  className="tag dark px-[clamp(0.5rem,0.323944rem+0.751174vw,1rem)] py-[clamp(0.25rem,0.161972rem+0.375587vw,0.5rem)] rounded-full !bg-[#1E1414]/35 backdrop-blur-[8px] !border-[#534E4A] !text-[#FFFDF6] text-[clamp(0.625rem,0.580986rem+0.187793vw,0.75rem)] leading-[1.5] tracking-[clamp(-0.0075rem,-0.00580986rem-0.00187793vw,-0.00625rem)] whitespace-nowrap"
                 >
                   {cat.title}
                 </span>

@@ -17,6 +17,45 @@ const PortfolioMapView = lazy(() => import('../components/portfolio/PortfolioMap
 const portfolioIndex = portfolioIndexRaw as PortfolioIndexData;
 const BATCH_SIZE = 18;
 
+const AREA_TIER_BY_ID: Record<string, number> = {};
+const AREA_TIER_BY_LABEL: Record<string, number> = {};
+
+const AREA_GROUP = portfolioIndex.filterGroups.find((g) => g.key === 'area');
+if (AREA_GROUP) {
+  AREA_GROUP.options.forEach((opt, idx) => {
+    AREA_TIER_BY_ID[opt.id] = idx;
+    AREA_TIER_BY_LABEL[opt.label.trim().toLowerCase().replace(/\s+/g, '')] = idx;
+  });
+}
+
+function getAreaTierRank(project: PortfolioProjectItem): number {
+  let matchedTier = Number.POSITIVE_INFINITY;
+  for (const cat of project.categories || []) {
+    if (cat.id in AREA_TIER_BY_ID) {
+      matchedTier = Math.min(matchedTier, AREA_TIER_BY_ID[cat.id]);
+      continue;
+    }
+    const compactLabel = cat.title.trim().toLowerCase().replace(/\s+/g, '');
+    if (compactLabel in AREA_TIER_BY_LABEL) {
+      matchedTier = Math.min(matchedTier, AREA_TIER_BY_LABEL[compactLabel]);
+    }
+  }
+  if (Number.isFinite(matchedTier)) {
+    return matchedTier;
+  }
+
+  if (project.sqft > 0) {
+    if (project.sqft < 500) return 0;
+    if (project.sqft < 1000) return 1;
+    if (project.sqft < 1500) return 2;
+    if (project.sqft < 2000) return 3;
+    if (project.sqft < 3000) return 4;
+    return 5;
+  }
+
+  return 999;
+}
+
 const SORT_OPTIONS: { key: SortOption; label: string; direction: 'up' | 'down' }[] = [
   { key: 'sqft-asc', label: 'Square Footage', direction: 'up' },
   { key: 'sqft-desc', label: 'Square Footage', direction: 'down' },
@@ -156,7 +195,6 @@ export const PortfolioPage: React.FC = () => {
     if (typeof window !== 'undefined') {
       window.history.pushState({}, '', `/portfolio/${slug}`);
       window.dispatchEvent(new PopStateEvent('popstate'));
-      scrollPortfolioTop();
     }
   }, []);
 
@@ -233,41 +271,47 @@ export const PortfolioPage: React.FC = () => {
     [selectedByGroup]
   );
 
-  // Sắp xếp Grid theo sqft / bedrooms
+  // Sắp xếp Grid: mặc định "sqft-asc" xếp theo bậc nhãn Area và giữ nguyên thứ tự gốc trong từng bậc
   const sortedProjects = useMemo(() => {
-    const list = [...gridFilteredProjects];
+    const indexed = gridFilteredProjects.map((project, origIdx) => ({ project, origIdx }));
 
-    list.sort((a, b) => {
+    indexed.sort((a, b) => {
       if (sortBy === 'sqft-asc') {
-        const sa = a.sqft > 0 ? a.sqft : Number.POSITIVE_INFINITY;
-        const sb = b.sqft > 0 ? b.sqft : Number.POSITIVE_INFINITY;
-        if (sa !== sb) return sa - sb;
-        return a.title.localeCompare(b.title);
+        const rankA = getAreaTierRank(a.project);
+        const rankB = getAreaTierRank(b.project);
+        if (rankA !== rankB) return rankA - rankB;
+        return a.origIdx - b.origIdx;
       }
 
       if (sortBy === 'sqft-desc') {
-        const sa = a.sqft > 0 ? a.sqft : -1;
-        const sb = b.sqft > 0 ? b.sqft : -1;
-        if (sa !== sb) return sb - sa;
-        return a.title.localeCompare(b.title);
+        const rankA = getAreaTierRank(a.project);
+        const rankB = getAreaTierRank(b.project);
+        const descA = rankA === 999 ? -1 : rankA;
+        const descB = rankB === 999 ? -1 : rankB;
+        if (descA !== descB) return descB - descA;
+        return b.origIdx - a.origIdx;
       }
 
       if (sortBy === 'bed-asc') {
-        const ba = a.bedroomsNum >= 0 ? a.bedroomsNum : 999;
-        const bb = b.bedroomsNum >= 0 ? b.bedroomsNum : 999;
+        const ba = a.project.bedroomsNum >= 0 ? a.project.bedroomsNum : 999;
+        const bb = b.project.bedroomsNum >= 0 ? b.project.bedroomsNum : 999;
         if (ba !== bb) return ba - bb;
-        const sa = a.sqft > 0 ? a.sqft : Number.POSITIVE_INFINITY;
-        const sb = b.sqft > 0 ? b.sqft : Number.POSITIVE_INFINITY;
-        return sa - sb;
+        const sa = a.project.sqft > 0 ? a.project.sqft : Number.POSITIVE_INFINITY;
+        const sb = b.project.sqft > 0 ? b.project.sqft : Number.POSITIVE_INFINITY;
+        if (sa !== sb) return sa - sb;
+        return a.origIdx - b.origIdx;
       }
 
-      if (b.bedroomsNum !== a.bedroomsNum) return b.bedroomsNum - a.bedroomsNum;
-      const sa = a.sqft > 0 ? a.sqft : -1;
-      const sb = b.sqft > 0 ? b.sqft : -1;
-      return sb - sa;
+      if (b.project.bedroomsNum !== a.project.bedroomsNum) {
+        return b.project.bedroomsNum - a.project.bedroomsNum;
+      }
+      const sa = a.project.sqft > 0 ? a.project.sqft : -1;
+      const sb = b.project.sqft > 0 ? b.project.sqft : -1;
+      if (sb !== sa) return sb - sa;
+      return b.origIdx - a.origIdx;
     });
 
-    return list;
+    return indexed.map((item) => item.project);
   }, [gridFilteredProjects, sortBy]);
 
   const visibleProjects = useMemo(
@@ -282,10 +326,10 @@ export const PortfolioPage: React.FC = () => {
   return (
     <div className="w-full bg-[#FAF7ED] text-[#1E1414] font-sans selection:bg-[#CBE282] selection:text-[#0C310A] min-h-screen">
       {view === 'grid' && (
-        <section className="bg-[#FAF7ED] px-[clamp(1.5rem,3.75587vw+0.619718rem,4rem)] pt-[clamp(7.5rem,6.5rem+3vw,10rem)] pb-28">
+        <section className="bg-[#FAF7ED] px-[clamp(1.5rem,3.75587vw+0.619718rem,4rem)] pt-[clamp(9.5rem,8.4rem+3.2vw,12rem)] pb-28">
           {/* Header 2 Columns */}
           <div className="header relative z-[2] grid grid-cols-1 min-[940px]:grid-cols-2 items-end gap-6">
-            <h5 className="huts-h5 max-w-[540px]">{portfolioIndex.introText}</h5>
+            <h5 className="huts-h5 max-w-[40rem]">{portfolioIndex.introText}</h5>
 
             <menu className="flex items-center justify-end min-[940px]:ml-auto gap-x-[clamp(1rem,0.647887rem+1.50235vw,2rem)]">
               {/* Sort Dropdown */}

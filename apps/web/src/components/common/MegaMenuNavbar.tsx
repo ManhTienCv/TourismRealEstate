@@ -410,7 +410,7 @@ export const MegaMenuNavbar: React.FC = () => {
           </a>
 
           {/* Right Group: Navigation Links & CTA Button gathered together */}
-          <div className="flex items-center gap-6 lg:gap-7 ml-auto">
+          <div className="flex items-center gap-x-[clamp(1.125rem,0.9rem+0.8vw,1.75rem)] ml-auto">
             
             {/* Desktop Navigation Links (HUTS typography: 14px leading-none font-normal, gap-x-6) */}
             <nav className="hidden lg:flex items-center gap-x-6 font-sans text-[14px] leading-none font-normal">
@@ -548,7 +548,7 @@ export const MegaMenuNavbar: React.FC = () => {
               withArrow={false}
               onMouseEnter={() => handleItemMouseEnter(null)}
               onClick={() => openConfigurator()}
-              className="shrink-0 h-[38px] px-5 text-[14px] leading-none font-normal rounded-[104px]"
+              className="shrink-0 h-[38px] text-[14px] leading-none font-normal rounded-[104px]"
             >
               Get Started
             </HutsButton>

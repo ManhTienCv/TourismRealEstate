@@ -2,7 +2,6 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion, useMotionValue, useScroll, useSpring, useTransform } from 'framer-motion';
 import portfolioIndexRaw from '../../data/portfolioIndex.json';
 import { HutsButton } from '../common/HutsButton';
-import { getLenis } from '../../utils/smoothScroll';
 import { PortfolioProjectCard } from './PortfolioProjectCard';
 import { PortfolioCategory, PortfolioIndexData, PortfolioLocation, PortfolioProjectItem } from './types';
 
@@ -246,12 +245,6 @@ export function navigateSpa(rawUrl: string): void {
   const target = normalizeInternalPath(rawUrl);
   window.history.pushState({}, '', target);
   window.dispatchEvent(new PopStateEvent('popstate'));
-  const lenis = getLenis();
-  if (lenis) {
-    lenis.scrollTo(0, { immediate: true });
-  } else {
-    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
-  }
 }
 
 export function hasNonEmptyBlockText(blocks?: PortableTextItem[]): boolean {
@@ -276,6 +269,7 @@ export interface AutoPauseVideoProps {
   poster?: string;
   className?: string;
   ariaLabel?: string;
+  active?: boolean;
 }
 
 export const AutoPauseVideo: React.FC<AutoPauseVideoProps> = ({
@@ -283,8 +277,12 @@ export const AutoPauseVideo: React.FC<AutoPauseVideoProps> = ({
   poster,
   className = 'w-full h-full object-cover block',
   ariaLabel,
+  active = true,
 }) => {
   const videoRef = useRef<HTMLVideoElement | null>(null);
+  const isIntersectingRef = useRef<boolean>(false);
+  const activeRef = useRef<boolean>(active);
+  activeRef.current = active;
 
   useEffect(() => {
     const videoEl = videoRef.current;
@@ -293,7 +291,8 @@ export const AutoPauseVideo: React.FC<AutoPauseVideoProps> = ({
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
-          if (entry.isIntersecting) {
+          isIntersectingRef.current = entry.isIntersecting;
+          if (activeRef.current && entry.isIntersecting) {
             videoEl.play().catch(() => {
               // Bỏ qua nếu trình duyệt hạn chế autoplay trước khi có tương tác
             });
@@ -306,8 +305,25 @@ export const AutoPauseVideo: React.FC<AutoPauseVideoProps> = ({
     );
 
     observer.observe(videoEl);
-    return () => observer.disconnect();
+
+    return () => {
+      isIntersectingRef.current = false;
+      videoEl.pause();
+      observer.disconnect();
+    };
   }, [src]);
+
+  useEffect(() => {
+    const videoEl = videoRef.current;
+    if (!videoEl) return;
+    if (active && isIntersectingRef.current) {
+      videoEl.play().catch(() => {
+        // Bỏ qua nếu trình duyệt hạn chế autoplay trước khi có tương tác
+      });
+    } else {
+      videoEl.pause();
+    }
+  }, [active]);
 
   return (
     <video
@@ -1165,28 +1181,34 @@ const AccordionSection: React.FC<{
       if (validIndex === -1) return null;
 
       return (
-        <div className={`hidden min-[940px]:block ${MEDIA_RADIUS_CLASS} relative bg-[#E9E4D4]`}>
+        <div
+          className={`hidden min-[940px]:block aspect-[1670/1096] ${MEDIA_RADIUS_CLASS} relative bg-[#E9E4D4]`}
+        >
           {rowMedias.map((media, idx) => {
             if (!media || !resolveMediaHasContent(media)) return null;
-            const isActive =
-              (activeIndex >= 0 ? activeIndex : lastMediaIndex) === idx ||
-              (activeIndex === -1 && lastMediaIndex < 0 && idx === validIndex);
-            const isBaseLayer = idx === validIndex;
+            const visibleIdx =
+              activeIndex >= 0
+                ? activeIndex
+                : lastMediaIndex >= 0
+                  ? lastMediaIndex
+                  : validIndex;
+            const isVisibleMedia = visibleIdx === idx;
+            const isPlayingVideo = activeIndex === idx;
 
             return (
               <div
                 key={idx}
-                className={`${
-                  isBaseLayer ? 'relative' : 'absolute inset-0 w-full h-full'
-                } transition-opacity duration-350 ${
-                  isActive ? 'opacity-100 z-10' : 'opacity-0 z-0 pointer-events-none'
+                className={`absolute inset-0 w-full h-full transition-opacity duration-350 ${
+                  isVisibleMedia ? 'opacity-100 z-10' : 'opacity-0 z-0 pointer-events-none'
                 }`}
               >
                 {media.mediaType === 'video' && media.video?.asset?.url ? (
                   <AutoPauseVideo
                     src={media.video.asset.url}
                     poster={getMediaPosterUrl(media, 1200)}
-                    className="w-full h-auto block object-cover"
+                    ariaLabel={media.caption || rows[idx]?.headline || ''}
+                    active={isPlayingVideo}
+                    className="w-full h-full object-cover block"
                   />
                 ) : media.image?.asset?.url ? (
                   <img
@@ -1208,13 +1230,20 @@ const AccordionSection: React.FC<{
     const mainMedia = module.mainMedia || rows.find((r) => resolveMediaHasContent(r.rowMedia))?.rowMedia;
     if (!mainMedia || !resolveMediaHasContent(mainMedia)) return null;
 
+    const isVideoMain = mainMedia.mediaType === 'video' && Boolean(mainMedia.video?.asset?.url);
+
     return (
-      <div className={`${MEDIA_RADIUS_CLASS} relative bg-[#E9E4D4]`}>
-        {mainMedia.mediaType === 'video' && mainMedia.video?.asset?.url ? (
+      <div
+        className={`${MEDIA_RADIUS_CLASS} relative bg-[#E9E4D4] ${
+          isVideoMain ? 'aspect-video' : ''
+        }`}
+      >
+        {isVideoMain && mainMedia.video?.asset?.url ? (
           <AutoPauseVideo
             src={mainMedia.video.asset.url}
             poster={getMediaPosterUrl(mainMedia, 1200)}
-            className="w-full aspect-video object-cover block"
+            ariaLabel={mainMedia.caption || 'Project feature video'}
+            className="w-full h-full object-cover block"
           />
         ) : mainMedia.image?.asset?.url ? (
           <img
@@ -1298,7 +1327,9 @@ const AccordionSection: React.FC<{
                     >
                       <div className="pb-[clamp(1rem,0.823944rem+0.751174vw,1.5rem)]">
                         {isMultiMedia && mobileMedia && resolveMediaHasContent(mobileMedia) && (
-                          <div className={`min-[940px]:hidden mb-4 ${MEDIA_RADIUS_CLASS} bg-[#E9E4D4]`}>
+                          <div
+                            className={`min-[940px]:hidden mb-4 aspect-[16/10] ${MEDIA_RADIUS_CLASS} bg-[#E9E4D4]`}
+                          >
                             <SingleMediaElement
                               media={mobileMedia}
                               altFallback={row.headline || ''}
@@ -1443,10 +1474,12 @@ const CardsAcrossSection: React.FC<{
           ))}
         </div>
 
-        <div>
+        <div className="flex justify-center">
           <HutsButton
+            variant="primary"
             withArrow
             href={ctaUrl}
+            className="mx-auto"
             onClick={(e) => {
               if (ctaUrl.startsWith('/')) {
                 e.preventDefault();

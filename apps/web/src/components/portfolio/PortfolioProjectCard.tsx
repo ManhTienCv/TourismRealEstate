@@ -1,5 +1,4 @@
 import React, { useMemo } from 'react';
-import { getLenis } from '../../utils/smoothScroll';
 import { PortfolioCategory, PortfolioProjectItem } from './types';
 
 function getUniqueCategories(categories: PortfolioCategory[]): PortfolioCategory[] {
@@ -49,12 +48,6 @@ export const PortfolioProjectCard: React.FC<PortfolioProjectCardProps> = ({ proj
       const targetUrl = `/portfolio/${project.slug}`;
       window.history.pushState({}, '', targetUrl);
       window.dispatchEvent(new PopStateEvent('popstate'));
-      const lenis = getLenis();
-      if (lenis) {
-        lenis.scrollTo(0, { immediate: true });
-      } else {
-        window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
-      }
     }
   };
 
@@ -90,7 +83,7 @@ export const PortfolioProjectCard: React.FC<PortfolioProjectCardProps> = ({ proj
           {project.title}
         </h5>
         {project.readableLocation && (
-          <p className="text-[13.5px] leading-[1.4] text-[#664A42] mt-1">
+          <p className="huts-p mt-0.5">
             {project.readableLocation}
           </p>
         )}

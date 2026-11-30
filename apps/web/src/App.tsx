@@ -1,7 +1,8 @@
-import React, { Suspense, lazy, useEffect } from 'react';
+import React, { Suspense, lazy, useCallback, useEffect } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
 import Lenis from 'lenis';
 import 'lenis/dist/lenis.css';
-import { setLenis } from './utils/smoothScroll';
+import { getLenis, setLenis } from './utils/smoothScroll';
 import { useConfiguratorStore } from './store/useConfiguratorStore';
 import { MegaMenuNavbar } from './components/common/MegaMenuNavbar';
 import { Footer } from './components/common/Footer';
@@ -234,66 +235,102 @@ export const App: React.FC = () => {
     };
   }, []);
 
+  const scrollTop = useCallback(() => {
+    if (typeof window === 'undefined') return;
+    const lenis = getLenis();
+    if (lenis) {
+      lenis.scrollTo(0, { immediate: true });
+    } else {
+      window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+    }
+  }, []);
+
+  const routeTransitionKey =
+    normalizedPath !== '/'
+      ? normalizedPath
+      : activeTab !== 'home'
+        ? `tab:${activeTab}`
+        : selectedStandardSlug
+          ? `std:${selectedStandardSlug}`
+          : selectedSolutionSlug
+            ? `sol:${selectedSolutionSlug}`
+            : '/';
+
   return (
-    <div className="min-h-screen bg-tie-bg text-tie-ink flex flex-col font-sans selection:bg-tie-pine selection:text-tie-bg">
+    <div className="min-h-screen bg-[#FAF7ED] text-tie-ink flex flex-col font-sans selection:bg-tie-pine selection:text-tie-bg">
       {/* 1. Global MegaMenu Sticky Navigation Bar */}
       <MegaMenuNavbar />
 
-      {/* 2. Main Page Content (Matching exact Huts.com narrative flow) */}
-      <main className="flex-1">
-        {portfolioDetailSlug ? (
-          <Suspense fallback={<div className="min-h-screen bg-[#FAF7ED]" />}>
-            <PortfolioDetailPage slug={portfolioDetailSlug} />
-          </Suspense>
-        ) : isPortfolioIndexPage ? (
-          <Suspense fallback={<div className="min-h-screen bg-[#FAF7ED]" />}>
-            <PortfolioPage />
-          </Suspense>
-        ) : isApproachPage ? (
-          <Suspense fallback={<div className="min-h-screen bg-[#FAF7ED]" />}>
-            <TheApproachPage />
-          </Suspense>
-        ) : isServicesPage ? (
-          <Suspense fallback={<div className="min-h-screen bg-[#FAF7ED]" />}>
-            <OurServicesPage />
-          </Suspense>
-        ) : activeTab === 'field-report' ? (
-          <Suspense fallback={<div className="min-h-screen bg-[#FAF7ED]" />}>
-            <FieldReportPortal />
-          </Suspense>
-        ) : isWhatIsAStandard || activeTab === 'standards' ? (
-          <Suspense fallback={<div className="min-h-screen bg-[#FAF7ED]" />}>
-            <WhatIsAStandardPage />
-          </Suspense>
-        ) : selectedStandardSlug ? (
-          <Suspense fallback={<div className="min-h-screen bg-[#FAF7ED]" />}>
-            <StandardDetailPage slug={selectedStandardSlug} />
-          </Suspense>
-        ) : selectedSolutionSlug ? (
-          <Suspense fallback={<div className="min-h-screen bg-[#FAF7ED]" />}>
-            <HousingSolutionPage slug={selectedSolutionSlug} />
-          </Suspense>
-        ) : (
-          <>
-            {/* 01. Hero with wide cinematic photography, headline & pro-forma teaser */}
-            <HeroSection />
+      {/* 2. Main Page Content (AnimatePresence mode="wait" chuyển cảnh mượt, giữ nguyên query để bảo toàn Map Keep-Alive) */}
+      <main className="flex-1 bg-[#FAF7ED]">
+        <AnimatePresence mode="wait" initial={false} onExitComplete={scrollTop}>
+          <motion.div
+            key={routeTransitionKey}
+            initial={{ opacity: 0 }}
+            animate={{
+              opacity: 1,
+              transition: { duration: 0.4, ease: [0.33, 1, 0.68, 1] },
+            }}
+            exit={{
+              opacity: 0,
+              transition: { duration: 0.26, ease: [0.33, 1, 0.68, 1] },
+            }}
+          >
+            {portfolioDetailSlug ? (
+              <Suspense fallback={<div className="min-h-screen bg-[#FAF7ED]" />}>
+                <PortfolioDetailPage slug={portfolioDetailSlug} />
+              </Suspense>
+            ) : isPortfolioIndexPage ? (
+              <Suspense fallback={<div className="min-h-screen bg-[#FAF7ED]" />}>
+                <PortfolioPage />
+              </Suspense>
+            ) : isApproachPage ? (
+              <Suspense fallback={<div className="min-h-screen bg-[#FAF7ED]" />}>
+                <TheApproachPage />
+              </Suspense>
+            ) : isServicesPage ? (
+              <Suspense fallback={<div className="min-h-screen bg-[#FAF7ED]" />}>
+                <OurServicesPage />
+              </Suspense>
+            ) : activeTab === 'field-report' ? (
+              <Suspense fallback={<div className="min-h-screen bg-[#FAF7ED]" />}>
+                <FieldReportPortal />
+              </Suspense>
+            ) : isWhatIsAStandard || activeTab === 'standards' ? (
+              <Suspense fallback={<div className="min-h-screen bg-[#FAF7ED]" />}>
+                <WhatIsAStandardPage />
+              </Suspense>
+            ) : selectedStandardSlug ? (
+              <Suspense fallback={<div className="min-h-screen bg-[#FAF7ED]" />}>
+                <StandardDetailPage slug={selectedStandardSlug} />
+              </Suspense>
+            ) : selectedSolutionSlug ? (
+              <Suspense fallback={<div className="min-h-screen bg-[#FAF7ED]" />}>
+                <HousingSolutionPage slug={selectedSolutionSlug} />
+              </Suspense>
+            ) : (
+              <>
+                {/* 01. Hero with wide cinematic photography, headline & pro-forma teaser */}
+                <HeroSection />
 
-            {/* 02. "Whatever type of place you have in mind" (8 Botanical white cards) */}
-            <UseCaseSelector />
+                {/* 02. "Whatever type of place you have in mind" (8 Botanical white cards) */}
+                <UseCaseSelector />
 
-            {/* 03. "We do it across the country" & "Using a process built around you" (Exact Match to User Image 1) */}
-            <NarrativeJourneySection />
+                {/* 03. "We do it across the country" & "Using a process built around you" (Exact Match to User Image 1) */}
+                <NarrativeJourneySection />
 
-            {/* 04. "It all starts with our Standards" (Modular 3D Axonometric cards) */}
-            <StandardsCatalogGrid />
+                {/* 04. "It all starts with our Standards" (Modular 3D Axonometric cards) */}
+                <StandardsCatalogGrid />
 
-            {/* 06. "And we can build it for you on your land" (Realized Projects Photography stack) */}
-            <RealizedPortfolioSection />
+                {/* 06. "And we can build it for you on your land" (Realized Projects Photography stack) */}
+                <RealizedPortfolioSection />
 
-            {/* 07. Client Testimonial & 4 Massive Stat Counters (200K+, 18, ±5.0%, 5,000+) */}
-            <TrustMetricsSection />
-          </>
-        )}
+                {/* 07. Client Testimonial & 4 Massive Stat Counters (200K+, 18, ±5.0%, 5,000+) */}
+                <TrustMetricsSection />
+              </>
+            )}
+          </motion.div>
+        </AnimatePresence>
       </main>
 
       {/* Interactive Drawers & Modals (Mounted & chunk-loaded only when opened) */}
