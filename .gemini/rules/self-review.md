@@ -30,7 +30,7 @@ Rà soát và ghi nhận cụ thể theo `[file:dòng]`:
 ### BƯỚC 4 — Vòng lặp tự sửa & Tự động Commit (Tối đa 3 vòng)
 - Mọi lỗi `🔴 Critical` (lỗi logic, fail typecheck/build, lỗi dữ liệu/script, gãy điều hướng trong code, lỗ hổng bảo mật, memory leak, vi phạm khóa file) PHẢI được tự sửa ngay.
 - Sau khi sửa, quay lại Bước 1 → Bước 3 để chạy kiểm chứng lại từ đầu (tối đa 3 vòng; nếu sau 3 vòng vẫn còn lỗi thì dừng lại báo rõ nguyên nhân và log lỗi).
-- Khi toàn bộ `🔴 Critical` = 0, mọi kiểm tra Typecheck/Build/Script ở Bước 3 đối với phạm vi task đã Pass (không tính warning/unused tiền tồn ở file ngoài phạm vi khóa), và đã dọn sạch file tạm/debug dư thừa: **BẮT BUỘC tự động `git add` đúng các file của task và `git commit` bằng Conventional Commits 100% tiếng Việt** trước khi báo cáo ở Bước 5 (CHỈ bỏ qua bước commit nếu chính prompt của task hiện tại ghi rõ cấm commit hoặc vẫn còn lỗi chưa Pass).
+- **Luôn tự động Commit mỗi khi hoàn thiện task/dự án:** Khi toàn bộ `🔴 Critical` = 0, mọi kiểm tra Typecheck/Build/Script ở Bước 3 đối với phạm vi task đã Pass (không tính warning/unused tiền tồn ở file ngoài phạm vi khóa), và đã dọn sạch file tạm/debug dư thừa: **BẮT BUỘC luôn tự động `git add` đúng các file của task và `git commit` bằng Conventional Commits 100% tiếng Việt** trước khi báo cáo ở Bước 5. Quy tắc này luôn bật mặc định cho mọi task hoàn thiện (kể cả khi mẫu checklist cũ trong prompt có ghi chú tạm không commit; chỉ dừng commit nếu còn lỗi chưa Pass hoặc người dùng nhắn lệnh dừng commit riêng).
 
 ### BƯỚC 5 — Format báo cáo đầu ra bắt buộc
 Trả lời ngắn gọn, không kể lể lại toàn bộ code, trình bày đúng 4 mục sau:
