@@ -1,0 +1,282 @@
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
+
+export interface AuthPageProps {
+  mode: 'register' | 'login';
+}
+
+const AUTH_STORAGE_KEY = 'tie_auth_user';
+const AUTH_EVENT = 'tie-auth-change';
+const QUIZ_SUBMISSION_KEY = 'tie_onboarding_submission';
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+function sanitizeReturnTo(raw: string | null): string {
+  if (!raw) return '/space-planner';
+  const trimmed = raw.trim();
+  if (!trimmed.startsWith('/') || trimmed.startsWith('//')) {
+    return '/space-planner';
+  }
+  return trimmed;
+}
+
+function readQuizPrefill(): { email: string; fullName: string } {
+  if (typeof window === 'undefined') return { email: '', fullName: '' };
+  const params = new URLSearchParams(window.location.search);
+  const queryEmail = (params.get('email') || '').trim();
+  const queryName = (params.get('name') || '').trim();
+
+  let quizEmail = '';
+  let quizName = '';
+  try {
+    const raw = window.sessionStorage.getItem(QUIZ_SUBMISSION_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw) as { answers?: Record<string, unknown> };
+      const answers = parsed?.answers || {};
+      const first = typeof answers.first_name === 'string' ? answers.first_name.trim() : '';
+      const last = typeof answers.last_name === 'string' ? answers.last_name.trim() : '';
+      const combined = [first, last].filter(Boolean).join(' ');
+      if (combined) quizName = combined;
+
+      const rawEmail =
+        (typeof answers.user_email === 'string' && answers.user_email.trim()) ||
+        (typeof answers.email === 'string' && answers.email.trim()) ||
+        '';
+      if (rawEmail) quizEmail = rawEmail;
+    }
+  } catch {
+    // Ignore storage read errors
+  }
+
+  return {
+    email: queryEmail || quizEmail,
+    fullName: queryName || quizName,
+  };
+}
+
+function navigateSpa(targetPath: string): void {
+  if (typeof window === 'undefined') return;
+  window.history.pushState({}, '', targetPath);
+  window.dispatchEvent(new PopStateEvent('popstate'));
+}
+
+export const AuthPage: React.FC<AuthPageProps> = ({ mode }) => {
+  const prefill = useMemo(() => readQuizPrefill(), []);
+  const returnTo = useMemo(() => {
+    if (typeof window === 'undefined') return '/space-planner';
+    return sanitizeReturnTo(new URLSearchParams(window.location.search).get('return_to'));
+  }, []);
+
+  const [fullName, setFullName] = useState(prefill.fullName);
+  const [email, setEmail] = useState(prefill.email);
+  const [password, setPassword] = useState('');
+  const [errorMessage, setErrorMessage] = useState('');
+
+  useEffect(() => {
+    document.title =
+      mode === 'register' ? 'Create your account — TIE Tools' : 'Sign in — TIE Tools';
+  }, [mode]);
+
+  const switchModeHref = useMemo(() => {
+    const targetBase = mode === 'register' ? '/auth/login' : '/auth/register';
+    const nextParams = new URLSearchParams();
+    if (returnTo && returnTo !== '/space-planner') {
+      nextParams.set('return_to', returnTo);
+    } else if (
+      typeof window !== 'undefined' &&
+      new URLSearchParams(window.location.search).has('return_to')
+    ) {
+      nextParams.set('return_to', returnTo);
+    }
+    if (email.trim()) {
+      nextParams.set('email', email.trim());
+    }
+    const qs = nextParams.toString();
+    return qs ? `${targetBase}?${qs}` : targetBase;
+  }, [mode, returnTo, email]);
+
+  const handleSpaLink = useCallback(
+    (e: React.MouseEvent<HTMLAnchorElement>, targetPath: string) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
+        return;
+      }
+      e.preventDefault();
+      navigateSpa(targetPath);
+    },
+    []
+  );
+
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const cleanedEmail = email.trim().toLowerCase();
+    const cleanedName = fullName.trim();
+
+    if (mode === 'register' && cleanedName.length === 0) {
+      setErrorMessage('Please enter your full name.');
+      return;
+    }
+    if (!EMAIL_PATTERN.test(cleanedEmail)) {
+      setErrorMessage('Please enter a valid email address.');
+      return;
+    }
+    if (password.length < 6) {
+      setErrorMessage('Password must be at least 6 characters.');
+      return;
+    }
+
+    const derivedName =
+      cleanedName ||
+      prefill.fullName ||
+      cleanedEmail
+        .split('@')[0]
+        .replace(/[._-]+/g, ' ')
+        .replace(/\b\w/g, (ch) => ch.toUpperCase());
+
+    const authPayload = {
+      email: cleanedEmail,
+      fullName: derivedName,
+      plan: 'Free Trial',
+      loggedInAt: new Date().toISOString(),
+    };
+
+    try {
+      window.localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(authPayload));
+    } catch {
+      // Ignore storage quota / private mode
+    }
+
+    window.dispatchEvent(new Event(AUTH_EVENT));
+    setErrorMessage('');
+    navigateSpa(returnTo);
+  };
+
+  return (
+    <div className="min-h-[100dvh] bg-[#FAF7ED] flex flex-col items-center justify-center p-6 font-sans text-[#1E1414] selection:bg-[#CBE282] selection:text-[#0C310A]">
+      <div className="w-full max-w-[460px] bg-[#FFFDF6] rounded-[20px] border border-[#D0D4C8]/60 shadow-[0_12px_36px_rgba(30,20,20,0.06)] px-8 py-12 md:px-10 md:py-14 text-center">
+        {/* Logo đầu thẻ */}
+        <a
+          href="/"
+          onClick={(e) => handleSpaLink(e, '/')}
+          className="inline-flex items-baseline justify-center no-underline hover:opacity-80 transition-opacity"
+        >
+          <span className="font-sans font-black text-[24px] tracking-tight text-[#1E1414]">
+            TIE
+          </span>
+          <span className="font-serif font-normal text-[25px] text-[#1E1414] ml-1.5">
+            Tools
+          </span>
+        </a>
+
+        <h1 className="font-serif font-normal text-[20px] text-[#0C310A] mt-3 mb-7">
+          {mode === 'register' ? 'Create your account' : 'Sign in'}
+        </h1>
+
+        <form onSubmit={handleSubmit} noValidate className="space-y-4 text-left">
+          {mode === 'register' && (
+            <div>
+              <label
+                htmlFor="auth-full-name"
+                className="block text-[13px] font-medium text-[#0C310A] mb-1.5 pl-1"
+              >
+                Full Name
+              </label>
+              <input
+                id="auth-full-name"
+                name="fullName"
+                type="text"
+                autoComplete="name"
+                required
+                value={fullName}
+                onChange={(e) => {
+                  setFullName(e.target.value);
+                  if (errorMessage) setErrorMessage('');
+                }}
+                placeholder="Jane Doe"
+                className="w-full rounded-full bg-[#FAF7ED] border border-[#D0D4C8] focus:border-[#57772E] px-5 py-3 text-[15px] text-[#1E1414] placeholder:text-[#664A42]/55 outline-none transition-colors"
+              />
+            </div>
+          )}
+
+          <div>
+            <label
+              htmlFor="auth-email"
+              className="block text-[13px] font-medium text-[#0C310A] mb-1.5 pl-1"
+            >
+              Email
+            </label>
+            <input
+              id="auth-email"
+              name="email"
+              type="email"
+              autoComplete="email"
+              required
+              value={email}
+              onChange={(e) => {
+                setEmail(e.target.value);
+                if (errorMessage) setErrorMessage('');
+              }}
+              placeholder="you@example.com"
+              className="w-full rounded-full bg-[#FAF7ED] border border-[#D0D4C8] focus:border-[#57772E] px-5 py-3 text-[15px] text-[#1E1414] placeholder:text-[#664A42]/55 outline-none transition-colors"
+            />
+          </div>
+
+          <div>
+            <label
+              htmlFor="auth-password"
+              className="block text-[13px] font-medium text-[#0C310A] mb-1.5 pl-1"
+            >
+              Password
+            </label>
+            <input
+              id="auth-password"
+              name="password"
+              type="password"
+              autoComplete={mode === 'register' ? 'new-password' : 'current-password'}
+              required
+              minLength={6}
+              value={password}
+              onChange={(e) => {
+                setPassword(e.target.value);
+                if (errorMessage) setErrorMessage('');
+              }}
+              placeholder="At least 6 characters"
+              className="w-full rounded-full bg-[#FAF7ED] border border-[#D0D4C8] focus:border-[#57772E] px-5 py-3 text-[15px] text-[#1E1414] placeholder:text-[#664A42]/55 outline-none transition-colors"
+            />
+          </div>
+
+          {errorMessage && (
+            <p role="alert" className="text-[13px] text-[#B4432C] pl-1 pt-0.5">
+              {errorMessage}
+            </p>
+          )}
+
+          <button
+            type="submit"
+            className="w-full mt-2 rounded-full bg-[#57772E] hover:bg-[#476325] text-white py-3.5 text-[15px] font-medium transition-colors cursor-pointer"
+          >
+            {mode === 'register' ? 'Create account' : 'Sign in'}
+          </button>
+        </form>
+
+        <p className="mt-6 text-[14px] text-[#664A42]">
+          {mode === 'register' ? 'Already have an account? ' : "Don't have an account? "}
+          <a
+            href={switchModeHref}
+            onClick={(e) => handleSpaLink(e, switchModeHref)}
+            className="text-[#57772E] hover:text-[#0C310A] font-medium underline underline-offset-4 transition-colors"
+          >
+            {mode === 'register' ? 'Sign in' : 'Create account'}
+          </a>
+        </p>
+      </div>
+
+      <a
+        href="/"
+        onClick={(e) => handleSpaLink(e, '/')}
+        className="mt-6 text-[13.5px] text-[#664A42] hover:text-[#0C310A] transition-colors no-underline"
+      >
+        ← Back to TIE
+      </a>
+    </div>
+  );
+};
+
+export default AuthPage;

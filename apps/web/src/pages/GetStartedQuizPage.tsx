@@ -162,6 +162,36 @@ const STANDARD_MARKS = new Set([
 
 type QuizAnswers = Record<string, string | string[] | number>;
 
+interface AuthUser {
+  email: string;
+  fullName?: string;
+}
+
+const AUTH_STORAGE_KEY = 'tie_auth_user';
+const AUTH_EVENT = 'tie-auth-change';
+
+function readAuthUser(): AuthUser | null {
+  if (typeof window === 'undefined') return null;
+  try {
+    const raw = window.localStorage.getItem(AUTH_STORAGE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as AuthUser;
+    return parsed && typeof parsed.email === 'string' && parsed.email.trim() ? parsed : null;
+  } catch {
+    return null;
+  }
+}
+
+function splitFullName(fullName?: string): { firstName: string; lastName: string } {
+  const cleaned = (fullName || '').trim();
+  if (!cleaned) return { firstName: '', lastName: '' };
+  const parts = cleaned.split(/\s+/);
+  return {
+    firstName: parts[0] || '',
+    lastName: parts.slice(1).join(' '),
+  };
+}
+
 function readInitialSolutionSlug(): string {
   if (typeof window === 'undefined') return '';
   const raw = new URLSearchParams(window.location.search).get('solution') || '';
@@ -242,6 +272,7 @@ function isFieldValueValid(field: QuizInputField, val: string): boolean {
 
 export const GetStartedQuizPage: React.FC = () => {
   const initialSolution = useMemo(() => readInitialSolutionSlug(), []);
+  const [authUser, setAuthUser] = useState<AuthUser | null>(() => readAuthUser());
 
   const [step, setStep] = useState(0);
   const [answers, setAnswers] = useState<QuizAnswers>(() => {
@@ -250,11 +281,41 @@ export const GetStartedQuizPage: React.FC = () => {
     if (mappedUseCase) {
       initial.use_case = mappedUseCase;
     }
+    const existingUser = readAuthUser();
+    if (existingUser) {
+      const { firstName, lastName } = splitFullName(existingUser.fullName);
+      if (firstName) initial.first_name = firstName;
+      if (lastName) initial.last_name = lastName;
+      if (existingUser.email) initial.user_email = existingUser.email;
+    }
     return initial;
   });
 
   useEffect(() => {
     document.title = 'Get Started — Onboarding Quiz — TIE';
+  }, []);
+
+  useEffect(() => {
+    const syncAuth = () => {
+      const nextUser = readAuthUser();
+      setAuthUser(nextUser);
+      if (nextUser) {
+        const { firstName, lastName } = splitFullName(nextUser.fullName);
+        setAnswers((prev) => {
+          const next: QuizAnswers = { ...prev };
+          if (!prev.first_name && firstName) next.first_name = firstName;
+          if (!prev.last_name && lastName) next.last_name = lastName;
+          if (!prev.user_email && nextUser.email) next.user_email = nextUser.email;
+          return next;
+        });
+      }
+    };
+    window.addEventListener(AUTH_EVENT, syncAuth);
+    window.addEventListener('storage', syncAuth);
+    return () => {
+      window.removeEventListener(AUTH_EVENT, syncAuth);
+      window.removeEventListener('storage', syncAuth);
+    };
   }, []);
 
   const baseQuestions = quizData.baseQuestions || [];
@@ -433,6 +494,35 @@ export const GetStartedQuizPage: React.FC = () => {
         </a>
 
         <div className="flex items-center">
+          {authUser ? (
+            <a
+              href="/space-planner"
+              onClick={(e) => {
+                if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
+                  return;
+                }
+                e.preventDefault();
+                navigateSpa('/space-planner');
+              }}
+              className="hidden sm:inline-block max-w-[180px] truncate text-[13px] font-medium text-[#57772E] hover:text-[#0C310A] mr-4 no-underline transition-colors"
+            >
+              {authUser.email}
+            </a>
+          ) : (
+            <a
+              href="/auth/login?return_to=%2Fget-started"
+              onClick={(e) => {
+                if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
+                  return;
+                }
+                e.preventDefault();
+                navigateSpa('/auth/login?return_to=%2Fget-started');
+              }}
+              className="text-[13.5px] font-medium text-[#57772E] hover:text-[#0C310A] underline underline-offset-4 mr-4 transition-colors"
+            >
+              Sign in
+            </a>
+          )}
           <span
             aria-label="Quiz progress"
             className="text-[14px] text-[#664A42] tabular-nums mr-4 select-none"

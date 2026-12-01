@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import onboardingQuizDataRaw from '../data/onboardingQuizData.json';
 import {
   navigateSpa,
@@ -29,30 +29,72 @@ interface SuccessPageData {
   pageModules: Array<PageHeaderModule | PortfolioPageModule>;
 }
 
+interface AuthUser {
+  email: string;
+  fullName?: string;
+}
+
+const AUTH_STORAGE_KEY = 'tie_auth_user';
+const AUTH_EVENT = 'tie-auth-change';
+
 const successPage = (
   onboardingQuizDataRaw as {
     successPage: SuccessPageData;
   }
 ).successPage;
 
-function readSubmittedFirstName(): string {
-  if (typeof window === 'undefined') return '';
+function readAuthUser(): AuthUser | null {
+  if (typeof window === 'undefined') return null;
+  try {
+    const raw = window.localStorage.getItem(AUTH_STORAGE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as AuthUser;
+    return parsed && typeof parsed.email === 'string' && parsed.email.trim() ? parsed : null;
+  } catch {
+    return null;
+  }
+}
+
+function readSubmittedProfile(): { firstName: string; fullName: string; email: string } {
+  if (typeof window === 'undefined') return { firstName: '', fullName: '', email: '' };
   try {
     const raw = sessionStorage.getItem('tie_onboarding_submission');
-    if (!raw) return '';
+    if (!raw) return { firstName: '', fullName: '', email: '' };
     const parsed = JSON.parse(raw) as { answers?: Record<string, unknown> };
-    const first = parsed?.answers?.first_name;
-    return typeof first === 'string' ? first.trim() : '';
+    const answers = parsed?.answers || {};
+    const first = typeof answers.first_name === 'string' ? answers.first_name.trim() : '';
+    const last = typeof answers.last_name === 'string' ? answers.last_name.trim() : '';
+    const email =
+      (typeof answers.user_email === 'string' && answers.user_email.trim()) ||
+      (typeof answers.email === 'string' && answers.email.trim()) ||
+      '';
+    return {
+      firstName: first,
+      fullName: [first, last].filter(Boolean).join(' '),
+      email,
+    };
   } catch {
-    return '';
+    return { firstName: '', fullName: '', email: '' };
   }
 }
 
 export const QuizSuccessPage: React.FC = () => {
-  const firstName = useMemo(() => readSubmittedFirstName(), []);
+  const submittedProfile = useMemo(() => readSubmittedProfile(), []);
+  const firstName = submittedProfile.firstName;
+  const [authUser, setAuthUser] = useState<AuthUser | null>(() => readAuthUser());
 
   useEffect(() => {
     document.title = 'Your Journey Starts Now — TIE';
+  }, []);
+
+  useEffect(() => {
+    const syncAuth = () => setAuthUser(readAuthUser());
+    window.addEventListener(AUTH_EVENT, syncAuth);
+    window.addEventListener('storage', syncAuth);
+    return () => {
+      window.removeEventListener(AUTH_EVENT, syncAuth);
+      window.removeEventListener('storage', syncAuth);
+    };
   }, []);
 
   const headerModule = useMemo(
@@ -89,6 +131,25 @@ export const QuizSuccessPage: React.FC = () => {
       };
     });
   }, [firstName]);
+
+  const confirmationTextModules = useMemo(
+    () => (restModules.length > 0 && restModules[0]._type === 'textBlock' ? [restModules[0]] : []),
+    [restModules]
+  );
+  const trailingModules = useMemo(
+    () =>
+      restModules.length > 0 && restModules[0]._type === 'textBlock'
+        ? restModules.slice(1)
+        : restModules,
+    [restModules]
+  );
+
+  const registerHref = useMemo(() => {
+    const params = new URLSearchParams({ return_to: '/space-planner' });
+    if (submittedProfile.email) params.set('email', submittedProfile.email);
+    if (submittedProfile.fullName) params.set('name', submittedProfile.fullName);
+    return `/auth/register?${params.toString()}`;
+  }, [submittedProfile]);
 
   const headerLabel = useMemo(() => {
     const block = headerModule?.blockText?.find((b) => b.style === 'label');
@@ -127,10 +188,74 @@ export const QuizSuccessPage: React.FC = () => {
         </div>
       </section>
 
-      {/* 2. Confirmation TextBlock & BackAndForth (Find your land) */}
-      <div className="bg-[#FAF7ED]">
-        <PortfolioDetailModules modules={restModules} />
-      </div>
+      {/* 2. Confirmation TextBlock */}
+      {confirmationTextModules.length > 0 && (
+        <div className="bg-[#FAF7ED]">
+          <PortfolioDetailModules modules={confirmationTextModules} />
+        </div>
+      )}
+
+      {/* 2b. Cầu nối sang Cổng Tài Khoản & TIE Tools / Space Planner */}
+      <section className="px-[clamp(1.5rem,3.75587vw+0.619718rem,4rem)] pb-10">
+        <div className="max-w-[820px] mx-auto rounded-[20px] bg-[#FFFDF6] border border-[#D0D4C8] p-7 md:p-9 flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div className="max-w-[490px]">
+            <span className="text-[13px] font-medium text-[#57772E]">
+              {authUser ? 'TIE Tools Unlocked' : 'Next Step'}
+            </span>
+            <h3 className="huts-h4 text-[#0C310A] mt-1.5">
+              {authUser
+                ? 'Customize your layout in Space Planner'
+                : 'Save your project profile & unlock TIE Tools'}
+            </h3>
+            <p className="huts-p text-[#664A42] mt-2 leading-[1.6]">
+              {authUser
+                ? `Signed in as ${authUser.email}. Jump straight into Space Planner to start from a proven Standard and note any changes.`
+                : 'Keep your onboarding answers on file and jump directly into TIE Space Planner to customize floorplans and estimate build budgets.'}
+            </p>
+          </div>
+
+          <div className="shrink-0">
+            {authUser ? (
+              <HutsButton
+                variant="primary"
+                withArrow
+                href="/space-planner"
+                onClick={(e) => {
+                  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
+                    return;
+                  }
+                  e.preventDefault();
+                  navigateSpa('/space-planner');
+                }}
+              >
+                Open Space Planner
+              </HutsButton>
+            ) : (
+              <HutsButton
+                variant="primary"
+                withArrow
+                href={registerHref}
+                onClick={(e) => {
+                  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
+                    return;
+                  }
+                  e.preventDefault();
+                  navigateSpa(registerHref);
+                }}
+              >
+                Create account / Sign in
+              </HutsButton>
+            )}
+          </div>
+        </div>
+      </section>
+
+      {/* 2c. BackAndForth (Find your land) */}
+      {trailingModules.length > 0 && (
+        <div className="bg-[#FAF7ED]">
+          <PortfolioDetailModules modules={trailingModules} />
+        </div>
+      )}
 
       {/* 3. Navigation Actions Back to Portfolio or Home */}
       <section className="px-[clamp(1.5rem,3.75587vw+0.619718rem,4rem)] pb-16 pt-4 flex flex-wrap items-center justify-center gap-4">

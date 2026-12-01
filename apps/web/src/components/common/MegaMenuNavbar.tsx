@@ -148,30 +148,48 @@ const HOW_IT_WORKS_ITEMS: MegaMenuItem[] = [
   },
 ];
 
-const RESOURCES_ITEMS: MegaMenuItem[] = [
+const RESOURCES_ITEMS: Array<MegaMenuItem & { href: string }> = [
   {
     slug: 'the-field-report',
+    href: '/the-field-report',
     title: 'The Field Report',
     byline: 'Our living report on the status of all TIE design and development projects.',
     image: 'https://cdn.sanity.io/images/xi1ruvdt/production/4a83dfcf853f60f5f49439bf329d873f3e1a9fc5-111x106.svg',
   },
   {
     slug: 'the-land-report',
+    href: '/land-report',
     title: 'The Land Report',
     byline: 'Curated listings, insights, and ideas on developable land delivered to you each week',
     image: 'https://cdn.sanity.io/images/xi1ruvdt/production/b282609b7a1e2b383887fdd80ccc790f30e3fd2b-117x106.svg',
   },
   {
     slug: 'tie-guides',
+    href: '/guides',
     title: 'TIE Guides',
     byline: 'Learn about all things home development from land, and construction to design and financing.',
     image: 'https://cdn.sanity.io/images/xi1ruvdt/production/51c01aa58e8bf9861b5afc4958530278b7302324-103x106.svg',
   },
   {
     slug: 'development-opportunities',
+    href: '/developments',
     title: 'Development Opportunities',
     byline: 'Step-by-step breakdowns on bringing a property to life.',
     image: 'https://cdn.sanity.io/images/xi1ruvdt/production/997745ca8c10354d1cb553c5b8c2d1b5892e0b7a-103x106.svg',
+  },
+  {
+    slug: 'tools',
+    href: '/tools',
+    title: 'Tools',
+    byline: 'The tools behind every TIE project.',
+    image: 'https://cdn.sanity.io/images/xi1ruvdt/production/e7de0f76d667f37d82a0e3656302cdd18cbfce82-340x340.svg',
+  },
+  {
+    slug: 'space-planner',
+    href: '/space-planner',
+    title: 'Space Planner',
+    byline: "Start from a proven layout, then tell us what you'd change.",
+    image: 'https://cdn.sanity.io/images/xi1ruvdt/production/fcd324e9a54a7e8a1beed53e685a65c69c8dcea2-340x340.png',
   },
 ];
 
@@ -835,7 +853,7 @@ export const MegaMenuNavbar: React.FC = () => {
                   </div>
                 </div>
 
-                {/* 4. RESOURCES: 4 items (.large-card) */}
+                {/* 4. RESOURCES: 6 items (3x2 horizontal grid matching HUTS) */}
                 <div
                   className={
                     currentMenu === 'resources'
@@ -843,11 +861,16 @@ export const MegaMenuNavbar: React.FC = () => {
                       : 'opacity-0 pointer-events-none absolute inset-0 invisible z-0 transition-opacity duration-150 ease-[cubic-bezier(0.33,1,0.68,1)]'
                   }
                 >
-                  <div className="grid grid-cols-1 md:grid-cols-2 min-[1100px]:grid-cols-4 gap-6">
+                  <div className="grid grid-cols-1 md:grid-cols-2 min-[1100px]:grid-cols-3 gap-x-8 gap-y-7">
                     {RESOURCES_ITEMS.map((item) => (
-                      <div
+                      <a
                         key={item.slug}
-                        onClick={() => {
+                        href={item.href}
+                        onClick={(e) => {
+                          if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
+                            return;
+                          }
+                          e.preventDefault();
                           if (item.slug === 'the-field-report') {
                             navigateToFieldReport();
                           } else if (item.slug === 'tie-guides') {
@@ -855,27 +878,50 @@ export const MegaMenuNavbar: React.FC = () => {
                           } else if (item.slug === 'development-opportunities') {
                             navigateToDevelopments();
                           } else {
-                            scrollToSection('standards-section', 'home');
+                            let targetPath = item.href;
+                            if (item.slug === 'space-planner' && typeof window !== 'undefined') {
+                              let hasAuth = false;
+                              try {
+                                hasAuth = Boolean(window.localStorage.getItem('tie_auth_user'));
+                              } catch {
+                                hasAuth = false;
+                              }
+                              if (!hasAuth) {
+                                targetPath = '/auth/register?return_to=%2Fspace-planner';
+                              }
+                            }
+                            closeSolutionDetail();
+                            closeStandardDetail();
+                            closeWhatIsAStandard();
+                            setMobileMenuOpen(false);
+                            setActiveMenu(null);
+                            setIsHeaderHovered(false);
+                            if (typeof window !== 'undefined') {
+                              window.history.pushState({}, '', targetPath);
+                              window.dispatchEvent(new PopStateEvent('popstate'));
+                            }
                           }
                         }}
-                        className="group bg-[#FFFDF6] border border-[#D0D4C8] rounded-[16px] p-8 flex flex-col items-center justify-center text-center h-full transition-colors cursor-pointer"
+                        className="group grid grid-cols-[76px_1fr] gap-x-5 items-start text-[#1E1414] no-underline cursor-pointer"
                       >
-                        <figure className="w-[100px] h-[100px] mb-8 bg-transparent border-0 flex items-center justify-center shrink-0">
+                        <figure className="w-[76px] h-[76px] shrink-0 rounded-[16px] bg-[#FFFDF6] border border-[#D0D4C8] overflow-hidden transition-colors duration-200 ease-[cubic-bezier(0.33,1,0.68,1)] group-hover:bg-[#D5E798] flex items-center justify-center m-0">
                           <img
                             src={item.image}
                             alt={item.title}
-                            className="w-[90%] h-[90%] object-contain select-none pointer-events-none"
+                            className="w-[72%] h-[72%] object-contain select-none pointer-events-none"
                             loading="eager"
                             decoding="async"
                           />
                         </figure>
-                        <span className="font-serif font-normal text-[20px] leading-[1.2] tracking-[-0.4px] text-[#1E1414] group-hover:text-[#57772E] mb-2 transition-colors">
-                          {item.title}
-                        </span>
-                        <p className="font-sans font-normal text-[clamp(0.875rem,0.830986rem+0.187793vw,1rem)] leading-[clamp(1.225rem,1.12817rem+0.413146vw,1.5rem)] text-[#664A42]">
-                          {item.byline}
-                        </p>
-                      </div>
+                        <div className="flex flex-col justify-center min-h-[76px] gap-1.5">
+                          <span className="font-serif font-normal text-[20px] leading-[1.2] tracking-[-0.4px] text-[#1E1414] transition-colors duration-200 group-hover:text-[#57772E]">
+                            {item.title}
+                          </span>
+                          <p className="font-sans font-normal text-[13.5px] leading-[1.45] text-[#664A42]">
+                            {item.byline}
+                          </p>
+                        </div>
+                      </a>
                     ))}
                   </div>
                 </div>

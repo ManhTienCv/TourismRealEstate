@@ -61,7 +61,6 @@ export const MobileMenuDrawer: React.FC<MobileMenuDrawerProps> = ({
                 if (typeof window !== 'undefined') {
                   window.history.pushState({}, '', '/the-field-report');
                   window.dispatchEvent(new PopStateEvent('popstate'));
-                  window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
                 }
               }}
               className="w-full text-left py-2 text-tie-ink font-serif font-bold text-lg"
@@ -72,9 +71,20 @@ export const MobileMenuDrawer: React.FC<MobileMenuDrawerProps> = ({
               onClick={() => {
                 onClose();
                 if (typeof window !== 'undefined') {
+                  window.history.pushState({}, '', '/land-report');
+                  window.dispatchEvent(new PopStateEvent('popstate'));
+                }
+              }}
+              className="w-full text-left py-2 text-tie-ink font-serif font-bold text-lg"
+            >
+              The Land Report
+            </button>
+            <button
+              onClick={() => {
+                onClose();
+                if (typeof window !== 'undefined') {
                   window.history.pushState({}, '', '/guides');
                   window.dispatchEvent(new PopStateEvent('popstate'));
-                  window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
                 }
               }}
               className="w-full text-left py-2 text-tie-ink font-serif font-bold text-lg"
@@ -87,12 +97,44 @@ export const MobileMenuDrawer: React.FC<MobileMenuDrawerProps> = ({
                 if (typeof window !== 'undefined') {
                   window.history.pushState({}, '', '/developments');
                   window.dispatchEvent(new PopStateEvent('popstate'));
-                  window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
                 }
               }}
               className="w-full text-left py-2 text-tie-ink font-serif font-bold text-lg"
             >
               Development Opportunities
+            </button>
+            <button
+              onClick={() => {
+                onClose();
+                if (typeof window !== 'undefined') {
+                  window.history.pushState({}, '', '/tools');
+                  window.dispatchEvent(new PopStateEvent('popstate'));
+                }
+              }}
+              className="w-full text-left py-2 text-tie-ink font-serif font-bold text-lg"
+            >
+              Tools
+            </button>
+            <button
+              onClick={() => {
+                onClose();
+                if (typeof window !== 'undefined') {
+                  let hasAuth = false;
+                  try {
+                    hasAuth = Boolean(window.localStorage.getItem('tie_auth_user'));
+                  } catch {
+                    hasAuth = false;
+                  }
+                  const target = hasAuth
+                    ? '/space-planner'
+                    : '/auth/register?return_to=%2Fspace-planner';
+                  window.history.pushState({}, '', target);
+                  window.dispatchEvent(new PopStateEvent('popstate'));
+                }
+              }}
+              className="w-full text-left py-2 text-tie-ink font-serif font-bold text-lg"
+            >
+              Space Planner
             </button>
           </div>
 

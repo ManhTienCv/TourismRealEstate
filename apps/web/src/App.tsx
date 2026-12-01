@@ -51,6 +51,18 @@ const ContactPage = lazy(() =>
 const LegalPage = lazy(() =>
   import('./pages/LegalPage').then((m) => ({ default: m.LegalPage }))
 );
+const LandReportPage = lazy(() =>
+  import('./pages/LandReportPage').then((m) => ({ default: m.LandReportPage }))
+);
+const ToolsLandingPage = lazy(() =>
+  import('./pages/ToolsLandingPage').then((m) => ({ default: m.ToolsLandingPage }))
+);
+const AuthPage = lazy(() =>
+  import('./pages/AuthPage').then((m) => ({ default: m.AuthPage }))
+);
+const SpacePlannerPage = lazy(() =>
+  import('./pages/SpacePlannerPage').then((m) => ({ default: m.SpacePlannerPage }))
+);
 const PortfolioGalleryModal = lazy(() =>
   import('./components/portfolio/PortfolioGalleryModal').then((m) => ({ default: m.PortfolioGalleryModal }))
 );
@@ -156,6 +168,18 @@ export const App: React.FC = () => {
   const normalizedPath = pathname.replace(/\/+$/, '') || '/';
   const isGetStarted =
     normalizedPath === '/get-started' || normalizedPath.startsWith('/get-started/');
+  const isLandReportPage = normalizedPath === '/land-report';
+  const isToolsPage = normalizedPath === '/tools';
+  const isAuthRegisterPage = normalizedPath === '/auth/register';
+  const isAuthLoginPage = normalizedPath === '/auth/login';
+  const isSpacePlannerPage = normalizedPath === '/space-planner';
+  const isStandalonePage =
+    isGetStarted ||
+    isLandReportPage ||
+    isToolsPage ||
+    isAuthRegisterPage ||
+    isAuthLoginPage ||
+    isSpacePlannerPage;
   const isQuizSuccess = normalizedPath === '/results/success';
   const isAboutPage = normalizedPath === '/about' || normalizedPath === '/company';
   const isContactPage = normalizedPath === '/contact';
@@ -177,7 +201,7 @@ export const App: React.FC = () => {
     return params.get('view') !== 'grid';
   }, [isPortfolioIndexPage, search]);
 
-  // Sync route /housing-solutions/:slug, /standards/:slug, /what-is-a-standard, /the-tie-approach, /our-services, /portfolio, /portfolio/:slug, /field-report, /get-started, /about, /contact, and /legal/* with browser history
+  // Sync route /housing-solutions/:slug, /standards/:slug, /what-is-a-standard, /the-tie-approach, /our-services, /portfolio, /portfolio/:slug, /field-report, /get-started, /about, /contact, /legal/*, /land-report, /tools, /auth/*, and /space-planner with browser history
   useEffect(() => {
     const handlePopState = () => {
       const path = window.location.pathname;
@@ -234,12 +258,18 @@ export const App: React.FC = () => {
       } else if (
         cleanPath === '/get-started' ||
         cleanPath.startsWith('/get-started/') ||
-        cleanPath === '/results/success'
+        cleanPath === '/results/success' ||
+        cleanPath === '/land-report' ||
+        cleanPath === '/tools' ||
+        cleanPath === '/auth/register' ||
+        cleanPath === '/auth/login' ||
+        cleanPath === '/space-planner'
       ) {
         closeConfigurator();
         closeSolutionDetail();
         closeStandardDetail();
         closeWhatIsAStandard();
+        setActiveTab('home');
       } else if (
         cleanPath === '/about' ||
         cleanPath === '/company' ||
@@ -375,8 +405,8 @@ export const App: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-[#FAF7ED] text-tie-ink flex flex-col font-sans selection:bg-tie-pine selection:text-tie-bg">
-      {/* 1. Global MegaMenu Sticky Navigation Bar (hidden on standalone /get-started Quiz) */}
-      {!isGetStarted && <MegaMenuNavbar />}
+      {/* 1. Global MegaMenu Sticky Navigation Bar (hidden on standalone layouts: Quiz, Land Report, Tools, Auth, Space Planner) */}
+      {!isStandalonePage && <MegaMenuNavbar />}
 
       {/* 2. Main Page Content (chuyển cảnh mượt theo routeTransitionKey, bảo toàn Map/Grid state trên /portfolio) */}
       <main className="flex-1 bg-[#FAF7ED]">
@@ -391,6 +421,26 @@ export const App: React.FC = () => {
             {isGetStarted ? (
               <Suspense fallback={<div className="min-h-screen bg-[#FAF7ED]" />}>
                 <GetStartedQuizPage />
+              </Suspense>
+            ) : isLandReportPage ? (
+              <Suspense fallback={<div className="min-h-screen bg-[#FFFFFF]" />}>
+                <LandReportPage />
+              </Suspense>
+            ) : isToolsPage ? (
+              <Suspense fallback={<div className="min-h-screen bg-[#FAF7ED]" />}>
+                <ToolsLandingPage />
+              </Suspense>
+            ) : isAuthRegisterPage ? (
+              <Suspense fallback={<div className="min-h-screen bg-[#FAF7ED]" />}>
+                <AuthPage mode="register" />
+              </Suspense>
+            ) : isAuthLoginPage ? (
+              <Suspense fallback={<div className="min-h-screen bg-[#FAF7ED]" />}>
+                <AuthPage mode="login" />
+              </Suspense>
+            ) : isSpacePlannerPage ? (
+              <Suspense fallback={<div className="min-h-screen bg-[#FAF7ED]" />}>
+                <SpacePlannerPage />
               </Suspense>
             ) : isQuizSuccess ? (
               <Suspense fallback={<div className="min-h-screen bg-[#FAF7ED]" />}>
@@ -491,21 +541,21 @@ export const App: React.FC = () => {
         {selectedProjectSlug && <PortfolioGalleryModal />}
       </Suspense>
 
-      {/* PreFooterBanner & Footer Group (Always stacked above sticky sections with z-20; hidden in full-viewport Map View, PortfolioDetailPage, FieldReportPage, Guides, Developments, GetStartedQuizPage, QuizSuccessPage, and Core Static Pages) */}
+      {/* PreFooterBanner & Footer Group (Always stacked above sticky sections with z-20; hidden on standalone layouts, full-viewport Map View, PortfolioDetailPage, FieldReportPage, Guides, Developments, QuizSuccessPage, and Core Static Pages) */}
       {!isPortfolioMapView &&
         !portfolioDetailSlug &&
         !guideDetailSlug &&
         !isGuidesIndexPage &&
         !developmentDetailSlug &&
         !isDevelopmentsIndexPage &&
-        !isGetStarted &&
+        !isStandalonePage &&
         !isQuizSuccess &&
         !isCoreStaticPage &&
         !isFieldReportPage &&
         activeTab !== 'field-report' && (
         <div className="relative z-20">
-          {!isGetStarted && <PreFooterBanner />}
-          <Footer hasPreFooter={!isGetStarted} />
+          {!isStandalonePage && <PreFooterBanner />}
+          <Footer hasPreFooter={!isStandalonePage} />
         </div>
       )}
     </div>
