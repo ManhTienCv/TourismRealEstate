@@ -790,6 +790,31 @@ const ImageGridSection: React.FC<{
 // ----------------------------------------------------------------------------
 
 const SLIDER_CLICK_COOLDOWN_MS = 350;
+const SANITY_DIM_RE = /-(\d+)x(\d+)\.\w+(?:\?.*)?$/;
+
+function parseSanityAspectRatio(url?: string): number {
+  if (!url) return 1.5;
+  const match = url.match(SANITY_DIM_RE);
+  if (!match) return 1.5;
+  const w = Number(match[1]);
+  const h = Number(match[2]);
+  if (!Number.isFinite(w) || !Number.isFinite(h) || w <= 0 || h <= 0) return 1.5;
+  return w / h;
+}
+
+function buildImageSliderUrl(url: string, height = 960, quality = 85): string {
+  try {
+    const parsed = new URL(url);
+    parsed.searchParams.delete('w');
+    parsed.searchParams.set('h', String(height));
+    parsed.searchParams.set('q', String(quality));
+    parsed.searchParams.set('auto', 'format');
+    return parsed.toString();
+  } catch {
+    const sep = url.includes('?') ? '&' : '?';
+    return `${url}${sep}h=${height}&q=${quality}&auto=format`;
+  }
+}
 
 const ImageSliderSection: React.FC<{
   module: ImageSliderModule;
@@ -801,13 +826,13 @@ const ImageSliderSection: React.FC<{
   );
 
   const [activeIndex, setActiveIndex] = useState(0);
-  const [snapOffsets, setSnapOffsets] = useState<number[]>([0]);
+  const [slideTargets, setSlideTargets] = useState<number[]>([0]);
   const [cursorVisible, setCursorVisible] = useState(false);
   const [direction, setDirection] = useState<'prev' | 'next'>('next');
 
   const viewportRef = useRef<HTMLDivElement | null>(null);
   const trackRef = useRef<HTMLDivElement | null>(null);
-  const firstSlideRef = useRef<HTMLDivElement | null>(null);
+  const slideRefs = useRef<(HTMLDivElement | null)[]>([]);
   const lastClickAtRef = useRef<number>(0);
 
   // Con trỏ vòng tròn 96px mượt với lò xo bám theo chuột
@@ -817,6 +842,7 @@ const ImageSliderSection: React.FC<{
   const cursorY = useSpring(rawY, { stiffness: 380, damping: 34, mass: 0.2 });
 
   useEffect(() => {
+    slideRefs.current.length = items.length;
     setActiveIndex(0);
   }, [items]);
 
@@ -824,31 +850,20 @@ const ImageSliderSection: React.FC<{
     const updateMetrics = () => {
       const viewportEl = viewportRef.current;
       const trackEl = trackRef.current;
-      const firstSlideEl = firstSlideRef.current;
       if (!viewportEl || !trackEl) return;
 
-      const viewportWidth = viewportEl.clientWidth;
-      const trackScrollWidth = trackEl.scrollWidth;
-      const computedGap = parseFloat(window.getComputedStyle(trackEl).columnGap || '24') || 24;
-      const slideStep = firstSlideEl ? firstSlideEl.offsetWidth + computedGap : 744;
-      const maxOffset = Math.max(0, trackScrollWidth - viewportWidth);
+      const gutterPx = parseFloat(window.getComputedStyle(trackEl).paddingLeft) || 0;
+      const maxTranslate = Math.max(0, trackEl.scrollWidth - viewportEl.clientWidth);
 
-      const offsets: number[] = [0];
-      if (maxOffset > 4 && slideStep > 0) {
-        let pos = 0;
-        while (pos < maxOffset - 4) {
-          const remaining = maxOffset - pos;
-          if (remaining <= slideStep * 1.45) {
-            offsets.push(maxOffset);
-            break;
-          }
-          pos += slideStep;
-          offsets.push(pos);
-        }
-      }
+      const targets = items.map((_, i) => {
+        const slideEl = slideRefs.current[i];
+        if (!slideEl) return 0;
+        const rawOffset = Math.max(0, slideEl.offsetLeft - gutterPx);
+        return Math.min(rawOffset, maxTranslate);
+      });
 
-      setSnapOffsets(offsets);
-      setActiveIndex((prev) => Math.min(prev, Math.max(0, offsets.length - 1)));
+      setSlideTargets(targets.length > 0 ? targets : [0]);
+      setActiveIndex((prev) => Math.min(prev, Math.max(0, items.length - 1)));
     };
 
     updateMetrics();
@@ -868,13 +883,41 @@ const ImageSliderSection: React.FC<{
     };
   }, [items]);
 
+  const safeIndex = Math.min(activeIndex, Math.max(0, slideTargets.length - 1));
+  const targetOffset = slideTargets[safeIndex] ?? 0;
+
+  const stopIndices = useMemo(() => {
+    if (slideTargets.length === 0) return [0];
+    const stops: number[] = [0];
+    let lastX = slideTargets[0] ?? 0;
+    for (let i = 1; i < slideTargets.length; i++) {
+      if (slideTargets[i] > lastX + 4) {
+        stops.push(i);
+        lastX = slideTargets[i];
+      }
+    }
+    return stops;
+  }, [slideTargets]);
+
+  const nextSlideIndex = useMemo(() => {
+    for (let i = safeIndex + 1; i < slideTargets.length; i++) {
+      if (slideTargets[i] > targetOffset + 4) return i;
+    }
+    return -1;
+  }, [safeIndex, slideTargets, targetOffset]);
+
+  const prevSlideIndex = useMemo(() => {
+    for (let i = safeIndex - 1; i >= 0; i--) {
+      if (slideTargets[i] < targetOffset - 4) return i;
+    }
+    return -1;
+  }, [safeIndex, slideTargets, targetOffset]);
+
   if (items.length === 0) return null;
 
-  const safeIndex = Math.min(activeIndex, Math.max(0, snapOffsets.length - 1));
-  const targetOffset = snapOffsets[safeIndex] ?? 0;
-  const hasMultipleStops = snapOffsets.length > 1;
-  const canGoPrev = safeIndex > 0;
-  const canGoNext = safeIndex < snapOffsets.length - 1;
+  const hasMultipleStops = stopIndices.length > 1;
+  const canGoPrev = prevSlideIndex !== -1;
+  const canGoNext = nextSlideIndex !== -1;
 
   const handleMouseEnter = (e: React.MouseEvent<HTMLDivElement>) => {
     if (!hasMultipleStops) return;
@@ -920,9 +963,10 @@ const ImageSliderSection: React.FC<{
     lastClickAtRef.current = now;
 
     if (clickX < rect.width / 2) {
-      setActiveIndex((prev) => (prev > 0 ? prev - 1 : snapOffsets.length - 1));
+      const lastStop = stopIndices[stopIndices.length - 1] ?? 0;
+      setActiveIndex(prevSlideIndex !== -1 ? prevSlideIndex : lastStop);
     } else {
-      setActiveIndex((prev) => (prev < snapOffsets.length - 1 ? prev + 1 : 0));
+      setActiveIndex(nextSlideIndex !== -1 ? nextSlideIndex : 0);
     }
   };
 
@@ -953,30 +997,38 @@ const ImageSliderSection: React.FC<{
           ref={trackRef}
           animate={{ x: -targetOffset }}
           transition={{ duration: 0.6, ease: [0.45, 0, 0.2, 1] }}
-          className={`flex w-max gap-[clamp(1rem,0.751174vw+0.823944rem,1.5rem)] ${SECTION_PADDING_X} will-change-transform`}
+          className={`relative flex w-max gap-[clamp(1rem,0.751174vw+0.823944rem,1.5rem)] ${SECTION_PADDING_X} will-change-transform`}
         >
           {items.map((item, idx) => {
             const url = item.image?.asset?.url;
             if (!url) return null;
+            const ratio = parseSanityAspectRatio(url);
             return (
               <div
                 key={idx}
-                ref={idx === 0 ? firstSlideRef : undefined}
-                className="shrink-0 flex flex-col w-[82vw] min-[940px]:w-[min(720px,68vw)]"
+                ref={(el) => {
+                  slideRefs.current[idx] = el;
+                }}
+                className="w-[82vw] min-[940px]:w-max shrink-0 flex flex-col"
               >
                 <figure
-                  className={`w-full aspect-[1.5/1] min-[940px]:h-[30rem] bg-[#FFFDF6] border border-[#D0D4C8] ${MEDIA_RADIUS_CLASS} m-0`}
+                  style={{ aspectRatio: String(ratio) }}
+                  className={`w-full h-auto max-h-[68vh] min-[940px]:w-auto min-[940px]:h-[30rem] min-[940px]:max-h-none border border-[#D0D4C8] ${MEDIA_RADIUS_CLASS} bg-[#FFFDF6] m-0`}
                 >
                   <img
-                    src={buildSanityImageUrl(url, 1440, 85)}
+                    src={buildImageSliderUrl(url, 960, 85)}
                     alt={item.caption || ''}
                     loading="lazy"
                     decoding="async"
                     draggable={false}
-                    className="w-full h-full object-contain block select-none pointer-events-none"
+                    className="block h-full w-full object-cover select-none pointer-events-none"
                   />
                 </figure>
-                {item.caption && <p className="mt-4 huts-p">{item.caption}</p>}
+                {item.caption && (
+                  <p className="mt-4 huts-p w-full min-[940px]:w-0 min-[940px]:min-w-full">
+                    {item.caption}
+                  </p>
+                )}
               </div>
             );
           })}
@@ -1024,17 +1076,20 @@ const ImageSliderSection: React.FC<{
       {/* Pagination dots cho Mobile (< 940px) */}
       {hasMultipleStops && (
         <div className="flex min-[940px]:hidden justify-center items-center gap-2 mt-6">
-          {snapOffsets.map((_, idx) => (
-            <button
-              key={idx}
-              type="button"
-              onClick={() => setActiveIndex(idx)}
-              aria-label={`Slide ${idx + 1}`}
-              className={`h-2 rounded-full transition-all duration-300 ${
-                safeIndex === idx ? 'w-6 bg-[#0C310A]' : 'w-2 bg-[#0C310A]/25'
-              }`}
-            />
-          ))}
+          {stopIndices.map((stopIdx) => {
+            const isActiveDot = Math.abs((slideTargets[stopIdx] ?? 0) - targetOffset) <= 4;
+            return (
+              <button
+                key={stopIdx}
+                type="button"
+                onClick={() => setActiveIndex(stopIdx)}
+                aria-label={`Slide ${stopIdx + 1}`}
+                className={`h-2 rounded-full transition-all duration-300 ${
+                  isActiveDot ? 'w-6 bg-[#0C310A]' : 'w-2 bg-[#0C310A]/25'
+                }`}
+              />
+            );
+          })}
         </div>
       )}
     </section>
