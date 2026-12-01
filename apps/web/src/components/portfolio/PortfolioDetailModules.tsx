@@ -70,6 +70,7 @@ export interface PortableTextButton {
   _key?: string;
   text?: string;
   url?: string;
+  textLink?: boolean;
   entry?: {
     resolved?: {
       slug?: string;
@@ -344,8 +345,45 @@ export const AutoPauseVideo: React.FC<AutoPauseVideoProps> = ({
 // PORTABLE TEXT RENDERER
 // ============================================================================
 
-function renderSpanMarks(block: PortableTextBlock): React.ReactNode {
+const STANDARD_PORTABLE_MARKS = new Set([
+  'strong',
+  'b',
+  'em',
+  'i',
+  'underline',
+  'strike-through',
+  'code',
+]);
+
+function buildBlockMarkDefMap(block: PortableTextBlock): Map<string, PortableTextMarkDef> {
+  const map = new Map<string, PortableTextMarkDef>();
   const markDefs = block.markDefs || [];
+  if (markDefs.length === 0) return map;
+
+  const customOrder: string[] = [];
+  for (const child of block.children || []) {
+    for (const mark of child.marks || []) {
+      if (!STANDARD_PORTABLE_MARKS.has(mark) && !customOrder.includes(mark)) {
+        customOrder.push(mark);
+      }
+    }
+  }
+
+  for (let i = 0; i < customOrder.length; i++) {
+    const markKey = customOrder[i];
+    const keyed = markDefs.find((d) => d._key && d._key === markKey);
+    if (keyed) {
+      map.set(markKey, keyed);
+    } else if (i < markDefs.length) {
+      map.set(markKey, markDefs[i]);
+    }
+  }
+
+  return map;
+}
+
+function renderSpanMarks(block: PortableTextBlock): React.ReactNode {
+  const markDefMap = buildBlockMarkDefMap(block);
   const children = block.children || [];
 
   return children.map((span, idx) => {
@@ -361,9 +399,15 @@ function renderSpanMarks(block: PortableTextBlock): React.ReactNode {
         node = <em className="italic">{node}</em>;
         continue;
       }
+      if (mark === 'underline') {
+        node = <span className="underline">{node}</span>;
+        continue;
+      }
 
-      const def = markDefs.find((d) => d._key === mark);
-      const rawHref = def?.href || def?.url;
+      const def = markDefMap.get(mark) as
+        | (PortableTextMarkDef & { entry?: { resolved?: { slug?: string } } })
+        | undefined;
+      const rawHref = def?.href || def?.url || def?.entry?.resolved?.slug;
       if (def && rawHref) {
         const isInternal = rawHref.startsWith('/');
         const isExternalHttp = /^https?:\/\//i.test(rawHref);
@@ -377,6 +421,9 @@ function renderSpanMarks(block: PortableTextBlock): React.ReactNode {
             onClick={
               isInternal
                 ? (e) => {
+                    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
+                      return;
+                    }
                     e.preventDefault();
                     navigateSpa(href);
                   }
@@ -488,6 +535,48 @@ export function renderBlockText(
       const isExternalHttp = /^https?:\/\//i.test(rawUrl);
       const href = isInternal ? normalizeInternalPath(rawUrl) : rawUrl;
 
+      if (item.textLink) {
+        elements.push(
+          <div key={item._key || `btn-${index}`} className={`pt-2 ${BLOCK_MARGIN_BOTTOM}`}>
+            <a
+              href={href}
+              target={isExternalHttp ? '_blank' : undefined}
+              rel={isExternalHttp ? 'noopener noreferrer' : undefined}
+              onClick={
+                isInternal
+                  ? (e) => {
+                      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
+                        return;
+                      }
+                      e.preventDefault();
+                      navigateSpa(href);
+                    }
+                  : undefined
+              }
+              className="group inline-flex items-center gap-2 font-sans text-[14px] leading-[1.4] text-[#0C310A] hover:text-[#57772E] transition-colors cursor-pointer no-underline"
+            >
+              <span>{item.text || 'Learn More'}</span>
+              <svg
+                width="13"
+                height="12"
+                viewBox="0 0 19 18"
+                fill="none"
+                aria-hidden="true"
+                className="shrink-0 transition-transform duration-200 group-hover:-rotate-45"
+              >
+                <path d="M0 8.99805H16.7802" stroke="currentColor" strokeWidth="1.8" />
+                <path
+                  d="M11.0684 17.7976C11.0684 12.77 14.3032 8.99938 18.0001 8.99938C15.6895 8.41283 11.0684 5.83203 11.0684 0.201172"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                />
+              </svg>
+            </a>
+          </div>
+        );
+        return;
+      }
+
       elements.push(
         <div key={item._key || `btn-${index}`} className={`pt-2 ${BLOCK_MARGIN_BOTTOM}`}>
           <HutsButton
@@ -587,10 +676,11 @@ function resolveMediaHasContent(media?: SanityMedia): boolean {
 // 1. textBlock (3 biến thể: w-data-table | isHeadline | plain indented)
 // ----------------------------------------------------------------------------
 
-const TextBlockSection: React.FC<{ module: TextBlockModule; spacing: AdjacentSpacingMode }> = ({
-  module,
-  spacing,
-}) => {
+const TextBlockSection: React.FC<{
+  module: TextBlockModule;
+  spacing: AdjacentSpacingMode;
+  sectionId?: string;
+}> = ({ module, spacing, sectionId }) => {
   const blocks = module.blockText || [];
   const dataTableItem = blocks.find(
     (b): b is PortableTextDataTable =>
@@ -611,7 +701,10 @@ const TextBlockSection: React.FC<{ module: TextBlockModule; spacing: AdjacentSpa
       firstNonEmpty?._type === 'block' && firstNonEmpty.style === 'label';
 
     return (
-      <section className={`text-block w-data-table py-12 min-[940px]:py-[4.5rem] ${SECTION_PADDING_X}`}>
+      <section
+        id={sectionId}
+        className={`text-block w-data-table py-12 min-[940px]:py-[4.5rem] ${SECTION_PADDING_X}`}
+      >
         <div className="grid grid-cols-1 min-[940px]:grid-cols-[minmax(0,7fr)_minmax(0,4fr)] gap-y-10 min-[940px]:gap-x-[clamp(4rem,9vw,8rem)] items-start">
           <div className="min-w-0">{renderBlockText(leftBlocks, { skipDataTable: true })}</div>
           <div className={`data-table ${startsWithLabel ? 'min-[940px]:mt-12' : ''}`}>
@@ -633,7 +726,10 @@ const TextBlockSection: React.FC<{ module: TextBlockModule; spacing: AdjacentSpa
   // Biến thể B: isHeadline === true
   if (module.isHeadline) {
     return (
-      <section className={`text-block pt-12 min-[940px]:pt-[4.5rem] pb-0 ${SECTION_PADDING_X}`}>
+      <section
+        id={sectionId}
+        className={`text-block pt-12 min-[940px]:pt-[4.5rem] pb-0 ${SECTION_PADDING_X}`}
+      >
         <div className="grid grid-cols-1 min-[940px]:grid-cols-2">
           <div>{renderBlockText(leftBlocks)}</div>
         </div>
@@ -648,7 +744,10 @@ const TextBlockSection: React.FC<{ module: TextBlockModule; spacing: AdjacentSpa
       : SECTION_TOP_PADDING[spacing];
 
   return (
-    <section className={`text-block ${topPad} pb-12 min-[940px]:pb-[4.5rem] ${SECTION_PADDING_X}`}>
+    <section
+      id={sectionId}
+      className={`text-block ${topPad} pb-12 min-[940px]:pb-[4.5rem] ${SECTION_PADDING_X}`}
+    >
       <div className="min-[940px]:ml-[8.33%] max-w-[780px]">{renderBlockText(leftBlocks)}</div>
     </section>
   );
@@ -697,6 +796,7 @@ const FullWidthMediaSection: React.FC<{
   const isVideo = media.mediaType === 'video' && Boolean(media.video?.asset?.url);
   const imageUrl = media.image?.asset?.url;
   if (!isVideo && !imageUrl) return null;
+  const isSvg = Boolean(imageUrl && /\.svg(?:\?.*)?$/i.test(imageUrl));
 
   return (
     <section className={`full-width-media ${SECTION_TOP_PADDING[spacing]} ${SECTION_PADDING_BOTTOM} ${SECTION_PADDING_X}`}>
@@ -707,6 +807,16 @@ const FullWidthMediaSection: React.FC<{
             poster={getMediaPosterUrl(media, 1800)}
             ariaLabel={media.caption || 'Project video'}
             className="w-full aspect-video object-cover block"
+          />
+        </div>
+      ) : imageUrl && isSvg ? (
+        <div className="w-full bg-transparent">
+          <img
+            src={imageUrl}
+            alt={media.caption || ''}
+            loading="lazy"
+            decoding="async"
+            className="w-full h-auto block object-contain"
           />
         </div>
       ) : imageUrl && module.parallax ? (
@@ -1215,7 +1325,8 @@ const AccordionSection: React.FC<{
   spacing: AdjacentSpacingMode;
 }> = ({ module, spacing }) => {
   const rows = module.rows || [];
-  const [activeIndex, setActiveIndex] = useState<number>(0);
+  const hasMedia = module.wMedia !== false;
+  const [activeIndex, setActiveIndex] = useState<number>(() => (hasMedia ? 0 : -1));
   const [lastMediaIndex, setLastMediaIndex] = useState<number>(0);
 
   if (rows.length === 0) return null;
@@ -1228,6 +1339,7 @@ const AccordionSection: React.FC<{
   };
 
   const renderDesktopMedia = () => {
+    if (!hasMedia) return null;
     if (isMultiMedia) {
       const rowMedias = rows.map((row) =>
         resolveMediaHasContent(row.rowMedia) ? row.rowMedia : module.mainMedia
@@ -1313,6 +1425,102 @@ const AccordionSection: React.FC<{
     );
   };
 
+  const accordionRowsList = (
+    <div className="accordion-wrapper">
+      {rows.map((row, idx) => {
+        const isActive = activeIndex === idx;
+        const mobileMedia =
+          hasMedia && isMultiMedia
+            ? resolveMediaHasContent(row.rowMedia)
+              ? row.rowMedia
+              : module.mainMedia
+            : undefined;
+
+        return (
+          <div
+            key={idx}
+            className={`row border-t border-[#D0D4C8] last:border-b transition-colors ${
+              isActive ? 'border-b border-b-[#57772E]' : ''
+            }`}
+          >
+            <button
+              type="button"
+              onClick={() => handleToggle(idx)}
+              aria-expanded={isActive}
+              className="accordion-tab w-full flex items-center justify-between gap-4 py-[clamp(1rem,0.823944rem+0.751174vw,1.5rem)] text-left cursor-pointer"
+            >
+              <h6
+                className={`huts-p transition-colors duration-200 ${
+                  isActive ? '!text-[#57772E]' : '!text-[#0C310A]'
+                }`}
+              >
+                {row.headline}
+              </h6>
+              <svg
+                width="13"
+                height="14"
+                viewBox="0 0 13 14"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+                className={`shrink-0 transition-transform duration-200 ${
+                  isActive ? 'rotate-45 text-[#57772E]' : 'rotate-0 text-[#1E1414]'
+                }`}
+              >
+                <path
+                  d="M7.62657 6.0558L12.9996 6.0558V7.9728L7.62657 7.9728L7.62657 13.5348H5.68257L5.68257 7.9728H0.30957L0.30957 6.0558H5.68257V0.466797L7.62657 0.466797V6.0558Z"
+                  fill="currentColor"
+                />
+              </svg>
+            </button>
+
+            <AnimatePresence initial={false}>
+              {isActive && (
+                <motion.div
+                  initial={{ height: 0, opacity: 0 }}
+                  animate={{ height: 'auto', opacity: 1 }}
+                  exit={{ height: 0, opacity: 0 }}
+                  transition={{ duration: 0.3, ease: [0.33, 1, 0.68, 1] }}
+                  className="overflow-hidden"
+                >
+                  <div className="pb-[clamp(1rem,0.823944rem+0.751174vw,1.5rem)]">
+                    {mobileMedia && resolveMediaHasContent(mobileMedia) && (
+                      <div
+                        className={`min-[940px]:hidden mb-4 aspect-[16/10] ${MEDIA_RADIUS_CLASS} bg-[#E9E4D4]`}
+                      >
+                        <SingleMediaElement
+                          media={mobileMedia}
+                          altFallback={row.headline || ''}
+                        />
+                      </div>
+                    )}
+                    {renderBlockText(row.blockText)}
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
+        );
+      })}
+    </div>
+  );
+
+  // Biến thể FAQ không có media (wMedia === false)
+  if (!hasMedia) {
+    return (
+      <section
+        className={`accordion ${SECTION_TOP_PADDING[spacing]} ${SECTION_PADDING_BOTTOM} ${SECTION_PADDING_X}`}
+      >
+        <div className="min-[940px]:flex justify-between items-start gap-12">
+          <div className="header w-full min-[940px]:w-[34%] shrink-0 mb-8 min-[940px]:mb-0">
+            {hasNonEmptyBlockText(module.blockText) && renderBlockText(module.blockText)}
+          </div>
+          <div className="w-full min-[940px]:w-[58%]">{accordionRowsList}</div>
+        </div>
+      </section>
+    );
+  }
+
   return (
     <section
       className={`accordion w-media ${isMultiMedia ? 'w-multi-media' : ''} ${SECTION_TOP_PADDING[spacing]} ${SECTION_PADDING_BOTTOM} ${SECTION_PADDING_X}`}
@@ -1323,83 +1531,7 @@ const AccordionSection: React.FC<{
 
       <div className="grid grid-cols-1 min-[940px]:grid-cols-[minmax(0,7fr)_minmax(0,4fr)] gap-y-10 min-[940px]:gap-x-[clamp(3rem,7.5vw,6rem)] items-start">
         {renderDesktopMedia()}
-
-        <div className="accordion-wrapper">
-          {rows.map((row, idx) => {
-            const isActive = activeIndex === idx;
-            const mobileMedia = isMultiMedia
-              ? resolveMediaHasContent(row.rowMedia)
-                ? row.rowMedia
-                : module.mainMedia
-              : undefined;
-
-            return (
-              <div
-                key={idx}
-                className={`row border-t border-[#D0D4C8] last:border-b transition-colors ${
-                  isActive ? 'border-b border-b-[#57772E]' : ''
-                }`}
-              >
-                <button
-                  type="button"
-                  onClick={() => handleToggle(idx)}
-                  aria-expanded={isActive}
-                  className="accordion-tab w-full flex items-center justify-between gap-4 py-[clamp(1rem,0.823944rem+0.751174vw,1.5rem)] text-left cursor-pointer"
-                >
-                  <h6
-                    className={`huts-p transition-colors duration-200 ${
-                      isActive ? '!text-[#57772E]' : '!text-[#0C310A]'
-                    }`}
-                  >
-                    {row.headline}
-                  </h6>
-                  <svg
-                    width="13"
-                    height="14"
-                    viewBox="0 0 13 14"
-                    fill="none"
-                    xmlns="http://www.w3.org/2000/svg"
-                    aria-hidden="true"
-                    className={`shrink-0 transition-transform duration-200 ${
-                      isActive ? 'rotate-45 text-[#57772E]' : 'rotate-0 text-[#1E1414]'
-                    }`}
-                  >
-                    <path
-                      d="M7.62657 6.0558L12.9996 6.0558V7.9728L7.62657 7.9728L7.62657 13.5348H5.68257L5.68257 7.9728H0.30957L0.30957 6.0558H5.68257V0.466797L7.62657 0.466797V6.0558Z"
-                      fill="currentColor"
-                    />
-                  </svg>
-                </button>
-
-                <AnimatePresence initial={false}>
-                  {isActive && (
-                    <motion.div
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: 'auto', opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.3, ease: [0.33, 1, 0.68, 1] }}
-                      className="overflow-hidden"
-                    >
-                      <div className="pb-[clamp(1rem,0.823944rem+0.751174vw,1.5rem)]">
-                        {isMultiMedia && mobileMedia && resolveMediaHasContent(mobileMedia) && (
-                          <div
-                            className={`min-[940px]:hidden mb-4 aspect-[16/10] ${MEDIA_RADIUS_CLASS} bg-[#E9E4D4]`}
-                          >
-                            <SingleMediaElement
-                              media={mobileMedia}
-                              altFallback={row.headline || ''}
-                            />
-                          </div>
-                        )}
-                        {renderBlockText(row.blockText)}
-                      </div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </div>
-            );
-          })}
-        </div>
+        {accordionRowsList}
       </div>
     </section>
   );
@@ -1556,10 +1688,12 @@ const CardsAcrossSection: React.FC<{
 
 export interface PortfolioDetailModulesProps {
   modules?: PortfolioPageModule[];
+  moduleIds?: Record<number, string>;
 }
 
 export const PortfolioDetailModules: React.FC<PortfolioDetailModulesProps> = ({
   modules = [],
+  moduleIds,
 }) => {
   return (
     <>
@@ -1574,7 +1708,14 @@ export const PortfolioDetailModules: React.FC<PortfolioDetailModulesProps> = ({
 
         switch (mod._type) {
           case 'textBlock':
-            return <TextBlockSection key={key} module={mod} spacing={spacing} />;
+            return (
+              <TextBlockSection
+                key={key}
+                module={mod}
+                spacing={spacing}
+                sectionId={moduleIds?.[idx]}
+              />
+            );
           case 'fullWidthMedia':
             return <FullWidthMediaSection key={key} module={mod} spacing={spacing} />;
           case 'imageGrid':

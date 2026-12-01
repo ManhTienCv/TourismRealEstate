@@ -68,6 +68,32 @@ export const MobileMenuDrawer: React.FC<MobileMenuDrawerProps> = ({
             >
               The Field Report
             </button>
+            <button
+              onClick={() => {
+                onClose();
+                if (typeof window !== 'undefined') {
+                  window.history.pushState({}, '', '/guides');
+                  window.dispatchEvent(new PopStateEvent('popstate'));
+                  window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+                }
+              }}
+              className="w-full text-left py-2 text-tie-ink font-serif font-bold text-lg"
+            >
+              TIE Guides
+            </button>
+            <button
+              onClick={() => {
+                onClose();
+                if (typeof window !== 'undefined') {
+                  window.history.pushState({}, '', '/developments');
+                  window.dispatchEvent(new PopStateEvent('popstate'));
+                  window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+                }
+              }}
+              className="w-full text-left py-2 text-tie-ink font-serif font-bold text-lg"
+            >
+              Development Opportunities
+            </button>
           </div>
 
           <div className="pt-4 border-t border-tie-border">

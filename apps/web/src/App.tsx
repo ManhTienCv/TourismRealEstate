@@ -24,6 +24,18 @@ const GetStartedWizard = lazy(() =>
 const FieldReportPage = lazy(() =>
   import('./pages/FieldReportPage').then((m) => ({ default: m.FieldReportPage }))
 );
+const GuidesPage = lazy(() =>
+  import('./pages/GuidesPage').then((m) => ({ default: m.GuidesPage }))
+);
+const GuideDetailPage = lazy(() =>
+  import('./pages/GuideDetailPage').then((m) => ({ default: m.GuideDetailPage }))
+);
+const DevelopmentsPage = lazy(() =>
+  import('./pages/DevelopmentsPage').then((m) => ({ default: m.DevelopmentsPage }))
+);
+const DevelopmentDetailPage = lazy(() =>
+  import('./pages/DevelopmentDetailPage').then((m) => ({ default: m.DevelopmentDetailPage }))
+);
 const PortfolioGalleryModal = lazy(() =>
   import('./components/portfolio/PortfolioGalleryModal').then((m) => ({ default: m.PortfolioGalleryModal }))
 );
@@ -66,6 +78,34 @@ function parsePortfolioDetailSlug(pathname: string): string | null {
   }
 }
 
+function parseGuideDetailSlug(pathname: string): string | null {
+  const clean = pathname.replace(/\/+$/, '') || '/';
+  if (clean === '/guides' || !clean.startsWith('/guides/')) {
+    return null;
+  }
+  const rawSlug = clean.slice('/guides/'.length).trim();
+  if (!rawSlug) return null;
+  try {
+    return decodeURIComponent(rawSlug);
+  } catch {
+    return rawSlug;
+  }
+}
+
+function parseDevelopmentDetailSlug(pathname: string): string | null {
+  const clean = pathname.replace(/\/+$/, '') || '/';
+  if (clean === '/developments' || !clean.startsWith('/developments/')) {
+    return null;
+  }
+  const rawSlug = clean.slice('/developments/'.length).trim();
+  if (!rawSlug) return null;
+  try {
+    return decodeURIComponent(rawSlug);
+  } catch {
+    return rawSlug;
+  }
+}
+
 export const App: React.FC = () => {
   const activeTab = useConfiguratorStore((s) => s.activeTab);
   const selectedSolutionSlug = useConfiguratorStore((s) => s.selectedSolutionSlug);
@@ -92,8 +132,16 @@ export const App: React.FC = () => {
   const [portfolioDetailSlug, setPortfolioDetailSlug] = React.useState<string | null>(() =>
     typeof window !== 'undefined' ? parsePortfolioDetailSlug(window.location.pathname) : null
   );
+  const [guideDetailSlug, setGuideDetailSlug] = React.useState<string | null>(() =>
+    typeof window !== 'undefined' ? parseGuideDetailSlug(window.location.pathname) : null
+  );
+  const [developmentDetailSlug, setDevelopmentDetailSlug] = React.useState<string | null>(() =>
+    typeof window !== 'undefined' ? parseDevelopmentDetailSlug(window.location.pathname) : null
+  );
   const normalizedPath = pathname.replace(/\/+$/, '') || '/';
   const isGetStarted = normalizedPath.startsWith('/get-started');
+  const isGuidesIndexPage = normalizedPath === '/guides' && !guideDetailSlug;
+  const isDevelopmentsIndexPage = normalizedPath === '/developments' && !developmentDetailSlug;
   const isFieldReportPage =
     normalizedPath === '/the-field-report' || normalizedPath === '/field-report';
   const isApproachPage = APPROACH_ROUTES.includes(normalizedPath);
@@ -112,9 +160,13 @@ export const App: React.FC = () => {
       const path = window.location.pathname;
       const cleanPath = path.replace(/\/+$/, '') || '/';
       const detailSlug = parsePortfolioDetailSlug(path);
+      const nextGuideSlug = parseGuideDetailSlug(path);
+      const nextDevSlug = parseDevelopmentDetailSlug(path);
       setPathname(path);
       setSearch(window.location.search);
       setPortfolioDetailSlug(detailSlug);
+      setGuideDetailSlug(nextGuideSlug);
+      setDevelopmentDetailSlug(nextDevSlug);
 
       if (detailSlug) {
         closeSolutionDetail();
@@ -126,6 +178,15 @@ export const App: React.FC = () => {
         closeStandardDetail();
         closeWhatIsAStandard();
         setActiveTab('portfolio');
+      } else if (
+        nextGuideSlug ||
+        cleanPath === '/guides' ||
+        nextDevSlug ||
+        cleanPath === '/developments'
+      ) {
+        closeSolutionDetail();
+        closeStandardDetail();
+        closeWhatIsAStandard();
       } else if (path.startsWith('/housing-solutions/')) {
         const slug = path.replace('/housing-solutions/', '').replace(/\/$/, '');
         if (slug) {
@@ -161,6 +222,8 @@ export const App: React.FC = () => {
       setPathname(nextPath);
       setSearch(window.location.search);
       setPortfolioDetailSlug(parsePortfolioDetailSlug(nextPath));
+      setGuideDetailSlug(parseGuideDetailSlug(nextPath));
+      setDevelopmentDetailSlug(parseDevelopmentDetailSlug(nextPath));
     };
 
     const originalReplaceState = window.history.replaceState;
@@ -170,6 +233,8 @@ export const App: React.FC = () => {
       setPathname(nextPath);
       setSearch(window.location.search);
       setPortfolioDetailSlug(parsePortfolioDetailSlug(nextPath));
+      setGuideDetailSlug(parseGuideDetailSlug(nextPath));
+      setDevelopmentDetailSlug(parseDevelopmentDetailSlug(nextPath));
     };
 
     handlePopState();
@@ -196,6 +261,8 @@ export const App: React.FC = () => {
     setPathname(nextPath);
     setSearch(window.location.search);
     setPortfolioDetailSlug(parsePortfolioDetailSlug(nextPath));
+    setGuideDetailSlug(parseGuideDetailSlug(nextPath));
+    setDevelopmentDetailSlug(parseDevelopmentDetailSlug(nextPath));
   }, [activeTab, selectedSolutionSlug, selectedStandardSlug, isWhatIsAStandard]);
 
   // Initialize Lenis Momentum / Inertia Scrolling (Matches Huts.com smooth luxury scroll physics)
@@ -288,6 +355,22 @@ export const App: React.FC = () => {
               <Suspense fallback={<div className="min-h-screen bg-[#FAF7ED]" />}>
                 <PortfolioPage />
               </Suspense>
+            ) : guideDetailSlug ? (
+              <Suspense fallback={<div className="min-h-screen bg-[#FAF7ED]" />}>
+                <GuideDetailPage slug={guideDetailSlug} />
+              </Suspense>
+            ) : isGuidesIndexPage ? (
+              <Suspense fallback={<div className="min-h-screen bg-[#FAF7ED]" />}>
+                <GuidesPage />
+              </Suspense>
+            ) : developmentDetailSlug ? (
+              <Suspense fallback={<div className="min-h-screen bg-[#FAF7ED]" />}>
+                <DevelopmentDetailPage slug={developmentDetailSlug} />
+              </Suspense>
+            ) : isDevelopmentsIndexPage ? (
+              <Suspense fallback={<div className="min-h-screen bg-[#FAF7ED]" />}>
+                <DevelopmentsPage />
+              </Suspense>
             ) : isApproachPage ? (
               <Suspense fallback={<div className="min-h-screen bg-[#FAF7ED]" />}>
                 <TheApproachPage />
@@ -344,9 +427,13 @@ export const App: React.FC = () => {
         {selectedProjectSlug && <PortfolioGalleryModal />}
       </Suspense>
 
-      {/* PreFooterBanner & Footer Group (Always stacked above sticky sections with z-20; hidden in full-viewport Map View, PortfolioDetailPage, and FieldReportPage) */}
+      {/* PreFooterBanner & Footer Group (Always stacked above sticky sections with z-20; hidden in full-viewport Map View, PortfolioDetailPage, FieldReportPage, Guides, and Developments pages) */}
       {!isPortfolioMapView &&
         !portfolioDetailSlug &&
+        !guideDetailSlug &&
+        !isGuidesIndexPage &&
+        !developmentDetailSlug &&
+        !isDevelopmentsIndexPage &&
         !isFieldReportPage &&
         activeTab !== 'field-report' && (
         <div className="relative z-20">

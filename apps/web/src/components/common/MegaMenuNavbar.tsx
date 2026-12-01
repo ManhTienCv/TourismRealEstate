@@ -334,6 +334,38 @@ export const MegaMenuNavbar: React.FC = () => {
     }
   }, [closeSolutionDetail, closeStandardDetail, closeWhatIsAStandard]);
 
+  const navigateToGuides = useCallback(() => {
+    if (typeof window !== 'undefined') {
+      window.history.pushState({}, '', '/guides');
+    }
+    closeSolutionDetail();
+    closeStandardDetail();
+    closeWhatIsAStandard();
+    setMobileMenuOpen(false);
+    setActiveMenu(null);
+    setIsHeaderHovered(false);
+    if (typeof window !== 'undefined') {
+      window.dispatchEvent(new PopStateEvent('popstate'));
+      window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+    }
+  }, [closeSolutionDetail, closeStandardDetail, closeWhatIsAStandard]);
+
+  const navigateToDevelopments = useCallback(() => {
+    if (typeof window !== 'undefined') {
+      window.history.pushState({}, '', '/developments');
+    }
+    closeSolutionDetail();
+    closeStandardDetail();
+    closeWhatIsAStandard();
+    setMobileMenuOpen(false);
+    setActiveMenu(null);
+    setIsHeaderHovered(false);
+    if (typeof window !== 'undefined') {
+      window.dispatchEvent(new PopStateEvent('popstate'));
+      window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+    }
+  }, [closeSolutionDetail, closeStandardDetail, closeWhatIsAStandard]);
+
   const [currentPathname, setCurrentPathname] = useState<string>(() =>
     typeof window !== 'undefined' ? window.location.pathname.replace(/\/$/, '') : ''
   );
@@ -350,12 +382,19 @@ export const MegaMenuNavbar: React.FC = () => {
   const isMenuOpen = activeMenu !== null;
   const isPortfolioIndex = currentPathname === '/portfolio';
   const isPortfolioDetail = currentPathname.startsWith('/portfolio/');
+  const isGuidesRoute = currentPathname === '/guides' || currentPathname.startsWith('/guides/');
+  const isDevelopmentsIndex = currentPathname === '/developments';
+  const isDevelopmentDetail = currentPathname.startsWith('/developments/');
   const isSolid =
     isScrolled ||
     isHeaderHovered ||
     isMenuOpen ||
     mobileMenuOpen ||
-    (!isPortfolioDetail && !isPortfolioIndex && activeTab !== 'home') ||
+    (!isPortfolioDetail &&
+      !isPortfolioIndex &&
+      !isDevelopmentDetail &&
+      !isDevelopmentsIndex &&
+      activeTab !== 'home') ||
     selectedSolutionSlug !== null;
   const isLightHeroPage = [
     '/the-tie-approach',
@@ -367,7 +406,7 @@ export const MegaMenuNavbar: React.FC = () => {
     '/the-field-report',
     '/field-report',
   ].includes(currentPathname);
-  const isDarkText = isSolid || isLightHeroPage;
+  const isDarkText = isSolid || isLightHeroPage || isGuidesRoute || isDevelopmentsIndex;
 
   // Navbar chỉ ẩn khi isHidden === true VÀ người dùng KHÔNG mở menu / KHÔNG hover trên navbar / KHÔNG mở mobile drawer
   const shouldHideNavbar = isHidden && !isMenuOpen && !isHeaderHovered && !mobileMenuOpen;
@@ -774,6 +813,10 @@ export const MegaMenuNavbar: React.FC = () => {
                         onClick={() => {
                           if (item.slug === 'the-field-report') {
                             navigateToFieldReport();
+                          } else if (item.slug === 'tie-guides') {
+                            navigateToGuides();
+                          } else if (item.slug === 'development-opportunities') {
+                            navigateToDevelopments();
                           } else {
                             scrollToSection('standards-section', 'home');
                           }
