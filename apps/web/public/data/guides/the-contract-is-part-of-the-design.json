@@ -1,0 +1,202 @@
+{
+  "id": "a7d5bff3-e698-4bfb-a619-8713e5041ee4",
+  "title": "The Contract Is Part of the Design",
+  "slug": "the-contract-is-part-of-the-design",
+  "date": "2026-04-09",
+  "author": "Wayne Congar",
+  "heroImage": "https://cdn.sanity.io/images/xi1ruvdt/production/cf876d1cd507935bc9367f62cb934b9f4ca4901c-3000x1688.jpg",
+  "categories": [
+    {
+      "id": "270194b2-1757-41bc-9440-dad33b53829e",
+      "title": "Construction",
+      "slug": "construction"
+    }
+  ],
+  "content": [
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "One of the design projects I'm most proud of at TIE isn't a house or a property at all."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "It's our contract."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Standard contracts in the AEC space read like they were written to protect the firm from you. Dense paragraphs and compounded clauses. Scope described in language that assumes you already understand what you're signing up for. It's a document optimized for the firm's legal department, not for the person sitting across the table trying to figure out what they're getting into and what it's going to cost."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "I think that's bad information design."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "And, if there’s anything we strive for at TIE it’s for our clients to know where they’re headed and to have a clear view of the steps to get there."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "So I built our Scope of Work the same way TIE approaches property design and development: componentized, clearly organized, and scaled to what a specific client actually needs."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "I often describe it as a “dim sum” model."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "image",
+      "asset": {
+        "url": "https://cdn.sanity.io/images/xi1ruvdt/production/ed3d21fcb042788be8266331cb733e2b79cc429e-1240x1608.png",
+        "_ref": "image-ed3d21fcb042788be8266331cb733e2b79cc429e-1240x1608-png",
+        "_type": "reference"
+      }
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Our services are broken into discrete, legible phases — Land Sourcing, Pre-Construction Coordination, Design, Permitting, Entitlement, Construction Coordination — each one its own plate on the cart. Every phase has a plain-language description of what we do, a defined set of deliverables, and fee and timeline range established by what we've actually spent on comparable past work."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "You take what you need and skip what you don't."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "image",
+      "asset": {
+        "url": "https://cdn.sanity.io/images/xi1ruvdt/production/2be13908f45c2b804386578864ad11c75b353db8-1254x1614.png",
+        "_ref": "image-2be13908f45c2b804386578864ad11c75b353db8-1254x1614-png",
+        "_type": "reference"
+      }
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "A client who already owns their land and knows what they want to build doesn't need Discovery & Sourcing. A client who's coming to us with an existing builder they're already committed to doesn't need us assembling a build team. The contract should reflect that reality rather than pretend every client arrives at the same starting line."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "The way information is organized, the language used to describe a service, the visual structure of a document: these are all design problems. And like any design problem, the goal is to make something complex feel navigable rather than overwhelming."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "image",
+      "asset": {
+        "url": "https://cdn.sanity.io/images/xi1ruvdt/production/6986653e3af009808ce26ba0c2a567241b98cdf7-1246x1610.png",
+        "_ref": "image-6986653e3af009808ce26ba0c2a567241b98cdf7-1246x1610-png",
+        "_type": "reference"
+      }
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "I spend a lot of time thinking about what appropriately-scaled housing looks like — homes that fit the actual lives of the people who will live in them, not just a price point or a square footage target. The same logic applies to the contract. It should fit the engagement, not impose a one-size structure that serves TIE’s convenience at the client's expense."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "When someone is committing to build a home — especially a first home, a multigenerational project, or a rural land development they've never attempted before — they deserve a clear picture of the road ahead from the first document they sign."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    }
+  ],
+  "seo": {
+    "_type": "seo",
+    "noindex": false,
+    "title": "The Contract Is Part of the Design"
+  }
+}

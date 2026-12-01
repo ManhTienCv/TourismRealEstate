@@ -1,0 +1,111 @@
+{
+  "id": "8wiG5O6ERK7AkJfCmCWeNI",
+  "title": "Dream Home? Let’s Go for Best House Possible",
+  "slug": "dream-home-lets-go-for-best-house-possible",
+  "date": "2025-03-03",
+  "author": "Wayne Congar",
+  "heroImage": "https://cdn.sanity.io/images/xi1ruvdt/production/4a4b565b1fa39130c6fa2d2cf180efaafe441b27-1320x990.jpg",
+  "categories": [
+    {
+      "id": "a34cf5c5-7956-45dc-a9ac-8733d4864fc2",
+      "title": "Design",
+      "slug": "design"
+    }
+  ],
+  "content": [
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "TIE is not in the dream home business. TIE is in the best house possible business."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Our clients are often surprised that we’re “policing” their ambitions during the design phase of their projects. It’s not because we lack creativity or have some desire to quash anyone’s vision of their dream home."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Quite the opposite."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "We maintain strict guardrails throughout the design process because we want our client’s dream to have a new home to become a reality, instead of falling through due to runaway or unknown costs. The sad truth in single-family residential design is that too many plans never make it off the page. Architects get carried away designing a showpiece home without sufficient insight into how much each design choice might add to the final construction cost. By the time the client has fallen in love with the plan, it often proves to be prohibitively expensive, triggering a budget crisis and, in some cases, project abandonment."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "At TIE, our approach is very different. We deliberately work backwards from each client’s budget and development pro forma, ensuring that every design decision aligns with practical cost constraints right from the start. Using our well-honed Standards—which effectively standardize many aspects of our projects—we can predict costs with a high level of accuracy. This level of cost certainty keeps our design decisions anchored to the budget, drastically reducing the risk of unpleasant financial surprises later on."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Balancing design aspirations with concrete financial constraints is how we ensure your future home is not only beautiful but also viable. As a result of this (and a lot of protocols in the TIE process), nearly all the projects we begin actually get built. We want to make sure your investment results in a home you can live in, not a set of impractical drawings."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "By helping you determine what truly matters—be it premium finishes, more space, or an ideal location—we help bring your best possible house to life, rather than leaving it stuck on paper."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    }
+  ],
+  "seo": {
+    "image": {
+      "_type": "image",
+      "asset": {
+        "url": "https://cdn.sanity.io/images/xi1ruvdt/production/4a4b565b1fa39130c6fa2d2cf180efaafe441b27-1320x990.jpg",
+        "_ref": "image-4a4b565b1fa39130c6fa2d2cf180efaafe441b27-1320x990-jpg"
+      }
+    },
+    "title": "Dream Home? Let’s Go for Best House Possible"
+  }
+}

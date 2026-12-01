@@ -1,0 +1,212 @@
+{
+  "id": "97838617-3727-4f97-b180-b47bdf297143",
+  "title": "Rural Hospitality",
+  "slug": "rural-hospitality",
+  "date": "2026-04-29",
+  "author": "Wayne Congar",
+  "heroImage": "https://cdn.sanity.io/images/xi1ruvdt/production/0286fa79108e43e2d4568a6607e95519693601d9-1920x1280.jpg",
+  "categories": [
+    {
+      "id": "3e75edd6-ed46-4a18-8d20-d8d0be683396",
+      "title": "Ideas",
+      "slug": "ideas"
+    }
+  ],
+  "content": [
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "STR operators have a potential edge over Marriott right now, and a lot of people don’t see it."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": ""
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Major hospitality companies are already dominating in the two extremes of rural STRs: the glamping-plus site with a prefab cabin and a firepit (think: Postcard Cabins), and the ultra-luxury stay with a nightly rate that rivals a mortgage payment (think: Aman Resorts)."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": ""
+        }
+      ],
+      "markDefs": [],
+      "style": "label"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "But there’s a massive middle market that’s much harder for big brands to crack, and it’s where STR operators who are willing to dive into development have a potential advantage. For now."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": ""
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "It’s landscape-focused, rural micro-hospitality."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": ""
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "An individual investor can create a thoughtful, landscape-driven complex on lots zoned for residential without special use permits. They can get three or four units that feel like a photo-worthy, restorative stay guests can’t get from the big players in the industry. Because, right now, they can’t."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": ""
+        }
+      ],
+      "markDefs": [],
+      "style": "label"
+    },
+    {
+      "_type": "image",
+      "asset": {
+        "url": "https://cdn.sanity.io/images/xi1ruvdt/production/153d75073429273ab36e770055a5820b527a8efc-2774x1170.png",
+        "_ref": "image-153d75073429273ab36e770055a5820b527a8efc-2774x1170-png",
+        "_type": "reference"
+      }
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": ""
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Those hospitality giants see how lucrative the micro-hospitality industry can be, and they want in. How do we know? They call us and ask how it’s done and how they can scale the model to make it pencil. There’s a window of opportunity here before those companies figure it out."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": ""
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Curious to see what one of these projects could look like? See the step-by-step build we’re planning on a property in upstate NY where this model could work. "
+        },
+        {
+          "_type": "span",
+          "marks": [
+            "8e280c0daec5"
+          ],
+          "text": "See TIE developments at Canoe Hill."
+        }
+      ],
+      "markDefs": [
+        {
+          "_type": "inlineLink",
+          "scrollLink": false,
+          "target": true,
+          "url": "/developments/canoe-hill"
+        }
+      ],
+      "style": "normal"
+    }
+  ],
+  "seo": {
+    "_type": "seo",
+    "noindex": false,
+    "title": "Rural Hospitality"
+  }
+}

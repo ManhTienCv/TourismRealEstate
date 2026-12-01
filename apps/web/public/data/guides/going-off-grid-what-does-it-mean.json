@@ -1,0 +1,197 @@
+{
+  "id": "z6b4M1OHWciXWj4tOZqzym",
+  "title": "Going Off-Grid: What Does it Mean?",
+  "slug": "going-off-grid-what-does-it-mean",
+  "date": "2022-05-02",
+  "author": "TIE",
+  "heroImage": "https://cdn.sanity.io/images/xi1ruvdt/production/4080c1c9a803b1dc1a301261ff6946266a2dfed5-1440x800.png",
+  "categories": [
+    {
+      "id": "a34cf5c5-7956-45dc-a9ac-8733d4864fc2",
+      "title": "Design",
+      "slug": "design"
+    }
+  ],
+  "content": [
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "We chat with a lot of people who want to know more about building a "
+        },
+        {
+          "_type": "span",
+          "marks": [
+            "157601c2-4a69-4b9c-bd7e-85c5c52ccdb2"
+          ],
+          "text": "HUT"
+        },
+        {
+          "_type": "span",
+          "marks": [],
+          "text": " that’s off the grid. This idea of wanting to get away from it all seems to have become more popular as of late. And, depending on how far away your building site is from a town or how remote the setting, you may not have any choice but to go off-grid. But, what does going off-grid actually mean in terms of your relationship to utilities."
+        }
+      ],
+      "markDefs": [
+        {
+          "_type": "inlineLink",
+          "scrollLink": false,
+          "target": true,
+          "url": "/"
+        }
+      ],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Adios, Grid!"
+        }
+      ],
+      "markDefs": [],
+      "style": "h4"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Basically, going off the grid is living in a home without any reliance or connection to public utilities. This includes electricity, municipal water and sewer. While the benefits of sustainable living are numerous, it’s important to be well informed and prepared. Luckily, there are a lot of references available by those who have already taken on the challenge and are happy to share both snafus and solutions, like this one from "
+        },
+        {
+          "_type": "span",
+          "marks": [
+            "690711dc-c5e1-4658-9f5f-7930dea0ca65"
+          ],
+          "text": "An Off Grid Life"
+        },
+        {
+          "_type": "span",
+          "marks": [],
+          "text": ". Here are just a few considerations for creating a smaller environmental footprint if you want to take your HUT off-grid:"
+        }
+      ],
+      "markDefs": [
+        {
+          "_type": "inlineLink",
+          "scrollLink": false,
+          "target": true,
+          "url": "https://www.anoffgridlife.com/off-grid-living-mistakes/"
+        }
+      ],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Solar Energy"
+        }
+      ],
+      "markDefs": [],
+      "style": "h4"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "When you decide it’s time to get off the electric grid and begin providing your own power using solar, keep in mind that this will include considerable upfront costs and planning. Many people don’t realize that solar power is not collected at certain times – like at night. You will need to buy a specially designed off-grid solar kit which has a component to store the extra energy that isn’t being used when energy production is high, like during a sun-filled day. This way you will still have access to electricity when there is no energy being produced. There are myriad solar kit options available and the research can seem a bit daunting. But, luckily, there is an entire industry of renewable energy experts who can help you navigate the range of possibilities and realize many long term cost saving benefits."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Water"
+        }
+      ],
+      "markDefs": [],
+      "style": "h4"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Sourcing plenty of clean water is obviously a top priority for everyone. But, if you are thinking about the off-grid lifestyle, this priority will begin to take on some new challenges. The most common method is tried and true throughout human history: well water. Although the upfront cost can be high, building your own well will provide a constant source of freshwater. You will want to research local regulations and licensed well drillers, as well as types of well pumps and any possible commercial drilling in the area that may damage your well shaft over time. Another option is super DIY with a rainwater catchment system that can divert water from your roof directly to a storage system. This is generally extremely clean and a free water source if you live in a climate with plenty of moisture."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Sewer"
+        }
+      ],
+      "markDefs": [],
+      "style": "h4"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "When hooked into the city sewer system, you don’t have to think much beyond the flush. But when going off-grid, you’re going to have to start thinking a lot more about your wastewater – which also makes for great dinner party conversation. The best method is to install a septic system. This is basically a big metal tank that collects and releases wastewater. Bacteria in the tank break everything down so it separates naturally and is then released into a series of buried pipes and eventually a leach field The tank will need to be emptied and serviced yearly."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Want to build a modern cabin upstate with a"
+        }
+      ],
+      "markDefs": [],
+      "style": "h4"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "focus on environmental responsibility? Let’s Chat."
+        }
+      ],
+      "markDefs": [],
+      "style": "h4"
+    }
+  ],
+  "seo": {
+    "image": {
+      "_type": "image",
+      "asset": {
+        "url": "https://cdn.sanity.io/images/xi1ruvdt/production/4080c1c9a803b1dc1a301261ff6946266a2dfed5-1440x800.png",
+        "_ref": "image-4080c1c9a803b1dc1a301261ff6946266a2dfed5-1440x800-png"
+      }
+    },
+    "title": "Going Off-Grid: What Does it Mean?"
+  }
+}

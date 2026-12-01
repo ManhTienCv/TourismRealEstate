@@ -1,0 +1,194 @@
+{
+  "id": "b325e5fa-7487-4555-af1d-49cc6da3b8d8",
+  "title": "Multi-Generational Complexes",
+  "slug": "multi-generational-complexes",
+  "date": "2026-04-24",
+  "author": "Wayne Congar",
+  "heroImage": "https://cdn.sanity.io/images/xi1ruvdt/production/c86dc8e15279093cc186ec6e6809cc4b3dbee686-1920x1280.jpg",
+  "categories": [
+    {
+      "id": "3e75edd6-ed46-4a18-8d20-d8d0be683396",
+      "title": "Ideas",
+      "slug": "ideas"
+    }
+  ],
+  "content": [
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Last week, we got 366 inquiries at TIE for rural construction projects across the country. 44% of those were for a type of home that almost didn’t exist a decade ago."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": ""
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "It’s a property type that can help reduce the impact of record-high housing costs, the mortgage lock-in effect, and even housing shortages. So, maybe it’s not so surprising that 164 of those inquiries we got were for multi-generational projects."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": ""
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "That term probably makes you think of one of two things: either a 3,000-square-foot house with four units sloppily carved into a single building, or some multi-structure dream that never gets permitted because there’s enough red tape just to build a shed in most towns."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": ""
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "TIE does things differently."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": ""
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Take a look at this multi-generational compound we recently completed in upstate NY. You’ll notice that it looks like five structures. And yet it’s all on a single plot of residential land with no special zoning."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "image",
+      "asset": {
+        "url": "https://cdn.sanity.io/images/xi1ruvdt/production/870c811972fa9c97a5b9f6760395849c67e94240-1920x1080.jpg",
+        "_ref": "image-870c811972fa9c97a5b9f6760395849c67e94240-1920x1080-jpg",
+        "_type": "reference"
+      }
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "How? We started this project with a careful review of zoning regulations. Those two L-shaped buildings are actually attached, creating a cohesive space that allows for privacy between the units. Then we built a custom garage with an in-law suite, and two ADUs. It’s all legal, and the town still views this as a single home."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": ""
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "These builds aren’t always easy. But we’ve centered our entire business model at TIE around these kinds of creative projects, and we’ve done it successfully across the country."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "image",
+      "asset": {
+        "url": "https://cdn.sanity.io/images/xi1ruvdt/production/dd5bf99c1967db9e77808af78ca3d0010fcc240d-1416x649.png",
+        "_ref": "image-dd5bf99c1967db9e77808af78ca3d0010fcc240d-1416x649-png",
+        "_type": "reference"
+      }
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "\n"
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    }
+  ],
+  "seo": {
+    "_type": "seo",
+    "noindex": false,
+    "title": "Multi-Generational Complexes"
+  }
+}

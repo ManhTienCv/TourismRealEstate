@@ -1,0 +1,1270 @@
+{
+  "id": "f4241d74-2bdb-497e-95d4-890fa9ee5557",
+  "title": "Jump Brook Road",
+  "slug": "jump-brook-road",
+  "readableLocation": "",
+  "image": "https://cdn.sanity.io/images/xi1ruvdt/production/e75a2da1c642fc4b925faeb3ccc14f3f53872295-2040x1361.jpg",
+  "location": {
+    "_type": "geopoint",
+    "lat": 42.4073024,
+    "lng": -74.614318
+  },
+  "categories": [
+    {
+      "id": "3ed52592-1a8e-4837-8860-4ce30cf794e9",
+      "title": "ADU",
+      "slug": ""
+    }
+  ],
+  "tabbedNav": {
+    "_type": "tabbedNav",
+    "active": true,
+    "tabs": [
+      {
+        "_type": "tab",
+        "scrollTarget": "{\"_key\":\"f7a4ef20c75b\",\"_type\":\"textBlock\"}",
+        "title": "Acquisition"
+      },
+      {
+        "_type": "tab",
+        "scrollTarget": "{\"_key\":\"88c169b30885\",\"_type\":\"textBlock\"}",
+        "title": "Groundwork & Site Planning"
+      },
+      {
+        "_type": "tab",
+        "scrollTarget": "{\"_key\":\"4d5c78a3bc51\",\"_type\":\"textBlock\"}",
+        "title": "Your Cozy Cabin"
+      },
+      {
+        "_type": "tab",
+        "scrollTarget": "{\"_key\":\"bae788b7cbc1\",\"_type\":\"backAndForth\"}",
+        "title": "A Place for Guests"
+      }
+    ]
+  },
+  "pageModules": [
+    {
+      "_type": "textBlock",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Overview"
+            }
+          ],
+          "markDefs": [],
+          "style": "label"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "This development opportunity is located in the eastern corner of Delaware County, near the vibrant towns of Stamford and Roxbury and close to ski mountains. The lot features several exciting elements, including a stream with a culvert crossing, stunning views, an existing shed, and diverse forest and field areas. Our plan includes building two ADUs on this site: a modified Entertainer ADU and a Cottage ADU. The lot's unique characteristics are perfect for a dramatic reveal of the structures. A key part of our design process will involve carefully planning the arrival sequence and enhancing the experience of moving through the property."
+            }
+          ],
+          "markDefs": [],
+          "style": "h5"
+        },
+        {
+          "_type": "dataTable",
+          "rows": [
+            {
+              "_type": "row",
+              "label": "Difficulty",
+              "text": "Easy"
+            },
+            {
+              "_type": "row",
+              "label": "Process",
+              "text": "ADU"
+            },
+            {
+              "_type": "row",
+              "label": "Total Cost",
+              "text": "$496,500"
+            },
+            {
+              "_type": "row",
+              "label": "Value Created",
+              "text": "$142,550"
+            },
+            {
+              "_type": "row",
+              "label": "Monthly Revenue",
+              "text": "$9,900"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "_type": "textBlock",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Timeline"
+            }
+          ],
+          "markDefs": [],
+          "style": "h3"
+        }
+      ]
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/39760afc024a694cbaab614eb1e6169e0a3a1877-1310x330.svg",
+            "_ref": "image-39760afc024a694cbaab614eb1e6169e0a3a1877-1310x330-svg",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "parallax": false
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/0a3b2ae037ca83661fdfc4391b7b7122c19c494f-3000x1688.jpg",
+            "_ref": "image-0a3b2ae037ca83661fdfc4391b7b7122c19c494f-3000x1688-jpg",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "parallax": true
+    },
+    {
+      "_type": "textBlock",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Who is this for?"
+            }
+          ],
+          "markDefs": [],
+          "style": "label"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "This development opportunity is ideal for a couple seeking a financially savvy method to create their woodland retreat. The strategy focuses on investing in a beautiful plot of land while adopting a restrained and strategic approach to construction to minimize expenses. The outcome is a highly functional and rentable getaway in the Catskills, designed to potentially offset its costs through rental income."
+            }
+          ],
+          "markDefs": [],
+          "style": "h5"
+        }
+      ]
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "The Location"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Delaware County, near Roxbury and Stamford in the Catskills, is celebrated for its stunning landscapes and serene atmosphere. Surrounded by rolling hills, lush forests, and meandering rivers, it's an ideal spot for outdoor lovers and those seeking a quiet escape. Roxbury, a gem in the area, blends historical charm with cultural and natural attractions. The diverse terrain features farmlands, streams, and mountains, perfect for hiking, fishing, and skiing. The welcoming communities of Delaware County, including Roxbury, are known for their hospitality, charming shops, and cultural sites, making it both an inviting destination for visitors and a beloved place for locals."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/c7f30a109f3b189b4a1b24fb05c7e803bdcaaeac-704x705.svg",
+            "_ref": "image-c7f30a109f3b189b4a1b24fb05c7e803bdcaaeac-704x705-svg",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "mediaSide": "left",
+      "multimedia": false
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "The Lot"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "This ten-acre lot offers immense potential. It's a long, rectangular plot stretching from northeast to southwest, featuring a gradual elevation gain. Near the road, the front is lightly wooded, adorned with the beautiful Jump Brook and scattered deciduous trees. The middle section boasts a cleared field leading up to an old stone wall, while the back is densely forested with evergreens and exhibits more varied topography. This diverse lot presents numerous captivating spots and stunning views. A significant amount of groundwork, including a driveway culvert and electrical setup, has already been completed, greatly adding to the lot's appeal. Additionally, there's a shed in good condition at the front of the lot."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/051d4ffae1a7a6fbb4cc99a65397c41be31ee734-1035x583.jpg",
+            "_ref": "image-051d4ffae1a7a6fbb4cc99a65397c41be31ee734-1035x583-jpg",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "mediaSide": "right",
+      "multimedia": false
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "The Development"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "For this development opportunity, we envision a two-phased approach to build two small cabins on the property. In the first phase, we plan to construct a modified Entertainer ADU near the stone wall and renovate the existing shed to function as a garage and storage area. In the second phase, we aim to build a Cottage ADU closer to the creek for guests and add a wood-burning hot tub as an added amenity."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/73ac4a46f711a9d71471479763fc267840688877-1366x768.jpg",
+            "_ref": "image-73ac4a46f711a9d71471479763fc267840688877-1366x768-jpg",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "mediaSide": "left",
+      "multimedia": false
+    },
+    {
+      "_type": "textBlock",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Acquisition "
+            }
+          ],
+          "markDefs": [],
+          "style": "h3"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "To initiate this project, the lot is available for purchase at $90,000. If you're interested, please contact us, and we'll connect you with our TIE buyer's broker, who will assist with property due diligence and streamline the closing process for the lot."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        }
+      ],
+      "isHeadline": true
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/b35f14a4f48b2224dd457085a6de8bd69e94e6e5-1310x367.svg",
+            "_ref": "image-b35f14a4f48b2224dd457085a6de8bd69e94e6e5-1310x367-svg",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "caption": "Eagle View",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/f87f91dc1cbefe0ccd9a0dd779cefcdc94379d9a-1458x972.jpg",
+            "_ref": "image-f87f91dc1cbefe0ccd9a0dd779cefcdc94379d9a-1458x972-jpg",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "caption": "Site Map - Raw Lot",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/6a3bd05c4cce745ce13c0e9f2d1a2a943a4ddbcf-4500x3000.jpg",
+            "_ref": "image-6a3bd05c4cce745ce13c0e9f2d1a2a943a4ddbcf-4500x3000-jpg",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "textBlock",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Phase 1"
+            }
+          ],
+          "markDefs": [],
+          "style": "label"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Groundwork & Site Planning"
+            }
+          ],
+          "markDefs": [],
+          "style": "h3"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "In Phase 1, we define the project's vision and start the groundwork. At this stage, you're acting as a land developer, tasked with understanding the land and forming a strategy that balances finances, timing, and functionality. We place equal importance on outdoor and indoor spaces, aiming to find the house's best location with both design and cost in consideration. It's also crucial to strategize your financing, encompassing both initial cash outlay and ongoing expenses. Paying for groundwork upfront increases your equity in the land, a vital factor for securing bank loans later, as the land serves as collateral."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        }
+      ],
+      "isHeadline": true
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/5cd1545589bb67fae321dd4d1d64191157fd34e3-1310x337.svg",
+            "_ref": "image-5cd1545589bb67fae321dd4d1d64191157fd34e3-1310x337-svg",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "parallax": true
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "caption": "Site Map - Phase 1",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/ee5823c706a7b18b29a3ac8d96c2f60976392dcd-4500x3000.jpg",
+            "_ref": "image-ee5823c706a7b18b29a3ac8d96c2f60976392dcd-4500x3000-jpg",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Site Planning"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "At TIE, our site planning starts with a detailed analysis of each lot, focusing on sunlight patterns, tree types and coverage, topography, natural features, property boundaries, and zoning regulations. This in-depth knowledge shapes our siting strategy, tailored to enhance desired experiences and align with both the landscape and our clients' preferences. We refine our development strategy through site visits and client feedback, guaranteeing an optimal approach to siting."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/99e322ef888eb506a5c4fd3384946e0569f2634e-2400x1350.jpg",
+            "_ref": "image-99e322ef888eb506a5c4fd3384946e0569f2634e-2400x1350-jpg",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "mediaSide": "right",
+      "multimedia": false
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Site Planning Concept"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "In the site planning phase, we develop a design parti, an overarching concept that brings cohesion to the project. Starting with the lot's natural features, we create experiential concepts that blend the terrain with our design and landscaping standards, maximizing each site's potential. For Jump Brook Road, our parti highlights the lot's diverse attributes, crafting dramatic transitions from the stream to the revealed structures. The design process will significantly focus on the arrival sequence and the experience of navigating through the lot."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": ""
+            }
+          ],
+          "markDefs": [],
+          "style": "label"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/6a859d44959339e9c4ad8969fc0ddc6711758be1-2400x1350.jpg",
+            "_ref": "image-6a859d44959339e9c4ad8969fc0ddc6711758be1-2400x1350-jpg",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "mediaSide": "left",
+      "multimedia": false
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Groundwork Prep"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "To initiate the construction of the Entertainer and the Cottage, we'll first identify the central build zone within the lot, establish an access driveway, and install power. Subsequently, we'll design the septic system and locate the well site. We advise making your offer contingent on a successful perc test and septic design approval, although we don’t foresee this being an issue on this site. Tree removal for driveway and site preparation will be minimal to preserve the forest, with the option for further removal later if needed."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/6a0cc289259f2a1a04fac2a056682e49a51f41af-1558x876.jpg",
+            "_ref": "image-6a0cc289259f2a1a04fac2a056682e49a51f41af-1558x876-jpg",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "mediaSide": "right",
+      "multimedia": false
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Financing"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Maximizing value starts with understanding your financing options. Banks usually need a 20% down payment of the total cost to reduce their risk, which can be covered by cash or the appraised value of the land. Ideally, your investment should enhance your home's value, particularly if the appraised value surpasses your cash contribution. At TIE, our strategy centers on reaching key milestones that banks consider crucial for approving loans, ensuring that lots are fully entitled and prepared for development."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/def81b854b3ddb1885404c017ce9d4aa1841ed51-2400x1350.jpg",
+            "_ref": "image-def81b854b3ddb1885404c017ce9d4aa1841ed51-2400x1350-jpg",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "mediaSide": "left",
+      "multimedia": false
+    },
+    {
+      "_type": "textBlock",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Phase 2"
+            }
+          ],
+          "markDefs": [],
+          "style": "label"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Your Cozy Cabin"
+            }
+          ],
+          "markDefs": [],
+          "style": "h3"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "In the second phase, our goal is to construct your cabin, which will be a customized version of the Entertainer ADU. This modification aims to optimize the layout to capture the best possible views from the property. We'll carefully position the cabin to take full advantage of the natural surroundings, ensuring that the interior spaces are aligned with scenic vistas. By focusing on this strategic placement, we aim to enhance the living experience, making the most of the cabin's location to provide breathtaking views."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        }
+      ],
+      "isHeadline": true
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/155c035c0dd318ad8b127f8e01d9c40f7f52c402-1310x275.svg",
+            "_ref": "image-155c035c0dd318ad8b127f8e01d9c40f7f52c402-1310x275-svg",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/8dd1272fea59d30464500249af42b47b34b0ba7c-4500x3000.jpg",
+            "_ref": "image-8dd1272fea59d30464500249af42b47b34b0ba7c-4500x3000-jpg",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Standard Type"
+            }
+          ],
+          "markDefs": [],
+          "style": "label"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Entertainer ADU"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "In this phase, we plan to build an Entertainer ADU. This cabin optimizes living space by eliminating dedicated sleeping areas on the ground floor and incorporating a lofted sleeping space above. We aim to modify this cabin to enhance its spaciousness, recognizing it as the primary living area on the property. Our focus will be on ensuring the living space is highly functional."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/eb539783d93a3c08a44ee0b1f63bb9d9cb81e16e-2550x2244.png",
+            "_ref": "image-eb539783d93a3c08a44ee0b1f63bb9d9cb81e16e-2550x2244-png",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "mediaSide": "right",
+      "multimedia": false
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Experience"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "This cabin will be perched on a hill within the property, strategically oriented to capture the stunning views. The back of the cabin will nestle against the forest and stone wall, creating an exciting outdoor space with the stone wall and the tree line. There's potential to enhance this area further by hanging string lights between the forest and the cabin's roof."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/cc6305daebdca39fc65d90aa6788c79c6818523f-1810x1019.jpg",
+            "_ref": "image-cc6305daebdca39fc65d90aa6788c79c6818523f-1810x1019-jpg",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "mediaSide": "left",
+      "multimedia": false
+    },
+    {
+      "_type": "textBlock",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Phase 3"
+            }
+          ],
+          "markDefs": [],
+          "style": "label"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "A Place for Guests"
+            }
+          ],
+          "markDefs": [],
+          "style": "h3"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "In the third phase, we plan to construct a cabin for guests and rental purposes, located near the existing shed and stream at the front of the property."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        }
+      ],
+      "isHeadline": true
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/8fc41846af72c64cb82958271ba5616a2664e1a0-1310x275.svg",
+            "_ref": "image-8fc41846af72c64cb82958271ba5616a2664e1a0-1310x275-svg",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/691f818f54efd71d725b51109be0d805a8977682-4500x3000.jpg",
+            "_ref": "image-691f818f54efd71d725b51109be0d805a8977682-4500x3000-jpg",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Standard Type"
+            }
+          ],
+          "markDefs": [],
+          "style": "label"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Cottage ADU"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "In this phase, we will build a Cottage ADU that adheres closely to our standard design. Our classic 10’ x 20’ ADU is designed with usability and function in mind. It features dedicated sleeping areas for four, a fully-equipped galley kitchen, combined living and dining areas, a wood-burning stove, and a separate powder room."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/616996383b418bdda07dfb54bd22bb05bcd8b512-2550x2232.png",
+            "_ref": "image-616996383b418bdda07dfb54bd22bb05bcd8b512-2550x2232-png",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "mediaSide": "right",
+      "multimedia": false
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Experience"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "This cabin will be situated near the front of the property, close to Jump Brook, allowing the soothing sounds of the babbling brook to be enjoyed from the deck. Its placement near the shed facilitates convenient storage for items needed to rent out the cabin. Positioning it at the front of the lot also enables it to operate independently as a rental or integrate seamlessly with your cabin when hosting guests."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/dbc39c06b853af5d179b1a493e3042800fa14d36-1395x785.jpg",
+            "_ref": "image-dbc39c06b853af5d179b1a493e3042800fa14d36-1395x785-jpg",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "mediaSide": "left",
+      "multimedia": false
+    },
+    {
+      "_type": "textBlock",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Your Completed Property"
+            }
+          ],
+          "markDefs": [],
+          "style": "label"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "The finished property will offer moments of surprise and delight as you navigate from the brook, through the field, and up to the rear, gradually unveiling the view. Financially, this project embraces our preferred development strategy, the TIE approach, balancing personal enjoyment and investment potential. This necessitates a practical mindset: budgets must be adhered to without compromising on aesthetics or functionality. Our experience has shown that this balance results in superior homes at more affordable prices. A property that provides a well-considered, holistic experience becomes more appealing on the rental market. This approach transforms an intriguing lot into a magical home."
+            }
+          ],
+          "markDefs": [],
+          "style": "h5"
+        }
+      ]
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/15f53b743a15b5c0bb8f90e5b48b7a0b3039b538-4500x3000.jpg",
+            "_ref": "image-15f53b743a15b5c0bb8f90e5b48b7a0b3039b538-4500x3000-jpg",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "parallax": true
+    },
+    {
+      "_type": "accordion",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "text": "Development Opportunity FAQs"
+            }
+          ],
+          "style": "h3"
+        }
+      ],
+      "mainMedia": {
+        "_type": "media",
+        "mediaType": "image"
+      },
+      "multiMedia": false,
+      "rows": [
+        {
+          "_type": "row",
+          "blockText": [
+            {
+              "_type": "block",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Fill out the form at the bottom or email us a hello@tie.com. We will set you up with the TIE buyers agent who helps source and outline these development opportunities. You can schedule a time to walk the property for a comprehensive understanding of the land and the proposed development. Our team will support you from closing through the finished home and beyond."
+                }
+              ],
+              "style": "normal"
+            }
+          ],
+          "headline": "How do I start?",
+          "rowMedia": {
+            "_type": "media",
+            "mediaType": "image"
+          }
+        },
+        {
+          "_type": "row",
+          "blockText": [
+            {
+              "_type": "block",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "We’ve seen many different financing approaches depending on our clients financial situations. Typically though, we see a combination of cash upfront and a construction loan to permanent mortgage. TIE has preferred relationships with local banks in the areas we work since we find they have the best understanding of local development and can therefore offer preferable rates. The upfront cash is to purchase the property, for design and documentation and if possible for initial groundwork. Banks typically require 20-30% of the total cost to minimize their risk. This can be in cash or appraised land value. Ideally, the more you can invest in the land less you have to give the bank in as a downpayment in cash better. The remaining development expenses are covered by a construction loan. We suggest a construction-to-permanent mortgage, a 31-year loan that initially has an interest-only phase during construction. After construction completion and receipt of the occupancy certificate, it converts into a 30-year fixed mortgage. This loan option involves just one set of closing costs and reduces carrying costs during construction, which is vital for clients aiming to cover these costs with short-term rental income, thereby minimizing the duration of expenses without rental income."
+                }
+              ],
+              "style": "normal"
+            }
+          ],
+          "headline": "How will I finance this project?",
+          "rowMedia": {
+            "_type": "media",
+            "mediaType": "image"
+          }
+        },
+        {
+          "_type": "row",
+          "blockText": [
+            {
+              "_type": "block",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "TIE does not provide financing as we are not a financial institution. However, we have extensive experience in navigating various financing structures for developments and are eager to assist. Our close collaboration with financing partners, who are well-versed in our business model and have a successful history with our clients, ensures expert guidance in this area."
+                }
+              ],
+              "style": "normal"
+            }
+          ],
+          "headline": "Does TIE offer financing?",
+          "rowMedia": {
+            "_type": "media",
+            "mediaType": "image"
+          }
+        },
+        {
+          "_type": "row",
+          "blockText": [
+            {
+              "_type": "block",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "We will source a build partner from our contractor network. At TIE we spend an enormous amount of time building and vetting an extensive network of contractors. Our rolodex is particularly deep in the Catskills, Hudson Valley and Berkshires and we are continually adding new partners. We think a lot about contractor bandwidth in terms of houses per year and execution quality in terms of price per square foot. From the moment a client reaches out to us we are thinking about who will be a good fit to match them with based on who we know to be available with their timing, size and scope of the project and temperamental fit. Building is a team sport and the client contractor relationship is critical for the project's success."
+                }
+              ],
+              "style": "normal"
+            }
+          ],
+          "headline": "Who will build this development?",
+          "rowMedia": {
+            "_type": "media",
+            "mediaType": "image"
+          }
+        },
+        {
+          "_type": "row",
+          "blockText": [
+            {
+              "_type": "block",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "At TIE we take a hybrid approach that merges the best elements of both design-build and design-bid-build methods. By selecting a contractor early on and engaging in a preconstruction contract, we work collabrativly to arrive at a final construction cost together. In our experience this is by far the most cost effective way to build. Since our houses are repeated products, as opposed to one off prototype designs, we know where pricing should be coming in and the levers that can be pulled in value engineering. This gets us to a financiable, build ready project. This method combines the benefits of both approaches. By bringing a contractor on board early for design and pricing, we gain the efficiency of a design-build firm. Yet, we're not restricted to a specific contractor, which means the competitive pressure of the free market can help lower costs. Many contractors in our network often have experience with several TIE projects, making them intimately familiar with our detailing and construction techniques."
+                }
+              ],
+              "style": "normal"
+            }
+          ],
+          "headline": "Does TIE do Design-Build or does it take a Design-Bid-Build approach?",
+          "rowMedia": {
+            "_type": "media",
+            "mediaType": "image"
+          }
+        },
+        {
+          "_type": "row",
+          "blockText": [
+            {
+              "_type": "block",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Our rental estimates are informed by a blend of AirDNA data and local comparables. We set prices that are supported by the market yet avoid participating in a race to the bottom. In the regions we operate, the existing housing stock often falls short. Our distinct design and placemaking landscape strategy results in higher rental rates. Therefore, in our Pro Forma, we set rental rates slightly above the median prices from AirDNA, reflecting our design's value. We maintain a conservative stance on occupancy rates."
+                }
+              ],
+              "style": "normal"
+            }
+          ],
+          "headline": "Where do the rental figures come from?",
+          "rowMedia": {
+            "_type": "media",
+            "mediaType": "image"
+          }
+        },
+        {
+          "_type": "row",
+          "blockText": [
+            {
+              "_type": "block",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "We’re working toward better supporting our clients on the rental side. With over 20,000 inquiries for TIE services, we have tailored our standards and development opportunities to fit the needs of our clients and the market. Although most of our audience may not undertake a TIE project directly, they are enthusiastic supporters. We aim to offer them opportunities to experience staying in a TIE property. Efforts are underway to facilitate this more effectively."
+                }
+              ],
+              "style": "normal"
+            }
+          ],
+          "headline": "Will TIE be able to support me on the rental side?",
+          "rowMedia": {
+            "_type": "media",
+            "mediaType": "image"
+          }
+        },
+        {
+          "_type": "row",
+          "blockText": [
+            {
+              "_type": "block",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Our figures are estimates, but they are grounded in real numbers coming from current TIE projects. With over forty active projects in the Hudson Valley, we have a clear understanding of construction costs. Groundwork expenses do differ based on each lot, taking into account factors such as house location, land grade, forest clearing, and more. We assess each lot individually to estimate these costs."
+                }
+              ],
+              "style": "normal"
+            }
+          ],
+          "headline": "How accurate are our construction numbers?",
+          "rowMedia": {
+            "_type": "media",
+            "mediaType": "image"
+          }
+        },
+        {
+          "_type": "row",
+          "blockText": [
+            {
+              "_type": "block",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "We are happy to do as much or as little at once as our clients have an appetite for. People live with their properties over time and we like to break it up into chunks they can break up over time. Some of the main reasons we phase our projects are so that we can set a clear and feasible financial strategy to execute these projects. We like to think about the development in terms of what can be done upfront in cash you have on hand and what can happen behind a construction loan."
+                }
+              ],
+              "style": "normal"
+            }
+          ],
+          "headline": "Why do you take phased approach to development?",
+          "rowMedia": {
+            "_type": "media",
+            "mediaType": "image"
+          }
+        },
+        {
+          "_type": "row",
+          "blockText": [
+            {
+              "_type": "block",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "TIE projects are private property, but if you reach out to hello@tie.com we can set you up with a driving tour so that you can see built and in-construction TIE projects."
+                }
+              ],
+              "style": "normal"
+            }
+          ],
+          "headline": "Can I see other TIE houses?",
+          "rowMedia": {
+            "_type": "media",
+            "mediaType": "image"
+          }
+        }
+      ],
+      "wMedia": false
+    }
+  ],
+  "seo": {
+    "_type": "seo",
+    "description": "This development opportunity is located in the eastern corner of Delaware County, near the vibrant towns of Stamford and Roxbury and close to ski mountains.",
+    "image": {
+      "_type": "image",
+      "asset": {
+        "url": "https://cdn.sanity.io/images/xi1ruvdt/production/e75a2da1c642fc4b925faeb3ccc14f3f53872295-2040x1361.jpg",
+        "_ref": "image-e75a2da1c642fc4b925faeb3ccc14f3f53872295-2040x1361-jpg",
+        "_type": "reference"
+      }
+    },
+    "noindex": false,
+    "title": "Jump Brook Road"
+  }
+}

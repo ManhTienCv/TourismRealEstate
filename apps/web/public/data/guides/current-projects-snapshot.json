@@ -1,0 +1,526 @@
+{
+  "id": "z6b4M1OHWciXWj4tOZr1Vw",
+  "title": "Current Projects Snapshot",
+  "slug": "current-projects-snapshot",
+  "date": "2022-12-15",
+  "author": "Wayne Congar",
+  "heroImage": "https://cdn.sanity.io/images/xi1ruvdt/production/429ae55dedd3fdcda99c1bb5ad5dcadf0937262f-1440x800.png",
+  "categories": [
+    {
+      "id": "270194b2-1757-41bc-9440-dad33b53829e",
+      "title": "Construction",
+      "slug": "construction"
+    }
+  ],
+  "content": [
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "A few photos bubbled up on my photos app this morning. A memory from December 6, 2019. Three years ago, I was out in the cold building a backyard playhouse for my daughter and the project got, well, a little out-of-control. The way designer’s projects for their own family always do."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": ""
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "image",
+      "asset": {
+        "url": "https://cdn.sanity.io/images/xi1ruvdt/production/5417bbfca2002504267ab26a49113f9b12f77d61-1200x1600.jpg",
+        "_ref": "image-5417bbfca2002504267ab26a49113f9b12f77d61-1200x1600-jpg"
+      }
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "What started as a glorified lean-to turned into a fully electrified, insulated, 2/3rd scale cabin. With 2/3rd scale sliding doors. And 2/3rd scale operable skylights. And a monochromatic sage green color scheme, with painted metal roofing. A working prototype of future designs."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "A lot of fun crafts have been cooked up in that backyard hut. It was also the start of TIE. The first little place for someone who needed a little space."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": ""
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "image",
+      "asset": {
+        "url": "https://cdn.sanity.io/images/xi1ruvdt/production/f2a9d8bf8e62f3f7c7379ba302e46889fe3adbbc-1200x801.jpg",
+        "_ref": "image-f2a9d8bf8e62f3f7c7379ba302e46889fe3adbbc-1200x801-jpg"
+      }
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": ""
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "image",
+      "asset": {
+        "url": "https://cdn.sanity.io/images/xi1ruvdt/production/18318b49ac1af35597213c92db75f5584a18ea37-2476x1979.jpg",
+        "_ref": "image-18318b49ac1af35597213c92db75f5584a18ea37-2476x1979-jpg"
+      }
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Now, three years later, things have grown far beyond the backyard. The TIE team has developed a series of fully-resolved home design products - we call them Standards - that make home design and modification faster, more efficient, less expensive to permit / document, and removes a whole bunch of unknowns. We’ve created a catalog of fully-detailed ADU models with build-ready plans for DIYers and professionals alike."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Most importantly, we’ve made sense of how to pull together the disparate characters and parties needed to build a new home, particularly in a rural setting. The process of getting a home is broken, and we’re making it way better, bit-by-bit."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "We’ve crafted a soup-to-nuts development sequence to streamline the trip from raw land to completed home, with less worries and more fun for our customers. Today, we have almost 40 home projects in the TIE design and development sequence, and we’re growing to help more people get the homes they actually want in the places they actually want to be."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Let’s take a look at our collection of current home projects (note: no ADU projects are included here)."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Location"
+        }
+      ],
+      "markDefs": [],
+      "style": "h4"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "We initially launched by focusing on a couple of counties in the Catskills. It’s one of our favorite areas to work and a tough place to get things done. The lessons we’ve learned here continue to improve our efforts in upstate New York. They’ve also been invaluable as we expand into new parts of the country where we’re bringing the TIE design and development approach."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "National Distrubtion of TIE projects"
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "image",
+      "asset": {
+        "url": "https://cdn.sanity.io/images/xi1ruvdt/production/f8ffb4f9d2c872e6dcf3497993cc80ba734056b7-1200x883.jpg",
+        "_ref": "image-f8ffb4f9d2c872e6dcf3497993cc80ba734056b7-1200x883-jpg"
+      }
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Catskills & Hudson Valley distribution of TIE projects, by county"
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "image",
+      "asset": {
+        "url": "https://cdn.sanity.io/images/xi1ruvdt/production/73c3541cdf6d8db4d389ee062bdb9e36c08f8037-1200x1037.jpg",
+        "_ref": "image-73c3541cdf6d8db4d389ee062bdb9e36c08f8037-1200x1037-jpg"
+      }
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Distribution of current TIE projects by state. We are now ready to tackle projects across most states - Get Started HERE."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "image",
+      "asset": {
+        "url": "https://cdn.sanity.io/images/xi1ruvdt/production/dc40e168933e2d12cf256c62a5cdfd18faeb48bd-1200x991.jpg",
+        "_ref": "image-dc40e168933e2d12cf256c62a5cdfd18faeb48bd-1200x991-jpg"
+      }
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Status"
+        }
+      ],
+      "markDefs": [],
+      "style": "h4"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Our home design and development sequence is both a dinner party and an express train. Early in the design process, it’s a dinner party - we’re speaking casually about dreams, immediate and generational aspirations, lifestyle choices and how all of that may be articulated into an executable home design. Your home is the scenographic background for the vision of your future self - let’s hear what you have in your mind. It’s also an express train. As early design gives way to production, we’re keen to hit milestones to improve your project’s value and press towards the delivery of your home and cash- and equity-positive asset. From raw land to improved lot to entitled parcel to construction and completion, we understand our slate of projects by their progress along the track."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": ""
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "image",
+      "asset": {
+        "url": "https://cdn.sanity.io/images/xi1ruvdt/production/bea4e07834518b041adca755e1b06a8eccaf13f4-1200x659.jpg",
+        "_ref": "image-bea4e07834518b041adca755e1b06a8eccaf13f4-1200x659-jpg"
+      }
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Sizing Distribution"
+        }
+      ],
+      "markDefs": [],
+      "style": "h4"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Several of our projects are best described as compounds. Collections of structures with a main house, amenity spaces and satellite guest suites. Almost hospitality scale. We love these placemaking projects, but for the purposes of mapping our current projects’ home sizes, this only accounts for the main structure on site."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Square footage distribution of current TIE projects."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "image",
+      "asset": {
+        "url": "https://cdn.sanity.io/images/xi1ruvdt/production/4f6dc37d723e42fc72b9ae9e6268224875be375a-1200x916.jpg",
+        "_ref": "image-4f6dc37d723e42fc72b9ae9e6268224875be375a-1200x916-jpg"
+      }
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Use"
+        }
+      ],
+      "markDefs": [],
+      "style": "h4"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Our clients come in every imaginable age, shape, orientation and family structure, but their intended home use falls into one of three categories. First, there are folks looking for our support to design and develop their primary home. Not surprisingly, these tend to be the largest homes with correspondingly high build costs. Second, there are clients looking for a second home - a getaway from the everyday - for personal use with no intent to offset their costs through any rental activities. Last, our largest customer segment, are clients looking to design and build a flexible asset. A place they may use a second home, or maybe WFH there for a period of time, or utilize sometimes as a pure cash-flowing investment."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Distribution of uses of current TIE homes."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "image",
+      "asset": {
+        "url": "https://cdn.sanity.io/images/xi1ruvdt/production/0e7aebf85ef7385c90a4943551753bb4ed811542-1200x494.jpg",
+        "_ref": "image-0e7aebf85ef7385c90a4943551753bb4ed811542-1200x494-jpg"
+      }
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Let's work together."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "While we fine-tuned our product and process, we were very selective of our project workload and were unable to respond to all of our inbound requests. Today, with our Standards in place, our process vetted and oiled, and an incredible, growing team in place to help our clients execute on their vision of home, we’re taking on more projects for 2023 in more areas. And, we want to hear about yours. Our team is ready to respond to every project inquiry into our "
+        },
+        {
+          "_type": "span",
+          "marks": [
+            "845d94ff-e4bd-4f21-91e6-0bab5b87f918"
+          ],
+          "text": "Get Started"
+        },
+        {
+          "_type": "span",
+          "marks": [],
+          "text": " form and field your questions."
+        }
+      ],
+      "markDefs": [
+        {
+          "_type": "inlineLink",
+          "scrollLink": false,
+          "target": true,
+          "url": "https://huts.com/partners/estimate"
+        }
+      ],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Let's Do Something!"
+        }
+      ],
+      "markDefs": [],
+      "style": "h4"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Do you have land and are ready to move forward with a home design and development project? We're ready to chat about it, in most parts of the country. Get Started "
+        },
+        {
+          "_type": "span",
+          "marks": [
+            "2c88a81b-65bf-46bb-ab38-f87fac65595f"
+          ],
+          "text": "HERE!"
+        }
+      ],
+      "level": 1,
+      "listItem": "bullet",
+      "markDefs": [
+        {
+          "_type": "inlineLink",
+          "scrollLink": false,
+          "target": true,
+          "url": "https://huts.com/partners/estimate"
+        }
+      ],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "You can't design and develop a home that's floating in space (yet). You're gonna need some land. Start with "
+        },
+        {
+          "_type": "span",
+          "marks": [
+            "d055f6a4-8f6b-4cf5-b569-18e73e402c2a"
+          ],
+          "text": "LAND"
+        },
+        {
+          "_type": "span",
+          "marks": [],
+          "text": ". We've worked our asses off sourcing, documenting, researching and presenting the best buildable, affordable (150k and less) and beautiful lots within 4 hours of NYC."
+        }
+      ],
+      "level": 1,
+      "listItem": "bullet",
+      "markDefs": [
+        {
+          "_type": "inlineLink",
+          "scrollLink": false,
+          "target": true,
+          "url": "https://land.nyc/land-listings/"
+        }
+      ],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Have a smaller budget? Or, want a small cottage that can support a big life? Our ADUs are remarkable structures and no matter what you have in mind - guest cottage, rental unit, small home while you wait on construction, whatever - the construction cost vs. value on our ADU designs just make sense. Buy your plans "
+        },
+        {
+          "_type": "span",
+          "marks": [
+            "d88e5fbe-486e-46fd-bf29-8c2e255a091e"
+          ],
+          "text": "HERE"
+        },
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "."
+        }
+      ],
+      "level": 1,
+      "listItem": "bullet",
+      "markDefs": [
+        {
+          "_type": "inlineLink",
+          "scrollLink": false,
+          "target": true,
+          "url": "https://417pc5gkdb2.typeform.com/HutsOffGridADUS?utm_campaign=fb_adu&typeform-source=linktr.ee"
+        }
+      ],
+      "style": "normal"
+    }
+  ],
+  "seo": {
+    "image": {
+      "_type": "image",
+      "asset": {
+        "url": "https://cdn.sanity.io/images/xi1ruvdt/production/429ae55dedd3fdcda99c1bb5ad5dcadf0937262f-1440x800.png",
+        "_ref": "image-429ae55dedd3fdcda99c1bb5ad5dcadf0937262f-1440x800-png"
+      }
+    }
+  }
+}

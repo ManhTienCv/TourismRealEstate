@@ -318,9 +318,36 @@ export const MegaMenuNavbar: React.FC = () => {
     }
   }, [closeSolutionDetail, closeStandardDetail, closeWhatIsAStandard, setActiveTab]);
 
+  const navigateToFieldReport = useCallback(() => {
+    if (typeof window !== 'undefined') {
+      window.history.pushState({}, '', '/the-field-report');
+    }
+    closeSolutionDetail();
+    closeStandardDetail();
+    closeWhatIsAStandard();
+    setMobileMenuOpen(false);
+    setActiveMenu(null);
+    setIsHeaderHovered(false);
+    if (typeof window !== 'undefined') {
+      window.dispatchEvent(new PopStateEvent('popstate'));
+      window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+    }
+  }, [closeSolutionDetail, closeStandardDetail, closeWhatIsAStandard]);
+
+  const [currentPathname, setCurrentPathname] = useState<string>(() =>
+    typeof window !== 'undefined' ? window.location.pathname.replace(/\/$/, '') : ''
+  );
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const syncPath = () => {
+      setCurrentPathname(window.location.pathname.replace(/\/$/, ''));
+    };
+    window.addEventListener('popstate', syncPath);
+    return () => window.removeEventListener('popstate', syncPath);
+  }, []);
+
   const isMenuOpen = activeMenu !== null;
-  const currentPathname =
-    typeof window !== 'undefined' ? window.location.pathname.replace(/\/$/, '') : '';
   const isPortfolioIndex = currentPathname === '/portfolio';
   const isPortfolioDetail = currentPathname.startsWith('/portfolio/');
   const isSolid =
@@ -337,6 +364,8 @@ export const MegaMenuNavbar: React.FC = () => {
     '/our-services',
     '/how-it-works/services',
     '/portfolio',
+    '/the-field-report',
+    '/field-report',
   ].includes(currentPathname);
   const isDarkText = isSolid || isLightHeroPage;
 
@@ -557,7 +586,7 @@ export const MegaMenuNavbar: React.FC = () => {
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               className={`p-2 rounded-lg lg:hidden transition-colors ${
-                isSolid
+                isDarkText
                   ? 'text-[#1E1414] hover:bg-[#F2EFE4]'
                   : 'text-[#FAF7ED] hover:bg-white/10'
               }`}
@@ -744,7 +773,7 @@ export const MegaMenuNavbar: React.FC = () => {
                         key={item.slug}
                         onClick={() => {
                           if (item.slug === 'the-field-report') {
-                            scrollToSection('field-report-section', 'field-report');
+                            navigateToFieldReport();
                           } else {
                             scrollToSection('standards-section', 'home');
                           }

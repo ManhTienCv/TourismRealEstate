@@ -1,0 +1,729 @@
+{
+  "id": "SvFU5e07I8YBFdrQfeeciN",
+  "title": "The Land Report",
+  "slug": "the-land-report",
+  "date": "2024-06-05",
+  "author": "Wayne Congar",
+  "heroImage": "https://cdn.sanity.io/images/xi1ruvdt/production/3f3c22031d79ce3c73898bed77aed26fbefd6ac4-4955x3303.jpg",
+  "categories": [
+    {
+      "id": "270194b2-1757-41bc-9440-dad33b53829e",
+      "title": "Construction",
+      "slug": "construction"
+    }
+  ],
+  "content": [
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "The Very First Step"
+        }
+      ],
+      "markDefs": [],
+      "style": "h4"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Many of our clients come to us with little more than a dream to design and develop a property in the country."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "And not much else."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "They have a budget in mind and a desire to work with TIE."
+        }
+      ],
+      "level": 1,
+      "listItem": "bullet",
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "They may not have a specific town in mind, just a loose vision for the type of setting they imagine."
+        }
+      ],
+      "level": 1,
+      "listItem": "bullet",
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "They don’t have a land parcel purchased or under agreement, and they don’t have much confidence on how to search for, evaluate or purchase the right lot for their goals."
+        }
+      ],
+      "level": 1,
+      "listItem": "bullet",
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Poking around online or chatting with realtors hasn’t been much help."
+        }
+      ],
+      "level": 1,
+      "listItem": "bullet",
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Finding land is often the biggest roadblock in the journey from imagining a future property and actually setting the course to getting the place you imagine. TIE is consistently creating and improving our offerings to help get over that roadblock."
+        }
+      ],
+      "level": 1,
+      "listItem": "bullet",
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Today, we’re introducing "
+        },
+        {
+          "_type": "span",
+          "marks": [
+            "7221253b-0049-4640-a994-1c92b4708570"
+          ],
+          "text": "The Land Report"
+        },
+        {
+          "_type": "span",
+          "marks": [],
+          "text": ", a weekly newsletter from TIE that’s the best resource yet for potential clients that want to design and develop a property, but don't have a land parcel."
+        }
+      ],
+      "markDefs": [
+        {
+          "_type": "inlineLink",
+          "scrollLink": false,
+          "target": true,
+          "url": "https://nyc.us17.list-manage.com/track/click?u=0575187a45545a756e102f5c9&id=7c7b5755c3&e=6e1745a12a"
+        }
+      ],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "What’s the Problem with Finding the Right Piece of Land?"
+        }
+      ],
+      "markDefs": [],
+      "style": "h4"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": ""
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "image",
+      "asset": {
+        "url": "https://cdn.sanity.io/images/xi1ruvdt/production/69103bc4dabc96aa33024ef7b554f04389b5ca10-900x466.jpg",
+        "_ref": "image-69103bc4dabc96aa33024ef7b554f04389b5ca10-900x466-jpg"
+      }
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Typical real estate listing sites are just not designed to source and evaluate land parcels. A few blurry photos of trees taken from the road are not the solution."
+        }
+      ],
+      "markDefs": [],
+      "style": "blockquote"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Why did we create The Land Report? Put simply, finding the right piece of land is hard. Working to develop the wrong piece of land can be a real struggle. We know from years of experience."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "The existing resources to find land just aren’t very good."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "When it comes to land listings, Trulia, Zillow, Redin and other aggregators often show fuzzy images with little context. It’s difficult to tell what makes one photo of a tree on one listing better from a similar photo of a tree from another."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "The listing descriptions provide little guidance on how you can or can’t use the land. The challenges that may need to be overcome aren’t detailed and the opportunities to unlock the parcel's potential value aren’t defined."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "The list price alone doesn’t accurately reflect the true cost or difficulty of developing the property, which will usually require a well, septic, driveway, power, and re-grading, at a minimum."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Usually, the listing agent has very little relationship to what you do with the parcel after it’s purchased. They won’t be involved in the design of the place or working through the development or construction, so beyond a commission, there’s not much incentive for them to get the parcel choice right."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Trying to research and look at every single parcel is a time-consuming and expensive strategy. Trying to compare all of the parcels with limited information - price, location and acreage - won’t get you closer to having a vision for the property or a feasible development plan. And, taking a bunch of unstructured trips to walk parcels is a great way to spend thousands of dollars on travel and lodging, but not really narrow down your choices."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "It's a problem."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "How is TIE Making the Search for Land Better?"
+        }
+      ],
+      "markDefs": [],
+      "style": "h4"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "TIE is a design and development company, so our clients are looking to buy raw land with the intent to design and develop it. Land parcels, then, are the first step in a process of land improvement, design, development and ultimately creating a new place, whether it’s a residential property or a hospitality destination."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [
+            "3eb7c965-f645-425b-b1f8-3594b10e1d00"
+          ],
+          "text": "The Land Report"
+        },
+        {
+          "_type": "span",
+          "marks": [],
+          "text": " curates the top buildable land listings, picked by our TIE land teams and design studio, and offers exclusive insights into the potential opportunities for the development of those land parcels. Get an insider's perspective on how TIE would approach building on each parcel and the motivations driving our development decisions."
+        }
+      ],
+      "markDefs": [
+        {
+          "_type": "inlineLink",
+          "scrollLink": false,
+          "target": true,
+          "url": "https://nyc.us17.list-manage.com/track/click?u=0575187a45545a756e102f5c9&id=231983aebf&e=6e1745a12a"
+        }
+      ],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Cool. So, What's So Great about The Land Report?"
+        }
+      ],
+      "markDefs": [],
+      "style": "h4"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "A whole lot, like:"
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Curating the Options"
+        }
+      ],
+      "markDefs": [],
+      "style": "h5"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": ""
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "image",
+      "asset": {
+        "url": "https://cdn.sanity.io/images/xi1ruvdt/production/d28d4ba2fc4d2cfa8783faf45bb53d7ce770d3d7-2078x612.png",
+        "_ref": "image-d28d4ba2fc4d2cfa8783faf45bb53d7ce770d3d7-2078x612-png"
+      }
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "A snapshot of our ongoing land sourcing master list.>"
+        }
+      ],
+      "markDefs": [],
+      "style": "blockquote"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "While TIE has current home design and development projects "
+        },
+        {
+          "_type": "span",
+          "marks": [
+            "6d597a99-d941-43e1-8ff7-e666e8b3ce34"
+          ],
+          "text": "across the country"
+        },
+        {
+          "_type": "span",
+          "marks": [],
+          "text": ", we have a concentration across upstate New York, along the Hudson Valley and Catskills region. Each week, we research every available parcel in these areas, collecting the 12 - 16 that we believe are the best fit for our current and potential clients."
+        }
+      ],
+      "markDefs": [
+        {
+          "_type": "inlineLink",
+          "scrollLink": false,
+          "target": true,
+          "url": "https://nyc.us17.list-manage.com/track/click?u=0575187a45545a756e102f5c9&id=251ab7c6f7&e=6e1745a12a"
+        }
+      ],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "We organize and tag these parcels in a structured database and provide notes on what makes each challenging, what makes each a compelling starting point for a property development."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "With our land, development and design teams, we choose the top 4 to include in The Land Report for our subscribers, along with context, land improvement estimates and early design sketches for how we would develop each parcel."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Provides Context"
+        }
+      ],
+      "markDefs": [],
+      "style": "h5"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Every listing featured on "
+        },
+        {
+          "_type": "span",
+          "marks": [
+            "9446ad18-6efe-425d-ab62-78985349866b"
+          ],
+          "text": "The Land Report"
+        },
+        {
+          "_type": "span",
+          "marks": [],
+          "text": " provides details on the following factors:"
+        }
+      ],
+      "markDefs": [
+        {
+          "_type": "inlineLink",
+          "scrollLink": false,
+          "target": true,
+          "url": "https://nyc.us17.list-manage.com/track/click?u=0575187a45545a756e102f5c9&id=86d40c7e95&e=6e1745a12a"
+        }
+      ],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Estimated costs for land Improvement projects"
+        }
+      ],
+      "level": 1,
+      "listItem": "bullet",
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "List of required land improvement projects based on the current condition of the parcel"
+        }
+      ],
+      "level": 1,
+      "listItem": "bullet",
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Commentary on the project level of the lot (easy, medium or hard)"
+        }
+      ],
+      "level": 1,
+      "listItem": "bullet",
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Feedback about what makes the lot special"
+        }
+      ],
+      "level": 1,
+      "listItem": "bullet",
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Details about the town features and local attractions"
+        }
+      ],
+      "level": 1,
+      "listItem": "bullet",
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "TIE’ design vision for the lot within the context of our standard plans and development philosophy"
+        }
+      ],
+      "level": 1,
+      "listItem": "bullet",
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Defines a Vision"
+        }
+      ],
+      "markDefs": [],
+      "style": "h5"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": ""
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "image",
+      "asset": {
+        "url": "https://cdn.sanity.io/images/xi1ruvdt/production/e7ba402ed819632177785af46eacf54fff13f66c-1350x1080.jpg",
+        "_ref": "image-e7ba402ed819632177785af46eacf54fff13f66c-1350x1080-jpg"
+      }
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "For each parcel, we create sketches that capture our design and development concept for the parcel."
+        }
+      ],
+      "markDefs": [],
+      "style": "blockquote"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "In each listing, we present our development vision for the parcel, outlining a potential approach in detail. We draw inspiration from our "
+        },
+        {
+          "_type": "span",
+          "marks": [
+            "e80d71e2-38a1-4aa2-84fa-d6337d7b1ad7"
+          ],
+          "text": "Standards plans"
+        },
+        {
+          "_type": "span",
+          "marks": [],
+          "text": " and "
+        },
+        {
+          "_type": "span",
+          "marks": [
+            "211948c7-13d2-4ab8-b064-b04c2e1eed79"
+          ],
+          "text": "ongoing projects"
+        },
+        {
+          "_type": "span",
+          "marks": [],
+          "text": " to provide a clear visualization of future development possibilities. To enhance your understanding, we include site sketches and illustrations that evoke the concept."
+        }
+      ],
+      "markDefs": [
+        {
+          "_type": "inlineLink",
+          "scrollLink": false,
+          "target": true,
+          "url": "https://nyc.us17.list-manage.com/track/click?u=0575187a45545a756e102f5c9&id=6d900953e6&e=6e1745a12a"
+        },
+        {
+          "_type": "inlineLink",
+          "scrollLink": false,
+          "target": true,
+          "url": "https://nyc.us17.list-manage.com/track/click?u=0575187a45545a756e102f5c9&id=d6ea223f28&e=6e1745a12a"
+        }
+      ],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Outlines the Challenges and Opportunities"
+        }
+      ],
+      "markDefs": [],
+      "style": "h5"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Understanding the potential work and opportunities of each land parcel based solely on some pictures of trees is difficult, if not impossible. That's why we leverage GIS software, licensed fixed-wing aerial photography, LIDAR, and rely on our extensive knowledge of rural land development to analyze each lot's specific challenges, characteristics, and opportunities, presenting our findings in a user-friendly format."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Our perspective grows out of evaluating 1000s of land parcels for our clients, and for ourselves, over many years and projects. We look forward to sharing this perspective with you in our weekly newsletter, and welcome you to consider becoming a subscriber as the first step on your home design and development journey!"
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    }
+  ],
+  "seo": {
+    "image": {
+      "_type": "image",
+      "asset": {
+        "url": "https://cdn.sanity.io/images/xi1ruvdt/production/3f3c22031d79ce3c73898bed77aed26fbefd6ac4-4955x3303.jpg",
+        "_ref": "image-3f3c22031d79ce3c73898bed77aed26fbefd6ac4-4955x3303-jpg"
+      }
+    }
+  }
+}

@@ -1,0 +1,158 @@
+{
+  "id": "z6b4M1OHWciXWj4tOZqyyv",
+  "title": "Who Is Great Design For?",
+  "slug": "who-is-great-design-for",
+  "date": "2024-01-29",
+  "author": "Wayne Congar, Founder & CEO",
+  "heroImage": "https://cdn.sanity.io/images/xi1ruvdt/production/09bfcd68fbd7b96fd946d12c6f8f3ec7d27c4c55-900x600.jpg",
+  "categories": [
+    {
+      "id": "a34cf5c5-7956-45dc-a9ac-8733d4864fc2",
+      "title": "Design",
+      "slug": "design"
+    }
+  ],
+  "content": [
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Denmark. Japan. Sweden. Germany. Finland."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "These are among the most design-conscious and design-aware cultures in the world. Does that mean that beautiful objects only come from these design-focused locations? No, not at all, but a greater percentage of all consumer products in these countries are derived from designer-led processes, as opposed to being purely market-led or profit-driven."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "And, ironically, it’s that deep integration of design thinking and design execution that has provided such products with the widest global market adoption."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "You can see that design-consciousness at every scale, from everyday objects to luxury goods to broad civic systems. Homewares. Lighting. Furniture. Clothes. Cars and, yes, home design."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Design in the most design-aware cultures isn’t seen as an add-on or an upgrade. It’s intrinsic. It’s assumed that good design is the starting point and, often, a public right. Both the end products and the processes that crafted them are deliberate."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "In the US housing market, however, the role of good design has really lost its way."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "There are plenty of beautifully-designed properties, but too often they’ve been sequestered to the upper reaches of the buyer pool. Good design is positioned as an amenity or an optional upgrade, not a given: the domain of the most well-to-do to enjoy and for everyone else to aspire to, but never really get access."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "That’s a problem."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Don’t believe me? Check out your area’s home listings and read some property descriptions. Find the homes that say they’re “architect-designed,” or that they were “renovated by a known interior designer,” or that it’s “artfully crafted by a designer.” Check the premium on the cost per square foot on that listing against everything else. If it’s a decently executed project, the difference will be stark."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Should beautiful design come with increased value? Of course it should. But should thoughtful design executed by a professional be a complete luxury? We don’t think so."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "One of our core objectives at TIE is shifting the perception (and pricing) of remarkable home design from aspirational to accessible. Our home design products give our clients an incredibly-thoughtful starting point. Our process of delivery is a better-designed approach to ensure that the intent can be fully realized by real people that have real-person budgets."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    }
+  ],
+  "seo": {
+    "image": {
+      "_type": "image",
+      "asset": {
+        "url": "https://cdn.sanity.io/images/xi1ruvdt/production/09bfcd68fbd7b96fd946d12c6f8f3ec7d27c4c55-900x600.jpg",
+        "_ref": "image-09bfcd68fbd7b96fd946d12c6f8f3ec7d27c4c55-900x600-jpg"
+      }
+    }
+  }
+}

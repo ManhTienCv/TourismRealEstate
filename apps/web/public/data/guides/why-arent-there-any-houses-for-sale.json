@@ -1,0 +1,122 @@
+{
+  "id": "z6b4M1OHWciXWj4tOZr8eR",
+  "title": "Why aren’t there any houses for sale?",
+  "slug": "why-arent-there-any-houses-for-sale",
+  "date": "2023-07-03",
+  "author": "",
+  "heroImage": "https://cdn.sanity.io/images/xi1ruvdt/production/d70d4be7ad421060c8d35b66486dbbf75879b4e3-1128x705.jpg",
+  "categories": [
+    {
+      "id": "3e75edd6-ed46-4a18-8d20-d8d0be683396",
+      "title": "Ideas",
+      "slug": "ideas"
+    }
+  ],
+  "content": [
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Nationally, there is low transaction volume on resales and existing home inventory."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "After all, homeowners who locked in on or refinanced for historically low interest rates in 2021 are in no hurry to trade a low monthly expense for a high one. That’s kept supply low and kept prices high (despite increased interest rates)."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "What about new homes?"
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "According to the most recent HUD data, new permits and housing starts for single-family homes have increased across the country."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "But, that activity has not been equally distributed."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "The Northeast region has seen around 90,000 new housing starts in the last cycle, servicing a population of roughly 58 million. The South, with its 128 million inhabitants, has seen almost 10x as many housing units begin construction, or nearly 800,000."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Where are you looking to build your new home? At TIE, we streamlined the process to design, permit and build your property, no matter the region."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Check out the recent housing inventory data in your region."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    }
+  ],
+  "seo": {
+    "image": {
+      "_type": "image",
+      "asset": {
+        "url": "https://cdn.sanity.io/images/xi1ruvdt/production/d70d4be7ad421060c8d35b66486dbbf75879b4e3-1128x705.jpg",
+        "_ref": "image-d70d4be7ad421060c8d35b66486dbbf75879b4e3-1128x705-jpg"
+      }
+    }
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "id": "fe4a51e2-4a38-4522-b1ad-8900d795a984",
+  "title": "Rural Is the New Frontier",
+  "slug": "rural-is-the-new-frontier",
+  "date": "2026-09-04",
+  "author": "Wayne Congar",
+  "heroImage": "https://cdn.sanity.io/images/xi1ruvdt/production/0f5263dfe5a28414c0af35a27e244a75b3bdae26-1920x1439.jpg",
+  "categories": [
+    {
+      "id": "3e75edd6-ed46-4a18-8d20-d8d0be683396",
+      "title": "Ideas",
+      "slug": "ideas"
+    }
+  ],
+  "content": [
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "I think the future is in the countryside. That was my answer when someone asked me: “What’s your deal with rural? Why is TIE so focused on building in small towns and remote areas?”"
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": ""
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "I meet a lot of younger folks who ask if they should move to Manhattan or San Francisco, and my answer is often neither. One of the 16,000 small towns across the country with a population under 2,500 might be a better fit."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": ""
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Remote and hybrid work opportunities are increasingly available, which means more flexibility. Fully autonomous cars are on the horizon, which will make accessing remote areas trivial. Land is widely available. Construction costs are a fraction of what they are in major metros. And small towns very often have a high street that’s ripe for re-imagination and innovation."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": ""
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "I see the future being built in rural areas, and that’s a big part of why TIE is so focused on that frontier."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "\n"
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    }
+  ],
+  "seo": {
+    "_type": "seo",
+    "noindex": false,
+    "title": "Rural Is the New Frontier"
+  }
+}

@@ -1,0 +1,158 @@
+{
+  "id": "ffe460ba-5f48-4ff8-9835-ab7caccb3a95",
+  "title": "Building Affordably in High-End Markets",
+  "slug": "building-affordably-in-high-end-markets",
+  "date": "2026-09-04",
+  "author": "Wayne Congar",
+  "heroImage": "https://cdn.sanity.io/images/xi1ruvdt/production/e522d51b399487352f30a5d2adbcebc56c511764-1920x1080.jpg",
+  "categories": [
+    {
+      "id": "b2b206f8-f3d1-46e3-840c-709ca31152b8",
+      "title": "Financing",
+      "slug": "financing"
+    }
+  ],
+  "content": [
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "We designed and developed a home in Martha’s Vineyard for 60% of the prevailing $/SF on the island. There are several tactics we deployed to make it happen."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": ""
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "We don’t overbuild. Across all of our projects - residential and otherwise - we build what our clients need and what’s appropriate for the use case. Usually, that’s a more efficient footprint than you might think. Too many developers plop the biggest house possible on a plot to maximize their profits. Especially in high-cost areas, that brings down all-in costs significantly."
+        }
+      ],
+      "level": 1,
+      "listItem": "bullet",
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "We use panelization when we need to. We assemble panels off-site when it saves time and money. In a place like Martha’s Vineyard, where labor costs can get insane, the building season is short, and the cost of ferrying materials is exorbitant, some off-island pre-assembly can go a long way."
+        }
+      ],
+      "level": 1,
+      "listItem": "bullet",
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "We start our design with our Standards. We use design Standards that help us predict and control pricing and scheduling. We’ve adapted these for all kinds of use cases and locations, and for non-conforming lots with minimal space, like this home in Martha’s Vineyard. Knowing the build costs upfront ensures we’re designing to the budget, rather than being surprised by local contractor pricing later."
+        }
+      ],
+      "level": 1,
+      "listItem": "bullet",
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "We get creative with labor. We could bring in the biggest builder on the island as a part of the labor team, but that often comes with inflated costs (you’re paying for that fleet of new vehicles and an expensive office). Going with a smaller builder from off island or a local upstart who’s looking to break into the market benefits both that company and our clients. In areas where everyone has just agreed that construction costs what it costs, this is often one of the biggest scale tippers."
+        }
+      ],
+      "level": 1,
+      "listItem": "bullet",
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": ""
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "This doesn’t just work in Martha’s Vineyard. We’ve used these same strategies to build for a fraction of the typical cost in Sun Valley, Aspen, Islesboro, and other luxury markets across the country."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "image",
+      "asset": {
+        "url": "https://cdn.sanity.io/images/xi1ruvdt/production/4af4af02012a7ebbc1fe385574b93ec2718a7db5-1920x1440.jpg",
+        "_ref": "image-4af4af02012a7ebbc1fe385574b93ec2718a7db5-1920x1440-jpg",
+        "_type": "reference"
+      }
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "You can check out our portfolio to see some of our other similar projects in luxury markets where we’ve managed to burst the bubble on inflated build costs. And if you’re looking for a realistically priced home in an area where costs are anything but, reach out."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "\n"
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    }
+  ],
+  "seo": {
+    "_type": "seo",
+    "noindex": false,
+    "title": "Building Affordably in High-End Markets"
+  }
+}

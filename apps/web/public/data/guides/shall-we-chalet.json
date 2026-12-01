@@ -1,0 +1,308 @@
+{
+  "id": "8e6cae24-a89b-4267-bc83-def51bb04103",
+  "title": "Shall We Chalet?",
+  "slug": "shall-we-chalet",
+  "date": "2026-01-08",
+  "author": "Wayne Congar",
+  "heroImage": "https://cdn.sanity.io/images/xi1ruvdt/production/efe40d4739330079eb62155c55942e4fed590d9c-3000x1688.jpg",
+  "categories": [
+    {
+      "id": "a34cf5c5-7956-45dc-a9ac-8733d4864fc2",
+      "title": "Design",
+      "slug": "design"
+    }
+  ],
+  "content": [
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Our inbound inquiries at "
+        },
+        {
+          "_type": "span",
+          "marks": [
+            "5eb287917225"
+          ],
+          "text": "TIE"
+        },
+        {
+          "_type": "span",
+          "marks": [],
+          "text": " tend to follow the seasons."
+        }
+      ],
+      "markDefs": [
+        {
+          "_type": "inlineLink",
+          "scrollLink": false,
+          "target": true,
+          "url": "/"
+        }
+      ],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": ""
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "In the summer, we hear from people fresh off a beach or lake stay, looking to recreate that experience for themselves. In the fall, the focus shifts to small towns, walkable main streets, and places that feel cozy as the days get shorter. This time of year, the emails start coming in from Vermont, New Hampshire, Idaho, Utah, Colorado, and other ski destinations. People are thinking about snow, winter weekends, and what it really means to own a house in a cold, high-snow environment.\n"
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "When we’re designing ski houses or homes in places with heavy snow loads, a few priorities come up again and again.\n"
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Materials that can take abuse, especially at the entry"
+        }
+      ],
+      "markDefs": [],
+      "style": "h4"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "\nThe entry does a lot of work in a ski house. Snow, ice, salt, grit, wet boots, and skis all get dragged inside. We focus on durable flooring, wall finishes that can be wiped down, and details that are meant to get beat up without looking worse for it. This is not the place for precious materials or delicate transitions."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": ""
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Roof eaves and overhangs"
+        }
+      ],
+      "markDefs": [],
+      "style": "h4"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "\nSnow management starts at the roof. Thoughtful eave depths and overhangs help keep snow away from entries, protect siding, and reduce ice buildup where people are actually walking. These decisions also improve durability and comfort over the long term.\n"
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Remote temperature control"
+        }
+      ],
+      "markDefs": [],
+      "style": "h4"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "\nMost ski houses are not occupied full time. Being able to monitor and control temperature remotely is critical. It lets owners warm the house up before they arrive, protect plumbing during cold snaps, and avoid surprises when no one is there."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": ""
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Gear storage that’s sized for real use"
+        }
+      ],
+      "markDefs": [],
+      "style": "h4"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "\nSkis, boots, helmets, layers, and wet gear need a real home. We design mudrooms and gear rooms that are properly sized, easy to clean, and set up for drying and organization. When this works well, the rest of the house stays calmer and cleaner."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": ""
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Winter amenities"
+        }
+      ],
+      "markDefs": [],
+      "style": "h4"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "\nIn cold climates, amenities are not an afterthought. Saunas, hot tubs, outdoor showers that actually work in winter, and places to transition from cold to warm are often central to how the house is used. We think carefully about siting, privacy, snow clearing, and year-round functionality so these spaces are enjoyable, not aspirational."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": ""
+        }
+      ],
+      "markDefs": [],
+      "style": "label"
+    },
+    {
+      "_type": "image",
+      "asset": {
+        "url": "https://cdn.sanity.io/images/xi1ruvdt/production/a6f518bfdbab5c82daa1b6d329c135e6d781a52d-2250x2500.jpg",
+        "_ref": "image-a6f518bfdbab5c82daa1b6d329c135e6d781a52d-2250x2500-jpg",
+        "_type": "reference"
+      }
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": ""
+        }
+      ],
+      "markDefs": [],
+      "style": "label"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "If you’re starting to think about a ski house, now is a good time to "
+        },
+        {
+          "_type": "span",
+          "marks": [
+            "2968c939a676"
+          ],
+          "text": "get in touch"
+        },
+        {
+          "_type": "span",
+          "marks": [],
+          "text": ". We love hearing how people imagine using their place, how often they’ll be there, who they’ll share it with, and what winter looks like in their ideal scenario."
+        }
+      ],
+      "markDefs": [
+        {
+          "_type": "inlineLink",
+          "scrollLink": false,
+          "target": false,
+          "url": "/get-started"
+        }
+      ],
+      "style": "normal"
+    }
+  ],
+  "seo": {
+    "_type": "seo",
+    "noindex": false,
+    "title": "Shall We Chalet?"
+  }
+}

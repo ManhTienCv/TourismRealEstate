@@ -1,0 +1,134 @@
+{
+  "id": "64c99c8a-7624-4a88-9189-0a2e1c306f22",
+  "title": "Rural Construction Challenges and How We Work Around Them",
+  "slug": "rural-construction-challenges-and-how-we-work-around-them",
+  "date": "2026-09-04",
+  "author": "Wayne Congar",
+  "heroImage": "https://cdn.sanity.io/images/xi1ruvdt/production/805f96dc3d02c27e09edff8b0fdbac8d8eceb69d-1920x1133.jpg",
+  "categories": [
+    {
+      "id": "270194b2-1757-41bc-9440-dad33b53829e",
+      "title": "Construction",
+      "slug": "construction"
+    }
+  ],
+  "content": [
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "In rural construction, the land always tells you what it wants, but it doesn’t make it easy."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": ""
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "This is a second home we designed on a heavily sloped plot that descends down to a creek. The easy option would have been to build at the top of the hill, where the ground flattens out and makes foundation work simpler. But when we walked the plot, we knew that wasn’t right."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "image",
+      "asset": {
+        "url": "https://cdn.sanity.io/images/xi1ruvdt/production/8734e8dc47162a2853ac1b8072ef5cfdebc08962-1398x904.jpg",
+        "_ref": "image-8734e8dc47162a2853ac1b8072ef5cfdebc08962-1398x904-jpg",
+        "_type": "reference"
+      }
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Instead, we got creative with multiple foundation conditions (crawl spaces, full basement, SOG), and built directly into the slope. The positioning lets the topography and the trees block road noise, it lets the rear deck cast out over the water to deliver stunning views, and it places the home far down enough to be able to hear the peaceful sounds of the natural creek whether you’re inside or outside."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "image",
+      "asset": {
+        "url": "https://cdn.sanity.io/images/xi1ruvdt/production/e7db6f4c291e9c250b22c02a9d0e5bbe34087f3e-1920x1280.jpg",
+        "_ref": "image-e7db6f4c291e9c250b22c02a9d0e5bbe34087f3e-1920x1280-jpg",
+        "_type": "reference"
+      }
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "That’s what the property called for, and we only understood that because we experienced the land ourselves and recognized the potential."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": ""
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Whether you’re building a second home, a hybrid home, or a pure investment property, this kind of approach can dictate how successful the project is, how memorable the outdoor spaces are, and the value you get out of the land."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": ""
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    }
+  ],
+  "seo": {
+    "_type": "seo",
+    "noindex": false,
+    "title": "Rural Construction Challenges and How We Work Around Them"
+  }
+}

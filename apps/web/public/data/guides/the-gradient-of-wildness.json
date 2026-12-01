@@ -1,0 +1,146 @@
+{
+  "id": "624f8882-f6cf-4a75-8a6b-0d4d7b4cdbbc",
+  "title": "The Gradient of Wildness",
+  "slug": "the-gradient-of-wildness",
+  "date": "2026-09-04",
+  "author": "Wayne Congar",
+  "heroImage": "https://cdn.sanity.io/images/xi1ruvdt/production/f2e054c8239007023f3c61f264230bdfc3a8f8ad-2642x1480.png",
+  "categories": [
+    {
+      "id": "3e75edd6-ed46-4a18-8d20-d8d0be683396",
+      "title": "Ideas",
+      "slug": "ideas"
+    }
+  ],
+  "content": [
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "About 50% of our home projects are designed to generate income, but the highest ROI spaces are actually outside."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": ""
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Exterior spaces are the cheapest square footage in rural construction. No foundation, no framing, no dry-in. But they’re just as much of a living area as the living room itself. Anywhere a client of ours would go barefoot on their property is a part of the property we design."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "image",
+      "asset": {
+        "url": "https://cdn.sanity.io/images/xi1ruvdt/production/5d6906a6d217adbc85b11d3ea5753607955b89cd-1308x1476.png",
+        "_ref": "image-5d6906a6d217adbc85b11d3ea5753607955b89cd-1308x1476-png",
+        "_type": "reference"
+      }
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Porches, fire pits, sauna clearings, creek landings, decks…these can all add utility to your property for a fraction of the cost of conditioned square footage. And when you design these spaces well, they can make it feel like the landscape is an extension of the home."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": ""
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "It comes down to what I call the “gradient of wildness.”"
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": ""
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "That gradient is all about going seamlessly and gradually from the carefully curated indoor space into the wild landscape around the home. From a living room, out onto an enclosed porch, then to an open-air deck, then to a tended clearing, and finally to the untouched landscape. The “home” includes everything up that raw land, and the gradual move toward it is what really makes you feel like you’re immersed in nature."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "image",
+      "asset": {
+        "url": "https://cdn.sanity.io/images/xi1ruvdt/production/00f8ff19086594bf639717bacefcc611abb0cb8f-2456x1240.png",
+        "_ref": "image-00f8ff19086594bf639717bacefcc611abb0cb8f-2456x1240-png",
+        "_type": "reference"
+      }
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Hospitality developers, second-home buyers, STR owners, and even people with undeveloped rural land can all benefit from thinking of their property design as a gradient. If you’re curious about how creative outdoor spaces can change the way your property feels, let’s talk."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    }
+  ],
+  "seo": {
+    "_type": "seo",
+    "noindex": false,
+    "title": "The Gradient of Wildness"
+  }
+}

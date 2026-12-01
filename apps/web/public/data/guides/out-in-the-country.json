@@ -1,0 +1,520 @@
+{
+  "id": "SvFU5e07I8YBFdrQfeee2x",
+  "title": "Out in the Country",
+  "slug": "out-in-the-country",
+  "date": "2024-09-25",
+  "author": "Wayne Congar",
+  "heroImage": "https://cdn.sanity.io/images/xi1ruvdt/production/73a7b134e4481de9faa3e856ed8f7455e7327a6f-2048x1152.jpg",
+  "categories": [
+    {
+      "id": "3e75edd6-ed46-4a18-8d20-d8d0be683396",
+      "title": "Ideas",
+      "slug": "ideas"
+    }
+  ],
+  "content": [
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Somewhere south of Hunter Mountain, a popular ski mountain in the Northern Catskills of NY, we have a roadside billboard that simply states:"
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "“TIE. The best way to design and develop your home in the country.”"
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "It’s pretty blunt."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "But, it addresses both our national reach and, more importantly, our rural focus."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "At TIE, we view rural America not merely as a picturesque, idyllic destination (though we are fortunate to work in some truly stunning settings like "
+        },
+        {
+          "_type": "span",
+          "marks": [
+            "cef21e15-586c-4912-98f2-dbe4c49c9816"
+          ],
+          "text": "this"
+        },
+        {
+          "_type": "span",
+          "marks": [],
+          "text": ", "
+        },
+        {
+          "_type": "span",
+          "marks": [
+            "f787164a-6394-4047-adb8-ced0930b2276"
+          ],
+          "text": "this"
+        },
+        {
+          "_type": "span",
+          "marks": [],
+          "text": ", "
+        },
+        {
+          "_type": "span",
+          "marks": [
+            "f6e696cc-e1aa-431d-80e6-9fb1de9aaa83"
+          ],
+          "text": "this"
+        },
+        {
+          "_type": "span",
+          "marks": [],
+          "text": " and so many more), but as the stage for unique and complex economic, social, and environmental dynamics."
+        }
+      ],
+      "markDefs": [
+        {
+          "_type": "inlineLink",
+          "scrollLink": false,
+          "target": true,
+          "url": "https://huts.com/company/stats?card=westport"
+        },
+        {
+          "_type": "inlineLink",
+          "scrollLink": false,
+          "target": true,
+          "url": "https://huts.com/company/stats?card=north-peak"
+        },
+        {
+          "_type": "inlineLink",
+          "scrollLink": false,
+          "target": true,
+          "url": "https://huts.com/company/stats?card=penobscot-perch"
+        }
+      ],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Across the US, these regions are being shaped by evolving trends like remote work, affordable housing shortages, sustainability movements, and community development. As we continue to evolve our product offerings at TIE and the processes we employ to deliver them across the country, we’re focused on a series of key factors:"
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Affordable Housing Shortages"
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Rural Housing Crisis: Despite the lower land costs, many rural areas face a shortage of affordable housing, especially for low- and middle-income families. Aging housing stock, lack of new construction, and rising material costs are exacerbating the issue."
+        }
+      ],
+      "level": 1,
+      "listItem": "bullet",
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Mobile Homes and Modular Construction: In response to affordability challenges, many rural areas are seeing a resurgence of interest in manufactured and modular homes as an alternative to traditional construction. In some cases, that has helped boost supply, but continued to drop quality."
+        }
+      ],
+      "level": 1,
+      "listItem": "bullet",
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Increased Demand for Rural Living"
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Post-Pandemic Migration: The COVID-19 pandemic led to a shift, with more people moving from urban to rural areas, attracted by the affordability, open space, and lower population density. This trend is continuing, with remote work making rural living more feasible for professionals."
+        }
+      ],
+      "level": 1,
+      "listItem": "bullet",
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Telecommuting and Remote Work: People no longer need to live near urban centers for work. With improved internet infrastructure in many rural areas, remote work has enabled more people to consider rural living."
+        }
+      ],
+      "level": 1,
+      "listItem": "bullet",
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "ADUs and Flexible Housing Solutions"
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Accessory Dwelling Units (ADUs): Similar to urban and suburban areas, rural regions are seeing more interest in ADUs as a way to provide affordable housing or generate rental income. They also offer flexibility for multigenerational living."
+        }
+      ],
+      "level": 1,
+      "listItem": "bullet",
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Multi-Purpose Spaces: As rural families seek homes that can accommodate remote work, schooling, and other activities, the demand for homes with flexible, multi-purpose spaces is rising."
+        }
+      ],
+      "level": 1,
+      "listItem": "bullet",
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Sustainable and Energy-Efficient Housing"
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Eco-Friendly Building Practices: As environmental awareness grows, many rural homeowners are interested in sustainable housing solutions, including energy-efficient homes, off-grid living, and renewable energy sources like solar power."
+        }
+      ],
+      "level": 1,
+      "listItem": "bullet",
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Passive House and Net-Zero Designs: Building to Passive House standards and net-zero homes (producing as much energy as they consume) is gaining traction in rural areas where space and resources for energy generation are abundant."
+        }
+      ],
+      "level": 1,
+      "listItem": "bullet",
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Aging in Place and Accessible Design"
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Senior Housing: Rural areas have a higher percentage of aging populations compared to urban regions. There is an increasing need for homes designed for aging in place, with features like single-level living, accessible bathrooms, and safety features for seniors."
+        }
+      ],
+      "level": 1,
+      "listItem": "bullet",
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Co-Housing and Multigenerational Homes: With a focus on family-oriented living, many rural households are turning to multigenerational housing designs that support aging family members or accommodate younger generations returning home."
+        }
+      ],
+      "level": 1,
+      "listItem": "bullet",
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Rural Gentrification and Rising Prices"
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Influx of Wealthier Urban Transplants: While many rural areas were historically more affordable, an influx of wealthier urban residents has led to rising housing prices in some regions. This trend is particularly visible in scenic or desirable locations, creating challenges for local residents who may be priced out of their communities."
+        }
+      ],
+      "level": 1,
+      "listItem": "bullet",
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Small Town Revitalization and New Developments"
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Small Town Development Initiatives: Some rural areas are investing in revitalizing small towns to attract new residents and businesses. This includes developing new housing, improving infrastructure, and enhancing amenities like schools, healthcare, and recreational spaces."
+        }
+      ],
+      "level": 1,
+      "listItem": "bullet",
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Smaller Homes and Tiny Houses: There is growing interest in tiny homes and smaller, more affordable homes as part of the solution to housing shortages and affordability concerns in rural areas."
+        }
+      ],
+      "level": 1,
+      "listItem": "bullet",
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Land Use and Zoning Innovations"
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Loosening Zoning Restrictions: Some rural areas are adjusting zoning laws to encourage more housing development, including higher-density housing and the use of previously restricted land for residential purposes."
+        }
+      ],
+      "level": 1,
+      "listItem": "bullet",
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Land Ownership and Farm Living: For those seeking to live more sustainably or engage in agriculture, there is renewed interest in land ownership, with some rural areas supporting small-scale farming and homesteading communities."
+        }
+      ],
+      "level": 1,
+      "listItem": "bullet",
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Sure, we’re designers and developers. But, we’re also a team of voracious students of local and national housing trends. By thinking critically about these challenges and opportunities, TIE continuously folds the lessons of these trends into both our product and process, such that each home we "
+        },
+        {
+          "_type": "span",
+          "marks": [
+            "6399c672-9e9b-4309-9e27-5ab77e46ad4d"
+          ],
+          "text": "design"
+        },
+        {
+          "_type": "span",
+          "marks": [],
+          "text": " and "
+        },
+        {
+          "_type": "span",
+          "marks": [
+            "6538feab-834f-4b6d-b25a-2f8e89ff9a52"
+          ],
+          "text": "build"
+        },
+        {
+          "_type": "span",
+          "marks": [],
+          "text": " is not only a response to current trends but also a proactive solution for future housing needs."
+        }
+      ],
+      "markDefs": [
+        {
+          "_type": "inlineLink",
+          "scrollLink": false,
+          "target": true,
+          "url": "https://huts.com/studio/portfolio"
+        },
+        {
+          "_type": "inlineLink",
+          "scrollLink": false,
+          "target": true,
+          "url": "https://huts.com/company/stats"
+        }
+      ],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Through adaptability, sustainability, and a focus on community-driven development, we are committed to crafting homes that support the unique dynamics of rural America while pushing the boundaries of thoughtful, innovative housing design."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    }
+  ],
+  "seo": {
+    "image": {
+      "_type": "image",
+      "asset": {
+        "url": "https://cdn.sanity.io/images/xi1ruvdt/production/73a7b134e4481de9faa3e856ed8f7455e7327a6f-2048x1152.jpg",
+        "_ref": "image-73a7b134e4481de9faa3e856ed8f7455e7327a6f-2048x1152-jpg"
+      }
+    }
+  }
+}

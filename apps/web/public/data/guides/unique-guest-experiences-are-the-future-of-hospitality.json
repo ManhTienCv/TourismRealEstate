@@ -1,0 +1,145 @@
+{
+  "id": "5f26e25e-af46-4985-a1e2-56c0021d5341",
+  "title": "Unique Guest Experiences Are the Future of Hospitality",
+  "slug": "unique-guest-experiences-are-the-future-of-hospitality",
+  "date": "2026-09-04",
+  "author": "Wayne Congar",
+  "heroImage": "https://cdn.sanity.io/images/xi1ruvdt/production/1411501d77a7255f7e24285f6c2ab1910df071fa-1920x1281.jpg",
+  "categories": [
+    {
+      "id": "3e75edd6-ed46-4a18-8d20-d8d0be683396",
+      "title": "Ideas",
+      "slug": "ideas"
+    }
+  ],
+  "content": [
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "The days of STRs succeeding just because they exist are over, and generic is a more expensive mistake to make right now than ever before."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": ""
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "It’s easy to think that designing a STR for the masses is the best strategy for maximizing nights booked. But when you design for everyone, you end up surprising no one. And then you’re just one of a thousand other options in your area. Good luck competing on price and pictures alone."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": ""
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "When we build investment properties and hybrid homes, we design for a very specific person. For an investment property, it could be based on the location. For a hybrid home, that specific person is YOU. We get as granular as possible to make sure the stay is something most people wouldn’t even consider. This sounds counterintuitive, but it works."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "image",
+      "asset": {
+        "url": "https://cdn.sanity.io/images/xi1ruvdt/production/6014797fd5c812d45cbc16e8f783b5ef545aaa0e-1920x1438.jpg",
+        "_ref": "image-6014797fd5c812d45cbc16e8f783b5ef545aaa0e-1920x1438-jpg",
+        "_type": "reference"
+      }
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Take Fisherman’s Retreat as an example. It’s made for fly fishermen. It’s located steps away from a renowned trout stream. It has built-in fishing gear storage outside. It has a fly-tying station upstairs. It appeals only to a few thousand people in the tri-state area. But for those guests, nothing else will ever top this particular experience. So they book, and they tell their fisherman friends, and they book again."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": ""
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "You get the exact second home you want, and that specificity helps offset the mortgage. Take a look at our process for designing "
+        },
+        {
+          "_type": "span",
+          "marks": [
+            "d23f570af1c9"
+          ],
+          "text": "investment homes"
+        },
+        {
+          "_type": "span",
+          "marks": [],
+          "text": " to get a better sense of how we achieve this."
+        }
+      ],
+      "markDefs": [
+        {
+          "_type": "inlineLink",
+          "scrollLink": false,
+          "target": false,
+          "url": "/housing-solutions/investment-property"
+        }
+      ],
+      "style": "normal"
+    }
+  ],
+  "seo": {
+    "_type": "seo",
+    "noindex": false,
+    "title": "Unique Guest Experiences Are the Future of Hospitality"
+  }
+}

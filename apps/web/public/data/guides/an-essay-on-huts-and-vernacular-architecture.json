@@ -1,0 +1,623 @@
+{
+  "id": "SvFU5e07I8YBFdrQfeebyx",
+  "title": "An Essay on TIE and Vernacular Architecture",
+  "slug": "an-essay-on-huts-and-vernacular-architecture",
+  "date": "2024-05-21",
+  "author": "Wayne Congar",
+  "heroImage": "https://cdn.sanity.io/images/xi1ruvdt/production/38e51eadd889679dec6d2d5a5a33393199bba34f-2048x1536.jpg",
+  "categories": [
+    {
+      "id": "a34cf5c5-7956-45dc-a9ac-8733d4864fc2",
+      "title": "Design",
+      "slug": "design"
+    }
+  ],
+  "content": [
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Before mass production, chain stores, national supply chains and large-scale tract home developers, housing typologies were dictated by local conditions and material availability. Broadly, these home designs fall within the category of Vernacular."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Vernacular housing refers to any style of architecture that is based on local needs, materials, and traditions. When referring to American home styles, vernacular housing responds to several key factors:"
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "1. Local Materials and Resources"
+        }
+      ],
+      "markDefs": [],
+      "style": "h4"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Wood: Many early American homes, especially in forested areas, were constructed from timber."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Brick and Stone: In regions where clay or stone was abundant (like the Southwest or inland New England, respectively), homes were built from these materials."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "2. Adaptation to Climate"
+        }
+      ],
+      "markDefs": [],
+      "style": "h4"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Southern States: Homes often feature large porches, high ceilings, and large windows to promote ventilation in hot, humid climates."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Northern States: Homes are designed to retain heat, with smaller windows and steeply pitched roofs to handle heavy snowfalls."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "3. Functionality and Practicality"
+        }
+      ],
+      "markDefs": [],
+      "style": "h4"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Farmhouses: Designed for practicality and often include large kitchens and multiple outbuildings for agricultural use."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Shotgun Houses: Common in the South, these narrow homes are efficient in their use of space and materials."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "4. Cultural Influences"
+        }
+      ],
+      "markDefs": [],
+      "style": "h4"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Indigenous Architecture: Influences from Native American building techniques and designs, such as adobe structures in the Southwest."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Colonial Styles: Reflecting the architectural traditions brought by European settlers, such as British, Dutch, and Spanish influences."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "5. Evolution Over Time"
+        }
+      ],
+      "markDefs": [],
+      "style": "h4"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "19th and 20th Centuries: As industrialization and transportation improved, new materials and styles became available, leading to eclectic mixes of design elements."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Post-War Suburbia: Mass-produced homes that were designed to be affordable and quickly built, often lacking the distinctiveness of earlier vernacular styles."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "The patterns of American Vernacular housing styles are familiar to us, even as most contemporary housing has little to do with the place where it’s built. Vernacular housing forms are intertwined into the US’s aesthetic DNA, and are the backdrop for our national mythologies and histories. When we come across dense collections of American Vernacular housing, they signal a sense of place. Here are some examples of American Vernacular housing styles:"
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [
+            "766cf3e3-59d3-4a8b-8fd4-9416b6d7907e"
+          ],
+          "text": "Cape Cod:"
+        },
+        {
+          "_type": "span",
+          "marks": [],
+          "text": " Originating in New England, featuring steep roofs, shingle siding, and a simple, rectangular shape."
+        }
+      ],
+      "markDefs": [
+        {
+          "_type": "inlineLink",
+          "scrollLink": false,
+          "target": true,
+          "url": "https://www.oldhouseonline.com/house-tours/original-cape-cod-cottage/"
+        }
+      ],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [
+            "c36ef250-c6e0-4308-ae44-6944a7b37547"
+          ],
+          "text": "Saltbox"
+        },
+        {
+          "_type": "span",
+          "marks": [],
+          "text": ": A variation of the Colonial style, with a long, pitched roof that slopes down to the back."
+        },
+        {
+          "_type": "span",
+          "marks": [
+            "a0a7fcfd-8c8b-4c28-b3a2-3bfa7502b491"
+          ],
+          "text": " Log Cabins:"
+        },
+        {
+          "_type": "span",
+          "marks": [],
+          "text": " Initially used by early settlers, made from logs with simple, sturdy construction."
+        }
+      ],
+      "markDefs": [
+        {
+          "_type": "inlineLink",
+          "scrollLink": false,
+          "target": true,
+          "url": "https://www.bhg.com/home-improvement/exteriors/curb-appeal/saltbox-style-houses/"
+        },
+        {
+          "_type": "inlineLink",
+          "scrollLink": false,
+          "target": true,
+          "url": "https://www.phmc.state.pa.us/Portal/Communities/Architecture/Styles/log-buildings.html"
+        }
+      ],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [
+            "8c41a929-15b7-4b1c-9d27-55575219b0f5"
+          ],
+          "text": "Bungalows"
+        },
+        {
+          "_type": "span",
+          "marks": [],
+          "text": ": Popular in the early 20th century, known for their low-pitched roofs and wide porches."
+        }
+      ],
+      "markDefs": [
+        {
+          "_type": "inlineLink",
+          "scrollLink": false,
+          "target": true,
+          "url": "https://www.thespruce.com/vernacular-architecture-4801653"
+        }
+      ],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Vernacular housing in America reflects a diverse range of styles that are deeply connected to the geographic, cultural, and historical contexts of their locations."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "The TIE brand is a direct nod to the "
+        },
+        {
+          "_type": "span",
+          "marks": [
+            "0d77d7c6-5f3f-4e25-ace4-4e130b91f929"
+          ],
+          "text": "essay"
+        },
+        {
+          "_type": "span",
+          "marks": [],
+          "text": " by priest-cum-Enlightenment Age monk Marc-Antoine Laugier who argued for a rejection of ornate religious iconography in architecture in exchange for simpler structures that express the fundamental relationship between nature, humans, and their essential needs. He used the concept of the "
+        },
+        {
+          "_type": "span",
+          "marks": [
+            "2fb3d164-f0cd-4858-989d-2b074bb26dfa"
+          ],
+          "text": "Primitive Hut"
+        },
+        {
+          "_type": "span",
+          "marks": [],
+          "text": " to illustrate his thesis."
+        }
+      ],
+      "markDefs": [
+        {
+          "_type": "inlineLink",
+          "scrollLink": false,
+          "target": true,
+          "url": "https://en.wikipedia.org/wiki/Marc-Antoine_Laugier"
+        },
+        {
+          "_type": "inlineLink",
+          "scrollLink": false,
+          "target": true,
+          "url": "https://en.wikipedia.org/wiki/The_Primitive_Hut"
+        }
+      ],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "As TIE grows to service more "
+        },
+        {
+          "_type": "span",
+          "marks": [
+            "f10363f8-66a8-466b-b461-2a797af7f537"
+          ],
+          "text": "regions across the country"
+        },
+        {
+          "_type": "span",
+          "marks": [],
+          "text": ", the question becomes how do we adapt our Standards (or define new ones) to better reflect the local conditions and historical context of those areas and people?"
+        }
+      ],
+      "markDefs": [
+        {
+          "_type": "inlineLink",
+          "scrollLink": false,
+          "target": true,
+          "url": "https://huts.com/company/stats"
+        }
+      ],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "In other words, what can a modern, tech-enabled, design-led home developer learn from and incorporate from 100+ year old Vernacular approaches?"
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Well, a lot."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Specifically, I see 6 areas where any responsible modern home designer, builder or developer should learn from, adapting a Vernacular mindset:"
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "1. Localization & Sustainability:"
+        }
+      ],
+      "markDefs": [],
+      "style": "h5"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Historical vernacular styles utilize locally-available materials, reducing transportation costs and environmental impact. Modern design can adopt this principle by sourcing sustainable, regionally-available materials, reducing the environmental cost of shipping and transport."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "2. Climate Adaptation:"
+        }
+      ],
+      "markDefs": [],
+      "style": "h5"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Vernacular homes were designed to cope with local climates, using features like thick walls for thermal mass, strategic window placement for natural light and ventilation, and overhangs for shade. Contemporary designs integrate these elements to enhance energy efficiency and comfort. Techniques such as cross-ventilation, earth sheltering, and thermal mass can be employed to minimize reliance on artificial cooling and heating systems."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "3. Focus on Functionality:"
+        }
+      ],
+      "markDefs": [],
+      "style": "h5"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Historical homes were often designed with multifunctional spaces to accommodate various activities and needs. Modern homes can benefit from flexible layouts that adapt to changing lifestyles. Smaller, well-designed spaces that maximize functionality and minimize waste can be inspired by vernacular efficiency."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "4. Resilience and Durability:"
+        }
+      ],
+      "markDefs": [],
+      "style": "h5"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Vernacular buildings were often constructed to withstand local environmental challenges. Contemporary designs can focus more on resilience to improve durability against climate change and natural disasters. Using time-tested construction techniques and durable materials can reduce maintenance needs and extend the lifespan of modern homes."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "5. Environmental Harmony:"
+        }
+      ],
+      "markDefs": [],
+      "style": "h5"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Vernacular architecture often harmonized with the natural landscape, minimizing disruption and enhancing the aesthetic appeal. Modern design can aim to blend structures seamlessly with their surroundings. Incorporating natural elements and green spaces can improve residents' well-being, promote biodiversity, and promote indoor-outdoor living patterns."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "6. Cultural Context and Continuity:"
+        }
+      ],
+      "markDefs": [],
+      "style": "h5"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Integrating elements of local culture and aesthetic traditions create homes that resonate with residents and preserve regional identities. Traditional designs often reflected communal living and social interaction, which can be reintroduced to foster a sense of community in modern developments."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Today, TIE strives to address many of these ideas in each project, but we can and will go further. By learning from historical vernacular styles, TIE can create more sustainable, resilient, and culturally meaningful homes that meet the needs of modern living while preserving local traditions and environments."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    }
+  ],
+  "seo": {
+    "image": {
+      "_type": "image",
+      "asset": {
+        "url": "https://cdn.sanity.io/images/xi1ruvdt/production/38e51eadd889679dec6d2d5a5a33393199bba34f-2048x1536.jpg",
+        "_ref": "image-38e51eadd889679dec6d2d5a5a33393199bba34f-2048x1536-jpg"
+      }
+    },
+    "title": "An Essay on TIE and Vernacular Architecture"
+  }
+}

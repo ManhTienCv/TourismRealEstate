@@ -1,0 +1,165 @@
+{
+  "id": "7eb98726-08d9-4e7a-988f-3c71f6b45c85",
+  "title": "Designing Beyond the Home",
+  "slug": "designing-beyond-the-home",
+  "date": "2026-09-04",
+  "author": "Wayne Congar",
+  "heroImage": "https://cdn.sanity.io/images/xi1ruvdt/production/b08e7a90b57124537451f49a7762ab1c4c7b9ba2-1920x1133.jpg",
+  "categories": [
+    {
+      "id": "a34cf5c5-7956-45dc-a9ac-8733d4864fc2",
+      "title": "Design",
+      "slug": "design"
+    }
+  ],
+  "content": [
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "On a new business call the other day, I dropped a Monopoly house on my dining room table and told the potential client: this is what we’re designing. A little dramatic, maybe. But a lot of architects and builders will focus on the structure alone."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": ""
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "For a recent design project we started, a 240-acre micro hospitality resort in Michigan’s Upper Peninsula, that tiny red house almost didn’t matter. At least for the first phase of the design. The dining table around it was what we needed to focus on because it held all the challenges, the experiential opportunities, and the potential upside."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "image",
+      "asset": {
+        "url": "https://cdn.sanity.io/images/xi1ruvdt/production/9568abdd94ee9bf144e1a87a0d4357879faca2cc-1920x1280.jpg",
+        "_ref": "image-9568abdd94ee9bf144e1a87a0d4357879faca2cc-1920x1280-jpg",
+        "_type": "reference"
+      }
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Shot Point needed to serve as its own four-season attraction, which is tough to design in an area that can get hit with 20 feet of snow every winter. It needed guests booking weeks instead of weekends to make it financially worthwhile and reduce the complexity of guest turnover. It needed to be light on the land and provide a sense of adventure. It couldn’t just offer another little red house. It needed an entire phase of design for everything across the site that won’t require construction above ground."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "image",
+      "asset": {
+        "url": "https://cdn.sanity.io/images/xi1ruvdt/production/f4152dc1ea8cf36a47bbf31c9656b9af509d5984-1920x1080.jpg",
+        "_ref": "image-f4152dc1ea8cf36a47bbf31c9656b9af509d5984-1920x1080-jpg",
+        "_type": "reference"
+      }
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Cabin clusters in forest settings, beach settings, and wetland settings, close enough to share utilities but positioned to feel truly secluded. Parts of the 240 acres that you can only access by seasonal roads, hiking trails, and boardwalks. Outdoor amenities sprinkled across the property that you discover as you explore. A thoughtfully designed rural landscape destination that feels like the wilderness of Finland."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": ""
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "It’s a heck of a dining table."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": ""
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "This kind of planning is something we do on all of our micro hospitality builds. You can head to our "
+        },
+        {
+          "_type": "span",
+          "marks": [
+            "e848c668cbce"
+          ],
+          "text": "micro-hospitality projects page "
+        },
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "to get a closer look at our process."
+        }
+      ],
+      "markDefs": [
+        {
+          "_type": "inlineLink",
+          "scrollLink": false,
+          "target": true,
+          "url": "/housing-solutions/micro-hospitality"
+        }
+      ],
+      "style": "normal"
+    }
+  ],
+  "seo": {
+    "_type": "seo",
+    "noindex": false,
+    "title": "Designing Beyond the Home"
+  }
+}

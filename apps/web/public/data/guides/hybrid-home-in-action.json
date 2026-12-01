@@ -1,0 +1,186 @@
+{
+  "id": "de30f39a-c422-4f3a-b02f-0a3b145b41b5",
+  "title": "Hybrid Home in Action",
+  "slug": "hybrid-home-in-action",
+  "date": "2026-09-04",
+  "author": "Wayne Congar",
+  "heroImage": "https://cdn.sanity.io/images/xi1ruvdt/production/ded91fd7dff1c8e196b45fb49c6c6b2759d09593-1920x1610.jpg",
+  "categories": [
+    {
+      "id": "3e75edd6-ed46-4a18-8d20-d8d0be683396",
+      "title": "Ideas",
+      "slug": "ideas"
+    }
+  ],
+  "content": [
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "We designed this ski house to pay for itself."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": ""
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "That’s the whole idea behind a hybrid home, which is a new kind of asset class that we’ve had the opportunity to define over the last few years. But it’s still cool to see the plan playing out in the real world."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": ""
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "A hybrid home is largely for people who rent their primary home in major metropolitan areas and don’t want to leave. But they also want to build equity somewhere. And they also want a second home they can use on weekends. And they also want some income opportunity."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": ""
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Enter: the hybrid home. It’s built for you, and you get to use it when you want, but you rent it out when you’re not there to offset the mortgage."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "image",
+      "asset": {
+        "url": "https://cdn.sanity.io/images/xi1ruvdt/production/8f04cae943faed38524c0ae019fc47baf5e0f276-1920x1133.jpg",
+        "_ref": "image-8f04cae943faed38524c0ae019fc47baf5e0f276-1920x1133-jpg",
+        "_type": "reference"
+      }
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "This house in Southern Vermont is one of the best examples of a hybrid home we’ve designed because the owners want to be there during the ski season, when most STRs in the area see their peak demand and occupancy rates."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": ""
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "We created multiple outdoor spaces that flex with the weather and the needs of the guests to make the home appealing in the off-season. We positioned the home steps away from a natural brook that will draw people in through the spring and summer, and we tiered the usable space between the stream and the back door to let renters sprawl out across the landscape. It’s a ski house with a property designed to draw attention in the spring, summer, and fall."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": ""
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "The result is a ski house that pays for itself. Mission accomplished."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "\n"
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    }
+  ],
+  "seo": {
+    "_type": "seo",
+    "noindex": false,
+    "title": "Hybrid Home in Action"
+  }
+}

@@ -1,0 +1,152 @@
+{
+  "id": "2ddeae32-bb15-402e-8f15-4bede9e9670f",
+  "title": "Pre-Fab vs. Panelization vs. Modular: What We Do and When",
+  "slug": "pre-fab-vs-panelization-vs-modular-what-we-do-and-when",
+  "date": "2026-08-12",
+  "author": "Wayne Congar",
+  "heroImage": "https://cdn.sanity.io/images/xi1ruvdt/production/b1499cfb46867b53e82d3a1032bb682312f75d82-2048x1536.jpg",
+  "categories": [
+    {
+      "id": "270194b2-1757-41bc-9440-dad33b53829e",
+      "title": "Construction",
+      "slug": "construction"
+    }
+  ],
+  "content": [
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "A lot of prospective clients ask us early on: “are you a prefab company?” I get why they ask, but I think it’s the wrong question."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "The prefab conversation is way too focused on factory romance and how little work companies can end up doing on-site. What it should be focused on is delivery risk."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "The answer to that initial question for TIE is: sometimes. We don’t do true manufactured homes completely constructed off-site. But while most of our projects are stick-built, we also don’t shy away from panelized or prefab building envelopes. Typically, we choose that direction when:"
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "It reduces labor exposure in high-cost areas. Resort and luxury markets are prone to inflated labor costs just because. If we can cut costs but maintain the same quality by doing pre-fab walls, roofing systems, or flooring systems, we will."
+        }
+      ],
+      "level": 1,
+      "listItem": "bullet",
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "It reduces the risk of injury or delays related to weather. We build in rural areas, and a lot of the time that means unpredictability. If we can complete a job more safely by using panelized walls, we’re in."
+        }
+      ],
+      "level": 1,
+      "listItem": "bullet",
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "It gets rid of scheduling uncertainty. The same weather that can make job sites unsafe can make them unbuildable for short periods, which can throw a wrench in construction timelines."
+        }
+      ],
+      "level": 1,
+      "listItem": "bullet",
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "On-site framing is unusually expensive. Whether it’s labor costs or logistics because of constrained building conditions, we’ll forgo on-site framing if it means big savings for our clients."
+        }
+      ],
+      "level": 1,
+      "listItem": "bullet",
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "We’re working on a multi-unit development and could achieve some economies of scale. Bigger projects sometimes benefit from panelization both from cost and construction timeline perspectives. A little pre-fab can go a long way in saving time and money."
+        }
+      ],
+      "level": 1,
+      "listItem": "bullet",
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "A lot of people see “pre-fab home” and think it’s a corner-cutting, cost-slashing strategy. For TIE, panelization and the like are strategies we occasionally use if they help us work around design and construction constraints."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "We do what’s best to build beautiful homes that last a lifetime and don’t get hung up because of site delays. That’s the part that matters."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    }
+  ],
+  "seo": {
+    "_type": "seo",
+    "noindex": false,
+    "title": "Pre-Fab vs. Panelization vs. Modular: What We Do and When"
+  }
+}

@@ -1,0 +1,414 @@
+{
+  "title": "The Field Report",
+  "seo": {
+    "_type": "seo",
+    "noindex": false,
+    "title": "The Field Report"
+  },
+  "tabs": [
+    {
+      "id": "regions",
+      "title": "Regions"
+    },
+    {
+      "id": "land",
+      "title": "Land"
+    },
+    {
+      "id": "project-status",
+      "title": "Project Status"
+    },
+    {
+      "id": "sizing",
+      "title": "Sizing"
+    },
+    {
+      "id": "pricing",
+      "title": "Pricing"
+    },
+    {
+      "id": "use",
+      "title": "Use"
+    },
+    {
+      "id": "timeline",
+      "title": "Timeline"
+    }
+  ],
+  "sections": [
+    {
+      "id": "regions",
+      "heading": "Regions",
+      "description": "TIE is able to deliver home design and development services across the United States. We focus on desirable rural locations that are big on natural beauty, but light on design and construction resources.",
+      "layout": "two",
+      "cards": [
+        {
+          "_type": "stat",
+          "includeRows": true,
+          "rows": [
+            {
+              "_type": "row",
+              "name": "New York",
+              "value": "40"
+            },
+            {
+              "_type": "row",
+              "name": "California",
+              "value": "4"
+            },
+            {
+              "_type": "row",
+              "name": "Connecticut",
+              "value": "4"
+            },
+            {
+              "_type": "row",
+              "name": "Michigan",
+              "value": "4"
+            },
+            {
+              "_type": "row",
+              "name": "West Virginia",
+              "value": "4"
+            }
+          ],
+          "rowsHeading": "Most Active States by Project",
+          "statDescription": "Number of states with active projects.",
+          "statHeading": "States",
+          "statValue": "17"
+        },
+        {
+          "_type": "barChart",
+          "barLabelType": "value",
+          "data": [
+            {
+              "name": "Forest Lots",
+              "value": 44
+            },
+            {
+              "label": "7",
+              "name": "Village Lots",
+              "value": 7
+            },
+            {
+              "label": "9",
+              "name": "Waterfront Lots",
+              "value": 9
+            },
+            {
+              "label": "16",
+              "name": "Meadow Lots",
+              "value": 16
+            }
+          ],
+          "description": "Total current and past projects, organized by setting. The TIE approach works well across all geographic conditions.",
+          "heading": "Landscapes",
+          "includeRows": true
+        },
+        {
+          "_type": "barChart",
+          "barLabelType": "percentage",
+          "data": [
+            {
+              "name": "Very Hot",
+              "value": 2
+            },
+            {
+              "name": "Hot",
+              "value": 4
+            },
+            {
+              "name": "Warm",
+              "value": 3
+            },
+            {
+              "name": "Mixed",
+              "value": 8
+            },
+            {
+              "name": "Cool",
+              "value": 2
+            },
+            {
+              "name": "Cold",
+              "value": 5
+            },
+            {
+              "name": "Very Cold",
+              "value": 1
+            }
+          ],
+          "description": "Total general climate zones in the US. Our projects are distributed across zones, with the majority in Northern climates.",
+          "heading": "Projects by Climate Zone",
+          "includeRows": true
+        }
+      ]
+    },
+    {
+      "id": "land",
+      "heading": "Land",
+      "description": "Between The Land Report, our concierge land sourcing efforts, and Development Opportunities, we have evaluated a huge collection of parcels. We know what to look for, what to stay away from, and how to make the most of a rural land parcel.",
+      "layout": "two",
+      "cards": [
+        {
+          "_type": "stat",
+          "includeRows": false,
+          "statDescription": "TIE has evaluated thousands of land parcels for development, specializing in land use analysis, identifying building challenges and assessing natural conditions. This extensive experience equips TIE to offer clients unparalleled insights and guidance, ensuring informed decisions for successful home design and development projects.",
+          "statHeading": "Land Parcels Evaluated",
+          "statValue": "2,000+"
+        },
+        {
+          "_type": "barChart",
+          "barLabelType": "custom",
+          "chartLabel": "Acres",
+          "data": [
+            {
+              "label": "<2",
+              "value": 4
+            },
+            {
+              "label": "2-5",
+              "value": 7
+            },
+            {
+              "label": "5-10",
+              "value": 18
+            },
+            {
+              "label": "10-25",
+              "value": 23
+            },
+            {
+              "label": "25+",
+              "value": 15
+            }
+          ],
+          "description": "TIE excels in optimizing lot sizes of varying sizes in rural settings, crafting home sites that are more than residences; they are serene retreats, deeply rooted",
+          "heading": "Acreage of Current Sites",
+          "includeRows": false
+        },
+        {
+          "_type": "stat",
+          "includeRows": true,
+          "rows": [
+            {
+              "_type": "row",
+              "name": "Driveway",
+              "value": "$22,500"
+            },
+            {
+              "_type": "row",
+              "name": "Septic",
+              "value": "$25,000"
+            },
+            {
+              "_type": "row",
+              "name": "Well",
+              "value": "$12,000"
+            },
+            {
+              "_type": "row",
+              "name": "Electric",
+              "value": "$9,000"
+            }
+          ],
+          "rowsHeading": "Average Improvement Costs",
+          "statDescription": "After acquiring a raw parcel, a series of improvement are required to bring the land to a build-ready state.",
+          "statHeading": "Average cost of Lot Improvement",
+          "statValue": "$68.5k"
+        }
+      ]
+    },
+    {
+      "id": "project-status",
+      "heading": "Project Status",
+      "description": "The progress of our home design and development projects is measured by the achievement of certain milestones. Specifically, securing permits, getting under construction, and completion.",
+      "layout": "two",
+      "cards": [
+        {
+          "_type": "stat",
+          "includeRows": false,
+          "liveStat": "designPermitting",
+          "statDescription": "This includes projects in the design and documentation phases, those in the permitting process, or those on hold until the client chooses to move forward with construction. It does not include self-built or self-managed ADU projects. It also does not include development masterplanning projects.",
+          "statHeading": "Design & Permitting",
+          "statValue": "49"
+        },
+        {
+          "_type": "stat",
+          "includeRows": false,
+          "liveStat": "inConstruction",
+          "statDescription": "This group includes projects where there is active construction on-site, including groundwork, excavation, foundations, framing, finishing work or anything else along the sequence. It does not include self-built or self-managed ADU projects.",
+          "statHeading": "In-Construction",
+          "statValue": "29"
+        },
+        {
+          "_type": "stat",
+          "includeRows": false,
+          "liveStat": "completed",
+          "statDescription": "This includes projects that have received a Certificate of Occupancy (C of O) and are currently in use. It does not include self-built or self-managed ADU projects.",
+          "statHeading": "Completed",
+          "statValue": "26"
+        }
+      ]
+    },
+    {
+      "id": "sizing",
+      "heading": "Sizing",
+      "description": "Our Standards and specifications remove a lot of the variability in construction pricing. However, as a national operator, our homes are subject to the requirements of local zoning conditions, prevailing wages for trades, and material availability. We track all trends closely so that we can provide accurate and informed guidance on construction pricing at the start of design.",
+      "layout": "two",
+      "cards": [
+        {
+          "_type": "stat",
+          "includeRows": false,
+          "statDescription": "Our smaller units are usually utilized as Accessory Dwelling Units (ADUs) or phase 1 in a larger project.",
+          "statHeading": "Studios & 1 Bedrooms",
+          "statValue": "2"
+        },
+        {
+          "_type": "stat",
+          "includeRows": false,
+          "statDescription": "Many of our home design and development projects fall within the 900 - 1,500 SF size, for use as 2nd homes, rental properties or smaller primary residences.",
+          "statHeading": "2 - 3 Bedrooms",
+          "statValue": "29"
+        },
+        {
+          "_type": "stat",
+          "includeRows": false,
+          "statDescription": "We work on both larger homes and multi-structure compounds that include main houses, guest cottages and ADUs on a single property.",
+          "statHeading": "3+ Bedrooms",
+          "statValue": "13"
+        }
+      ]
+    },
+    {
+      "id": "pricing",
+      "heading": "Pricing",
+      "description": "Our Standards and specifications remove a lot of the variability in construction pricing. However, as a national operator, our homes are subject to local market labor and material costs.",
+      "layout": "two",
+      "cards": [
+        {
+          "_type": "stat",
+          "includeRows": false,
+          "statDescription": "Our lowest $/SF project is in Tennessee, with a a build cost after land improvement of $312 / SF. Our high $ / SF is on the California coast with a $945 / SF build estimate. These our both outliers and skew the average. We're happy to provide construction estimates for your specific region.",
+          "statHeading": "Median $ / SF",
+          "statValue": "$400 /SF"
+        },
+        {
+          "_type": "donutChart",
+          "data": [
+            {
+              "name": "Foundations",
+              "value": 15
+            },
+            {
+              "name": "Framing & Roofing",
+              "value": 25
+            },
+            {
+              "name": "Glazing",
+              "value": 20
+            },
+            {
+              "name": "MEP",
+              "value": 20
+            },
+            {
+              "name": "Millwork",
+              "value": 10
+            },
+            {
+              "name": "Finishes & Fixtures",
+              "value": 10
+            }
+          ],
+          "description": "This is an average across all current TIE projects.",
+          "heading": "Construction Costs by Category"
+        },
+        {
+          "_type": "stat",
+          "includeRows": false,
+          "statDescription": "Much of the architecture, engineering and construction industry charges clients a percentage based on the cost of the build. We don't do that. On average our total design, documentation and development fees provide 2x the value of a typical architecture team for 1/2 or less of the typical fees.",
+          "statHeading": "Design & Development Fees",
+          "statValue": "6%"
+        }
+      ]
+    },
+    {
+      "id": "use",
+      "heading": "Use",
+      "description": "We craft our projects to respond to the unique usage requirements of our clients. Whether it’s a primary home, an investment, second home or rental, we craft the write mix of design approach and development economics.",
+      "layout": "two",
+      "cards": [
+        {
+          "_type": "stat",
+          "includeRows": false,
+          "statDescription": "We expertly balance superb design with financial acumen. Our method involves detailed planning and creative design, ensuring each property is not only aesthetically striking but also a sound investment.",
+          "statHeading": "Second Home or Rental Investment",
+          "statValue": "55%"
+        },
+        {
+          "_type": "stat",
+          "includeRows": false,
+          "statDescription": "Our approach at TIE is deeply personal, focusing on creating spaces that mirror each homeowner's individuality and lifestyle. We blend practical design with personal flourishes, ensuring every space is comfortable and familiar. These homes are more than structures — they are sanctuaries for life's cherished moments.",
+          "statHeading": "Primary Home",
+          "statValue": "17%"
+        },
+        {
+          "_type": "stat",
+          "includeRows": false,
+          "statDescription": "Our multi-unit family compounds and small hospitality projects stand out for their innovative layouts and communal areas, thoughtfully designed to balance privacy with a sense of community. With a keen eye for detail, we create environments that are more than just spaces; they are destinations that foster connection and belonging.",
+          "statHeading": "Multi-Unit Compound or Hospitality Project",
+          "statValue": "17%"
+        }
+      ]
+    },
+    {
+      "id": "timeline",
+      "heading": "Timeline",
+      "description": "We’re constantly working on methods to streamline our delivery approach, with a focus on getting to permits quickly and accelerating construction timelines.",
+      "layout": "two",
+      "cards": [
+        {
+          "_type": "stat",
+          "includeRows": false,
+          "statDescription": "TIE is extremely focused on delivering permit documentation and entitling your project. Aside from the completion of your home, this is the moment that delivers the most equity into your property.",
+          "statHeading": "Average Time to Permitting",
+          "statValue": "13 Weeks"
+        },
+        {
+          "_type": "barChart",
+          "barLabelType": "value",
+          "data": [
+            {
+              "name": "Site Planning & Groundwork",
+              "value": 3
+            },
+            {
+              "name": "Design",
+              "value": 5
+            },
+            {
+              "name": "Build Team Onboarding",
+              "value": 4
+            },
+            {
+              "name": "Documentation",
+              "value": 4
+            }
+          ],
+          "description": "We overlap our phases to accelerate the pre-construction efforts, aiming to have final designs, complete pricing, full documentation and a prepared build-team come",
+          "heading": "Average Pre-Construction Timing",
+          "includeRows": true,
+          "labelSuffix": "Week(s)"
+        },
+        {
+          "_type": "stat",
+          "includeRows": false,
+          "statDescription": "Build timelines are dependent on start dates and seasonality, whether we pre-fab components or the home is all site-built, but we estimate 6 - 9 month build schedules.",
+          "statHeading": "Average build timeline",
+          "statValue": "8 Months"
+        }
+      ]
+    }
+  ]
+}

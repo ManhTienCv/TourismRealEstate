@@ -37,6 +37,7 @@ export interface PortfolioMapViewProps {
   projects: PortfolioProjectItem[];
   activeProjectTitle: string | null;
   isVisible?: boolean;
+  embedded?: boolean;
   onSelectProject: (project: PortfolioProjectItem | null) => void;
   onNavigateDetail: (slug: string) => void;
 }
@@ -96,6 +97,7 @@ export const PortfolioMapView: React.FC<PortfolioMapViewProps> = ({
   projects,
   activeProjectTitle,
   isVisible = true,
+  embedded = false,
   onSelectProject,
   onNavigateDetail,
 }) => {
@@ -189,7 +191,15 @@ export const PortfolioMapView: React.FC<PortfolioMapViewProps> = ({
 
     const width = window.innerWidth;
     const isMobileInit = width < 768;
-    const initialZoom = width >= 1100 ? 4.0 : isMobileInit ? 2.6 : 3.5;
+    const initialZoom = embedded
+      ? !isMobileInit
+        ? 3.5
+        : 2.6
+      : width >= 1100
+        ? 4.0
+        : isMobileInit
+          ? 2.6
+          : 3.5;
     const minZoomLimit = isMobileInit ? 2.4 : 3.0;
     const maxZoomLimit = 16;
 
@@ -732,7 +742,9 @@ export const PortfolioMapView: React.FC<PortfolioMapViewProps> = ({
   return (
     <section
       data-lenis-prevent
-      className="relative z-0 isolate w-full h-[100dvh] [overflow:clip] bg-[#FAF9F5]"
+      className={`relative z-0 isolate [overflow:clip] bg-[#FAF9F5] ${
+        embedded ? 'h-full w-full' : 'w-full h-[100dvh]'
+      }`}
     >
       {/* MapLibre WebGL Container */}
       <div ref={containerRef} className="absolute inset-0 w-full h-full" />

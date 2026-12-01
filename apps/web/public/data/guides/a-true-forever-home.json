@@ -1,0 +1,368 @@
+{
+  "id": "SvFU5e07I8YBFdrQfeeeBD",
+  "title": "A True Forever Home",
+  "slug": "a-true-forever-home",
+  "date": "2024-09-09",
+  "author": "Wayne Congar",
+  "heroImage": "https://cdn.sanity.io/images/xi1ruvdt/production/0b9cbf05cfd7069a984debc75fe45fbe0c717509-1152x768.png",
+  "categories": [
+    {
+      "id": "3e75edd6-ed46-4a18-8d20-d8d0be683396",
+      "title": "Ideas",
+      "slug": "ideas"
+    }
+  ],
+  "content": [
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "The fastest growing demographic in the US are people over 65."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "But the housing options for this rapidly growing segment are poorly-defined and, overwhelmingly, poorly-designed."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "55+ and \"active adult\" communities proliferated across the country in the early 2000s and continue to along the sunbelt. It's not a surprise that "
+        },
+        {
+          "_type": "span",
+          "marks": [
+            "dd97cd58-96e5-4e14-ba8b-13d12192e99f"
+          ],
+          "text": "The Villages"
+        },
+        {
+          "_type": "span",
+          "marks": [],
+          "text": " is the fastest growing (and "
+        },
+        {
+          "_type": "span",
+          "marks": [
+            "c67ebf8b-3b5c-4ed0-a848-48e47877b594"
+          ],
+          "text": "strangest"
+        },
+        {
+          "_type": "span",
+          "marks": [],
+          "text": ") zip code in the country."
+        }
+      ],
+      "markDefs": [
+        {
+          "_type": "inlineLink",
+          "scrollLink": false,
+          "target": true,
+          "url": "https://www.thevillages.com/"
+        },
+        {
+          "_type": "inlineLink",
+          "scrollLink": false,
+          "target": true,
+          "url": "https://slate.com/human-interest/2013/07/the-villages-scandals-irs-stds-golf-carts-and-made-up-history.html"
+        }
+      ],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "But not everyone wants to live in boundless tract home developments where the defining characteristic of its residents are birthdate and "
+        },
+        {
+          "_type": "span",
+          "marks": [
+            "46635a1b-0423-4eee-ae57-c7d87e3eff0d"
+          ],
+          "text": "golf cart decor trends"
+        },
+        {
+          "_type": "span",
+          "marks": [],
+          "text": " are considered cultural milieu."
+        }
+      ],
+      "markDefs": [
+        {
+          "_type": "inlineLink",
+          "scrollLink": false,
+          "target": true,
+          "url": "https://golfcartresource.com/villages-largest-golf-cart-community-world/"
+        }
+      ],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "TIE attracts a unique category of client. An aging client that once had their big \"forever\" home, the place where they raised their kids, hosted holidays, paid landscapers each season and renovated the kitchen every 10 years."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Then they said, I don't want any of that anymore."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "They decided they wanted a true forever home. Not an apartment, not a condo, not what contemporary urbanists have called Naturally-occurring Retirement Communities ("
+        },
+        {
+          "_type": "span",
+          "marks": [
+            "f0965405-a218-4df0-9cfb-ba8e1e446066"
+          ],
+          "text": "NORCs"
+        },
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "). They want a single-family home. One that can be the last place they own, but also one that can be passed down to and enjoyed by future generations (FYI: no grandkids want your condo in The Villages)."
+        }
+      ],
+      "markDefs": [
+        {
+          "_type": "inlineLink",
+          "scrollLink": false,
+          "target": true,
+          "url": "https://aging.ny.gov/naturally-occurring-retirement-community-norc"
+        }
+      ],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Not a place designed to accelerate dying, but one designed to maximize living for the last 1/3 of ones lives. With their design aesthetic (not Toll Brothers') and with the design insight to recognize that \"over 65\" is not a monolithic and static demographic."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "After all, what's needed in a home when you're 65 vs 75 vs 85 vs 95 are so different. As different - if not more so - than what's called for when you're growing a family and 30 vs 40 vs 50 vs 60. The house needs to evolve and be designed to facilitate that evolution for its inhabitants."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "TIE’ home types dovetail easily into this evolution."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "For TIE, applying an aging-in-place design approach involves integrating accessibility and flexibility into the compact, functional designs of our homes:"
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Single-level, open floor plans: All essential spaces (bedroom, bathroom, kitchen) on the same level, with wide, zero-step entries for easy access."
+        }
+      ],
+      "level": 1,
+      "listItem": "bullet",
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Accessible bathrooms: Incorporate walk-in showers, grab bars, and higher toilets into compact but efficient layouts."
+        }
+      ],
+      "level": 1,
+      "listItem": "bullet",
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Adapted kitchens: Include lower countertops, pull-out shelves, and easy-to-reach appliances within the small footprints of TIE homes."
+        }
+      ],
+      "level": 1,
+      "listItem": "bullet",
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Non-slip, durable flooring and good natural and artificial lighting throughout for safety and ease of navigation."
+        }
+      ],
+      "level": 1,
+      "listItem": "bullet",
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Lever handles and smart home features to enhance convenience without adding complexity to the design."
+        }
+      ],
+      "level": 1,
+      "listItem": "bullet",
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Outdoor areas with smooth walkways and comfortable, accessible seating."
+        }
+      ],
+      "level": 1,
+      "listItem": "bullet",
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Perhaps most important: Creating flexible spaces that could accommodate future caregivers or at-home help, perhaps with adaptable ADUs or multi-use rooms."
+        }
+      ],
+      "level": 1,
+      "listItem": "bullet",
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Our design approach aligns TIE with the needs of aging homeowners."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "By 2050, 1/4 of all Americans are expected to be over 65 years old. And today's houses just won't work. Let's make some new and better ones that will."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Are you over 65, or ever will be in the future? If you're 99.5% of Americans the answer is yes. Let's chat about your parents' place, your place, or how to apply sound age-in-place principles to make your current 40-somethings life easier."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    }
+  ],
+  "seo": {
+    "image": {
+      "_type": "image",
+      "asset": {
+        "url": "https://cdn.sanity.io/images/xi1ruvdt/production/0b9cbf05cfd7069a984debc75fe45fbe0c717509-1152x768.png",
+        "_ref": "image-0b9cbf05cfd7069a984debc75fe45fbe0c717509-1152x768-png"
+      }
+    },
+    "title": "A True Forever Home"
+  }
+}

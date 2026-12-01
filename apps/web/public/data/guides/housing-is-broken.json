@@ -1,0 +1,685 @@
+{
+  "id": "SvFU5e07I8YBFdrQfeeeyl",
+  "title": "Housing Is Broken",
+  "slug": "housing-is-broken",
+  "date": "2022-12-14",
+  "author": "",
+  "heroImage": "https://cdn.sanity.io/images/xi1ruvdt/production/1793965815c87c4d8d1036e06a4c382385b9e121-1440x800.png",
+  "categories": [
+    {
+      "id": "3e75edd6-ed46-4a18-8d20-d8d0be683396",
+      "title": "Ideas",
+      "slug": "ideas"
+    }
+  ],
+  "content": [
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "The process of getting a house is totally busted."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "More busted than it was just a few years ago, and it doesn’t show many signs of mending itself."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "We’ve been building TIE (and continue to improve TIE) to define a better process to get a home. Second home. Primary home. Investment property. Affordable home. Whichever. Not just making it possible, but maybe even fun."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "If you’re on this email, you’re among our big and growing audience that's probably come to the same conclusion: the options for how to get a home of your own are not any good, particularly in a country or rural setting."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "You have a clear vision for what you have in mind and stable enough finances to conceivably pursue it. But, there’s a Ninja Warrior-style "
+        },
+        {
+          "_type": "span",
+          "marks": [
+            "d31244d0-4630-44e6-92f7-bd9b0ab7cb1a"
+          ],
+          "text": "obstacle course"
+        },
+        {
+          "_type": "span",
+          "marks": [],
+          "text": " in your way that you need to duck and dive through to get a house in today’s broken market. You’ve tried to walk this greased-up balance beam:"
+        }
+      ],
+      "markDefs": [
+        {
+          "_type": "inlineLink",
+          "scrollLink": false,
+          "target": true,
+          "url": "https://giphy.com/gifs/NinjaWarriorAU-ninjawarriorau-ninjawarrior-australianninjawarrior-BqhtN20rp0XieWZeY8/fullscreen"
+        }
+      ],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Option 1: Find an Existing Home"
+        }
+      ],
+      "markDefs": [],
+      "style": "h4"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Great, seems easy enough. Look online and find a house that works for you among the many listed on Trulia or Zillow."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "What’s this? The properties are getting aggressively bid up by other buyers, rendering the list price essentially pointless?"
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Must be a hot, spicy market!"
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Partly, yes. There are many other individual buyers you’re competing against. But the dominant forces at play are institutions, not individuals."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "On the supply side, increasingly restrictive local governance nationwide - paired with rampant "
+        },
+        {
+          "_type": "span",
+          "marks": [
+            "de694ed6-5115-45a6-bcdf-ab40f051d972"
+          ],
+          "text": "NIMBY"
+        },
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "-ism - has stalled new non-luxury housing construction. That's directly lead to a 4 million home shortage nationwide. And growing. Rapidly."
+        }
+      ],
+      "markDefs": [
+        {
+          "_type": "inlineLink",
+          "scrollLink": false,
+          "target": true,
+          "url": "https://www.cyburbia.org/forums/threads/introducing-the-annoying-nimby-meme.48868/"
+        }
+      ],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "On the buy side, you’re competing for a limited supply of existing homes against the crevasse-deep pockets of private equity firms and other shadowy pools of capital. For the last couple years, they’ve been snatching up as many single-family homes as possible, bidding them up by 10%, 20% and more. In the process, they’re knocking everyday buyers off the playing field while focused on the buy-and-hold long game. They’ll make up their over-payment within five years through appreciation and are covering their costs by renting to the very people they outbid."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [
+            "cce82e82-c778-4d95-b628-d576ce1d8c1b"
+          ],
+          "text": "Neat!"
+        }
+      ],
+      "markDefs": [
+        {
+          "_type": "inlineLink",
+          "scrollLink": false,
+          "target": true,
+          "url": "https://giphy.com/gifs/theoffice-nbc-the-office-tv-wqbAfFwjU8laXMWZ09/fullscreen"
+        }
+      ],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "In many of the regions we focus on, it’s you against several voracious publicly-traded housing vampires with literally trillions of dollars in their war chests. They’re building a permanent rental class that will deliver billions in passive income into their coffers, cash that would have otherwise contributed to everyday peoples’ stored equity."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Let’s say you manage to grab a somewhat reasonably-priced property. Awesome, congratulations! If it’s in a semi-desirable market, the fact that it was overlooked by private equity’s "
+        },
+        {
+          "_type": "span",
+          "marks": [
+            "72c2deff-60f4-4f93-ab6f-78c4fffdde58"
+          ],
+          "text": "Sauron eye"
+        },
+        {
+          "_type": "span",
+          "marks": [],
+          "text": " and wasn’t bid up to the Himalayas by other individuals probably means it needs some renovations. What’s behind those walls? Who knows!"
+        }
+      ],
+      "markDefs": [
+        {
+          "_type": "inlineLink",
+          "scrollLink": false,
+          "target": true,
+          "url": "https://giphy.com/gifs/eye-rings-sauron-f3Fq267SERQm4/fullscreen"
+        }
+      ],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "But, if the house was completed sometime during one of America’s fastest and loosest residential building booms, it’s likely leaky, drafty, inefficient, built under weak or non-existent code, and was pretty crappy the day it was built. Periods like 1875 to 1899. Or, 1945 to 1972. Or, 1987 to 1999. Or, 2002 to 2007. It likely needs some electrical, plumbing and light structural issues sorted out, all of which any local contractor just won’t be able to bid even remotely accurately until the interior is stripped back and you’re already committed. It is very common for even well-defined and well-managed renovations to run 50% or more over budget."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Option 2: Hire a Traditional Residential Architect"
+        }
+      ],
+      "markDefs": [],
+      "style": "h4"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "If you’ve been following along, you know many of us are designers and we care deeply about design. We love architecture. We care deeply about the detailing of buildings, their “constructability” across landscapes, crafting special moments in homes, and delivering the most beautiful properties that our clients’ budgets / municipalities / lots can support."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Most of our team received advanced degrees in architecture from prestigious universities and have cut our teeth with Pritzker Prize winners and celebrated architecture firms around the world. Architecture is awesome! Collectively, we’ve spent something like 100 years working on high-end residential design. That’s needed experience to grasp some of what’s going on in housing design."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "But, if the challenge is to rethink how beautiful homes are delivered, \"architecture practice\" can't possibly be the instrument to solve it."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Much of the home design and construction trade’s business model is tied directly to client budget. If you spend more as the client, the architect gets paid more as a percentage. That doesn’t really jive. In almost every case, that puts the architect and client’s goals at odds with each other, especially when it’s not a blank-check custom home. Too often, I’ve heard residential architects (always after a couple drinks) say that their real job is to get clients to spend as much money as possible. Yuck."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "What would it look like if the client was empowered to make key decisions on their home design, but not bogged down with having to make all of them? What if we didn’t pretend every single part of every new house was totally bespoke, but instead recognized that there are efficiencies in utilizing repeated patterns and readily-available materials? And we passed those efficiencies on to the client so they have more money on hand to outfit and enjoy their home? And, what would a model be where the house designer / developer’s goals were actually in sync with the client’s?"
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "When the goal is to get a wider group of people into a beautiful home that’s unique to their land and lifestyle, the approach just can’t be to get them to spend as much money as possible along the way."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Option 3: Traditional Home Developer"
+        }
+      ],
+      "markDefs": [],
+      "style": "h4"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "In many markets, large tract home developers are ubiquitous and synonymous with “new home.” That’s bad. I won't name names here for legal purposes, but imagine big companies with names that rhyme with “Hole Brothers,” and “Tryin’ Homes.”"
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "These guys build really big, really flimsy structures with the intent to sell them before they’re completed, leaving the pre-sale buyer to deal with the issues after move-in. Leaky / inefficient homes with cheap windows and doors. Poor insulation and bare-minimum wall and roof assemblies. All of this makes for a very expensive house to heat and cool, no matter what part of the country you’re in, but especially in higher altitudes, on the coasts, pretty much any region with seasons. So, probably where you live."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Their goal is to maximize the total square footage on a lot at the absolute lowest construction cost per square foot. That is a direct contributor to a national issue that we call “Home Creep.” In 1960, the average square footage per inhabitant of a new home was around 325 square feet. Have 4 people in your family? That would've been around 1300 SF, plenty of space if it’s well-planned. Today? With the help of “Hole Brothers” and “Tryin’ Homes,” that figure is creeping up to more than 900 SF per person on average. That same family of four can expect new construction options that are +/- 3600 SF total, with a couple extra living rooms, weird giant bedrooms, and a bunch of other carpeted rooms that need to be conditioned. Built for $200 / SF, sold for $600 / SF - a $2.2mm headache with the stylistic shelf life of fidget spinners."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Hello, TIE!"
+        }
+      ],
+      "markDefs": [],
+      "style": "h4"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "I get it, this is long, cynical and painted with broad strokes. Is it all so bad? No, there are some really interesting new approaches to housing design and delivery popping up, and we are always learning from and seeking to collaborate with responsible practitioners. But, generally, the state of housing sucks. So, the question is, do we have something better?"
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Simply put? Yes."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "In the near future (now?), one of the best ways to get a beautiful, appropriately-sized home that is timeless and contextual will come from buying a piece of land in an area you adore and developing it yourself. In small towns. In rural areas. With remote work, self-driving cars, sharing economy, these wonderful places that are becoming attractive to a wider (and more mobile) swath of folks."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "But, hold on. You're not a sustainable land developer with deep home design chops. Right?"
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "You're a programmer, or a waitress, or a dentist, or a surfer, or a clothing designer or an attorney or a restaurant owner or a retiree."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "You have clear ideas on what you need, ambitions for what you want, and a budget in mind (that maybe accounts for some rental revenue), but going from that dream of \"getting a house\" to making it real is "
+        },
+        {
+          "_type": "span",
+          "marks": [
+            "8aae4115-c5af-4aea-b6bb-7e34af2617e5"
+          ],
+          "text": "a deep river to ford"
+        },
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "."
+        }
+      ],
+      "markDefs": [
+        {
+          "_type": "inlineLink",
+          "scrollLink": false,
+          "target": true,
+          "url": "https://s3.crackedcdn.com/phpimages/article/0/2/0/370020.jpg?v=1"
+        }
+      ],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "That’s where TIE comes in."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "At TIE, we often say we have two sets of products. First, our Standards - a design product - that can be modified to fit your unique lifestyle and parcel conditions. Second, our very important Development sequence - a process product - a well-defined and tested methodology for how to efficiently go from raw land (or an undeveloped parcel) through all of the steps of development. Our process is the answer to questions like:"
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "How do I know if my lot is buildable? How will I run utilities and service my home? How can I design the house with a budget (any budget) in mind? How can I organize a trusted build team around my home project? How do I ensure positive ROI on my home project? How will I finance my project? We've worked hard to not only answer them, but deliver solutions to them, for all kinds of real people."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Maybe it's the future for how all homes are delivered. Or, maybe it's how your personal home dream becomes a reality in the next year."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Either way, we’re excited to hear about what you have in mind for your place. And maybe we can help making the process of getting there suck less and, maybe, have some fun along the way."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Let's Do Something!"
+        }
+      ],
+      "markDefs": [],
+      "style": "h4"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Do you have land and are ready to move forward with a home design and development project? We're ready to chat about it, in most parts of the country. Get Started "
+        },
+        {
+          "_type": "span",
+          "marks": [
+            "fa1c8228-90dc-4c58-a571-e3a71043a9b9"
+          ],
+          "text": "HERE!"
+        }
+      ],
+      "level": 1,
+      "listItem": "bullet",
+      "markDefs": [
+        {
+          "_type": "inlineLink",
+          "scrollLink": false,
+          "target": true,
+          "url": "https://huts.com/partners/estimate"
+        }
+      ],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "You can't design and develop a home that's floating in space (yet). You're gonna need some land. Start with "
+        },
+        {
+          "_type": "span",
+          "marks": [
+            "3eb6a2c7-a513-459e-8beb-b4ea7f6f5872"
+          ],
+          "text": "LAND"
+        },
+        {
+          "_type": "span",
+          "marks": [],
+          "text": ". We've worked our asses off sourcing, documenting, researching and presenting the best buildable, affordable (150k and less) and beautiful lots within 4 hours of NYC."
+        }
+      ],
+      "level": 1,
+      "listItem": "bullet",
+      "markDefs": [
+        {
+          "_type": "inlineLink",
+          "scrollLink": false,
+          "target": true,
+          "url": "https://land.nyc/land-listings/"
+        }
+      ],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Have a smaller budget? Or, want a small cottage that can support a big life? Our ADUs are remarkable structures and no matter what you have in mind - guest cottage, rental unit, small home while you wait on construction, whatever - the construction cost vs. value on our ADU designs just make sense. Buy your plans "
+        },
+        {
+          "_type": "span",
+          "marks": [
+            "feba30e0-6624-4074-bbe6-c8ba0872347b"
+          ],
+          "text": "HERE"
+        },
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "."
+        }
+      ],
+      "level": 1,
+      "listItem": "bullet",
+      "markDefs": [
+        {
+          "_type": "inlineLink",
+          "scrollLink": false,
+          "target": true,
+          "url": "https://417pc5gkdb2.typeform.com/HutsOffGridADUS?utm_campaign=fb_adu&typeform-source=linktr.ee"
+        }
+      ],
+      "style": "normal"
+    }
+  ],
+  "seo": {
+    "image": {
+      "_type": "image",
+      "asset": {
+        "url": "https://cdn.sanity.io/images/xi1ruvdt/production/1793965815c87c4d8d1036e06a4c382385b9e121-1440x800.png",
+        "_ref": "image-1793965815c87c4d8d1036e06a4c382385b9e121-1440x800-png"
+      }
+    }
+  }
+}

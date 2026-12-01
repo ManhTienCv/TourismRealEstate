@@ -1,0 +1,307 @@
+{
+  "id": "SvFU5e07I8YBFdrQfeeeRj",
+  "title": "Nightmare on Elm (Trails) Street",
+  "slug": "nightmare-on-elm-trails-street",
+  "date": "2024-02-19",
+  "author": "Wayne Congar, Founder & CEO",
+  "heroImage": "https://cdn.sanity.io/images/xi1ruvdt/production/232da797b76a16868c4baea9109bed3968279a10-1536x1198.jpg",
+  "categories": [
+    {
+      "id": "3e75edd6-ed46-4a18-8d20-d8d0be683396",
+      "title": "Ideas",
+      "slug": "ideas"
+    }
+  ],
+  "content": [
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "In last week’s TIE newsletter, I asked “Where are the starter homes?”"
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "I outlined the increasing gap between middle income salaries and accessible housing inventory. I also laid out the complete lack of incentives for traditional real estate developers to build for this widening market gap, and how TIE is set up differently to explore and deliver better housing solutions."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Yesterday, an article in the New York Times titled The Great Compression answered my question about how large-scale housing developers are thinking about exploiting the starter home market."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "And, the results aren’t pretty."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "The article highlights Elm Trails, a tract development outside of San Antonio by national homebuilder, Lennar. The homes are somewhat affordable, but also tiny- very tiny."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Less than 350 square feet, with enough space to sit and sleep, but not much else."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "The author draws a comparison to Levittown, NY, suggesting that Elm Trails can draw a direct genetic lineage from Levitt & Sons’ copy-and-paste post-war subdivisions. This is a tenuous argument. While both developments targeted first time (and cash-light) homebuyers, the original ethos of the two places couldn’t be more different. Levittown was driven by and marketed against a spirit of optimism*, while Elm City is a cavalier play to find the depths of out-priced buyers’ desperation."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Lennar is testing out just how miserable of a home product people will accept, and how few community amenities they can possibly provide. It’s a cynical place that has repackaged homes that may be worse than single-wide trailers into a site plan; they may be more lifeless than a typical trailer park."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Levittown featured 700 - 1200 SF homes that were efficiently laid out, included sparse but satisfactory spaces for a young family of 4 or more and, most importantly, were more than just a string of houses: they were planned around some civic infrastructure (schools, churches, sometimes a high street), rapid transportation to cities, and defined recreational and commercial-zoned areas.The houses were not freakishly tiny. They were appropriately-scaled, and sported an average square footage per inhabitant that TIE still looks at as a model today (you can read my article on Appropriately-Sized Housing "
+        },
+        {
+          "_type": "span",
+          "marks": [
+            "b3ec3dd0-5752-40a2-999b-b39c1c6ab358"
+          ],
+          "text": "HERE"
+        },
+        {
+          "_type": "span",
+          "marks": [],
+          "text": ".)"
+        }
+      ],
+      "markDefs": [
+        {
+          "_type": "inlineLink",
+          "scrollLink": false,
+          "target": true,
+          "url": "/guides/guide-appropriately-sized-housing"
+        }
+      ],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": ""
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "image",
+      "asset": {
+        "url": "https://cdn.sanity.io/images/xi1ruvdt/production/165f7c34d9919d9966102af6ee943cb0b71ee421-512x431.png",
+        "_ref": "image-165f7c34d9919d9966102af6ee943cb0b71ee421-512x431-png"
+      }
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Certainly not perfect in any way, but Levittowns were planned multi-functional communities where a space to live and a place to make a life were both on offer."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Elm Trails? Not so much."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": ""
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "image",
+      "asset": {
+        "url": "https://cdn.sanity.io/images/xi1ruvdt/production/08571c37cb001d07aa9fcdcd18118e3b96e36b2e-512x384.png",
+        "_ref": "image-08571c37cb001d07aa9fcdcd18118e3b96e36b2e-512x384-png"
+      }
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "This was built on what I’d wager was the absolute cheapest stretch of land available within thirty minutes driving distance to San Antonio. While there doesn’t seem to be a school nearby (why would there need to be, you couldn’t house a family in one of the houses), or any mixed retail / commerce / worship / community space to speak of, there are high-voltage power lines buzzing overhead and access to what looks to be a retention basin for flash flood run-off."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Elm Trails doesn’t look like a place to start a life, and reminds me more of a place to end one."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": ""
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "image",
+      "asset": {
+        "url": "https://cdn.sanity.io/images/xi1ruvdt/production/a495c21fbb78daebf3fea252fd4f2af3fe49ba3c-512x384.jpg",
+        "_ref": "image-a495c21fbb78daebf3fea252fd4f2af3fe49ba3c-512x384-jpg"
+      }
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "So, Lennar doesn’t have the answer on this question of “Where are the Starter Homes?” or where might they come from. I doubt homebuilding incumbents like D.R. Horton, Toll Brothers, 2Point, or KBHomes are incubating anything all that compelling or novel either."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "TIE doesn’t have all the answers, but we do hold some clear principles that help us evaluate our ideas on the future of the starter home as an asset class. It has to sit within a viable community and it needs to satisfy BOTH the financial constraints of the contemporary first-time home buyer and their growth ambitions, whether that’s building a family, community or wealth."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "One most important things to do when imagining something new and better is to gather recent and obvious examples of what’s bad and worse. I think we can all agree here where Elm Trails fits."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "*and, yes, redlining and plenty of mid-century racist and exclusionary policies"
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    }
+  ],
+  "seo": {
+    "image": {
+      "_type": "image",
+      "asset": {
+        "url": "https://cdn.sanity.io/images/xi1ruvdt/production/232da797b76a16868c4baea9109bed3968279a10-1536x1198.jpg",
+        "_ref": "image-232da797b76a16868c4baea9109bed3968279a10-1536x1198-jpg"
+      }
+    },
+    "title": "Nightmare on Elm (Trails) Street"
+  }
+}

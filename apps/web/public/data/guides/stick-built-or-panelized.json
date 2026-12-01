@@ -1,0 +1,360 @@
+{
+  "id": "93329167-1d2c-4f99-9a0a-1cacc856dc14",
+  "title": "Stick Built or Panelized?",
+  "slug": "stick-built-or-panelized",
+  "date": "2025-12-30",
+  "author": "Wayne Congar",
+  "heroImage": "https://cdn.sanity.io/images/xi1ruvdt/production/178d5da1aea9ed832292306bdd06987e8a82f18a-1780x1738.png",
+  "categories": [
+    {
+      "id": "270194b2-1757-41bc-9440-dad33b53829e",
+      "title": "Construction",
+      "slug": "construction"
+    }
+  ],
+  "content": [
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "In the early days of TIE, I thought the hard part was design. Getting the home right for the land and the use case."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": ""
+        }
+      ],
+      "markDefs": [],
+      "style": "label"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Then came the logistics. How does this actually get built here?\n"
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Not in theory."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": ""
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Here, on this road, in this weather, with this labor market.\n"
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Our "
+        },
+        {
+          "_type": "span",
+          "marks": [
+            "8c38f3de9c94"
+          ],
+          "text": "Standards"
+        },
+        {
+          "_type": "span",
+          "marks": [],
+          "text": " have always been designed to be built by almost any framing crew. Increasingly, that has included construction off-site, through panelization and prefabricated building envelopes."
+        }
+      ],
+      "markDefs": [
+        {
+          "_type": "inlineLink",
+          "scrollLink": false,
+          "target": true,
+          "url": "/what-is-a-standard"
+        }
+      ],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": ""
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "We’re not a factory-first company. Most of our projects are still stick-built with strong local builders. But our Standards are designed to support both paths: the same home can be framed traditionally or panelized, depending on what the site demands. When we choose panelization, it’s usually for one reason: reducing risk in the most unpredictable phase of the project."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": ""
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Here’s when we’re most likely to do it:\n"
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Cold or wet climates where speed-to-dry matters"
+        }
+      ],
+      "markDefs": [],
+      "style": "h5"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "In winter conditions, the goal is simple: get the structure dried-in fast. Panelized shells compress the weather-sensitive part of the schedule, reduce saturated materials, and limit the number of days the project is exposed to the elements."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Markets where framing labor is scarce or unusually expensive"
+        }
+      ],
+      "markDefs": [],
+      "style": "h5"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "In some regions, good framing crews are booked out or priced like a luxury. Panelization shifts more of the labor off-site and reduces how much specialized framing time you need on the ground, which can keep a project from stalling."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Hard-to-reach islands (or island-like logistics)"
+        }
+      ],
+      "markDefs": [],
+      "style": "h5"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "On islands, incremental deliveries are a slow bleed: every missing item becomes a ferry trip and a lost day. Prefabricated shells help consolidate shipments and reduce the number of trips required to get the building standing."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Volumetric projects with repetition"
+        }
+      ],
+      "markDefs": [],
+      "style": "h5"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Panelization really shines when we’re building "
+        },
+        {
+          "_type": "span",
+          "marks": [
+            "6927bd73392e"
+          ],
+          "text": "many similar units in one place"
+        },
+        {
+          "_type": "span",
+          "marks": [],
+          "text": ", like micro-hospitality clusters or multi-unit programs. Repetition rewards controlled fabrication: faster schedules, more consistency, and fewer surprises."
+        }
+      ],
+      "markDefs": [
+        {
+          "_type": "inlineLink",
+          "scrollLink": false,
+          "target": true,
+          "url": "/portfolio?view=grid&housing-solution=micro-hospitality"
+        }
+      ],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Sites with delivery access"
+        }
+      ],
+      "markDefs": [],
+      "style": "h5"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Prefab has a simple requirement: you need to be able to get it there. If a large drop trailer can reach the site and unload 24-foot sections easily, panelization becomes straightforward. If access is a narrow track through the woods, the efficiency disappears fast, and stick-building may be the better route."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": ""
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Panelization isn’t a belief system for us. It’s a situational decision. We use it when it reduces exposure, compresses risk, and makes the build phase more predictable, without creating new logistical risks."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": ""
+        }
+      ],
+      "markDefs": [],
+      "style": "label"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Check out some more projects below with pre-fabricated shells."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    }
+  ],
+  "seo": {
+    "_type": "seo",
+    "noindex": false,
+    "title": "Stick Built or Panelized?"
+  }
+}

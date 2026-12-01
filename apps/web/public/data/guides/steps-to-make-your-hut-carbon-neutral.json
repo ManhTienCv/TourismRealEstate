@@ -1,0 +1,326 @@
+{
+  "id": "z6b4M1OHWciXWj4tOZr9LG",
+  "title": "Steps to make your HUT Carbon Neutral",
+  "slug": "steps-to-make-your-hut-carbon-neutral",
+  "date": "2022-05-02",
+  "author": "TIE",
+  "heroImage": "https://cdn.sanity.io/images/xi1ruvdt/production/16f170391c9e08abadf4b38122bf0b0080563585-1440x800.png",
+  "categories": [
+    {
+      "id": "3e75edd6-ed46-4a18-8d20-d8d0be683396",
+      "title": "Ideas",
+      "slug": "ideas"
+    }
+  ],
+  "content": [
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "One of the most pressing issues facing humankind is climate change, which we know is directly linked to our carbon footprint. At TIE, we want to help you figure out ways to make yours smaller, starting with your home. Many people are put off by the initial costs of building and incorporating energy saving solutions into their homes, but a home is a long-term investment and so is the decision to decrease your impact on the environment. Investments like solar panels will pay for themselves in just a few years by saving you money on utilities."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Photo by "
+        },
+        {
+          "_type": "span",
+          "marks": [
+            "e05dde1b-7e8c-45c4-b88c-4a50bec919a5"
+          ],
+          "text": "SunPower"
+        }
+      ],
+      "markDefs": [
+        {
+          "_type": "inlineLink",
+          "scrollLink": false,
+          "target": true,
+          "url": "https://nyssf.com/"
+        }
+      ],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Speaking of solar power, this is one of the key steps to creating a more carbon neutral home. In many states, including New York, there are incentive programs to add solar panels to your home. Programs like "
+        },
+        {
+          "_type": "span",
+          "marks": [
+            "a8e5b8c5-ead7-4b30-8e96-34a2c34c4464"
+          ],
+          "text": "NY-Sun"
+        },
+        {
+          "_type": "span",
+          "marks": [],
+          "text": " makes going solar easier and more affordable for New York residents by offering incentives and financing options to lower the cost of purchasing and installing solar panels. Check out "
+        },
+        {
+          "_type": "span",
+          "marks": [
+            "f240e2b2-e4a5-4452-8d58-da92e049d7cf"
+          ],
+          "text": "SunPower"
+        },
+        {
+          "_type": "span",
+          "marks": [],
+          "text": " for your solar needs in the Catskills, they are located just outside of the New Paltz area and are a great local resource with many projects under their belts!"
+        }
+      ],
+      "markDefs": [
+        {
+          "_type": "inlineLink",
+          "scrollLink": false,
+          "target": true,
+          "url": "https://www.nyserda.ny.gov/all-programs/programs/ny-sun/solar-for-your-home/paying-for-solar/incentives-and-financing"
+        },
+        {
+          "_type": "inlineLink",
+          "scrollLink": false,
+          "target": true,
+          "url": "https://nyssf.com/"
+        }
+      ],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Photo by "
+        },
+        {
+          "_type": "span",
+          "marks": [
+            "ebaf3f2a-87ad-442e-80da-7461d923fa92"
+          ],
+          "text": "Clay Banks"
+        }
+      ],
+      "markDefs": [
+        {
+          "_type": "inlineLink",
+          "scrollLink": false,
+          "target": true,
+          "url": "https://www.instagram.com/clay.banks/"
+        }
+      ],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "The orientation of the home on your property goes hand in hand with solar energy and makes a huge difference in the way your home heats and cools itself. Here at "
+        },
+        {
+          "_type": "span",
+          "marks": [
+            "2a6459f7-9845-49d1-a15f-12cf8b0e1474"
+          ],
+          "text": "TIE"
+        },
+        {
+          "_type": "span",
+          "marks": [],
+          "text": ", we work with our clients to effectively site their homes to easily allow for passive heating and cooling. Meaning that the design will take advantage of cooling breezes in summer and warming sun in winter, decreasing and in certain climates eliminating the need for artificial heating and cooling. Good orientation will also make use of natural light in the home."
+        }
+      ],
+      "markDefs": [
+        {
+          "_type": "inlineLink",
+          "scrollLink": false,
+          "target": true,
+          "url": "/"
+        }
+      ],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "You may be tempted to cut costs in some aspects but you do not want to cut corners on insulating your home! Proper insulation helps keep the temperature stable. Picking the right materials you can be tricky so read this guide to help you to "
+        },
+        {
+          "_type": "span",
+          "marks": [
+            "d83505c6-1940-4ec0-9d3d-d32bc27b1bb7"
+          ],
+          "text": "choose the right one"
+        },
+        {
+          "_type": "span",
+          "marks": [],
+          "text": ". For older homes you may want to consider a professional energy auditor to help you figure out the best ways to re-insulate."
+        }
+      ],
+      "markDefs": [
+        {
+          "_type": "inlineLink",
+          "scrollLink": false,
+          "target": true,
+          "url": "http://www.greenhomeguide.com/know-how/article/buyers-guide-to-green-insulation"
+        }
+      ],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Some easier and more cost effective steps you can take are using a clothes line instead of a dryer when it’s possible, or planting some trees and shrubs around your house to reduce the wear and tear of the elements and thus helping to insulate your home further! One single tree will absorb 1 ton of CO2 over its lifetime. The shade from trees can also lower air conditioning costs. Another easy action you can take, especially in the Catskills, is supporting local farmers by buying the majority of your groceries from local sources. This greatly reduces the fuel and energy used to transport food."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": ""
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "image",
+      "asset": {
+        "url": "https://cdn.sanity.io/images/xi1ruvdt/production/f11582b74a34e008e863eaea91b2cb25623301b0-1218x812.png",
+        "_ref": "image-f11582b74a34e008e863eaea91b2cb25623301b0-1218x812-png"
+      }
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "The decisions you make today to reduce your carbon footprint will save you a lot of money in the long run. If you need some more convincing to decrease your carbon footprint, calculate your impact on the environment with this great tool by "
+        },
+        {
+          "_type": "span",
+          "marks": [
+            "095cab7a-7795-4fb8-b502-b0ebaff4432a"
+          ],
+          "text": "conservation.org"
+        },
+        {
+          "_type": "span",
+          "marks": [],
+          "text": ". We think you’ll be surprised by your results. For some more resources and inspiration check out these links:"
+        }
+      ],
+      "markDefs": [
+        {
+          "_type": "inlineLink",
+          "scrollLink": false,
+          "target": true,
+          "url": "https://www.conservation.org/carbon-footprint-calculator#/"
+        }
+      ],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "The "
+        },
+        {
+          "_type": "span",
+          "marks": [
+            "a9cb2ab2-7448-4de6-a6b8-e5c0ac5dd0fc"
+          ],
+          "text": "Zeb Pilot House"
+        },
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "; This is a zero emission home in Norway that is fully self sufficient and produces enough surplus energy to power an electric car for a full year!"
+        }
+      ],
+      "markDefs": [
+        {
+          "_type": "inlineLink",
+          "scrollLink": false,
+          "target": true,
+          "url": "https://snohetta.com/project/188-zeb-pilot-house"
+        }
+      ],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "The "
+        },
+        {
+          "_type": "span",
+          "marks": [
+            "7caee0de-00fa-4b9f-87b6-c5be38492d78"
+          ],
+          "text": "Zero Energy Project"
+        },
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "; This is an amazing non-profit resource full of educational articles and tools for buyers, sellers, and builders looking to go carbon neutral. Sign up for their newsletter to stay in the know!"
+        }
+      ],
+      "markDefs": [
+        {
+          "_type": "inlineLink",
+          "scrollLink": false,
+          "target": true,
+          "url": "https://zeroenergyproject.org/"
+        }
+      ],
+      "style": "normal"
+    }
+  ],
+  "seo": {
+    "image": {
+      "_type": "image",
+      "asset": {
+        "url": "https://cdn.sanity.io/images/xi1ruvdt/production/16f170391c9e08abadf4b38122bf0b0080563585-1440x800.png",
+        "_ref": "image-16f170391c9e08abadf4b38122bf0b0080563585-1440x800-png"
+      }
+    },
+    "title": "Steps to make your HUT Carbon Neutral"
+  }
+}

@@ -1,0 +1,145 @@
+{
+  "id": "32fe0a8c-975d-413c-901d-6f9cafa30a5c",
+  "title": "Outdoor Spaces in Hospitality are IN",
+  "slug": "outdoor-spaces-in-hospitality-are-in",
+  "date": "2026-06-25",
+  "author": "Wayne Congar",
+  "heroImage": "https://cdn.sanity.io/images/xi1ruvdt/production/0d4a22a8cecce1932292ce84da6860acd9e5b64b-1920x1067.jpg",
+  "categories": [
+    {
+      "id": "3e75edd6-ed46-4a18-8d20-d8d0be683396",
+      "title": "Ideas",
+      "slug": "ideas"
+    }
+  ],
+  "content": [
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "We’re adding 20 rooms to this existing motel in West Virginia, but a lot of the new value will come from how we place the buildings on the lot."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": ""
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "It would have been easy to treat the land between the old building and the new one as a service yard or even lay down another parking lot. Instead, we’re creating an outdoor gathering space that will become the real draw."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "image",
+      "asset": {
+        "url": "https://cdn.sanity.io/images/xi1ruvdt/production/fe3da60d743e4c9480f342237f75d14b3c68726b-1920x1004.jpg",
+        "_ref": "image-fe3da60d743e4c9480f342237f75d14b3c68726b-1920x1004-jpg",
+        "_type": "reference"
+      }
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "When the motel is booked with individual guests, it’s a relaxing place to unwind after a day spent hiking, skiing, or taking in the local scenery. When it’s booked for a big party, like a wedding, it’s a natural outdoor living area where all of the guests can connect."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": ""
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "We’re renovating the existing motel and effectively building a second, connected hotel that’s more geared toward flexibility for different guests, with connected rooms, suites, and more. In rural areas, where space is abundant, this strategy of renovating what’s there and building additional lodging is one we see becoming more and more popular. But the way we’re using the land between the two structures is what’s ultimately going to change this business forever."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": ""
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Learn more about this project and see some of our mock-ups "
+        },
+        {
+          "_type": "span",
+          "marks": [
+            "eefbbb0b6f2e"
+          ],
+          "text": "here"
+        },
+        {
+          "_type": "span",
+          "marks": [],
+          "text": " "
+        }
+      ],
+      "markDefs": [
+        {
+          "_type": "inlineLink",
+          "scrollLink": false,
+          "target": true,
+          "url": "/portfolio/the-billy"
+        }
+      ],
+      "style": "normal"
+    }
+  ],
+  "seo": {
+    "_type": "seo",
+    "noindex": false,
+    "title": "Outdoor Spaces in Hospitality are IN"
+  }
+}

@@ -1,0 +1,187 @@
+{
+  "id": "d86735ff-3189-4d91-808b-e967722b5ae5",
+  "title": "Pre-Solving the Problem With Rural Building",
+  "slug": "pre-solving-the-problem-with-rural-building",
+  "date": "2026-09-04",
+  "author": "Wayne Congar",
+  "heroImage": "https://cdn.sanity.io/images/xi1ruvdt/production/2cf4ed2e0519d420750b4361167185248c16a209-1920x1079.jpg",
+  "categories": [
+    {
+      "id": "270194b2-1757-41bc-9440-dad33b53829e",
+      "title": "Construction",
+      "slug": "construction"
+    }
+  ],
+  "content": [
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "When TIE offers Development Opportunities, which are pre-selected plots of rural land with all of the planning and construction logistics worked out from the get-go, it’s not just to simplify everything. It’s really a means of showing people what they’ll have to consider on any project."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": ""
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "We do occasionally find clients to develop the exact projects as defined in the Development Opportunities. But, more often, they function as explainers to prospective clients who want to build something similar and use the Development Opportunities to get familiar with the steps."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "image",
+      "asset": {
+        "url": "https://cdn.sanity.io/images/xi1ruvdt/production/afe1d12a76f9944c525496bc7b8e58fc35a52132-1920x1280.jpg",
+        "_ref": "image-afe1d12a76f9944c525496bc7b8e58fc35a52132-1920x1280-jpg",
+        "_type": "reference"
+      }
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Limited site access, distant utility connections, land use restrictions, historic preservation mandates, a lack of affordable labor, well drilling, and perc tests. These are all foreign to most people, and they can make or break a project. Understanding how we would develop a piece of land can be just as valuable as being drawn to what we would develop."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": ""
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "And when a client understands all of the potential roadblocks, when they start seeing the thought process behind everything and understanding the language of the project, they’re much more likely to be just as happy with the finished home as they were with the original idea of it."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": ""
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "You may not want to build exactly what we spec out in one of these, but seeing what goes into one can help put your rural building project into perspective."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": ""
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Check out this page for more "
+        },
+        {
+          "_type": "span",
+          "marks": [
+            "206a5f45f30b"
+          ],
+          "text": "Development Opportunities"
+        },
+        {
+          "_type": "span",
+          "marks": [],
+          "text": " that are still available. You can also browse the list of our "
+        },
+        {
+          "_type": "span",
+          "marks": [
+            "63d490b87045"
+          ],
+          "text": "upcoming courses and webinars "
+        },
+        {
+          "_type": "span",
+          "marks": [],
+          "text": " for presentations and live Q&As."
+        }
+      ],
+      "markDefs": [
+        {
+          "_type": "inlineLink",
+          "scrollLink": false,
+          "target": true,
+          "url": "/developments"
+        },
+        {
+          "_type": "inlineLink",
+          "scrollLink": false,
+          "target": true,
+          "url": "https://luma.com/huts"
+        }
+      ],
+      "style": "normal"
+    }
+  ],
+  "seo": {
+    "_type": "seo",
+    "noindex": false,
+    "title": "Pre-Solving the Problem With Rural Building"
+  }
+}

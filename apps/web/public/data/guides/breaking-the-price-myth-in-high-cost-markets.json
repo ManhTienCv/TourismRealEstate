@@ -1,0 +1,302 @@
+{
+  "id": "8wiG5O6ERK7AkJfCmCWj9t",
+  "title": "Breaking the Price Myth in High-Cost Markets",
+  "slug": "breaking-the-price-myth-in-high-cost-markets",
+  "date": "2025-04-21",
+  "author": "Wayne Congar",
+  "heroImage": "https://cdn.sanity.io/images/xi1ruvdt/production/541be368620dc0c31344ea48c32f2e2febddfb3d-1440x810.png",
+  "categories": [
+    {
+      "id": "3e75edd6-ed46-4a18-8d20-d8d0be683396",
+      "title": "Ideas",
+      "slug": "ideas"
+    }
+  ],
+  "content": [
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "“That’s just what it costs here.”"
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "We hear this all the time from realtors and contractors in luxury markets. But, that story props up an outdated system - one where inefficiency, limited labor, and logistical challenges give license to local builders to inflate costs without improving outcomes. We believe there’s a better way."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "At TIE, we’ve designed and developed properties in some of the most notoriously expensive markets in the country—"
+        },
+        {
+          "_type": "span",
+          "marks": [
+            "a7c5ff24-2b9f-4f0f-985f-18d83253fac6"
+          ],
+          "text": "Martha’s Vineyard"
+        },
+        {
+          "_type": "span",
+          "marks": [],
+          "text": ", "
+        },
+        {
+          "_type": "span",
+          "marks": [
+            "ed0d4a86-0c42-498e-8947-db0681d49121"
+          ],
+          "text": "Sun Valley"
+        },
+        {
+          "_type": "span",
+          "marks": [],
+          "text": ", the islands of the "
+        },
+        {
+          "_type": "span",
+          "marks": [
+            "99fe6792-76e6-424c-8313-4431d981611b"
+          ],
+          "text": "Penobscot Bay"
+        },
+        {
+          "_type": "span",
+          "marks": [],
+          "text": ", "
+        },
+        {
+          "_type": "span",
+          "marks": [
+            "2adaee01-3c72-4c35-8dea-e0ddf8fab497"
+          ],
+          "text": "The Sea Ranch"
+        },
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "."
+        }
+      ],
+      "markDefs": [
+        {
+          "_type": "inlineLink",
+          "scrollLink": false,
+          "target": true,
+          "url": "https://huts.com/company/stats?card=oak-bluffs-house"
+        },
+        {
+          "_type": "inlineLink",
+          "scrollLink": false,
+          "target": true,
+          "url": "https://huts.com/company/stats?card=ketchum-modern"
+        },
+        {
+          "_type": "inlineLink",
+          "scrollLink": false,
+          "target": true,
+          "url": "https://huts.com/company/stats?card=penobscot-perch"
+        },
+        {
+          "_type": "inlineLink",
+          "scrollLink": false,
+          "target": true,
+          "url": "https://huts.com/company/stats?card=sea-ranch"
+        }
+      ],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "And we’ve done it at build costs well below what many would consider possible. How?"
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "First off, we reject the assumption that high-end zip codes automatically demand sky-high construction budgets. Instead, we’ve developed a toolkit that lets us defy those expectations, using smart design, standardized systems, and a mix of local and non-local labor to create homes that are beautiful, well-built, and appropriately priced—even in places where the norm is anything but."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "In markets like The Sea Ranch, for example, typical construction pricing can range from $900–$1,200 per square foot. Sun Valley often exceeds $1200/SF. On Martha’s Vineyard, it’s not unusual for clients to get quotes above $1,000/SF. Compare that to national averages, which are still about 30% of that, depending on location and level of finish. The delta is staggering. But, instead of accepting that premium as inevitable, TIE takes a different path."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "How We Do It:"
+        }
+      ],
+      "markDefs": [],
+      "style": "h4"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Design to Construction Standards: Our TIE Standards are designed to align with American building conventions (16\" OC framing, standard material sizes), reducing complexity for any GC and expanding our labor pool."
+        }
+      ],
+      "level": 1,
+      "listItem": "bullet",
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Cost-Aware Design: We reverse-engineer from budget, policing scope, and finishes to align with the project’s financial goals—not just the dream wishlist."
+        }
+      ],
+      "level": 1,
+      "listItem": "bullet",
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Pre-fab & Panelization: We selectively integrate pre-fab techniques and panelized assemblies to speed up timelines and reduce waste—without sacrificing design integrity."
+        }
+      ],
+      "level": 1,
+      "listItem": "bullet",
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Hybrid Labor Model: In high-cost labor markets, we bring in select trades from more affordable regions for specific scopes, while still partnering with trusted local contractors."
+        }
+      ],
+      "level": 1,
+      "listItem": "bullet",
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Offsite Coordination: We handle large portions of project management and coordination remotely, saving time and reducing on-site delays."
+        }
+      ],
+      "level": 1,
+      "listItem": "bullet",
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "These aren’t hacks—they’re systems. And they allow us to deliver homes that feel every bit as refined and rooted in place as their $1,000/SF neighbors, at a fraction of the price."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "The Bigger Picture: Why This Matters Everywhere"
+        }
+      ],
+      "markDefs": [],
+      "style": "h4"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "What’s striking is that markets like these—once seen as luxury outliers—are becoming more and more common. Areas from the Hudson Valley to the Rockies are seeing price pressure that mimics long-established luxury enclaves. Construction costs are ballooning in towns that used to be affordable, driven by limited labor pools, material markups, and the rising expectations of buyers."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "In other words, the challenges of Martha’s Vineyard are starting to look like the challenges of Main Street. That means the TIE approach—tight cost control, systemized delivery, flexible trades, and intentional design—isn’t just a clever workaround anymore. It’s becoming a requirement. The era of assuming local crews and blank-check budgets will solve the problem is over. To build the next generation of homes—anywhere—we need new models. TIE was built for this."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    }
+  ],
+  "seo": {
+    "image": {
+      "_type": "image",
+      "asset": {
+        "url": "https://cdn.sanity.io/images/xi1ruvdt/production/541be368620dc0c31344ea48c32f2e2febddfb3d-1440x810.png",
+        "_ref": "image-541be368620dc0c31344ea48c32f2e2febddfb3d-1440x810-png"
+      }
+    },
+    "title": "Breaking the Price Myth in High-Cost Markets"
+  }
+}

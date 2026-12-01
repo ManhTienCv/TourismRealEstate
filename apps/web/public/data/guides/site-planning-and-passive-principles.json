@@ -1,0 +1,118 @@
+{
+  "id": "z6b4M1OHWciXWj4tOZr0aq",
+  "title": "Site Planning & Passive Principles",
+  "slug": "site-planning-and-passive-principles",
+  "date": "2024-02-19",
+  "author": "Wayne Congar, Founder & CEO",
+  "heroImage": "https://cdn.sanity.io/images/xi1ruvdt/production/6306549862c02f97e75eeb7a215a49994bf7e1e1-1536x864.jpg",
+  "categories": [
+    {
+      "id": "270194b2-1757-41bc-9440-dad33b53829e",
+      "title": "Construction",
+      "slug": "construction"
+    }
+  ],
+  "content": [
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Many of our clients ask how we incorporate passive principles into the design and specification of our homes. We discuss energy sources, like solar and geothermal. We discuss building science concepts and how to achieve airtight homes with precise and highly-insulated envelopes. We discuss low VOC material choices, high-efficiency equipment, the benefits of local suppliers, and choosing the right window package."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "One of the highest impact decisions, however, has nothing to do with what we choose for the home build, but everything to do with where we place it."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "The way a house is positioned plays a crucial role in its energy use. By smartly placing a house to take advantage of the sun's path, we can naturally heat the home in winter, using the sunlight to our advantage. This means less reliance on artificial heating, which saves energy. Additionally, careful orientation and use of landscaping can provide shade during the hotter months, reducing the need for air conditioning."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Materials also play a part in this energy-saving strategy. Using substances that absorb and store heat from the sun during the day and release it slowly at night can help maintain a comfortable temperature inside the house. This approach, known as thermal mass, is a key element of passive design that contributes to a home's energy efficiency."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Finally, positioning a home to catch natural breezes can significantly reduce the need for mechanical cooling systems like air conditioners and fans. Strategic placement of windows and doors can enhance cross-ventilation, leveraging the natural airflow to cool the home. Combining these elements—solar gain, thermal mass, and natural ventilation—not only reduces energy bills but also contributes to a more sustainable and environmentally friendly home."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Interested in learning more about our approach to site planning and how to take advantage of natural conditions? Watch "
+        },
+        {
+          "_type": "span",
+          "marks": [
+            "7582ec49-19fa-447d-9016-a43dd34bc166"
+          ],
+          "text": "How We Do It: Site Planning"
+        },
+        {
+          "_type": "span",
+          "marks": [],
+          "text": " on our YouTube channel."
+        }
+      ],
+      "markDefs": [
+        {
+          "_type": "inlineLink",
+          "scrollLink": false,
+          "target": true,
+          "url": "https://youtu.be/QYMHk8DxxDs?feature=shared"
+        }
+      ],
+      "style": "normal"
+    }
+  ],
+  "seo": {
+    "image": {
+      "_type": "image",
+      "asset": {
+        "url": "https://cdn.sanity.io/images/xi1ruvdt/production/6306549862c02f97e75eeb7a215a49994bf7e1e1-1536x864.jpg",
+        "_ref": "image-6306549862c02f97e75eeb7a215a49994bf7e1e1-1536x864-jpg"
+      }
+    },
+    "title": "Site Planning & Passive Principles"
+  }
+}

@@ -1,0 +1,126 @@
+{
+  "id": "f1133bbc-061c-41c0-9d96-94a3c26c5c7f",
+  "title": "The Long-Term Family Compound",
+  "slug": "the-long-term-family-compound",
+  "date": "2026-06-10",
+  "author": "Wayne Congar",
+  "heroImage": "https://cdn.sanity.io/images/xi1ruvdt/production/57f4e37b608ab8a7eab0ecabb6c4c1eb6b9f58ca-1920x1280.jpg",
+  "categories": [
+    {
+      "id": "a34cf5c5-7956-45dc-a9ac-8733d4864fc2",
+      "title": "Design",
+      "slug": "design"
+    }
+  ],
+  "content": [
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Family compounds seem like the perfect solution to a current problem: housing affordability. In reality, they can be a nightmare if you don’t also think about the future."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": ""
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "It’s easy to build in separate entryways, add acoustic separation, create accessible pathways, and consider aging in place and caretaker flexibility. Current problems solved."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": ""
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "What’s more challenging is thinking about what happens after the older generation passes. Who inherits what? Who pays for upkeep and repairs? What happens when one family member wants out? Fail to plan for every possibility, and the property can tear your family apart rather than bring it together."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": ""
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "At TIE, we plan for the current and future problems so that your compound is as much of an asset after three generations as it is the day you move in."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "image",
+      "asset": {
+        "url": "https://cdn.sanity.io/images/xi1ruvdt/production/cec5813e61743dc203c0b935552f401f45f29c7e-1920x1080.jpg",
+        "_ref": "image-cec5813e61743dc203c0b935552f401f45f29c7e-1920x1080-jpg",
+        "_type": "reference"
+      }
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "We create spaces that make people feel connected when they want to be but secluded when they need privacy. We plan for aging in place. We consider subdivisions for ease of splitting ownership, or we make each individual a shareholder in a holding company that owns the property. We think about how septic systems and wells and driveways and other systems can expand as the compound grows. Everything is done with the family’s future in mind."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    }
+  ],
+  "seo": {
+    "_type": "seo",
+    "noindex": false,
+    "title": "The Long-Term Family Compound"
+  }
+}

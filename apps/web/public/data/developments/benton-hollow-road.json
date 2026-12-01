@@ -1,0 +1,1099 @@
+{
+  "id": "6cd9abed-9096-49d6-b82c-aeaf7097cb58",
+  "title": "Benton Hollow Road",
+  "slug": "benton-hollow-road",
+  "readableLocation": "Livingston Manor, NY",
+  "image": "https://cdn.sanity.io/images/xi1ruvdt/production/04ab563b1dfe835fb05cc7ff78340793bd0f649c-1428x952.jpg",
+  "location": {
+    "_type": "geopoint",
+    "lat": 41.8144426,
+    "lng": -74.7799478
+  },
+  "categories": [
+    {
+      "id": "91e6a2be-56da-4d78-b1a3-8dfc42db4ec3",
+      "title": "Second Home",
+      "slug": ""
+    }
+  ],
+  "tabbedNav": {
+    "_type": "tabbedNav",
+    "active": true,
+    "tabs": [
+      {
+        "_type": "tab",
+        "scrollTarget": "{\"_key\":\"f7a4ef20c75b\",\"_type\":\"textBlock\"}",
+        "title": "Acquisition"
+      },
+      {
+        "_type": "tab",
+        "scrollTarget": "{\"_key\":\"88c169b30885\",\"_type\":\"textBlock\"}",
+        "title": "Site Planning & Land Improvement"
+      },
+      {
+        "_type": "tab",
+        "scrollTarget": "{\"_key\":\"4d5c78a3bc51\",\"_type\":\"textBlock\"}",
+        "title": "Your Home"
+      },
+      {
+        "_type": "tab",
+        "scrollTarget": "{\"_key\":\"4c65b99383358ef78cc71d0666e1d007\",\"_type\":\"textBlock\"}",
+        "title": "Summary"
+      }
+    ]
+  },
+  "pageModules": [
+    {
+      "_type": "textBlock",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Overview"
+            }
+          ],
+          "markDefs": [],
+          "style": "label"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Nestled on Benton Hollow Road, this forested lot is a short ten-minute drive from Livingston Manor, Parksville, Youngsville, and just outside Liberty. A mere 2-hour and change journey from New York, the lot features a diverse forest and a natural spring. Our plan is to erect a "
+            },
+            {
+              "_type": "span",
+              "marks": [
+                "cd33b3fbe014"
+              ],
+              "text": "Medium Bar"
+            },
+            {
+              "_type": "span",
+              "marks": [],
+              "text": " standard amidst the trees."
+            }
+          ],
+          "markDefs": [
+            {
+              "_type": "inlineLink",
+              "entry": {
+                "resolved": {
+                  "_type": "standard",
+                  "title": "Medium Bar",
+                  "slug": "/standards/medium-bar"
+                },
+                "_ref": "e2d21f95-52dc-494c-a3f7-fba824cec7bd",
+                "_type": "reference",
+                "_weak": true
+              },
+              "scrollLink": false,
+              "target": false
+            }
+          ],
+          "style": "h4"
+        },
+        {
+          "_type": "dataTable",
+          "rows": [
+            {
+              "_type": "row",
+              "label": "Difficulty",
+              "text": "Easy"
+            },
+            {
+              "_type": "row",
+              "label": "Process",
+              "text": "Entitle & Improve"
+            },
+            {
+              "_type": "row",
+              "label": "Total Cost",
+              "text": "$625,500"
+            },
+            {
+              "_type": "row",
+              "label": "Value Created",
+              "text": "$203,100"
+            },
+            {
+              "_type": "row",
+              "label": "Monthly Revenue",
+              "text": "$6,800"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "_type": "textBlock",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Timeline"
+            }
+          ],
+          "markDefs": [],
+          "style": "h3"
+        }
+      ]
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/83baa9ef98c672410d601eff9d0f649a61e67a39-1310x330.svg",
+            "_ref": "image-83baa9ef98c672410d601eff9d0f649a61e67a39-1310x330-svg",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "parallax": false
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/24e4745675b57e7cf7b6cb4c74437b93137900a1-2160x1215.jpg",
+            "_ref": "image-24e4745675b57e7cf7b6cb4c74437b93137900a1-2160x1215-jpg",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "parallax": true
+    },
+    {
+      "_type": "textBlock",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Who is this for?"
+            }
+          ],
+          "markDefs": [],
+          "style": "label"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "This is for a couple looking for a private wooded escape. Someone looking for enough space and screening to be well insulated from neighbors as well as potentially build more space in the future. This is a house that can be rented in the beginning in order to recoup some of the initial capital outlay of building this house but at the end of the day, you are building a house for yourself."
+            }
+          ],
+          "markDefs": [],
+          "style": "h5"
+        }
+      ]
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "The Location"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Just outside the bustling town of Livingston Manor, Benton Hollow Road sits here in the Western Catskills, a haven for outdoor lovers. Livingston Manor, the birthplace of fly fishing, boasts prime fishing and hiking spots, including Sonoma Falls and scenic covered bridges. The locale also thrives with a dynamic food and brewery culture, pioneered by Brooklyn transplants."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/9278254a76980f4552e657c4ff557f233b14a75f-704x705.svg",
+            "_ref": "image-9278254a76980f4552e657c4ff557f233b14a75f-704x705-svg",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "mediaSide": "left",
+      "multimedia": false
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "The Lot"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "This 5-acre lot is rectilinear and well-proportioned. It boasts 350 ft of road frontage on Benton Hollow Road and a 25 ft grade change from west to east. An electrical line divides the site, with denser evergreen forests in the northeast, where a natural spring fosters taller tree growth."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/922b38fb4d48fe79144ef1ec9027a3189ff5d725-1366x768.jpg",
+            "_ref": "image-922b38fb4d48fe79144ef1ec9027a3189ff5d725-1366x768-jpg",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "mediaSide": "right",
+      "multimedia": false
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "The Property"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "For this lot, we plan to place the structure beyond the electrical lines. The house will sit between the dense evergreens and the smaller deciduous trees. We imagine a medium bar standard, for cost and space optimization. Our aim is minimal clearing to accentuate the canopy overhead and the forest floor below and maintain the experience of being in a forest."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": ""
+            }
+          ],
+          "markDefs": [],
+          "style": "label"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/578f3b7c9b2d88b34d6775f1a9a46c02005fbfd7-1366x768.jpg",
+            "_ref": "image-578f3b7c9b2d88b34d6775f1a9a46c02005fbfd7-1366x768-jpg",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "mediaSide": "left",
+      "multimedia": false
+    },
+    {
+      "_type": "textBlock",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Acquisition "
+            }
+          ],
+          "markDefs": [],
+          "style": "h3"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "To start this project, you’ll need to purchase the lot for $49,900. You can purchase this lot directly from the realtor Joy Romano who can be reached at 845-701-9711, or let us know, and we will be happy to make the introduction."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        }
+      ],
+      "isHeadline": true
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/8b91bf9104b8dad3bfa4b82129637a06051c1c5d-1310x367.svg",
+            "_ref": "image-8b91bf9104b8dad3bfa4b82129637a06051c1c5d-1310x367-svg",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/1b15ff3be5f0c7b6e1fe80773c010f9008baa6ab-2400x1350.jpg",
+            "_ref": "image-1b15ff3be5f0c7b6e1fe80773c010f9008baa6ab-2400x1350-jpg",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "caption": "Eagle View",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/4d14080b5b1ee4db10243a25134e50e93c213e7a-1280x853.jpg",
+            "_ref": "image-4d14080b5b1ee4db10243a25134e50e93c213e7a-1280x853-jpg",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "caption": "Site Map - Raw Lot",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/0ec9cd4269dec3f9d6e99695d70261c326a77c64-4500x3000.jpg",
+            "_ref": "image-0ec9cd4269dec3f9d6e99695d70261c326a77c64-4500x3000-jpg",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "textBlock",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Phase 1"
+            }
+          ],
+          "markDefs": [],
+          "style": "label"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Site Planning & Land Improvement"
+            }
+          ],
+          "markDefs": [],
+          "style": "h3"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "In Phase 1, we lay the project's vision and begin essential groundwork. This crucial stage entails understanding the land and crafting a strategy balancing finances, time, and function. We value outdoor spaces as much as indoor ones, determining the house's optimal position with design and cost in mind."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        }
+      ],
+      "isHeadline": true
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/dbe755ed702fcba23b3fdc224448a005ddf7e8db-1310x337.svg",
+            "_ref": "image-dbe755ed702fcba23b3fdc224448a005ddf7e8db-1310x337-svg",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "parallax": true
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "caption": "Site Map - Phase 1",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/c7a0cbe7502d58479c21680dabf2c06cd71da09a-4500x3000.jpg",
+            "_ref": "image-c7a0cbe7502d58479c21680dabf2c06cd71da09a-4500x3000-jpg",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Site Planning"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "At TIE, our site planning begins by gathering information on a lot. We delve into factors such as natural light and sun path trajectories, tree canopy and type, topography, natural features, internal boundaries, external property lines and setbacks other zoning requirements. Armed with this knowledge, we craft a siting strategy focused on amplifying desired experiences. This is how each of our standards becomes unique, hitting the landscape and tuning themselves to the needs of the clients. While we initiate this process with our development opportunity, we refine our approach through site visits and clients' needs to come up with an ideal siting strategy."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/183409fde70dc942d90006819a1857e376768317-2400x1350.jpg",
+            "_ref": "image-183409fde70dc942d90006819a1857e376768317-2400x1350-jpg",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "mediaSide": "right",
+      "multimedia": false
+    },
+    {
+      "_type": "textBlock",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Phase 2"
+            }
+          ],
+          "markDefs": [],
+          "style": "label"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Your Home"
+            }
+          ],
+          "markDefs": [],
+          "style": "h3"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "In the second phase, we'll build your home, a "
+            },
+            {
+              "_type": "span",
+              "marks": [
+                "6d02302ac6fe"
+              ],
+              "text": "Medium Bar"
+            },
+            {
+              "_type": "span",
+              "marks": [],
+              "text": " Standard."
+            }
+          ],
+          "markDefs": [
+            {
+              "_type": "inlineLink",
+              "entry": {
+                "resolved": {
+                  "_type": "standard",
+                  "title": "Medium Bar",
+                  "slug": "/standards/medium-bar"
+                },
+                "_ref": "e2d21f95-52dc-494c-a3f7-fba824cec7bd",
+                "_type": "reference",
+                "_weak": true
+              },
+              "scrollLink": false,
+              "target": false
+            }
+          ],
+          "style": "normal"
+        }
+      ],
+      "isHeadline": true
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/6ae0a756576656eaa1291388e50c8b3e608b3a22-1310x275.svg",
+            "_ref": "image-6ae0a756576656eaa1291388e50c8b3e608b3a22-1310x275-svg",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "caption": "Site Map - Phase 2",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/3b655a4be08fd1d6dbdf8e1d368e6437d75b0930-4500x3000.jpg",
+            "_ref": "image-3b655a4be08fd1d6dbdf8e1d368e6437d75b0930-4500x3000-jpg",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Standard Type"
+            }
+          ],
+          "markDefs": [],
+          "style": "label"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Medium Bar"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "In this phase, we’ll build a "
+            },
+            {
+              "_type": "span",
+              "marks": [
+                "c92188cb3a09"
+              ],
+              "text": "Medium Bar"
+            },
+            {
+              "_type": "span",
+              "marks": [],
+              "text": " Standard. This is a compact 3-bedroom home designed for maximum functionality. An open living / kitchen / dining room is surrounded by glass. A loft above the guest rooms holds the principal bedroom and a dedicated lofted working space that overlooks the living room. This standard optimizes value for our clients. In the world of contractors, it's often said, \"Corners cost money.\" Our simple gabled design enhances efficiency in form: no corners."
+            }
+          ],
+          "markDefs": [
+            {
+              "_type": "inlineLink",
+              "entry": {
+                "resolved": {
+                  "_type": "standard",
+                  "title": "Medium Bar",
+                  "slug": "/standards/medium-bar"
+                },
+                "_ref": "e2d21f95-52dc-494c-a3f7-fba824cec7bd",
+                "_type": "reference",
+                "_weak": true
+              },
+              "scrollLink": false,
+              "target": false
+            }
+          ],
+          "style": "normal"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/040b6dd60fab9209d45b0abe5897d34c290c51a3-3401x1913.jpg",
+            "_ref": "image-040b6dd60fab9209d45b0abe5897d34c290c51a3-3401x1913-jpg",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "mediaSide": "right",
+      "multimedia": false
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Experience"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "This project captures the essence of the woods. Strategically positioned between deciduous and evergreen trees, the house offers separate forest views and experiences on each side. The denser backdrop contrasts with dappled sunlight from the southern canopy. We'll be strategic in clearing, only removing the necessary space for the cabin. While ensuring the interior pallet remains bright and airy to reflect the forest's natural light."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/5273c5ef182b470896834d7fade726113665906a-981x551.jpg",
+            "_ref": "image-5273c5ef182b470896834d7fade726113665906a-981x551-jpg",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "mediaSide": "left",
+      "multimedia": false
+    },
+    {
+      "_type": "textBlock",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Summary"
+            }
+          ],
+          "markDefs": [],
+          "style": "label"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Your Completed Property"
+            }
+          ],
+          "markDefs": [],
+          "style": "h3"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "This development offers a transformative escape from urban hustle to serene natural surroundings. The home is versatile, you to use it when you want, rent it when you want, and build more structures in the future."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        }
+      ],
+      "isHeadline": true
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/d065f82b32d2fdb4f026785d94b2e556047ab42b-4500x3000.jpg",
+            "_ref": "image-d065f82b32d2fdb4f026785d94b2e556047ab42b-4500x3000-jpg",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/9741361cee0215bbbeb680a626e9ea497c18997e-1428x803.jpg",
+            "_ref": "image-9741361cee0215bbbeb680a626e9ea497c18997e-1428x803-jpg",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "parallax": true
+    },
+    {
+      "_type": "accordion",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "text": "Development Opportunity FAQs"
+            }
+          ],
+          "style": "h3"
+        }
+      ],
+      "mainMedia": {
+        "_type": "media",
+        "mediaType": "image"
+      },
+      "multiMedia": false,
+      "rows": [
+        {
+          "_type": "row",
+          "blockText": [
+            {
+              "_type": "block",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Fill out the form at the bottom or email us a hello@tie.com. We will set you up with the TIE buyers agent who helps source and outline these development opportunities. You can schedule a time to walk the property for a comprehensive understanding of the land and the proposed development. Our team will support you from closing through the finished home and beyond."
+                }
+              ],
+              "style": "normal"
+            }
+          ],
+          "headline": "How do I start?",
+          "rowMedia": {
+            "_type": "media",
+            "mediaType": "image"
+          }
+        },
+        {
+          "_type": "row",
+          "blockText": [
+            {
+              "_type": "block",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "We’ve seen many different financing approaches depending on our clients financial situations. Typically though, we see a combination of cash upfront and a construction loan to permanent mortgage. TIE has preferred relationships with local banks in the areas we work since we find they have the best understanding of local development and can therefore offer preferable rates. The upfront cash is to purchase the property, for design and documentation and if possible for initial groundwork. Banks typically require 20-30% of the total cost to minimize their risk. This can be in cash or appraised land value. Ideally, the more you can invest in the land less you have to give the bank in as a downpayment in cash better. The remaining development expenses are covered by a construction loan. We suggest a construction-to-permanent mortgage, a 31-year loan that initially has an interest-only phase during construction. After construction completion and receipt of the occupancy certificate, it converts into a 30-year fixed mortgage. This loan option involves just one set of closing costs and reduces carrying costs during construction, which is vital for clients aiming to cover these costs with short-term rental income, thereby minimizing the duration of expenses without rental income."
+                }
+              ],
+              "style": "normal"
+            }
+          ],
+          "headline": "How will I finance this project?",
+          "rowMedia": {
+            "_type": "media",
+            "mediaType": "image"
+          }
+        },
+        {
+          "_type": "row",
+          "blockText": [
+            {
+              "_type": "block",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "TIE does not provide financing as we are not a financial institution. However, we have extensive experience in navigating various financing structures for developments and are eager to assist. Our close collaboration with financing partners, who are well-versed in our business model and have a successful history with our clients, ensures expert guidance in this area."
+                }
+              ],
+              "style": "normal"
+            }
+          ],
+          "headline": "Does TIE offer financing?",
+          "rowMedia": {
+            "_type": "media",
+            "mediaType": "image"
+          }
+        },
+        {
+          "_type": "row",
+          "blockText": [
+            {
+              "_type": "block",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "We will source a build partner from our contractor network. At TIE we spend an enormous amount of time building and vetting an extensive network of contractors. Our rolodex is particularly deep in the Catskills, Hudson Valley and Berkshires and we are continually adding new partners. We think a lot about contractor bandwidth in terms of houses per year and execution quality in terms of price per square foot. From the moment a client reaches out to us we are thinking about who will be a good fit to match them with based on who we know to be available with their timing, size and scope of the project and temperamental fit. Building is a team sport and the client contractor relationship is critical for the project's success."
+                }
+              ],
+              "style": "normal"
+            }
+          ],
+          "headline": "Who will build this development?",
+          "rowMedia": {
+            "_type": "media",
+            "mediaType": "image"
+          }
+        },
+        {
+          "_type": "row",
+          "blockText": [
+            {
+              "_type": "block",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "At TIE we take a hybrid approach that merges the best elements of both design-build and design-bid-build methods. By selecting a contractor early on and engaging in a preconstruction contract, we work collabrativly to arrive at a final construction cost together. In our experience this is by far the most cost effective way to build. Since our houses are repeated products, as opposed to one off prototype designs, we know where pricing should be coming in and the levers that can be pulled in value engineering. This gets us to a financiable, build ready project. This method combines the benefits of both approaches. By bringing a contractor on board early for design and pricing, we gain the efficiency of a design-build firm. Yet, we're not restricted to a specific contractor, which means the competitive pressure of the free market can help lower costs. Many contractors in our network often have experience with several TIE projects, making them intimately familiar with our detailing and construction techniques."
+                }
+              ],
+              "style": "normal"
+            }
+          ],
+          "headline": "Does TIE do Design-Build or does it take a Design-Bid-Build approach?",
+          "rowMedia": {
+            "_type": "media",
+            "mediaType": "image"
+          }
+        },
+        {
+          "_type": "row",
+          "blockText": [
+            {
+              "_type": "block",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Our rental estimates are informed by a blend of AirDNA data and local comparables. We set prices that are supported by the market yet avoid participating in a race to the bottom. In the regions we operate, the existing housing stock often falls short. Our distinct design and placemaking landscape strategy results in higher rental rates. Therefore, in our Pro Forma, we set rental rates slightly above the median prices from AirDNA, reflecting our design's value. We maintain a conservative stance on occupancy rates."
+                }
+              ],
+              "style": "normal"
+            }
+          ],
+          "headline": "Where do the rental figures come from?",
+          "rowMedia": {
+            "_type": "media",
+            "mediaType": "image"
+          }
+        },
+        {
+          "_type": "row",
+          "blockText": [
+            {
+              "_type": "block",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "We’re working toward better supporting our clients on the rental side. With over 20,000 inquiries for TIE services, we have tailored our standards and development opportunities to fit the needs of our clients and the market. Although most of our audience may not undertake a TIE project directly, they are enthusiastic supporters. We aim to offer them opportunities to experience staying in a TIE property. Efforts are underway to facilitate this more effectively."
+                }
+              ],
+              "style": "normal"
+            }
+          ],
+          "headline": "Will TIE be able to support me on the rental side?",
+          "rowMedia": {
+            "_type": "media",
+            "mediaType": "image"
+          }
+        },
+        {
+          "_type": "row",
+          "blockText": [
+            {
+              "_type": "block",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Our figures are estimates, but they are grounded in real numbers coming from current TIE projects. With over forty active projects in the Hudson Valley, we have a clear understanding of construction costs. Groundwork expenses do differ based on each lot, taking into account factors such as house location, land grade, forest clearing, and more. We assess each lot individually to estimate these costs."
+                }
+              ],
+              "style": "normal"
+            }
+          ],
+          "headline": "How accurate are our construction numbers?",
+          "rowMedia": {
+            "_type": "media",
+            "mediaType": "image"
+          }
+        },
+        {
+          "_type": "row",
+          "blockText": [
+            {
+              "_type": "block",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "We are happy to do as much or as little at once as our clients have an appetite for. People live with their properties over time and we like to break it up into chunks they can break up over time. Some of the main reasons we phase our projects are so that we can set a clear and feasible financial strategy to execute these projects. We like to think about the development in terms of what can be done upfront in cash you have on hand and what can happen behind a construction loan."
+                }
+              ],
+              "style": "normal"
+            }
+          ],
+          "headline": "Why do you take phased approach to development?",
+          "rowMedia": {
+            "_type": "media",
+            "mediaType": "image"
+          }
+        },
+        {
+          "_type": "row",
+          "blockText": [
+            {
+              "_type": "block",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "TIE projects are private property, but if you reach out to hello@tie.com we can set you up with a driving tour so that you can see built and in-construction TIE projects."
+                }
+              ],
+              "style": "normal"
+            }
+          ],
+          "headline": "Can I see other TIE houses?",
+          "rowMedia": {
+            "_type": "media",
+            "mediaType": "image"
+          }
+        }
+      ],
+      "wMedia": false
+    }
+  ],
+  "seo": {
+    "_type": "seo",
+    "description": "A mere 2-hour and change journey from New York City, this lot features a diverse forest and a natural spring.",
+    "image": {
+      "_type": "image",
+      "asset": {
+        "url": "https://cdn.sanity.io/images/xi1ruvdt/production/04ab563b1dfe835fb05cc7ff78340793bd0f649c-1428x952.jpg",
+        "_ref": "image-04ab563b1dfe835fb05cc7ff78340793bd0f649c-1428x952-jpg",
+        "_type": "reference"
+      }
+    },
+    "noindex": false,
+    "title": "Benton Hollow Road"
+  }
+}

@@ -1,0 +1,313 @@
+{
+  "id": "c7a191d1-03a9-477d-a39b-509c357952b9",
+  "title": "Stick Together: Designing in Clusters",
+  "slug": "stick-together-designing-in-clusters",
+  "date": "2025-07-15",
+  "author": "Wayne Congar",
+  "heroImage": "https://cdn.sanity.io/images/xi1ruvdt/production/10c8984793556afdedc4fbdf0677c149368862c1-4000x2250.jpg",
+  "categories": [
+    {
+      "id": "3e75edd6-ed46-4a18-8d20-d8d0be683396",
+      "title": "Ideas",
+      "slug": "ideas"
+    }
+  ],
+  "content": [
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "When people think about rural hospitality, they often think: space. Acres of it. Room to breathe, spread out, and build without boundaries. And while that’s a beautiful part of the draw, it’s often the developer’s urge to spread out across the whole site where most rural projects start to go off track."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Just because you have the land doesn’t mean you should scatter buildings across it. In fact, at TIE, we often "
+        },
+        {
+          "_type": "span",
+          "marks": [
+            "38104ca6df81"
+          ],
+          "text": "make the opposite case"
+        },
+        {
+          "_type": "span",
+          "marks": [],
+          "text": ": design your hospitality project in a cluster—even when you have plenty of land to play with."
+        }
+      ],
+      "markDefs": [
+        {
+          "_type": "inlineLink",
+          "scrollLink": false,
+          "target": false,
+          "url": "/guides/highest-and-best-use-6-strategies-for-responsible-land-use"
+        }
+      ],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Why would we do that?"
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "1. One System, Not Six"
+        }
+      ],
+      "markDefs": [],
+      "style": "h4"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "The fastest way to blow your budget in a rural build is to treat every unit like its own standalone house. Multiple wells. Multiple septic fields. Multiple power drops. Not only does that create financial and logistical headaches, it leaves you with a permanently inefficient operation."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Clustering units—especially when you think of them as a single system—lets you centralize infrastructure:"
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "One well"
+        }
+      ],
+      "level": 1,
+      "listItem": "bullet",
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "One septic"
+        }
+      ],
+      "level": 1,
+      "listItem": "bullet",
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "One transformer"
+        }
+      ],
+      "level": 1,
+      "listItem": "bullet",
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "One driveway, one fire turnaround, one snow plow contract"
+        }
+      ],
+      "level": 1,
+      "listItem": "bullet",
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "That’s not just cheaper up front—it’s more resilient and easier to maintain long-term. It also makes permitting faster and more predictable in many jurisdictions, especially if the cluster is permitted as a single-family use or primary dwelling + accessory buildings."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "2. The Intimacy of Experience"
+        }
+      ],
+      "markDefs": [],
+      "style": "h4"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Good hospitality is never just about square footage. It’s about how it feels to be there. A well-designed cluster invites connection without forcing it. Guests can stumble on each other at the sauna, or walk quietly back to their cabin after dinner. You can design shared moments—coffee nooks, trailheads, fire circles—without losing the solitude people crave."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Think of it this way: clustering doesn’t remove privacy; it creates intentional privacy. And it supports the range of experiences that modern travelers want: alone time and proximity, calm and community."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "3. Preservation Through Precision"
+        }
+      ],
+      "markDefs": [],
+      "style": "h4"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Spreading buildings across a site chews up more land than most people realize: driveways, utility runs, tree clearing, erosion control. That natural landscape your guests came to enjoy? It’s paved over before you know it."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "But when you cluster, you leave the rest of the land alone. Intact. Walkable. Beautiful. You preserve the forest, the meadow, the view. And that land, left wild, becomes part of the amenity stack—just without the cost to build it."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "The best rural sites feel immersive and untouched. Clustered design lets you deliver that without faking it."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "4. Easier to Phase. Easier to Grow."
+        }
+      ],
+      "markDefs": [],
+      "style": "h4"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Many of our clients don’t build everything at once. They start with a few units, get them booked, prove the model, and scale from there. A well-planned cluster makes that process clean and easy."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "The shared systems are already there. You’re not extending power across a field or digging a new leach field for every phase. You just plug into the plan that was already built with growth in mind."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "This approach reduces risk and opens the door to financing partners, since you can show a realistic path from MVP to Phase II without compounding the complexity."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    }
+  ],
+  "seo": {
+    "_type": "seo",
+    "noindex": false,
+    "title": "Stick Together: Designing in Clusters"
+  }
+}

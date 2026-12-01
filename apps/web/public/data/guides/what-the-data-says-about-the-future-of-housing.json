@@ -1,0 +1,163 @@
+{
+  "id": "a8782f12-e432-4d1b-aadc-f2ed649cb8d1",
+  "title": "What the Data Says About the Future of Housing",
+  "slug": "what-the-data-says-about-the-future-of-housing",
+  "date": "2026-08-12",
+  "author": "Wayne Congar",
+  "heroImage": "https://cdn.sanity.io/images/xi1ruvdt/production/98e4866881c92cd9ab321f66d09e6aa4a0a7673e-1440x850.png",
+  "categories": [
+    {
+      "id": "3e75edd6-ed46-4a18-8d20-d8d0be683396",
+      "title": "Ideas",
+      "slug": "ideas"
+    }
+  ],
+  "content": [
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "One of the coolest things about our inbound leads is that they tell us where housing and property development are headed across the country."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": ""
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Or where they SHOULD be headed. People frustrated by the buying market have realized that development is the way to go because what they want often just isn’t out there. And we see what they want play out in real time."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": ""
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "We see exactly what first-time homebuyers are looking for in real time. We see the minute an area becomes a potential hotspot for micro-hospitality resorts. We see which communities across the country are most in need of multi-generational compounds. We see what people actually want, when they want it, and where they need it."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": ""
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "More importantly, we look beyond the sales opportunities and adjust to those trends. We let the inquiry patterns we see shape our products and services, and we design our entire business strategy and marketing efforts around them. It serves us better, and it serves our clients better."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": ""
+        }
+      ],
+      "markDefs": [],
+      "style": "label"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Good marketing captures leads. Great marketing captures leads and helps the company understand what the market wants in the first place."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": ""
+        }
+      ],
+      "markDefs": [],
+      "style": "label"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [
+            "791da07102d6"
+          ],
+          "text": "Sign up for our newsletter to get real-time insights delivered to your inbox"
+        }
+      ],
+      "markDefs": [
+        {
+          "_type": "inlineLink",
+          "scrollLink": false,
+          "target": false,
+          "url": "https://huts.com/newsletter-sign-up/"
+        }
+      ],
+      "style": "normal"
+    }
+  ],
+  "seo": {
+    "_type": "seo",
+    "noindex": false,
+    "title": "What the Data Says About the Future of Housing"
+  }
+}

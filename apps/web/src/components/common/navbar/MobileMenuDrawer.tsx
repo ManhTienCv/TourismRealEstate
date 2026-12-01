@@ -56,10 +56,17 @@ export const MobileMenuDrawer: React.FC<MobileMenuDrawerProps> = ({
               Portfolio
             </button>
             <button
-              onClick={() => onScrollToSection('field-report-section', 'field-report')}
+              onClick={() => {
+                onClose();
+                if (typeof window !== 'undefined') {
+                  window.history.pushState({}, '', '/the-field-report');
+                  window.dispatchEvent(new PopStateEvent('popstate'));
+                  window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+                }
+              }}
               className="w-full text-left py-2 text-tie-ink font-serif font-bold text-lg"
             >
-              Field Report Portal
+              The Field Report
             </button>
           </div>
 

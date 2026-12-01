@@ -1,0 +1,173 @@
+{
+  "id": "8wiG5O6ERK7AkJfCmCWip0",
+  "title": "Adherence to the System…The Most Radical Move of All?",
+  "slug": "adherence-to-the-systemthe-most-radical-move-of-all",
+  "date": "2025-04-28",
+  "author": "Wayne Congar",
+  "heroImage": "https://cdn.sanity.io/images/xi1ruvdt/production/0ef515fa6723a0ea9925427964cbe07fe1f949f9-3000x1688.jpg",
+  "categories": [
+    {
+      "id": "3e75edd6-ed46-4a18-8d20-d8d0be683396",
+      "title": "Ideas",
+      "slug": "ideas"
+    }
+  ],
+  "content": [
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Our approach to building a better housing future isn’t to fight the system—it’s to work within it."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Instead of resisting the existing framework of American construction—like 16\" on-center framing, 4' material increments, and readily-available building materials—we embrace these standards as a creative framework. Rather than viewing these constraints as obstacles, we see them as opportunities to design homes that are faster to build, easier to price earlier in the design process, more cost-effective, and more scalable across a wide range of communities."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "One of the biggest decisions we made early on was to not vertically integrate."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "We didn’t raise a huge round of financing to build a gigafactory for houses and try to control every step of production. Instead, we looked around the country and saw an enormous, underutilized workforce already in place: skilled local builders, especially in rural areas, who have more ability than tract homes require but aren’t a great fit for blank-check custom work with long timelines. By designing our "
+        },
+        {
+          "_type": "span",
+          "marks": [
+            "28596c96-48ee-4fd5-8bc9-6ff39c2c7f66"
+          ],
+          "text": "Standards"
+        },
+        {
+          "_type": "span",
+          "marks": [],
+          "text": " that align with existing trades and construction methods, TIE turns these builders into partners, instead of competitors."
+        }
+      ],
+      "markDefs": [
+        {
+          "_type": "inlineLink",
+          "scrollLink": false,
+          "target": true,
+          "url": "/standards/huts-standards"
+        }
+      ],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "In many ways, our approach is a modern evolution of the "
+        },
+        {
+          "_type": "span",
+          "marks": [
+            "2ae0f7b7-be51-4eb9-baf6-eb4e8baa0e80"
+          ],
+          "text": "Sears Modern Homes"
+        },
+        {
+          "_type": "span",
+          "marks": [],
+          "text": " era. Sears assumed early 20th-century Americans had enough carpentry, electrical, and plumbing know-how to assemble a home themselves. Today, that assumption doesn’t hold true for most end users—but there’s still a massive, capable labor force of professional builders and trades across rural America. By working with them instead of around them, TIE helps bring high-quality, design-driven homes to markets that have traditionally been overlooked or overpriced."
+        }
+      ],
+      "markDefs": [
+        {
+          "_type": "inlineLink",
+          "scrollLink": false,
+          "target": true,
+          "url": "https://en.wikipedia.org/wiki/Sears_Modern_Homes?mc_cid=6c75deebb0&mc_eid=4c932fe2a4"
+        }
+      ],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Our Standards are the key to making this work at a national scale."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Because our homes are designed within the modularity and language of American construction, they can be built by local contractors almost anywhere—without the need for specialized equipment, complex systems, or retraining. This allows TIE to operate in a wide range of geographies, climates, and real estate markets, from coastal Maine to Northern California, the Hudson Valley to the Rockies. Wherever there's capable labor and a need for housing, TIE can plug in and deliver."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "In an era when all flavors of housing are needed—and more challenging to get done—than ever, we believe that leveraging what already works isn’t just pragmatic. It’s essential."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "By meeting the American building industry where it is—and raising the bar from within—we’re not only making good homes easier to build. We’re expanding access to thoughtful, resilient housing across the country."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    }
+  ],
+  "seo": {
+    "image": {
+      "_type": "image",
+      "asset": {
+        "url": "https://cdn.sanity.io/images/xi1ruvdt/production/0ef515fa6723a0ea9925427964cbe07fe1f949f9-3000x1688.jpg",
+        "_ref": "image-0ef515fa6723a0ea9925427964cbe07fe1f949f9-3000x1688-jpg"
+      }
+    },
+    "title": "Adherence to the System…The Most Radical Move of All?"
+  }
+}

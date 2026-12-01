@@ -1,0 +1,253 @@
+{
+  "id": "30d5b3cd-0ba4-48e2-83ea-ba0579b55224",
+  "title": "How Will You Use Your ADU?",
+  "slug": "how-will-you-use-your-adu",
+  "date": "2025-11-12",
+  "author": "Wayne Congar",
+  "heroImage": "https://cdn.sanity.io/images/xi1ruvdt/production/6291807c0e984876fd3354a0b0d0766dad65e3a4-3000x1688.jpg",
+  "categories": [
+    {
+      "id": "3e75edd6-ed46-4a18-8d20-d8d0be683396",
+      "title": "Ideas",
+      "slug": "ideas"
+    }
+  ],
+  "content": [
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "ADUs are no longer niche."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": ""
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "We get about fifty ADU-specific "
+        },
+        {
+          "_type": "span",
+          "marks": [
+            "d7ede0a79db5"
+          ],
+          "text": "inquiries"
+        },
+        {
+          "_type": "span",
+          "marks": [],
+          "text": " a week at TIE, which shows how this small but flexible building type has become both a housing solution and a lifestyle tool.\n"
+        }
+      ],
+      "markDefs": [
+        {
+          "_type": "inlineLink",
+          "scrollLink": false,
+          "target": false,
+          "url": "/get-started"
+        }
+      ],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Accessory Dwelling Units expand how people live on the land they already own. Most of our inquiries fall into a few clear categories. Here are the top four scenarios we hear for ADUs, and how we think about each.\n"
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "\n1. In-Law Suite"
+        }
+      ],
+      "markDefs": [],
+      "style": "h5"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Multi-generational living is natural and increasingly common. When we design ADUs as in-law suites, we focus on accessibility, proximity, and dignity. That means no stairs, simple entries, privacy, and layouts that can adapt over time. A space that works for aging parents today can easily become a rental or caregiver unit in the future."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "2. Guest House, Rental, or Revenue Unit"
+        }
+      ],
+      "markDefs": [],
+      "style": "h5"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "This is the most frequent use case. A well-designed ADU can offset a mortgage, generate income, or host visiting friends. We approach these through both design and financial lenses, balancing orientation, privacy, and amenities with nightly rates and operating costs. The best rental ADUs feel independent while still connected to the property’s life."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "3. Adult Kids Visiting"
+        }
+      ],
+      "markDefs": [],
+      "style": "h5"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Many families now use ADUs as transitional housing for grown children, offering a place to live after college or before buying a home. We design these for flexibility, using simple and durable layouts that support autonomy. When the kids move out, the space can easily shift into a guest suite, studio, or rental."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "4. Bonus Spaces"
+        }
+      ],
+      "markDefs": [],
+      "style": "h5"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Some ADUs are meant for everything that does not fit in the main house, such as a gym, office, or creative studio. These are often simpler structures, sometimes without plumbing, designed with attention to light, acoustics, and focus. They are affordable, quick to build, and deeply personal."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": ""
+        }
+      ],
+      "markDefs": [],
+      "style": "label"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": ""
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "image",
+      "asset": {
+        "url": "https://cdn.sanity.io/images/xi1ruvdt/production/2b0d0296e8a8f9109f911c7b57510f0f826e84d0-3200x2133.jpg",
+        "_ref": "image-2b0d0296e8a8f9109f911c7b57510f0f826e84d0-3200x2133-jpg",
+        "_type": "reference"
+      }
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": ""
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "How We Think About It"
+        }
+      ],
+      "markDefs": [],
+      "style": "h5"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Every ADU begins with a clear use but succeeds through flexibility. At TIE, we design them as small, long-term assets that can evolve over time. Whether it is for family, guests, or creative work, the right ADU can expand how you live and what is possible on your property."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    }
+  ],
+  "seo": {
+    "_type": "seo",
+    "noindex": false,
+    "title": "How Will You Use Your ADU?"
+  }
+}

@@ -1,0 +1,182 @@
+{
+  "id": "11b3ee04-e699-47f8-bc4c-181f58403b8e",
+  "title": "From Rental to Experience",
+  "slug": "from-rental-to-experience",
+  "date": "2026-04-24",
+  "author": "Wayne Congar",
+  "heroImage": "https://cdn.sanity.io/images/xi1ruvdt/production/ec1ae01f553c5f3578e021e77502f758108c1d79-1920x1080.jpg",
+  "categories": [
+    {
+      "id": "a34cf5c5-7956-45dc-a9ac-8733d4864fc2",
+      "title": "Design",
+      "slug": "design"
+    }
+  ],
+  "content": [
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "A decade ago, the STR rental game was as simple as buying a standalone unit, renting it, and collecting the checks. It’s harder now, but it can be just as lucrative when you focus on placemaking and creative land use."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": ""
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Guests want stunning views, private spaces, and an experience worth leaving home for. Hosts want heads in beds, consistent bookings, and a portfolio that doesn’t require them to be in three places at once."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": ""
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "The sweet spot in the middle is exactly what this micro-hospitality project in Berkeley Springs, West Virginia, was built around. And it didn’t take special zoning or a commercial property to create."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "image",
+      "asset": {
+        "url": "https://cdn.sanity.io/images/xi1ruvdt/production/b8b95fd5e995aa1bfd0446e94207d7706e9444d9-1920x1781.jpg",
+        "_ref": "image-b8b95fd5e995aa1bfd0446e94207d7706e9444d9-1920x1781-jpg",
+        "_type": "reference"
+      }
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "It’s made up of four contiguous plots of land, and we developed each with three individual units the owner can live in or rent. They’re built around the land to highlight the views and maximize the use of natural light inside, but they also provide the sense of privacy guests want, despite being connected by outdoor areas that allow for some social interaction."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": ""
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "But the interesting thing is…these are residential properties, and each set of three units is permitted as a single home. That’s because we read between the lines when it came to permitting. A “house” in this area just has to be connected by something: a breezeway, some outdoor framed space, or…a boardwalk."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "image",
+      "asset": {
+        "url": "https://cdn.sanity.io/images/xi1ruvdt/production/1311f18cafbe0d5084442701b62f938511b1c901-1920x1627.jpg",
+        "_ref": "image-1311f18cafbe0d5084442701b62f938511b1c901-1920x1627-jpg",
+        "_type": "reference"
+      }
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "The local permitting office sees these as single-family residences. Guests see them as a cohesive micro-hospitality destination they can book with friends or family members, or book solo and enjoy the privacy built into the design. The owner sees them as creative solutions that set them apart from other STR operators and set them up for a big win."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": ""
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Each microhospitality project we work on is unique, and the placemaking opportunities are dictated by how we can interpret local land use conditions and work with them rather than against them. This particular setup is unique to Berkeley Springs, but the core idea works across the country."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "\n"
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    }
+  ],
+  "seo": {
+    "_type": "seo",
+    "noindex": false,
+    "title": "From Rental to Experience"
+  }
+}

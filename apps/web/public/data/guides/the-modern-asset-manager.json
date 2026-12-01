@@ -1,0 +1,122 @@
+{
+  "id": "SvFU5e07I8YBFdrQfeeec3",
+  "title": "The Modern Asset Manager",
+  "slug": "the-modern-asset-manager",
+  "date": "2024-02-05",
+  "author": "Wayne Congar, Founder & CEO",
+  "heroImage": "https://cdn.sanity.io/images/xi1ruvdt/production/5cc394a299c73c09e470ddac1f7e56039bb95cc0-1152x768.png",
+  "categories": [
+    {
+      "id": "3e75edd6-ed46-4a18-8d20-d8d0be683396",
+      "title": "Ideas",
+      "slug": "ideas"
+    }
+  ],
+  "content": [
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "The role of the house in people’s lives is evolving and, as such, the role of home design and delivery companies must evolve with it."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "A house is no longer just a place to make roots, make payments, and hopefully pay off a few decades after purchase. For many TIE clients, the home is less of a static commitment and is conceptualized as something much more flexible. A dynamic asset that facilitates a liberated lifestyle."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "With the rise of work-from-home and work-from-anywhere, the house can be an occasional home office or studio."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "With the ubiquity of the sharing economy, the house can be a revenue-generating rental property, for short-term rental, traditional leases or high-margin events."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "With the decentralization of services traditionally offered by cities, the rural house can be a forever home, a memory-palace to pursue one’s passions with less economic pressure."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Sure, the form factor is a “house,” but it’s also an office, a maker’s space, a small business, a homestead, and a hospitality operation."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "The creation of a modern, dynamic asset requires the need for a modern, dynamic asset manager. We describe TIE as a home design and development company, but in many ways we provide advisory services to our clients on the process of generating a net-new asset for our clients that will be equity-positive, cash-flow positive, operationally-efficient, and will drive demand (aka, be beautiful and desirable). Asset management for what is, for many, the most valuable (and loved) asset in our client’s lives."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "TIE’ asset approach focuses on personalization, ensuring that each home aligns with the client's lifestyle and investment goals. By focusing on both the aesthetic and the economic value of properties, we take seemingly at-odds objectives, and make them play well together. Art and commerce. Accessibility and aspiration. Craft and commoditization. Design and development."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    }
+  ],
+  "seo": {
+    "image": {
+      "_type": "image",
+      "asset": {
+        "url": "https://cdn.sanity.io/images/xi1ruvdt/production/5cc394a299c73c09e470ddac1f7e56039bb95cc0-1152x768.png",
+        "_ref": "image-5cc394a299c73c09e470ddac1f7e56039bb95cc0-1152x768-png"
+      }
+    }
+  }
+}

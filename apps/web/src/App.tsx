@@ -21,8 +21,8 @@ const PlanDetailModal = lazy(() =>
 const GetStartedWizard = lazy(() =>
   import('./components/configurator/GetStartedWizard').then((m) => ({ default: m.GetStartedWizard }))
 );
-const FieldReportPortal = lazy(() =>
-  import('./components/field-report/FieldReportPortal').then((m) => ({ default: m.FieldReportPortal }))
+const FieldReportPage = lazy(() =>
+  import('./pages/FieldReportPage').then((m) => ({ default: m.FieldReportPage }))
 );
 const PortfolioGalleryModal = lazy(() =>
   import('./components/portfolio/PortfolioGalleryModal').then((m) => ({ default: m.PortfolioGalleryModal }))
@@ -94,6 +94,8 @@ export const App: React.FC = () => {
   );
   const normalizedPath = pathname.replace(/\/+$/, '') || '/';
   const isGetStarted = normalizedPath.startsWith('/get-started');
+  const isFieldReportPage =
+    normalizedPath === '/the-field-report' || normalizedPath === '/field-report';
   const isApproachPage = APPROACH_ROUTES.includes(normalizedPath);
   const isServicesPage = SERVICES_ROUTES.includes(normalizedPath);
   const isPortfolioIndexPage = normalizedPath === '/portfolio' && !portfolioDetailSlug;
@@ -141,8 +143,10 @@ export const App: React.FC = () => {
         closeSolutionDetail();
         closeStandardDetail();
         closeWhatIsAStandard();
-      } else if (cleanPath === '/field-report') {
-        setActiveTab('field-report');
+      } else if (cleanPath === '/the-field-report' || cleanPath === '/field-report') {
+        closeSolutionDetail();
+        closeStandardDetail();
+        closeWhatIsAStandard();
       } else if (path.startsWith('/get-started')) {
         openConfigurator();
       } else if (path === '/' || path === '') {
@@ -292,9 +296,9 @@ export const App: React.FC = () => {
               <Suspense fallback={<div className="min-h-screen bg-[#FAF7ED]" />}>
                 <OurServicesPage />
               </Suspense>
-            ) : activeTab === 'field-report' ? (
+            ) : isFieldReportPage || activeTab === 'field-report' ? (
               <Suspense fallback={<div className="min-h-screen bg-[#FAF7ED]" />}>
-                <FieldReportPortal />
+                <FieldReportPage />
               </Suspense>
             ) : isWhatIsAStandard || activeTab === 'standards' ? (
               <Suspense fallback={<div className="min-h-screen bg-[#FAF7ED]" />}>
@@ -340,8 +344,11 @@ export const App: React.FC = () => {
         {selectedProjectSlug && <PortfolioGalleryModal />}
       </Suspense>
 
-      {/* PreFooterBanner & Footer Group (Always stacked above sticky sections with z-20; hidden in full-viewport Map View and PortfolioDetailPage) */}
-      {!isPortfolioMapView && !portfolioDetailSlug && (
+      {/* PreFooterBanner & Footer Group (Always stacked above sticky sections with z-20; hidden in full-viewport Map View, PortfolioDetailPage, and FieldReportPage) */}
+      {!isPortfolioMapView &&
+        !portfolioDetailSlug &&
+        !isFieldReportPage &&
+        activeTab !== 'field-report' && (
         <div className="relative z-20">
           {!isGetStarted && <PreFooterBanner />}
           <Footer hasPreFooter={!isGetStarted} />

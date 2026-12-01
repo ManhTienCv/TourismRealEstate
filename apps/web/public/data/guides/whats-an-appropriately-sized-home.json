@@ -1,0 +1,98 @@
+{
+  "id": "SvFU5e07I8YBFdrQfeeeqV",
+  "title": "What’s an appropriately-sized home?",
+  "slug": "whats-an-appropriately-sized-home",
+  "date": "2023-06-26",
+  "author": "",
+  "heroImage": "https://cdn.sanity.io/images/xi1ruvdt/production/fbe9b86a1ffa35502a998bd57450f66e0e0adb44-1128x1151.jpg",
+  "categories": [
+    {
+      "id": "3e75edd6-ed46-4a18-8d20-d8d0be683396",
+      "title": "Ideas",
+      "slug": "ideas"
+    }
+  ],
+  "content": [
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "How much space do you need to be comfortable? That’s a hot topic among our TIE clients and in our design studio."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Over the last 100 years, the American Home Size Index has tracked the average size of newly-construction houses, both by gross floor area and square footage per person. The trend is clear, and accelerating. Homes are getting larger and less people are inhabiting them. Today, the average individual has more space to themselves than the average family in 1950."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Why does that matter?"
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Lots of reasons."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Larger homes have much higher average price tags. They tend to be built more cheaply by developers aiming to maximize margin, replacing size with quality. They are more expensive to heat and cool. They require more maintenance. And, all that extra construction material and dead-air space comes at a major environmental cost."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "At TIE, we develop home designs that are more in line with mid-20th century space usage techniques. We focus more on smart planning and flexibile spaces, instead of raw square footage."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    }
+  ],
+  "seo": {
+    "image": {
+      "_type": "image",
+      "asset": {
+        "url": "https://cdn.sanity.io/images/xi1ruvdt/production/fbe9b86a1ffa35502a998bd57450f66e0e0adb44-1128x1151.jpg",
+        "_ref": "image-fbe9b86a1ffa35502a998bd57450f66e0e0adb44-1128x1151-jpg"
+      }
+    }
+  }
+}

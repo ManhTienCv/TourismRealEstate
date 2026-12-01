@@ -1,0 +1,182 @@
+{
+  "id": "80b4c4cd-c9f5-4008-80fd-3ac8c3be72b0",
+  "title": "Niche Audiences Are a Winning Strategy for STRs",
+  "slug": "niche-audiences-are-a-winning-strategy-for-strs",
+  "date": "2026-06-25",
+  "author": "Wayne Congar",
+  "heroImage": "https://cdn.sanity.io/images/xi1ruvdt/production/bf1e36594d1b3d58f51f9f2ca689bf276ce99def-1920x1280.jpg",
+  "categories": [
+    {
+      "id": "3e75edd6-ed46-4a18-8d20-d8d0be683396",
+      "title": "Ideas",
+      "slug": "ideas"
+    }
+  ],
+  "content": [
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "You don’t need to be Marriott to succeed in microhospitality. In fact, that might hurt. Your space just needs to appeal to the right 500 people."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": ""
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "We built this home in upstate New York for a couple that lived full-time in a rental in Brooklyn. They were part of a tight-knit sauna and Nordic Cycle community in Williamsburg, and while this property appeals so specifically to them, it’s also THE place to stay for everyone in their circle."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "image",
+      "asset": {
+        "url": "https://cdn.sanity.io/images/xi1ruvdt/production/e7b1313697bffa0f1a5475eeec9584e26366ffd0-1920x1280.jpg",
+        "_ref": "image-e7b1313697bffa0f1a5475eeec9584e26366ffd0-1920x1280-jpg",
+        "_type": "reference"
+      }
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": ""
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "It’s the perfect distance from Manhattan to feel like a getaway within reach. It features a minimalist and clean interior design to create a relaxing but up-scale feel, and the wood-fired sauna, the outdoor hot tub, and the massive windows taking in the Shawangunks make it a distinct place for disconnecting and creating the perfect spa-like retreat."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": ""
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "A rustic cabin in the woods would probably appeal to more people. But that’s not the point. Every circle our client is in now knows about this hybrid home that’s available to rent just two hours from their front door. It’s a unique property that appeals very heavily to few people. But for that audience, it’s irresistible. Guess who books this property most."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": ""
+        }
+      ],
+      "markDefs": [],
+      "style": "label"
+    },
+    {
+      "_type": "image",
+      "asset": {
+        "url": "https://cdn.sanity.io/images/xi1ruvdt/production/d27160a32273cb7c8fd51b09106ed218ab1f0950-1920x1279.jpg",
+        "_ref": "image-d27160a32273cb7c8fd51b09106ed218ab1f0950-1920x1279-jpg",
+        "_type": "reference"
+      }
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": ""
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "When the guest profile of a rental property is clear, every decision of ours gets sharper, from location and amenities to interior design, pricing, and marketing."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": ""
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Broad appeal is a trap in microhospitality, which is why Marriott is struggling to break in. Make something just a few people can’t live without, and you’ve got a winner."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    }
+  ],
+  "seo": {
+    "_type": "seo",
+    "noindex": false,
+    "title": "Niche Audiences Are a Winning Strategy for STRs"
+  }
+}

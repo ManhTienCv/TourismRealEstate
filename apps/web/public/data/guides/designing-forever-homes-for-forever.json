@@ -1,0 +1,177 @@
+{
+  "id": "2d0e2c62-a979-4638-b913-5ca55fa19aba",
+  "title": "Designing Forever Homes for Forever",
+  "slug": "designing-forever-homes-for-forever",
+  "date": "2026-09-04",
+  "author": "Wayne Congar",
+  "heroImage": "https://cdn.sanity.io/images/xi1ruvdt/production/18827c3064d61f09636fd3357f09b11cdebf3704-1920x1080.jpg",
+  "categories": [
+    {
+      "id": "a34cf5c5-7956-45dc-a9ac-8733d4864fc2",
+      "title": "Design",
+      "slug": "design"
+    }
+  ],
+  "content": [
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "We build our fair share of forever homes, which means we’re constantly thinking about aging in place. And that involves more than installing grab bars."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": ""
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Take a look at this home we built in Asheville, North Carolina, where we framed aging-in-place as a whole-property planning issue rather than an afterthought."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "image",
+      "asset": {
+        "url": "https://cdn.sanity.io/images/xi1ruvdt/production/3557d8379b55b041b166074291cda1cdeaaab28e-1920x1440.jpg",
+        "_ref": "image-3557d8379b55b041b166074291cda1cdeaaab28e-1920x1440-jpg",
+        "_type": "reference"
+      }
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "The home takes place on a single floor with a basement for storage and flexibility. That means all main areas are accessible without stairs. Convenient now, necessary later. We built easy-to-navigate paths, outdoor amenities, and parking with adequate outdoor lighting. And we added an ADU that the owners can use now to give guests privacy and then use later for caregiver living space."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "image",
+      "asset": {
+        "url": "https://cdn.sanity.io/images/xi1ruvdt/production/de3a7ff3a72fabfa15fcff51142705ce2d99f3f9-1920x1280.jpg",
+        "_ref": "image-de3a7ff3a72fabfa15fcff51142705ce2d99f3f9-1920x1280-jpg",
+        "_type": "reference"
+      }
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "The whole goal with designing a forever home is to make independence last longer without making the space feel clinical. Building in flexibility and planning for the future are the key ways we do that."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": ""
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "And really, that’s just one way we plan for the long-term. We consider how the home will look and feel throughout the seasons, how the path of the sun in the sky will change natural light in the interior throughout the day, how materials will wear and age, and more."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": ""
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Check out our full "
+        },
+        {
+          "_type": "span",
+          "marks": [
+            "1a3593bf8824"
+          ],
+          "text": "process on building forever homes"
+        },
+        {
+          "_type": "span",
+          "marks": [],
+          "text": " that will actually serve you forever."
+        }
+      ],
+      "markDefs": [
+        {
+          "_type": "inlineLink",
+          "scrollLink": false,
+          "target": true,
+          "url": "/housing-solutions/forever-home"
+        }
+      ],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "\n"
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    }
+  ],
+  "seo": {
+    "_type": "seo",
+    "noindex": false,
+    "title": "Designing Forever Homes for Forever"
+  }
+}

@@ -1,0 +1,287 @@
+{
+  "id": "z6b4M1OHWciXWj4tOZr3jv",
+  "title": "Know the Numbers, Before you Design",
+  "slug": "know-the-numbers-before-you-design",
+  "date": "2024-01-22",
+  "author": "Wayne Congar, Founder & CEO",
+  "heroImage": "https://cdn.sanity.io/images/xi1ruvdt/production/800fc13484ee3b183765c2b63aea75a32b4afa15-3000x1688.jpg",
+  "categories": [
+    {
+      "id": "b2b206f8-f3d1-46e3-840c-709ca31152b8",
+      "title": "Financing",
+      "slug": "financing"
+    }
+  ],
+  "content": [
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "There are some phenomenal home designs that come from custom architecture. But, there are also a lot of designs that never had a chance to get built at all."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Why?"
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "The clients and architect engage and start designing from a blank page. Neither the client nor the architect has much handle on the price of construction until AFTER the design is largely complete."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "By the time the design is developed to the point that contractors can be solicited for bids, a lot of design thinking and production is already done (and already paid for by the client). Those design decisions were agreed upon, drafted, documented (maybe even permitted) without very meaningful guidance on the impact they might have on construction costs or ROI. That can work well for someone with a blank check, but tends to fall apart when there are budget constraints."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "The result?"
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Beautifully designed projects that aren’t financially viable, or desirable, for the client. Could lead to a major redesign if the client has the stomach to keep pushing forward. More often, though, it’s another set of expensive home plans that will sit on the shelf, and no house to show for it."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "What a bummer."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "We hear that tale quite often from clients that started their home design and development journey elsewhere before finding TIE."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Most of our TIE studio team members come from the world of high-end architecture firms, with a focus on residential. We believe that exceptional design is table stakes for our homes. We’ve chosen, then, to build our process with a solution to this pricing-at-the-end problem, and make it the core of our approach and our value-add that we can accurately advise on costs right from the very beginning."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "About 85% of our projects start from our "
+        },
+        {
+          "_type": "span",
+          "marks": [
+            "8d2d7979-2c1c-4c47-98b9-2285fd427a53"
+          ],
+          "text": "Standards"
+        },
+        {
+          "_type": "span",
+          "marks": [],
+          "text": ". These aren’t just home plans. They are fully-developed home products with construction methods and assemblies defined, material take-offs and options fully specified, mechanical, electrical and plumbing systems developed, foundation and structural details to account for all types of regional conditions. Most importantly, they are developed such that from the start we know what they cost to build, usually within 10%."
+        }
+      ],
+      "markDefs": [
+        {
+          "_type": "inlineLink",
+          "scrollLink": false,
+          "target": true,
+          "url": "/standards/huts-standards"
+        }
+      ],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "(Check out our "
+        },
+        {
+          "_type": "span",
+          "marks": [
+            "17677c2d-060c-416d-b962-e4ac24a01417"
+          ],
+          "text": "pricing guide"
+        },
+        {
+          "_type": "span",
+          "marks": [],
+          "text": " for the Hudson Valley, one of many such regional tools we provide clients to accurately set build cost expectations right from the get-go)."
+        }
+      ],
+      "markDefs": [
+        {
+          "_type": "inlineLink",
+          "scrollLink": false,
+          "target": true,
+          "url": "https://www.instagram.com/p/Cy1BmdsRl0O/"
+        }
+      ],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Why does that matter?"
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Well, after we choose a starting Standard that matches a client’s budget and usage goals, we begin to modify it to meet the parcel conditions, local code, aesthetic perspective and unique considerations. That usually comes with design thoughts from the client. But, rather than just making those drawings, we can accurately advise on the impact of any given change on the construction costs and decide whether it’s worth it. We don’t need to wait on a GC to give us pricing, and more often than not we determine for our builders what the material, finish and fixture costs of our home designs will be."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "The result?"
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Without pricing surprises, our clients actually build their TIE homes at a significantly higher rate than through any other design and construction approach. And they do so on homes that are stunningly beautiful with customizations that make them unique to each individual client."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Want to learn more about our approach?"
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Check out our "
+        },
+        {
+          "_type": "span",
+          "marks": [
+            "72c5969d-bd89-4dcb-a31e-2594ee103c2c"
+          ],
+          "text": "Webinar Series"
+        },
+        {
+          "_type": "span",
+          "marks": [],
+          "text": " on our YouTube channel."
+        }
+      ],
+      "markDefs": [
+        {
+          "_type": "inlineLink",
+          "scrollLink": false,
+          "target": true,
+          "url": "https://youtube.com/playlist?list=PL4lQwu_e7SaZQyPHxdqaZ4RUIOMSmS2__&feature=shared"
+        }
+      ],
+      "style": "normal"
+    }
+  ],
+  "seo": {
+    "image": {
+      "_type": "image",
+      "asset": {
+        "url": "https://cdn.sanity.io/images/xi1ruvdt/production/800fc13484ee3b183765c2b63aea75a32b4afa15-3000x1688.jpg",
+        "_ref": "image-800fc13484ee3b183765c2b63aea75a32b4afa15-3000x1688-jpg"
+      }
+    }
+  }
+}

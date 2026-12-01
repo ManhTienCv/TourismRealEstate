@@ -1,0 +1,185 @@
+{
+  "id": "cdef59ec-2684-43e2-93ea-de1edc9e9c95",
+  "title": "From Open Spaces to Considered Places",
+  "slug": "from-open-spaces-to-considered-places",
+  "date": "2026-01-12",
+  "author": "Wayne Congar",
+  "heroImage": "https://cdn.sanity.io/images/xi1ruvdt/production/a2f05b89b82464509d4f6a24483350eddd47b699-1920x1080.png",
+  "categories": [
+    {
+      "id": "3e75edd6-ed46-4a18-8d20-d8d0be683396",
+      "title": "Ideas",
+      "slug": "ideas"
+    }
+  ],
+  "content": [
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Conventional real estate logic says convenience drives demand."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": ""
+        }
+      ],
+      "markDefs": [],
+      "style": "label"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "In landscape hotels and "
+        },
+        {
+          "_type": "span",
+          "marks": [
+            "d2811cdd99df"
+          ],
+          "text": "rural microhospitality"
+        },
+        {
+          "_type": "span",
+          "marks": [],
+          "text": " projects, we often see the opposite.\n"
+        }
+      ],
+      "markDefs": [
+        {
+          "_type": "inlineLink",
+          "scrollLink": false,
+          "target": true,
+          "url": "/housing-solutions/micro-hospitality"
+        }
+      ],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Some of the strongest-performing projects are intentionally harder to reach. Long drives. Dirt roads. Ferry crossings. Instead of suppressing demand, that friction reinforces why people are there in the first place. Guests are not looking for ease. They are looking for distance from their day-to-day lives. The effort becomes part of the experience, and in many cases supports higher nightly rates rather than lower ones.\n"
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Another consistent pattern is how guests experience the building in relation to the land. They may not spend much time thinking about square footage or spec sheets, but they are highly attuned to whether a building feels like it belongs where it sits. What sticks with them is the walk to their cabin, how the structure meets the ground, where openings are placed, how views are framed from inside, and how light moves through the space over the course of a day.\n"
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "This is where the smallest design decisions matter most."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": ""
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Orientation, proportion, material choices, window placement, and threshold conditions all carry outsized weight. When a building feels truly contextual, like it could only exist on that site, the built architecture recedes and the holistic experience becomes the star.\n"
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Scale matters too, and smaller often wins.\n"
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Two or three compact units regularly outperform a single larger one on the same parcel, even when total square footage is similar. Smaller units command higher rates per square foot, book more consistently across weekdays and seasons, and spread operational risk across multiple guests. Building less house can lead to more durable and resilient income over time.\n"
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "The common thread is simple. Successful landscape hotels are not selling lodging. They are selling a relationship to place. At TIE, this same logic shows up whether we are designing a second home, an ADU, or a microhospitality project.\n"
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "We let the land lead."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    }
+  ],
+  "seo": {
+    "_type": "seo",
+    "noindex": false,
+    "title": "From Open Spaces to Considered Places"
+  }
+}

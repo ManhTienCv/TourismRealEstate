@@ -1,0 +1,183 @@
+{
+  "id": "SvFU5e07I8YBFdrQfeediJ",
+  "title": "A New Breed of Home",
+  "slug": "a-new-breed-of-home",
+  "date": "2025-03-10",
+  "author": "Wayne Congar",
+  "heroImage": "https://cdn.sanity.io/images/xi1ruvdt/production/ae94fe49a15843427bb67ab5baae4c359bbec499-1080x720.jpg",
+  "categories": [
+    {
+      "id": "3e75edd6-ed46-4a18-8d20-d8d0be683396",
+      "title": "Ideas",
+      "slug": "ideas"
+    }
+  ],
+  "content": [
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "The “Hybrid Home” is a new asset class that defies traditional labels. Not exactly a primary residence (though it may be the only home it’s owner actually owns) and not exactly a vacation home (though it is used for vacations and getaways), and it goes beyond the usual definition of an investment property (though there is an expectation that it will produce revenue and carry it’s costs)."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Instead, it merges the most valuable elements of each—offering both personal enjoyment and profitable rental opportunities, all while embracing the modern shift toward remote work and flexible lifestyles."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Here are five criteria that make a Hybrid Home:"
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "1. Owner-Occupied Yet Flexible"
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "A Hybrid Home is primarily for the owner’s enjoyment, yet it remains adaptable for short-term rentals—often just a few weeks each year. This balance enables homeowners to fully utilize the property while generating enough revenue to offset costs or even turn a profit."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "2. Work-From-Anywhere Capability"
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Designed with remote work in mind, Hybrid Homes include dedicated office or creative spaces, reliable internet connectivity, and thoughtful layouts that make it easy to transition between professional and personal time."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "3. Rural Escape"
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Located outside traditional urban centers, most Hybrid Homes offer the tranquility of a countryside setting. This nature-focused environment not only serves as a soothing getaway but also appeals to those seeking a peaceful retreat from busy city life."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "4. Supplemental Income Stream"
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "By leveraging short-term rentals at approximately 25% occupancy, owners can offset mortgage payments, maintenance costs, and property taxes. For those who rent in the city, the Hybrid Home becomes their sole property—a countryside haven with its own built-in revenue potential."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "5. Adaptable Design and Land Use for Mixed Use, Live-Work Scenarios"
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Hybrid Homes emphasize multi-functional spaces, enabling owners to adapt rooms for various purposes. Flexible floor plans and dedicated work nooks ensure that these homes meet an array of needs, from personal relaxation to professional productivity."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    }
+  ],
+  "seo": {
+    "image": {
+      "_type": "image",
+      "asset": {
+        "url": "https://cdn.sanity.io/images/xi1ruvdt/production/ae94fe49a15843427bb67ab5baae4c359bbec499-1080x720.jpg",
+        "_ref": "image-ae94fe49a15843427bb67ab5baae4c359bbec499-1080x720-jpg"
+      }
+    },
+    "title": "A New Breed of Home"
+  }
+}

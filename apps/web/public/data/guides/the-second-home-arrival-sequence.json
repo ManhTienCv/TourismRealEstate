@@ -1,0 +1,185 @@
+{
+  "id": "62f36c4d-0a60-4fc6-80c6-3c599005d647",
+  "title": "The Second Home Arrival Sequence",
+  "slug": "the-second-home-arrival-sequence",
+  "date": "2025-11-04",
+  "author": "Wayne Congar",
+  "heroImage": "https://cdn.sanity.io/images/xi1ruvdt/production/2ef65dd47166fa881b30f546118f0532748b9111-3200x2132.jpg",
+  "categories": [
+    {
+      "id": "3e75edd6-ed46-4a18-8d20-d8d0be683396",
+      "title": "Ideas",
+      "slug": "ideas"
+    }
+  ],
+  "content": [
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "At TIE, we think of a "
+        },
+        {
+          "_type": "span",
+          "marks": [
+            "43ed3cf1f57b"
+          ],
+          "text": "second home"
+        },
+        {
+          "_type": "span",
+          "marks": [],
+          "text": " as more than just another address. It’s a shift: a change in pace, sound, light…in how you spend your time and see yourself."
+        }
+      ],
+      "markDefs": [
+        {
+          "_type": "inlineLink",
+          "scrollLink": false,
+          "target": true,
+          "url": "/housing-solutions/second-home"
+        }
+      ],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "\n"
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "That transition starts long before you reach the front door. The moment you turn off the main road or catch the first glimpse of the roofline through the trees, you should feel like you’re turning up to somewhere very different than the place you came from. That’s what a good sense of arrival does. It signals that you’ve left your everyday life behind and entered a slower, quieter rhythm."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "image",
+      "asset": {
+        "url": "https://cdn.sanity.io/images/xi1ruvdt/production/08e47769f5c3c9eb771ebf1406d70684d432c360-3200x2133.jpg",
+        "_ref": "image-08e47769f5c3c9eb771ebf1406d70684d432c360-3200x2133-jpg",
+        "_type": "reference"
+      }
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Getting that feeling right means balancing the emotional with the practical. Roads, driveways, and utility runs might sound purely functional, but they actually set the tone.\n"
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "At TIE, we use them as part of the story."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": ""
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "A curve in the driveway can build anticipation; a clearing can open to a view right when you need it. Even a parking area or path can be designed to create a small moment of pause. When infrastructure follows the land instead of fighting it, the experience feels natural, like the home grew out of the site instead of being placed on top of it."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "image",
+      "asset": {
+        "url": "https://cdn.sanity.io/images/xi1ruvdt/production/8ef7a4bbff321563231a0dd6edab3f070a66bac3-5979x3986.jpg",
+        "_ref": "image-8ef7a4bbff321563231a0dd6edab3f070a66bac3-5979x3986-jpg",
+        "_type": "reference"
+      }
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "A big part of that experience comes from contrast. A second home should feel different from your primary one. Maybe your apartment opens straight onto a sidewalk, but your weekend place asks you to walk a short path through tall grasses before you reach the door. Maybe there’s a gate, a bend, a pause. These small gestures create a sense of crossing over, from city mode to country mode, from busy to calm."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "image",
+      "asset": {
+        "url": "https://cdn.sanity.io/images/xi1ruvdt/production/6794a3dd3f2e85293708fa1b418ae9a212848aac-3200x2133.jpg",
+        "_ref": "image-6794a3dd3f2e85293708fa1b418ae9a212848aac-3200x2133-jpg",
+        "_type": "reference"
+      }
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "That first moment of arrival sets the tone for everything that follows. It’s the instant your shoulders drop and you start breathing differently.\n"
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "For us, designing that feeling isn’t about ornament or grand entrances. It’s the subtle hints that convince owners and guests that they’ve arrived somewhere that matters. When we get it right, the home greets you before the door ever does."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    }
+  ],
+  "seo": {
+    "_type": "seo",
+    "noindex": false,
+    "title": "The Second Home Arrival Sequence"
+  }
+}

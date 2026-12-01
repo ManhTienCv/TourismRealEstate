@@ -1,0 +1,222 @@
+{
+  "introHeadline": "Development Opportunities are an even easier way to develop your new home.",
+  "introBody": "Our team has scoured our land listings to find the best parcels, determined the most ideal way to use them, and attached the most appropriate TIE Standard to design and build on each. We’ve laid out a step-by-step breakdown for how you can work with TIE to bring our vision for the property to life.",
+  "developments": [
+    {
+      "id": "0e3e12fc-07c0-44ed-b0c5-135c97e81d66",
+      "title": "Barbara Drive",
+      "slug": "barbara-drive",
+      "readableLocation": "Callicoon, NY",
+      "image": "https://cdn.sanity.io/images/xi1ruvdt/production/ef7e94681ee9de81a3a06b626b543c2926eb76b4-2859x1608.jpg",
+      "location": {
+        "_type": "geopoint",
+        "lat": 41.7671873,
+        "lng": -75.0562193
+      },
+      "categories": [],
+      "summary": "A beautiful lot located on top of a forested hill near the town of Callicoon, just over a 2-hour drive from New York City.",
+      "isCustomHtml": false
+    },
+    {
+      "id": "2251f3ab-6e30-4d4b-9a9f-2cd7d4d3c038",
+      "title": "Canoe Hill",
+      "slug": "canoe-hill",
+      "readableLocation": "Saugerties, NY",
+      "image": "https://cdn.sanity.io/images/xi1ruvdt/production/1159fe243b18c5b35cd5a42aaef8496424784adf-2091x1394.jpg",
+      "location": {
+        "_type": "geopoint",
+        "lat": 42.0775906,
+        "lng": -73.95291259999999
+      },
+      "categories": [
+        {
+          "id": "da65750e-5902-4353-af41-1b4660511a76",
+          "title": "Investment Property",
+          "slug": ""
+        }
+      ],
+      "summary": "A development opportunity is for someone looking at a beautifully designed experience that will stand out on the rental market.",
+      "isCustomHtml": false
+    },
+    {
+      "id": "6cd9abed-9096-49d6-b82c-aeaf7097cb58",
+      "title": "Benton Hollow Road",
+      "slug": "benton-hollow-road",
+      "readableLocation": "Livingston Manor, NY",
+      "image": "https://cdn.sanity.io/images/xi1ruvdt/production/04ab563b1dfe835fb05cc7ff78340793bd0f649c-1428x952.jpg",
+      "location": {
+        "_type": "geopoint",
+        "lat": 41.8144426,
+        "lng": -74.7799478
+      },
+      "categories": [
+        {
+          "id": "91e6a2be-56da-4d78-b1a3-8dfc42db4ec3",
+          "title": "Second Home",
+          "slug": ""
+        }
+      ],
+      "summary": "A mere 2-hour and change journey from New York City, this lot features a diverse forest and a natural spring.",
+      "isCustomHtml": false
+    },
+    {
+      "id": "8d137cc8-37dd-41b9-9d75-c8559f4b9b88",
+      "title": "Brush Hollow Road",
+      "slug": "brush-hollow-road",
+      "readableLocation": "Bovina Center, NY",
+      "image": "https://cdn.sanity.io/images/xi1ruvdt/production/f94c4aa7e6be63695fa7d3f0f3794cda6098ebd3-968x645.jpg",
+      "location": {
+        "_type": "geopoint",
+        "lat": 42.2620297,
+        "lng": -74.7846024
+      },
+      "categories": [],
+      "summary": "Brush Hollow Road is situated on a picturesque, wooded lot in the heart of Delaware County.",
+      "isCustomHtml": false
+    },
+    {
+      "id": "c5848ac6-5f0f-495a-aadb-793b8d891898",
+      "title": "Woodland Road",
+      "slug": "woodland-road",
+      "readableLocation": "Columbia County, NY",
+      "image": "https://cdn.sanity.io/images/xi1ruvdt/production/cb20f6045bd543fcfb6ddd1dab9ca1c5dfdda84d-2500x1406.jpg",
+      "location": {
+        "_type": "geopoint",
+        "lat": 42.1423116,
+        "lng": -73.6773462
+      },
+      "categories": [],
+      "summary": "Woodland Road offers a unique position to develop a Starter Home in a sought-after neighborhood.",
+      "isCustomHtml": false
+    },
+    {
+      "id": "d8311711-1873-4277-a83a-411f79ae250f",
+      "title": "Woodard Road",
+      "slug": "woodard-road",
+      "readableLocation": "Livingston Manor, NY",
+      "image": "https://cdn.sanity.io/images/xi1ruvdt/production/b29e495994ad003460c06aa6af7df10fe55d2746-1900x1267.jpg",
+      "location": {
+        "_type": "geopoint",
+        "lat": 41.9003667,
+        "lng": -74.82821670000001
+      },
+      "categories": [],
+      "summary": "Just two hours from NYC in Sullivan County, 7 Woodard Road offers a six-acre development canvas in the scenic western Catskills.",
+      "isCustomHtml": false
+    },
+    {
+      "id": "f2760a11-4f5c-4035-b46a-1b61e29b86a3",
+      "title": "Arrowhead Ridge Road",
+      "slug": "arrowhead-ridge-road",
+      "readableLocation": "Tabasco, NY",
+      "image": "https://cdn.sanity.io/images/xi1ruvdt/production/2b6e2f61dee0530a4b024320b4999e0fa43ec88e-1516x852.png",
+      "location": {
+        "_type": "geopoint",
+        "lat": 41.8586493,
+        "lng": -74.3118212
+      },
+      "categories": [
+        {
+          "id": "b5cd187e-149d-4cc4-aa42-5d3bc195e7d5",
+          "title": "Multi-Generational Compound",
+          "slug": ""
+        }
+      ],
+      "summary": "Arrowhead Ridge Road is located just west of the Hudson River, only a two hour drive from New York City.",
+      "isCustomHtml": false
+    },
+    {
+      "id": "f4241d74-2bdb-497e-95d4-890fa9ee5557",
+      "title": "Jump Brook Road",
+      "slug": "jump-brook-road",
+      "readableLocation": "",
+      "image": "https://cdn.sanity.io/images/xi1ruvdt/production/e75a2da1c642fc4b925faeb3ccc14f3f53872295-2040x1361.jpg",
+      "location": {
+        "_type": "geopoint",
+        "lat": 42.4073024,
+        "lng": -74.614318
+      },
+      "categories": [
+        {
+          "id": "3ed52592-1a8e-4837-8860-4ce30cf794e9",
+          "title": "ADU",
+          "slug": ""
+        }
+      ],
+      "summary": "This development opportunity is located in the eastern corner of Delaware County, near the vibrant towns of Stamford and Roxbury and close to ski mountains.",
+      "isCustomHtml": false
+    },
+    {
+      "id": "development-apple-tree-close",
+      "title": "Apple Tree Close",
+      "slug": "apple-tree-close",
+      "readableLocation": "Roxbury, New York",
+      "image": "https://res.cloudinary.com/njwcoboi/image/upload/v1793211695/huts/apple-tree-close/hero.webp",
+      "location": null,
+      "categories": [],
+      "summary": "Six lots in Roxbury, NY: a hybrid home with a loft ADU and a ten-cabin landscape hotel, on public sewer and water, with no zoning or short-term rental limits.",
+      "isCustomHtml": true
+    },
+    {
+      "id": "development-inn-at-long-trail",
+      "title": "Inn at Long Trail",
+      "slug": "inn-at-long-trail",
+      "readableLocation": "Killington, Vermont",
+      "image": "https://res.cloudinary.com/njwcoboi/image/upload/v1787685453/huts/inn-at-long-trail/hero.webp",
+      "location": null,
+      "categories": [],
+      "summary": "A 22-room inn at the pass between Killington and Pico, repositioned alongside 14 new TIE cabins across two phases.",
+      "isCustomHtml": true
+    },
+    {
+      "id": "development-lake-breeze-resort",
+      "title": "Lake Breeze Resort",
+      "slug": "lake-breeze-resort",
+      "readableLocation": "Duluth, MN",
+      "image": "https://res.cloudinary.com/njwcoboi/image/upload/v1789763963/huts/lake-breeze-resort/hero.webp",
+      "location": null,
+      "categories": [
+        {
+          "id": "24fae7fa-6717-4943-83b1-f76259b7fd14",
+          "title": "Micro Hospitality",
+          "slug": ""
+        }
+      ],
+      "summary": "A 19-unit resort on 15 acres of Lake Superior frontage: twelve new units built while the original cabins keep renting, then a full renovation.",
+      "isCustomHtml": true
+    },
+    {
+      "id": "development-pullman-michigan",
+      "title": "Pullman, Michigan",
+      "slug": "pullman-michigan",
+      "readableLocation": "Pullman, Michigan",
+      "image": "https://res.cloudinary.com/njwcoboi/image/upload/v1787672831/huts/pullman-michigan/hero.png",
+      "location": null,
+      "categories": [],
+      "summary": "19.61 wooded acres in Allegan County, Michigan — twenty minutes from the Lake Michigan shoreline. A four-bedroom U House, detached garage and pool.",
+      "isCustomHtml": true
+    },
+    {
+      "id": "development-roxbury-new-york",
+      "title": "Roxbury, New York",
+      "slug": "roxbury-new-york",
+      "readableLocation": "Roxbury, New York",
+      "image": "https://res.cloudinary.com/njwcoboi/image/upload/v1792763670/huts/roxbury-new-york/hero.webp",
+      "location": null,
+      "categories": [],
+      "summary": "Lot 40 on Crest Drive — a ready-to-build acre near the village of Roxbury in the Catskills, with a TIE Small L and deck to use and rent.",
+      "isCustomHtml": true
+    },
+    {
+      "id": "development-weaver-hollow",
+      "title": "Weaver Hollow",
+      "slug": "weaver-hollow",
+      "readableLocation": "Andes, NY",
+      "image": "https://res.cloudinary.com/njwcoboi/image/upload/v1789764842/huts/weaver-hollow/hero.webp",
+      "location": null,
+      "categories": [],
+      "summary": "A 2.5-acre lot inside a 1,200-acre Catskills estate, developed in four phases into a farm-to-table home for personal use and rental.",
+      "isCustomHtml": true
+    }
+  ]
+}

@@ -1,0 +1,119 @@
+{
+  "id": "68586d0d-460a-4c70-a055-175011ad6f31",
+  "title": "The Fly Tying Station Strategy",
+  "slug": "the-fly-tying-station-strategy",
+  "date": "2026-05-20",
+  "author": "Wayne Congar",
+  "heroImage": "https://cdn.sanity.io/images/xi1ruvdt/production/ab3f96e5329aceecbddaee33a107b5c225795456-1920x1438.jpg",
+  "categories": [
+    {
+      "id": "1d3f7c65-d611-4378-95b5-bde5fb6c3284",
+      "title": "Land Guides",
+      "slug": "land-guides"
+    },
+    {
+      "id": "3e75edd6-ed46-4a18-8d20-d8d0be683396",
+      "title": "Ideas",
+      "slug": "ideas"
+    }
+  ],
+  "content": [
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "There’s an easy way to win as a host on AirBnB and other STR platforms: create a space that’s designed for a very specific person. The people doing that are building waitlists rather than racing toward the bottom with nightly rate discounts."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "This short-term rental we built in upstate NY is the perfect example. We created this for flyfishermen. It’s just feet from one of the famed trout creeks in the Western Catskills, it’s equipped with custom gear storage, and we put a fly tying station in the upstairs loft area."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "image",
+      "asset": {
+        "url": "https://cdn.sanity.io/images/xi1ruvdt/production/2688d44ce83052a1c38d4138bb0fe1094f2c75d6-1920x1439.jpg",
+        "_ref": "image-2688d44ce83052a1c38d4138bb0fe1094f2c75d6-1920x1439-jpg",
+        "_type": "reference"
+      }
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "We didn’t build this to appeal to everyone, and it doesn’t. We built it to appeal to someone who plans their vacation around a river, who has an opinion about tippet weight, and who knows a thing or two about matching hatches."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": ""
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "The audience is small, but every flyfisherman who finds this listing is going to book it. And then book it again for the same week the following year. They’re going to send it to all of their flyfishing friends and share it with members of their clubs. There’s not really any competition for this kind of unit, but the demand is insane."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": ""
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "I’d love to hear how this same “specificity as the asset” strategy is working for other operators. What’s your fly tying station?"
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    }
+  ],
+  "seo": {
+    "_type": "seo",
+    "noindex": false,
+    "title": "The Fly Tying Station Strategy"
+  }
+}

@@ -1,0 +1,291 @@
+{
+  "id": "70804a35-3c72-4f40-a772-876cdc594ed3",
+  "title": "Super Heroes Must Eat Oats",
+  "slug": "super-heroes-must-eat-oats",
+  "date": "2025-12-22",
+  "author": "Wayne Congar",
+  "heroImage": "https://cdn.sanity.io/images/xi1ruvdt/production/c884e2fea7c9714f1b676597854d7ec77728ec91-2048x1388.jpg",
+  "categories": [
+    {
+      "id": "a34cf5c5-7956-45dc-a9ac-8733d4864fc2",
+      "title": "Design",
+      "slug": "design"
+    }
+  ],
+  "content": [
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "There are a bunch of mnemonic devices to remember the Great Lakes.\n"
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Seargent Major Hates Eating Onions!\n"
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "SuperMan Helps EveryOne.\n"
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Super Heroes Must Eat Oats."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": ""
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "The most popular is probably H-O-M-E-S.\n"
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "We’ve been spending more and more time in the Great Lakes region, and it’s starting to feel less like a coincidence and more like a pattern."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": ""
+        }
+      ],
+      "markDefs": [],
+      "style": "label"
+    },
+    {
+      "_type": "image",
+      "asset": {
+        "url": "https://cdn.sanity.io/images/xi1ruvdt/production/2e4e5c796dc50f23bf9434e9ffae40353b9a15c8-2048x1152.jpg",
+        "_ref": "image-2e4e5c796dc50f23bf9434e9ffae40353b9a15c8-2048x1152-jpg",
+        "_type": "reference"
+      }
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": ""
+        }
+      ],
+      "markDefs": [],
+      "style": "label"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "We now have projects on "
+        },
+        {
+          "_type": "span",
+          "marks": [
+            "d617d1540122"
+          ],
+          "text": "Lake Erie"
+        },
+        {
+          "_type": "span",
+          "marks": [],
+          "text": ", "
+        },
+        {
+          "_type": "span",
+          "marks": [
+            "e0601d2fa756"
+          ],
+          "text": "Lake Michigan"
+        },
+        {
+          "_type": "span",
+          "marks": [],
+          "text": ", and a new one just kicking off on the wild shores of Lake Superior on the Upper Peninsula."
+        }
+      ],
+      "markDefs": [
+        {
+          "_type": "inlineLink",
+          "scrollLink": false,
+          "target": true,
+          "url": "/portfolio/quarry-house"
+        },
+        {
+          "_type": "inlineLink",
+          "scrollLink": false,
+          "target": true,
+          "url": "/portfolio?view=map&project=Medo+Resorts"
+        }
+      ],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": ""
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Each site is different, but they share a common thread: scale, access to water, and a sense that these places are meant to be lived with over time.\n"
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "What continues to draw us in is how closely the region aligns with how we actually work. There’s a strong culture of straightforward building, practical decision-making, and respect for craft. Land is still attainable in many areas, zoning is often more workable than on the coasts, and there’s room to design homes that are appropriately scaled for their use case. It allows us to focus on the fundamentals—site planning, infrastructure, durability, and long-term use—without constantly fighting the gravity of an overheated market."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": ""
+        }
+      ],
+      "markDefs": [],
+      "style": "label"
+    },
+    {
+      "_type": "image",
+      "asset": {
+        "url": "https://cdn.sanity.io/images/xi1ruvdt/production/86161b2f3bbcb947d6eaccaaeada9596b4a202c3-2048x1152.jpg",
+        "_ref": "image-86161b2f3bbcb947d6eaccaaeada9596b4a202c3-2048x1152-jpg",
+        "_type": "reference"
+      }
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": ""
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Most importantly, the Great Lakes support the kind of long-view thinking we encourage with our clients. These are places where a home might start as a weekend place, become a primary residence, host extended family, or eventually serve the next generation. The lakes themselves act as anchors, pulling people back year after year and giving projects a sense of continuity. For clients thinking beyond a single moment or transaction, the Great Lakes offer room to build something steady, useful, and lasting."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": ""
+        }
+      ],
+      "markDefs": [],
+      "style": "label"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "We’re excited to keep planting work The great Great Lakes region."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    }
+  ],
+  "seo": {
+    "_type": "seo",
+    "noindex": false,
+    "title": "Super Heroes Must Eat Oats"
+  }
+}

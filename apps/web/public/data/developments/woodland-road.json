@@ -1,0 +1,934 @@
+{
+  "id": "c5848ac6-5f0f-495a-aadb-793b8d891898",
+  "title": "Woodland Road",
+  "slug": "woodland-road",
+  "readableLocation": "Columbia County, NY",
+  "image": "https://cdn.sanity.io/images/xi1ruvdt/production/cb20f6045bd543fcfb6ddd1dab9ca1c5dfdda84d-2500x1406.jpg",
+  "location": {
+    "_type": "geopoint",
+    "lat": 42.1423116,
+    "lng": -73.6773462
+  },
+  "categories": [],
+  "tabbedNav": {
+    "_type": "tabbedNav",
+    "active": true,
+    "tabs": [
+      {
+        "_type": "tab",
+        "scrollTarget": "{\"_key\":\"f7a4ef20c75b\",\"_type\":\"textBlock\"}",
+        "title": "Acquisition"
+      },
+      {
+        "_type": "tab",
+        "scrollTarget": "{\"_key\":\"88c169b30885\",\"_type\":\"textBlock\"}",
+        "title": "Groundwork & Site Planning"
+      },
+      {
+        "_type": "tab",
+        "scrollTarget": "{\"_key\":\"4d5c78a3bc51\",\"_type\":\"textBlock\"}",
+        "title": "Build"
+      }
+    ]
+  },
+  "pageModules": [
+    {
+      "_type": "textBlock",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Overview"
+            }
+          ],
+          "markDefs": [],
+          "style": "label"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "We are interested in developing this lot for its accessibility from the Hillsdale/ Claverack Exit of the Taconic Parkway in beautiful Taghkanic, NY. This partially wooded 3-acre lot is a 5-minute drive to Copake Lake. With a fully approved 3-bedroom house septic system and a partially cleared build area, this lot offers a unique position to develop a Starter Home in a sought-after neighborhood. We plan to take advantage of the existing cleared area to reduce overall groundwork costs."
+            }
+          ],
+          "markDefs": [],
+          "style": "h5"
+        },
+        {
+          "_type": "dataTable",
+          "rows": [
+            {
+              "_type": "row",
+              "label": "Difficulty",
+              "text": "Easy"
+            },
+            {
+              "_type": "row",
+              "label": "Process",
+              "text": "Starter Home"
+            },
+            {
+              "_type": "row",
+              "label": "Total Cost",
+              "text": "$567,500"
+            },
+            {
+              "_type": "row",
+              "label": "Value Created",
+              "text": "$95,000"
+            },
+            {
+              "_type": "row",
+              "label": "Monthly Revenue",
+              "text": "$7,000 (if renting)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "_type": "textBlock",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Timeline"
+            }
+          ],
+          "markDefs": [],
+          "style": "h3"
+        }
+      ],
+      "isHeadline": true
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/83baa9ef98c672410d601eff9d0f649a61e67a39-1310x330.svg",
+            "_ref": "image-83baa9ef98c672410d601eff9d0f649a61e67a39-1310x330-svg",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "parallax": false
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/bb5a7381c09c3e1e70f4f861dcea29a913bd330a-2500x1406.jpg",
+            "_ref": "image-bb5a7381c09c3e1e70f4f861dcea29a913bd330a-2500x1406-jpg",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "parallax": true
+    },
+    {
+      "_type": "textBlock",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Who is this for?"
+            }
+          ],
+          "markDefs": [],
+          "style": "label"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "This project is perfect for a first time home buyer, someone who wants to work closely with TIE to develop the lot. The plan would be to build a starter home, with a modest footprint, minimal groundwork costs in an established neighborhood."
+            }
+          ],
+          "markDefs": [],
+          "style": "h5"
+        }
+      ]
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "The Location"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Woodland Road is located in Columbia County, a beautiful partially 3 acre, wooded property on a quiet back road 5 minutes from the Hillsdale/Claverack Exit of the Taconic Parkway and close to Copake Lake."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/9341a89d6d500e6d7d0e845c0de42adba0df3430-704x705.svg",
+            "_ref": "image-9341a89d6d500e6d7d0e845c0de42adba0df3430-704x705-svg",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "mediaSide": "left",
+      "multimedia": false
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "The Lot"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "The lot has a pre-existing cleared area that will be used for the build site. With a pre-approved septic system, this lot is build ready. With electric nearby, the other ground work items that need to be installed are a well and driveway."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/a09eb01d917cb05a81630f975f969cbea62c6688-1333x850.jpg",
+            "_ref": "image-a09eb01d917cb05a81630f975f969cbea62c6688-1333x850-jpg",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "mediaSide": "right",
+      "multimedia": false
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "The Property"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "This centrally located lot offers the perfect opportunity for first-time homeowners looking to build an affordable, convenient starter home. We would build a medium bar with a shed providing extra storage for bikes, canoes, or kayaks, perfect for easy reach to nearby country roads and local waterways. With minimal groundwork costs, this development opportunity provides a budget-friendly option in a well-established neighborhood. The carrying costs would potentially be even lower than typical rent, making it an affordable and practical step into homeownership while enjoying the convenience of village services."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/990551fb7a5c8385c349663ae14e40618eb26e18-2086x1488.jpg",
+            "_ref": "image-990551fb7a5c8385c349663ae14e40618eb26e18-2086x1488-jpg",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "mediaSide": "left",
+      "multimedia": false
+    },
+    {
+      "_type": "textBlock",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Phase 1"
+            }
+          ],
+          "markDefs": [],
+          "style": "label"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Acquisition "
+            }
+          ],
+          "markDefs": [],
+          "style": "h3"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "To start this project, you'll need to purchase the "
+            },
+            {
+              "_type": "span",
+              "marks": [
+                "d8fa5235c5c2"
+              ],
+              "text": "lot"
+            },
+            {
+              "_type": "span",
+              "marks": [],
+              "text": ". The list price is $125,000. We would recommend completing due diligence after putting the property under agreement, including ordering an updated survey."
+            }
+          ],
+          "markDefs": [
+            {
+              "_type": "inlineLink",
+              "scrollLink": false,
+              "target": true,
+              "url": "https://www.trulia.com/home/0-woodland-rd-taghkanic-ny-12521-2108829340"
+            }
+          ],
+          "style": "normal"
+        }
+      ],
+      "isHeadline": true
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/8b91bf9104b8dad3bfa4b82129637a06051c1c5d-1310x367.svg",
+            "_ref": "image-8b91bf9104b8dad3bfa4b82129637a06051c1c5d-1310x367-svg",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "caption": "Aerial View of Lot",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/c8e92cd3870e64760eb8853fe363bae7628224d2-3170x2112.jpg",
+            "_ref": "image-c8e92cd3870e64760eb8853fe363bae7628224d2-3170x2112-jpg",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "textBlock",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Phase 2"
+            }
+          ],
+          "markDefs": [],
+          "style": "label"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Improvement & Entitlement"
+            }
+          ],
+          "markDefs": [],
+          "style": "h3"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Once the land is acquired, the next step is to invest in the improvement and entitlement of the lot. We would assist in the construction of a driveway, sink a well, set up septic, and connect the lot to the grid for power. Simultaneously, we would entitle the lot with one of the TIE Standards. In this case, our 3 bedroom, "
+            },
+            {
+              "_type": "span",
+              "marks": [
+                "b81bc977b601"
+              ],
+              "text": "Medium Bar"
+            },
+            {
+              "_type": "span",
+              "marks": [],
+              "text": ". Once we've gone through the process of converting the raw land into a usable, build-ready site, the value of the land parcel increases significantly on a per acre basis. Comps in this area for similarly-improved lots sell for upwards of $55k / acre."
+            }
+          ],
+          "markDefs": [
+            {
+              "_type": "inlineLink",
+              "entry": {
+                "resolved": {
+                  "_type": "standard",
+                  "title": "Medium Bar",
+                  "slug": "/standards/medium-bar"
+                },
+                "_ref": "e2d21f95-52dc-494c-a3f7-fba824cec7bd",
+                "_type": "reference",
+                "_weak": true
+              },
+              "scrollLink": false,
+              "target": false
+            }
+          ],
+          "style": "normal"
+        }
+      ],
+      "isHeadline": true
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "caption": "Site Improvements",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/56fc34951cfc0206b7bed2091b9e00f860153b76-5400x3600.png",
+            "_ref": "image-56fc34951cfc0206b7bed2091b9e00f860153b76-5400x3600-png",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "The Process"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "This lot has made significant groundwork completed with an existing driveway. We still need a well to be sunk, septic needs to be installed along the existing septic plan, and the lot must be connected to the power grid, which is accessible from the road. The groundwork that has already been completed will help expedite the process for potential buyers."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/3e4dd1398460dfe982aa34db1c02a5c8db0501b3-2089x1456.jpg",
+            "_ref": "image-3e4dd1398460dfe982aa34db1c02a5c8db0501b3-2089x1456-jpg",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "mediaSide": "right",
+      "multimedia": false
+    },
+    {
+      "_type": "textBlock",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Phase 3"
+            }
+          ],
+          "markDefs": [],
+          "style": "label"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Build your Home"
+            }
+          ],
+          "markDefs": [],
+          "style": "h3"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "We've done the leg work of generating a lump sum of capital for the down payment on your construction loan. Now, it's time to build your home without any additional out-of-pocket expense."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        }
+      ],
+      "isHeadline": true
+    },
+    {
+      "_type": "fullWidthMedia",
+      "media": {
+        "_type": "media",
+        "caption": "Built Home",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/c500377aeda089430c5ca6baa9130ff79dff0fc9-5400x3600.png",
+            "_ref": "image-c500377aeda089430c5ca6baa9130ff79dff0fc9-5400x3600-png",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      }
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Standard Type"
+            }
+          ],
+          "markDefs": [],
+          "style": "label"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Medium Bar"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Based on the lot conditions, we would recommend utilizing the TIE Medium Bar, 3 bedroom, 1 bathroom home type that's perfect for this parcel."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_type": "button",
+          "entry": {
+            "resolved": {
+              "_type": "standard",
+              "title": "Medium Bar",
+              "slug": "/standards/medium-bar"
+            },
+            "_ref": "e2d21f95-52dc-494c-a3f7-fba824cec7bd",
+            "_type": "reference",
+            "_weak": true
+          },
+          "scrollLink": false,
+          "target": false,
+          "text": "Explore Medium Bar",
+          "textLink": true
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/9370487178d34c327c741357ac865caa2737c8b2-3401x3171.png",
+            "_ref": "image-9370487178d34c327c741357ac865caa2737c8b2-3401x3171-png",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "mediaSide": "right",
+      "multimedia": false
+    },
+    {
+      "_type": "backAndForth",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Modifications"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "This plan can be modified to add a bedroom on each wing of the house, with a proper mud-room/ entrance and a uniquely designed ladder loft to the upstairs bedroom."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        }
+      ],
+      "element": {
+        "_type": "media",
+        "image": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/3d2ff8d418fd14e935f89306ad2a2c909fc47cda-3450x2306.jpg",
+            "_ref": "image-3d2ff8d418fd14e935f89306ad2a2c909fc47cda-3450x2306-jpg",
+            "_type": "reference"
+          }
+        },
+        "mediaType": "image"
+      },
+      "mediaSide": "left",
+      "multimedia": false
+    },
+    {
+      "_type": "accordion",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "text": "Development Opportunity FAQs"
+            }
+          ],
+          "style": "h3"
+        }
+      ],
+      "mainMedia": {
+        "_type": "media",
+        "mediaType": "image"
+      },
+      "multiMedia": false,
+      "rows": [
+        {
+          "_type": "row",
+          "blockText": [
+            {
+              "_type": "block",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Fill out the form at the bottom or email us a hello@tie.com. We will set you up with the TIE buyers agent who helps source and outline these development opportunities. You can schedule a time to walk the property for a comprehensive understanding of the land and the proposed development. Our team will support you from closing through the finished home and beyond."
+                }
+              ],
+              "style": "normal"
+            }
+          ],
+          "headline": "How do I start?",
+          "rowMedia": {
+            "_type": "media",
+            "mediaType": "image"
+          }
+        },
+        {
+          "_type": "row",
+          "blockText": [
+            {
+              "_type": "block",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "We’ve seen many different financing approaches depending on our clients financial situations. Typically though, we see a combination of cash upfront and a construction loan to permanent mortgage. TIE has preferred relationships with local banks in the areas we work since we find they have the best understanding of local development and can therefore offer preferable rates. The upfront cash is to purchase the property, for design and documentation and if possible for initial groundwork. Banks typically require 20-30% of the total cost to minimize their risk. This can be in cash or appraised land value. Ideally, the more you can invest in the land less you have to give the bank in as a downpayment in cash better. The remaining development expenses are covered by a construction loan. We suggest a construction-to-permanent mortgage, a 31-year loan that initially has an interest-only phase during construction. After construction completion and receipt of the occupancy certificate, it converts into a 30-year fixed mortgage. This loan option involves just one set of closing costs and reduces carrying costs during construction, which is vital for clients aiming to cover these costs with short-term rental income, thereby minimizing the duration of expenses without rental income."
+                }
+              ],
+              "style": "normal"
+            }
+          ],
+          "headline": "How will I finance this project?",
+          "rowMedia": {
+            "_type": "media",
+            "mediaType": "image"
+          }
+        },
+        {
+          "_type": "row",
+          "blockText": [
+            {
+              "_type": "block",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "TIE does not provide financing as we are not a financial institution. However, we have extensive experience in navigating various financing structures for developments and are eager to assist. Our close collaboration with financing partners, who are well-versed in our business model and have a successful history with our clients, ensures expert guidance in this area."
+                }
+              ],
+              "style": "normal"
+            }
+          ],
+          "headline": "Does TIE offer financing?",
+          "rowMedia": {
+            "_type": "media",
+            "mediaType": "image"
+          }
+        },
+        {
+          "_type": "row",
+          "blockText": [
+            {
+              "_type": "block",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "We will source a build partner from our contractor network. At TIE we spend an enormous amount of time building and vetting an extensive network of contractors. Our rolodex is particularly deep in the Catskills, Hudson Valley and Berkshires and we are continually adding new partners. We think a lot about contractor bandwidth in terms of houses per year and execution quality in terms of price per square foot. From the moment a client reaches out to us we are thinking about who will be a good fit to match them with based on who we know to be available with their timing, size and scope of the project and temperamental fit. Building is a team sport and the client contractor relationship is critical for the project's success."
+                }
+              ],
+              "style": "normal"
+            }
+          ],
+          "headline": "Who will build this development?",
+          "rowMedia": {
+            "_type": "media",
+            "mediaType": "image"
+          }
+        },
+        {
+          "_type": "row",
+          "blockText": [
+            {
+              "_type": "block",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "At TIE we take a hybrid approach that merges the best elements of both design-build and design-bid-build methods. By selecting a contractor early on and engaging in a preconstruction contract, we work collabrativly to arrive at a final construction cost together. In our experience this is by far the most cost effective way to build. Since our houses are repeated products, as opposed to one off prototype designs, we know where pricing should be coming in and the levers that can be pulled in value engineering. This gets us to a financiable, build ready project. This method combines the benefits of both approaches. By bringing a contractor on board early for design and pricing, we gain the efficiency of a design-build firm. Yet, we're not restricted to a specific contractor, which means the competitive pressure of the free market can help lower costs. Many contractors in our network often have experience with several TIE projects, making them intimately familiar with our detailing and construction techniques."
+                }
+              ],
+              "style": "normal"
+            }
+          ],
+          "headline": "Does TIE do Design-Build or does it take a Design-Bid-Build approach?",
+          "rowMedia": {
+            "_type": "media",
+            "mediaType": "image"
+          }
+        },
+        {
+          "_type": "row",
+          "blockText": [
+            {
+              "_type": "block",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Our rental estimates are informed by a blend of AirDNA data and local comparables. We set prices that are supported by the market yet avoid participating in a race to the bottom. In the regions we operate, the existing housing stock often falls short. Our distinct design and placemaking landscape strategy results in higher rental rates. Therefore, in our Pro Forma, we set rental rates slightly above the median prices from AirDNA, reflecting our design's value. We maintain a conservative stance on occupancy rates."
+                }
+              ],
+              "style": "normal"
+            }
+          ],
+          "headline": "Where do the rental figures come from?",
+          "rowMedia": {
+            "_type": "media",
+            "mediaType": "image"
+          }
+        },
+        {
+          "_type": "row",
+          "blockText": [
+            {
+              "_type": "block",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "We’re working toward better supporting our clients on the rental side. With over 20,000 inquiries for TIE services, we have tailored our standards and development opportunities to fit the needs of our clients and the market. Although most of our audience may not undertake a TIE project directly, they are enthusiastic supporters. We aim to offer them opportunities to experience staying in a TIE property. Efforts are underway to facilitate this more effectively."
+                }
+              ],
+              "style": "normal"
+            }
+          ],
+          "headline": "Will TIE be able to support me on the rental side?",
+          "rowMedia": {
+            "_type": "media",
+            "mediaType": "image"
+          }
+        },
+        {
+          "_type": "row",
+          "blockText": [
+            {
+              "_type": "block",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Our figures are estimates, but they are grounded in real numbers coming from current TIE projects. With over forty active projects in the Hudson Valley, we have a clear understanding of construction costs. Groundwork expenses do differ based on each lot, taking into account factors such as house location, land grade, forest clearing, and more. We assess each lot individually to estimate these costs."
+                }
+              ],
+              "style": "normal"
+            }
+          ],
+          "headline": "How accurate are our construction numbers?",
+          "rowMedia": {
+            "_type": "media",
+            "mediaType": "image"
+          }
+        },
+        {
+          "_type": "row",
+          "blockText": [
+            {
+              "_type": "block",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "We are happy to do as much or as little at once as our clients have an appetite for. People live with their properties over time and we like to break it up into chunks they can break up over time. Some of the main reasons we phase our projects are so that we can set a clear and feasible financial strategy to execute these projects. We like to think about the development in terms of what can be done upfront in cash you have on hand and what can happen behind a construction loan."
+                }
+              ],
+              "style": "normal"
+            }
+          ],
+          "headline": "Why do you take phased approach to development?",
+          "rowMedia": {
+            "_type": "media",
+            "mediaType": "image"
+          }
+        },
+        {
+          "_type": "row",
+          "blockText": [
+            {
+              "_type": "block",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "TIE projects are private property, but if you reach out to hello@tie.com we can set you up with a driving tour so that you can see built and in-construction TIE projects."
+                }
+              ],
+              "style": "normal"
+            }
+          ],
+          "headline": "Can I see other TIE houses?",
+          "rowMedia": {
+            "_type": "media",
+            "mediaType": "image"
+          }
+        }
+      ],
+      "wMedia": false
+    }
+  ],
+  "seo": {
+    "_type": "seo",
+    "description": "Woodland Road offers a unique position to develop a Starter Home in a sought-after neighborhood.",
+    "image": {
+      "_type": "image",
+      "asset": {
+        "url": "https://cdn.sanity.io/images/xi1ruvdt/production/cb20f6045bd543fcfb6ddd1dab9ca1c5dfdda84d-2500x1406.jpg",
+        "_ref": "image-cb20f6045bd543fcfb6ddd1dab9ca1c5dfdda84d-2500x1406-jpg",
+        "_type": "reference"
+      }
+    },
+    "noindex": false,
+    "title": "Woodland Road"
+  }
+}

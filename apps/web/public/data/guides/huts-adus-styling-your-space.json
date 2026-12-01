@@ -1,0 +1,215 @@
+{
+  "id": "SvFU5e07I8YBFdrQfeecTv",
+  "title": "TIE ADUs: Styling Your Space",
+  "slug": "huts-adus-styling-your-space",
+  "date": "2022-08-29",
+  "author": "",
+  "heroImage": "https://cdn.sanity.io/images/xi1ruvdt/production/31c5805ae97570545142721528ccc6e358a3ed8f-1440x800.png",
+  "categories": [
+    {
+      "id": "a34cf5c5-7956-45dc-a9ac-8733d4864fc2",
+      "title": "Design",
+      "slug": "design"
+    }
+  ],
+  "content": [
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Space"
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": ""
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Although your ADU will have a small footprint, it is sure to have a big impact depending on how you plan to use it. Whether this space will become your private zen sanctuary, or a rental property to earn extra income, the styling of this small space will be key to how much it’s enjoyed. In this guide, we will explore some small space styling considerations."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": ""
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "image",
+      "asset": {
+        "url": "https://cdn.sanity.io/images/xi1ruvdt/production/356d45d3c36f188d40a549dc049435aea84b9e0f-489x606.png",
+        "_ref": "image-356d45d3c36f188d40a549dc049435aea84b9e0f-489x606-png"
+      }
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Multi-functionality"
+        }
+      ],
+      "markDefs": [],
+      "style": "h4"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Make this small space big on flexibility and multi-functionality. Depending on how you plan to use your ADU, it may be an Airbnb over the weekend and your private yoga retreat and office during the week. Utilizing multipurpose pieces and décor items will help you move effortlessly from one use to the next."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Timeless Design"
+        }
+      ],
+      "markDefs": [],
+      "style": "h4"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Design your space to be timeless, rather than trendy, with a neutral color palette for easy accessorizing. This will create the most flexibility and less need for future renovations. If you decide to go bold in some of your colors and patterns, be sure to select them thoughtfully without a lot of competing elements."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": ""
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "image",
+      "asset": {
+        "url": "https://cdn.sanity.io/images/xi1ruvdt/production/9d85c4d1299ad2acfa196c64519073d155ef7ea1-442x455.png",
+        "_ref": "image-9d85c4d1299ad2acfa196c64519073d155ef7ea1-442x455-png"
+      }
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Less is More"
+        }
+      ],
+      "markDefs": [],
+      "style": "h4"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Quite literally. The less “stuff” you put in your ADU, the more space there will be for living. Keeping the floors clear and shelves uncluttered will keep the space feeling breezy and peaceful."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Natural Light"
+        }
+      ],
+      "markDefs": [],
+      "style": "h4"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "When designing your small space, it will be essential to take advantage of both natural light and outdoor access. The daylight will make the space feel larger and seamless access to the outdoors for dining and entertaining will increase the footprint."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": ""
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "image",
+      "asset": {
+        "url": "https://cdn.sanity.io/images/xi1ruvdt/production/c07ae8287e837a457c531d5a2e45516ac49335ac-623x710.png",
+        "_ref": "image-c07ae8287e837a457c531d5a2e45516ac49335ac-623x710-png"
+      }
+    }
+  ],
+  "seo": {
+    "image": {
+      "_type": "image",
+      "asset": {
+        "url": "https://cdn.sanity.io/images/xi1ruvdt/production/31c5805ae97570545142721528ccc6e358a3ed8f-1440x800.png",
+        "_ref": "image-31c5805ae97570545142721528ccc6e358a3ed8f-1440x800-png"
+      }
+    }
+  }
+}

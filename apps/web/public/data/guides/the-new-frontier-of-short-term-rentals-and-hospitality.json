@@ -1,0 +1,122 @@
+{
+  "id": "7c88f06a-f822-4cb5-b878-76f901674b04",
+  "title": "The New Frontier of Short-Term Rentals and Hospitality",
+  "slug": "the-new-frontier-of-short-term-rentals-and-hospitality",
+  "date": "2026-08-12",
+  "author": "Wayne Congar",
+  "heroImage": "https://cdn.sanity.io/images/xi1ruvdt/production/cc94a5ec5365a90efd04e1376f396024aa317387-1920x1080.jpg",
+  "categories": [
+    {
+      "id": "3e75edd6-ed46-4a18-8d20-d8d0be683396",
+      "title": "Ideas",
+      "slug": "ideas"
+    }
+  ],
+  "content": [
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "There’s a lot of buzz in the hospitality world right now around landscape hotels. And for good reason. Big box hospitality brands like Aman and lots of boutique operators are trying to break in, which signals that it’s the new frontier in short-term stays."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": ""
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "But there’s a big misconception about these properties. Because landscape + cabins does not equal “landscape hotel.”"
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": ""
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Take a look at this landscape-focused micro-hospitality resort we designed in West Virginia. There are 11 units, each of which is carefully positioned on the sloped land to provide a sense of privacy. But there are boardwalks and shared outdoor amenities tying them together to foster social connection when it’s welcome."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "image",
+      "asset": {
+        "url": "https://cdn.sanity.io/images/xi1ruvdt/production/1311f18cafbe0d5084442701b62f938511b1c901-1920x1627.jpg",
+        "_ref": "image-1311f18cafbe0d5084442701b62f938511b1c901-1920x1627-jpg",
+        "_type": "reference"
+      }
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Windows are positioned for seclusion, but also for views and natural light. Units are clustered to appeal to larger groups but fitted with separate outdoor spaces for secluded relaxation. This is a true landscape hotel. It lets the land lead the design, and it appeals just as much to a couple looking for a quiet getaway as it does to a larger group that needs space to sprawl."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "image",
+      "asset": {
+        "url": "https://cdn.sanity.io/images/xi1ruvdt/production/4228cfd5e1ead036ca9e1627bfac00f30e9435c2-1286x723.jpg",
+        "_ref": "image-4228cfd5e1ead036ca9e1627bfac00f30e9435c2-1286x723-jpg",
+        "_type": "reference"
+      }
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "You can’t just slap a bunch of structures on a parcel, open up bookings, and expect to create an unforgettable experience. You need the landscape to be the draw but also the mechanism that lets the property work on multiple levels."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    }
+  ],
+  "seo": {
+    "_type": "seo",
+    "noindex": false,
+    "title": "The New Frontier of Short-Term Rentals and Hospitality"
+  }
+}

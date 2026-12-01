@@ -1,0 +1,489 @@
+{
+  "id": "8wiG5O6ERK7AkJfCmCWf7F",
+  "title": "TIE ADU Plans : FAQs",
+  "slug": "huts-adu-plans-faqs",
+  "date": "2022-08-29",
+  "author": "",
+  "heroImage": "https://cdn.sanity.io/images/xi1ruvdt/production/ef2920eaec280b3e3a6f0b354f88826c21d913bc-1440x800.png",
+  "categories": [
+    {
+      "id": "a34cf5c5-7956-45dc-a9ac-8733d4864fc2",
+      "title": "Design",
+      "slug": "design"
+    }
+  ],
+  "content": [
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "You are one step closer to creating a little space of your own! Read on to find answers to all of our most frequently asked questions about the TIE ADU plans."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "How detailed are the plans?"
+        }
+      ],
+      "markDefs": [],
+      "style": "h4"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Very. Our construction documents include exterior and interior details designed and vetted by our licensed architectural team, engineers and consulting contractors. We include comprehensive construction details for framing, insulation, siding, roofing, window and door installation, stove and ventilation, interior millwork, and everything else that goes into the construction of your TIE ADU."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Do the ADUs have bathrooms and showers?"
+        }
+      ],
+      "markDefs": [],
+      "style": "h4"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Yes. The Cottage, Entertainer and Bunkhouse are all designed for a full bathroom with toilet, shower and sink for both on-grid and off-grid configurations. The Little Cottage is designed for a toilet, sink, and outdoor shower."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Is the pricing a good deal?"
+        }
+      ],
+      "markDefs": [],
+      "style": "h4"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "We think so. The cost of our plans represent +/- 4% of the total construction cost. They are designed by our truly world-class architectural team that cut their teeth at Pritzker-prize winning architectural firms before focusing on small scale design and construction with TIE."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Will TIE guide me through the process?"
+        }
+      ],
+      "markDefs": [],
+      "style": "h4"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Our construction documents are the primary guidance, for both you and your build team. The plans are detailed with comprehensive notes. We’ll be able to field select questions submitted to adu@huts.nyc and offer a complimentary review call. Due to volume, further architectural or contractor guidance will be limited and assessed on a per need basis."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Will it work in my area?"
+        }
+      ],
+      "markDefs": [],
+      "style": "h4"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Our ADUs are designed for harsh conditions, with insulating properties that are sufficient for the high peaks of the Adirondacks, where temperatures throughout the year can swing by as much as 130 degrees Fahrenheit. In all likelihood, you live in a much more temperate environment, and our ADU designs are over-engineered for those conditions."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Can I return the plans if I decide not to build?"
+        }
+      ],
+      "markDefs": [],
+      "style": "h4"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "All plan sales are final and we’re unable to accept returns and provide refunds. Once we deliver the plans digitally and physically, they’re yours to build according to our terms of use and licensing agreement."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "How do the systems work?"
+        }
+      ],
+      "markDefs": [],
+      "style": "h4"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "We’ve engineered systems designs for both on- and offgrid living situations. Our preferred product specifications for power, climate, water and waste are included in every set of plans."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Can I modify the plans?"
+        }
+      ],
+      "markDefs": [],
+      "style": "h4"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "For our ADUs, we don’t offer customization services. We also do not provide source design files for our plans. These are fully-baked design and construction plans that we believe in, as-is. However, you can make modifications in the field with your contractor during the build process which will then be your responsibility to properly detail and execute."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Is this a good investment?"
+        }
+      ],
+      "markDefs": [],
+      "style": "h4"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "We really think so, particularly if you plan on renting it out. Let’s use an example. Let’s say you’re building the Cottage model in the central Catskills in New York. On average, The Cottage will cost about $60,000 in the Modern Barn material palette and using our Off Grid systems design. The Cottage will be able to attract year-round rentals from individuals, couples and small families, with an average rental rate of +/- $200/night and an average annualized occupancy rate of 70%. 70% of nights = 255 nights x $200/night = $51,100 annual gross rental. Assume 25% of revenue goes towards marketing and maintenance, and a reasonable annual rental rate is $38,325. The cabin would have paid for itself within 22 months."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "If I choose offgrid, does this preclude me from going on-grid later?"
+        }
+      ],
+      "markDefs": [],
+      "style": "h4"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Definitely not. You’ll have the ability to make your systems design more robust as you go. Feel free to start with an inexpensive, camp-y set-up and slowly transition to a full well, septic, and solar array over time."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Are these pre-built/modular/panelized?"
+        }
+      ],
+      "markDefs": [],
+      "style": "h4"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "While based on a 10’x10’ grid design, these are not pre-fabricated or panelized structures. They are traditional framed structures that you will engage with a contractor of your choosing to build."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Does TIE supply the materials?"
+        }
+      ],
+      "markDefs": [],
+      "style": "h4"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "No, your materials will be supplied by your local lumber yard or by your contractor. The required constructed materials are fully defined in our construction documents and will be readily available to source regardless of where you intend to build."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Does TIE offer onsite assistance? Phone assistance?"
+        }
+      ],
+      "markDefs": [],
+      "style": "h4"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Our ADU clientele is spread throughout the country and, as such, we’re unable to offer onsite reviews or assistance. We will be able to schedule up to 30 minutes of complimentary phone assistance – you’ll receive the method to schedule professional review calls upon purchase. We have also developed a robust content library of “how-to’s” to refer to throughout the process – that content will be released to you upon purchase. The most valuable resource, however, are the construction documents themselves which answer 99% of all questions in the drawings, notes and specifications."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "How is this different from other plans I could buy online?"
+        }
+      ],
+      "markDefs": [],
+      "style": "h4"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "There are a lot of plan sellers out there. From guys on Etsy to Den Outdoors to aggregators like ePlans, you can find quick, cheap floorplans to attempt to build from. But floorplans alone really aren’t enough to build from."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "At our core, we are not plan sellers – we are a team of architects, engineers and contractors who are experts in all parts of land use, rural architecture, off-grid systems, and streamlined constructability. Our ADU product responds directly to a need that our clients have consistently expressed: a relatively low-cost, extremely high-quality architectural design solution for a small space. We’ve spent nearly a year and countless hours on R&D developing our ADU documents – these are full construction documents that any GC or relatively handy person can follow, with all structural, mechanical, electrical, plumbing and architectural details fully defined and detailed."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Will I need a permit?"
+        }
+      ],
+      "markDefs": [],
+      "style": "h4"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "This really depends on your area and use. If you’re building as a true ADU in a town or city, yes, you’ll need a permit. In rural areas – as a rule of thumb – structures under 144 square feet can be built and used without permits. However, if you’re renting or will have full-time habitants, it’s a good plan to record the structure with your town planning board. Your local contractor can help you through what should be a swift approvals process."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Are there more helpful guides about ADUs?"
+        }
+      ],
+      "markDefs": [],
+      "style": "h4"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Yes! Check out our guide to choosing a build site, selecting a contractor and styling your space."
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": "Click "
+        },
+        {
+          "_type": "span",
+          "marks": [
+            "60dd88a9-f8d9-4a05-b53a-115f4f8f0e8e"
+          ],
+          "text": "HERE"
+        },
+        {
+          "_type": "span",
+          "marks": [],
+          "text": " to purchase your very own ADU plan!"
+        }
+      ],
+      "markDefs": [
+        {
+          "_type": "inlineLink",
+          "scrollLink": false,
+          "target": true,
+          "url": "https://417pc5gkdb2.typeform.com/HutsOffGridADUS?utm_campaign=mail_adu&typeform-source=land.nyc"
+        }
+      ],
+      "style": "h4"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": ""
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    },
+    {
+      "_type": "block",
+      "children": [
+        {
+          "_type": "span",
+          "marks": [],
+          "text": ""
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    }
+  ],
+  "seo": {
+    "image": {
+      "_type": "image",
+      "asset": {
+        "url": "https://cdn.sanity.io/images/xi1ruvdt/production/ef2920eaec280b3e3a6f0b354f88826c21d913bc-1440x800.png",
+        "_ref": "image-ef2920eaec280b3e3a6f0b354f88826c21d913bc-1440x800-png"
+      }
+    }
+  }
+}
