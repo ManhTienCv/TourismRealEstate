@@ -87,49 +87,54 @@ const PortfolioPage = lazy(() =>
 const PortfolioDetailPage = lazy(() =>
   import('./pages/PortfolioDetailPage').then((m) => ({ default: m.PortfolioDetailPage }))
 );
+const NotFoundPage = lazy(() =>
+  import('./pages/NotFoundPage').then((m) => ({ default: m.NotFoundPage }))
+);
 
 const APPROACH_ROUTES = ['/the-tie-approach', '/the-huts-approach', '/how-it-works/approach'];
 const SERVICES_ROUTES = ['/our-services', '/how-it-works/services'];
 
-function parsePortfolioDetailSlug(pathname: string): string | null {
-  const clean = pathname.replace(/\/+$/, '') || '/';
-  if (clean === '/portfolio' || !clean.startsWith('/portfolio/')) {
-    return null;
-  }
-  const rawSlug = clean.slice('/portfolio/'.length).trim();
-  if (!rawSlug) return null;
-  try {
-    return decodeURIComponent(rawSlug);
-  } catch {
-    return rawSlug;
-  }
+const VALID_HOUSING_SOLUTION_SLUGS = new Set([
+  'starter-home',
+  'forever-home',
+  'second-home',
+  'hybrid-home',
+  'adu',
+  'investment-property',
+  'micro-hospitality',
+  'multi-generational',
+  'multi-gen-compound',
+  'multi-generation-compound',
+]);
+
+const VALID_STANDARD_SLUGS = new Set([
+  'adus',
+  'small-bar',
+  'medium-bar',
+  'big-bar',
+  'small-l',
+  'big-l',
+  'dogtrot',
+  'village',
+]);
+
+function normalizePathname(pathname: string): string {
+  const pathOnly = pathname.split(/[?#]/)[0] || '/';
+  return pathOnly.replace(/\/+$/, '') || '/';
 }
 
-function parseGuideDetailSlug(pathname: string): string | null {
-  const clean = pathname.replace(/\/+$/, '') || '/';
-  if (clean === '/guides' || !clean.startsWith('/guides/')) {
-    return null;
-  }
-  const rawSlug = clean.slice('/guides/'.length).trim();
+function parseSingleSegmentSlug(pathname: string, prefix: string): string | null {
+  const clean = normalizePathname(pathname);
+  const escapedPrefix = prefix.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const match = clean.match(new RegExp(`^${escapedPrefix}/([^/]+)$`));
+  if (!match) return null;
+  const rawSlug = match[1].trim();
   if (!rawSlug) return null;
   try {
-    return decodeURIComponent(rawSlug);
+    const decoded = decodeURIComponent(rawSlug);
+    return decoded && !decoded.includes('/') ? decoded : null;
   } catch {
-    return rawSlug;
-  }
-}
-
-function parseDevelopmentDetailSlug(pathname: string): string | null {
-  const clean = pathname.replace(/\/+$/, '') || '/';
-  if (clean === '/developments' || !clean.startsWith('/developments/')) {
-    return null;
-  }
-  const rawSlug = clean.slice('/developments/'.length).trim();
-  if (!rawSlug) return null;
-  try {
-    return decodeURIComponent(rawSlug);
-  } catch {
-    return rawSlug;
+    return rawSlug.includes('/') ? null : rawSlug;
   }
 }
 
@@ -141,14 +146,6 @@ export const App: React.FC = () => {
   const isConfiguratorOpen = useConfiguratorStore((s) => s.isConfiguratorOpen);
   const selectedPlanForDetail = useConfiguratorStore((s) => s.selectedPlanForDetail);
   const selectedProjectSlug = useConfiguratorStore((s) => s.selectedProjectSlug);
-  const setActiveTab = useConfiguratorStore((s) => s.setActiveTab);
-  const openSolutionDetail = useConfiguratorStore((s) => s.openSolutionDetail);
-  const closeSolutionDetail = useConfiguratorStore((s) => s.closeSolutionDetail);
-  const openStandardDetail = useConfiguratorStore((s) => s.openStandardDetail);
-  const closeStandardDetail = useConfiguratorStore((s) => s.closeStandardDetail);
-  const openWhatIsAStandard = useConfiguratorStore((s) => s.openWhatIsAStandard);
-  const closeWhatIsAStandard = useConfiguratorStore((s) => s.closeWhatIsAStandard);
-  const closeConfigurator = useConfiguratorStore((s) => s.closeConfigurator);
 
   const [pathname, setPathname] = React.useState<string>(() =>
     typeof window !== 'undefined' ? window.location.pathname : '/'
@@ -156,18 +153,10 @@ export const App: React.FC = () => {
   const [search, setSearch] = React.useState<string>(() =>
     typeof window !== 'undefined' ? window.location.search : ''
   );
-  const [portfolioDetailSlug, setPortfolioDetailSlug] = React.useState<string | null>(() =>
-    typeof window !== 'undefined' ? parsePortfolioDetailSlug(window.location.pathname) : null
-  );
-  const [guideDetailSlug, setGuideDetailSlug] = React.useState<string | null>(() =>
-    typeof window !== 'undefined' ? parseGuideDetailSlug(window.location.pathname) : null
-  );
-  const [developmentDetailSlug, setDevelopmentDetailSlug] = React.useState<string | null>(() =>
-    typeof window !== 'undefined' ? parseDevelopmentDetailSlug(window.location.pathname) : null
-  );
-  const normalizedPath = pathname.replace(/\/+$/, '') || '/';
-  const isGetStarted =
-    normalizedPath === '/get-started' || normalizedPath.startsWith('/get-started/');
+
+  const normalizedPath = normalizePathname(pathname);
+  const isHomePage = normalizedPath === '/';
+  const isGetStarted = normalizedPath === '/get-started';
   const isLandReportPage = normalizedPath === '/land-report';
   const isToolsPage = normalizedPath === '/tools';
   const isAuthRegisterPage = normalizedPath === '/auth/register';
@@ -187,13 +176,43 @@ export const App: React.FC = () => {
   const isTermsOfUsePage = normalizedPath === '/legal/terms-of-use';
   const isCoreStaticPage =
     isAboutPage || isContactPage || isPrivacyPolicyPage || isTermsOfUsePage;
-  const isGuidesIndexPage = normalizedPath === '/guides' && !guideDetailSlug;
-  const isDevelopmentsIndexPage = normalizedPath === '/developments' && !developmentDetailSlug;
+  const portfolioDetailSlug = parseSingleSegmentSlug(normalizedPath, '/portfolio');
+  const guideDetailSlug = parseSingleSegmentSlug(normalizedPath, '/guides');
+  const developmentDetailSlug = parseSingleSegmentSlug(normalizedPath, '/developments');
+  const rawStandardSlug = parseSingleSegmentSlug(normalizedPath, '/standards');
+  const validStandardSlug =
+    rawStandardSlug && VALID_STANDARD_SLUGS.has(rawStandardSlug) ? rawStandardSlug : null;
+  const rawSolutionSlug = parseSingleSegmentSlug(normalizedPath, '/housing-solutions');
+  const validSolutionSlug =
+    rawSolutionSlug && VALID_HOUSING_SOLUTION_SLUGS.has(rawSolutionSlug)
+      ? rawSolutionSlug
+      : null;
+  const isPortfolioIndexPage = normalizedPath === '/portfolio';
+  const isGuidesIndexPage = normalizedPath === '/guides';
+  const isDevelopmentsIndexPage = normalizedPath === '/developments';
   const isFieldReportPage =
     normalizedPath === '/the-field-report' || normalizedPath === '/field-report';
   const isApproachPage = APPROACH_ROUTES.includes(normalizedPath);
   const isServicesPage = SERVICES_ROUTES.includes(normalizedPath);
-  const isPortfolioIndexPage = normalizedPath === '/portfolio' && !portfolioDetailSlug;
+  const isWhatIsAStandardPage =
+    normalizedPath === '/what-is-a-standard' || normalizedPath === '/standards';
+  const isNotFoundPage =
+    !isHomePage &&
+    !isStandalonePage &&
+    !isQuizSuccess &&
+    !isCoreStaticPage &&
+    !portfolioDetailSlug &&
+    !isPortfolioIndexPage &&
+    !guideDetailSlug &&
+    !isGuidesIndexPage &&
+    !developmentDetailSlug &&
+    !isDevelopmentsIndexPage &&
+    !isApproachPage &&
+    !isServicesPage &&
+    !isFieldReportPage &&
+    !isWhatIsAStandardPage &&
+    !validStandardSlug &&
+    !validSolutionSlug;
   const isPortfolioMapView = React.useMemo(() => {
     if (!isPortfolioIndexPage) return false;
     const params = new URLSearchParams(search);
@@ -201,111 +220,84 @@ export const App: React.FC = () => {
     return params.get('view') !== 'grid';
   }, [isPortfolioIndexPage, search]);
 
-  // Sync route /housing-solutions/:slug, /standards/:slug, /what-is-a-standard, /the-tie-approach, /our-services, /portfolio, /portfolio/:slug, /field-report, /get-started, /about, /contact, /legal/*, /land-report, /tools, /auth/*, and /space-planner with browser history
+  // Sync URL with browser history and keep Zustand store aligned without mutating history on unmatched/404 paths
   useEffect(() => {
     const handlePopState = () => {
       const path = window.location.pathname;
-      const cleanPath = path.replace(/\/+$/, '') || '/';
-      const detailSlug = parsePortfolioDetailSlug(path);
-      const nextGuideSlug = parseGuideDetailSlug(path);
-      const nextDevSlug = parseDevelopmentDetailSlug(path);
+      const cleanPath = normalizePathname(path);
+      const nextPortfolioSlug = parseSingleSegmentSlug(cleanPath, '/portfolio');
+      const nextStandardSlug = parseSingleSegmentSlug(cleanPath, '/standards');
+      const nextSolutionSlug = parseSingleSegmentSlug(cleanPath, '/housing-solutions');
+
       setPathname(path);
       setSearch(window.location.search);
-      setPortfolioDetailSlug(detailSlug);
-      setGuideDetailSlug(nextGuideSlug);
-      setDevelopmentDetailSlug(nextDevSlug);
 
-      if (detailSlug) {
-        closeSolutionDetail();
-        closeStandardDetail();
-        closeWhatIsAStandard();
-        setActiveTab('portfolio');
-      } else if (cleanPath === '/portfolio') {
-        closeSolutionDetail();
-        closeStandardDetail();
-        closeWhatIsAStandard();
-        setActiveTab('portfolio');
-      } else if (
-        nextGuideSlug ||
-        cleanPath === '/guides' ||
-        nextDevSlug ||
-        cleanPath === '/developments'
-      ) {
-        closeSolutionDetail();
-        closeStandardDetail();
-        closeWhatIsAStandard();
-      } else if (path.startsWith('/housing-solutions/')) {
-        const slug = path.replace('/housing-solutions/', '').replace(/\/$/, '');
-        if (slug) {
-          openSolutionDetail(slug);
-        }
+      if (nextPortfolioSlug || cleanPath === '/portfolio') {
+        useConfiguratorStore.setState({
+          selectedSolutionSlug: null,
+          selectedStandardSlug: null,
+          isWhatIsAStandard: false,
+          activeTab: 'portfolio',
+        });
+      } else if (nextSolutionSlug && VALID_HOUSING_SOLUTION_SLUGS.has(nextSolutionSlug)) {
+        useConfiguratorStore.setState({
+          selectedSolutionSlug: nextSolutionSlug,
+          selectedStandardSlug: null,
+          isWhatIsAStandard: false,
+          activeTab: 'home',
+        });
       } else if (cleanPath === '/what-is-a-standard' || cleanPath === '/standards') {
-        openWhatIsAStandard();
-      } else if (path.startsWith('/standards/')) {
-        let slug = path.replace('/standards/', '').replace(/\/$/, '');
-        if (slug === 'adu') slug = 'adus';
-        if (slug) {
-          openStandardDetail(slug);
-        }
-      } else if (APPROACH_ROUTES.includes(cleanPath) || SERVICES_ROUTES.includes(cleanPath)) {
-        closeSolutionDetail();
-        closeStandardDetail();
-        closeWhatIsAStandard();
+        useConfiguratorStore.setState({
+          selectedSolutionSlug: null,
+          selectedStandardSlug: null,
+          isWhatIsAStandard: true,
+          activeTab: 'standards',
+        });
+      } else if (nextStandardSlug && VALID_STANDARD_SLUGS.has(nextStandardSlug)) {
+        useConfiguratorStore.setState({
+          selectedSolutionSlug: null,
+          selectedStandardSlug: nextStandardSlug,
+          isWhatIsAStandard: false,
+          activeTab: 'home',
+        });
       } else if (cleanPath === '/the-field-report' || cleanPath === '/field-report') {
-        closeSolutionDetail();
-        closeStandardDetail();
-        closeWhatIsAStandard();
-      } else if (
-        cleanPath === '/get-started' ||
-        cleanPath.startsWith('/get-started/') ||
-        cleanPath === '/results/success' ||
-        cleanPath === '/land-report' ||
-        cleanPath === '/tools' ||
-        cleanPath === '/auth/register' ||
-        cleanPath === '/auth/login' ||
-        cleanPath === '/space-planner'
-      ) {
-        closeConfigurator();
-        closeSolutionDetail();
-        closeStandardDetail();
-        closeWhatIsAStandard();
-        setActiveTab('home');
-      } else if (
-        cleanPath === '/about' ||
-        cleanPath === '/company' ||
-        cleanPath === '/contact' ||
-        cleanPath === '/legal/privacy-policy' ||
-        cleanPath === '/legal/terms-of-use'
-      ) {
-        closeSolutionDetail();
-        closeStandardDetail();
-        closeWhatIsAStandard();
-        setActiveTab('home');
-      } else if (path === '/' || path === '') {
-        setActiveTab('home');
+        useConfiguratorStore.setState({
+          selectedSolutionSlug: null,
+          selectedStandardSlug: null,
+          isWhatIsAStandard: false,
+          activeTab: 'field-report',
+        });
+      } else {
+        const shouldCloseWizard =
+          cleanPath === '/get-started' ||
+          cleanPath === '/results/success' ||
+          cleanPath === '/land-report' ||
+          cleanPath === '/tools' ||
+          cleanPath === '/auth/register' ||
+          cleanPath === '/auth/login' ||
+          cleanPath === '/space-planner';
+        useConfiguratorStore.setState({
+          selectedSolutionSlug: null,
+          selectedStandardSlug: null,
+          isWhatIsAStandard: false,
+          activeTab: 'home',
+          ...(shouldCloseWizard ? { isConfiguratorOpen: false } : {}),
+        });
       }
     };
 
     const originalPushState = window.history.pushState;
     window.history.pushState = function (...args) {
       originalPushState.apply(this, args);
-      const nextPath = window.location.pathname;
-      setPathname(nextPath);
+      setPathname(window.location.pathname);
       setSearch(window.location.search);
-      setPortfolioDetailSlug(parsePortfolioDetailSlug(nextPath));
-      setGuideDetailSlug(parseGuideDetailSlug(nextPath));
-      setDevelopmentDetailSlug(parseDevelopmentDetailSlug(nextPath));
     };
 
     const originalReplaceState = window.history.replaceState;
     window.history.replaceState = function (...args) {
       originalReplaceState.apply(this, args);
-      const nextPath = window.location.pathname;
-      setPathname(nextPath);
+      setPathname(window.location.pathname);
       setSearch(window.location.search);
-      setPortfolioDetailSlug(parsePortfolioDetailSlug(nextPath));
-      setGuideDetailSlug(parseGuideDetailSlug(nextPath));
-      setDevelopmentDetailSlug(parseDevelopmentDetailSlug(nextPath));
     };
 
     handlePopState();
@@ -315,25 +307,12 @@ export const App: React.FC = () => {
       window.history.replaceState = originalReplaceState;
       window.removeEventListener('popstate', handlePopState);
     };
-  }, [
-    setActiveTab,
-    openSolutionDetail,
-    closeSolutionDetail,
-    openStandardDetail,
-    closeStandardDetail,
-    openWhatIsAStandard,
-    closeWhatIsAStandard,
-    closeConfigurator,
-  ]);
+  }, []);
 
   // Keep pathname updated with internal store changes
   useEffect(() => {
-    const nextPath = window.location.pathname;
-    setPathname(nextPath);
+    setPathname(window.location.pathname);
     setSearch(window.location.search);
-    setPortfolioDetailSlug(parsePortfolioDetailSlug(nextPath));
-    setGuideDetailSlug(parseGuideDetailSlug(nextPath));
-    setDevelopmentDetailSlug(parseDevelopmentDetailSlug(nextPath));
   }, [activeTab, selectedSolutionSlug, selectedStandardSlug, isWhatIsAStandard]);
 
   // Initialize Lenis Momentum / Inertia Scrolling (Matches Huts.com smooth luxury scroll physics)
@@ -494,23 +473,23 @@ export const App: React.FC = () => {
               <Suspense fallback={<div className="min-h-screen bg-[#FAF7ED]" />}>
                 <OurServicesPage />
               </Suspense>
-            ) : isFieldReportPage || activeTab === 'field-report' ? (
+            ) : isFieldReportPage ? (
               <Suspense fallback={<div className="min-h-screen bg-[#FAF7ED]" />}>
                 <FieldReportPage />
               </Suspense>
-            ) : isWhatIsAStandard || activeTab === 'standards' ? (
+            ) : isWhatIsAStandardPage ? (
               <Suspense fallback={<div className="min-h-screen bg-[#FAF7ED]" />}>
                 <WhatIsAStandardPage />
               </Suspense>
-            ) : selectedStandardSlug ? (
+            ) : validStandardSlug ? (
               <Suspense fallback={<div className="min-h-screen bg-[#FAF7ED]" />}>
-                <StandardDetailPage slug={selectedStandardSlug} />
+                <StandardDetailPage slug={validStandardSlug} />
               </Suspense>
-            ) : selectedSolutionSlug ? (
+            ) : validSolutionSlug ? (
               <Suspense fallback={<div className="min-h-screen bg-[#FAF7ED]" />}>
-                <HousingSolutionPage slug={selectedSolutionSlug} />
+                <HousingSolutionPage slug={validSolutionSlug} />
               </Suspense>
-            ) : (
+            ) : isHomePage ? (
               <>
                 {/* 01. Hero with wide cinematic photography, headline & pro-forma teaser */}
                 <HeroSection />
@@ -530,6 +509,10 @@ export const App: React.FC = () => {
                 {/* 07. Client Testimonial & 4 Massive Stat Counters (200K+, 18, ±5.0%, 5,000+) */}
                 <TrustMetricsSection />
               </>
+            ) : (
+              <Suspense fallback={<div className="min-h-screen bg-[#FAF7ED]" />}>
+                <NotFoundPage />
+              </Suspense>
             )}
           </motion.div>
       </main>
@@ -541,7 +524,7 @@ export const App: React.FC = () => {
         {selectedProjectSlug && <PortfolioGalleryModal />}
       </Suspense>
 
-      {/* PreFooterBanner & Footer Group (Always stacked above sticky sections with z-20; hidden on standalone layouts, full-viewport Map View, PortfolioDetailPage, FieldReportPage, Guides, Developments, QuizSuccessPage, and Core Static Pages) */}
+      {/* PreFooterBanner & Footer Group (Always stacked above sticky sections with z-20; hidden on standalone layouts, full-viewport Map View, PortfolioDetailPage, FieldReportPage, Guides, Developments, QuizSuccessPage, Core Static Pages, and NotFoundPage) */}
       {!isPortfolioMapView &&
         !portfolioDetailSlug &&
         !guideDetailSlug &&
@@ -552,7 +535,7 @@ export const App: React.FC = () => {
         !isQuizSuccess &&
         !isCoreStaticPage &&
         !isFieldReportPage &&
-        activeTab !== 'field-report' && (
+        !isNotFoundPage && (
         <div className="relative z-20">
           {!isStandalonePage && <PreFooterBanner />}
           <Footer hasPreFooter={!isStandalonePage} />

@@ -7,6 +7,50 @@ import { MenuType } from './navbar/navbarData';
 import { PlusCrossIcon } from './navbar/PlusCrossIcon';
 import { MobileMenuDrawer } from './navbar/MobileMenuDrawer';
 import { HutsButton } from './HutsButton';
+import portfolioIndexRaw from '../../data/portfolioIndex.json';
+import developmentsIndexRaw from '../../data/developmentsIndex.json';
+
+const VALID_DARK_HERO_PORTFOLIO_SLUGS = new Set(
+  (portfolioIndexRaw as { projects?: Array<{ slug?: string; hidePage?: boolean }> }).projects
+    ?.filter((p) => p.slug && !p.hidePage)
+    .map((p) => p.slug as string) || []
+);
+
+const VALID_DARK_HERO_DEVELOPMENT_SLUGS = new Set(
+  (developmentsIndexRaw as { developments?: Array<{ slug?: string }> }).developments
+    ?.filter((d) => d.slug)
+    .map((d) => d.slug as string) || []
+);
+
+const VALID_DARK_HERO_STANDARD_SLUGS = new Set([
+  'adus',
+  'small-bar',
+  'medium-bar',
+  'big-bar',
+  'small-l',
+  'big-l',
+  'dogtrot',
+  'village',
+]);
+
+function normalizeNavbarPathname(pathname: string): string {
+  const pathOnly = pathname.split(/[?#]/)[0] || '/';
+  return pathOnly.replace(/\/+$/, '') || '/';
+}
+
+function parseNavbarSingleSegmentSlug(pathname: string, prefix: string): string | null {
+  const escapedPrefix = prefix.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const match = pathname.match(new RegExp(`^${escapedPrefix}/([^/]+)$`));
+  if (!match) return null;
+  const rawSlug = match[1].trim();
+  if (!rawSlug) return null;
+  try {
+    const decoded = decodeURIComponent(rawSlug);
+    return decoded && !decoded.includes('/') ? decoded : null;
+  } catch {
+    return rawSlug.includes('/') ? null : rawSlug;
+  }
+}
 
 interface MegaMenuItem {
   slug: string;
@@ -204,6 +248,8 @@ export const MegaMenuNavbar: React.FC = () => {
   const openWhatIsAStandard = useConfiguratorStore((s) => s.openWhatIsAStandard);
   const closeWhatIsAStandard = useConfiguratorStore((s) => s.closeWhatIsAStandard);
   const selectedSolutionSlug = useConfiguratorStore((s) => s.selectedSolutionSlug);
+  const selectedStandardSlug = useConfiguratorStore((s) => s.selectedStandardSlug);
+  const isWhatIsAStandard = useConfiguratorStore((s) => s.isWhatIsAStandard);
 
   const [activeMenu, setActiveMenu] = useState<MenuType>(null);
   const lastActiveMenuRef = useRef<MenuType>('solutions');
@@ -399,62 +445,54 @@ export const MegaMenuNavbar: React.FC = () => {
   }, [closeSolutionDetail, closeStandardDetail, closeWhatIsAStandard]);
 
   const [currentPathname, setCurrentPathname] = useState<string>(() =>
-    typeof window !== 'undefined' ? window.location.pathname.replace(/\/$/, '') : ''
+    typeof window !== 'undefined' ? normalizeNavbarPathname(window.location.pathname) : '/'
   );
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
     const syncPath = () => {
-      setCurrentPathname(window.location.pathname.replace(/\/$/, ''));
+      setCurrentPathname(normalizeNavbarPathname(window.location.pathname));
     };
     window.addEventListener('popstate', syncPath);
     return () => window.removeEventListener('popstate', syncPath);
   }, []);
 
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    setCurrentPathname(normalizeNavbarPathname(window.location.pathname));
+  }, [activeTab, selectedSolutionSlug, selectedStandardSlug, isWhatIsAStandard]);
+
   const isMenuOpen = activeMenu !== null;
-  const isPortfolioIndex = currentPathname === '/portfolio';
-  const isPortfolioDetail = currentPathname.startsWith('/portfolio/');
-  const isGuidesRoute = currentPathname === '/guides' || currentPathname.startsWith('/guides/');
-  const isDevelopmentsIndex = currentPathname === '/developments';
-  const isDevelopmentDetail = currentPathname.startsWith('/developments/');
-  const isResultsSuccess = currentPathname === '/results/success';
-  const isCoreStaticLightPage = [
-    '/about',
-    '/company',
-    '/contact',
-    '/legal/privacy-policy',
-    '/legal/terms-of-use',
-  ].includes(currentPathname);
+  const normalizedPathname = normalizeNavbarPathname(currentPathname);
+  const isPortfolioIndex = normalizedPathname === '/portfolio';
+  const portfolioDetailSlug = parseNavbarSingleSegmentSlug(normalizedPathname, '/portfolio');
+  const developmentDetailSlug = parseNavbarSingleSegmentSlug(normalizedPathname, '/developments');
+  const standardDetailSlug = parseNavbarSingleSegmentSlug(normalizedPathname, '/standards');
+
+  const isValidPortfolioDetail =
+    portfolioDetailSlug !== null && VALID_DARK_HERO_PORTFOLIO_SLUGS.has(portfolioDetailSlug);
+  const isValidDevelopmentDetail =
+    developmentDetailSlug !== null &&
+    VALID_DARK_HERO_DEVELOPMENT_SLUGS.has(developmentDetailSlug);
+  const isValidStandardDetail =
+    standardDetailSlug !== null && VALID_DARK_HERO_STANDARD_SLUGS.has(standardDetailSlug);
+
+  // Chỉ bật chế độ chữ trắng (nav-white) cho Trang chủ (/) và đúng 1-segment slug hợp lệ có Hero tối.
+  // Mọi trang nền sáng và mọi đường dẫn 404 (sai slug hoặc dư segment) luôn dùng chữ tối #1E1414.
+  const isDarkHeroRoute =
+    normalizedPathname === '/' ||
+    isValidPortfolioDetail ||
+    isValidDevelopmentDetail ||
+    isValidStandardDetail;
+
   const isSolid =
     isScrolled ||
     isHeaderHovered ||
     isMenuOpen ||
     mobileMenuOpen ||
-    (!isPortfolioDetail &&
-      !isPortfolioIndex &&
-      !isDevelopmentDetail &&
-      !isDevelopmentsIndex &&
-      !isResultsSuccess &&
-      !isCoreStaticLightPage &&
-      activeTab !== 'home') ||
+    isWhatIsAStandard ||
     selectedSolutionSlug !== null;
-  const isLightHeroPage = [
-    '/the-tie-approach',
-    '/the-huts-approach',
-    '/how-it-works/approach',
-    '/our-services',
-    '/how-it-works/services',
-    '/portfolio',
-    '/the-field-report',
-    '/field-report',
-    '/results/success',
-    '/about',
-    '/company',
-    '/contact',
-    '/legal/privacy-policy',
-    '/legal/terms-of-use',
-  ].includes(currentPathname);
-  const isDarkText = isSolid || isLightHeroPage || isGuidesRoute || isDevelopmentsIndex;
+  const isDarkText = isSolid || !isDarkHeroRoute;
 
   // Navbar chỉ ẩn khi isHidden === true VÀ người dùng KHÔNG mở menu / KHÔNG hover trên navbar / KHÔNG mở mobile drawer
   const shouldHideNavbar = isHidden && !isMenuOpen && !isHeaderHovered && !mobileMenuOpen;

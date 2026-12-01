@@ -9,10 +9,17 @@ import {
   TextBlockModule,
 } from '../components/portfolio/PortfolioDetailModules';
 import { TabbedNav, TabbedNavItem } from '../components/resources/TabbedNav';
-import { HutsButton } from '../components/common/HutsButton';
 import { PreFooterBanner } from '../components/home/PreFooterBanner';
 import { Footer } from '../components/common/Footer';
 import { getLenis } from '../utils/smoothScroll';
+import developmentsIndexRaw from '../data/developmentsIndex.json';
+import { NotFoundPage } from './NotFoundPage';
+
+const VALID_DEVELOPMENT_SLUGS = new Set(
+  (developmentsIndexRaw as { developments?: Array<{ slug?: string }> }).developments
+    ?.filter((d) => d.slug)
+    .map((d) => d.slug as string) || []
+);
 
 interface RawTabbedNav {
   active?: boolean;
@@ -110,19 +117,26 @@ export interface DevelopmentDetailPageProps {
 
 export const DevelopmentDetailPage: React.FC<DevelopmentDetailPageProps> = ({ slug }) => {
   const cleanSlug = useMemo(() => slug.replace(/^\/+|\/+$/g, ''), [slug]);
+  const isKnownDevSlug = useMemo(
+    () => Boolean(cleanSlug) && VALID_DEVELOPMENT_SLUGS.has(cleanSlug),
+    [cleanSlug]
+  );
 
   const { data: dev, isLoading, isError } = useQuery({
     queryKey: ['development-detail', cleanSlug],
     queryFn: () => fetchDevelopmentDetail(cleanSlug),
+    enabled: isKnownDevSlug,
     staleTime: 30 * 60 * 1000,
     retry: 1,
   });
 
   useEffect(() => {
-    document.title = dev
-      ? `${dev.title} — Development Opportunities — TIE`
-      : 'Development Opportunities — TIE';
-  }, [dev]);
+    if (dev?.title) {
+      document.title = `${dev.title} — Development Opportunities — TIE`;
+    } else if (isKnownDevSlug && isLoading) {
+      document.title = 'Development Opportunities — TIE';
+    }
+  }, [dev?.title, isKnownDevSlug, isLoading]);
 
   const claudeBlocks = useMemo(
     () =>
@@ -176,16 +190,6 @@ export const DevelopmentDetailPage: React.FC<DevelopmentDetailPageProps> = ({ sl
     return { mappedTabs: tabs, moduleIds: ids };
   }, [dev?.tabbedNav, standardModules]);
 
-  const handleGoDevelopments = useCallback((e?: React.MouseEvent) => {
-    if (e) {
-      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
-        return;
-      }
-      e.preventDefault();
-    }
-    navigateSpa('/developments');
-  }, []);
-
   const handleCustomHtmlClick = useCallback((e: React.MouseEvent<HTMLDivElement>) => {
     const targetEl = e.target as HTMLElement | null;
     const anchor = targetEl?.closest('a') as HTMLAnchorElement | null;
@@ -225,33 +229,12 @@ export const DevelopmentDetailPage: React.FC<DevelopmentDetailPageProps> = ({ sl
     }
   }, []);
 
-  if (isLoading) {
+  if (isLoading && isKnownDevSlug) {
     return <div className="min-h-screen bg-[#FAF7ED]" />;
   }
 
-  if (isError || !dev) {
-    return (
-      <div className="bg-[#FAF7ED] text-[#1E1414] min-h-screen flex flex-col">
-        <div className="flex-1 flex flex-col items-center justify-center px-6 pt-32 pb-20 text-center">
-          <h1 className="huts-h3 text-[#0C310A] mb-4">Development not found</h1>
-          <p className="huts-p text-[#664A42] max-w-md mb-8">
-            The development opportunity you are looking for may no longer be available.
-          </p>
-          <HutsButton
-            variant="primary"
-            withArrow
-            href="/developments"
-            onClick={handleGoDevelopments}
-          >
-            All Developments
-          </HutsButton>
-        </div>
-        <div className="relative z-20">
-          <PreFooterBanner />
-          <Footer hasPreFooter />
-        </div>
-      </div>
-    );
+  if (!isKnownDevSlug || isError || !dev) {
+    return <NotFoundPage />;
   }
 
   // Nhánh B: 6 dự án Custom HTML (claudeDesignBlock)

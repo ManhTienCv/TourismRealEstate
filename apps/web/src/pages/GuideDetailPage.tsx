@@ -10,6 +10,7 @@ import {
 import { HutsButton } from '../components/common/HutsButton';
 import { PreFooterBanner } from '../components/home/PreFooterBanner';
 import { Footer } from '../components/common/Footer';
+import { NotFoundPage } from './NotFoundPage';
 
 interface GuideSpan {
   _type?: string;
@@ -270,17 +271,26 @@ export interface GuideDetailPageProps {
 
 export const GuideDetailPage: React.FC<GuideDetailPageProps> = ({ slug }) => {
   const cleanSlug = useMemo(() => slug.replace(/^\/+|\/+$/g, ''), [slug]);
+  const isKnownGuideSlug = useMemo(
+    () => Boolean(cleanSlug) && guidesIndex.guides.some((g) => g.slug === cleanSlug),
+    [cleanSlug]
+  );
 
   const { data: guide, isLoading, isError } = useQuery({
     queryKey: ['guide-detail', cleanSlug],
     queryFn: () => fetchGuideDetail(cleanSlug),
+    enabled: isKnownGuideSlug,
     staleTime: 30 * 60 * 1000,
     retry: 1,
   });
 
   useEffect(() => {
-    document.title = guide ? `${guide.title} — TIE Guides` : 'TIE Guides — TIE';
-  }, [guide]);
+    if (guide?.title) {
+      document.title = `${guide.title} — TIE Guides`;
+    } else if (isKnownGuideSlug && isLoading) {
+      document.title = 'TIE Guides — TIE';
+    }
+  }, [guide?.title, isKnownGuideSlug, isLoading]);
 
   const relatedGuides = useMemo(() => {
     if (!guide) return [];
@@ -313,33 +323,12 @@ export const GuideDetailPage: React.FC<GuideDetailPageProps> = ({ slug }) => {
     []
   );
 
-  if (isLoading) {
+  if (isLoading && isKnownGuideSlug) {
     return <div className="min-h-screen bg-[#FAF7ED]" />;
   }
 
-  if (isError || !guide) {
-    return (
-      <div className="bg-[#FAF7ED] text-[#1E1414] min-h-screen flex flex-col">
-        <div className="flex-1 flex flex-col items-center justify-center px-6 pt-32 pb-20 text-center">
-          <h1 className="huts-h3 text-[#0C310A] mb-4">Guide not found</h1>
-          <p className="huts-p text-[#664A42] max-w-md mb-8">
-            The guide you are looking for may have moved or is currently unavailable.
-          </p>
-          <HutsButton
-            variant="primary"
-            withArrow
-            href="/guides"
-            onClick={(e) => handleGoGuides(e)}
-          >
-            All Guides
-          </HutsButton>
-        </div>
-        <div className="relative z-20">
-          <PreFooterBanner />
-          <Footer hasPreFooter />
-        </div>
-      </div>
-    );
+  if (!isKnownGuideSlug || isError || !guide) {
+    return <NotFoundPage />;
   }
 
   const formattedDate = formatGuideDate(guide.date);

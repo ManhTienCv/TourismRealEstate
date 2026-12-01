@@ -1,17 +1,16 @@
 import React, { useEffect, useMemo } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import portfolioIndexRaw from '../data/portfolioIndex.json';
-import { HutsButton } from '../components/common/HutsButton';
 import { Footer } from '../components/common/Footer';
 import { PreFooterBanner } from '../components/home/PreFooterBanner';
 import {
   buildSanityImageUrl,
-  navigateSpa,
   PortfolioDetailData,
   PortfolioDetailModules,
 } from '../components/portfolio/PortfolioDetailModules';
 import { PortfolioCategory, PortfolioIndexData } from '../components/portfolio/types';
 import { getLenis } from '../utils/smoothScroll';
+import { NotFoundPage } from './NotFoundPage';
 
 const PORTFOLIO_INDEX = portfolioIndexRaw as PortfolioIndexData;
 
@@ -51,7 +50,7 @@ export const PortfolioDetailPage: React.FC<PortfolioDetailPageProps> = ({ slug }
     [cleanSlug]
   );
 
-  const isHiddenPage = Boolean(indexEntry?.hidePage);
+  const isHiddenOrMissing = !indexEntry || Boolean(indexEntry.hidePage);
 
   const {
     data: project,
@@ -60,7 +59,7 @@ export const PortfolioDetailPage: React.FC<PortfolioDetailPageProps> = ({ slug }
   } = useQuery<PortfolioDetailData>({
     queryKey: ['portfolio-detail', cleanSlug],
     queryFn: () => fetchPortfolioDetail(cleanSlug),
-    enabled: Boolean(cleanSlug) && !isHiddenPage,
+    enabled: Boolean(cleanSlug) && !isHiddenOrMissing,
     staleTime: 30 * 60 * 1000,
     retry: 1,
   });
@@ -80,19 +79,17 @@ export const PortfolioDetailPage: React.FC<PortfolioDetailPageProps> = ({ slug }
     }
   }, [cleanSlug]);
 
-  // Đồng bộ document.title theo tên dự án
+  // Đồng bộ document.title theo tên dự án (nhường title cho NotFoundPage khi 404)
   useEffect(() => {
     if (project?.title) {
       document.title = `${project.title} — TIE`;
-    } else if (isHiddenPage || isError) {
-      document.title = 'Project Not Found — TIE';
-    } else {
+    } else if (!isHiddenOrMissing && isLoading) {
       document.title = 'Portfolio — TIE';
     }
-  }, [project?.title, isHiddenPage, isError]);
+  }, [project?.title, isHiddenOrMissing, isLoading]);
 
   // Skeleton toàn màn hình sạch sẽ tránh nhấp nháy layout trong lúc tải JSON
-  if (isLoading && !isHiddenPage) {
+  if (isLoading && !isHiddenOrMissing) {
     return (
       <div className="bg-[#FAF7ED]">
         <section className="relative w-full h-[100dvh] [overflow:clip] bg-[#484631]">
@@ -116,33 +113,9 @@ export const PortfolioDetailPage: React.FC<PortfolioDetailPageProps> = ({ slug }
     );
   }
 
-  // Trường hợp không tìm thấy JSON hoặc dự án nằm trong danh sách hidePage: true
-  if (isHiddenPage || isError || !project) {
-    return (
-      <div className="bg-[#FAF7ED]">
-        <div className="h-24 md:h-[104px] w-full bg-[#484631]" aria-hidden="true" />
-        <section className="min-h-[65dvh] bg-[#FAF7ED] flex flex-col items-center justify-center px-[clamp(1.5rem,3.75587vw+0.619718rem,4rem)] py-20 text-center">
-          <p className="huts-p !text-[#57772E] mb-4">Portfolio</p>
-          <h1 className="huts-h2 mb-5">Project Not Found</h1>
-          <p className="huts-p max-w-md mb-8">
-            We couldn&apos;t find a published case study for this project yet. Explore our full
-            collection of completed projects and interactive site map below.
-          </p>
-          <HutsButton
-            withArrow
-            href="/portfolio"
-            onClick={(e) => {
-              e.preventDefault();
-              navigateSpa('/portfolio');
-            }}
-          >
-            Back to Portfolio
-          </HutsButton>
-        </section>
-        <PreFooterBanner />
-        <Footer hasPreFooter />
-      </div>
-    );
+  // Trường hợp không tìm thấy JSON hoặc dự án nằm trong danh sách hidePage: true -> đồng nhất NotFoundPage
+  if (isHiddenOrMissing || isError || !project) {
+    return <NotFoundPage />;
   }
 
   const desktopHeroUrl = buildSanityImageUrl(project.image, 1920, 85);
