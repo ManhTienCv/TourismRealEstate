@@ -400,6 +400,13 @@ export const MegaMenuNavbar: React.FC = () => {
   const isDevelopmentsIndex = currentPathname === '/developments';
   const isDevelopmentDetail = currentPathname.startsWith('/developments/');
   const isResultsSuccess = currentPathname === '/results/success';
+  const isCoreStaticLightPage = [
+    '/about',
+    '/company',
+    '/contact',
+    '/legal/privacy-policy',
+    '/legal/terms-of-use',
+  ].includes(currentPathname);
   const isSolid =
     isScrolled ||
     isHeaderHovered ||
@@ -410,6 +417,7 @@ export const MegaMenuNavbar: React.FC = () => {
       !isDevelopmentDetail &&
       !isDevelopmentsIndex &&
       !isResultsSuccess &&
+      !isCoreStaticLightPage &&
       activeTab !== 'home') ||
     selectedSolutionSlug !== null;
   const isLightHeroPage = [
@@ -422,6 +430,11 @@ export const MegaMenuNavbar: React.FC = () => {
     '/the-field-report',
     '/field-report',
     '/results/success',
+    '/about',
+    '/company',
+    '/contact',
+    '/legal/privacy-policy',
+    '/legal/terms-of-use',
   ].includes(currentPathname);
   const isDarkText = isSolid || isLightHeroPage || isGuidesRoute || isDevelopmentsIndex;
 

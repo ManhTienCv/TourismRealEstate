@@ -42,6 +42,15 @@ const GetStartedQuizPage = lazy(() =>
 const QuizSuccessPage = lazy(() =>
   import('./pages/QuizSuccessPage').then((m) => ({ default: m.QuizSuccessPage }))
 );
+const AboutPage = lazy(() =>
+  import('./pages/AboutPage').then((m) => ({ default: m.AboutPage }))
+);
+const ContactPage = lazy(() =>
+  import('./pages/ContactPage').then((m) => ({ default: m.ContactPage }))
+);
+const LegalPage = lazy(() =>
+  import('./pages/LegalPage').then((m) => ({ default: m.LegalPage }))
+);
 const PortfolioGalleryModal = lazy(() =>
   import('./components/portfolio/PortfolioGalleryModal').then((m) => ({ default: m.PortfolioGalleryModal }))
 );
@@ -148,6 +157,12 @@ export const App: React.FC = () => {
   const isGetStarted =
     normalizedPath === '/get-started' || normalizedPath.startsWith('/get-started/');
   const isQuizSuccess = normalizedPath === '/results/success';
+  const isAboutPage = normalizedPath === '/about' || normalizedPath === '/company';
+  const isContactPage = normalizedPath === '/contact';
+  const isPrivacyPolicyPage = normalizedPath === '/legal/privacy-policy';
+  const isTermsOfUsePage = normalizedPath === '/legal/terms-of-use';
+  const isCoreStaticPage =
+    isAboutPage || isContactPage || isPrivacyPolicyPage || isTermsOfUsePage;
   const isGuidesIndexPage = normalizedPath === '/guides' && !guideDetailSlug;
   const isDevelopmentsIndexPage = normalizedPath === '/developments' && !developmentDetailSlug;
   const isFieldReportPage =
@@ -162,7 +177,7 @@ export const App: React.FC = () => {
     return params.get('view') !== 'grid';
   }, [isPortfolioIndexPage, search]);
 
-  // Sync route /housing-solutions/:slug, /standards/:slug, /what-is-a-standard, /the-tie-approach, /our-services, /portfolio, /portfolio/:slug, /field-report, and /get-started with browser history
+  // Sync route /housing-solutions/:slug, /standards/:slug, /what-is-a-standard, /the-tie-approach, /our-services, /portfolio, /portfolio/:slug, /field-report, /get-started, /about, /contact, and /legal/* with browser history
   useEffect(() => {
     const handlePopState = () => {
       const path = window.location.pathname;
@@ -225,6 +240,17 @@ export const App: React.FC = () => {
         closeSolutionDetail();
         closeStandardDetail();
         closeWhatIsAStandard();
+      } else if (
+        cleanPath === '/about' ||
+        cleanPath === '/company' ||
+        cleanPath === '/contact' ||
+        cleanPath === '/legal/privacy-policy' ||
+        cleanPath === '/legal/terms-of-use'
+      ) {
+        closeSolutionDetail();
+        closeStandardDetail();
+        closeWhatIsAStandard();
+        setActiveTab('home');
       } else if (path === '/' || path === '') {
         setActiveTab('home');
       }
@@ -370,6 +396,22 @@ export const App: React.FC = () => {
               <Suspense fallback={<div className="min-h-screen bg-[#FAF7ED]" />}>
                 <QuizSuccessPage />
               </Suspense>
+            ) : isAboutPage ? (
+              <Suspense fallback={<div className="min-h-screen bg-[#FAF7ED]" />}>
+                <AboutPage />
+              </Suspense>
+            ) : isContactPage ? (
+              <Suspense fallback={<div className="min-h-screen bg-[#FAF7ED]" />}>
+                <ContactPage />
+              </Suspense>
+            ) : isPrivacyPolicyPage ? (
+              <Suspense fallback={<div className="min-h-screen bg-[#FAF7ED]" />}>
+                <LegalPage type="privacy" />
+              </Suspense>
+            ) : isTermsOfUsePage ? (
+              <Suspense fallback={<div className="min-h-screen bg-[#FAF7ED]" />}>
+                <LegalPage type="terms" />
+              </Suspense>
             ) : portfolioDetailSlug ? (
               <Suspense fallback={<div className="min-h-screen bg-[#FAF7ED]" />}>
                 <PortfolioDetailPage slug={portfolioDetailSlug} />
@@ -449,7 +491,7 @@ export const App: React.FC = () => {
         {selectedProjectSlug && <PortfolioGalleryModal />}
       </Suspense>
 
-      {/* PreFooterBanner & Footer Group (Always stacked above sticky sections with z-20; hidden in full-viewport Map View, PortfolioDetailPage, FieldReportPage, Guides, Developments, GetStartedQuizPage, and QuizSuccessPage) */}
+      {/* PreFooterBanner & Footer Group (Always stacked above sticky sections with z-20; hidden in full-viewport Map View, PortfolioDetailPage, FieldReportPage, Guides, Developments, GetStartedQuizPage, QuizSuccessPage, and Core Static Pages) */}
       {!isPortfolioMapView &&
         !portfolioDetailSlug &&
         !guideDetailSlug &&
@@ -458,6 +500,7 @@ export const App: React.FC = () => {
         !isDevelopmentsIndexPage &&
         !isGetStarted &&
         !isQuizSuccess &&
+        !isCoreStaticPage &&
         !isFieldReportPage &&
         activeTab !== 'field-report' && (
         <div className="relative z-20">

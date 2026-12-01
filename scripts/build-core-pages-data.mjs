@@ -94,8 +94,8 @@ function sanitizeText(str) {
     normalizeInternalHutsUrl(match)
   );
 
-  // Rewrite @huts.com email addresses cleanly to @tie.com
-  out = out.replace(/([a-z0-9._%+-]+)@huts\.com/gi, '$1@tie.com');
+  // Rewrite @huts.com / @huts.nyc email addresses cleanly to @tie.com
+  out = out.replace(/([a-z0-9._%+-]+)@huts\.(?:com|nyc)/gi, '$1@tie.com');
 
   // Preserve external asset/newsletter domains
   if (
@@ -106,6 +106,8 @@ function sanitizeText(str) {
     return out;
   }
 
+  out = out.replace(/OwnershipHUTS\s+Living\s+LLC/g, 'Ownership. TIE Living LLC');
+  out = out.replace(/HUTS\s+Living\s+LLC/g, 'TIE Living LLC');
   out = out.replace(/\bHUTS\b/g, 'TIE');
   return out;
 }

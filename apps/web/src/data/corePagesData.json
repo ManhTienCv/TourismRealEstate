@@ -1046,7 +1046,7 @@
             "marks": [
               "strong"
             ],
-            "text": "hello@huts.nyc"
+            "text": "hello@tie.com"
           },
           {
             "_type": "span",
@@ -1466,7 +1466,7 @@
           {
             "_type": "span",
             "marks": [],
-            "text": "OwnershipHUTS Living LLC owns all Intellectual Property Rights inherent in or appurtenant to: the Site, including any Plans; any and all other graphics, photographs, video, images, artwork, text, software and other technology comprising or available via the Site; and the contents, design, layout, functions and appearance of the Site. Beyond the one-time use authorized under the License of the Plans, or any reproduction, publication, sale or distribution of any part of the Plans without the prior written consent of TIE Living LLC, constitutes a violation of these Terms."
+            "text": "Ownership. TIE Living LLC owns all Intellectual Property Rights inherent in or appurtenant to: the Site, including any Plans; any and all other graphics, photographs, video, images, artwork, text, software and other technology comprising or available via the Site; and the contents, design, layout, functions and appearance of the Site. Beyond the one-time use authorized under the License of the Plans, or any reproduction, publication, sale or distribution of any part of the Plans without the prior written consent of TIE Living LLC, constitutes a violation of these Terms."
           }
         ],
         "markDefs": [],
@@ -1624,7 +1624,7 @@
           {
             "_type": "span",
             "marks": [],
-            "text": "Digital Millennium Copyright Act.If you believe that the Site contains content that infringes on your copyright, please forward the following information by email to hello@huts.nyc:"
+            "text": "Digital Millennium Copyright Act.If you believe that the Site contains content that infringes on your copyright, please forward the following information by email to hello@tie.com:"
           }
         ],
         "markDefs": [],
