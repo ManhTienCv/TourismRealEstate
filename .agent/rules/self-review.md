@@ -1,11 +1,11 @@
 ---
 name: self-review-and-runtime-gate
-description: Quy trình Self-Review 5 bước và Cổng kiểm thử chạy thật (Build, Script/API, Browser/Playwright) bắt buộc thực hiện sau mỗi thay đổi code trước khi báo cáo hoặc commit.
+description: Quy trình Self-Review 5 bước, Cổng kiểm thử chạy thật (Build, Script/API, Browser/Playwright) và Tự động Commit sau mỗi task khi đạt đủ điều kiện kiểm chứng.
 ---
 
 ## QUY TRÌNH SELF-REVIEW & KIỂM THỬ BẮT BUỘC (KHÔNG ĐƯỢC BỎ QUA)
 
-Sau khi sửa/thêm code xong, TUYỆT ĐỐI KHÔNG báo "hoàn thành" và KHÔNG tự ý `git commit` ngay. Hãy thực hiện đủ 5 bước dưới đây trước khi trả lời người dùng:
+Sau khi sửa/thêm code xong, TUYỆT ĐỐI KHÔNG báo "hoàn thành" hay `git commit` khi chưa kiểm chứng. Hãy thực hiện đủ các bước kiểm tra dưới đây trước khi kết thúc task:
 
 ### BƯỚC 1 — Đối chiếu phạm vi thay đổi thật
 - Chạy `git status --short` và `git diff` để lấy đúng danh sách file + dòng đã sửa thực tế (không suy đoán từ trí nhớ).
@@ -30,16 +30,16 @@ Rà soát và ghi nhận cụ thể theo `[file:dòng]`:
   + Thực thi **đúng luồng người dùng thật** cho mọi thay đổi trong turn này: click từng nút/thẻ mới sửa, kiểm tra URL đổi đúng, kiểm tra F5 reload trang không rơi về Home/404, kiểm tra chuyển tab/view qua lại có giữ đúng state không, kiểm tra DOM/bounding box không bị che khuất.
 - **Quy tắc trung thực tuyệt đối:** Nếu môi trường không hỗ trợ mở trình duyệt hoặc không chạy được test nào, PHẢI ghi rõ trạng thái `⚠️ CHƯA TEST ĐƯỢC (lý do cụ thể)` — TUYỆT ĐỐI KHÔNG tự nhận là "đã hoạt động" hay suy đoán kết quả.
 
-### BƯỚC 4 — Vòng lặp tự sửa (Tối đa 3 vòng)
+### BƯỚC 4 — Vòng lặp tự sửa & Tự động Commit (Tối đa 3 vòng)
 - Mọi lỗi `🔴 Critical` (lỗi logic, fail build, lỗi console/runtime, gãy điều hướng, lỗ hổng bảo mật, memory leak, vi phạm khóa file) PHẢI được tự sửa ngay.
 - Sau khi sửa, quay lại Bước 1 → Bước 3 để chạy kiểm chứng lại từ đầu (tối đa 3 vòng; nếu sau 3 vòng vẫn còn lỗi thì dừng lại báo rõ nguyên nhân và log lỗi).
-- Chỉ thực hiện `git commit` khi người dùng yêu cầu rõ ràng và toàn bộ `🔴 Critical` = 0 + mọi bước test đã Pass.
+- Khi toàn bộ `🔴 Critical` = 0, mọi bước kiểm thử ở Bước 3 đối với phạm vi task đã Pass (không tính warning/unused tiền tồn ở file ngoài phạm vi khóa), và đã dọn sạch file tạm/debug dư thừa: **BẮT BUỘC tự động `git add` đúng các file của task và `git commit` bằng Conventional Commits 100% tiếng Việt** trước khi báo cáo ở Bước 5 (CHỈ bỏ qua bước commit nếu chính prompt của task hiện tại ghi rõ cấm commit hoặc vẫn còn lỗi chưa Pass).
 
 ### BƯỚC 5 — Format báo cáo đầu ra bắt buộc
 Trả lời ngắn gọn, không kể lể lại toàn bộ code, trình bày đúng 4 mục sau:
 
-#### 1. Phạm vi thay đổi (`git status --short`)
-- Liệt kê từng file + 1 dòng tóm tắt thay đổi cốt lõi.
+#### 1. Phạm vi thay đổi & Commit (`git status --short`)
+- Nêu mã commit hash + commit message vừa tạo (nếu đủ điều kiện commit) và liệt kê từng file + 1 dòng tóm tắt thay đổi cốt lõi.
 
 #### 2. Kết quả Self-Review (số vòng đã chạy: X/3)
 - Liệt kê theo format: `🔴 Critical / 🟡 Warning / 🟢 Suggestion — [file:dòng] — Mô tả — Trạng thái (Đã sửa / Còn tồn đọng)`.
