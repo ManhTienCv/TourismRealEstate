@@ -109,10 +109,10 @@ export const FieldReportPage: React.FC = () => {
                       type="button"
                       onClick={() => handleSelectStatus(status)}
                       aria-pressed={isActive}
-                      className={`tag large pointer-events-auto whitespace-nowrap cursor-pointer rounded-full border text-[clamp(0.75rem,0.705986rem+0.187793vw,0.875rem)] leading-[1.4] px-[clamp(1rem,0.647887rem+1.50235vw,2rem)] py-[clamp(0.5rem,0.323944rem+0.751174vw,1rem)] transition-colors backdrop-blur-[8px] ${
+                      className={`tag large pointer-events-auto whitespace-nowrap cursor-pointer rounded-full border text-[13.5px] leading-[1.4] px-6 py-3 md:px-7 md:py-3.5 backdrop-blur-[8px] transition-colors duration-200 ${
                         isActive
-                          ? 'bg-[#D5E798] border-[#57772E] text-[#1E1414]'
-                          : 'bg-[#FFFDF6]/65 border-[#D0D4C8] text-[#1E1414] hover:bg-[#D5E798] hover:border-[#57772E]'
+                          ? '!bg-[#D5E798] !border-[#57772E] !text-[#1E1414]'
+                          : '!bg-[#FFFDF6]/70 !border-[#D0D4C8] !text-[#1E1414] hover:!bg-[#D5E798] hover:!border-[#57772E]'
                       }`}
                     >
                       {status}

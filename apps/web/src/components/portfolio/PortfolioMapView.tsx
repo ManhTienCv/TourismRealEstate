@@ -113,6 +113,10 @@ export const PortfolioMapView: React.FC<PortfolioMapViewProps> = ({
   });
 
   const [isMapReady, setIsMapReady] = useState(false);
+  const [showCtrlScrollHint, setShowCtrlScrollHint] = useState(false);
+  const ctrlScrollTimerRef = useRef<number | null>(null);
+  const embeddedRef = useRef(embedded);
+  embeddedRef.current = embedded;
   const [isDesktop, setIsDesktop] = useState<boolean>(() =>
     typeof window !== 'undefined' ? window.innerWidth >= 768 : true
   );
@@ -298,6 +302,26 @@ export const PortfolioMapView: React.FC<PortfolioMapViewProps> = ({
         return;
       }
 
+      if (embeddedRef.current && !(e.ctrlKey || e.metaKey)) {
+        setShowCtrlScrollHint(true);
+        if (ctrlScrollTimerRef.current) {
+          window.clearTimeout(ctrlScrollTimerRef.current);
+        }
+        ctrlScrollTimerRef.current = window.setTimeout(() => {
+          setShowCtrlScrollHint(false);
+          ctrlScrollTimerRef.current = null;
+        }, 1200);
+        return;
+      }
+
+      if (embeddedRef.current && (e.ctrlKey || e.metaKey)) {
+        if (ctrlScrollTimerRef.current) {
+          window.clearTimeout(ctrlScrollTimerRef.current);
+          ctrlScrollTimerRef.current = null;
+        }
+        setShowCtrlScrollHint(false);
+      }
+
       e.preventDefault();
       e.stopPropagation();
 
@@ -324,11 +348,12 @@ export const PortfolioMapView: React.FC<PortfolioMapViewProps> = ({
         lastPointerClientY = e.clientY;
       }
 
-      const zoomDelta = e.ctrlKey
-        ? -deltaY * 0.01
-        : Math.abs(deltaY) >= 40
-          ? Math.sign(-deltaY) * 0.65
-          : -deltaY * 0.0085;
+      const zoomDelta =
+        e.ctrlKey || e.metaKey
+          ? -deltaY * 0.01
+          : Math.abs(deltaY) >= 40
+            ? Math.sign(-deltaY) * 0.65
+            : -deltaY * 0.0085;
 
       const baseZoom = wheelRafId === null ? map.getZoom() : targetZoom;
       const clampedTarget = Math.max(minZoomLimit, Math.min(maxZoomLimit, baseZoom + zoomDelta));
@@ -570,6 +595,10 @@ export const PortfolioMapView: React.FC<PortfolioMapViewProps> = ({
 
     return () => {
       cancelWheelZoom();
+      if (ctrlScrollTimerRef.current) {
+        window.clearTimeout(ctrlScrollTimerRef.current);
+        ctrlScrollTimerRef.current = null;
+      }
       canvasContainer.removeEventListener('wheel', handleWheel);
       window.clearTimeout(styleFallbackTimer);
       resizeObserver?.disconnect();
@@ -741,13 +770,27 @@ export const PortfolioMapView: React.FC<PortfolioMapViewProps> = ({
 
   return (
     <section
-      data-lenis-prevent
+      {...(!embedded ? { 'data-lenis-prevent': true } : {})}
       className={`relative z-0 isolate [overflow:clip] bg-[#FAF9F5] ${
         embedded ? 'h-full w-full' : 'w-full h-[100dvh]'
       }`}
     >
       {/* MapLibre WebGL Container */}
       <div ref={containerRef} className="absolute inset-0 w-full h-full" />
+
+      {/* Thông báo hướng dẫn Ctrl + cuộn khi dùng bản đồ nhúng */}
+      {embedded && (
+        <div
+          aria-hidden="true"
+          className={`pointer-events-none absolute inset-0 z-[20] flex items-center justify-center bg-black/45 transition-opacity duration-300 ${
+            showCtrlScrollHint ? 'opacity-100' : 'opacity-0'
+          }`}
+        >
+          <p className="text-[#FFFDF6] text-[16px] md:text-[18px] font-sans px-6 text-center">
+            Use Ctrl + scroll to zoom the map
+          </p>
+        </div>
+      )}
 
       {/* Desktop Marker Popup (Render Portal thẳng vào native MapLibre Marker bám dính [lng, lat]) */}
       {isDesktop &&

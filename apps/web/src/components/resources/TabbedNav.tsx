@@ -25,6 +25,7 @@ export const TabbedNav: React.FC<TabbedNavProps> = ({
   const uid = useId();
   const [internalActiveId, setInternalActiveId] = useState<string>(() => tabs[0]?.id || '');
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [isHeaderHidden, setIsHeaderHidden] = useState(false);
   const lockScrollSpyUntilRef = useRef<number>(0);
 
   const currentActiveId = activeTabId || internalActiveId || tabs[0]?.id || '';
@@ -36,14 +37,36 @@ export const TabbedNav: React.FC<TabbedNavProps> = ({
     }
   }, [tabs, internalActiveId]);
 
-  // Theo dõi cuộn trang (Scroll Spy) dựa trên vị trí section trong DOM
+  // Theo dõi cuộn trang: đồng bộ ẩn/hiện Navbar + Scroll Spy vị trí section
   useEffect(() => {
     if (typeof window === 'undefined' || tabs.length === 0) return;
 
     let rafId: number | null = null;
+    let lastAnchorY = window.scrollY || document.documentElement.scrollTop || 0;
+
+    const evaluateHeaderVisibility = () => {
+      const currentY = window.scrollY || document.documentElement.scrollTop || 0;
+      const diff = currentY - lastAnchorY;
+
+      if (currentY <= 100) {
+        setIsHeaderHidden(false);
+        lastAnchorY = currentY;
+        return;
+      }
+
+      if (diff >= 12) {
+        setIsHeaderHidden(true);
+        lastAnchorY = currentY;
+      } else if (diff <= -12) {
+        setIsHeaderHidden(false);
+        lastAnchorY = currentY;
+      }
+    };
 
     const evaluateActiveSection = () => {
       rafId = null;
+      evaluateHeaderVisibility();
+
       if (performance.now() < lockScrollSpyUntilRef.current) return;
 
       const elements = tabs
@@ -74,6 +97,7 @@ export const TabbedNav: React.FC<TabbedNavProps> = ({
     };
 
     const handleScroll = () => {
+      evaluateHeaderVisibility();
       if (rafId !== null) return;
       rafId = window.requestAnimationFrame(evaluateActiveSection);
     };
@@ -101,11 +125,15 @@ export const TabbedNav: React.FC<TabbedNavProps> = ({
     const target = document.getElementById(id);
     if (!target) return;
 
+    const targetRect = target.getBoundingClientRect();
+    const isScrollingDown = targetRect.top > 130;
+    const clickOffset = isScrollingDown ? -110 : -160;
+
     const lenis = getLenis();
     if (lenis) {
-      lenis.scrollTo(target, { offset: -scrollOffset, duration: 0.85 });
+      lenis.scrollTo(target, { offset: clickOffset, duration: 0.85 });
     } else {
-      const targetTop = target.getBoundingClientRect().top + window.scrollY - scrollOffset;
+      const targetTop = targetRect.top + window.scrollY + clickOffset;
       window.scrollTo({ top: Math.max(0, targetTop), behavior: 'smooth' });
     }
   };
@@ -113,7 +141,9 @@ export const TabbedNav: React.FC<TabbedNavProps> = ({
   return (
     <nav
       aria-label="Section navigation"
-      className={`tabbed-nav sticky top-[5.25rem] z-[25] mx-[clamp(1.5rem,3.75587vw+0.619718rem,4rem)] bg-[#FFFDF6] border border-[#D0D4C8] rounded-[clamp(8px,5.1831px+0.751174vw,16px)] shadow-[0_6px_24px_rgba(30,20,20,0.05)] ${className}`}
+      className={`tabbed-nav sticky ${
+        isHeaderHidden ? 'top-4' : 'top-[5.5rem]'
+      } transition-[top] duration-300 ease-[cubic-bezier(0.33,1,0.68,1)] z-[25] mx-[clamp(1.5rem,3.75587vw+0.619718rem,4rem)] bg-[#FFFDF6] border border-[#D0D4C8] rounded-[clamp(8px,5.1831px+0.751174vw,16px)] shadow-[0_6px_24px_rgba(30,20,20,0.05)] ${className}`}
     >
       {/* Desktop Horizontal Bar (>= 940px) */}
       <div className="hidden min-[940px]:flex relative items-stretch">
