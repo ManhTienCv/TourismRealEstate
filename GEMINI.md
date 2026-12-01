@@ -93,5 +93,5 @@ Dự án là một nền tảng PropTech tích hợp 2 phân hệ gắn kết ch
 
 # QUY TRÌNH SELF-REVIEW, KIỂM THỬ & TỰ ĐỘNG COMMIT BẮT BUỘC
 
-- Sau mỗi lần thêm/sửa code, **TUYỆT ĐỐI KHÔNG** báo hoàn thành hoặc `git commit` trước khi hoàn tất 4 bước kiểm tra (Đối chiếu diff & callers → Static Self-Review → Runtime Verification Gate gồm Typecheck/Build + Test/Script + Browser/Playwright kiểm 0 console/page/404 error → Vòng lặp tự sửa tối đa 3 vòng đạt `🔴 Critical` = 0) được quy định chi tiết tại `.agent/rules/self-review.md` và `.gemini/rules/self-review.md`.
+- Sau mỗi lần thêm/sửa code, **TUYỆT ĐỐI KHÔNG** báo hoàn thành hoặc `git commit` trước khi hoàn tất 4 bước kiểm tra (Đối chiếu diff & callers → Static Self-Review → Runtime Verification Gate gồm Typecheck/Build + Test/Script → Vòng lặp tự sửa tối đa 3 vòng đạt `🔴 Critical` = 0) được quy định chi tiết tại `.agent/rules/self-review.md` và `.gemini/rules/self-review.md`.
 - Ngay sau khi mọi bước kiểm tra của task đã Pass và đã dọn sạch file tạm dư thừa, **BẮT BUỘC luôn tự động `git add` (đúng phạm vi file task) và `git commit` bằng Conventional Commits 100% tiếng Việt** rồi mới báo cáo đúng 4 mục kèm mã commit hash (trừ khi yêu cầu hiện tại ghi rõ cấm commit).
