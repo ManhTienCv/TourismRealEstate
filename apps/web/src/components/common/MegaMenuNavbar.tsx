@@ -902,22 +902,22 @@ export const MegaMenuNavbar: React.FC = () => {
                             }
                           }
                         }}
-                        className="group grid grid-cols-[76px_1fr] gap-x-5 items-start text-[#1E1414] no-underline cursor-pointer"
+                        className="group grid grid-cols-[100px_1fr] gap-x-6 gap-y-2 items-start text-[#1E1414] no-underline cursor-pointer"
                       >
-                        <figure className="w-[76px] h-[76px] shrink-0 rounded-[16px] bg-[#FFFDF6] border border-[#D0D4C8] overflow-hidden transition-colors duration-200 ease-[cubic-bezier(0.33,1,0.68,1)] group-hover:bg-[#D5E798] flex items-center justify-center m-0">
+                        <figure className="w-[100px] h-[100px] shrink-0 rounded-[16px] bg-[#FFFDF6] border border-[#D0D4C8] overflow-hidden transition-colors duration-200 ease-[cubic-bezier(0.33,1,0.68,1)] group-hover:bg-[#D5E798] flex items-center justify-center m-0">
                           <img
                             src={item.image}
                             alt={item.title}
-                            className="w-[72%] h-[72%] object-contain select-none pointer-events-none"
+                            className="w-[65%] h-[65%] object-contain select-none pointer-events-none"
                             loading="eager"
                             decoding="async"
                           />
                         </figure>
-                        <div className="flex flex-col justify-center min-h-[76px] gap-1.5">
+                        <div className="flex flex-col justify-center min-h-[100px] gap-1.5">
                           <span className="font-serif font-normal text-[20px] leading-[1.2] tracking-[-0.4px] text-[#1E1414] transition-colors duration-200 group-hover:text-[#57772E]">
                             {item.title}
                           </span>
-                          <p className="font-sans font-normal text-[13.5px] leading-[1.45] text-[#664A42]">
+                          <p className="font-sans font-normal text-[clamp(0.875rem,0.830986rem+0.187793vw,1rem)] leading-[clamp(1.225rem,1.12817rem+0.413146vw,1.5rem)] text-[#664A42]">
                             {item.byline}
                           </p>
                         </div>
