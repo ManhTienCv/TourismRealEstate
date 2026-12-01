@@ -1,5 +1,5 @@
-import React, { Suspense, lazy, useCallback, useEffect } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import React, { Suspense, lazy, useCallback, useEffect, useLayoutEffect } from 'react';
+import { motion } from 'framer-motion';
 import Lenis from 'lenis';
 import 'lenis/dist/lenis.css';
 import { getLenis, setLenis } from './utils/smoothScroll';
@@ -35,6 +35,12 @@ const DevelopmentsPage = lazy(() =>
 );
 const DevelopmentDetailPage = lazy(() =>
   import('./pages/DevelopmentDetailPage').then((m) => ({ default: m.DevelopmentDetailPage }))
+);
+const GetStartedQuizPage = lazy(() =>
+  import('./pages/GetStartedQuizPage').then((m) => ({ default: m.GetStartedQuizPage }))
+);
+const QuizSuccessPage = lazy(() =>
+  import('./pages/QuizSuccessPage').then((m) => ({ default: m.QuizSuccessPage }))
 );
 const PortfolioGalleryModal = lazy(() =>
   import('./components/portfolio/PortfolioGalleryModal').then((m) => ({ default: m.PortfolioGalleryModal }))
@@ -121,7 +127,7 @@ export const App: React.FC = () => {
   const closeStandardDetail = useConfiguratorStore((s) => s.closeStandardDetail);
   const openWhatIsAStandard = useConfiguratorStore((s) => s.openWhatIsAStandard);
   const closeWhatIsAStandard = useConfiguratorStore((s) => s.closeWhatIsAStandard);
-  const openConfigurator = useConfiguratorStore((s) => s.openConfigurator);
+  const closeConfigurator = useConfiguratorStore((s) => s.closeConfigurator);
 
   const [pathname, setPathname] = React.useState<string>(() =>
     typeof window !== 'undefined' ? window.location.pathname : '/'
@@ -139,7 +145,9 @@ export const App: React.FC = () => {
     typeof window !== 'undefined' ? parseDevelopmentDetailSlug(window.location.pathname) : null
   );
   const normalizedPath = pathname.replace(/\/+$/, '') || '/';
-  const isGetStarted = normalizedPath.startsWith('/get-started');
+  const isGetStarted =
+    normalizedPath === '/get-started' || normalizedPath.startsWith('/get-started/');
+  const isQuizSuccess = normalizedPath === '/results/success';
   const isGuidesIndexPage = normalizedPath === '/guides' && !guideDetailSlug;
   const isDevelopmentsIndexPage = normalizedPath === '/developments' && !developmentDetailSlug;
   const isFieldReportPage =
@@ -192,7 +200,7 @@ export const App: React.FC = () => {
         if (slug) {
           openSolutionDetail(slug);
         }
-      } else if (cleanPath === '/what-is-a-standard') {
+      } else if (cleanPath === '/what-is-a-standard' || cleanPath === '/standards') {
         openWhatIsAStandard();
       } else if (path.startsWith('/standards/')) {
         let slug = path.replace('/standards/', '').replace(/\/$/, '');
@@ -208,8 +216,15 @@ export const App: React.FC = () => {
         closeSolutionDetail();
         closeStandardDetail();
         closeWhatIsAStandard();
-      } else if (path.startsWith('/get-started')) {
-        openConfigurator();
+      } else if (
+        cleanPath === '/get-started' ||
+        cleanPath.startsWith('/get-started/') ||
+        cleanPath === '/results/success'
+      ) {
+        closeConfigurator();
+        closeSolutionDetail();
+        closeStandardDetail();
+        closeWhatIsAStandard();
       } else if (path === '/' || path === '') {
         setActiveTab('home');
       }
@@ -252,7 +267,7 @@ export const App: React.FC = () => {
     closeStandardDetail,
     openWhatIsAStandard,
     closeWhatIsAStandard,
-    openConfigurator,
+    closeConfigurator,
   ]);
 
   // Keep pathname updated with internal store changes
@@ -316,8 +331,9 @@ export const App: React.FC = () => {
     }
   }, []);
 
-  const routeTransitionKey =
-    normalizedPath !== '/'
+  const routeTransitionKey = isGetStarted
+    ? `${normalizedPath}${search}`
+    : normalizedPath !== '/'
       ? normalizedPath
       : activeTab !== 'home'
         ? `tab:${activeTab}`
@@ -327,27 +343,34 @@ export const App: React.FC = () => {
             ? `sol:${selectedSolutionSlug}`
             : '/';
 
+  useLayoutEffect(() => {
+    scrollTop();
+  }, [routeTransitionKey, scrollTop]);
+
   return (
     <div className="min-h-screen bg-[#FAF7ED] text-tie-ink flex flex-col font-sans selection:bg-tie-pine selection:text-tie-bg">
-      {/* 1. Global MegaMenu Sticky Navigation Bar */}
-      <MegaMenuNavbar />
+      {/* 1. Global MegaMenu Sticky Navigation Bar (hidden on standalone /get-started Quiz) */}
+      {!isGetStarted && <MegaMenuNavbar />}
 
-      {/* 2. Main Page Content (AnimatePresence mode="wait" chuyển cảnh mượt, giữ nguyên query để bảo toàn Map Keep-Alive) */}
+      {/* 2. Main Page Content (chuyển cảnh mượt theo routeTransitionKey, bảo toàn Map/Grid state trên /portfolio) */}
       <main className="flex-1 bg-[#FAF7ED]">
-        <AnimatePresence mode="wait" initial={false} onExitComplete={scrollTop}>
-          <motion.div
-            key={routeTransitionKey}
-            initial={{ opacity: 0 }}
-            animate={{
-              opacity: 1,
-              transition: { duration: 0.4, ease: [0.33, 1, 0.68, 1] },
-            }}
-            exit={{
-              opacity: 0,
-              transition: { duration: 0.26, ease: [0.33, 1, 0.68, 1] },
-            }}
-          >
-            {portfolioDetailSlug ? (
+        <motion.div
+          key={routeTransitionKey}
+          initial={{ opacity: 0 }}
+          animate={{
+            opacity: 1,
+            transition: { duration: 0.35, ease: [0.33, 1, 0.68, 1] },
+          }}
+        >
+            {isGetStarted ? (
+              <Suspense fallback={<div className="min-h-screen bg-[#FAF7ED]" />}>
+                <GetStartedQuizPage />
+              </Suspense>
+            ) : isQuizSuccess ? (
+              <Suspense fallback={<div className="min-h-screen bg-[#FAF7ED]" />}>
+                <QuizSuccessPage />
+              </Suspense>
+            ) : portfolioDetailSlug ? (
               <Suspense fallback={<div className="min-h-screen bg-[#FAF7ED]" />}>
                 <PortfolioDetailPage slug={portfolioDetailSlug} />
               </Suspense>
@@ -417,7 +440,6 @@ export const App: React.FC = () => {
               </>
             )}
           </motion.div>
-        </AnimatePresence>
       </main>
 
       {/* Interactive Drawers & Modals (Mounted & chunk-loaded only when opened) */}
@@ -427,13 +449,15 @@ export const App: React.FC = () => {
         {selectedProjectSlug && <PortfolioGalleryModal />}
       </Suspense>
 
-      {/* PreFooterBanner & Footer Group (Always stacked above sticky sections with z-20; hidden in full-viewport Map View, PortfolioDetailPage, FieldReportPage, Guides, and Developments pages) */}
+      {/* PreFooterBanner & Footer Group (Always stacked above sticky sections with z-20; hidden in full-viewport Map View, PortfolioDetailPage, FieldReportPage, Guides, Developments, GetStartedQuizPage, and QuizSuccessPage) */}
       {!isPortfolioMapView &&
         !portfolioDetailSlug &&
         !guideDetailSlug &&
         !isGuidesIndexPage &&
         !developmentDetailSlug &&
         !isDevelopmentsIndexPage &&
+        !isGetStarted &&
+        !isQuizSuccess &&
         !isFieldReportPage &&
         activeTab !== 'field-report' && (
         <div className="relative z-20">

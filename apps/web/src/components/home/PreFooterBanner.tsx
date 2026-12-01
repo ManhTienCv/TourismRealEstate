@@ -1,11 +1,10 @@
 import React, { useRef } from 'react';
 import { motion, useScroll, useTransform, useSpring } from 'framer-motion';
-import { useConfiguratorStore } from '../../store/useConfiguratorStore';
 import { HutsButton } from '../common/HutsButton';
+import { navigateSpa } from '../portfolio/PortfolioDetailModules';
 
 export const PreFooterBanner: React.FC = () => {
   const containerRef = useRef<HTMLDivElement>(null);
-  const { openConfigurator } = useConfiguratorStore();
 
   const { scrollYProgress } = useScroll({
     target: containerRef,
@@ -55,7 +54,13 @@ export const PreFooterBanner: React.FC = () => {
             variant="sock"
             withArrow
             to="/get-started"
-            onClick={() => openConfigurator()}
+            onClick={(e) => {
+              if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
+                return;
+              }
+              e.preventDefault();
+              navigateSpa('/get-started');
+            }}
             className="lg:ml-auto shrink-0"
           >
             Get Started

@@ -12,6 +12,7 @@ import {
 import { getLenis } from '../../utils/smoothScroll';
 import { SEED_STANDARD_PLANS } from '@tie/shared';
 import { ProjectFeatureSection } from './ProjectFeatureSection';
+import { navigateSpa } from '../portfolio/PortfolioDetailModules';
 
 interface HousingSolutionPageProps {
   slug?: string;
@@ -19,7 +20,6 @@ interface HousingSolutionPageProps {
 
 export const HousingSolutionPage: React.FC<HousingSolutionPageProps> = ({ slug: propSlug }) => {
   const storeSlug = useConfiguratorStore((s) => s.selectedSolutionSlug);
-  const openConfigurator = useConfiguratorStore((s) => s.openConfigurator);
   const openPlanDetail = useConfiguratorStore((s) => s.openPlanDetail);
 
   const activeSlug = propSlug || storeSlug || 'starter-home';
@@ -69,11 +69,8 @@ export const HousingSolutionPage: React.FC<HousingSolutionPageProps> = ({ slug: 
   };
 
   return (
-    <motion.div
+    <div
       key={activeSlug}
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      transition={{ duration: 0.5, ease: [0.33, 1, 0.68, 1] }}
       className="w-full bg-[#FAF7ED] text-[#1E1414] overflow-x-clip font-sans selection:bg-[#CBE282] selection:text-[#0C310A]"
     >
       {/* 1. HERO SECTION (section.page-header.page-header-centered.w-illo) */}
@@ -118,7 +115,14 @@ export const HousingSolutionPage: React.FC<HousingSolutionPageProps> = ({ slug: 
             <HutsButton
               variant="primary"
               withArrow={true}
-              onClick={() => openConfigurator(undefined, data.slug as any)}
+              href={`/get-started?solution=${encodeURIComponent(data.slug)}`}
+              onClick={(e) => {
+                if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
+                  return;
+                }
+                e.preventDefault();
+                navigateSpa(`/get-started?solution=${encodeURIComponent(data.slug)}`);
+              }}
             >
               {data.cta}
             </HutsButton>
@@ -253,7 +257,7 @@ export const HousingSolutionPage: React.FC<HousingSolutionPageProps> = ({ slug: 
         includeInterior={data.projectFeature.includeInterior}
         projects={data.projectFeature.projects}
       />
-    </motion.div>
+    </div>
   );
 };
 

@@ -294,11 +294,8 @@ export const StandardDetailPage: React.FC<StandardDetailPageProps> = ({ slug: pr
   const rightColImages = data.imageGrid ? data.imageGrid.filter((_, idx) => idx % 2 === 1) : [];
 
   return (
-    <motion.div
+    <div
       key={activeSlug}
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      transition={{ duration: 0.5, ease: [0.33, 1, 0.68, 1] }}
       className="w-full bg-[#FAF7ED] text-[#1E1414] overflow-x-clip font-sans selection:bg-[#CBE282] selection:text-[#0C310A]"
     >
       {/* 1. HERO TOÀN MÀN HÌNH */}
@@ -779,6 +776,6 @@ export const StandardDetailPage: React.FC<StandardDetailPageProps> = ({ slug: pr
         title="More Standards"
         items={otherStandards}
       />
-    </motion.div>
+    </div>
   );
 };

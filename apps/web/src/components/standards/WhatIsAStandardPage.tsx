@@ -6,11 +6,9 @@ import {
   getAllStandards,
 } from '../solutions/standardsData';
 import { StandardsHorizontalSlider } from './StandardsHorizontalSlider';
-import { useConfiguratorStore } from '../../store/useConfiguratorStore';
+import { navigateSpa } from '../portfolio/PortfolioDetailModules';
 
 export const WhatIsAStandardPage: React.FC = () => {
-  const openConfigurator = useConfiguratorStore((s) => s.openConfigurator);
-
   const data = WHAT_IS_A_STANDARD_DATA;
   const allStandards = getAllStandards();
 
@@ -23,12 +21,7 @@ export const WhatIsAStandardPage: React.FC = () => {
   }, []);
 
   return (
-    <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      transition={{ duration: 0.5, ease: [0.33, 1, 0.68, 1] }}
-      className="w-full bg-[#FAF7ED] text-[#1E1414] overflow-x-clip font-sans selection:bg-[#CBE282] selection:text-[#0C310A]"
-    >
+    <div className="w-full bg-[#FAF7ED] text-[#1E1414] overflow-x-clip font-sans selection:bg-[#CBE282] selection:text-[#0C310A]">
       {/* 1. HERO (section.page-header.page-header-centered.w-illo) */}
       <section className="page-header page-header-centered w-illo min-h-[100svh] flex flex-col justify-center items-center text-center px-6 md:px-24 pt-28 pb-16 gap-10">
         {/* Hình minh họa Illo SVG */}
@@ -93,7 +86,14 @@ export const WhatIsAStandardPage: React.FC = () => {
             <HutsButton
               variant="primary"
               withArrow={true}
-              onClick={() => openConfigurator()}
+              to="/get-started"
+              onClick={(e) => {
+                if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
+                  return;
+                }
+                e.preventDefault();
+                navigateSpa('/get-started');
+              }}
             >
               {data.ctaText}
             </HutsButton>
@@ -248,6 +248,6 @@ export const WhatIsAStandardPage: React.FC = () => {
         title="Our Standards Catalog"
         items={allStandards}
       />
-    </motion.div>
+    </div>
   );
 };

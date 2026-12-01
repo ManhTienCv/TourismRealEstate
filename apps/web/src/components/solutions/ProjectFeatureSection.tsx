@@ -1,12 +1,56 @@
 import React, { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
+import portfolioIndexRaw from '../../data/portfolioIndex.json';
 
 export interface ProjectFeatureItemData {
+  _ref?: string;
   title: string;
   slug: string;
   image: string;
   interiorImage?: string;
   tags: string[];
+}
+
+interface PortfolioLookupEntry {
+  id?: string;
+  _id?: string;
+  title?: string;
+  slug?: string;
+}
+
+const PORTFOLIO_PROJECTS: PortfolioLookupEntry[] =
+  (portfolioIndexRaw as { projects?: PortfolioLookupEntry[] }).projects || [];
+
+const PROJECT_SLUG_BY_SLUG = new Map<string, string>();
+const PROJECT_SLUG_BY_ID = new Map<string, string>();
+const PROJECT_SLUG_BY_TITLE = new Map<string, string>();
+
+for (const entry of PORTFOLIO_PROJECTS) {
+  const cleanSlug = (entry.slug || '')
+    .replace(/^\/?portfolio\/?/i, '')
+    .replace(/^\/+|\/+$/g, '');
+  if (!cleanSlug) continue;
+  PROJECT_SLUG_BY_SLUG.set(cleanSlug.toLowerCase(), cleanSlug);
+  const entryId = entry.id || entry._id;
+  if (entryId) PROJECT_SLUG_BY_ID.set(entryId, cleanSlug);
+  if (entry.title) PROJECT_SLUG_BY_TITLE.set(entry.title.trim().toLowerCase(), cleanSlug);
+}
+
+function resolveProjectSlug(project: ProjectFeatureItemData): string {
+  const rawSlug = (project.slug || '')
+    .replace(/^\/?portfolio\/?/i, '')
+    .replace(/^\/+|\/+$/g, '');
+  if (rawSlug) {
+    const matched = PROJECT_SLUG_BY_SLUG.get(rawSlug.toLowerCase());
+    if (matched) return matched;
+  }
+  if (project._ref) {
+    const byId = PROJECT_SLUG_BY_ID.get(project._ref);
+    if (byId) return byId;
+  }
+  const byTitle = PROJECT_SLUG_BY_TITLE.get((project.title || '').trim().toLowerCase());
+  if (byTitle) return byTitle;
+  return rawSlug;
 }
 
 export interface ProjectFeatureSectionProps {
@@ -28,7 +72,7 @@ const ProjectCurtainItem: React.FC<ProjectCurtainItemProps> = ({
   total,
   includeInterior = false,
 }) => {
-  const itemRef = useRef<HTMLDivElement>(null);
+  const itemRef = useRef<HTMLAnchorElement>(null);
 
   // Parallax độc lập cho từng ảnh dự án
   const { scrollYProgress } = useScroll({
@@ -37,6 +81,19 @@ const ProjectCurtainItem: React.FC<ProjectCurtainItemProps> = ({
   });
 
   const y = useTransform(scrollYProgress, [0, 1], ['-10%', '10%']);
+
+  const resolvedSlug = resolveProjectSlug(project);
+  const targetHref = resolvedSlug ? `/portfolio/${resolvedSlug}` : '/portfolio';
+
+  const handleProjectClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
+      return;
+    }
+    e.preventDefault();
+    if (typeof window === 'undefined') return;
+    window.history.pushState({}, '', targetHref);
+    window.dispatchEvent(new PopStateEvent('popstate'));
+  };
 
   // Tính toán class vị trí rèm dính trên Desktop (lg:)
   const isFirst = index === 0;
@@ -54,9 +111,11 @@ const ProjectCurtainItem: React.FC<ProjectCurtainItemProps> = ({
   }
 
   return (
-    <div
+    <a
       ref={itemRef}
-      className="relative block w-full h-[85vh] lg:h-[100vh] [overflow:clip] bg-[#1E1414] select-none"
+      href={targetHref}
+      onClick={handleProjectClick}
+      className="relative block w-full h-[85vh] lg:h-[100vh] [overflow:clip] bg-[#1E1414] select-none cursor-pointer no-underline"
     >
       {/* Ảnh nền Parallax tràn 120% chiều cao */}
       <motion.img
@@ -109,7 +168,7 @@ const ProjectCurtainItem: React.FC<ProjectCurtainItemProps> = ({
           )}
         </div>
       </div>
-    </div>
+    </a>
   );
 };
 

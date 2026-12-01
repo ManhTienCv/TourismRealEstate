@@ -1,0 +1,2513 @@
+{
+  "about": {
+    "id": "06d8f428-a1de-4db6-9747-cd709f4000f8",
+    "title": "About",
+    "slug": "/about",
+    "pageType": "default",
+    "seo": {
+      "_type": "seo",
+      "description": "We are rural land development specialists and proponents of clean, modern housing design.",
+      "noindex": false,
+      "title": "About Us"
+    },
+    "pageModules": [
+      {
+        "_type": "pageHeader",
+        "blockText": [
+          {
+            "_type": "block",
+            "children": [
+              {
+                "_type": "span",
+                "marks": [],
+                "text": "A group of architects, designers, builders, project managers and overall nice people working to make the process of getting the house you want more fun and suck less."
+              }
+            ],
+            "markDefs": [],
+            "style": "h1"
+          }
+        ],
+        "illo": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/f9904d8e1294328d2a2044bcc628ba4b07f07b87-340x340.svg",
+            "_ref": "image-f9904d8e1294328d2a2044bcc628ba4b07f07b87-340x340-svg",
+            "_type": "reference"
+          }
+        },
+        "layout": "centered",
+        "media": {
+          "_type": "media",
+          "mediaType": "image"
+        },
+        "wArrow": true
+      },
+      {
+        "_type": "textBlock",
+        "blockText": [
+          {
+            "_type": "block",
+            "children": [
+              {
+                "_type": "span",
+                "marks": [],
+                "text": "Why Does TIE Exist?"
+              }
+            ],
+            "markDefs": [],
+            "style": "h4"
+          },
+          {
+            "_type": "block",
+            "children": [
+              {
+                "_type": "span",
+                "marks": [],
+                "text": "Why TIE Exists: The process of getting a home today—especially in the country—is broken. Inventory is scarce, prices are distorted, and the traditional paths to ownership are littered with obstacles. Existing homes are often overpriced and overbid, sometimes by institutional investors with trillion-dollar war chests, leaving everyday buyers on the sidelines. New construction? Often oversized, underbuilt, and designed to maximize developer profit—not your long-term comfort, efficiency, or equity. Renovations? A risky gamble of hidden problems, cost overruns, and unpredictable timelines."
+              }
+            ],
+            "markDefs": [],
+            "style": "normal"
+          },
+          {
+            "_type": "block",
+            "children": [
+              {
+                "_type": "span",
+                "marks": [],
+                "text": "Hiring a traditional architect can deliver beauty and craft, but the incentives are misaligned. In most cases, the more you spend, the more they earn—hardly a recipe for affordability. On the other end of the spectrum, tract-home developers churn out homes with the square footage (and energy bills) of small hotels, but without the durability, charm, or efficiency a rural lifestyle demands."
+              }
+            ],
+            "markDefs": [],
+            "style": "normal"
+          },
+          {
+            "_type": "block",
+            "children": [
+              {
+                "_type": "span",
+                "marks": [],
+                "text": "TIE exists to change this equation. We believe the best way to design and develop your home in the country is to put you—your land, your lifestyle, and your budget—at the center of a process that is efficient, transparent, and enjoyable."
+              }
+            ],
+            "markDefs": [],
+            "style": "normal"
+          },
+          {
+            "_type": "block",
+            "children": [
+              {
+                "_type": "span",
+                "marks": [],
+                "text": "We’ve built two core products to make that possible. First, our Standards: adaptable, well-crafted home designs that use readily available materials and proven construction methods, tailored to your parcel and way of living. Second, our Development Sequence: a tested, step-by-step process that takes you from raw land to finished home without the guesswork. We address every critical question—Is my lot buildable? How do I run utilities? How do I design to my budget? How do I assemble and manage a trusted build team? How do I protect my return on investment?—and guide you to clear answers and concrete actions."
+              }
+            ],
+            "markDefs": [],
+            "style": "normal"
+          },
+          {
+            "_type": "block",
+            "children": [
+              {
+                "_type": "span",
+                "marks": [],
+                "text": "Our mission is simple: get more people into beautiful, appropriately sized, well-built homes in rural places they love. Whether it’s your primary residence, weekend retreat, ADU, or starter home, we make the journey from idea to reality less daunting, more predictable, and—believe it or not—a little fun."
+              }
+            ],
+            "markDefs": [],
+            "style": "normal"
+          },
+          {
+            "_type": "block",
+            "children": [
+              {
+                "_type": "span",
+                "marks": [],
+                "text": "That’s why TIE exists: to be the best way to design and develop your home in the country."
+              }
+            ],
+            "markDefs": [],
+            "style": "normal"
+          }
+        ],
+        "isHeadline": false
+      },
+      {
+        "_type": "teamGrid",
+        "headline": "Senior Team"
+      },
+      {
+        "_type": "list",
+        "blockText": [
+          {
+            "_type": "block",
+            "children": [
+              {
+                "_type": "span",
+                "marks": [],
+                "text": "What We Believe"
+              }
+            ],
+            "markDefs": [],
+            "style": "h3"
+          }
+        ],
+        "items": [
+          {
+            "_type": "item",
+            "blockText": [
+              {
+                "_type": "block",
+                "children": [
+                  {
+                    "_type": "span",
+                    "marks": [],
+                    "text": "Be a sherpa."
+                  }
+                ],
+                "markDefs": [],
+                "style": "h5"
+              },
+              {
+                "_type": "block",
+                "children": [
+                  {
+                    "_type": "span",
+                    "marks": [],
+                    "text": "Even in the most streamlined process, there are tons of steps in the new home design and construction process. We can help guide you through it."
+                  }
+                ],
+                "markDefs": [],
+                "style": "normal"
+              }
+            ]
+          },
+          {
+            "_type": "item",
+            "blockText": [
+              {
+                "_type": "block",
+                "children": [
+                  {
+                    "_type": "span",
+                    "marks": [],
+                    "text": "Fight blank page syndrome."
+                  }
+                ],
+                "markDefs": [],
+                "style": "h5"
+              },
+              {
+                "_type": "block",
+                "children": [
+                  {
+                    "_type": "span",
+                    "marks": [],
+                    "text": "Even in the most streamlined process, there are tons of steps in the new home design and construction process. We can help guide you through it."
+                  }
+                ],
+                "markDefs": [],
+                "style": "normal"
+              }
+            ]
+          },
+          {
+            "_type": "item",
+            "blockText": [
+              {
+                "_type": "block",
+                "children": [
+                  {
+                    "_type": "span",
+                    "marks": [],
+                    "text": "Great builders matter."
+                  }
+                ],
+                "markDefs": [],
+                "style": "h5"
+              },
+              {
+                "_type": "block",
+                "children": [
+                  {
+                    "_type": "span",
+                    "marks": [],
+                    "text": "Great designs are only as good as their execution. We spend a lot of time getting to know the best build teams in our markets, to make sure that what we design together looks as good once it's completed as it did on paper."
+                  }
+                ],
+                "markDefs": [],
+                "style": "normal"
+              }
+            ]
+          },
+          {
+            "_type": "item",
+            "blockText": [
+              {
+                "_type": "block",
+                "children": [
+                  {
+                    "_type": "span",
+                    "marks": [],
+                    "text": "Touch the land lightly."
+                  }
+                ],
+                "markDefs": [],
+                "style": "h5"
+              },
+              {
+                "_type": "block",
+                "children": [
+                  {
+                    "_type": "span",
+                    "marks": [],
+                    "text": "If you're looking to level the land and clear every tree with you new build, you're in the wrong place. We pride ourselves on listening to the landscape, fitting our designs to the context, and being good stewards of sustainable land use."
+                  }
+                ],
+                "markDefs": [],
+                "style": "normal"
+              }
+            ]
+          },
+          {
+            "_type": "item",
+            "blockText": [
+              {
+                "_type": "block",
+                "children": [
+                  {
+                    "_type": "span",
+                    "marks": [],
+                    "text": "The math's gotta work."
+                  }
+                ],
+                "markDefs": [],
+                "style": "h5"
+              },
+              {
+                "_type": "block",
+                "children": [
+                  {
+                    "_type": "span",
+                    "marks": [],
+                    "text": "Look, this is an investment. A big one. We work with you to make sure the upfront and carrying costs make sense for your budget, and you're realizing positive equity quickly. And, if you're renting, we target your costs being completely offset, immediately."
+                  }
+                ],
+                "markDefs": [],
+                "style": "normal"
+              }
+            ]
+          }
+        ],
+        "listType": "number"
+      }
+    ]
+  },
+  "team": [
+    {
+      "id": "2f588fb2-ea8a-496c-b774-e6660e7bca65",
+      "name": "Wayne Congar",
+      "position": "Co-Founder & CEO",
+      "orderRank": "0|100008:",
+      "slug": "/team/wayne-congar",
+      "imageUrl": "https://cdn.sanity.io/images/xi1ruvdt/production/bff0942803d8d6f2b426ccde1e9c8c8e61d280a2-719x719.png",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Wayne received his Master of Architecture degree with distinction from Columbia University in 2010. He worked as a designer in the Copenhagen office of Bjarke Ingels (BIG) and the Rotterdam office of Pritzker prize-winning architect Rem Koolhaas / OMA, contributing to large-scale residential and cultural projects. Back in New York, Wayne worked as the Editor and head of US operations for Actar Publishers, a leading Art, Architecture and Design publisher."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "After short stints as a spatial branding designer with global design agencies 2x4 and Bruce Mau Design, Wayne founded Mayday, a full-service creative agency. He grew the company to a 40+ person team that provided award-winning brand and digital product solutions for a noted roster of clients, like Google, The Olympics and Procter & Gamble. Mayday was successful acquired in 2017."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Wayne started TIE as a way to get back to working in the built environment. The company’s mission and approach reflects Wayne’s love for nature, craft, real estate, user experience, and human-scale design."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Through TIE, Wayne is obsessive about fixing the most broken pieces of the housing industry, bringing systemization, predictability, accessibility, product-thinking and beautiful design to rural homebuilding. And, running TIE is a great excuse to take walks through the woods on weekdays."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Wayne lives in Brooklyn with his wife and two kids. You can find him on his stoop dreaming about the next adventure."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        }
+      ],
+      "seo": {
+        "_type": "seo",
+        "noindex": false
+      }
+    },
+    {
+      "id": "5a641ace-58ea-4979-93e9-e69c2fd86518",
+      "name": "Amanda Congar Frankel",
+      "position": "Co-Founder & COO",
+      "orderRank": "0|10000o:",
+      "slug": "/team/amanda-congar-frankel",
+      "imageUrl": "https://cdn.sanity.io/images/xi1ruvdt/production/365f8d85deb8586289b380f48a031712f67caff4-560x560.png",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Amanda is the other half of the sibling duo behind TIE. She is a seasoned veteran of large-scale event management for the hospitality industry, bringing expertise in balancing complex projects with vendor relationships and customer satisfaction. Her strong background in managing client relationships, business development and team organization has carried over to build and foster the awesome culture of TIE."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        }
+      ],
+      "seo": {
+        "_type": "seo",
+        "noindex": false
+      }
+    },
+    {
+      "id": "905bf6d6-1421-4362-90d7-664fe03496f2",
+      "name": "Joseph Brookover-Lau",
+      "position": "Studio Director",
+      "orderRank": "0|100014:",
+      "slug": "/team/joseph-brookover-lau",
+      "imageUrl": "https://cdn.sanity.io/images/xi1ruvdt/production/82d7ea504ea168dec936b133975dc182225d24c5-400x400.jpg",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "In his position as Studio Director at TIE, Joseph employs a systems thinking approach to drive rural development and address the prevalent challenges within the design and construction sectors. He is adept at establishing repeatable processes, aligning diverse project teams—including TIE, Design Professionals, Clients, and Contractors—towards a unified objective. This alignment ensures transparent communication, design excellence, and high level execution at every stage."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Joseph has an extensive academic background, having authored, edited, and designed books and articles that communicate the integral roles of design research and design practice. His work is a testament to his commitment to leveraging architectural innovation and research to shed light on and address the complex issues inherent in the development of diverse landscapes."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        }
+      ],
+      "seo": {
+        "_type": "seo",
+        "noindex": false
+      }
+    },
+    {
+      "id": "c7d440ed-a095-4981-8499-db83b61ff5fd",
+      "name": "Sean Sullivan",
+      "position": "Senior Designer",
+      "orderRank": "0|10001k:",
+      "slug": "/team/sean-sullivan",
+      "imageUrl": "https://cdn.sanity.io/images/xi1ruvdt/production/e2bafa274207f83334d08ec54a10805a1f0c19ef-400x400.jpg",
+      "blockText": [
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Sean Sullivan is a Senior Designer at TIE proudly representing New Jersey. Sean possesses a Master's degree in Architecture from the University of Virginia. At TIE, he has been a key designer on several residential projects. From initial concept to final documentation, Sean works with General Contractors to ensure the realization of each design."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Prior to his tenure at TIE, Sean honed his skills as a Project Designer at Szostak Design, specializing in luxury custom residential projects in Chapel Hill, NC, and further contributed to the award winning portfolio at ikon.5 architects in Princeton, NJ, focusing on large-scale higher-education projects."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "marks": [],
+              "text": "Outside the realm of home design, Sean indulges in his passions, including soccer, mountain biking, golf, and snowboarding!"
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        }
+      ],
+      "seo": {
+        "_type": "seo",
+        "noindex": false
+      }
+    }
+  ],
+  "contact": {
+    "id": "e58b7593-cc1e-405b-a54c-45d3af5b9a6f",
+    "title": "Contact",
+    "slug": "/contact",
+    "pageType": "default",
+    "seo": {
+      "_type": "seo",
+      "noindex": false,
+      "title": "Contact"
+    },
+    "pageModules": [
+      {
+        "_type": "pageHeader",
+        "blockText": [
+          {
+            "_type": "block",
+            "children": [
+              {
+                "_type": "span",
+                "marks": [],
+                "text": "Want to create design-build partnerships?"
+              }
+            ],
+            "markDefs": [],
+            "style": "h1"
+          },
+          {
+            "_type": "block",
+            "children": [
+              {
+                "_type": "span",
+                "marks": [],
+                "text": "We partner with realtors, contractors, landowners, and developers to create builds that are design-forward and sustainably-focused. If you’re interested in working with us, feel free to send us an email."
+              }
+            ],
+            "markDefs": [],
+            "style": "h6"
+          },
+          {
+            "_type": "button",
+            "scrollLink": false,
+            "target": true,
+            "text": "partner@tie.com",
+            "textLink": false,
+            "url": "mailto:partner@tie.com"
+          }
+        ],
+        "layout": "split",
+        "media": {
+          "_type": "media",
+          "mediaType": "image"
+        },
+        "wArrow": true
+      },
+      {
+        "_type": "accordion",
+        "blockText": [
+          {
+            "_type": "block",
+            "children": [
+              {
+                "_type": "span",
+                "marks": [],
+                "text": "How we work with our partners"
+              }
+            ],
+            "markDefs": [],
+            "style": "h3"
+          }
+        ],
+        "mainMedia": {
+          "_type": "media",
+          "mediaType": "image"
+        },
+        "multiMedia": false,
+        "rows": [
+          {
+            "_type": "row",
+            "blockText": [
+              {
+                "_type": "block",
+                "children": [
+                  {
+                    "_type": "span",
+                    "marks": [],
+                    "text": "TIE is lucky to have a large, engaged, qualified audience of potential real estate buyers and owner-builders. If you’re a seller’s agent looking to promote one of your land listings, we may be able to help. If you’re a buyer’s agent helping your clients find buildable parcels, we would love to be on your recommendation list for home builders once they find the right lot."
+                  }
+                ],
+                "markDefs": [],
+                "style": "normal"
+              }
+            ],
+            "headline": "Realtors",
+            "rowMedia": {
+              "_type": "media",
+              "mediaType": "image"
+            }
+          },
+          {
+            "_type": "row",
+            "blockText": [
+              {
+                "_type": "block",
+                "children": [
+                  {
+                    "_type": "span",
+                    "marks": [],
+                    "text": "TIE designs utilize standard framing techniques and straight forward detailing. We like to bring in our GCs early and, as much as possible, treat our home building projects as design-build partnerships. Our clients are vetted, our drawing sets are complete, our communication style is open, and our working style is collaborative. If you want to work on more single-family homes with clean, minimal lines, we’d love to learn more about you and your business."
+                  }
+                ],
+                "markDefs": [],
+                "style": "normal"
+              }
+            ],
+            "headline": "Contractors",
+            "rowMedia": {
+              "_type": "media",
+              "mediaType": "image"
+            }
+          },
+          {
+            "_type": "row",
+            "blockText": [
+              {
+                "_type": "block",
+                "children": [
+                  {
+                    "_type": "span",
+                    "marks": [],
+                    "text": "We partner with land owners that are looking to sell their entire lot or subdivide off parcels for sale. Rather than letting go of your raw land for minimal return, we offer a better alternative. For qualifying lots, we’ll partner with you to entitle your lot with one of our sought-after TIE home designs, secure building permits, and market the new home construction to our audience. For those concerned about future development, we’ll also help secure restrictive covenants. When the land and home building project is sold, you will realize higher returns than could be achieved in a land sale."
+                  }
+                ],
+                "markDefs": [],
+                "style": "normal"
+              }
+            ],
+            "headline": "Landowners",
+            "rowMedia": {
+              "_type": "media",
+              "mediaType": "image"
+            }
+          },
+          {
+            "_type": "row",
+            "blockText": [
+              {
+                "_type": "block",
+                "children": [
+                  {
+                    "_type": "span",
+                    "marks": [],
+                    "text": "We partner with residential, mixed-use and hospitality developers to create new communities and considered destinations. Our design approach translates to many climates and settings, and can be scaled to fit your project. If you’re looking to build a place that’s design-forward and sustainably-focused, let’s discuss your multi-unit project."
+                  }
+                ],
+                "markDefs": [],
+                "style": "normal"
+              }
+            ],
+            "headline": "Developers",
+            "rowMedia": {
+              "_type": "media",
+              "mediaType": "image"
+            }
+          }
+        ],
+        "wMedia": false
+      }
+    ]
+  },
+  "contactForm": {
+    "id": "f350bb31-f940-414f-a761-cfd648b11158",
+    "title": "Simple Contact Form",
+    "btnText": "Submit",
+    "successMessage": "Success",
+    "fields": [
+      {
+        "_type": "formField",
+        "fieldId": "first_name",
+        "hidden": false,
+        "inputType": "text",
+        "label": "First Name",
+        "required": true,
+        "type": "input"
+      },
+      {
+        "_type": "formField",
+        "fieldId": "last_name",
+        "hidden": false,
+        "inputType": "text",
+        "label": "Last Name",
+        "required": true,
+        "type": "input"
+      },
+      {
+        "_type": "formField",
+        "fieldId": "email",
+        "hidden": false,
+        "inputType": "email",
+        "label": "Email",
+        "required": true,
+        "type": "input"
+      },
+      {
+        "_type": "formField",
+        "fieldId": "phone",
+        "hidden": false,
+        "inputType": "tel",
+        "label": "Phone",
+        "required": true,
+        "type": "input"
+      }
+    ]
+  },
+  "privacyPolicy": {
+    "id": "9a3b4a44-26a7-42a4-aa1a-9790059913f1",
+    "title": "Legal - Privacy Policy",
+    "slug": "/legal/privacy-policy",
+    "pageType": "legal",
+    "seo": {
+      "_type": "seo",
+      "noindex": false,
+      "title": "Legal - Privacy Policy"
+    },
+    "tabbedNav": {
+      "_type": "tabbedNav",
+      "active": true
+    },
+    "legal": [
+      {
+        "_type": "block",
+        "children": [
+          {
+            "_type": "span",
+            "marks": [
+              "strong"
+            ],
+            "text": "Privacy Policy"
+          }
+        ],
+        "markDefs": [],
+        "style": "h1"
+      },
+      {
+        "_type": "block",
+        "children": [
+          {
+            "_type": "span",
+            "marks": [
+              "strong"
+            ],
+            "text": "Last updated: August 12, 2025"
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_type": "block",
+        "children": [
+          {
+            "_type": "span",
+            "marks": [],
+            "text": "Welcome to "
+          },
+          {
+            "_type": "span",
+            "marks": [
+              "strong"
+            ],
+            "text": "TIE"
+          },
+          {
+            "_type": "span",
+            "marks": [],
+            "text": " (“we,” “our,” or “us”). Keeping your information private matters to us. This policy explains what we collect, how we use it, and how you can manage your privacy."
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_type": "block",
+        "children": [
+          {
+            "_type": "span",
+            "marks": [
+              "strong"
+            ],
+            "text": "1. Information We Collect"
+          }
+        ],
+        "markDefs": [],
+        "style": "h4"
+      },
+      {
+        "_type": "block",
+        "children": [
+          {
+            "_type": "span",
+            "marks": [],
+            "text": "We do "
+          },
+          {
+            "_type": "span",
+            "marks": [
+              "strong"
+            ],
+            "text": "not"
+          },
+          {
+            "_type": "span",
+            "marks": [],
+            "text": " collect personal data unless you provide it to us (e.g., via contact forms)."
+          }
+        ],
+        "level": 1,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_type": "block",
+        "children": [
+          {
+            "_type": "span",
+            "marks": [],
+            "text": "We use "
+          },
+          {
+            "_type": "span",
+            "marks": [
+              "strong"
+            ],
+            "text": "Google Tag Manager (GTM)"
+          },
+          {
+            "_type": "span",
+            "marks": [],
+            "text": " to deploy cookies and similar technologies."
+          }
+        ],
+        "level": 1,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_type": "block",
+        "children": [
+          {
+            "_type": "span",
+            "marks": [],
+            "text": "These may collect non-identifiable data like your IP address, browser type, pages visited, and time spent on the site."
+          }
+        ],
+        "level": 1,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_type": "block",
+        "children": [
+          {
+            "_type": "span",
+            "marks": [
+              "strong"
+            ],
+            "text": "2. How We Use That Information"
+          }
+        ],
+        "markDefs": [],
+        "style": "h4"
+      },
+      {
+        "_type": "block",
+        "children": [
+          {
+            "_type": "span",
+            "marks": [],
+            "text": "We use the data collected via GTM to:"
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_type": "block",
+        "children": [
+          {
+            "_type": "span",
+            "marks": [],
+            "text": "Make the website faster and smoother"
+          }
+        ],
+        "level": 1,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_type": "block",
+        "children": [
+          {
+            "_type": "span",
+            "marks": [],
+            "text": "Understand how our visitors use the site"
+          }
+        ],
+        "level": 1,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_type": "block",
+        "children": [
+          {
+            "_type": "span",
+            "marks": [],
+            "text": "Improve and make better decisions around marketing (if applicable)"
+          }
+        ],
+        "level": 1,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_type": "block",
+        "children": [
+          {
+            "_type": "span",
+            "marks": [
+              "strong"
+            ],
+            "text": "3. Third-Party Tools"
+          }
+        ],
+        "markDefs": [],
+        "style": "h4"
+      },
+      {
+        "_type": "block",
+        "children": [
+          {
+            "_type": "span",
+            "marks": [],
+            "text": "GTM may load other tools such as Google Analytics or marketing tags."
+          }
+        ],
+        "level": 1,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_type": "block",
+        "children": [
+          {
+            "_type": "span",
+            "marks": [],
+            "text": "These tools may have their own practices. For more details, check out the Google Privacy Policy (https://policies.google.com/privacy)."
+          }
+        ],
+        "level": 1,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_type": "block",
+        "children": [
+          {
+            "_type": "span",
+            "marks": [
+              "strong"
+            ],
+            "text": "4. Your Options"
+          }
+        ],
+        "markDefs": [],
+        "style": "h4"
+      },
+      {
+        "_type": "block",
+        "children": [
+          {
+            "_type": "span",
+            "marks": [],
+            "text": "You control cookies! Use the cookie banner or your browser settings to accept or reject non-essential cookies."
+          }
+        ],
+        "level": 1,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_type": "block",
+        "children": [
+          {
+            "_type": "span",
+            "marks": [
+              "strong"
+            ],
+            "text": "5. Updates to This Policy"
+          }
+        ],
+        "markDefs": [],
+        "style": "h4"
+      },
+      {
+        "_type": "block",
+        "children": [
+          {
+            "_type": "span",
+            "marks": [],
+            "text": "We may update this Privacy Policy from time to time. If we do, we’ll update the “Last updated” date here."
+          }
+        ],
+        "level": 1,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_type": "block",
+        "children": [
+          {
+            "_type": "span",
+            "marks": [
+              "strong"
+            ],
+            "text": "6. Contact Us"
+          }
+        ],
+        "markDefs": [],
+        "style": "h4"
+      },
+      {
+        "_type": "block",
+        "children": [
+          {
+            "_type": "span",
+            "marks": [],
+            "text": "Questions or concerns? Please reach out to us at: "
+          },
+          {
+            "_type": "span",
+            "marks": [
+              "strong"
+            ],
+            "text": "hello@huts.nyc"
+          },
+          {
+            "_type": "span",
+            "marks": [],
+            "text": "."
+          }
+        ],
+        "level": 1,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      }
+    ]
+  },
+  "termsOfUse": {
+    "id": "f1afa22d-ceb7-42d7-9236-2651465e205e",
+    "title": "Legal - Terms of Use",
+    "slug": "/legal/terms-of-use",
+    "pageType": "legal",
+    "seo": {
+      "_type": "seo",
+      "noindex": false,
+      "title": "Legal - Terms of Use"
+    },
+    "tabbedNav": {
+      "_type": "tabbedNav",
+      "active": true
+    },
+    "legal": [
+      {
+        "_type": "block",
+        "children": [
+          {
+            "_type": "span",
+            "marks": [],
+            "text": "Terms of Use"
+          }
+        ],
+        "markDefs": [],
+        "style": "h1"
+      },
+      {
+        "_type": "block",
+        "children": [
+          {
+            "_type": "span",
+            "marks": [],
+            "text": "These Terms of Use (these \"Terms\") represent an agreement between you and TIE Living LLC and govern your use of this website and any products or services, including licenses to ADU Plan Sets (\"Plans\") or TIE Standards plan sets (\"Plans\") made available via this website and via direct sale to clients from time to time."
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_type": "block",
+        "children": [
+          {
+            "_type": "span",
+            "marks": [],
+            "text": "This website, together with such products or services, is referred to collectively as the “Site” in these Terms."
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_type": "block",
+        "children": [
+          {
+            "_type": "span",
+            "marks": [],
+            "text": "By using the Site, whether for purposes of viewing or ordering Plans or otherwise, you acknowledge that you have read and understood, and agree to be bound by and comply with, the following Terms."
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_type": "block",
+        "children": [
+          {
+            "_type": "span",
+            "marks": [],
+            "text": "When you use our website."
+          }
+        ],
+        "markDefs": [],
+        "style": "h4"
+      },
+      {
+        "_type": "block",
+        "children": [
+          {
+            "_type": "span",
+            "marks": [],
+            "text": "Who may use the Site.The Site is intended for use by adults. You must be at least 18 to order or use any Plans or otherwise use the Site."
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_type": "block",
+        "children": [
+          {
+            "_type": "span",
+            "marks": [],
+            "text": "What’s not allowed.When using the Site, you agree that you will not:"
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_type": "block",
+        "children": [
+          {
+            "_type": "span",
+            "marks": [],
+            "text": "violate any applicable present or future laws, rules, orders, ordinances, regulations, statutes, requirements, codes or executive orders of any governmental or judicial authorities (“Applicable Laws”);"
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_type": "block",
+        "children": [
+          {
+            "_type": "span",
+            "marks": [],
+            "text": "submit any personal information, including names or email addresses, pertaining to other individuals;"
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_type": "block",
+        "children": [
+          {
+            "_type": "span",
+            "marks": [],
+            "text": "impersonate any person or entity, falsely state or otherwise misrepresent your affiliation with a person or entity, or include intentional inaccuracies in Your Information;"
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_type": "block",
+        "children": [
+          {
+            "_type": "span",
+            "marks": [],
+            "text": "violate or attempt to violate the security of the Site;"
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_type": "block",
+        "children": [
+          {
+            "_type": "span",
+            "marks": [],
+            "text": "reverse engineer or decompile any portion of the Site; or"
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_type": "block",
+        "children": [
+          {
+            "_type": "span",
+            "marks": [],
+            "text": "“scrape” information from the Site by automated means or otherwise without authorization."
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_type": "block",
+        "children": [
+          {
+            "_type": "span",
+            "marks": [],
+            "text": "When you order and use our plans."
+          }
+        ],
+        "markDefs": [],
+        "style": "h4"
+      },
+      {
+        "_type": "block",
+        "children": [
+          {
+            "_type": "span",
+            "marks": [],
+            "text": "Overview.All of the Plans were created by architects or designers (each, a “Designer”). The Plans are sold “as is” and not customizable by anyone other than TIE through the TIE modification process. When you order Plans from TIE Living LLC, in accordance with these Terms:"
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_type": "block",
+        "children": [
+          {
+            "_type": "span",
+            "marks": [],
+            "text": "TIE Living LLC owns all Intellectual Property Rights of the Plans, TIE Living LLC licenses the right to use these Plans directly to you"
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_type": "block",
+        "children": [
+          {
+            "_type": "span",
+            "marks": [],
+            "text": "Ordering Plans."
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_type": "block",
+        "children": [
+          {
+            "_type": "span",
+            "marks": [],
+            "text": "You will be responsible for any applicable sales or similar taxes and shipping and handling costs, if specified. All orders to TIE Living LLC are final, and no refunds will be granted for any reason. Unless otherwise specified, all monetary amounts referenced on the Site refer to U.S. dollars."
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_type": "block",
+        "children": [
+          {
+            "_type": "span",
+            "marks": [],
+            "text": "License.When TIE Living LLC provides you with Plans you are thereby granted, subject to these Terms and Conditions, a limited, non-exclusive license (“License”) to use the Plans to build the home depicted in the Plans one time and one time only. In addition to any other requirements set forth in these Terms, you agree to comply with the following restrictions, requirements and conditions to which the License is subject:"
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_type": "block",
+        "children": [
+          {
+            "_type": "span",
+            "marks": [],
+            "text": "You may not assign, sublicense or transfer the License."
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_type": "block",
+        "children": [
+          {
+            "_type": "span",
+            "marks": [],
+            "text": "You may not re-use the Plans (e.g., for building any additional home(s)."
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_type": "block",
+        "children": [
+          {
+            "_type": "span",
+            "marks": [],
+            "text": "You shall not, and shall not authorize or permit anyone else to, sell, redistribute or publish the Plans, or otherwise disclose the Plans to anyone other than contractors, consultants, lenders or governmental agencies on a “need to know” basis as reasonably required for the purpose of building a single home subject to the License."
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_type": "block",
+        "children": [
+          {
+            "_type": "span",
+            "marks": [],
+            "text": "You may not create derivative works based on the Plans other than such modifications as may be required for your own use in building a single home in accordance herewith."
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_type": "block",
+        "children": [
+          {
+            "_type": "span",
+            "marks": [],
+            "text": "You agree that you will maintain, and will cause your builder and other contractors involved in the Project to maintain, sufficient liability and other insurance coverages with insurance companies licensed in the applicable locations, as required to cover all of your obligations under these Terms and Applicable Laws."
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_type": "block",
+        "children": [
+          {
+            "_type": "span",
+            "marks": [],
+            "text": "Your Builder’s Responsibilities.You acknowledge and agree that: (i) the following items are your builder's and your responsibilities; (ii) you will use your best efforts to cause your builder to fulfill such responsibilities; and (iii) TIE Living LLC and its Designers shall have no responsibility or liability with respect to such items:"
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_type": "block",
+        "children": [
+          {
+            "_type": "span",
+            "marks": [],
+            "text": "Your builder is responsible for assuring that all work is in accordance with the latest edition of all applicable national, state, and local building codes, construction industry standards and other Applicable Laws."
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_type": "block",
+        "children": [
+          {
+            "_type": "span",
+            "marks": [],
+            "text": "Your builder is responsible for obtaining any required permits and inspections from local governmental agencies as required."
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_type": "block",
+        "children": [
+          {
+            "_type": "span",
+            "marks": [],
+            "text": "Your builder is responsible for checking the Plans prior to construction to verify all dimensions and details for overall accuracy appropriate to the local conditions."
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_type": "block",
+        "children": [
+          {
+            "_type": "span",
+            "marks": [],
+            "text": "Your builder is responsible for working with you on decisions for the final selection of materials such as floor joists, lumber, roofing, etc., all of which can create variations in dimension and details."
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_type": "block",
+        "children": [
+          {
+            "_type": "span",
+            "marks": [],
+            "text": "Your builder is responsible for providing standard construction details and practices which will result in a structurally sound and weatherproof finished product."
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_type": "block",
+        "children": [
+          {
+            "_type": "span",
+            "marks": [],
+            "text": "Your builder is responsible for all construction means, methods, sequencing, techniques, and safety on the job site of construction workers and third parties."
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_type": "block",
+        "children": [
+          {
+            "_type": "span",
+            "marks": [],
+            "text": "Generally Applicable Terms for this website and all TIE services."
+          }
+        ],
+        "markDefs": [],
+        "style": "h4"
+      },
+      {
+        "_type": "block",
+        "children": [
+          {
+            "_type": "span",
+            "marks": [],
+            "text": "OwnershipHUTS Living LLC owns all Intellectual Property Rights inherent in or appurtenant to: the Site, including any Plans; any and all other graphics, photographs, video, images, artwork, text, software and other technology comprising or available via the Site; and the contents, design, layout, functions and appearance of the Site. Beyond the one-time use authorized under the License of the Plans, or any reproduction, publication, sale or distribution of any part of the Plans without the prior written consent of TIE Living LLC, constitutes a violation of these Terms."
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_type": "block",
+        "children": [
+          {
+            "_type": "span",
+            "marks": [],
+            "text": "Your Information.You represent and warrant to TIE Living that you own all Intellectual Property Rights in Your Information. By submitting Your Information, you automatically grant us a non-exclusive, royalty-free, worldwide, perpetual, irrevocable right and license to use Your Information in connection with the Site and otherwise in ways consistent with the privacy policy. As used in these Terms, “Intellectual Property Rights” means, collectively, all rights with respect to trademarks, service marks, trade dress, logos, copyrights, rights of authorship; all applications, registrations, derivative works and renewals relating to the preceding items; all database rights, moral rights, inventions, rights of inventorship, rights of publicity and privacy, trade secrets, know-how, rights under unfair competition and unfair trade practices laws; and all other worldwide intellectual and industrial property rights related thereto."
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_type": "block",
+        "children": [
+          {
+            "_type": "span",
+            "marks": [],
+            "text": "Indemnity.You agree to indemnify and defend TIE Living LLC and and the officers, directors, owners, representatives, contractors, employees and assigns of the foregoing (collectively, the \"Indemnified Parties\") and hold them harmless from and against any and all losses, demands, causes of action, damages, liability and costs and expenses, including ￼reasonable attorneys' fees, incurred or sustained by any of the Indemnified Parties in connection with (i) the use, construction, conversion, modification, misinterpretation, misuse, or reuse by you or others of the Plans or any other drawings, data or other materials furnished by TIE Living LLC (ii) any negligence or other acts or omissions by you or any of your employees, consultants, advisors, agents, representatives or contractors; and (iii) any breach by you of any of the provisions of these Terms. TIE Living LLC reserves the right to assume the exclusive defense and control of any matter subject to indemnification by you."
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_type": "block",
+        "children": [
+          {
+            "_type": "span",
+            "marks": [],
+            "text": "DISCLAIMER.YOU ASSUME ALL RESPONSIBILITY AND RISK FOR YOUR USE OF THE SITE, INCLUDING ANY PLANS. THE SITE, INCLUDING ANY PLANS, IS PROVIDED \"AS IS\" WITHOUT REPRESENTATIONS OR WARRANTIES OF ANY KIND, EITHER EXPRESS OR IMPLIED, INCLUDING WARRANTIES OF TITLE, NONINFRINGEMENT, OR IMPLIED WARRANTIES OF MERCHANTABILITY OR FITNESS FOR A PARTICULAR PURPOSE. WITHOUT LIMITATION OF THE FOREGOING, YOU AGREE THAT IT IS YOUR RESPONSIBILITY TO ENSURE, PRIOR TO USE OF ANY PLANS, THAT SUCH PLANS ARE ACCURATE, SUITABLE FOR YOUR PURPOSES AND COMPLIANT WITH ALL APPLICABLE LAWS."
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_type": "block",
+        "children": [
+          {
+            "_type": "span",
+            "marks": [],
+            "text": "Additional caveats, disclaimers and requirements."
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_type": "block",
+        "children": [
+          {
+            "_type": "span",
+            "marks": [],
+            "text": "HOLD HARMLESS: You acknowledge that these plans are for informational purposes and merely set forth recommendations as it relates to any materials, equipment or products suggested to be used. It is expressly acknowledged by You that TIE is not responsible or liable for any third-party equipment, materials, warranties, products, services or goods merchantability, fitness, warranty, intended use, design, production, performance and/or quality. TIE shall forever be held harmless for any of the aforesaid and You agree to indemnify and hold TIE harmless for any damage or loss sustained by You as a result of the aforesaid."
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_type": "block",
+        "children": [
+          {
+            "_type": "span",
+            "marks": [],
+            "text": "The Plans are intended to indicate design intent and basic construction detailing. It is your responsibility to ensure that you have obtained the proper professional assistance to provide standard construction practices, which will result in a structurally sound and finished product. Any use of the Plans, and/or modifications of the Plans, by you, builders or others on your behalf, is done at your own risk."
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_type": "block",
+        "children": [
+          {
+            "_type": "span",
+            "marks": [],
+            "text": "Names of materials and manufacturers shown on the Plans do not represent an official endorsement by TIE Living LLC. Final selections of materials are the responsibility of you and/or your builder, including proper installation of materials, nailing, gluing, caulking, insulating, flashing, roofing, weatherproofing and other details not necessarily indicated on the Plans; and TIE Living LLC have no control or responsibility with respect to such matters."
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_type": "block",
+        "children": [
+          {
+            "_type": "span",
+            "marks": [],
+            "text": "The Plans do not have an architectural or engineering signature, seal and/or stamp. You agree to consult the local building official who can tell you if a review of the Plans by a licensed designer or engineer is required prior to submission of the Plans for a building permit. Because of the great differences in geography and climate in different areas, each state, county, and municipality has its own building codes, zoning requirements, ordinances, and/or building regulations. In addition, you may need to obtain permits or inspections from local governments before and in the course of construction. Your right to use the Plans is conditioned on your agreement to, and you affirm that you shall: (i) consult a locally licensed designer or engineer of your choice prior to beginning construction, and (ii) strictly comply with all local building codes, zoning requirements, and other applicable laws, regulations, ordinances, and requirements."
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_type": "block",
+        "children": [
+          {
+            "_type": "span",
+            "marks": [],
+            "text": "LIMITATIONS OF LIABILITY."
+          }
+        ],
+        "markDefs": [],
+        "style": "h4"
+      },
+      {
+        "_type": "block",
+        "children": [
+          {
+            "_type": "span",
+            "marks": [],
+            "text": "IN NO EVENT SHALL TIE LIVING LLC OR ITS AFFILIATES BE LIABLE FOR ANY INDIRECT, PUNITIVE, INCIDENTAL, SPECIAL, EXEMPLARY OR CONSEQUENTIAL DAMAGES ARISING OUT OF OR IN ANY WAY CONNECTED WITH YOUR USE OF, DELAY IN USING, OR INABILITY TO USE THE PLANS."
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_type": "block",
+        "children": [
+          {
+            "_type": "span",
+            "marks": [
+              "strong"
+            ],
+            "text": "Changes to these terms."
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_type": "block",
+        "children": [
+          {
+            "_type": "span",
+            "marks": [],
+            "text": "TIE Living LLC may modify these Terms at any time by posting changes on the Site; however, (i) these changes will only become effective and binding with respect to you after TIE Living LLC provides notice on the Site that these Terms have changed, and you first use the Site following the date of such posting, (ii) the changes will only apply with respect to your use of the Site, including any ordering or use of Plans, after such changes become effective, and (iii) any imposition or change of payment obligations, if any, will only apply if and when you expressly agree. If at any time you find these Terms unacceptable and do not agree with them, you thereafter will have no right to use or access the Site."
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_type": "block",
+        "children": [
+          {
+            "_type": "span",
+            "marks": [],
+            "text": "Digital Millennium Copyright Act.If you believe that the Site contains content that infringes on your copyright, please forward the following information by email to hello@huts.nyc:"
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_type": "block",
+        "children": [
+          {
+            "_type": "span",
+            "marks": [],
+            "text": "Your address, telephone number, and email address;"
+          }
+        ],
+        "level": 1,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_type": "block",
+        "children": [
+          {
+            "_type": "span",
+            "marks": [],
+            "text": "A description of the copyrighted work that you claim has been infringed;"
+          }
+        ],
+        "level": 1,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_type": "block",
+        "children": [
+          {
+            "_type": "span",
+            "marks": [],
+            "text": "A description of where the alleged infringing material is located;"
+          }
+        ],
+        "level": 1,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_type": "block",
+        "children": [
+          {
+            "_type": "span",
+            "marks": [],
+            "text": "A statement by you that you have a good faith belief that the disputed use is not authorized by you, the copyright owner, its agent, or the law;"
+          }
+        ],
+        "level": 1,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_type": "block",
+        "children": [
+          {
+            "_type": "span",
+            "marks": [],
+            "text": "An electronic or physical signature of the person authorized to act on behalf of the owner of the copyright interest; and"
+          }
+        ],
+        "level": 1,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_type": "block",
+        "children": [
+          {
+            "_type": "span",
+            "marks": [],
+            "text": "A statement by you, made under penalty of perjury, that the above information in your notice is accurate and that you are the copyright owner or authorized to act on the copyright owner's behalf."
+          }
+        ],
+        "level": 1,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_type": "block",
+        "children": [
+          {
+            "_type": "span",
+            "marks": [
+              "strong"
+            ],
+            "text": "Termination."
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_type": "block",
+        "children": [
+          {
+            "_type": "span",
+            "marks": [],
+            "text": "We have the right, without limitation of our other rights and remedies at law, in equity or hereunder, to terminate these Terms, the License and/or your right to use the Site, at our discretion, if you do not comply with any of the provisions of these Terms."
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_type": "block",
+        "children": [
+          {
+            "_type": "span",
+            "marks": [
+              "strong"
+            ],
+            "text": "Miscellaneous."
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_type": "block",
+        "children": [
+          {
+            "_type": "span",
+            "marks": [],
+            "text": "No joint venture, partnership, employment or agency relationship exists between you and TIE Living LLC as a result of these Terms or your use of the Site, including any Plans. The person accepting these Terms on behalf of each party represents and warrants that he or she has been duly authorized by that party to accept the Agreement and thereby bind it to these terms. These Terms will be effective as of the date accepted by you. These Terms represent the entire agreement between you and TIE Living LLC with respect to the subject matter hereof, and supersede any and all prior understandings, statements or representations, whether electronic, oral or written, regarding such subject matter. These Terms shall be deemed severable. In the event that any provision is determined to be unenforceable or invalid, such provision shall nonetheless be enforced to the fullest extent permitted by Applicable Laws, and such determination shall not affect the validity and enforceability of any other remaining provisions. TIE Living LLC may assign these Terms at its discretion. You may not assign these Terms or any of your rights hereunder, nor delegate any of your obligations hereunder. These Terms are binding on the parties hereto and their respective successors and permitted assigns. No waiver of any obligation or right of either party will be effective unless in writing, executed by the party against whom it is being enforced. These Terms will be governed by the laws of the United States of America and the State of New York, without regard to conflict of laws rules. These Terms are severable and may be construed to the extent of their enforceability in light of the parties' mutual intent. The headings in these Terms are for convenience only and are not to be considered in construing it. All references in the Terms to “including” shall be deemed to mean, “including, but not limited to.” All references in these Terms to “we,” “our” or variations thereof shall be deemed to refer to TIE Living LLC. All references in these Terms to “you,” “your” or variations thereof shall be deemed to refer to you individually, if you are entering into these Terms on an individual basis, and to the corporation, partnership or other organization or legal entity that you represent, if you are entering into these Terms on behalf of such organization or entity."
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_type": "block",
+        "children": [
+          {
+            "_type": "span",
+            "marks": [],
+            "text": "TIE DESIGN AND FEE DEVELOPMENT SERVICES"
+          }
+        ],
+        "markDefs": [],
+        "style": "h3"
+      },
+      {
+        "_type": "block",
+        "children": [
+          {
+            "_type": "span",
+            "marks": [],
+            "text": "Fee Development Services"
+          }
+        ],
+        "markDefs": [],
+        "style": "h4"
+      },
+      {
+        "_type": "block",
+        "children": [
+          {
+            "_type": "span",
+            "marks": [],
+            "text": "TIE function as the client’s designer and fee developer. A detailed agreement with the Owner will specify the scope of duties and authority assigned to TIE. TIE will assemble and direct the Project Team, including architect, contractor, engineers, and other necessary professional services. We will carefully define each team member’s role to assure their expertise is best utilized and duplication of effort is avoided. TIE will coordinate all Project Team meetings and communication. We become the primary contact for the Owner, streamlining the communication process. TIE and the Project Team will carry out all activities necessary to define the project’s development; conceptualize, plan, and design the project to meet the client’s objectives; obtain all entitlements for the project; develop the materials required for financing the development; and prepare the project for construction."
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_type": "block",
+        "children": [
+          {
+            "_type": "span",
+            "marks": [],
+            "text": "Interior Design Services"
+          }
+        ],
+        "markDefs": [],
+        "style": "h4"
+      },
+      {
+        "_type": "block",
+        "children": [
+          {
+            "_type": "span",
+            "marks": [],
+            "text": "All orders shall be subject to your prior approval, and TIE requests that approvals on proposed materials and designs be made within five (5) business days of your receipt of TIE’s request. You shall approve drawings, purchase orders and similar documents by returning a signed copy. TIE shall not be responsible for any delay in placing orders or in schedules caused by your failure to approve timely. TIE shall not be responsible for any default, failure or breach by vendor, supplier and/or contractor."
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_type": "block",
+        "children": [
+          {
+            "_type": "span",
+            "marks": [],
+            "text": "All purchasing and contracting done directly by the TIE on your behalf will be done either with company funds or a client’s credit card. No orders to be paid for by TIE with TIE’s funds shall be finalized until payment in full for same shall have been received by the TIE. Order cancellations are subject to the individual vendor’s cancellation policy."
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_type": "block",
+        "children": [
+          {
+            "_type": "span",
+            "marks": [],
+            "text": "In purchasing merchandise and services on your behalf, TIE is acting as your agent. TIE will exercise its professional judgment and will always endeavor to deal with reputable parties. However, TIE makes no warranties with respect to merchandise and services purchased on your behalf, as to which you will look only to the manufacturer, dealer or provider, and TIE cannot guarantee any fabric, material or article against wear, soil, fading or latent defect."
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_type": "block",
+        "children": [
+          {
+            "_type": "span",
+            "marks": [],
+            "text": "TIE is not responsible for delays caused by the failure of others to meet commitments or for any other reason or cause beyond TIE’s control."
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_type": "block",
+        "children": [
+          {
+            "_type": "span",
+            "marks": [],
+            "text": "TIE cannot guarantee that actual prices for merchandise or services will not vary either by item or in the aggregate from any proposed budget."
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_type": "block",
+        "children": [
+          {
+            "_type": "span",
+            "marks": [],
+            "text": "TIE makes no warranties with respect to merchandise and services purchased on Client’s behalf, as to which Client will look only to the manufacturer, dealer or provider, and TIE cannot guarantee any fabric, material or article against wear, soil, fading or latent defect. Order cancellations are subject to the individual vendor’s cancellation policy. Client hereby agrees to indemnify and hold TIE harmless from and against any liabilities, losses, damages and/or costs and expenses (including but not limited to court costs and attorneys’ fees) arising out of any claim made in respect of the Project by any vendor, supplier or contractor."
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_type": "block",
+        "children": [
+          {
+            "_type": "span",
+            "marks": [],
+            "text": "Custom-ordered Merchandise such as upholstery, carpets, custom fabrics or wallpapers and custom designed furniture, once approved by the Client, are not subject to cancellation or return and remain the Client’s responsibility. If orders for stock items are cancelled (i.e., fabrics, wallpapers, hardware, etc.), these shall be in accordance with the vendor’s policies and all cancellation fees and charges shall be billed to the Client at cost. A commission will not be charged on the unpaid balance of cancelled orders."
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_type": "block",
+        "children": [
+          {
+            "_type": "span",
+            "marks": [],
+            "text": "Furniture or other items sent out “on approval” with the Client’s consent will be the sole responsibility of the Client while in his or her possession. Any packing, transportation and insurance charges connected with these items shall be billed to the Client at cost."
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_type": "block",
+        "children": [
+          {
+            "_type": "span",
+            "marks": [],
+            "text": "In-transit insurance coverage will be arranged through the TIE unless otherwise requested, and will be billed to the Client at cost. Upon delivery of goods or furniture to the Client’ premises, the Client shall have the responsibility thereafter for loss or damage."
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_type": "block",
+        "children": [
+          {
+            "_type": "span",
+            "marks": [],
+            "text": "Intellectual Property/Licenses"
+          }
+        ],
+        "markDefs": [],
+        "style": "h4"
+      },
+      {
+        "_type": "block",
+        "children": [
+          {
+            "_type": "span",
+            "marks": [],
+            "text": "Drawings, Specifications and any other documents prepared and presented to you by TIE for a Project are Instruments of Service which shall remain the sole and exclusive property of TIE whether the Project for which they are prepared is executed or not, and TIE shall retain all common law, statutory and other rights therein including, but not limited to, copyright.You shall be permitted to retain copies of the Instruments of Services for information and reference in connection with your use and occupancy of the Project. The Instruments of Services shall not be used by you for other projects, for additions to this Project, or for completion of this Project by others except by agreement in writing and with appropriate compensation to TIE. If you use the Instruments of Service for additions, modifications or renovations to the Project or in the event of termination of these terms of service prior to completion of the Project, you shall indemnify, defend (at TIE’ option) and hold harmless TIE, and its employees and consultants from any claims, demands, suits, judgments, losses, damages, or expenses of any nature whatsoever, including reasonable attorneys’ fees and disbursements, arising directly or indirectly out of such use or modifications of the Instruments of Service. The provisions of this paragraph shall survive the termination of these terms of service."
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_type": "block",
+        "children": [
+          {
+            "_type": "span",
+            "marks": [],
+            "text": "TIE grants to the Client a nonexclusive license to use TIE Instruments of Service solely and exclusively for purposes of constructing, using, maintaining, altering and adding to the Project, provided that the Client substantially performs its obligations under these terms of service, including prompt payment of all sums due. The license granted under this section permits the Client to authorize the contractor, subcontractors, Sub-subcontractors, and suppliers, as well as the Client’s consultants to reproduce applicable portions of the Instruments of Service, solely and exclusively for use in performing services or construction for the Project"
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_type": "block",
+        "children": [
+          {
+            "_type": "span",
+            "marks": [],
+            "text": "Here is what the Standard Residential License allows for: The License grants the purchaser a non-transferrable license to utilize the plans in connection with the construction of the structure depicted only in plans purchased."
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_type": "block",
+        "children": [
+          {
+            "_type": "span",
+            "marks": [],
+            "text": "You are licensed to use the plans to create one structure depicted in the purchased plans in a residential context (non-commercial). This License does not extend to real estate, hospitality, and other commercial developers or entities. For all developer licensing inquiries please contact: You may not resell, license, sub-license or freely distribute your purchased plans."
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_type": "block",
+        "children": [
+          {
+            "_type": "span",
+            "marks": [],
+            "text": "You can:"
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_type": "block",
+        "children": [
+          {
+            "_type": "span",
+            "marks": [],
+            "text": "Build one TIE home based on the plans you have purchased."
+          }
+        ],
+        "level": 1,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_type": "block",
+        "children": [
+          {
+            "_type": "span",
+            "marks": [],
+            "text": "Build more than one TIE home, if you purchase another plan/license."
+          }
+        ],
+        "level": 1,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_type": "block",
+        "children": [
+          {
+            "_type": "span",
+            "marks": [],
+            "text": "As a non-commercial entity, you can freely rent this cabin."
+          }
+        ],
+        "level": 1,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_type": "block",
+        "children": [
+          {
+            "_type": "span",
+            "marks": [],
+            "text": "You may modify the plans. You may combine the plans with other works and make a derivative work from it. The resulting works are subject to the terms of this license."
+          }
+        ],
+        "level": 1,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_type": "block",
+        "children": [
+          {
+            "_type": "span",
+            "marks": [],
+            "text": "This is a ‘single-use’ license, which means you may use it once, in a single project."
+          }
+        ],
+        "level": 1,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_type": "block",
+        "children": [
+          {
+            "_type": "span",
+            "marks": [],
+            "text": "You cannot:"
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_type": "block",
+        "children": [
+          {
+            "_type": "span",
+            "marks": [],
+            "text": "Re-distribute the images from plans or its source files, regardless of any modifications, under any circumstances. In other words, you cannot replicate or make modifications to the item and sell it as your own."
+          }
+        ],
+        "level": 1,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_type": "block",
+        "children": [
+          {
+            "_type": "span",
+            "marks": [],
+            "text": "Use the standard license we extend to you for a commercial project."
+          }
+        ],
+        "level": 1,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_type": "block",
+        "children": [
+          {
+            "_type": "span",
+            "marks": [],
+            "text": "Right to Market"
+          }
+        ],
+        "markDefs": [],
+        "style": "h4"
+      },
+      {
+        "_type": "block",
+        "children": [
+          {
+            "_type": "span",
+            "marks": [],
+            "text": "Any and all press/promotion of the Project shall credit TIE as Designer."
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_type": "block",
+        "children": [
+          {
+            "_type": "span",
+            "marks": [],
+            "text": "No press release concerning the Project shall be made without the mutual agreement of the parties."
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_type": "block",
+        "children": [
+          {
+            "_type": "span",
+            "marks": [],
+            "text": "TIE retains the non-exclusive right to photograph the Project for promotional use on its website and in social media. TIE will not disclose confidential information previously provided by Client."
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_type": "block",
+        "children": [
+          {
+            "_type": "span",
+            "marks": [],
+            "text": "TIE Responsibilities"
+          }
+        ],
+        "markDefs": [],
+        "style": "h4"
+      },
+      {
+        "_type": "block",
+        "children": [
+          {
+            "_type": "span",
+            "marks": [],
+            "text": "TIE has prepared these documents to meet generally accepted standards and practices of companies performing services in the same or similar locality under the same or similar circumstances.. However, the documents have been designed without any knowledge of, or reference to, the licensee’s specific site or geographical location. Specific site conditions may vary and include but are not limited to such things as:"
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_type": "block",
+        "children": [
+          {
+            "_type": "span",
+            "marks": [],
+            "text": "Frost Depth"
+          }
+        ],
+        "level": 1,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_type": "block",
+        "children": [
+          {
+            "_type": "span",
+            "marks": [],
+            "text": "Soil Bearing Capacity"
+          }
+        ],
+        "level": 1,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_type": "block",
+        "children": [
+          {
+            "_type": "span",
+            "marks": [],
+            "text": "Seismic and wind zones"
+          }
+        ],
+        "level": 1,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_type": "block",
+        "children": [
+          {
+            "_type": "span",
+            "marks": [],
+            "text": "Special environmental zones or designated wetlands"
+          }
+        ],
+        "level": 1,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_type": "block",
+        "children": [
+          {
+            "_type": "span",
+            "marks": [],
+            "text": "In addition, local code requirements may vary for issues focusing on life-safety requirements such as stair width, stair rise and run, egress windows and smoke detectors, etc. The strength of materials (e.g. lumber) available may vary by region."
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_type": "block",
+        "children": [
+          {
+            "_type": "span",
+            "marks": [],
+            "text": "It is your responsibility to consult with your chosen builder, local building department and a licensed architect, structurala nd MEP engineers as appropriate to determine that the documents meet all current federal, state/provincial and local codes, laws, ordinances/bylaws and regulations. and are appropriate to specific site conditions."
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_type": "block",
+        "children": [
+          {
+            "_type": "span",
+            "marks": [],
+            "text": "Any use of this information without adaptation to changes in codes, standards, site conditions and other factors is at your sole risk. TIE assumes no responsibility for changes made to these plans by others and makes no warranties, either expressed or implied, in the use of these plans. You agree to defend and indemnify TIE for all claims, costs, losses, liabilities and damages arising out of the use of these documents. Before starting construction, it is the builder’s responsibility to check all dimensions and details, and verify conformance with applicable building code requirements for the geographic area in which the house is to be built. All structural, mechanical and electrical requirements shall also be reviewed before construction begins. Codes govern over drawings and dimensions govern over scale. Please notify TIE or any dimensional discrepancies."
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_type": "block",
+        "children": [
+          {
+            "_type": "span",
+            "marks": [],
+            "text": "TIE has not been engaged for construction supervision of any kind and assumes no responsibility to ensure that construction conforms to the plans or specifications, nor does TIE have any responsibility for construction means, methods, techniques, sequences, procedures or safety precautions in connection with the work all of which remains the obligation and responsibility of the builder. TIE disclaims any liability for negligence by builders, misuse or misunderstanding of the plan by builders, or defective materials used by builder."
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_type": "block",
+        "children": [
+          {
+            "_type": "span",
+            "marks": [],
+            "text": "Client Responsibilities"
+          }
+        ],
+        "markDefs": [],
+        "style": "h4"
+      },
+      {
+        "_type": "block",
+        "children": [
+          {
+            "_type": "span",
+            "marks": [],
+            "text": "Client shall provide full information, including a program, which shall set forth Client’s design objectives, constraints, and criteria. Client is responsible for furnishing a legal description of the Site as well as surveys of the Site by a licensed surveyor. These documents shall include locations of: all boundary lines of the property, plumbing, electrical/IT, HVAC, and other installations, and the location of any other elements on the property deemed necessary by TIE. The legal description and survey(s) are required to begin any design work hereunder."
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_type": "block",
+        "children": [
+          {
+            "_type": "span",
+            "marks": [],
+            "text": "Client shall furnish required information and shall render approvals and decisions as expeditiously as necessary for the orderly progress of TIE services and of the Project."
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_type": "block",
+        "children": [
+          {
+            "_type": "span",
+            "marks": [],
+            "text": "Any required services of an Architect of Record, Expediter, Site Surveyor, Lighting Designer, Landscape Designer, IT/AV/Security Designer/Engineer, Acoustical Designer/Engineer, MEP and Structural Engineers and Contractor and associated fees shall be in addition to these terms of service and shall be furnished at Client’s expense. TIE shall be entitled to rely upon documents and information provided by you and your consultants. Fees required for filing services and governmental filing fees, including, and without limitation, filings with the relevant building or local jurisdictions, shall be the responsibility of the Client."
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_type": "block",
+        "children": [
+          {
+            "_type": "span",
+            "marks": [],
+            "text": "Architect Of Record Responsibilities"
+          }
+        ],
+        "markDefs": [],
+        "style": "h4"
+      },
+      {
+        "_type": "block",
+        "children": [
+          {
+            "_type": "span",
+            "marks": [],
+            "text": "Client will, if required by TIE, independently retain an Architect of Record (“Architect of Record’) and/or Expediter (“Expediter”) to assist in the implementation of TIE plans."
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_type": "block",
+        "children": [
+          {
+            "_type": "span",
+            "marks": [],
+            "text": "Architect of Record and Expediter Fees shall be in addition to these terms of service and shall be payable directly by Client to Architect of Record and Expediter unless otherwise agreed by the parties."
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_type": "block",
+        "children": [
+          {
+            "_type": "span",
+            "marks": [],
+            "text": "Architect of Record shall be responsible for the preparation of Construction Documents and Department of Building Documents, administration of the construction of the Project, code review and compliance, self-certification and on-site inspection of work for Contractor requisition sign-off and project close-out with the Department of Buildings, as well as submission of documents for any locally required jurisdictional approvals."
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_type": "block",
+        "children": [
+          {
+            "_type": "span",
+            "marks": [],
+            "text": "Client’s Expediter shall facilitate filing of documents with Department of Buildings as required."
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_type": "block",
+        "children": [
+          {
+            "_type": "span",
+            "marks": [],
+            "text": "Client’s Expediter shall be responsible to submit required drawings and paperwork for all local authority applications and approvals."
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_type": "block",
+        "children": [
+          {
+            "_type": "span",
+            "marks": [],
+            "text": "TIE shall coordinate its services with the Architect of Record and other consultants retained by you and the Architect of Record. TIE shall review the plans prepared by the Architect of Record for compliance with TIE design intent. G. TIE is not licensed to practice architect in New York State and makes no representation as such."
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_type": "block",
+        "children": [
+          {
+            "_type": "span",
+            "marks": [],
+            "text": "Miscellaneous"
+          }
+        ],
+        "markDefs": [],
+        "style": "h4"
+      },
+      {
+        "_type": "block",
+        "children": [
+          {
+            "_type": "span",
+            "marks": [],
+            "text": "The content of the TIE website or collateral may not be reproduced in any form without the express written permission from TIE . It may not be sold for profit or included in any type of archive (commercial or private) without the consent of TIE . Failure to abide by these rules may result in legal action. Permission is hereby granted to download and view any material for personal, non-commercial purposes and to create hyperlinks to the top-level (home page) of this website."
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_type": "block",
+        "children": [
+          {
+            "_type": "span",
+            "marks": [],
+            "text": "TIE is not responsible for delays caused by the failure of third parties to meet their commitments or any other cause beyond TIE control."
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_type": "block",
+        "children": [
+          {
+            "_type": "span",
+            "marks": [],
+            "text": "TIE shall have no responsibility for the discovery, presence, handling, removal or disposal of hazardous materials or toxic substances in any form at the Project site."
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_type": "block",
+        "children": [
+          {
+            "_type": "span",
+            "marks": [],
+            "text": "Nothing contained in these terms of service shall create a contractual relationship with or cause of action in favor of a third party against either TIE or the Client.."
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_type": "block",
+        "children": [
+          {
+            "_type": "span",
+            "marks": [],
+            "text": "Client shall indemnify and hold harmless TIE from and against claims, damages, losses and expenses (including reasonable attorney’s fees) to the extent arising out of the performance of services provided that any such claim, damage, loss, or expense is caused by the negligent acts, errors or willful misconduct of Client, anyone employed by Client (except TIE), or anyone for whose acts any of them are legally liable. This indemnity shall service the expiration of these terms of service."
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_type": "block",
+        "children": [
+          {
+            "_type": "span",
+            "marks": [],
+            "text": "TIE shall indemnify and hold harmless Client from and against claims, damages, losses and expenses (including reasonable attorney’s fees) to the extent arising out of the performance of services provided that any such claim, damage, loss, or expense is caused by the negligent acts, errors, omissions or willful misconduct of TIE, anyone employed by TIE, or anyone for whose acts any of them are liable.This indemnity shall survive the expiration of these terms of service."
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_type": "block",
+        "children": [
+          {
+            "_type": "span",
+            "marks": [],
+            "text": "In recognition of the relative risks, rewards, and benefits of the Project to both Client and TIE, the risks have been allocated such that both parties agree that to the fullest extent permitted by law, TIE total liability to the Client for any and all injuries, claims, losses, expenses, damages, or claim expenses arising from the Agreement from any cause or causes shall not exceed the total fees actually paid to TIE pursuant to these terms of service. Further, neither party shall be liable under these terms of service for any loss of income or profits, loss of contracts or for any indirect or consequential loss or damage of any kind howsoever arising."
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      }
+    ]
+  }
+}

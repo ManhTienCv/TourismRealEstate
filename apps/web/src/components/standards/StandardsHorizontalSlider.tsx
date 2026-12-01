@@ -117,11 +117,16 @@ export const StandardsHorizontalSlider: React.FC<StandardsHorizontalSliderProps>
     setFlippedSlug(null);
   };
 
-  const handleSelectStandard = (slug: string) => {
-    openStandardDetail(slug);
-    if (typeof window !== 'undefined') {
-      window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+  const handleSelectStandard = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    rawSlug: string
+  ) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
+      return;
     }
+    e.preventDefault();
+    const targetSlug = rawSlug === 'adu' ? 'adus' : rawSlug;
+    openStandardDetail(targetSlug);
   };
 
   return (
@@ -147,16 +152,19 @@ export const StandardsHorizontalSlider: React.FC<StandardsHorizontalSliderProps>
           >
             {items.map((item) => {
               const isFlipped = flippedSlug === item.slug;
+              const targetSlug = item.slug === 'adu' ? 'adus' : item.slug;
+              const targetHref = `/standards/${targetSlug}`;
 
               return (
-                <div
+                <a
                   key={item.slug}
-                  className="w-[min(300px,74vw)] md:w-[min(425px,50.5dvh)] shrink-0 flex flex-col gap-4 group select-none"
+                  href={targetHref}
+                  onClick={(e) => handleSelectStandard(e, item.slug)}
+                  className="w-[min(300px,74vw)] md:w-[min(425px,50.5dvh)] shrink-0 flex flex-col gap-4 group select-none no-underline"
                 >
                   {/* 3D Flip Card Frame */}
                   <div
                     className="aspect-[14/15] w-full rounded-[22px] [perspective:1000px] cursor-pointer"
-                    onClick={() => handleSelectStandard(item.slug)}
                     onMouseEnter={() => handleCardMouseEnter(item.slug)}
                     onMouseLeave={handleCardMouseLeave}
                   >
@@ -208,11 +216,10 @@ export const StandardsHorizontalSlider: React.FC<StandardsHorizontalSliderProps>
                     className={`text-left font-serif font-normal text-[23px] md:text-[clamp(1.5rem,1.15vw+1.05rem,1.9rem)] leading-[1.2] tracking-[-0.02em] transition-colors duration-200 cursor-pointer ${
                       isFlipped ? 'text-[#57772E]' : 'text-[#0C310A]'
                     }`}
-                    onClick={() => handleSelectStandard(item.slug)}
                   >
                     {item.title}
                   </h5>
-                </div>
+                </a>
               );
             })}
           </motion.div>

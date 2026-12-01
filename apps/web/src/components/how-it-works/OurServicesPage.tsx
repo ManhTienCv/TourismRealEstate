@@ -10,7 +10,7 @@ import { HutsButton } from '../common/HutsButton';
 import { TestimonialsCarousel } from '../common/TestimonialsCarousel';
 import { StandardsHorizontalSlider } from '../standards/StandardsHorizontalSlider';
 import { getAllStandards } from '../solutions/standardsData';
-import { useConfiguratorStore } from '../../store/useConfiguratorStore';
+import { navigateSpa } from '../portfolio/PortfolioDetailModules';
 import { SERVICES_DATA, ServicePhaseItem } from './howItWorksData';
 
 interface ParallaxFullMediaProps {
@@ -230,7 +230,6 @@ const PhaseAccordion: React.FC<{ phase: ServicePhaseItem }> = ({ phase }) => {
 };
 
 export const OurServicesPage: React.FC = () => {
-  const openConfigurator = useConfiguratorStore((s) => s.openConfigurator);
   const all8Standards = getAllStandards();
 
   useEffect(() => {
@@ -265,8 +264,11 @@ export const OurServicesPage: React.FC = () => {
             withArrow
             to={SERVICES_DATA.hero.ctaLink}
             onClick={(e) => {
+              if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
+                return;
+              }
               e.preventDefault();
-              openConfigurator();
+              navigateSpa(SERVICES_DATA.hero.ctaLink);
             }}
           >
             {SERVICES_DATA.hero.ctaText}

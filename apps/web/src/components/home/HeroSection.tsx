@@ -1,7 +1,7 @@
 import React, { useRef, useEffect } from 'react';
-import { useConfiguratorStore } from '../../store/useConfiguratorStore';
 import { motion } from 'framer-motion';
 import { HutsButton } from '../common/HutsButton';
+import { navigateSpa } from '../portfolio/PortfolioDetailModules';
 
 // Authentic high-res ambient background video from HUTS Sanity CDN with static image fallback
 const HERO_VIDEO_URL =
@@ -10,7 +10,6 @@ const HERO_FALLBACK_IMAGE =
   'https://cdn.sanity.io/images/xi1ruvdt/production/adec57220fd43008ea6d5e08e95bf76e0b84c0d2-3200x2133.jpg?w=1920&q=85&auto=format';
 
 export const HeroSection: React.FC = () => {
-  const openConfigurator = useConfiguratorStore((s) => s.openConfigurator);
   const sectionRef = useRef<HTMLElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
 
@@ -144,7 +143,14 @@ export const HeroSection: React.FC = () => {
           <HutsButton
             variant="primary"
             withArrow={true}
-            onClick={() => openConfigurator()}
+            to="/get-started"
+            onClick={(e) => {
+              if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
+                return;
+              }
+              e.preventDefault();
+              navigateSpa('/get-started');
+            }}
           >
             Get Started
           </HutsButton>

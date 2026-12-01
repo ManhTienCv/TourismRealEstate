@@ -179,7 +179,6 @@ export const MegaMenuNavbar: React.FC = () => {
   // Dùng selector cụ thể để tránh re-render toàn bộ Navbar khi store thay đổi
   const activeTab = useConfiguratorStore((s) => s.activeTab);
   const setActiveTab = useConfiguratorStore((s) => s.setActiveTab);
-  const openConfigurator = useConfiguratorStore((s) => s.openConfigurator);
   const openSolutionDetail = useConfiguratorStore((s) => s.openSolutionDetail);
   const closeSolutionDetail = useConfiguratorStore((s) => s.closeSolutionDetail);
   const openStandardDetail = useConfiguratorStore((s) => s.openStandardDetail);
@@ -366,6 +365,21 @@ export const MegaMenuNavbar: React.FC = () => {
     }
   }, [closeSolutionDetail, closeStandardDetail, closeWhatIsAStandard]);
 
+  const navigateToGetStarted = useCallback(() => {
+    if (typeof window !== 'undefined') {
+      window.history.pushState({}, '', '/get-started');
+    }
+    closeSolutionDetail();
+    closeStandardDetail();
+    closeWhatIsAStandard();
+    setMobileMenuOpen(false);
+    setActiveMenu(null);
+    setIsHeaderHovered(false);
+    if (typeof window !== 'undefined') {
+      window.dispatchEvent(new PopStateEvent('popstate'));
+    }
+  }, [closeSolutionDetail, closeStandardDetail, closeWhatIsAStandard]);
+
   const [currentPathname, setCurrentPathname] = useState<string>(() =>
     typeof window !== 'undefined' ? window.location.pathname.replace(/\/$/, '') : ''
   );
@@ -385,6 +399,7 @@ export const MegaMenuNavbar: React.FC = () => {
   const isGuidesRoute = currentPathname === '/guides' || currentPathname.startsWith('/guides/');
   const isDevelopmentsIndex = currentPathname === '/developments';
   const isDevelopmentDetail = currentPathname.startsWith('/developments/');
+  const isResultsSuccess = currentPathname === '/results/success';
   const isSolid =
     isScrolled ||
     isHeaderHovered ||
@@ -394,6 +409,7 @@ export const MegaMenuNavbar: React.FC = () => {
       !isPortfolioIndex &&
       !isDevelopmentDetail &&
       !isDevelopmentsIndex &&
+      !isResultsSuccess &&
       activeTab !== 'home') ||
     selectedSolutionSlug !== null;
   const isLightHeroPage = [
@@ -405,6 +421,7 @@ export const MegaMenuNavbar: React.FC = () => {
     '/portfolio',
     '/the-field-report',
     '/field-report',
+    '/results/success',
   ].includes(currentPathname);
   const isDarkText = isSolid || isLightHeroPage || isGuidesRoute || isDevelopmentsIndex;
 
@@ -614,8 +631,15 @@ export const MegaMenuNavbar: React.FC = () => {
             <HutsButton
               variant="nav"
               withArrow={false}
+              to="/get-started"
               onMouseEnter={() => handleItemMouseEnter(null)}
-              onClick={() => openConfigurator()}
+              onClick={(e) => {
+                if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
+                  return;
+                }
+                e.preventDefault();
+                navigateToGetStarted();
+              }}
               className="shrink-0 h-[38px] text-[14px] leading-none font-normal rounded-[104px]"
             >
               Get Started
@@ -864,7 +888,7 @@ export const MegaMenuNavbar: React.FC = () => {
         isOpen={mobileMenuOpen}
         onClose={() => setMobileMenuOpen(false)}
         onScrollToSection={scrollToSection}
-        onOpenConfigurator={openConfigurator}
+        onOpenConfigurator={navigateToGetStarted}
       />
     </>
   );

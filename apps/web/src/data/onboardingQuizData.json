@@ -1,0 +1,1358 @@
+{
+  "meta": {
+    "title": "Onboarding Quiz",
+    "btnText": "Send",
+    "successMessage": "Success! We'll be in touch shortly."
+  },
+  "baseQuestions": [
+    {
+      "_type": "formQInputGroup",
+      "questionId": "personal_details",
+      "bgColor": "sand",
+      "blockText": {
+        "label": "Great to meet you!",
+        "headline": "What’s your name?",
+        "description": "",
+        "descriptionBlocks": []
+      },
+      "required": false,
+      "fields": [
+        {
+          "_type": "formField",
+          "fieldId": "first_name",
+          "label": "First Name",
+          "placeholder": "First Name",
+          "inputType": "text",
+          "type": "input",
+          "required": true
+        },
+        {
+          "_type": "formField",
+          "fieldId": "last_name",
+          "label": "Last Name",
+          "placeholder": "Last Name",
+          "inputType": "text",
+          "type": "input",
+          "required": true
+        }
+      ]
+    },
+    {
+      "_type": "formQInputGroup",
+      "questionId": "contact_details",
+      "bgColor": "sand",
+      "blockText": {
+        "label": "Let's Connect",
+        "headline": "What’s the best way to get in touch?",
+        "description": "",
+        "descriptionBlocks": []
+      },
+      "required": false,
+      "fields": [
+        {
+          "_type": "formField",
+          "fieldId": "user_email",
+          "label": "Email",
+          "placeholder": "email",
+          "inputType": "email",
+          "type": "input",
+          "required": true
+        },
+        {
+          "_type": "formField",
+          "fieldId": "phone",
+          "label": "Phone",
+          "placeholder": "Phone",
+          "inputType": "tel",
+          "type": "input",
+          "required": false
+        }
+      ]
+    },
+    {
+      "_type": "formQInputGroup",
+      "questionId": "location",
+      "bgColor": "sand",
+      "blockText": {
+        "label": "Where are you planning to build?",
+        "headline": "Where’s your project located?",
+        "description": "If you already own a site, let us know where. If you’re still looking, share where you’re exploring.",
+        "descriptionBlocks": [
+          {
+            "_type": "block",
+            "children": [
+              {
+                "_type": "span",
+                "marks": [],
+                "text": "If you already own a site, let us know where. If you’re still looking, share where you’re exploring."
+              }
+            ],
+            "markDefs": [],
+            "style": "normal"
+          }
+        ]
+      },
+      "required": false,
+      "fields": [
+        {
+          "_type": "formField",
+          "fieldId": "state",
+          "label": "State",
+          "placeholder": "State",
+          "inputType": "text",
+          "type": "state",
+          "required": true
+        },
+        {
+          "_type": "formField",
+          "fieldId": "town",
+          "label": "Town",
+          "placeholder": "Town or Region (e.g. Catskills, Blue Ridge)",
+          "inputType": "text",
+          "type": "input",
+          "required": false
+        }
+      ]
+    },
+    {
+      "_type": "formQBoolean",
+      "questionId": "own-land",
+      "bgColor": "sand",
+      "blockText": {
+        "label": "Starting from the ground up",
+        "headline": "Do you already own the land?",
+        "description": "",
+        "descriptionBlocks": []
+      },
+      "required": true,
+      "options": [
+        {
+          "text": "Yes",
+          "value": "yes"
+        },
+        {
+          "text": "No",
+          "value": "no"
+        }
+      ]
+    },
+    {
+      "_type": "formQBoolean",
+      "questionId": "use_case",
+      "bgColor": "sand",
+      "blockText": {
+        "label": "What are you looking to build",
+        "headline": "Which of these TIE housing solutions sound most like what you need",
+        "description": "",
+        "descriptionBlocks": []
+      },
+      "required": true,
+      "options": [
+        {
+          "text": "Starter Home",
+          "value": "starter_home",
+          "imageUrl": "https://cdn.sanity.io/images/xi1ruvdt/production/a0ccbe6d79faab2281bc8839f92faf3f7869f9f7-120x120.svg"
+        },
+        {
+          "text": "Forever Home",
+          "value": "forever_home",
+          "imageUrl": "https://cdn.sanity.io/images/xi1ruvdt/production/04f505d271689be3485b9196d07c3778cf6ae6cc-120x120.svg"
+        },
+        {
+          "text": "Second Home",
+          "value": "second_home",
+          "imageUrl": "https://cdn.sanity.io/images/xi1ruvdt/production/562af5c7e19af3961fa43255da57792b646c0cf6-120x120.svg"
+        },
+        {
+          "text": "Hybrid Home",
+          "value": "hybrid_home",
+          "imageUrl": "https://cdn.sanity.io/images/xi1ruvdt/production/507ae04cddbe0d5d50216593dd85be21ffe4135e-120x120.svg"
+        },
+        {
+          "text": "ADU",
+          "value": "adu",
+          "imageUrl": "https://cdn.sanity.io/images/xi1ruvdt/production/42dcdb8469fa2e33e6a0b614be753dde8269d807-120x120.svg"
+        },
+        {
+          "text": "Investment Property",
+          "value": "investment_property",
+          "imageUrl": "https://cdn.sanity.io/images/xi1ruvdt/production/ac483de1edc2945823170002b1c30ed9583e8d82-120x120.svg"
+        },
+        {
+          "text": "Microhospitality",
+          "value": "microhospitality",
+          "imageUrl": "https://cdn.sanity.io/images/xi1ruvdt/production/c5340ae58c788a53a90232eb55d0b241fdd93478-120x120.svg"
+        },
+        {
+          "text": "Multi-Generational Compound",
+          "value": "multi_generational_compound",
+          "imageUrl": "https://cdn.sanity.io/images/xi1ruvdt/production/510deebfe5ef8b59dc3bc901a75d659acd21f929-120x120.svg"
+        }
+      ]
+    },
+    {
+      "_type": "formQBoolean",
+      "questionId": "budget",
+      "bgColor": "sand",
+      "blockText": {
+        "label": "Understanding the Cost",
+        "headline": "Do you have a target budget in mind?",
+        "description": "",
+        "descriptionBlocks": []
+      },
+      "required": true,
+      "options": [
+        {
+          "text": "Under $300k",
+          "value": "under_300k"
+        },
+        {
+          "text": "$300k - $500k",
+          "value": "300k_500k"
+        },
+        {
+          "text": "$500k - $750k",
+          "value": "500k_750k"
+        },
+        {
+          "text": "$750k - $1mm",
+          "value": "750k_1mm"
+        },
+        {
+          "text": "$1mm - $1.5mm",
+          "value": "1mm_1.5mm"
+        },
+        {
+          "text": "$1.5mm or above",
+          "value": "1.5mm+"
+        },
+        {
+          "text": "I’m really not sure",
+          "value": "im_really_not_sure"
+        }
+      ]
+    },
+    {
+      "_type": "formQBoolean",
+      "questionId": "timing",
+      "bgColor": "sand",
+      "blockText": {
+        "label": "Timeline",
+        "headline": "What’s your project timing?",
+        "description": "Tell us what's the timeframe you have in mind for your project.",
+        "descriptionBlocks": [
+          {
+            "_type": "block",
+            "children": [
+              {
+                "_type": "span",
+                "marks": [],
+                "text": "Tell us what's the timeframe you have in mind for your project."
+              }
+            ],
+            "markDefs": [],
+            "style": "normal"
+          }
+        ]
+      },
+      "required": false,
+      "options": [
+        {
+          "text": "I wish it was already done",
+          "value": "i_wish_it_was_already_done"
+        },
+        {
+          "text": "I’m looking to start design within the next couple months",
+          "value": "next_couple_months"
+        },
+        {
+          "text": "I’m looking to start design, and build sometime in the future",
+          "value": "start_design_build_in_the_future"
+        },
+        {
+          "text": "I’m probably at least a year away from getting started",
+          "value": "a_year_away"
+        }
+      ]
+    },
+    {
+      "_type": "formQBoolean",
+      "questionId": "bedroom",
+      "bgColor": "meadow",
+      "blockText": {
+        "label": "Let’s talk layout",
+        "headline": "How many bedrooms?",
+        "description": "TIE is a design-led operation, and we care deeply about creating places and spaces that bring joy. Let’s hear about what you have in mind.",
+        "descriptionBlocks": [
+          {
+            "_type": "block",
+            "children": [
+              {
+                "_type": "span",
+                "marks": [],
+                "text": "TIE is a design-led operation, and we care deeply about creating places and spaces that bring joy. Let’s hear about what you have in mind."
+              }
+            ],
+            "markDefs": [],
+            "style": "normal"
+          }
+        ]
+      },
+      "required": true,
+      "options": [
+        {
+          "text": "Studio",
+          "value": "studio"
+        },
+        {
+          "text": "One Bedroom",
+          "value": "one_bedroom"
+        },
+        {
+          "text": "Two Bedrooms",
+          "value": "two_bedrooms"
+        },
+        {
+          "text": "Three Bedrooms",
+          "value": "three_bedrooms"
+        },
+        {
+          "text": "4+ Bedrooms",
+          "value": "4_bedrooms"
+        },
+        {
+          "text": "Multi-unit Development",
+          "value": "multi_unit_development"
+        }
+      ]
+    },
+    {
+      "_type": "formQBoolean",
+      "questionId": "sqft",
+      "bgColor": "meadow",
+      "blockText": {
+        "label": "Let’s talk layout",
+        "headline": "What’s your best guest on square footage?",
+        "description": "",
+        "descriptionBlocks": []
+      },
+      "required": false,
+      "options": [
+        {
+          "text": "<500 sqft",
+          "value": "<500sqft"
+        },
+        {
+          "text": "500-1,000 sqft",
+          "value": "500-1000sqft"
+        },
+        {
+          "text": "1,000 - 1,500 sqft",
+          "value": "1000-1500sqft"
+        },
+        {
+          "text": "1,500 - 2,000 sqft",
+          "value": "1500-2000sqft"
+        },
+        {
+          "text": "2,000 - 3,000 sqft",
+          "value": "2000-3000sqft"
+        },
+        {
+          "text": "3000+ sqft",
+          "value": "3000+sqft"
+        }
+      ]
+    },
+    {
+      "_type": "formQMultiSelect",
+      "questionId": "standard_base",
+      "bgColor": "meadow",
+      "blockText": {
+        "label": "Choose your base",
+        "headline": "Do any of our Standards feel like a good starting point?",
+        "description": "Check out our Standards if you need a reminder.",
+        "descriptionBlocks": [
+          {
+            "_type": "block",
+            "children": [
+              {
+                "_type": "span",
+                "marks": [],
+                "text": "Check out our "
+              },
+              {
+                "_type": "span",
+                "marks": [
+                  "7a99583161c5"
+                ],
+                "text": "Standards"
+              },
+              {
+                "_type": "span",
+                "marks": [],
+                "text": " if you need a reminder."
+              }
+            ],
+            "markDefs": [
+              {
+                "_type": "inlineLink",
+                "scrollLink": true,
+                "scrollTarget": "{\"_key\":\"ef00cc430c7e\",\"_type\":\"cardSlider\"}",
+                "target": false,
+                "url": "/what-is-a-standard"
+              }
+            ],
+            "style": "normal"
+          }
+        ]
+      },
+      "required": false,
+      "options": [
+        {
+          "text": "ADU",
+          "value": "adu"
+        },
+        {
+          "text": "Small L",
+          "value": "small_l"
+        },
+        {
+          "text": "Big L",
+          "value": "big_l"
+        },
+        {
+          "text": "Dogtrot",
+          "value": "dogtrot"
+        },
+        {
+          "text": "Medium Bar",
+          "value": "medium_bar"
+        },
+        {
+          "text": "Big Bar",
+          "value": "big_bar"
+        },
+        {
+          "text": "Village",
+          "value": "village"
+        },
+        {
+          "text": "I’m looking for something more custom",
+          "value": "im_looking_for_something_more_custom"
+        }
+      ]
+    },
+    {
+      "_type": "formQMultiSelect",
+      "questionId": "interior_features",
+      "bgColor": "meadow",
+      "blockText": {
+        "label": "The details that matter",
+        "headline": "What interior features matter most to you?",
+        "description": "",
+        "descriptionBlocks": []
+      },
+      "required": false,
+      "options": [
+        {
+          "text": "Chef’s Kitchen",
+          "value": "chefs_kitchen"
+        },
+        {
+          "text": "Custom Millwork",
+          "value": "custom_millwork"
+        },
+        {
+          "text": "Flexible Layout",
+          "value": "flexible_layout"
+        },
+        {
+          "text": "Fireplace",
+          "value": "fireplace"
+        },
+        {
+          "text": "High-end Bathroom",
+          "value": "high_end_bathroom"
+        },
+        {
+          "text": "Closet Space / Storage",
+          "value": "closet_space_storage"
+        },
+        {
+          "text": "Large dining / ability to host a dinner party",
+          "value": "large_dining_ability_to_host_a_dinner_party"
+        }
+      ]
+    },
+    {
+      "_type": "formQOpenEnded",
+      "questionId": "inspiration",
+      "bgColor": "meadow",
+      "blockText": {
+        "label": "Getting into your mind",
+        "headline": "Have you collected any inspiration images",
+        "description": "Add a pinterest link or links to other inspiration images",
+        "descriptionBlocks": [
+          {
+            "_type": "block",
+            "children": [
+              {
+                "_type": "span",
+                "marks": [],
+                "text": "Add a pinterest link or links to other inspiration images"
+              }
+            ],
+            "markDefs": [],
+            "style": "normal"
+          }
+        ]
+      },
+      "required": false
+    },
+    {
+      "_type": "formQOpenEnded",
+      "questionId": "perfect_day",
+      "bgColor": "meadow",
+      "blockText": {
+        "label": "Getting into your mind",
+        "headline": "Describe a perfect day at your future property",
+        "description": "",
+        "descriptionBlocks": []
+      },
+      "required": false
+    },
+    {
+      "_type": "formQBoolean",
+      "questionId": "financing",
+      "bgColor": "sky",
+      "blockText": {
+        "label": "Getting into Financials",
+        "headline": "How will you finance the construction",
+        "description": "",
+        "descriptionBlocks": []
+      },
+      "required": false,
+      "options": [
+        {
+          "text": "Construction Loan",
+          "value": "construction_loan"
+        },
+        {
+          "text": "HELOC / Other financing approach",
+          "value": "heloc_other_financing_approach"
+        },
+        {
+          "text": "Cash",
+          "value": "cash"
+        },
+        {
+          "text": "I’m not sure - could use some guidance",
+          "value": "im_not_sure_could_use_some_guidance"
+        }
+      ]
+    },
+    {
+      "_type": "formQBoolean",
+      "questionId": "rental-goals",
+      "bgColor": "sky",
+      "blockText": {
+        "label": "",
+        "headline": "Do you plan on renting your property?",
+        "description": "If you are planning on renting the property, what’s your rental goal? Make as much profit as possible, blend profit with some personal use, or rent it every once in a while to subsidize carrying costs...",
+        "descriptionBlocks": [
+          {
+            "_type": "block",
+            "children": [
+              {
+                "_type": "span",
+                "marks": [],
+                "text": "If you are planning on renting the property, what’s your rental goal? Make as much profit as possible, blend profit with some personal use, or rent it every once in a while to subsidize carrying costs..."
+              }
+            ],
+            "markDefs": [],
+            "style": "normal"
+          }
+        ]
+      },
+      "required": false,
+      "options": [
+        {
+          "text": "Make as much profit as possible",
+          "value": "make_as_much_profit_as_possible"
+        },
+        {
+          "text": "Blend profit with some personal use",
+          "value": "blend_profit_with_some_personal_use"
+        },
+        {
+          "text": "Rent it every once in a while to subsidize carrying costs",
+          "value": "rent_it_every_once_in_a_while_to_subsidize_carrying_costs"
+        }
+      ]
+    },
+    {
+      "_type": "formQBoolean",
+      "questionId": "coffee_shop",
+      "bgColor": "sun-shine",
+      "blockText": {
+        "label": "Understanding your surroundings",
+        "headline": "How close do you need to be to a proper coffee shop?",
+        "description": "",
+        "descriptionBlocks": []
+      },
+      "required": false,
+      "options": [
+        {
+          "text": "Walking distance",
+          "value": "walking_distance"
+        },
+        {
+          "text": "5 minute drive",
+          "value": "5_minute_drive"
+        },
+        {
+          "text": "Within 20 minutes",
+          "value": "within_20_minutes"
+        },
+        {
+          "text": "I’ll be self-sufficient at home",
+          "value": "ill_be_self_sufficient_at_home"
+        },
+        {
+          "text": "Who cares",
+          "value": "who_cares"
+        },
+        {
+          "text": "Within an hour",
+          "value": "within_an_hour"
+        }
+      ]
+    },
+    {
+      "_type": "formQScale",
+      "questionId": "neighbors",
+      "bgColor": "sun-shine",
+      "blockText": {
+        "label": "Setting the Scene",
+        "headline": "What kind of relationship do you hope to have with your neighbors?",
+        "description": "Drag to the area that describes your desired level of privacy",
+        "descriptionBlocks": [
+          {
+            "_type": "block",
+            "children": [
+              {
+                "_type": "span",
+                "marks": [],
+                "text": "Drag to the area that describes your desired level of privacy"
+              }
+            ],
+            "markDefs": [],
+            "style": "normal"
+          }
+        ]
+      },
+      "required": false,
+      "scaleMin": 1,
+      "scaleMax": 10,
+      "startText": "Basically Kramer (daily Interactions)",
+      "endText": "I want to forget that other people exist"
+    },
+    {
+      "_type": "formQBoolean",
+      "questionId": "nature-relationship",
+      "bgColor": "sun-shine",
+      "blockText": {
+        "label": "The great outdoors",
+        "headline": "How do you connect with nature?",
+        "description": "Gardening? Hiking? Stargazing?",
+        "descriptionBlocks": [
+          {
+            "_type": "block",
+            "children": [
+              {
+                "_type": "span",
+                "marks": [],
+                "text": "Gardening? Hiking? Stargazing?"
+              }
+            ],
+            "markDefs": [],
+            "style": "normal"
+          }
+        ]
+      },
+      "required": false,
+      "options": [
+        {
+          "text": "I’d sleep outside everyday if I could",
+          "value": "id_sleep_outside_everyday_if_i_could"
+        },
+        {
+          "text": "If the weather permits, I’m outside",
+          "value": "if_the_weather_permits_im_outside"
+        },
+        {
+          "text": "Open the doors and windows and feel the breeze inside",
+          "value": "open_the_doors_and_windows_and_feel_the_breeze_inside"
+        },
+        {
+          "text": "Love to look at it!",
+          "value": "love_to_look_at_it"
+        }
+      ]
+    },
+    {
+      "_type": "formQMultiSelect",
+      "questionId": "concerns",
+      "bgColor": "sun-shine",
+      "blockText": {
+        "label": "",
+        "headline": "What are you most concerned about?",
+        "description": "",
+        "descriptionBlocks": []
+      },
+      "required": false,
+      "options": [
+        {
+          "text": "Project Finances",
+          "value": "project_finances"
+        },
+        {
+          "text": "Project Timeline",
+          "value": "project_timeline"
+        },
+        {
+          "text": "Designing what I want",
+          "value": "designing_what_i_want"
+        },
+        {
+          "text": "Finding a good builder",
+          "value": "finding_a_good_builder"
+        }
+      ]
+    },
+    {
+      "_type": "formQOpenEnded",
+      "questionId": "exicited-about",
+      "bgColor": "sun-shine",
+      "blockText": {
+        "label": "",
+        "headline": "What are you most excited about in this process?",
+        "description": "",
+        "descriptionBlocks": []
+      },
+      "required": false
+    },
+    {
+      "_type": "formQBoolean",
+      "questionId": "deciding",
+      "bgColor": "sky",
+      "blockText": {
+        "label": "Deciding",
+        "headline": "How are you deciding?",
+        "description": "How are you deciding who you'll work with on your home design and development?",
+        "descriptionBlocks": [
+          {
+            "_type": "block",
+            "children": [
+              {
+                "_type": "span",
+                "marks": [],
+                "text": "How are you deciding who you'll work with on your home design and development?"
+              }
+            ],
+            "markDefs": [],
+            "style": "normal"
+          }
+        ]
+      },
+      "required": false,
+      "options": [
+        {
+          "text": "I'm doing this with TIE or not at all",
+          "value": "with_huts_or_not_at_all"
+        },
+        {
+          "text": "I'm weighing my options, but this project is happening regardless",
+          "value": "weighing_options_but_happening"
+        },
+        {
+          "text": "I'm just researching for now",
+          "value": "just_researching"
+        }
+      ]
+    }
+  ],
+  "budgetVariants": {
+    "The Starter Home": {
+      "_type": "formQBoolean",
+      "questionId": "budget",
+      "bgColor": "sand",
+      "blockText": {
+        "label": "Understanding the Cost",
+        "headline": "Do you have a target budget in mind?",
+        "description": "On average, our Starter Home clients keep footprints modest and finishes simple to stay efficient. The budget ranges shown here reflect real costs from recent Starter Home projects. Which of these budget ranges is closest to what you have in mind?",
+        "descriptionBlocks": [
+          {
+            "_type": "block",
+            "children": [
+              {
+                "_type": "span",
+                "marks": [],
+                "text": "On average, our Starter Home clients keep footprints modest and finishes simple to stay efficient. The budget ranges shown here reflect real costs from recent Starter Home projects. Which of these budget ranges is closest to what you have in mind?"
+              }
+            ],
+            "markDefs": [],
+            "style": "normal"
+          }
+        ]
+      },
+      "required": true,
+      "options": [
+        {
+          "text": "$300k - $400k",
+          "value": "300k_400k"
+        },
+        {
+          "text": "$400k - $500k",
+          "value": "400k_500k"
+        },
+        {
+          "text": "These options don’t fit my budget",
+          "value": "doesnt_fit_my_budget"
+        }
+      ],
+      "variantOf": "3279832271ed",
+      "variantLabel": "The Starter Home"
+    },
+    "Hybrid Home": {
+      "_type": "formQBoolean",
+      "questionId": "budget",
+      "bgColor": "sand",
+      "blockText": {
+        "label": "Understanding the Cost",
+        "headline": "Do you have a target budget in mind?",
+        "description": "On average, our Hybrid Home clients balance everyday living space with flexible or income-generating areas. The budget ranges shown here reflect real costs from recent Hybrid Home projects. Which of these budget ranges is closest to what you have in mind?",
+        "descriptionBlocks": [
+          {
+            "_type": "block",
+            "children": [
+              {
+                "_type": "span",
+                "marks": [],
+                "text": "On average, our Hybrid Home clients balance everyday living space with flexible or income-generating areas. The budget ranges shown here reflect real costs from recent Hybrid Home projects. Which of these budget ranges is closest to what you have in mind?"
+              }
+            ],
+            "markDefs": [],
+            "style": "normal"
+          }
+        ]
+      },
+      "required": true,
+      "options": [
+        {
+          "text": "$500k - $750k",
+          "value": "500k_750k"
+        },
+        {
+          "text": "$750k - $1mm",
+          "value": "750k_1mm"
+        },
+        {
+          "text": "$1mm - $1.5mm",
+          "value": "1mm_1.5mm"
+        },
+        {
+          "text": "$1.5mm or above",
+          "value": "1.5mm+"
+        },
+        {
+          "text": "These options don’t fit my budget",
+          "value": "doesnt_fit_my_budget"
+        }
+      ],
+      "variantOf": "3279832271ed",
+      "variantLabel": "Hybrid Home"
+    },
+    "Microhospitality": {
+      "_type": "formQBoolean",
+      "questionId": "budget",
+      "bgColor": "sand",
+      "blockText": {
+        "label": "Understanding the Cost",
+        "headline": "Do you have a target budget in mind?",
+        "description": "On average, our Microhospitality clients build guest-ready spaces with durable finishes and shared amenities. Typically, a Microhospitality project includes 4 plus units and some common spaces. The budget ranges shown here reflect real costs from recent Microhospitality projects. Which of these budget ranges is closest to what you have in mind?",
+        "descriptionBlocks": [
+          {
+            "_type": "block",
+            "children": [
+              {
+                "_type": "span",
+                "marks": [],
+                "text": "On average, our Microhospitality clients build guest-ready spaces with durable finishes and shared amenities. Typically, a Microhospitality project includes 4 plus units and some common spaces. The budget ranges shown here reflect real costs from recent Microhospitality projects. Which of these budget ranges is closest to what you have in mind?"
+              }
+            ],
+            "markDefs": [],
+            "style": "normal"
+          }
+        ]
+      },
+      "required": true,
+      "options": [
+        {
+          "text": "$750k - $1mm",
+          "value": "750k_1mm"
+        },
+        {
+          "text": "$1mm - $1.5mm",
+          "value": "1mm_1.5mm"
+        },
+        {
+          "text": "$1.5mm or above",
+          "value": "1.5mm+"
+        },
+        {
+          "text": "These options don’t fit my budget",
+          "value": "doesnt_fit_my_budget"
+        }
+      ],
+      "variantOf": "3279832271ed",
+      "variantLabel": "Microhospitality"
+    },
+    "Forever Home": {
+      "_type": "formQBoolean",
+      "questionId": "budget",
+      "bgColor": "sand",
+      "blockText": {
+        "label": "Understanding the Cost",
+        "headline": "Do you have a target budget in mind?",
+        "description": "On average, our Forever Home clients pursue larger footprints for their families full-time living. They also usually choose higher end finishes. The budget ranges shown here reflect real costs from recent Forever Home projects. Which of these budget ranges is closest to what you have in mind?",
+        "descriptionBlocks": [
+          {
+            "_type": "block",
+            "children": [
+              {
+                "_type": "span",
+                "marks": [],
+                "text": "On average, our Forever Home clients pursue larger footprints for their families full-time living. They also usually choose higher end finishes. The budget ranges shown here reflect real costs from recent Forever Home projects. Which of these budget ranges is closest to what you have in mind?"
+              }
+            ],
+            "markDefs": [],
+            "style": "normal"
+          }
+        ]
+      },
+      "required": true,
+      "options": [
+        {
+          "text": "$500k - $750k",
+          "value": "500k_750k"
+        },
+        {
+          "text": "$750k - $1mm",
+          "value": "750k_1mm"
+        },
+        {
+          "text": "$1mm - $1.5mm",
+          "value": "1mm_1.5mm"
+        },
+        {
+          "text": "$1.5mm or above",
+          "value": "1.5mm+"
+        },
+        {
+          "text": "These options don’t fit my budget",
+          "value": "doesnt_fit_my_budget"
+        }
+      ],
+      "variantOf": "3279832271ed",
+      "variantLabel": "Forever Home"
+    },
+    "ADU": {
+      "_type": "formQBoolean",
+      "questionId": "budget",
+      "bgColor": "sand",
+      "blockText": {
+        "label": "Understanding the Cost",
+        "headline": "Do you have a target budget in mind?",
+        "description": "On average, our ADU clients build compact structures where site access and utilities drive the cost more than size. The budget ranges shown here reflect real costs from recent ADU projects. Which of these budget ranges is closest to what you have in mind?",
+        "descriptionBlocks": [
+          {
+            "_type": "block",
+            "children": [
+              {
+                "_type": "span",
+                "marks": [],
+                "text": "On average, our ADU clients build compact structures where site access and utilities drive the cost more than size. The budget ranges shown here reflect real costs from recent ADU projects. Which of these budget ranges is closest to what you have in mind?"
+              }
+            ],
+            "markDefs": [],
+            "style": "normal"
+          }
+        ]
+      },
+      "required": true,
+      "options": [
+        {
+          "text": "Under $300k",
+          "value": "under_300k"
+        },
+        {
+          "text": "$300k - $500k",
+          "value": "300k_500k"
+        },
+        {
+          "text": "$500k - $750k",
+          "value": "500k_750k"
+        },
+        {
+          "text": "These options don’t fit my budget",
+          "value": "doesnt_fit_my_budget"
+        }
+      ],
+      "variantOf": "3279832271ed",
+      "variantLabel": "ADU"
+    },
+    "Second Home": {
+      "_type": "formQBoolean",
+      "questionId": "budget",
+      "bgColor": "sand",
+      "blockText": {
+        "label": "Understanding the Cost",
+        "headline": "Do you have a target budget in mind?",
+        "description": "On average, our Second Home clients build around how often they'll visit and how remote the site is. The budget ranges shown here reflect real costs from recent Second Home projects. Which of these budget ranges is closest to what you have in mind?",
+        "descriptionBlocks": [
+          {
+            "_type": "block",
+            "children": [
+              {
+                "_type": "span",
+                "marks": [],
+                "text": "On average, our Second Home clients build around how often they'll visit and how remote the site is. The budget ranges shown here reflect real costs from recent Second Home projects. Which of these budget ranges is closest to what you have in mind?"
+              }
+            ],
+            "markDefs": [],
+            "style": "normal"
+          }
+        ]
+      },
+      "required": true,
+      "options": [
+        {
+          "text": "$300k - $500k",
+          "value": "300k_500k"
+        },
+        {
+          "text": "$500k - $750k",
+          "value": "500k_750k"
+        },
+        {
+          "text": "$750k - $1mm",
+          "value": "750k_1mm"
+        },
+        {
+          "text": "$1mm - $1.5mm",
+          "value": "1mm_1.5mm"
+        },
+        {
+          "text": "$1.5mm or above",
+          "value": "1.5mm+"
+        },
+        {
+          "text": "These options don’t fit my budget",
+          "value": "doesnt_fit_my_budget"
+        }
+      ],
+      "variantOf": "3279832271ed",
+      "variantLabel": "Second Home"
+    },
+    "Multigenerational Compound": {
+      "_type": "formQBoolean",
+      "questionId": "budget",
+      "bgColor": "sand",
+      "blockText": {
+        "label": "Understanding the Cost",
+        "headline": "Do you have a target budget in mind?",
+        "description": "On average, our Multigenerational Compound clients plan for multiple households across more than one structure. The budget ranges shown here reflect real costs from recent Multigenerational Compound projects. Which of these budget ranges is closest to what you have in mind?",
+        "descriptionBlocks": [
+          {
+            "_type": "block",
+            "children": [
+              {
+                "_type": "span",
+                "marks": [],
+                "text": "On average, our Multigenerational Compound clients plan for multiple households across more than one structure. The budget ranges shown here reflect real costs from recent Multigenerational Compound projects. Which of these budget ranges is closest to what you have in mind?"
+              }
+            ],
+            "markDefs": [],
+            "style": "normal"
+          }
+        ]
+      },
+      "required": true,
+      "options": [
+        {
+          "text": "$750k - $1mm",
+          "value": "750k_1mm"
+        },
+        {
+          "text": "$1mm - $1.5mm",
+          "value": "1mm_1.5mm"
+        },
+        {
+          "text": "$1.5mm or above",
+          "value": "1.5mm+"
+        },
+        {
+          "text": "These options don’t fit my budget",
+          "value": "doesnt_fit_my_budget"
+        }
+      ],
+      "variantOf": "3279832271ed",
+      "variantLabel": "Multigenerational Compound"
+    },
+    "Investment Property": {
+      "_type": "formQBoolean",
+      "questionId": "budget",
+      "bgColor": "sand",
+      "blockText": {
+        "label": "Understanding the Cost",
+        "headline": "Do you have a target budget in mind?",
+        "description": "On average, our Investment Property clients build to a return, matching the budget to the numbers that make the deal work. The goal is for the monthly carrying costs to be less than what you can rent for each month. The budget ranges shown here reflect real costs from recent Investment Property projects. Which of these budget ranges is closest to what you have in mind?",
+        "descriptionBlocks": [
+          {
+            "_type": "block",
+            "children": [
+              {
+                "_type": "span",
+                "marks": [],
+                "text": "On average, our Investment Property clients build to a return, matching the budget to the numbers that make the deal work. The goal is for the monthly carrying costs to be less than what you can rent for each month. The budget ranges shown here reflect real costs from recent Investment Property projects. Which of these budget ranges is closest to what you have in mind?"
+              }
+            ],
+            "markDefs": [],
+            "style": "normal"
+          }
+        ]
+      },
+      "required": true,
+      "options": [
+        {
+          "text": "$300k - $500k",
+          "value": "300k_500k"
+        },
+        {
+          "text": "$500k - $750k",
+          "value": "500k_750k"
+        },
+        {
+          "text": "$750k - $1mm",
+          "value": "750k_1mm"
+        },
+        {
+          "text": "$1mm - $1.5mm",
+          "value": "1mm_1.5mm"
+        },
+        {
+          "text": "$1.5mm or above",
+          "value": "1.5mm+"
+        },
+        {
+          "text": "These options don’t fit my budget",
+          "value": "doesnt_fit_my_budget"
+        }
+      ],
+      "variantOf": "3279832271ed",
+      "variantLabel": "Investment Property"
+    }
+  },
+  "successPage": {
+    "id": "1d08b79c-7ce4-45dd-b836-f74000199b9b",
+    "title": "Quiz Success Page",
+    "slug": "/results/success",
+    "pageType": "default",
+    "seo": {
+      "_type": "seo",
+      "noindex": false,
+      "title": "Quiz Success Page"
+    },
+    "tabbedNav": {
+      "_type": "tabbedNav",
+      "active": true
+    },
+    "pageModules": [
+      {
+        "_type": "pageHeader",
+        "blockText": [
+          {
+            "_type": "block",
+            "children": [
+              {
+                "_type": "span",
+                "marks": [],
+                "text": "Congrats - You've taken the first step towards creating what sounds like a wonderful property."
+              }
+            ],
+            "markDefs": [],
+            "style": "label"
+          },
+          {
+            "_type": "block",
+            "children": [
+              {
+                "_type": "span",
+                "marks": [],
+                "text": "Your design and development journey starts now."
+              }
+            ],
+            "markDefs": [],
+            "style": "h1"
+          }
+        ],
+        "illo": {
+          "_type": "image",
+          "asset": {
+            "url": "https://cdn.sanity.io/images/xi1ruvdt/production/4fe941a19e022c7953f8f9e94b3c959dfc0926a0-281x287.svg",
+            "_ref": "image-4fe941a19e022c7953f8f9e94b3c959dfc0926a0-281x287-svg",
+            "_type": "reference"
+          }
+        },
+        "layout": "centered",
+        "media": {
+          "_type": "media",
+          "mediaType": "image"
+        },
+        "wArrow": true
+      },
+      {
+        "_type": "textBlock",
+        "blockText": [
+          {
+            "_type": "block",
+            "children": [
+              {
+                "_type": "span",
+                "marks": [],
+                "text": "Thank you. We're reviewing your information and will be in touch shortly to schedule a call to discuss next steps."
+              }
+            ],
+            "markDefs": [],
+            "style": "h5"
+          }
+        ]
+      },
+      {
+        "_type": "backAndForth",
+        "blockText": [
+          {
+            "_type": "block",
+            "children": [
+              {
+                "_type": "span",
+                "marks": [],
+                "text": "Get Ready"
+              }
+            ],
+            "markDefs": [],
+            "style": "label"
+          },
+          {
+            "_type": "block",
+            "children": [
+              {
+                "_type": "span",
+                "marks": [],
+                "text": "Find your land"
+              }
+            ],
+            "markDefs": [],
+            "style": "h4"
+          },
+          {
+            "_type": "block",
+            "children": [
+              {
+                "_type": "span",
+                "marks": [],
+                "text": "Our Land Report helps you discover the best buildable parcels in the Catskills and Hudson Valley, NY."
+              }
+            ],
+            "markDefs": [],
+            "style": "normal"
+          },
+          {
+            "_type": "block",
+            "children": [
+              {
+                "_type": "span",
+                "marks": [],
+                "text": "Get a weekly newsletter with 4 selected parcels, our description of how we would develop them, and what the challenge and opportunity of each would be."
+              }
+            ],
+            "markDefs": [],
+            "style": "normal"
+          },
+          {
+            "_type": "button",
+            "scrollLink": false,
+            "target": false,
+            "text": "Find land",
+            "textLink": false,
+            "url": "https://hutsliving.substack.com/"
+          }
+        ],
+        "element": {
+          "_type": "media",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "url": "https://cdn.sanity.io/images/xi1ruvdt/production/335600cff63eb93eedbe428c2ab5b30953c4b9c1-3840x2160.jpg",
+              "_ref": "image-335600cff63eb93eedbe428c2ab5b30953c4b9c1-3840x2160-jpg",
+              "_type": "reference"
+            }
+          },
+          "mediaType": "image"
+        },
+        "elements": [
+          {
+            "_type": "element",
+            "image": {
+              "_type": "image",
+              "asset": {
+                "url": "https://cdn.sanity.io/images/xi1ruvdt/production/335600cff63eb93eedbe428c2ab5b30953c4b9c1-3840x2160.jpg",
+                "_ref": "image-335600cff63eb93eedbe428c2ab5b30953c4b9c1-3840x2160-jpg",
+                "_type": "reference"
+              }
+            },
+            "mediaType": "image"
+          },
+          {
+            "_type": "element",
+            "image": {
+              "_type": "image",
+              "asset": {
+                "url": "https://cdn.sanity.io/images/xi1ruvdt/production/cc5436fecd35854a1600cd0df4aa13ccdbf35ec3-3000x2308.jpg",
+                "_ref": "image-cc5436fecd35854a1600cd0df4aa13ccdbf35ec3-3000x2308-jpg",
+                "_type": "reference"
+              }
+            },
+            "mediaType": "image"
+          },
+          {
+            "_type": "element",
+            "image": {
+              "_type": "image",
+              "asset": {
+                "url": "https://cdn.sanity.io/images/xi1ruvdt/production/ba97b75bd8065fccdad63546eeb5033452b12f6d-1152x768.png",
+                "_ref": "image-ba97b75bd8065fccdad63546eeb5033452b12f6d-1152x768-png",
+                "_type": "reference"
+              }
+            },
+            "mediaType": "image"
+          }
+        ],
+        "mediaSide": "left",
+        "multimedia": true
+      }
+    ]
+  }
+}

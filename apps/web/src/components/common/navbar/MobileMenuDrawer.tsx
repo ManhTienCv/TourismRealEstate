@@ -97,15 +97,20 @@ export const MobileMenuDrawer: React.FC<MobileMenuDrawerProps> = ({
           </div>
 
           <div className="pt-4 border-t border-tie-border">
-            <button
-              onClick={() => {
+            <a
+              href="/get-started"
+              onClick={(e) => {
+                if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
+                  return;
+                }
+                e.preventDefault();
                 onClose();
                 onOpenConfigurator();
               }}
-              className="w-full py-3 rounded-full bg-[#567D42] text-white text-sm font-semibold shadow-sm"
+              className="w-full py-3 rounded-full bg-[#567D42] text-white text-sm font-semibold shadow-sm block text-center no-underline"
             >
               Get Started
-            </button>
+            </a>
           </div>
         </motion.div>
       )}
