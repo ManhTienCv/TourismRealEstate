@@ -3,14 +3,12 @@ import { motion } from 'framer-motion';
 import { useConfiguratorStore } from '../../store/useConfiguratorStore';
 import { HutsButton } from '../common/HutsButton';
 import {
-  HOUSING_SOLUTIONS_DATA,
   STANDARDS_LOOKUP,
   getHousingSolution,
   HousingSolutionDetailData,
   BackAndForthItem,
 } from './housingSolutionsData';
 import { getLenis } from '../../utils/smoothScroll';
-import { SEED_STANDARD_PLANS } from '@tie/shared';
 import { ProjectFeatureSection } from './ProjectFeatureSection';
 import { navigateSpa } from '../portfolio/PortfolioDetailModules';
 
@@ -20,7 +18,6 @@ interface HousingSolutionPageProps {
 
 export const HousingSolutionPage: React.FC<HousingSolutionPageProps> = ({ slug: propSlug }) => {
   const storeSlug = useConfiguratorStore((s) => s.selectedSolutionSlug);
-  const openPlanDetail = useConfiguratorStore((s) => s.openPlanDetail);
 
   const activeSlug = propSlug || storeSlug || 'starter-home';
   const data: HousingSolutionDetailData = getHousingSolution(activeSlug);
@@ -232,20 +229,7 @@ export const HousingSolutionPage: React.FC<HousingSolutionPageProps> = ({ slug: 
             {data.standardsSlider.cards.map((cardKey) => {
               const card = STANDARDS_LOOKUP[cardKey];
               if (!card) return null;
-              return (
-                <StandardDetailCard
-                  key={cardKey}
-                  card={card}
-                  onSelect={() => {
-                    const foundPlan = SEED_STANDARD_PLANS.find(
-                      (p) => p.slug === card.slug || p.slug.startsWith(card.slug)
-                    );
-                    if (foundPlan) {
-                      openPlanDetail(foundPlan);
-                    }
-                  }}
-                />
-              );
+              return <StandardDetailCard key={cardKey} card={card} />;
             })}
           </div>
         </section>
@@ -389,15 +373,26 @@ const BackAndForthBlock: React.FC<{ item: BackAndForthItem; isWhyHuts?: boolean 
 // Component con: Thẻ Standard lật 3D
 const StandardDetailCard: React.FC<{
   card: { slug: string; title: string; coverImg: string; axonImg: string; tags: string[] };
-  onSelect: () => void;
-}> = ({ card, onSelect }) => {
+}> = ({ card }) => {
   const [isFlipped, setIsFlipped] = useState(false);
+  const targetSlug = card.slug === 'adu' ? 'adus' : card.slug;
+  const targetHref = `/standards/${targetSlug}`;
 
   return (
-    <div className="card-wrapper w-full flex flex-col gap-[20px] group select-none">
+    <a
+      href={targetHref}
+      draggable={false}
+      onClick={(e) => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
+          return;
+        }
+        e.preventDefault();
+        navigateSpa(targetHref);
+      }}
+      className="card-wrapper w-full flex flex-col gap-[20px] group select-none no-underline cursor-pointer"
+    >
       <div
         className="card standard relative w-full aspect-[6/5] max-h-[45vh] rounded-[20px] [perspective:1000px] cursor-pointer"
-        onClick={onSelect}
         onMouseEnter={() => setIsFlipped(true)}
         onMouseLeave={() => setIsFlipped(false)}
       >
@@ -447,7 +442,7 @@ const StandardDetailCard: React.FC<{
       >
         {card.title}
       </h5>
-    </div>
+    </a>
   );
 };
 

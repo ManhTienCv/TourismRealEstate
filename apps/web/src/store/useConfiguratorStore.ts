@@ -315,7 +315,6 @@ export const useConfiguratorStore = create<ConfiguratorState>((set, get) => ({
       activeTab: 'home',
     });
     if (typeof window !== 'undefined') {
-      window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
       if (window.location.pathname !== `/housing-solutions/${slug}`) {
         window.history.pushState({}, '', `/housing-solutions/${slug}`);
       }
@@ -336,7 +335,6 @@ export const useConfiguratorStore = create<ConfiguratorState>((set, get) => ({
       activeTab: 'home',
     });
     if (typeof window !== 'undefined') {
-      window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
       if (window.location.pathname !== `/standards/${slug}`) {
         window.history.pushState({}, '', `/standards/${slug}`);
       }
@@ -356,7 +354,6 @@ export const useConfiguratorStore = create<ConfiguratorState>((set, get) => ({
       activeTab: 'standards',
     });
     if (typeof window !== 'undefined') {
-      window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
       if (window.location.pathname !== '/what-is-a-standard') {
         window.history.pushState({}, '', '/what-is-a-standard');
       }

@@ -1,42 +1,45 @@
 import React, { useRef, useEffect, useState } from 'react';
-import { motion } from 'framer-motion';
-import { useConfiguratorStore } from '../../store/useConfiguratorStore';
 import { PillArrowButton } from '../common/PillArrowButton';
 import { DoubleLoopArrow } from './narrative/DoubleLoopArrow';
+import { navigateSpa } from '../portfolio/PortfolioDetailModules';
 
 // Featured Realized Projects matching exact Huts.com portfolio specification (3 curated projects)
 const FEATURED_REALIZED_PROJECTS = [
   {
+    id: 'blueberry-hill-adu',
+    slug: 'blueberry-hill-adu',
+    title: 'Blueberry Hill ADU',
+    exteriorImage:
+      'https://cdn.sanity.io/images/xi1ruvdt/production/6015a1a13a97d8b2cf7e19d320b7fc3292d6e5b9-2160x1440.jpg?w=2400&q=85&auto=format',
+    interiorImage:
+      'https://cdn.sanity.io/images/xi1ruvdt/production/38a00606d403aa28338874a10fd89ea8e7fbe533-3200x2133.jpg?w=1400&q=85&auto=format',
+    pills: ['ADU', 'Studio', '1 Bath', '<500 Sqft'],
+  },
+  {
     id: 'break-house',
     slug: 'break-house',
     title: 'Break House',
-    exteriorImage: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=2400&q=85',
-    interiorImage: 'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1400&q=85',
+    exteriorImage:
+      'https://cdn.sanity.io/images/xi1ruvdt/production/dacfea2a387f782e7dfe3b00f40ed7276da964a5-3070x2047.jpg?w=2400&q=85&auto=format',
+    interiorImage:
+      'https://cdn.sanity.io/images/xi1ruvdt/production/c45e208f072aacfdde60517b84638f6805f62aec-3200x2133.png?w=1400&q=85&auto=format',
     pills: ['Big Bar', '3 Bed', '2 Bath', '1,000–1,500 Sqft', 'Hybrid Home'],
   },
   {
     id: 'mountain-view-meadow',
-    slug: 'arrowhead-ridge',
+    slug: 'mountain-view-meadow',
     title: 'Mountain\nView Meadow',
-    exteriorImage: 'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=2400&q=85',
-    interiorImage: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1400&q=85',
-    pills: ['Medium L', '2 Bed', '2 Bath', '1,200–1,600 Sqft', 'Second Home'],
-  },
-  {
-    id: 'the-overlook-dogtrot',
-    slug: 'catskills-dogtrot-retreat',
-    title: 'The Overlook\nDogtrot',
-    exteriorImage: 'https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=2400&q=85',
-    interiorImage: 'https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&w=1400&q=85',
-    pills: ['Dogtrot', '2 Bed', '2 Bath', '1,500–2,000 Sqft', 'Second Home'],
+    exteriorImage:
+      'https://cdn.sanity.io/images/xi1ruvdt/production/5c3cc3da09c516a2ba6f0339d635553934dcf2aa-2048x1365.jpg?w=2400&q=85&auto=format',
+    interiorImage:
+      'https://cdn.sanity.io/images/xi1ruvdt/production/4788e850b34ff622c9c47d57a7f5dc4f3a8d8947-2048x1365.png?w=1400&q=85&auto=format',
+    pills: ['Big L', '2 Bed', '2.5 Bath', '1,500–2,000 Sqft', 'Investment Property'],
   },
 ];
 
 export const RealizedPortfolioSection: React.FC = () => {
-  const { openProjectDetail } = useConfiguratorStore();
-
-  const firstProjectRef = useRef<HTMLDivElement>(null);
-  const lastProjectRef = useRef<HTMLDivElement>(null);
+  const firstProjectRef = useRef<HTMLAnchorElement>(null);
+  const lastProjectRef = useRef<HTMLAnchorElement>(null);
   const firstContentRef = useRef<HTMLDivElement>(null);
   const lastContentRef = useRef<HTMLDivElement>(null);
 
@@ -140,11 +143,19 @@ export const RealizedPortfolioSection: React.FC = () => {
           }
 
           return (
-            <div
+            <a
               key={project.id}
               ref={isFirst ? firstProjectRef : isLast ? lastProjectRef : undefined}
-              onClick={() => openProjectDetail(project.slug)}
-              className="relative w-full h-screen overflow-hidden [clip-path:inset(0)] select-none cursor-pointer"
+              href={`/portfolio/${project.slug}`}
+              draggable={false}
+              onClick={(e) => {
+                if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
+                  return;
+                }
+                e.preventDefault();
+                navigateSpa(`/portfolio/${project.slug}`);
+              }}
+              className="relative block w-full h-screen overflow-hidden [clip-path:inset(0)] select-none cursor-pointer no-underline"
               style={{
                 zIndex: index + 10,
                 clipPath: 'inset(0)',
@@ -196,7 +207,7 @@ export const RealizedPortfolioSection: React.FC = () => {
                 </div>
 
               </div>
-            </div>
+            </a>
           );
         })}
       </div>
@@ -205,12 +216,13 @@ export const RealizedPortfolioSection: React.FC = () => {
       <div className="relative z-20 pt-16 pb-12 bg-[#FAF7ED] flex items-center justify-center">
         <PillArrowButton
           label="See More Projects"
-          onClick={() => {
-            if (typeof window !== 'undefined') {
-              window.history.pushState({}, '', '/portfolio');
-              window.dispatchEvent(new PopStateEvent('popstate'));
-              window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+          href="/portfolio"
+          onClick={(e) => {
+            if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
+              return;
             }
+            e.preventDefault();
+            navigateSpa('/portfolio');
           }}
           variant="dark"
         />

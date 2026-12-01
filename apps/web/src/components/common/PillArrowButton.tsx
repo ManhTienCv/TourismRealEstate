@@ -4,7 +4,7 @@ import { HutsButton } from './HutsButton';
 export interface PillArrowButtonProps {
   label: string;
   href?: string;
-  onClick?: () => void;
+  onClick?: (e: React.MouseEvent) => void;
   variant?: 'dark' | 'light'; // 'dark' for warm cream background, 'light' for dark image/footer background
   className?: string;
   type?: 'button' | 'submit' | 'reset';

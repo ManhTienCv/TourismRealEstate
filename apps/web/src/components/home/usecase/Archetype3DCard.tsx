@@ -1,10 +1,11 @@
 import React from 'react';
 import { HousingSolution } from '@tie/shared';
 import { AVAILABLE_ILLUSTRATIONS } from './CharacterIllustrations';
+import { navigateSpa } from '../../portfolio/PortfolioDetailModules';
 
 export interface ArchetypeCardProps {
   sol: HousingSolution;
-  onLearnMore: (slug: string) => void;
+  onLearnMore?: (slug: string) => void;
   isFlipped?: boolean;
   onMouseEnter?: () => void;
   onMouseMove?: () => void;
@@ -60,11 +61,25 @@ export const Archetype3DCard: React.FC<ArchetypeCardProps> = ({
     buttonText: `Learn about the ${sol.title}`,
   };
 
+  const targetHref = `/housing-solutions/${sol.slug}`;
+
   return (
     <div className="card-wrapper select-none">
-      <div
-        className="card illustration cursor-pointer"
-        onClick={() => onLearnMore(sol.slug)}
+      <a
+        href={targetHref}
+        draggable={false}
+        className="card illustration cursor-pointer block no-underline text-inherit"
+        onClick={(e) => {
+          if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
+            return;
+          }
+          e.preventDefault();
+          if (onLearnMore) {
+            onLearnMore(sol.slug);
+          } else {
+            navigateSpa(targetHref);
+          }
+        }}
         onMouseEnter={onMouseEnter}
         onMouseMove={onMouseMove}
         onMouseLeave={onMouseLeave}
@@ -107,15 +122,7 @@ export const Archetype3DCard: React.FC<ArchetypeCardProps> = ({
               <p>{editorial.desc}</p>
             </div>
 
-            <a
-              href={`/housing-solutions/${sol.slug}`}
-              className="button button-text"
-              onClick={(e) => {
-                e.preventDefault();
-                e.stopPropagation();
-                onLearnMore(sol.slug);
-              }}
-            >
+            <div className="button button-text">
               <div className="text-wrapper">
                 <span>{editorial.buttonText}</span>
               </div>
@@ -142,10 +149,10 @@ export const Archetype3DCard: React.FC<ArchetypeCardProps> = ({
                   />
                 </svg>
               </div>
-            </a>
+            </div>
           </div>
         </div>
-      </div>
+      </a>
     </div>
   );
 };

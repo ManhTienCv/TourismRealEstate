@@ -1,11 +1,10 @@
 import React, { useRef, useState, useEffect } from 'react';
 import { motion, useScroll, useTransform, useSpring } from 'framer-motion';
 import { SEED_HOUSING_SOLUTIONS, HousingSolution } from '@tie/shared';
-import { useConfiguratorStore } from '../../store/useConfiguratorStore';
 import { Archetype3DCard } from './usecase/Archetype3DCard';
+import { navigateSpa } from '../portfolio/PortfolioDetailModules';
 
 export const UseCaseSelector: React.FC = () => {
-  const { openSolutionDetail } = useConfiguratorStore();
   const containerRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const [maxTranslateX, setMaxTranslateX] = useState(0);
@@ -324,7 +323,7 @@ export const UseCaseSelector: React.FC = () => {
           text-align: center !important;
         }
 
-        #solutions-section .card.illustration .card-back a.button {
+        #solutions-section .card.illustration .card-back .button {
           margin-top: auto !important;
         }
       `}</style>
@@ -354,7 +353,7 @@ export const UseCaseSelector: React.FC = () => {
                 onMouseMove={() => handleCardMouseMove(sol.slug)}
                 onMouseLeave={handleCardMouseLeave}
                 onLearnMore={(slug) => {
-                  openSolutionDetail(slug);
+                  navigateSpa(`/housing-solutions/${slug}`);
                 }}
               />
             ))}

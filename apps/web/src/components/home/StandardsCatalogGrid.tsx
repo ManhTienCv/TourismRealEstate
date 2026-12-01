@@ -1,7 +1,6 @@
 import React, { useRef, useState, useEffect } from 'react';
 import { motion, useScroll, useTransform, useSpring } from 'framer-motion';
-import { SEED_STANDARD_PLANS } from '@tie/shared';
-import { useConfiguratorStore } from '../../store/useConfiguratorStore';
+import { navigateSpa } from '../portfolio/PortfolioDetailModules';
 
 // Authentic Standards slider items matching exact HUTS DOM & assets
 const STANDARDS_SLIDER_ITEMS = [
@@ -64,7 +63,6 @@ const STANDARDS_SLIDER_ITEMS = [
 ];
 
 export const StandardsCatalogGrid: React.FC = () => {
-  const { openPlanDetail } = useConfiguratorStore();
   const containerRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const [maxTranslateX, setMaxTranslateX] = useState(0);
@@ -191,11 +189,15 @@ export const StandardsCatalogGrid: React.FC = () => {
   // Ánh xạ smoothProgress với khoảng nghỉ đầu (0.05) và cuối (0.95) để thẻ cuối dừng vững ở lề phải
   const x = useTransform(smoothProgress, [0.05, 0.95], [0, -maxTranslateX]);
 
-  const handlePlanClick = (slug: string) => {
-    const plan = SEED_STANDARD_PLANS.find((p) => p.slug === slug);
-    if (plan) {
-      openPlanDetail(plan);
+  const handleStandardClick = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    targetHref: string
+  ) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
+      return;
     }
+    e.preventDefault();
+    navigateSpa(targetHref);
   };
 
   return (
@@ -305,15 +307,19 @@ export const StandardsCatalogGrid: React.FC = () => {
           >
             {STANDARDS_SLIDER_ITEMS.map((item) => {
               const isFlipped = flippedSlug === item.slug;
+              const targetSlug = item.slug === 'adu' ? 'adus' : item.slug;
+              const targetHref = `/standards/${targetSlug}`;
 
               return (
                 <div
                   key={item.slug}
                   className="card-wrapper w-[300px] md:w-[388px] shrink-0 flex flex-col gap-[18px] group"
                 >
-                  <div
-                    className="card standard w-full h-[310px] md:h-[388px] rounded-[20px] [perspective:1000px] cursor-pointer"
-                    onClick={() => handlePlanClick(item.slug)}
+                  <a
+                    href={targetHref}
+                    draggable={false}
+                    className="card standard block w-full h-[310px] md:h-[388px] rounded-[20px] [perspective:1000px] cursor-pointer no-underline"
+                    onClick={(e) => handleStandardClick(e, targetHref)}
                     onMouseEnter={() => handleCardMouseEnter(item.slug)}
                     onMouseMove={() => handleCardMouseMove(item.slug)}
                     onMouseLeave={handleCardMouseLeave}
@@ -363,7 +369,7 @@ export const StandardsCatalogGrid: React.FC = () => {
                         </div>
                       </div>
                     </div>
-                  </div>
+                  </a>
 
                   {/* Sibling h5 title below card: Căn trái, cách thẻ 18px, đổi màu xanh #57772E khi thẻ lật */}
                   <h5
@@ -371,7 +377,14 @@ export const StandardsCatalogGrid: React.FC = () => {
                       isFlipped ? 'text-[#57772E]' : 'text-[#0C310A]'
                     }`}
                   >
-                    {item.title}
+                    <a
+                      href={targetHref}
+                      draggable={false}
+                      onClick={(e) => handleStandardClick(e, targetHref)}
+                      className="no-underline text-inherit cursor-pointer"
+                    >
+                      {item.title}
+                    </a>
                   </h5>
                 </div>
               );

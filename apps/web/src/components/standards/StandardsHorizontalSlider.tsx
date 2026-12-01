@@ -1,6 +1,6 @@
 import React, { useRef, useState, useEffect } from 'react';
 import { motion, useScroll, useTransform, useSpring } from 'framer-motion';
-import { useConfiguratorStore } from '../../store/useConfiguratorStore';
+import { navigateSpa } from '../portfolio/PortfolioDetailModules';
 
 export interface StandardsSliderItem {
   slug: string;
@@ -19,7 +19,6 @@ export const StandardsHorizontalSlider: React.FC<StandardsHorizontalSliderProps>
   title,
   items,
 }) => {
-  const openStandardDetail = useConfiguratorStore((s) => s.openStandardDetail);
   const sectionRef = useRef<HTMLDivElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
@@ -126,7 +125,7 @@ export const StandardsHorizontalSlider: React.FC<StandardsHorizontalSliderProps>
     }
     e.preventDefault();
     const targetSlug = rawSlug === 'adu' ? 'adus' : rawSlug;
-    openStandardDetail(targetSlug);
+    navigateSpa(`/standards/${targetSlug}`);
   };
 
   return (
@@ -159,6 +158,7 @@ export const StandardsHorizontalSlider: React.FC<StandardsHorizontalSliderProps>
                 <a
                   key={item.slug}
                   href={targetHref}
+                  draggable={false}
                   onClick={(e) => handleSelectStandard(e, item.slug)}
                   className="w-[min(300px,74vw)] md:w-[min(425px,50.5dvh)] shrink-0 flex flex-col gap-4 group select-none no-underline"
                 >

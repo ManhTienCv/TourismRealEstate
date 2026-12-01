@@ -1,8 +1,8 @@
 import React, { useState, useRef } from 'react';
 import { motion, PanInfo } from 'framer-motion';
-import { useConfiguratorStore } from '../../store/useConfiguratorStore';
 import { DividerArrow } from './narrative/DoubleLoopArrow';
 import { HutsButton } from '../common/HutsButton';
+import { navigateSpa } from '../portfolio/PortfolioDetailModules';
 
 // 3 ảnh gốc của HUTS cho bộ xếp chồng
 const INITIAL_CARDS = [
@@ -31,7 +31,6 @@ const STACK_POSITIONS = [
 ];
 
 export const NarrativeJourneySection: React.FC = () => {
-  const { setActiveTab, openConfigurator } = useConfiguratorStore();
   const [cards, setCards] = useState(INITIAL_CARDS);
   const isDraggingRef = useRef(false);
 
@@ -63,17 +62,20 @@ export const NarrativeJourneySection: React.FC = () => {
     }
   };
 
-  const handleSeeProjects = () => {
-    setActiveTab('portfolio');
-    if (typeof window !== 'undefined') {
-      window.history.pushState({}, '', '/portfolio');
-      window.dispatchEvent(new PopStateEvent('popstate'));
-      window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+  const handleSeeProjects = (e: React.MouseEvent) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
+      return;
     }
+    e.preventDefault();
+    navigateSpa('/portfolio');
   };
 
-  const handleHowItWorksClick = () => {
-    openConfigurator();
+  const handleHowItWorksClick = (e: React.MouseEvent) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
+      return;
+    }
+    e.preventDefault();
+    navigateSpa('/the-tie-approach');
   };
 
   return (
@@ -162,6 +164,7 @@ export const NarrativeJourneySection: React.FC = () => {
             <HutsButton
               variant="secondary"
               withArrow={true}
+              href="/portfolio"
               onClick={handleSeeProjects}
             >
               See Our Projects
@@ -202,6 +205,7 @@ export const NarrativeJourneySection: React.FC = () => {
             <HutsButton
               variant="secondary"
               withArrow={true}
+              href="/the-tie-approach"
               onClick={handleHowItWorksClick}
             >
               How It Works
