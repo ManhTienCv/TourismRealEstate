@@ -1,6 +1,6 @@
 ---
 name: self-review-and-runtime-gate
-description: Quy trình Self-Review 5 bước, Cổng kiểm thử chạy thật (Build, Script/API, Browser/Playwright) và Tự động Commit sau mỗi task khi đạt đủ điều kiện kiểm chứng.
+description: Quy trình Self-Review 5 bước, Cổng kiểm chứng thực tế (Typecheck/Build, Script/API) và Tự động Commit sau mỗi task khi đạt đủ điều kiện kiểm chứng.
 ---
 
 ## QUY TRÌNH SELF-REVIEW & KIỂM THỬ BẮT BUỘC (KHÔNG ĐƯỢC BỎ QUA)
@@ -20,20 +20,17 @@ Rà soát và ghi nhận cụ thể theo `[file:dòng]`:
 4. **Nhất quán & Dọn rác:** Đúng naming/pattern dự án, tái sử dụng component/helper có sẵn; xóa sạch import/biến thừa, `console.log` debug, dead code, `.only`/`.skip`.
 5. **UI & Tương tác (nếu là Frontend):** Kiểm tra `z-index` / stacking context (có đè Navbar/Modal/Dropdown không?), responsive mobile/desktop, tỷ lệ ảnh (`aspect-ratio`), `select-none`/pointer events.
 
-### BƯỚC 3 — Cổng Kiểm Thử Chạy Thật (Runtime Verification Gate — BẮT BUỘC)
-`tsc` và `vite build` CHỈ là điều kiện cần, KHÔNG đủ để kết luận tính năng hoạt động. Phải chạy kiểm chứng thực tế tương ứng loại thay đổi:
+### BƯỚC 3 — Cổng Kiểm Chứng Thực Tế (Runtime Verification Gate — BẮT BUỘC)
+`tsc` và `vite build` giúp khóa an toàn kiểu dữ liệu & đóng gói; kết hợp kiểm tra script/dữ liệu vừa tạo là đủ cho cổng kiểm chứng mặc định mà không tốn quota chạy trình duyệt:
 - **Mức 1 (Build & Type):** Chạy typecheck + build (`tsc --noEmit` + lệnh build của workspace) — bắt buộc exit code `0`, 0 unused locals/params ở các file vừa sửa.
-- **Mức 2 (Test tự động / API / Script):** Chạy unit test/integration test hiện có (hoặc viết script verify nhanh cho logic/data vừa sửa); với backend/API gọi thật qua `curl`/script test cả happy path lẫn edge case (400/404/empty).
-- **Mức 3 (Kiểm thử trình duyệt cho Frontend — nếu môi trường có browser tool / Playwright):**
-  + Mở đúng URL chạy trên dev server (hoặc preview server).
-  + Kiểm tra Console & Network: bắt buộc **0 `console.error`, 0 `pageerror`, 0 request lỗi `404/500`** cho tài nguyên/dữ liệu của trang.
-  + Thực thi **đúng luồng người dùng thật** cho mọi thay đổi trong turn này: click từng nút/thẻ mới sửa, kiểm tra URL đổi đúng, kiểm tra F5 reload trang không rơi về Home/404, kiểm tra chuyển tab/view qua lại có giữ đúng state không, kiểm tra DOM/bounding box không bị che khuất.
-- **Quy tắc trung thực tuyệt đối:** Nếu môi trường không hỗ trợ mở trình duyệt hoặc không chạy được test nào, PHẢI ghi rõ trạng thái `⚠️ CHƯA TEST ĐƯỢC (lý do cụ thể)` — TUYỆT ĐỐI KHÔNG tự nhận là "đã hoạt động" hay suy đoán kết quả.
+- **Mức 2 (Kiểm chứng Script / Dữ liệu / API):** Chạy unit test/integration test hiện có (hoặc lệnh node/script xác minh nhanh cho dữ liệu/logic vừa sửa); với backend/API có thể gọi thử qua `curl`/script.
+- **Không chạy trình duyệt tự động (Tiết kiệm Quota):** Không tự ý gọi browser subagent hay Playwright E2E sau mỗi task; chỉ kiểm thử trình duyệt khi chính người dùng yêu cầu rõ trong prompt. Phần xác nhận giao diện thực tế trên trình duyệt giao lại cho người dùng ở Mục 4.
+- **Quy tắc trung thực tuyệt đối:** Chỉ báo cáo kết quả của các lệnh đã chạy sau lần sửa cuối; tuyệt đối không tự nhận đã test giao diện/E2E trên trình duyệt khi chưa chạy.
 
 ### BƯỚC 4 — Vòng lặp tự sửa & Tự động Commit (Tối đa 3 vòng)
-- Mọi lỗi `🔴 Critical` (lỗi logic, fail build, lỗi console/runtime, gãy điều hướng, lỗ hổng bảo mật, memory leak, vi phạm khóa file) PHẢI được tự sửa ngay.
+- Mọi lỗi `🔴 Critical` (lỗi logic, fail typecheck/build, lỗi dữ liệu/script, gãy điều hướng trong code, lỗ hổng bảo mật, memory leak, vi phạm khóa file) PHẢI được tự sửa ngay.
 - Sau khi sửa, quay lại Bước 1 → Bước 3 để chạy kiểm chứng lại từ đầu (tối đa 3 vòng; nếu sau 3 vòng vẫn còn lỗi thì dừng lại báo rõ nguyên nhân và log lỗi).
-- Khi toàn bộ `🔴 Critical` = 0, mọi bước kiểm thử ở Bước 3 đối với phạm vi task đã Pass (không tính warning/unused tiền tồn ở file ngoài phạm vi khóa), và đã dọn sạch file tạm/debug dư thừa: **BẮT BUỘC tự động `git add` đúng các file của task và `git commit` bằng Conventional Commits 100% tiếng Việt** trước khi báo cáo ở Bước 5 (CHỈ bỏ qua bước commit nếu chính prompt của task hiện tại ghi rõ cấm commit hoặc vẫn còn lỗi chưa Pass).
+- Khi toàn bộ `🔴 Critical` = 0, mọi kiểm tra Typecheck/Build/Script ở Bước 3 đối với phạm vi task đã Pass (không tính warning/unused tiền tồn ở file ngoài phạm vi khóa), và đã dọn sạch file tạm/debug dư thừa: **BẮT BUỘC tự động `git add` đúng các file của task và `git commit` bằng Conventional Commits 100% tiếng Việt** trước khi báo cáo ở Bước 5 (CHỈ bỏ qua bước commit nếu chính prompt của task hiện tại ghi rõ cấm commit hoặc vẫn còn lỗi chưa Pass).
 
 ### BƯỚC 5 — Format báo cáo đầu ra bắt buộc
 Trả lời ngắn gọn, không kể lể lại toàn bộ code, trình bày đúng 4 mục sau:
@@ -46,11 +43,11 @@ Trả lời ngắn gọn, không kể lể lại toàn bộ code, trình bày đ
 - Nếu không phát hiện lỗi nào: ghi rõ các điểm trọng yếu đã kiểm tra.
 
 #### 3. Bảng bằng chứng Kiểm thử (Verification Matrix)
-| Hạng mục kiểm thử | Lệnh / Kịch bản chạy thật | Kết quả | Bằng chứng / Ghi chú |
+| Hạng mục kiểm thử | Lệnh / Kịch bản đã chạy | Kết quả | Bằng chứng / Ghi chú |
 | :--- | :--- | :--- | :--- |
-| Typecheck & Build | `...` | ✅ Pass / ❌ Fail | Exit code, số lỗi, chunk |
-| Luồng chức năng 1 | Click / API / Script | ✅ Pass / ⚠️ Skip | Output thật / URL / Console |
-| Edge case & Reload | F5 / dữ liệu rỗng / chuyển view | ✅ Pass / ⚠️ Skip | Trạng thái DOM / log |
+| Typecheck | `tsc --noEmit ...` | ✅ Pass / ❌ Fail | Số lỗi ở file trong phạm vi |
+| Production Build | `npm run build ...` | ✅ Pass / ❌ Fail | Exit code, kích thước chunk |
+| Script / Dữ liệu / API | Lệnh script / curl kiểm tra | ✅ Pass / ⚠️ Skip | Output thật / số bản ghi |
 
-#### 4. Mục cần người dùng kiểm tra trực quan (2–3 bước nhanh)
-- Chỉ liệt kê đúng 2–3 thao tác cảm nhận mắt/tay (độ mượt animation, thẩm mỹ màu sắc) mà test tự động không thay thế được.
+#### 4. Mục cần người dùng tự kiểm tra trên trình duyệt (2–4 bước nhanh)
+- Liệt kê các luồng bấm chính, chuyển trang SPA, F5 reload và cảm nhận animation/layout để người dùng kiểm tra nhanh trực tiếp trên trình duyệt.
