@@ -1,45 +1,22 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import developmentsIndexRaw from '../data/developmentsIndex.json';
+import { PreFooterBanner } from '../components/home/PreFooterBanner';
+import { Footer } from '../components/common/Footer';
 import { getLenis } from '../utils/smoothScroll';
+import {
+  LAND_REPORT_ARTICLES,
+  LAND_REPORT_NOTES,
+  LandReportArticle,
+  LandReportArticleKind,
+} from '../data/landReportData';
 
-interface AuthUser {
-  email: string;
-  fullName: string;
-  plan?: string;
-  loggedInAt?: string;
-}
+type PublicationTab = 'Home' | 'Town Guides' | 'Notes' | 'Archive';
+type HomeSortMode = 'Latest' | 'Top';
+type ArchiveFilterKind = 'All' | LandReportArticleKind;
 
-interface DevelopmentRecord {
-  id: string;
-  title: string;
-  slug: string;
-  readableLocation?: string;
-  image?: string;
-  summary?: string;
-}
-
-interface LandReportIssue {
-  id: string;
-  title: string;
-  subtitle: string;
-  dateLabel: string;
-  coverImage: string;
-  thumbnailImage: string;
-  editorNote: string;
-  parcelSlugs: string[];
-}
-
-type PublicationTab = 'Home' | 'Notes' | 'Town Guides' | 'Archive' | 'About';
-
-const TABS: PublicationTab[] = ['Home', 'Notes', 'Town Guides', 'Archive', 'About'];
-const AUTH_STORAGE_KEY = 'tie_auth_user';
-const AUTH_EVENT = 'tie-auth-change';
+const TABS: PublicationTab[] = ['Home', 'Town Guides', 'Notes', 'Archive'];
 const SUBSCRIBERS_STORAGE_KEY = 'tie_land_report_subscribers';
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-const developmentsList: DevelopmentRecord[] =
-  (developmentsIndexRaw as { developments?: DevelopmentRecord[] }).developments || [];
 
 function buildSanityUrl(url: string | undefined, width = 1200): string {
   if (!url) return '';
@@ -48,219 +25,145 @@ function buildSanityUrl(url: string | undefined, width = 1200): string {
   return `${url}${sep}w=${width}&q=84&auto=format`;
 }
 
-function readAuthUser(): AuthUser | null {
-  if (typeof window === 'undefined') return null;
-  try {
-    const raw = window.localStorage.getItem(AUTH_STORAGE_KEY);
-    if (!raw) return null;
-    const parsed = JSON.parse(raw) as AuthUser;
-    return parsed && typeof parsed.email === 'string' && parsed.email.trim() ? parsed : null;
-  } catch {
-    return null;
-  }
-}
-
 function navigateSpa(targetPath: string): void {
   if (typeof window === 'undefined') return;
   window.history.pushState({}, '', targetPath);
   window.dispatchEvent(new PopStateEvent('popstate'));
 }
 
-const LAND_REPORT_ISSUES: LandReportIssue[] = [
-  {
-    id: 'issue-2026-09',
-    title: 'The Land Report: September 21, 2026',
-    subtitle:
-      'A monthly field report on land, design, and development opportunities across the country.',
-    dateLabel: 'SEP 21, 2026',
-    coverImage:
-      'https://cdn.sanity.io/images/xi1ruvdt/production/ef7e94681ee9de81a3a06b626b543c2926eb76b4-2859x1608.jpg',
-    thumbnailImage:
-      'https://cdn.sanity.io/images/xi1ruvdt/production/ef7e94681ee9de81a3a06b626b543c2926eb76b4-2859x1608.jpg',
-    editorNote:
-      'Early autumn brings crisp light across the Catskills and Hudson Valley—the ideal window to walk wooded ridgelines, check seasonal drainage, and lock in feasible parcels ahead of spring site work.',
-    parcelSlugs: ['barbara-drive', 'canoe-hill', 'benton-hollow-road', 'woodland-road'],
-  },
-  {
-    id: 'issue-2026-08',
-    title: 'Ridge Lots With Ready Power & Year-Round Access',
-    subtitle:
-      'Four vetted upland parcels where utility proximity cuts site-development budgets by up to 30%.',
-    dateLabel: 'AUG 18, 2026',
-    coverImage:
-      'https://cdn.sanity.io/images/xi1ruvdt/production/1159fe243b18c5b35cd5a42aaef8496424784adf-2091x1394.jpg',
-    thumbnailImage:
-      'https://cdn.sanity.io/images/xi1ruvdt/production/1159fe243b18c5b35cd5a42aaef8496424784adf-2091x1394.jpg',
-    editorNote:
-      'Long driveway runs and underground trenching quietly inflate rural budgets. This edition focuses on four parcels with clean road frontage, gentle build envelopes, and strong southern exposure.',
-    parcelSlugs: ['canoe-hill', 'brush-hollow-road', 'woodard-road', 'barbara-drive'],
-  },
-  {
-    id: 'issue-2026-07',
-    title: 'Small Footprint, High Yield: ADU & Starter Lots',
-    subtitle:
-      'Town-friendly zoning corridors ideal for phased single-family and backyard accessory builds.',
-    dateLabel: 'JUL 20, 2026',
-    coverImage:
-      'https://cdn.sanity.io/images/xi1ruvdt/production/04ab563b1dfe835fb05cc7ff78340793bd0f649c-1428x952.jpg',
-    thumbnailImage:
-      'https://cdn.sanity.io/images/xi1ruvdt/production/04ab563b1dfe835fb05cc7ff78340793bd0f649c-1428x952.jpg',
-    editorNote:
-      'Smaller footprints preserve mature tree canopy and compress permitting timelines. Here are four parcels paired with Small Bar and ADU site plans.',
-    parcelSlugs: ['benton-hollow-road', 'woodland-road', 'barbara-drive', 'canoe-hill'],
-  },
-  {
-    id: 'issue-2026-06',
-    title: 'Spring-Fed Acreage in Delaware & Sullivan Counties',
-    subtitle:
-      'Waterfront buffers, natural springs, and buildable clearings two hours from the city.',
-    dateLabel: 'JUN 15, 2026',
-    coverImage:
-      'https://cdn.sanity.io/images/xi1ruvdt/production/f94c4aa7e6be63695fa7d3f0f3794cda6098ebd3-968x645.jpg',
-    thumbnailImage:
-      'https://cdn.sanity.io/images/xi1ruvdt/production/f94c4aa7e6be63695fa7d3f0f3794cda6098ebd3-968x645.jpg',
-    editorNote:
-      'Wetland setbacks do not have to block great architecture when soil testing and house siting happen together from day one.',
-    parcelSlugs: ['brush-hollow-road', 'woodard-road', 'benton-hollow-road', 'canoe-hill'],
-  },
-  {
-    id: 'issue-2026-05',
-    title: 'Why Soil Perc Tests Should Come Before Your Offer',
-    subtitle:
-      'A practical field dispatch on contingencies, septic sizing, and rural land due diligence.',
-    dateLabel: 'MAY 19, 2026',
-    coverImage:
-      'https://cdn.sanity.io/images/xi1ruvdt/production/cb20f6045bd543fcfb6ddd1dab9ca1c5dfdda84d-2500x1406.jpg',
-    thumbnailImage:
-      'https://cdn.sanity.io/images/xi1ruvdt/production/cb20f6045bd543fcfb6ddd1dab9ca1c5dfdda84d-2500x1406.jpg',
-    editorNote:
-      'Before closing on raw acreage, a simple feasibility sequence saves tens of thousands in surprises. Explore four already-screened sites below.',
-    parcelSlugs: ['woodland-road', 'barbara-drive', 'woodard-road', 'brush-hollow-road'],
-  },
-];
-
-const FIELD_NOTES = [
-  {
-    id: 'note-1',
-    date: 'SEP 18, 2026',
-    author: 'TIE Land Team',
-    body: 'Utility pole distance remains the single fastest filter during initial land screening. Keeping your primary structure within 250 feet of an existing distribution line frequently saves $25K–$45K in trenching and transformer costs.',
-  },
-  {
-    id: 'note-2',
-    date: 'SEP 10, 2026',
-    author: 'TIE Studio',
-    body: 'Walking parcels after a heavy rain reveals more than any topo sheet alone: seasonal rivulets, low-lying pockets, and where natural stone outcrops sit close to grade.',
-  },
-  {
-    id: 'note-3',
-    date: 'AUG 29, 2026',
-    author: 'TIE Development',
-    body: 'New municipal ADU allowances across Ulster and Columbia counties now allow detached 600–900 sqft studios with streamlined review when paired with pre-engineered mechanical sets.',
-  },
-];
-
-const TOWN_GUIDES = [
-  {
-    town: 'Callicoon, NY',
-    region: 'Western Catskills',
-    highlight: 'Delaware River corridor, walkable main street, rolling wooded hills.',
-    image:
-      'https://cdn.sanity.io/images/xi1ruvdt/production/ef7e94681ee9de81a3a06b626b543c2926eb76b4-2859x1608.jpg',
-    slug: 'barbara-drive',
-  },
-  {
-    town: 'Saugerties, NY',
-    region: 'Hudson Valley',
-    highlight: 'Quick Thruway access, strong year-round rental occupancy, mountain meadows.',
-    image:
-      'https://cdn.sanity.io/images/xi1ruvdt/production/1159fe243b18c5b35cd5a42aaef8496424784adf-2091x1394.jpg',
-    slug: 'canoe-hill',
-  },
-  {
-    town: 'Livingston Manor, NY',
-    region: 'Sullivan Catskills',
-    highlight: 'Trout streams, thriving hospitality scene, spring-fed forested acreage.',
-    image:
-      'https://cdn.sanity.io/images/xi1ruvdt/production/04ab563b1dfe835fb05cc7ff78340793bd0f649c-1428x952.jpg',
-    slug: 'benton-hollow-road',
-  },
-  {
-    town: 'Bovina Center, NY',
-    region: 'Delaware County',
-    highlight: 'Wide pastoral valleys, starry skies, generous multi-acre build envelopes.',
-    image:
-      'https://cdn.sanity.io/images/xi1ruvdt/production/f94c4aa7e6be63695fa7d3f0f3794cda6098ebd3-968x645.jpg',
-    slug: 'brush-hollow-road',
-  },
-];
+function scrollPageToTopSmooth(): void {
+  if (typeof window === 'undefined') return;
+  const lenis = getLenis();
+  if (lenis) {
+    lenis.scrollTo(0, { duration: 0.55 });
+  } else {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+}
 
 export const LandReportPage: React.FC = () => {
   const [activeTab, setActiveTab] = useState<PublicationTab>('Home');
+  const [homeSort, setHomeSort] = useState<HomeSortMode>('Latest');
+  const [archiveFilter, setArchiveFilter] = useState<ArchiveFilterKind>('All');
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
-  const [activeIssue, setActiveIssue] = useState<LandReportIssue | null>(null);
-  const [authUser, setAuthUser] = useState<AuthUser | null>(() => readAuthUser());
+  const [selectedArticle, setSelectedArticle] = useState<LandReportArticle | null>(null);
   const [subscriberEmail, setSubscriberEmail] = useState('');
   const [subscribeError, setSubscribeError] = useState('');
   const [subscribedMessage, setSubscribedMessage] = useState('');
+
   const subscribeInputRef = useRef<HTMLInputElement>(null);
+  const headerSearchInputRef = useRef<HTMLInputElement>(null);
+
+  // Sync document.title and close internal reader on Escape
+  useEffect(() => {
+    document.title = selectedArticle
+      ? `${selectedArticle.title} — The Land Report — TIE`
+      : 'The Land Report — TIE';
+  }, [selectedArticle]);
 
   useEffect(() => {
-    document.title = 'The Land Report — TIE';
-  }, []);
-
-  useEffect(() => {
-    const syncAuth = () => setAuthUser(readAuthUser());
-    window.addEventListener(AUTH_EVENT, syncAuth);
-    window.addEventListener('storage', syncAuth);
-    return () => {
-      window.removeEventListener(AUTH_EVENT, syncAuth);
-      window.removeEventListener('storage', syncAuth);
-    };
-  }, []);
-
-  useEffect(() => {
-    if (!activeIssue) return;
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    const lenis = getLenis();
-    lenis?.stop();
-
+    if (!selectedArticle) return;
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
-        setActiveIssue(null);
+        setSelectedArticle(null);
       }
     };
     window.addEventListener('keydown', handleKeyDown);
-    return () => {
-      window.removeEventListener('keydown', handleKeyDown);
-      document.body.style.overflow = prevOverflow;
-      lenis?.start();
-    };
-  }, [activeIssue]);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [selectedArticle]);
 
-  const devBySlug = useMemo(() => {
-    const map = new Map<string, DevelopmentRecord>();
-    for (const dev of developmentsList) {
-      map.set(dev.slug, dev);
+  const articleById = useMemo(() => {
+    const map = new Map<string, LandReportArticle>();
+    for (const art of LAND_REPORT_ARTICLES) {
+      map.set(art.id, art);
     }
     return map;
   }, []);
 
-  const filteredIssues = useMemo(() => {
-    const q = searchQuery.trim().toLowerCase();
-    if (!q) return LAND_REPORT_ISSUES;
-    return LAND_REPORT_ISSUES.filter(
-      (issue) =>
-        issue.title.toLowerCase().includes(q) ||
-        issue.subtitle.toLowerCase().includes(q) ||
-        issue.dateLabel.toLowerCase().includes(q)
-    );
-  }, [searchQuery]);
+  const articlesSortedLatest = useMemo(
+    () => [...LAND_REPORT_ARTICLES].sort((a, b) => b.sortOrderLatest - a.sortOrderLatest),
+    []
+  );
 
-  const latestIssue = LAND_REPORT_ISSUES[0];
-  const popularIssues = useMemo(() => LAND_REPORT_ISSUES.slice(1, 5), []);
+  const latestDispatch = useMemo(
+    () =>
+      articlesSortedLatest.find((art) => art.kind === 'Land Report') || articlesSortedLatest[0],
+    [articlesSortedLatest]
+  );
+
+  const mostPopularArticles = useMemo(
+    () =>
+      [...LAND_REPORT_ARTICLES]
+        .filter((art) => art.id !== latestDispatch.id)
+        .sort((a, b) => b.topScore - a.topScore)
+        .slice(0, 4),
+    [latestDispatch.id]
+  );
+
+  const homeFeedArticles = useMemo(() => {
+    const base = [...LAND_REPORT_ARTICLES];
+    if (homeSort === 'Top') {
+      return base.sort((a, b) => b.topScore - a.topScore).slice(0, 6);
+    }
+    return base.sort((a, b) => b.sortOrderLatest - a.sortOrderLatest).slice(0, 6);
+  }, [homeSort]);
+
+  const townGuides = useMemo(
+    () => articlesSortedLatest.filter((art) => art.kind === 'Town Guides'),
+    [articlesSortedLatest]
+  );
+
+  const latestTownGuide = townGuides[0];
+
+  const archiveFilteredArticles = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    return articlesSortedLatest.filter((art) => {
+      if (archiveFilter !== 'All' && art.kind !== archiveFilter) {
+        return false;
+      }
+      if (!q) return true;
+      return (
+        art.title.toLowerCase().includes(q) ||
+        art.subtitle.toLowerCase().includes(q) ||
+        (art.areaName || '').toLowerCase().includes(q) ||
+        (art.region || '').toLowerCase().includes(q) ||
+        art.categoryLabel.toLowerCase().includes(q) ||
+        art.monthGroup.toLowerCase().includes(q)
+      );
+    });
+  }, [archiveFilter, articlesSortedLatest, searchQuery]);
+
+  const archiveGroupedByMonth = useMemo(() => {
+    const groups: Array<{ month: string; items: LandReportArticle[] }> = [];
+    const seenIndex = new Map<string, number>();
+    for (const art of archiveFilteredArticles) {
+      const idx = seenIndex.get(art.monthGroup);
+      if (idx === undefined) {
+        seenIndex.set(art.monthGroup, groups.length);
+        groups.push({ month: art.monthGroup, items: [art] });
+      } else {
+        groups[idx].items.push(art);
+      }
+    }
+    return groups;
+  }, [archiveFilteredArticles]);
+
+  const openArticleReader = useCallback((article: LandReportArticle) => {
+    setSelectedArticle(article);
+    scrollPageToTopSmooth();
+  }, []);
+
+  const closeArticleReader = useCallback(() => {
+    setSelectedArticle(null);
+    scrollPageToTopSmooth();
+  }, []);
+
+  const handleTabSelect = useCallback((tab: PublicationTab) => {
+    setSelectedArticle(null);
+    setActiveTab(tab);
+    scrollPageToTopSmooth();
+  }, []);
 
   const handleLinkClick = useCallback(
     (e: React.MouseEvent<HTMLAnchorElement>, targetPath: string) => {
@@ -272,16 +175,6 @@ export const LandReportPage: React.FC = () => {
     },
     []
   );
-
-  const handleSignOut = () => {
-    try {
-      window.localStorage.removeItem(AUTH_STORAGE_KEY);
-    } catch {
-      // Ignore storage errors
-    }
-    window.dispatchEvent(new Event(AUTH_EVENT));
-    setAuthUser(null);
-  };
 
   const handleScrollToSubscribe = () => {
     const el = document.getElementById('land-report-subscribe');
@@ -315,57 +208,59 @@ export const LandReportPage: React.FC = () => {
     }
 
     setSubscribeError('');
-    setSubscribedMessage(`You're subscribed with ${cleaned}. Expect our next Land Report dispatch soon.`);
+    setSubscribedMessage(
+      `You're subscribed with ${cleaned}. Expect our next Land Report dispatch soon.`
+    );
     setSubscriberEmail('');
   };
 
-  const activeIssueParcels = useMemo(() => {
-    if (!activeIssue) return [];
-    return activeIssue.parcelSlugs
-      .map((slug) => devBySlug.get(slug))
-      .filter((item): item is DevelopmentRecord => Boolean(item));
-  }, [activeIssue, devBySlug]);
-
   return (
-    <div className="min-h-screen bg-[#FFFFFF] text-[#1E1414] font-sans selection:bg-[#CBE282] selection:text-[#0C310A]">
-      {/* Header ấn phẩm độc lập */}
-      <header className="border-b border-[#E5E5E5] bg-[#FFFFFF] sticky top-0 z-30">
-        <div className="max-w-[1160px] mx-auto px-5 sm:px-6 py-4 flex items-center justify-between gap-3">
-          {/* Trái: nút TIE nhỏ đậm về / */}
+    <div className="min-h-screen overflow-x-clip bg-[#FAF7ED] text-[#1E1414] font-sans selection:bg-[#CBE282] selection:text-[#0C310A] flex flex-col">
+      {/* Header ấn phẩm TIE Land Report nền sáng #FAF7ED, chữ tối #1E1414 rõ ràng */}
+      <header className="border-b border-[#E2DDD5] bg-[#FAF7ED]/95 backdrop-blur-md sticky top-0 z-30">
+        <div className="max-w-[1180px] mx-auto px-5 sm:px-8 py-4 flex items-center justify-between gap-3">
+          {/* Trái: Quay về Trang chủ TIE */}
           <a
             href="/"
             onClick={(e) => handleLinkClick(e, '/')}
-            className="text-[15px] font-black tracking-tight text-[#1E1414] hover:opacity-70 transition-opacity no-underline shrink-0"
+            aria-label="Back to TIE home"
+            className="text-[14px] font-bold tracking-[0.04em] text-[#1E1414] hover:text-[#57772E] transition-colors no-underline shrink-0"
           >
-            TIE
+            ← TIE
           </a>
 
-          {/* Giữa: TIE lớn đậm */}
-          <a
-            href="/land-report"
-            onClick={(e) => {
-              e.preventDefault();
+          {/* Giữa: Tiêu đề ấn phẩm */}
+          <button
+            type="button"
+            onClick={() => {
+              setSelectedArticle(null);
               setActiveTab('Home');
               setSearchQuery('');
+              scrollPageToTopSmooth();
             }}
-            className="text-[26px] font-black tracking-tight text-[#1E1414] leading-none no-underline"
+            className="font-serif text-[21px] sm:text-[24px] font-normal tracking-[-0.02em] text-[#1E1414] hover:text-[#0C310A] leading-none cursor-pointer"
           >
-            TIE
-          </a>
+            The Land Report
+          </button>
 
-          {/* Phải: Search, Subscribe, Sign in / Account */}
+          {/* Phải: Search + Subscribe */}
           <div className="flex items-center gap-2 sm:gap-3 shrink-0">
             <button
               type="button"
               onClick={() => {
-                setSearchOpen((prev) => !prev);
-                if (!searchOpen && activeTab !== 'Archive') {
-                  setActiveTab('Archive');
-                }
+                setSelectedArticle(null);
+                setActiveTab('Archive');
+                setSearchOpen((prev) => {
+                  const next = !prev;
+                  if (next) {
+                    setTimeout(() => headerSearchInputRef.current?.focus(), 120);
+                  }
+                  return next;
+                });
               }}
-              aria-label="Search Land Report issues"
+              aria-label="Search Land Report articles"
               aria-expanded={searchOpen}
-              className="w-9 h-9 rounded-full hover:bg-[#F5F5F4] text-[#404040] flex items-center justify-center transition-colors cursor-pointer"
+              className="w-9 h-9 rounded-full hover:bg-[#EAE5D7] text-[#1E1414] flex items-center justify-center transition-colors cursor-pointer"
             >
               <svg
                 width="17"
@@ -386,37 +281,14 @@ export const LandReportPage: React.FC = () => {
             <button
               type="button"
               onClick={handleScrollToSubscribe}
-              className="rounded-[8px] bg-[#57772E] hover:bg-[#476325] text-white text-[13.5px] font-medium px-3.5 sm:px-4 py-2 transition-colors cursor-pointer"
+              className="rounded-full bg-[#0C310A] hover:bg-[#57772E] text-[#FAF7ED] text-[13px] font-medium px-4 py-2 transition-colors cursor-pointer"
             >
               Subscribe
             </button>
-
-            {authUser ? (
-              <div className="hidden sm:flex items-center gap-2 text-[13px]">
-                <span className="max-w-[140px] truncate text-[#57772E] font-medium">
-                  {authUser.email}
-                </span>
-                <button
-                  type="button"
-                  onClick={handleSignOut}
-                  className="text-[#664A42] hover:text-[#1E1414] underline underline-offset-4 cursor-pointer"
-                >
-                  Sign out
-                </button>
-              </div>
-            ) : (
-              <a
-                href="/auth/login?return_to=%2Fland-report"
-                onClick={(e) => handleLinkClick(e, '/auth/login?return_to=%2Fland-report')}
-                className="text-[13.5px] font-medium text-[#404040] hover:text-[#1E1414] px-2 py-1.5 transition-colors no-underline"
-              >
-                Sign in
-              </a>
-            )}
           </div>
         </div>
 
-        {/* Ô tìm kiếm bật khi click icon Search */}
+        {/* Thanh tìm kiếm nhanh trên header */}
         <AnimatePresence initial={false}>
           {searchOpen && (
             <motion.div
@@ -424,15 +296,24 @@ export const LandReportPage: React.FC = () => {
               animate={{ height: 'auto', opacity: 1 }}
               exit={{ height: 0, opacity: 0 }}
               transition={{ duration: 0.2 }}
-              className="overflow-hidden border-t border-[#F0F0F0]"
+              className="overflow-hidden border-t border-[#E2DDD5]"
             >
-              <div className="max-w-[1160px] mx-auto px-6 py-3 flex items-center gap-3">
+              <div className="max-w-[1180px] mx-auto px-5 sm:px-8 py-3 flex items-center gap-3">
                 <input
+                  ref={headerSearchInputRef}
                   type="search"
                   value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Search Land Report issues by title, month, or topic..."
-                  className="w-full rounded-[8px] border border-[#D4D4D4] focus:border-[#57772E] px-4 py-2 text-[14px] outline-none"
+                  onChange={(e) => {
+                    setSearchQuery(e.target.value);
+                    if (activeTab !== 'Archive') {
+                      setActiveTab('Archive');
+                    }
+                    if (selectedArticle) {
+                      setSelectedArticle(null);
+                    }
+                  }}
+                  placeholder="Search dispatches & town guides by title, region, or month..."
+                  className="w-full rounded-xl bg-white/80 border border-[#D0D4C8] focus:border-[#57772E] px-4 py-2 text-[14px] text-[#1E1414] outline-none"
                 />
                 {searchQuery && (
                   <button
@@ -448,21 +329,21 @@ export const LandReportPage: React.FC = () => {
           )}
         </AnimatePresence>
 
-        {/* Hàng tab căn giữa */}
+        {/* Thanh điều hướng 4 tab: Home | Town Guides | Notes | Archive */}
         <nav
           aria-label="Land Report sections"
-          className="max-w-[1160px] mx-auto px-4 flex items-center justify-center gap-5 sm:gap-7 text-[14px] overflow-x-auto"
+          className="max-w-[1180px] mx-auto px-4 flex items-center justify-center gap-6 sm:gap-9 text-[14px] overflow-x-auto"
         >
           {TABS.map((tab) => {
-            const isActive = activeTab === tab;
+            const isActive = !selectedArticle && activeTab === tab;
             return (
               <button
                 key={tab}
                 type="button"
-                onClick={() => setActiveTab(tab)}
+                onClick={() => handleTabSelect(tab)}
                 className={`py-3 border-b-2 transition-colors whitespace-nowrap cursor-pointer ${
                   isActive
-                    ? 'border-[#1E1414] text-[#1E1414] font-medium'
+                    ? 'border-[#0C310A] text-[#1E1414] font-medium'
                     : 'border-transparent text-[#664A42] hover:text-[#1E1414]'
                 }`}
               >
@@ -473,257 +354,584 @@ export const LandReportPage: React.FC = () => {
         </nav>
       </header>
 
-      <main className="max-w-[1100px] mx-auto px-5 sm:px-6 pb-20">
-        {/* TAB 1: HOME */}
-        {activeTab === 'Home' && (
-          <>
-            {/* Hero số mới nhất */}
-            <section className="mt-8 rounded-[12px] overflow-hidden relative min-h-[400px] md:min-h-[460px] flex items-end md:items-center bg-[#182016]">
-              <img
-                src={buildSanityUrl(latestIssue.coverImage, 1800)}
-                alt={latestIssue.title}
-                className="absolute inset-0 w-full h-full object-cover select-none"
-              />
-              <div className="absolute inset-0 bg-gradient-to-r from-[#111510]/85 via-[#111510]/55 to-[#111510]/15" />
+      <main className="flex-1 w-full max-w-[1180px] mx-auto px-5 sm:px-8 pb-20">
+        <AnimatePresence mode="wait">
+          {selectedArticle ? (
+            /* CHẾ ĐỘ TRÌNH ĐỌC NỘI BỘ (INTERNAL ARTICLE READER) */
+            <motion.article
+              key={`reader-${selectedArticle.id}`}
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -6 }}
+              transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+              className="max-w-[820px] mx-auto pt-8 sm:pt-12"
+            >
+              {/* Nút quay lại + Meta */}
+              <div className="flex flex-wrap items-center justify-between gap-3 pb-6 border-b border-[#E2DDD5]">
+                <button
+                  type="button"
+                  onClick={closeArticleReader}
+                  className="inline-flex items-center gap-2 text-[14px] font-medium text-[#1E1414] hover:text-[#57772E] transition-colors cursor-pointer"
+                >
+                  ← Back to Land Report
+                </button>
 
-              <div className="relative z-10 p-7 sm:p-10 md:p-14 max-w-[620px] text-white">
-                <span className="inline-block text-[11px] uppercase tracking-[0.14em] text-[#CBE282] font-medium mb-3">
-                  Latest Issue · {latestIssue.dateLabel}
-                </span>
-                <h1 className="font-serif font-normal text-[clamp(2rem,3.4vw+0.8rem,3.25rem)] leading-[1.08] tracking-[-0.02em] text-white">
-                  {latestIssue.title}
+                <div className="flex flex-wrap items-center gap-2 text-[11.5px] uppercase tracking-[0.09em] text-[#664A42]">
+                  <span className="font-semibold text-[#57772E]">
+                    {selectedArticle.townGuideNumber || selectedArticle.categoryLabel}
+                  </span>
+                  <span>·</span>
+                  <span>{selectedArticle.dateLabel}</span>
+                  <span>·</span>
+                  <span>{selectedArticle.readTime}</span>
+                </div>
+              </div>
+
+              {/* Tiêu đề bài + Sapo mở bài */}
+              <header className="mt-8">
+                {selectedArticle.region && (
+                  <p className="text-[12px] uppercase tracking-[0.12em] text-[#57772E] font-medium mb-3">
+                    {selectedArticle.areaName
+                      ? `${selectedArticle.areaName} — ${selectedArticle.region}`
+                      : selectedArticle.region}
+                  </p>
+                )}
+
+                <h1 className="font-serif font-normal text-[clamp(2rem,4vw,3.4rem)] leading-[1.08] tracking-[-0.025em] text-[#0C310A]">
+                  {selectedArticle.title}
                 </h1>
-                <p className="mt-4 text-[16px] md:text-[17px] leading-[1.55] text-white/85">
-                  {latestIssue.subtitle}
+
+                <p className="mt-5 text-[18px] sm:text-[20px] leading-[1.55] text-[#664A42] font-normal">
+                  {selectedArticle.subtitle}
                 </p>
+              </header>
 
-                <button
-                  type="button"
-                  onClick={() => setActiveIssue(latestIssue)}
-                  className="mt-7 inline-flex items-center gap-3.5 group cursor-pointer"
-                >
-                  <span className="w-11 h-11 rounded-full bg-white text-[#1E1414] flex items-center justify-center text-[18px] transition-transform duration-200 group-hover:translate-x-1">
-                    →
-                  </span>
-                  <span className="text-[12.5px] font-semibold tracking-[0.12em] uppercase text-white group-hover:text-[#CBE282] transition-colors">
-                    READ THE LATEST
-                  </span>
-                </button>
-              </div>
-            </section>
+              {/* Ảnh bìa 16:9 bo góc rounded-2xl */}
+              <figure className="mt-8 aspect-[16/9] w-full rounded-2xl overflow-hidden bg-[#EAE5D7] m-0">
+                <img
+                  src={buildSanityUrl(selectedArticle.coverImage, 1600)}
+                  alt={selectedArticle.title}
+                  className="w-full h-full object-cover"
+                />
+              </figure>
 
-            {/* Khối Most Popular + VIEW ALL */}
-            <section className="mt-14">
-              <div className="flex items-center justify-between pb-4 border-b border-[#E5E5E5] mb-6">
-                <h2 className="font-sans font-semibold text-[16px] text-[#1E1414]">
-                  Most Popular
+              {/* Khung điểm nhấn Key Takeaways */}
+              <section className="mt-9 rounded-2xl bg-[#F2EDE0] border border-[#0C310A]/10 p-6 sm:p-8">
+                <h2 className="text-[12px] uppercase tracking-[0.12em] font-semibold text-[#0C310A] mb-3.5">
+                  Key Takeaways
                 </h2>
-                <button
-                  type="button"
-                  onClick={() => setActiveTab('Archive')}
-                  className="text-[12px] font-semibold tracking-[0.08em] uppercase text-[#664A42] hover:text-[#1E1414] transition-colors cursor-pointer"
-                >
-                  VIEW ALL
-                </button>
+                <ul className="space-y-2.5">
+                  {selectedArticle.keyTakeaways.map((point, idx) => (
+                    <li
+                      key={idx}
+                      className="flex items-start gap-3 text-[15px] leading-[1.6] text-[#1E1414]"
+                    >
+                      <span
+                        aria-hidden="true"
+                        className="mt-[0.55rem] w-1.5 h-1.5 rounded-full bg-[#57772E] shrink-0"
+                      />
+                      <span>{point}</span>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+
+              {/* Nội dung phân tích có cấu trúc 3–4 mục */}
+              <div className="mt-10 space-y-9">
+                {selectedArticle.sections.map((section) => (
+                  <section key={section.heading}>
+                    <h2 className="font-serif font-normal text-[24px] sm:text-[28px] leading-[1.2] text-[#0C310A] mb-3.5">
+                      {section.heading}
+                    </h2>
+                    <div className="space-y-4">
+                      {section.paragraphs.map((p, idx) => (
+                        <p key={idx} className="text-[16px] sm:text-[17px] leading-[1.72] text-[#1E1414]/85">
+                          {p}
+                        </p>
+                      ))}
+                    </div>
+                  </section>
+                ))}
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                {popularIssues.map((issue) => (
-                  <button
-                    key={issue.id}
-                    type="button"
-                    onClick={() => setActiveIssue(issue)}
-                    className="group text-left flex items-start justify-between gap-4 py-1 cursor-pointer"
+              {/* Khối CTA nhẹ cuối bài dẫn sang /get-started hoặc /space-planner */}
+              <section className="mt-12 rounded-2xl bg-white/75 border border-[#0C310A]/12 p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+                <div className="max-w-[460px]">
+                  <p className="text-[11.5px] uppercase tracking-[0.12em] font-semibold text-[#57772E]">
+                    Next Step With TIE
+                  </p>
+                  <h3 className="font-serif text-[23px] sm:text-[26px] text-[#0C310A] mt-1 leading-[1.18]">
+                    Have a parcel in mind or exploring a layout?
+                  </h3>
+                  <p className="text-[14px] text-[#664A42] mt-1.5 leading-[1.55]">
+                    Run an architectural & site feasibility intake or customize a proven floorplan
+                    for your topography.
+                  </p>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-3 shrink-0">
+                  <a
+                    href="/get-started"
+                    onClick={(e) => handleLinkClick(e, '/get-started')}
+                    className="rounded-full bg-[#0C310A] hover:bg-[#57772E] text-[#FAF7ED] text-[13.5px] font-medium px-5 py-2.5 transition-colors no-underline"
                   >
-                    <div className="min-w-0 flex-1">
-                      <h3 className="font-serif font-normal text-[17px] leading-[1.28] text-[#1E1414] group-hover:text-[#57772E] transition-colors line-clamp-3">
-                        {issue.title}
-                      </h3>
-                      <div className="mt-2.5 flex items-center gap-2 text-[11px] uppercase tracking-[0.06em] text-[#737373]">
-                        <span>{issue.dateLabel}</span>
-                        <span>·</span>
-                        <span className="font-semibold text-[#1E1414]">TIE</span>
+                    Evaluate a Parcel →
+                  </a>
+                  <a
+                    href="/space-planner"
+                    onClick={(e) => handleLinkClick(e, '/space-planner')}
+                    className="rounded-full border border-[#0C310A]/25 hover:border-[#0C310A] text-[#0C310A] text-[13.5px] font-medium px-5 py-2.5 transition-colors no-underline"
+                  >
+                    Space Planner
+                  </a>
+                </div>
+              </section>
+            </motion.article>
+          ) : (
+            <motion.div
+              key={`tab-${activeTab}`}
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -4 }}
+              transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+            >
+              {/* ===================================================== */}
+              {/* TAB 1: HOME                                           */}
+              {/* ===================================================== */}
+              {activeTab === 'Home' && (
+                <>
+                  {/* Hero số mới nhất */}
+                  <section className="mt-8 rounded-2xl overflow-hidden relative min-h-[380px] md:min-h-[450px] flex items-end md:items-center bg-[#182016]">
+                    <img
+                      src={buildSanityUrl(latestDispatch.coverImage, 1800)}
+                      alt={latestDispatch.title}
+                      className="absolute inset-0 w-full h-full object-cover select-none"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-r from-[#111510]/90 via-[#111510]/60 to-[#111510]/20" />
+
+                    <div className="relative z-10 p-7 sm:p-10 md:p-14 max-w-[640px] text-white">
+                      <span className="inline-block text-[11px] uppercase tracking-[0.14em] text-[#D5E798] font-medium mb-3">
+                        Latest Dispatch · {latestDispatch.dateLabel} · {latestDispatch.readTime}
+                      </span>
+                      <h1 className="font-serif font-normal text-[clamp(1.95rem,3.3vw+0.8rem,3.15rem)] leading-[1.08] tracking-[-0.02em] text-white">
+                        {latestDispatch.title}
+                      </h1>
+                      <p className="mt-4 text-[15.5px] md:text-[17px] leading-[1.55] text-white/85">
+                        {latestDispatch.subtitle}
+                      </p>
+
+                      <button
+                        type="button"
+                        onClick={() => openArticleReader(latestDispatch)}
+                        className="mt-7 inline-flex items-center gap-3.5 group cursor-pointer"
+                      >
+                        <span className="w-11 h-11 rounded-full bg-[#D5E798] text-[#0C310A] flex items-center justify-center text-[18px] transition-transform duration-200 group-hover:translate-x-1">
+                          →
+                        </span>
+                        <span className="text-[12.5px] font-semibold tracking-[0.12em] uppercase text-white group-hover:text-[#D5E798] transition-colors">
+                          READ THE LATEST
+                        </span>
+                      </button>
+                    </div>
+                  </section>
+
+                  {/* Hàng Most Popular 4 cột phía trên */}
+                  <section className="mt-14">
+                    <div className="flex items-center justify-between pb-4 border-b border-[#0C310A]/15 mb-6">
+                      <h2 className="font-sans font-semibold text-[16px] text-[#0C310A]">
+                        Most Popular
+                      </h2>
+                      <button
+                        type="button"
+                        onClick={() => handleTabSelect('Archive')}
+                        className="text-[12px] font-semibold tracking-[0.08em] uppercase text-[#664A42] hover:text-[#0C310A] transition-colors cursor-pointer"
+                      >
+                        VIEW ALL →
+                      </button>
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                      {mostPopularArticles.map((article) => (
+                        <button
+                          key={article.id}
+                          type="button"
+                          onClick={() => openArticleReader(article)}
+                          className="group text-left flex items-start justify-between gap-4 py-1 cursor-pointer"
+                        >
+                          <div className="min-w-0 flex-1">
+                            <h3 className="font-serif font-normal text-[17px] leading-[1.28] text-[#0C310A] group-hover:text-[#57772E] transition-colors line-clamp-3">
+                              {article.title}
+                            </h3>
+                            <div className="mt-2.5 flex items-center gap-2 text-[11px] uppercase tracking-[0.06em] text-[#664A42]">
+                              <span>{article.dateLabel}</span>
+                              <span>·</span>
+                              <span className="font-semibold text-[#0C310A]">TIE</span>
+                            </div>
+                          </div>
+
+                          <div className="w-[74px] h-[74px] rounded-lg overflow-hidden bg-[#EAE5D7] shrink-0">
+                            <img
+                              src={buildSanityUrl(article.coverImage, 320)}
+                              alt={article.title}
+                              loading="lazy"
+                              className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                            />
+                          </div>
+                        </button>
+                      ))}
+                    </div>
+                  </section>
+
+                  {/* Thân bài viết chính: Thanh chuyển Latest | Top + Lưới 3 cột */}
+                  <section className="mt-14 pt-10 border-t border-[#0C310A]/15">
+                    <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
+                      <div>
+                        <h2 className="font-serif font-normal text-[28px] sm:text-[32px] leading-[1.15] text-[#0C310A]">
+                          Field Dispatches & Analysis
+                        </h2>
+                        <p className="text-[14.5px] text-[#664A42] mt-1">
+                          Deep dives on rural land diligence, zoning corridors, and architecture siting.
+                        </p>
+                      </div>
+
+                      <div
+                        role="tablist"
+                        aria-label="Sort articles"
+                        className="inline-flex items-center rounded-full bg-[#EFEAD9] p-1 border border-[#0C310A]/10"
+                      >
+                        {(['Latest', 'Top'] as HomeSortMode[]).map((mode) => {
+                          const isSelected = homeSort === mode;
+                          return (
+                            <button
+                              key={mode}
+                              type="button"
+                              role="tab"
+                              aria-selected={isSelected}
+                              onClick={() => setHomeSort(mode)}
+                              className={`px-4 py-1.5 rounded-full text-[13px] font-medium transition-colors cursor-pointer ${
+                                isSelected
+                                  ? 'bg-[#0C310A] text-[#FAF7ED]'
+                                  : 'text-[#664A42] hover:text-[#0C310A]'
+                              }`}
+                            >
+                              {mode}
+                            </button>
+                          );
+                        })}
                       </div>
                     </div>
 
-                    <div className="w-[74px] h-[74px] rounded-[6px] overflow-hidden bg-[#F2F2F0] shrink-0">
-                      <img
-                        src={buildSanityUrl(issue.thumbnailImage, 320)}
-                        alt={issue.title}
-                        loading="lazy"
-                        className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
-                      />
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-10">
+                      {homeFeedArticles.map((article) => (
+                        <button
+                          key={article.id}
+                          type="button"
+                          onClick={() => openArticleReader(article)}
+                          className="group text-left flex flex-col cursor-pointer"
+                        >
+                          <div className="aspect-[16/10] w-full rounded-xl overflow-hidden bg-[#EAE5D7]">
+                            <img
+                              src={buildSanityUrl(article.coverImage, 900)}
+                              alt={article.title}
+                              loading="lazy"
+                              className="w-full h-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
+                            />
+                          </div>
+
+                          <p className="mt-4 text-[11px] uppercase tracking-[0.09em] text-[#664A42]">
+                            {article.categoryLabel} · {article.dateLabel} · {article.readTime}
+                          </p>
+
+                          <h3 className="mt-2 font-serif font-normal text-[21px] sm:text-[22px] leading-[1.22] text-[#0C310A] group-hover:text-[#57772E] transition-colors duration-300 line-clamp-2">
+                            {article.title}
+                          </h3>
+
+                          <p className="mt-2 text-[14px] leading-[1.55] text-[#664A42] line-clamp-2">
+                            {article.subtitle}
+                          </p>
+                        </button>
+                      ))}
                     </div>
-                  </button>
-                ))}
-              </div>
-            </section>
-          </>
-        )}
+                  </section>
+                </>
+              )}
 
-        {/* TAB 2: NOTES */}
-        {activeTab === 'Notes' && (
-          <section className="max-w-[680px] mx-auto mt-10 divide-y divide-[#EAEAEA]">
-            <div className="pb-5">
-              <h1 className="font-serif text-[32px] text-[#0C310A]">Field Notes</h1>
-              <p className="text-[15px] text-[#664A42] mt-1">
-                Short weekly observations from our site walks, zoning calls, and utility audits.
-              </p>
-            </div>
-            {FIELD_NOTES.map((note) => (
-              <article key={note.id} className="py-6">
-                <div className="flex items-center gap-2 text-[12px] text-[#737373] mb-2">
-                  <span className="font-semibold text-[#1E1414]">{note.author}</span>
-                  <span>·</span>
-                  <span>{note.date}</span>
-                </div>
-                <p className="text-[15.5px] leading-[1.68] text-[#262626]">{note.body}</p>
-              </article>
-            ))}
-          </section>
-        )}
-
-        {/* TAB 3: TOWN GUIDES */}
-        {activeTab === 'Town Guides' && (
-          <section className="mt-10">
-            <div className="mb-8">
-              <h1 className="font-serif text-[34px] text-[#0C310A]">Town Guides</h1>
-              <p className="text-[15px] text-[#664A42] mt-1">
-                Rural markets where TIE tracks land inventory, builder availability, and zoning.
-              </p>
-            </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {TOWN_GUIDES.map((guide) => (
-                <a
-                  key={guide.town}
-                  href={`/developments/${guide.slug}`}
-                  onClick={(e) => handleLinkClick(e, `/developments/${guide.slug}`)}
-                  className="group border border-[#E5E5E5] rounded-[12px] overflow-hidden bg-white hover:border-[#57772E] transition-colors no-underline block"
-                >
-                  <div className="aspect-[16/9] overflow-hidden bg-[#F4F4F0]">
-                    <img
-                      src={buildSanityUrl(guide.image, 900)}
-                      alt={guide.town}
-                      loading="lazy"
-                      className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
-                    />
-                  </div>
-                  <div className="p-5">
-                    <span className="text-[11px] uppercase tracking-[0.08em] text-[#57772E] font-medium">
-                      {guide.region}
+              {/* ===================================================== */}
+              {/* TAB 2: TOWN GUIDES                                    */}
+              {/* ===================================================== */}
+              {activeTab === 'Town Guides' && (
+                <section className="mt-8">
+                  {/* Hero Banner nền tối #162615 */}
+                  <div className="rounded-2xl bg-[#162615] p-8 md:p-12 text-[#FAF7ED]">
+                    <span className="inline-block text-[11.5px] uppercase tracking-[0.14em] text-[#D5E798] font-medium">
+                      REGIONAL LAND &amp; ZONING GUIDES
                     </span>
-                    <h2 className="font-serif text-[22px] text-[#0C310A] mt-1 group-hover:text-[#57772E] transition-colors">
-                      {guide.town}
-                    </h2>
-                    <p className="text-[14px] text-[#664A42] mt-2 leading-[1.55]">
-                      {guide.highlight}
+                    <h1 className="font-serif font-normal text-[36px] sm:text-[46px] leading-[1.08] tracking-[-0.02em] text-[#FAF7ED] mt-2.5">
+                      Town Guides
+                    </h1>
+                    <p className="mt-3 max-w-[640px] text-[15.5px] sm:text-[16.5px] leading-[1.6] text-[#FAF7ED]/80">
+                      Field notes on local topography, septic &amp; well depth benchmarks,
+                      municipal zoning pathways, and seasonal climate across resort land corridors.
+                    </p>
+
+                    {latestTownGuide && (
+                      <button
+                        type="button"
+                        onClick={() => openArticleReader(latestTownGuide)}
+                        className="mt-6 inline-flex items-center gap-2.5 rounded-full bg-[#D5E798] hover:bg-[#CBE282] text-[#0C310A] text-[13px] font-medium px-5 py-2.5 transition-colors cursor-pointer"
+                      >
+                        <span>
+                          LATEST: {latestTownGuide.townGuideNumber} · {latestTownGuide.areaName}
+                        </span>
+                        <span aria-hidden="true">→</span>
+                      </button>
+                    )}
+                  </div>
+
+                  {/* Lưới 3 cột Town Guides gọn gàng */}
+                  <div className="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-9">
+                    {townGuides.map((guide) => (
+                      <button
+                        key={guide.id}
+                        type="button"
+                        onClick={() => openArticleReader(guide)}
+                        className="group text-left flex flex-col cursor-pointer"
+                      >
+                        <div className="aspect-[16/10] w-full rounded-xl overflow-hidden bg-[#EAE5D7]">
+                          <img
+                            src={buildSanityUrl(guide.coverImage, 900)}
+                            alt={guide.title}
+                            loading="lazy"
+                            className="w-full h-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
+                          />
+                        </div>
+
+                        <p className="mt-4 text-[11px] uppercase tracking-[0.09em] text-[#57772E] font-medium">
+                          {guide.townGuideNumber || guide.categoryLabel}
+                        </p>
+
+                        <h2 className="mt-1.5 font-serif font-normal text-[21px] sm:text-[22px] leading-[1.22] text-[#0C310A] group-hover:text-[#57772E] transition-colors duration-300">
+                          {guide.areaName || guide.title}
+                          {guide.region ? (
+                            <span className="text-[#664A42] font-normal"> · {guide.region}</span>
+                          ) : null}
+                        </h2>
+
+                        <p className="mt-2 text-[14px] leading-[1.55] text-[#664A42] line-clamp-2">
+                          {guide.subtitle}
+                        </p>
+                      </button>
+                    ))}
+                  </div>
+                </section>
+              )}
+
+              {/* ===================================================== */}
+              {/* TAB 3: NOTES                                          */}
+              {/* ===================================================== */}
+              {activeTab === 'Notes' && (
+                <section className="max-w-[740px] mx-auto mt-10">
+                  <div className="pb-6 border-b border-[#0C310A]/15">
+                    <h1 className="font-serif font-normal text-[34px] text-[#0C310A]">
+                      Field Notes
+                    </h1>
+                    <p className="text-[15px] text-[#664A42] mt-1">
+                      Concise observations from site walks, utility reviews, and rural land diligence.
                     </p>
                   </div>
-                </a>
-              ))}
-            </div>
-          </section>
-        )}
 
-        {/* TAB 4: ARCHIVE */}
-        {activeTab === 'Archive' && (
-          <section className="max-w-[780px] mx-auto mt-10">
-            <div className="flex items-end justify-between gap-4 pb-5 border-b border-[#E5E5E5]">
-              <div>
-                <h1 className="font-serif text-[34px] text-[#0C310A]">Archive</h1>
-                <p className="text-[14.5px] text-[#664A42] mt-1">
-                  {filteredIssues.length} published dispatches
-                  {searchQuery.trim() ? ` matching "${searchQuery.trim()}"` : ''}
-                </p>
-              </div>
-            </div>
+                  <div className="divide-y divide-[#0C310A]/12">
+                    {LAND_REPORT_NOTES.map((note) => {
+                      const attachedArticle = articleById.get(note.attachedArticleId);
+                      return (
+                        <article key={note.id} className="py-7">
+                          <div className="flex items-center gap-3 mb-3.5">
+                            <span
+                              aria-hidden="true"
+                              className="w-9 h-9 rounded-full bg-[#0C310A] text-[#D5E798] flex items-center justify-center text-[11px] font-bold tracking-[0.04em] shrink-0"
+                            >
+                              TIE
+                            </span>
+                            <div className="flex flex-wrap items-center gap-2 text-[13px]">
+                              <span className="font-semibold text-[#0C310A]">{note.author}</span>
+                              <span className="text-[#664A42]">·</span>
+                              <span className="text-[11.5px] uppercase tracking-[0.06em] text-[#664A42]">
+                                {note.date}
+                              </span>
+                            </div>
+                          </div>
 
-            {filteredIssues.length === 0 ? (
-              <p className="py-12 text-center text-[15px] text-[#664A42]">
-                No Land Report issues matched your search.
-              </p>
-            ) : (
-              <div className="divide-y divide-[#EAEAEA]">
-                {filteredIssues.map((issue) => (
-                  <button
-                    key={issue.id}
-                    type="button"
-                    onClick={() => setActiveIssue(issue)}
-                    className="w-full py-6 flex items-start justify-between gap-6 text-left group cursor-pointer"
-                  >
-                    <div className="flex-1 min-w-0">
-                      <div className="text-[11px] uppercase tracking-[0.08em] text-[#737373] mb-1.5">
-                        {issue.dateLabel} · TIE
+                          <p className="text-[15.5px] leading-[1.68] text-[#1E1414]/85">
+                            {note.body}
+                          </p>
+
+                          {attachedArticle && (
+                            <button
+                              type="button"
+                              onClick={() => openArticleReader(attachedArticle)}
+                              className="mt-4 w-full text-left border border-[#0C310A]/12 rounded-xl p-3.5 bg-white/60 flex items-center gap-4 hover:border-[#57772E]/50 transition-colors cursor-pointer group"
+                            >
+                              <div className="w-[84px] h-[64px] sm:w-[98px] sm:h-[72px] rounded-lg overflow-hidden bg-[#EAE5D7] shrink-0">
+                                <img
+                                  src={buildSanityUrl(attachedArticle.coverImage, 360)}
+                                  alt={attachedArticle.title}
+                                  loading="lazy"
+                                  className="w-full h-full object-cover"
+                                />
+                              </div>
+                              <div className="min-w-0 flex-1">
+                                <span className="block text-[10.5px] uppercase tracking-[0.09em] text-[#57772E] font-medium">
+                                  {attachedArticle.townGuideNumber || attachedArticle.categoryLabel}
+                                </span>
+                                <h2 className="font-serif font-normal text-[17px] leading-[1.25] text-[#0C310A] group-hover:text-[#57772E] transition-colors line-clamp-1 mt-0.5">
+                                  {attachedArticle.title}
+                                </h2>
+                                <p className="text-[13px] text-[#664A42] line-clamp-1 mt-1">
+                                  {attachedArticle.subtitle}
+                                </p>
+                              </div>
+                            </button>
+                          )}
+                        </article>
+                      );
+                    })}
+                  </div>
+                </section>
+              )}
+
+              {/* ===================================================== */}
+              {/* TAB 4: ARCHIVE                                        */}
+              {/* ===================================================== */}
+              {activeTab === 'Archive' && (
+                <section className="max-w-[820px] mx-auto mt-10">
+                  <div className="pb-6 border-b border-[#0C310A]/15">
+                    <div className="flex flex-wrap items-end justify-between gap-4">
+                      <div>
+                        <h1 className="font-serif font-normal text-[34px] text-[#0C310A]">
+                          Archive
+                        </h1>
+                        <p className="text-[14.5px] text-[#664A42] mt-1">
+                          {archiveFilteredArticles.length} published dispatches &amp; town guides
+                          {searchQuery.trim() ? ` matching "${searchQuery.trim()}"` : ''}
+                        </p>
                       </div>
-                      <h2 className="font-serif text-[22px] leading-[1.24] text-[#1E1414] group-hover:text-[#57772E] transition-colors">
-                        {issue.title}
-                      </h2>
-                      <p className="text-[14.5px] text-[#664A42] mt-2 leading-[1.55]">
-                        {issue.subtitle}
-                      </p>
                     </div>
-                    <div className="w-[104px] h-[78px] sm:w-[132px] sm:h-[92px] rounded-[8px] overflow-hidden bg-[#F3F3F1] shrink-0">
-                      <img
-                        src={buildSanityUrl(issue.thumbnailImage, 420)}
-                        alt={issue.title}
-                        loading="lazy"
-                        className="w-full h-full object-cover"
+
+                    {/* Thanh công cụ tìm kiếm + lọc All | Land Report | Town Guides */}
+                    <div className="mt-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                      <input
+                        type="search"
+                        value={searchQuery}
+                        onChange={(e) => setSearchQuery(e.target.value)}
+                        placeholder="Search by title, region, or town..."
+                        aria-label="Filter archive by title or region"
+                        className="w-full sm:max-w-[340px] rounded-xl bg-white/75 border border-[#0C310A]/15 focus:border-[#57772E] px-4 py-2 text-[14px] text-[#1E1414] outline-none"
                       />
+
+                      <div className="flex flex-wrap items-center gap-2">
+                        {(['All', 'Land Report', 'Town Guides'] as ArchiveFilterKind[]).map(
+                          (filterKind) => {
+                            const isActiveFilter = archiveFilter === filterKind;
+                            return (
+                              <button
+                                key={filterKind}
+                                type="button"
+                                onClick={() => setArchiveFilter(filterKind)}
+                                className={`px-3.5 py-1.5 rounded-full text-[13px] font-medium border transition-colors cursor-pointer ${
+                                  isActiveFilter
+                                    ? 'bg-[#0C310A] border-[#0C310A] text-[#FAF7ED]'
+                                    : 'bg-white/60 border-[#0C310A]/15 text-[#664A42] hover:border-[#0C310A]/40 hover:text-[#0C310A]'
+                                }`}
+                              >
+                                {filterKind}
+                              </button>
+                            );
+                          }
+                        )}
+                      </div>
                     </div>
-                  </button>
-                ))}
-              </div>
-            )}
-          </section>
-        )}
+                  </div>
 
-        {/* TAB 5: ABOUT */}
-        {activeTab === 'About' && (
-          <section className="max-w-[680px] mx-auto mt-10 space-y-5">
-            <h1 className="font-serif text-[34px] text-[#0C310A]">About The Land Report</h1>
-            <p className="text-[16px] leading-[1.7] text-[#404040]">
-              The Land Report is TIE&apos;s curated publication spotlighting developable rural
-              parcels, zoning insights, and architectural feasibility across the country.
-            </p>
-            <p className="text-[16px] leading-[1.7] text-[#404040]">
-              Every featured listing is reviewed by our studio for topography, access, utility
-              proximity, and pairing potential with TIE Standards—so prospective homeowners and
-              developers can move from raw land to buildable clarity.
-            </p>
-            <div className="pt-3 flex flex-wrap gap-4">
-              <a
-                href="/developments"
-                onClick={(e) => handleLinkClick(e, '/developments')}
-                className="text-[14px] font-medium text-[#57772E] underline underline-offset-4 hover:text-[#0C310A]"
-              >
-                Browse Development Opportunities →
-              </a>
-              <a
-                href="/about"
-                onClick={(e) => handleLinkClick(e, '/about')}
-                className="text-[14px] font-medium text-[#664A42] underline underline-offset-4 hover:text-[#0C310A]"
-              >
-                About TIE →
-              </a>
-            </div>
-          </section>
-        )}
+                  {archiveGroupedByMonth.length === 0 ? (
+                    <div className="py-14 text-center">
+                      <p className="text-[15px] text-[#664A42]">
+                        No Land Report articles matched your filter.
+                      </p>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setSearchQuery('');
+                          setArchiveFilter('All');
+                        }}
+                        className="mt-3 text-[13.5px] font-medium text-[#57772E] underline underline-offset-4 cursor-pointer"
+                      >
+                        Reset filters
+                      </button>
+                    </div>
+                  ) : (
+                    <div className="mt-8 space-y-10">
+                      {archiveGroupedByMonth.map((group) => (
+                        <div key={group.month}>
+                          <h2 className="text-[11.5px] font-semibold uppercase tracking-[0.14em] text-[#57772E] pb-3 border-b border-[#0C310A]/15">
+                            {group.month}
+                          </h2>
 
-        {/* Hộp đăng ký nhận bản tin cuối trang */}
+                          <div className="divide-y divide-[#0C310A]/10">
+                            {group.items.map((article) => (
+                              <button
+                                key={article.id}
+                                type="button"
+                                onClick={() => openArticleReader(article)}
+                                className="w-full py-5 flex items-center justify-between gap-6 text-left group cursor-pointer"
+                              >
+                                <div className="flex-1 min-w-0">
+                                  <div className="text-[11px] uppercase tracking-[0.08em] text-[#664A42]">
+                                    {article.dateLabel} · {article.kind}
+                                  </div>
+                                  <h3 className="mt-1 font-serif font-normal text-[21px] leading-[1.24] text-[#0C310A] group-hover:text-[#57772E] transition-colors line-clamp-1">
+                                    {article.title}
+                                  </h3>
+                                  <p className="mt-1 text-[14px] text-[#664A42] line-clamp-1">
+                                    {article.subtitle}
+                                  </p>
+                                </div>
+
+                                <div className="w-[104px] h-[72px] sm:w-[136px] sm:h-[88px] rounded-xl overflow-hidden bg-[#EAE5D7] shrink-0">
+                                  <img
+                                    src={buildSanityUrl(article.coverImage, 420)}
+                                    alt={article.title}
+                                    loading="lazy"
+                                    className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                                  />
+                                </div>
+                              </button>
+                            ))}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </section>
+              )}
+            </motion.div>
+          )}
+        </AnimatePresence>
+
+        {/* Hộp đăng ký WEEKLY DISPATCH (giữ nguyên tính năng & feedback state) */}
         <section
           id="land-report-subscribe"
-          className="mt-16 pt-12 border-t border-[#E5E5E5]"
+          className="mt-16 pt-12 border-t border-[#E2DDD5]"
         >
-          <div className="max-w-[620px] mx-auto rounded-[16px] bg-[#FAF8F1] border border-[#E2DDD5] p-7 sm:p-9 text-center">
+          <div className="max-w-[640px] mx-auto rounded-2xl bg-[#F2EDE0] border border-[#0C310A]/10 p-7 sm:p-10 text-center">
             <span className="text-[12px] uppercase tracking-[0.12em] text-[#57772E] font-semibold">
-              Weekly Dispatch
+              WEEKLY DISPATCH
             </span>
             <h2 className="font-serif font-normal text-[28px] sm:text-[32px] text-[#0C310A] mt-2 leading-[1.15]">
               Get curated land listings delivered to your inbox.
             </h2>
             <p className="text-[14.5px] text-[#664A42] mt-2.5 leading-[1.55]">
-              Join readers tracking vetted rural parcels, site feasibility tips, and new TIE
-              Development Opportunities.
+              Join readers tracking vetted rural parcels, regional town guides, and practical
+              feasibility insights.
             </p>
 
             <form
@@ -742,11 +950,11 @@ export const LandReportPage: React.FC = () => {
                 }}
                 placeholder="Type your email..."
                 aria-label="Email address for The Land Report"
-                className="flex-1 rounded-[8px] bg-white border border-[#D4D4D4] focus:border-[#57772E] px-4 py-2.5 text-[14.5px] text-[#1E1414] outline-none"
+                className="flex-1 rounded-xl bg-white border border-[#D0D4C8] focus:border-[#57772E] px-4 py-2.5 text-[14.5px] text-[#1E1414] outline-none"
               />
               <button
                 type="submit"
-                className="rounded-[8px] bg-[#57772E] hover:bg-[#476325] text-white text-[14px] font-medium px-5 py-2.5 transition-colors cursor-pointer shrink-0"
+                className="rounded-xl bg-[#57772E] hover:bg-[#0C310A] text-white text-[14px] font-medium px-5 py-2.5 transition-colors cursor-pointer shrink-0"
               >
                 Subscribe
               </button>
@@ -763,115 +971,14 @@ export const LandReportPage: React.FC = () => {
               </p>
             )}
           </div>
-
-          <div className="mt-10 flex flex-wrap items-center justify-between gap-4 text-[13px] text-[#737373]">
-            <span>©2026 TIE · The Land Report</span>
-            <a
-              href="/"
-              onClick={(e) => handleLinkClick(e, '/')}
-              className="text-[#1E1414] hover:text-[#57772E] font-medium no-underline transition-colors"
-            >
-              ← Back to TIE.com
-            </a>
-          </div>
         </section>
       </main>
 
-      {/* Modal đọc tóm tắt 4 lô đất tuyển chọn của từng số báo */}
-      <AnimatePresence>
-        {activeIssue && (
-          <motion.div
-            key={activeIssue.id}
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="land-report-modal-title"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.2 }}
-            onClick={() => setActiveIssue(null)}
-            className="fixed inset-0 z-[120] flex items-center justify-center p-4 sm:p-6 bg-[#1E1414]/65 backdrop-blur-[8px]"
-          >
-            <motion.div
-              data-lenis-prevent
-              initial={{ opacity: 0, y: 18, scale: 0.98 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: 12, scale: 0.98 }}
-              transition={{ duration: 0.25, ease: [0.33, 1, 0.68, 1] }}
-              onClick={(e) => e.stopPropagation()}
-              className="relative bg-white border border-[#E5E5E5] rounded-[18px] max-w-[820px] w-full max-h-[86dvh] overflow-y-auto p-6 sm:p-9 shadow-2xl"
-            >
-              <button
-                type="button"
-                onClick={() => setActiveIssue(null)}
-                aria-label="Close issue"
-                className="absolute top-5 right-5 w-9 h-9 rounded-full border border-[#E5E5E5] bg-[#FAFAFA] hover:border-[#57772E] text-[#1E1414] flex items-center justify-center text-[20px] leading-none cursor-pointer"
-              >
-                ×
-              </button>
-
-              <span className="text-[11px] uppercase tracking-[0.12em] text-[#57772E] font-semibold">
-                {activeIssue.dateLabel} · TIE LAND REPORT
-              </span>
-              <h2
-                id="land-report-modal-title"
-                className="font-serif text-[28px] sm:text-[34px] leading-[1.12] text-[#0C310A] mt-2 pr-10"
-              >
-                {activeIssue.title}
-              </h2>
-              <p className="text-[15.5px] leading-[1.65] text-[#664A42] mt-4">
-                {activeIssue.editorNote}
-              </p>
-
-              <div className="mt-7 pt-6 border-t border-[#EAEAEA]">
-                <h3 className="text-[13px] font-semibold uppercase tracking-[0.08em] text-[#1E1414] mb-4">
-                  4 Curated Parcels in This Dispatch
-                </h3>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  {activeIssueParcels.map((parcel) => (
-                    <a
-                      key={parcel.slug}
-                      href={`/developments/${parcel.slug}`}
-                      onClick={(e) => {
-                        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
-                          return;
-                        }
-                        e.preventDefault();
-                        setActiveIssue(null);
-                        navigateSpa(`/developments/${parcel.slug}`);
-                      }}
-                      className="group rounded-[12px] border border-[#E5E5E5] hover:border-[#57772E] overflow-hidden bg-[#FAF8F1] no-underline flex flex-col transition-colors"
-                    >
-                      <div className="aspect-[16/10] bg-[#EAE6DC] overflow-hidden">
-                        <img
-                          src={buildSanityUrl(parcel.image, 720)}
-                          alt={parcel.title}
-                          loading="lazy"
-                          className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
-                        />
-                      </div>
-                      <div className="p-4 flex-1 flex flex-col">
-                        <span className="text-[12px] text-[#57772E] font-medium">
-                          {parcel.readableLocation || 'Rural NY'}
-                        </span>
-                        <h4 className="font-serif text-[19px] text-[#0C310A] mt-0.5 group-hover:text-[#57772E] transition-colors">
-                          {parcel.title}
-                        </h4>
-                        <p className="text-[13.5px] text-[#664A42] mt-1.5 leading-[1.5] line-clamp-2">
-                          {parcel.summary}
-                        </p>
-                        <span className="mt-auto pt-3 text-[12.5px] font-medium text-[#0C310A] group-hover:text-[#57772E]">
-                          View parcel breakdown →
-                        </span>
-                      </div>
-                    </a>
-                  ))}
-                </div>
-              </div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {/* PreFooterBanner & Footer chuẩn TIE */}
+      <div className="relative z-20">
+        <PreFooterBanner />
+        <Footer hasPreFooter />
+      </div>
     </div>
   );
 };
