@@ -186,18 +186,18 @@ export const NarrativeJourneySection: React.FC = () => {
       {/* ========================================================= */}
       {/* KHỐI 2: "USING A PROCESS BUILT AROUND YOU" (LƯỚI 2 CỘT ĐỀU NHAU) */}
       {/* ========================================================= */}
-      <div id="process-section" className="max-w-[1440px] mx-auto">
-        <div className="grid grid-cols-1 lg:grid-cols-2 items-center gap-12 lg:gap-[160px] px-6 md:px-16 py-12">
+      <div id="process-section" className="max-w-[1320px] mx-auto">
+        <div className="grid grid-cols-1 lg:grid-cols-2 items-center gap-10 lg:gap-14 xl:gap-16 px-6 md:px-14 py-12">
           
           {/* CỘT TRÁI: BLOCK-TEXT & NÚT BẤM HOW IT WORKS */}
-          <div className="block-text max-w-[540px]">
-            <h3 className="text-[clamp(1.75rem,1.88vw+1.15rem,3rem)] leading-[1.12] tracking-[-0.025em] font-serif font-normal text-[#0C310A] mb-[22px]">
+          <div className="block-text max-w-[560px]">
+            <h3 className="text-[clamp(1.9rem,2.2vw+1.15rem,3.25rem)] leading-[1.1] tracking-[-0.025em] font-serif font-normal text-[#0C310A] mb-6">
               Using a process built
               <br />
               around you
             </h3>
 
-            <p className="large text-[17px] lg:text-[19.5px] leading-[1.4] text-[#664A42] mb-[30px]">
+            <p className="large text-[17.5px] lg:text-[20.5px] leading-[1.45] text-[#664A42] mb-8">
               We deliver properties differently think of us as your sherpa on the path to your perfect property. Our people-first process goes far beyond floor plans—we coordinate every player needed to take you from a spark of an idea to raw land to a finished home. It's a start-to-finish approach that's proven, vetted, and simply the best way to build.
             </p>
 
@@ -213,11 +213,11 @@ export const NarrativeJourneySection: React.FC = () => {
           </div>
 
           {/* CỘT PHẢI: HÌNH MINH HỌA SHERPA BÊN LÒ SƯỞI HUTS GỐC */}
-          <div className="flex justify-center lg:justify-end">
+          <div className="flex justify-center">
             <img
               src="/illustrations/process-sherpa-fireplace.svg"
               alt="Architectural sherpa enjoying tea by a cozy fireplace"
-              className="w-full max-w-[440px] md:max-w-[480px] h-auto object-contain select-none pointer-events-none"
+              className="w-full max-w-[460px] md:max-w-[520px] lg:max-w-[560px] h-auto object-contain select-none pointer-events-none"
             />
           </div>
 
