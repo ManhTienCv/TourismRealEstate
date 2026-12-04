@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 export interface DividerArrowProps {
   variant?: 'loop' | 'sweep' | 'A' | 'B';
   className?: string;
+  containerClassName?: string;
   strokeColor?: string;
   width?: number | string;
   height?: number | string;
@@ -12,6 +13,7 @@ export interface DividerArrowProps {
 export const DividerArrow: React.FC<DividerArrowProps> = ({
   variant = 'loop',
   className = 'h-full w-auto',
+  containerClassName = 'h-[217px] w-auto',
   strokeColor = '#57772E',
   width,
   height,
@@ -22,7 +24,7 @@ export const DividerArrow: React.FC<DividerArrowProps> = ({
   return (
     <div
       ref={containerRef}
-      className="flex justify-center items-center h-[217px] w-auto pointer-events-none select-none"
+      className={`flex justify-center items-center pointer-events-none select-none ${containerClassName}`}
     >
       {isSweep ? (
         /* MẪU B — Mũi tên vắt chéo từ phải sang trái (Dùng cho Mũi tên số 2: giữa 2 khối) */

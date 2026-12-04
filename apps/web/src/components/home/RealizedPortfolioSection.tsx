@@ -119,8 +119,8 @@ export const RealizedPortfolioSection: React.FC = () => {
       {/* 1. Intro Editorial Header on Cream Background */}
       <div className="pt-0 pb-16 md:pb-20 max-w-[1584px] mx-auto px-4 sm:px-6 lg:px-8 text-center">
         {/* Hand-drawn Green 2-Loop Arrow matching HUTS */}
-        <div className="flex justify-center pt-10 sm:pt-14 mb-6 sm:mb-8 pointer-events-none bg-transparent">
-          <DoubleLoopArrow />
+        <div className="relative z-10 flex justify-center -mt-4 sm:-mt-6 md:-mt-8 mb-6 sm:mb-7 pointer-events-none bg-transparent">
+          <DoubleLoopArrow containerClassName="h-[230px] sm:h-[252px] md:h-[268px] w-auto" />
         </div>
 
         <h2 className="font-serif text-[clamp(1.75rem,2.63vw+1.13rem,3.5rem)] font-normal tracking-[-0.025em] text-[#0C310A] leading-[1.1] max-w-[760px] mx-auto text-center">
