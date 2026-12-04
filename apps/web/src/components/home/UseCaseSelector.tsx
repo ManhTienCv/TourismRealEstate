@@ -74,14 +74,29 @@ export const UseCaseSelector: React.FC = () => {
     setFlippedSlug(null);
   };
 
-  // Tính chính xác tổng quãng đường trượt ngang maxTranslateX = Math.max(0, trackEl.scrollWidth - containerEl.clientWidth)
+  // Tính chính xác tổng quãng đường trượt ngang để thẻ cuối cùng dừng khít lề phải ở mọi viewport
   useEffect(() => {
     const trackEl = trackRef.current;
     const containerEl = containerRef.current;
     if (!trackEl || !containerEl) return;
 
     const updateDistance = () => {
-      const maxTranslate = Math.max(0, trackEl.scrollWidth - containerEl.clientWidth);
+      const children = Array.from(trackEl.children) as HTMLElement[];
+      const style = window.getComputedStyle(trackEl);
+      const paddingLeft = parseFloat(style.paddingLeft) || 0;
+      const paddingRight = parseFloat(style.paddingRight) || 0;
+      const gap = parseFloat(style.columnGap) || 0;
+
+      let totalContentWidth = paddingLeft + paddingRight;
+      children.forEach((child, idx) => {
+        totalContentWidth += child.offsetWidth;
+        if (idx < children.length - 1) {
+          totalContentWidth += gap;
+        }
+      });
+
+      const viewportWidth = containerEl.clientWidth || window.innerWidth;
+      const maxTranslate = Math.max(0, Math.max(totalContentWidth, trackEl.scrollWidth) - viewportWidth);
       setMaxTranslateX(maxTranslate);
     };
 
@@ -122,14 +137,18 @@ export const UseCaseSelector: React.FC = () => {
       id="solutions-section"
       className="card-slider relative h-[320vh] bg-[#FAF7ED]"
     >
-      {/* Scoped CSS để định hình dáng dọc thanh thoát ~421x564px (tỷ lệ ~0.75) chuẩn HUTS */}
+      {/* Scoped CSS với kích thước co giãn mềm vw/dvh: hiện rõ 3 thẻ trọn vẹn + mép thẻ thứ 4 và dư khoảng thoáng dưới đáy */}
       <style>{`
+        #solutions-section {
+          padding-top: 0 !important;
+        }
+
         #solutions-section .scroll-content {
-          display: grid !important;
-          grid-template-rows: auto 1fr !important;
-          row-gap: clamp(1.25rem, 1.4vw + 1rem, 2.25rem) !important;
-          padding-top: clamp(2.5rem, 2.8vw + 1.5rem, 4rem) !important;
-          padding-bottom: clamp(1.5rem, 1.5vw + 1rem, 2.25rem) !important;
+          display: flex !important;
+          flex-direction: column !important;
+          justify-content: center !important;
+          padding-top: clamp(4.25rem, 6dvh, 5.25rem) !important;
+          padding-bottom: clamp(2rem, 4dvh, 3rem) !important;
           overflow: hidden !important;
           height: 100vh !important;
           height: 100dvh !important;
@@ -137,15 +156,15 @@ export const UseCaseSelector: React.FC = () => {
         }
 
         #solutions-section .heading-wrapper {
-          max-width: 870px !important;
-          margin: 0 auto !important;
+          max-width: min(92vw, 870px) !important;
+          margin: 0 auto clamp(1.25rem, 2.5dvh, 2rem) !important;
           padding-left: 1.5rem !important;
           padding-right: 1.5rem !important;
           flex-shrink: 0 !important;
         }
 
         #solutions-section .heading-wrapper h3 {
-          font-size: clamp(1.85rem, 2.85vw + 1.15rem, 4rem) !important;
+          font-size: clamp(2rem, 3.6vw, 3.5rem) !important;
           line-height: 1.08 !important;
           letter-spacing: -0.03em !important;
           font-family: 'HW Cigars', Georgia, serif !important;
@@ -163,64 +182,59 @@ export const UseCaseSelector: React.FC = () => {
           min-height: 0 !important;
           display: flex !important;
           align-items: center !important;
-          height: 100% !important;
           width: 100% !important;
+          height: auto !important;
           overflow: hidden !important;
         }
 
         #solutions-section .h-scroll-content {
           display: flex !important;
           align-items: center !important;
-          column-gap: 22px !important; /* gap-[22px] */
+          column-gap: clamp(16px, 1.5vw, 22px) !important;
           height: auto !important;
-          padding-left: clamp(1.5rem, 4vw, 4.5rem) !important;
-          padding-right: clamp(1.5rem, 4vw, 4.5rem) !important;
+          padding-left: clamp(1.5rem, 4vw, 4rem) !important;
+          padding-right: clamp(1.5rem, 4vw, 4rem) !important;
         }
 
         #solutions-section .card-wrapper {
-          height: min(440px, 56dvh) !important;
-          aspect-ratio: 421 / 564 !important;
-          width: auto !important;
-          max-width: 82vw !important;
+          width: clamp(260px, 76vw, 310px) !important;
+          height: min(410px, 52dvh) !important;
+          aspect-ratio: auto !important;
+          max-width: none !important;
           flex-shrink: 0 !important;
           display: flex !important;
           flex-direction: column !important;
         }
         @media (min-width: 768px) {
           #solutions-section .card-wrapper {
-            height: min(564px, 64dvh) !important;
-            max-width: none !important;
+            width: clamp(260px, 24.5vw, 380px) !important;
+            height: min(480px, 55dvh) !important;
           }
         }
 
         #solutions-section .card.illustration {
           width: 100% !important;
           height: 100% !important;
-          aspect-ratio: 421 / 564 !important;
+          aspect-ratio: auto !important;
           max-height: none !important;
-          border-radius: 24px !important;
+          border-radius: 22px !important;
         }
 
         #solutions-section .card.illustration .card-inner,
         #solutions-section .card.illustration .card-front,
         #solutions-section .card.illustration .card-back {
-          border-radius: 24px !important;
+          border-radius: 22px !important;
         }
 
         #solutions-section .card.illustration .card-front {
           display: grid !important;
           grid-template-rows: 1fr auto !important;
-          row-gap: 1.25rem !important; /* gap-5 (20px) */
-          padding: 1.75rem !important; /* p-7 (28px) */
+          row-gap: clamp(0.85rem, 1.8dvh, 1.25rem) !important;
+          padding: clamp(1.35rem, 2.2vw, 2rem) !important;
           box-sizing: border-box !important;
           background-color: #FAF8F1 !important;
           border: 1px solid #DFDCD0 !important;
           align-items: center !important;
-        }
-        @media (min-width: 768px) {
-          #solutions-section .card.illustration .card-front {
-            padding: 2.25rem !important; /* md:p-9 (36px) */
-          }
         }
 
         #solutions-section .card.illustration .card-front .illustration-wrapper {
@@ -335,11 +349,11 @@ export const UseCaseSelector: React.FC = () => {
         }
       `}</style>
 
-      {/* 100dvh sticky container with grid-rows-[auto_1fr] chuẩn HUTS */}
-      <div className="scroll-content sticky top-0 left-0 w-full h-[100dvh] grid grid-rows-[auto_1fr] gap-[clamp(1.75rem,1.5vw+1.4rem,2.75rem)] pt-[clamp(3rem,3.38vw+2.2rem,4.75rem)] pb-[clamp(1.75rem,1.8vw+1.25rem,2.75rem)] overflow-hidden select-none">
+      {/* 100dvh sticky container với phân bổ chiều dọc co giãn mềm vw/dvh */}
+      <div className="scroll-content sticky top-0 left-0 w-full h-[100dvh] flex flex-col justify-center overflow-hidden select-none">
         {/* Section Header */}
-        <div className="heading-wrapper max-w-[870px] mx-auto px-6 shrink-0 text-center">
-          <h3 className="text-[clamp(1.85rem,2.85vw+1.15rem,4rem)] leading-[1.08] tracking-[-0.03em] font-serif font-normal text-[#0C310A] text-center max-w-[870px] mx-auto text-balance">
+        <div className="heading-wrapper max-w-[min(92vw,870px)] mx-auto px-6 mb-6 md:mb-8 shrink-0 text-center">
+          <h3 className="text-[clamp(2rem,3.6vw,3.5rem)] leading-[1.08] tracking-[-0.03em] font-serif font-normal text-[#0C310A] text-center max-w-[870px] mx-auto text-balance">
             Whatever type of place you have <br className="hidden md:inline" />in mind
           </h3>
         </div>

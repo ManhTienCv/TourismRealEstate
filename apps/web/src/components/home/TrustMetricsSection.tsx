@@ -13,25 +13,25 @@ const HOME_TESTIMONIALS = [
 
 export const TrustMetricsSection: React.FC = () => {
   return (
-    <section className="pt-6 pb-20 sm:pb-28 bg-[#FAF7ED] overflow-hidden select-none">
+    <section className="pt-4 pb-14 sm:pb-20 bg-[#FAF7ED] overflow-hidden select-none">
       {/* 1 & 2. Shared HUTS Testimonials Carousel with left-aligned header */}
       <TestimonialsCarousel
         title="But, don’t take it from us..."
         items={HOME_TESTIMONIALS}
-        className="mb-20 sm:mb-24"
+        className="mb-12 sm:mb-16"
       />
 
-      {/* 3. 4 MASSIVE STAT COUNTERS WITH HAIRLINE DIVIDERS (148px scale at 1440px) */}
-      <div className="px-[clamp(1.5rem,3.75587vw+0.619718rem,4rem)]">
-        <div className="max-w-[1300px] mx-auto grid grid-cols-1 md:grid-cols-2">
+      {/* 3. 4 MASSIVE STAT COUNTERS WITH HAIRLINE DIVIDERS (co giãn mềm vw/dvh khớp HUTS) */}
+      <div className="px-[clamp(1rem,3vw,3rem)]">
+        <div className="trust-metrics-grid max-w-[min(92vw,1220px)] mx-auto grid grid-cols-1 md:grid-cols-2">
           {/* CELL 1: 200K+ */}
-          <div className="min-h-[240px] md:min-h-[340px] lg:min-h-[386px] py-10 md:py-14 lg:py-16 md:pr-12 lg:pr-16 border-b md:border-r border-[#D0D4C8] flex flex-col justify-between gap-8">
+          <div className="trust-metric-cell min-h-[clamp(200px,30dvh,300px)] py-8 md:py-10 lg:py-12 md:pr-10 lg:pr-14 border-b md:border-r border-[#D0D4C8] flex flex-col justify-between gap-6">
             <span className="text-[14px] md:text-[15px] font-sans font-medium text-[#57772E] block">
               Still don&apos;t believe it?
             </span>
 
-            <div className="space-y-5">
-              <div className="font-serif text-[clamp(4.75rem,6.76vw+3.16rem,9.25rem)] font-normal tracking-[-0.03em] text-[#0C310A] leading-none select-none">
+            <div className="space-y-4">
+              <div className="trust-metric-number font-serif text-[clamp(3.25rem,7.4vw,7.5rem)] font-normal tracking-[-0.03em] text-[#0C310A] leading-none select-none">
                 200K+
               </div>
 
@@ -42,19 +42,19 @@ export const TrustMetricsSection: React.FC = () => {
           </div>
 
           {/* CELL 2: 18 with Two Hand-drawn Sparkle Stars */}
-          <div className="min-h-[240px] md:min-h-[340px] lg:min-h-[386px] py-10 md:py-14 lg:py-16 md:pl-12 lg:pl-16 border-b border-[#D0D4C8] flex flex-col justify-between gap-8">
+          <div className="trust-metric-cell min-h-[clamp(200px,30dvh,300px)] py-8 md:py-10 lg:py-12 md:pl-10 lg:pl-14 border-b border-[#D0D4C8] flex flex-col justify-between gap-6">
             <div className="h-5 hidden md:block" aria-hidden="true" />
 
-            <div className="space-y-5">
+            <div className="space-y-4">
               <div className="relative inline-flex items-baseline">
-                <span className="font-serif text-[clamp(4.75rem,6.76vw+3.16rem,9.25rem)] font-normal tracking-[-0.03em] text-[#0C310A] leading-none select-none">
+                <span className="trust-metric-number font-serif text-[clamp(3.25rem,7.4vw,7.5rem)] font-normal tracking-[-0.03em] text-[#0C310A] leading-none select-none">
                   18
                 </span>
 
                 {/* Hand-drawn Green Sparkle Stars SVG */}
                 <svg
                   aria-hidden="true"
-                  className="absolute -top-5 -right-12 sm:-right-16 w-12 h-12 sm:w-14 sm:h-14 text-[#57772E] overflow-visible pointer-events-none"
+                  className="absolute -top-4 -right-10 sm:-right-12 w-9 h-9 sm:w-11 sm:h-11 text-[#57772E] overflow-visible pointer-events-none"
                   viewBox="0 0 40 40"
                   fill="none"
                 >
@@ -80,9 +80,9 @@ export const TrustMetricsSection: React.FC = () => {
           </div>
 
           {/* CELL 3: 5.0% */}
-          <div className="min-h-[240px] md:min-h-[340px] lg:min-h-[386px] py-10 md:py-14 lg:py-16 md:pr-12 lg:pr-16 border-b md:border-b-0 md:border-r border-[#D0D4C8] flex flex-col justify-end gap-8">
-            <div className="space-y-5">
-              <div className="font-serif text-[clamp(4.75rem,6.76vw+3.16rem,9.25rem)] font-normal tracking-[-0.03em] text-[#0C310A] leading-none select-none">
+          <div className="trust-metric-cell min-h-[clamp(200px,30dvh,300px)] py-8 md:py-10 lg:py-12 md:pr-10 lg:pr-14 border-b md:border-b-0 md:border-r border-[#D0D4C8] flex flex-col justify-end gap-6">
+            <div className="space-y-4">
+              <div className="trust-metric-number font-serif text-[clamp(3.25rem,7.4vw,7.5rem)] font-normal tracking-[-0.03em] text-[#0C310A] leading-none select-none">
                 5.0%
               </div>
 
@@ -93,17 +93,17 @@ export const TrustMetricsSection: React.FC = () => {
           </div>
 
           {/* CELL 4: 5,000+ with Hand-drawn Radiance Rays */}
-          <div className="min-h-[240px] md:min-h-[340px] lg:min-h-[386px] py-10 md:py-14 lg:py-16 md:pl-12 lg:pl-16 flex flex-col justify-end gap-8">
-            <div className="space-y-5">
+          <div className="trust-metric-cell min-h-[clamp(200px,30dvh,300px)] py-8 md:py-10 lg:py-12 md:pl-10 lg:pl-14 flex flex-col justify-end gap-6">
+            <div className="space-y-4">
               <div className="relative inline-flex items-baseline">
-                <span className="font-serif text-[clamp(4.75rem,6.76vw+3.16rem,9.25rem)] font-normal tracking-[-0.03em] text-[#0C310A] leading-none select-none">
+                <span className="trust-metric-number font-serif text-[clamp(3.25rem,7.4vw,7.5rem)] font-normal tracking-[-0.03em] text-[#0C310A] leading-none select-none">
                   5,000+
                 </span>
 
                 {/* Hand-drawn Green Radiance Rays SVG */}
                 <svg
                   aria-hidden="true"
-                  className="absolute -top-3 -right-10 sm:-right-12 w-9 h-9 sm:w-11 sm:h-11 text-[#57772E] overflow-visible pointer-events-none"
+                  className="absolute -top-3 -right-9 sm:-right-11 w-8 h-8 sm:w-10 sm:h-10 text-[#57772E] overflow-visible pointer-events-none"
                   viewBox="0 0 32 32"
                   fill="none"
                 >

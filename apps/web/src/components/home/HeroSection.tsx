@@ -94,14 +94,14 @@ export const HeroSection: React.FC = () => {
       <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/30 to-black/55 pointer-events-none select-none [transform:translateZ(0)]" />
 
       {/* CENTERED HERO CONTENT */}
-      <div className="relative z-10 w-full max-w-[960px] mx-auto px-4 sm:px-6 lg:px-8 text-center pt-24 sm:pt-28 pb-16 flex flex-col items-center justify-center">
+      <div className="relative z-10 w-full max-w-[min(94vw,1060px)] mx-auto px-4 sm:px-6 lg:px-8 text-center pt-20 sm:pt-24 pb-12 flex flex-col items-center justify-center">
         
-        {/* Editorial Serif Headline (96px at 1440px, matching HUTS scale) */}
+        {/* Editorial Serif Headline (fluid 3-line scale from 1200px laptop to 1440px+ desktop) */}
         <motion.h1
           initial={{ opacity: 0, y: 25 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
-          className="font-serif text-[clamp(3.125rem,4.32vw+2.11rem,6rem)] font-normal tracking-[-0.03em] text-[#FAF7ED] leading-[1.04] drop-shadow-md max-w-[900px]"
+          className="font-serif text-[clamp(2.35rem,4.6vw+0.5rem,5.5rem)] font-normal tracking-[-0.03em] text-[#FAF7ED] leading-[1.06] drop-shadow-md max-w-[min(92vw,980px)]"
         >
           The{' '}
           <span className="relative inline-block">
@@ -109,7 +109,7 @@ export const HeroSection: React.FC = () => {
             {/* Hand-drawn Green Underline SVGs beneath "best way" */}
             <svg
               aria-hidden="true"
-              className="absolute -bottom-1.5 sm:-bottom-2.5 left-0 w-full h-3.5 sm:h-5 text-[#A8C86D] overflow-visible pointer-events-none"
+              className="absolute -bottom-1.5 sm:-bottom-2 left-0 w-full h-3 sm:h-4 text-[#A8C86D] overflow-visible pointer-events-none"
               viewBox="0 0 240 16"
               preserveAspectRatio="none"
               fill="none"
@@ -141,7 +141,7 @@ export const HeroSection: React.FC = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.25 }}
-          className="mt-10 sm:mt-12"
+          className="mt-8 sm:mt-10"
         >
           <HutsButton
             variant="primary"
