@@ -1,10 +1,8 @@
-import React, { useState, useRef, useEffect, useCallback } from 'react';
+import React, { useState, useRef, useEffect, useLayoutEffect, useCallback } from 'react';
 import { useConfiguratorStore } from '../../store/useConfiguratorStore';
 import { smoothScrollTo } from '../../utils/smoothScroll';
-import { SEED_STANDARD_PLANS } from '@tie/shared';
 import { Menu, X } from 'lucide-react';
 import { MenuType } from './navbar/navbarData';
-import { PlusCrossIcon } from './navbar/PlusCrossIcon';
 import { MobileMenuDrawer } from './navbar/MobileMenuDrawer';
 import { HutsButton } from './HutsButton';
 import portfolioIndexRaw from '../../data/portfolioIndex.json';
@@ -252,18 +250,225 @@ export const MegaMenuNavbar: React.FC = () => {
   const isWhatIsAStandard = useConfiguratorStore((s) => s.isWhatIsAStandard);
 
   const [activeMenu, setActiveMenu] = useState<MenuType>(null);
-  const lastActiveMenuRef = useRef<MenuType>('solutions');
-  if (activeMenu !== null) {
-    lastActiveMenuRef.current = activeMenu;
-  }
-  const currentMenu = activeMenu || lastActiveMenuRef.current;
+  const [renderedMenu, setRenderedMenu] = useState<MenuType>(null);
+  const [contentVisible, setContentVisible] = useState<boolean>(false);
+  const [panelHeight, setPanelHeight] = useState<number>(0);
+  const [panelTransitionMs, setPanelTransitionMs] = useState<number>(450);
+  const [contentTransitionMs, setContentTransitionMs] = useState<number>(300);
 
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [isHidden, setIsHidden] = useState(false);
   const [isHeaderHovered, setIsHeaderHovered] = useState(false);
 
-  const menuCloseTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const outerPanelRef = useRef<HTMLDivElement | null>(null);
+  const contentMeasureRef = useRef<HTMLDivElement | null>(null);
+  const activeMenuRef = useRef<MenuType>(null);
+  const renderedMenuRef = useRef<MenuType>(null);
+  const timersRef = useRef<ReturnType<typeof setTimeout>[]>([]);
+  const rafIdsRef = useRef<number[]>([]);
+  const isInitialOpeningRef = useRef<boolean>(false);
+  const isFadingOutSwitchRef = useRef<boolean>(false);
+
+  const clearPendingTransitions = useCallback(() => {
+    for (const timer of timersRef.current) {
+      clearTimeout(timer);
+    }
+    timersRef.current = [];
+    for (const rafId of rafIdsRef.current) {
+      cancelAnimationFrame(rafId);
+    }
+    rafIdsRef.current = [];
+  }, []);
+
+  const measureContentHeight = useCallback((): number => {
+    const el = contentMeasureRef.current;
+    if (!el) return 0;
+    return Math.max(el.scrollHeight, Math.ceil(el.getBoundingClientRect().height));
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      clearPendingTransitions();
+    };
+  }, [clearPendingTransitions]);
+
+  // Đo và cập nhật chiều cao thật của tab đang mở (cho cả Pha 2 lẫn lúc mở lần đầu)
+  useLayoutEffect(() => {
+    if (renderedMenu === null) {
+      setPanelHeight(0);
+      return;
+    }
+
+    if (isInitialOpeningRef.current) {
+      // Đảm bảo frame 1 sơn xong height: 0px trước khi nâng lên scrollHeight thật
+      const raf1 = requestAnimationFrame(() => {
+        const raf2 = requestAnimationFrame(() => {
+          isInitialOpeningRef.current = false;
+          if (renderedMenuRef.current !== null && activeMenuRef.current !== null) {
+            const h = measureContentHeight();
+            if (h > 0) {
+              setPanelHeight(h);
+            }
+          }
+        });
+        rafIdsRef.current.push(raf2);
+      });
+      rafIdsRef.current.push(raf1);
+      return;
+    }
+
+    if (activeMenuRef.current !== null && !isFadingOutSwitchRef.current) {
+      const h = measureContentHeight();
+      if (h > 0) {
+        setPanelHeight(h);
+      }
+    }
+  }, [renderedMenu, measureContentHeight]);
+
+  // Theo dõi thay đổi kích thước viewport khi MegaMenu đang mở để giữ height luôn khớp
+  useEffect(() => {
+    const el = contentMeasureRef.current;
+    if (!el || typeof ResizeObserver === 'undefined') return;
+    const ro = new ResizeObserver(() => {
+      if (
+        activeMenuRef.current !== null &&
+        renderedMenuRef.current === activeMenuRef.current &&
+        !isInitialOpeningRef.current &&
+        !isFadingOutSwitchRef.current
+      ) {
+        const h = Math.max(el.scrollHeight, Math.ceil(el.getBoundingClientRect().height));
+        if (h > 0) {
+          setPanelHeight(h);
+        }
+      }
+    });
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+
+  const closeMegaMenu = useCallback(() => {
+    if (activeMenuRef.current === null && renderedMenuRef.current === null) {
+      return;
+    }
+    clearPendingTransitions();
+    isInitialOpeningRef.current = false;
+    isFadingOutSwitchRef.current = false;
+
+    activeMenuRef.current = null;
+    setActiveMenu(null);
+    setContentTransitionMs(180);
+    setContentVisible(false);
+    setPanelTransitionMs(360);
+    setPanelHeight(0);
+
+    const resetTimer = setTimeout(() => {
+      renderedMenuRef.current = null;
+      setRenderedMenu(null);
+    }, 370);
+    timersRef.current.push(resetTimer);
+  }, [clearPendingTransitions]);
+
+  const handleToggleMenu = useCallback(
+    (nextMenu: Exclude<MenuType, null>) => {
+      // 1. Click lại chính tab đang mở -> đóng MegaMenu êm
+      if (activeMenuRef.current === nextMenu) {
+        closeMegaMenu();
+        return;
+      }
+
+      const wasClosedAtZero = renderedMenuRef.current === null;
+      const wasActiveMenuNull = activeMenuRef.current === null;
+      clearPendingTransitions();
+      setIsHidden(false);
+
+      // 2. Mở lần đầu (từ trạng thái đóng hoàn toàn)
+      if (wasClosedAtZero) {
+        isFadingOutSwitchRef.current = false;
+        isInitialOpeningRef.current = true;
+
+        activeMenuRef.current = nextMenu;
+        renderedMenuRef.current = nextMenu;
+        setActiveMenu(nextMenu);
+        setRenderedMenu(nextMenu);
+        setPanelTransitionMs(450);
+        setPanelHeight(0);
+        setContentTransitionMs(300);
+        setContentVisible(false);
+
+        const revealTimer = setTimeout(() => {
+          setContentTransitionMs(300);
+          setContentVisible(true);
+        }, 100);
+        timersRef.current.push(revealTimer);
+        return;
+      }
+
+      // 3a. Re-click đúng tab đang thu gọn dở -> bật mở trở lại êm
+      if (renderedMenuRef.current === nextMenu) {
+        isInitialOpeningRef.current = false;
+        isFadingOutSwitchRef.current = false;
+
+        activeMenuRef.current = nextMenu;
+        setActiveMenu(nextMenu);
+        setPanelTransitionMs(420);
+        const h = measureContentHeight();
+        if (h > 0) {
+          setPanelHeight(h);
+        }
+        setContentTransitionMs(300);
+        setContentVisible(false);
+
+        const revealTimer = setTimeout(() => {
+          setContentVisible(true);
+        }, 80);
+        timersRef.current.push(revealTimer);
+        return;
+      }
+
+      // 3b. Chuyển giữa 2 tab đang mở (Pha 1: Fade-out 200ms -> Pha 2: Morph chiều cao 420ms + Fade-in 300ms)
+      isInitialOpeningRef.current = false;
+      isFadingOutSwitchRef.current = true;
+
+      if (wasActiveMenuNull && outerPanelRef.current) {
+        const currentVisualH = Math.ceil(outerPanelRef.current.getBoundingClientRect().height);
+        setPanelTransitionMs(0);
+        setPanelHeight(currentVisualH > 0 ? currentVisualH : measureContentHeight());
+      }
+
+      activeMenuRef.current = nextMenu;
+      setActiveMenu(nextMenu);
+      setContentTransitionMs(200);
+      setContentVisible(false);
+
+      const swapTimer = setTimeout(() => {
+        isFadingOutSwitchRef.current = false;
+        renderedMenuRef.current = nextMenu;
+        setPanelTransitionMs(420);
+        setRenderedMenu(nextMenu);
+
+        const revealTimer = setTimeout(() => {
+          setContentTransitionMs(300);
+          setContentVisible(true);
+        }, 80);
+        timersRef.current.push(revealTimer);
+      }, 200);
+      timersRef.current.push(swapTimer);
+    },
+    [clearPendingTransitions, closeMegaMenu, measureContentHeight]
+  );
+
+  // Đóng MegaMenu khi nhấn phím Escape
+  useEffect(() => {
+    if (activeMenu === null) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        closeMegaMenu();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [activeMenu, closeMegaMenu]);
 
   // Scroll listener theo cơ chế tích lũy ngưỡng (KHÔNG reset lastAnchorY khi chưa vượt ngưỡng)
   useEffect(() => {
@@ -276,7 +481,7 @@ export const MegaMenuNavbar: React.FC = () => {
       setIsScrolled(currentY > 40);
 
       // Luôn hiện khi ở sát đỉnh trang hoặc đang mở Mega Menu
-      if (currentY <= 80 || activeMenu !== null) {
+      if (currentY <= 80 || activeMenu !== null || renderedMenu !== null) {
         setIsHidden(false);
         lastAnchorY = currentY;
         return;
@@ -294,39 +499,20 @@ export const MegaMenuNavbar: React.FC = () => {
 
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
-  }, [activeMenu, isHeaderHovered]);
+  }, [activeMenu, renderedMenu, isHeaderHovered]);
 
   const handleHeaderMouseEnter = () => {
-    if (menuCloseTimeoutRef.current) {
-      clearTimeout(menuCloseTimeoutRef.current);
-      menuCloseTimeoutRef.current = null;
-    }
     setIsHeaderHovered(true);
     setIsHidden(false);
   };
 
   const handleHeaderMouseLeave = () => {
-    if (menuCloseTimeoutRef.current) clearTimeout(menuCloseTimeoutRef.current);
-    // Short 100ms debounce (80-120ms) to close cleanly without hanging for 2-3s
-    menuCloseTimeoutRef.current = setTimeout(() => {
-      setActiveMenu(null);
-      setIsHeaderHovered(false);
-    }, 100);
-  };
-
-  const handleItemMouseEnter = (menu: MenuType) => {
-    if (menuCloseTimeoutRef.current) {
-      clearTimeout(menuCloseTimeoutRef.current);
-      menuCloseTimeoutRef.current = null;
-    }
-    setIsHeaderHovered(true);
-    setIsHidden(false);
-    setActiveMenu(menu);
+    setIsHeaderHovered(false);
   };
 
   const handleStandardItemClick = useCallback(
     (slug: string) => {
-      setActiveMenu(null);
+      closeMegaMenu();
       setIsHeaderHovered(false);
       if (slug === 'what-is-a-standard') {
         openWhatIsAStandard();
@@ -336,16 +522,16 @@ export const MegaMenuNavbar: React.FC = () => {
       const targetSlug = slug === 'adu' ? 'adus' : slug;
       openStandardDetail(targetSlug);
     },
-    [openStandardDetail, openWhatIsAStandard]
+    [closeMegaMenu, openStandardDetail, openWhatIsAStandard]
   );
 
   const handleSolutionSelect = useCallback(
     (slug: string) => {
-      setActiveMenu(null);
+      closeMegaMenu();
       setIsHeaderHovered(false);
       openSolutionDetail(slug);
     },
-    [openSolutionDetail]
+    [closeMegaMenu, openSolutionDetail]
   );
 
   const scrollToSection = useCallback(
@@ -355,7 +541,7 @@ export const MegaMenuNavbar: React.FC = () => {
       closeWhatIsAStandard();
       setActiveTab(tab);
       setMobileMenuOpen(false);
-      setActiveMenu(null);
+      closeMegaMenu();
       setIsHeaderHovered(false);
       if (id) {
         smoothScrollTo(id, { offset: -70, duration: 1.0 });
@@ -363,7 +549,7 @@ export const MegaMenuNavbar: React.FC = () => {
         smoothScrollTo(0, { duration: 1.0 });
       }
     },
-    [closeSolutionDetail, setActiveTab]
+    [closeMegaMenu, closeSolutionDetail, closeStandardDetail, closeWhatIsAStandard, setActiveTab]
   );
 
   const navigateToPortfolio = useCallback(() => {
@@ -372,14 +558,14 @@ export const MegaMenuNavbar: React.FC = () => {
     closeWhatIsAStandard();
     setActiveTab('portfolio');
     setMobileMenuOpen(false);
-    setActiveMenu(null);
+    closeMegaMenu();
     setIsHeaderHovered(false);
     if (typeof window !== 'undefined') {
       window.history.pushState({}, '', '/portfolio');
       window.dispatchEvent(new PopStateEvent('popstate'));
       window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
     }
-  }, [closeSolutionDetail, closeStandardDetail, closeWhatIsAStandard, setActiveTab]);
+  }, [closeMegaMenu, closeSolutionDetail, closeStandardDetail, closeWhatIsAStandard, setActiveTab]);
 
   const navigateToFieldReport = useCallback(() => {
     if (typeof window !== 'undefined') {
@@ -389,13 +575,13 @@ export const MegaMenuNavbar: React.FC = () => {
     closeStandardDetail();
     closeWhatIsAStandard();
     setMobileMenuOpen(false);
-    setActiveMenu(null);
+    closeMegaMenu();
     setIsHeaderHovered(false);
     if (typeof window !== 'undefined') {
       window.dispatchEvent(new PopStateEvent('popstate'));
       window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
     }
-  }, [closeSolutionDetail, closeStandardDetail, closeWhatIsAStandard]);
+  }, [closeMegaMenu, closeSolutionDetail, closeStandardDetail, closeWhatIsAStandard]);
 
   const navigateToGuides = useCallback(() => {
     if (typeof window !== 'undefined') {
@@ -405,13 +591,13 @@ export const MegaMenuNavbar: React.FC = () => {
     closeStandardDetail();
     closeWhatIsAStandard();
     setMobileMenuOpen(false);
-    setActiveMenu(null);
+    closeMegaMenu();
     setIsHeaderHovered(false);
     if (typeof window !== 'undefined') {
       window.dispatchEvent(new PopStateEvent('popstate'));
       window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
     }
-  }, [closeSolutionDetail, closeStandardDetail, closeWhatIsAStandard]);
+  }, [closeMegaMenu, closeSolutionDetail, closeStandardDetail, closeWhatIsAStandard]);
 
   const navigateToDevelopments = useCallback(() => {
     if (typeof window !== 'undefined') {
@@ -421,13 +607,13 @@ export const MegaMenuNavbar: React.FC = () => {
     closeStandardDetail();
     closeWhatIsAStandard();
     setMobileMenuOpen(false);
-    setActiveMenu(null);
+    closeMegaMenu();
     setIsHeaderHovered(false);
     if (typeof window !== 'undefined') {
       window.dispatchEvent(new PopStateEvent('popstate'));
       window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
     }
-  }, [closeSolutionDetail, closeStandardDetail, closeWhatIsAStandard]);
+  }, [closeMegaMenu, closeSolutionDetail, closeStandardDetail, closeWhatIsAStandard]);
 
   const navigateToGetStarted = useCallback(() => {
     if (typeof window !== 'undefined') {
@@ -437,12 +623,12 @@ export const MegaMenuNavbar: React.FC = () => {
     closeStandardDetail();
     closeWhatIsAStandard();
     setMobileMenuOpen(false);
-    setActiveMenu(null);
+    closeMegaMenu();
     setIsHeaderHovered(false);
     if (typeof window !== 'undefined') {
       window.dispatchEvent(new PopStateEvent('popstate'));
     }
-  }, [closeSolutionDetail, closeStandardDetail, closeWhatIsAStandard]);
+  }, [closeMegaMenu, closeSolutionDetail, closeStandardDetail, closeWhatIsAStandard]);
 
   const [currentPathname, setCurrentPathname] = useState<string>(() =>
     typeof window !== 'undefined' ? normalizeNavbarPathname(window.location.pathname) : '/'
@@ -463,6 +649,7 @@ export const MegaMenuNavbar: React.FC = () => {
   }, [activeTab, selectedSolutionSlug, selectedStandardSlug, isWhatIsAStandard]);
 
   const isMenuOpen = activeMenu !== null;
+  const isPanelVisible = activeMenu !== null || renderedMenu !== null;
   const normalizedPathname = normalizeNavbarPathname(currentPathname);
   const isPortfolioIndex = normalizedPathname === '/portfolio';
   const portfolioDetailSlug = parseNavbarSingleSegmentSlug(normalizedPathname, '/portfolio');
@@ -489,13 +676,15 @@ export const MegaMenuNavbar: React.FC = () => {
     isScrolled ||
     isHeaderHovered ||
     isMenuOpen ||
+    isPanelVisible ||
     mobileMenuOpen ||
     isWhatIsAStandard ||
     selectedSolutionSlug !== null;
   const isDarkText = isSolid || !isDarkHeroRoute;
 
   // Navbar chỉ ẩn khi isHidden === true VÀ người dùng KHÔNG mở menu / KHÔNG hover trên navbar / KHÔNG mở mobile drawer
-  const shouldHideNavbar = isHidden && !isMenuOpen && !isHeaderHovered && !mobileMenuOpen;
+  const shouldHideNavbar =
+    isHidden && !isMenuOpen && !isPanelVisible && !isHeaderHovered && !mobileMenuOpen;
 
   // Sibling dimming helper: dim other nav items to 60% opacity when a menu is open
   const getItemOpacityClass = (itemKey: MenuType | 'portfolio') => {
@@ -526,7 +715,7 @@ export const MegaMenuNavbar: React.FC = () => {
               ? 'bg-transparent text-[#1E1414]'
               : 'bg-transparent text-[#FAF7ED]'
         } ${
-          (isPortfolioIndex && isSolid) || isMenuOpen || isHeaderHovered
+          (isPortfolioIndex && isSolid) || isMenuOpen || isPanelVisible || isHeaderHovered
             ? 'rounded-b-[clamp(16px,13.1831px+0.751174vw,24px)] border-b border-[#E2DDD5]/70'
             : 'rounded-b-0 border-b-transparent'
         }`}
@@ -539,6 +728,9 @@ export const MegaMenuNavbar: React.FC = () => {
             href="/"
             aria-label="TIE"
             onClick={(e) => {
+              if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
+                return;
+              }
               e.preventDefault();
               if (typeof window !== 'undefined' && window.location.pathname !== '/') {
                 window.history.pushState({}, '', '/');
@@ -569,13 +761,12 @@ export const MegaMenuNavbar: React.FC = () => {
             {/* Desktop Navigation Links (HUTS typography: 14px leading-none font-normal, gap-x-6) */}
             <nav className="hidden lg:flex items-center gap-x-6 font-sans text-[14px] leading-none font-normal">
               
-              {/* 1. Housing Solutions + */}
-              <div
-                className="relative"
-                onMouseEnter={() => handleItemMouseEnter('solutions')}
-              >
+              {/* 1. Housing Solutions + (Click-driven HUTS trigger) */}
+              <div className="relative">
                 <button
-                  onClick={() => scrollToSection('solutions-section', 'home')}
+                  type="button"
+                  aria-expanded={activeMenu === 'solutions'}
+                  onClick={() => handleToggleMenu('solutions')}
                   className={`py-2 flex items-center gap-x-2 cursor-pointer transition-colors duration-150 ease-[cubic-bezier(0.33,1,0.68,1)] ${
                     isDarkText
                       ? 'text-[#1E1414] hover:text-[#0C310A]'
@@ -585,8 +776,8 @@ export const MegaMenuNavbar: React.FC = () => {
                   <span>Housing Solutions</span>
                   <span
                     aria-hidden="true"
-                    className={`inline-flex items-center justify-center w-3 h-3 shrink-0 transition-transform duration-[400ms] ease-[cubic-bezier(0.175,0.885,0.32,1.125)] ${
-                      activeMenu === 'solutions' ? 'rotate-[135deg]' : 'rotate-0'
+                    className={`inline-flex items-center justify-center w-3 h-3 shrink-0 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                      activeMenu === 'solutions' ? 'rotate-45' : 'rotate-0'
                     }`}
                   >
                     <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round">
@@ -597,13 +788,12 @@ export const MegaMenuNavbar: React.FC = () => {
                 </button>
               </div>
 
-              {/* 2. Standards + */}
-              <div
-                className="relative"
-                onMouseEnter={() => handleItemMouseEnter('standards')}
-              >
+              {/* 2. Standards + (Click-driven HUTS trigger) */}
+              <div className="relative">
                 <button
-                  onClick={() => scrollToSection('standards-section', 'standards')}
+                  type="button"
+                  aria-expanded={activeMenu === 'standards'}
+                  onClick={() => handleToggleMenu('standards')}
                   className={`py-2 flex items-center gap-x-2 cursor-pointer transition-colors duration-150 ease-[cubic-bezier(0.33,1,0.68,1)] ${
                     isDarkText
                       ? 'text-[#1E1414] hover:text-[#0C310A]'
@@ -613,8 +803,8 @@ export const MegaMenuNavbar: React.FC = () => {
                   <span>Standards</span>
                   <span
                     aria-hidden="true"
-                    className={`inline-flex items-center justify-center w-3 h-3 shrink-0 transition-transform duration-[400ms] ease-[cubic-bezier(0.175,0.885,0.32,1.125)] ${
-                      activeMenu === 'standards' ? 'rotate-[135deg]' : 'rotate-0'
+                    className={`inline-flex items-center justify-center w-3 h-3 shrink-0 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                      activeMenu === 'standards' ? 'rotate-45' : 'rotate-0'
                     }`}
                   >
                     <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round">
@@ -625,13 +815,12 @@ export const MegaMenuNavbar: React.FC = () => {
                 </button>
               </div>
 
-              {/* 3. How It Works + */}
-              <div
-                className="relative"
-                onMouseEnter={() => handleItemMouseEnter('how-it-works')}
-              >
+              {/* 3. How It Works + (Click-driven HUTS trigger) */}
+              <div className="relative">
                 <button
-                  onClick={() => scrollToSection('process-section', 'home')}
+                  type="button"
+                  aria-expanded={activeMenu === 'how-it-works'}
+                  onClick={() => handleToggleMenu('how-it-works')}
                   className={`py-2 flex items-center gap-x-2 cursor-pointer transition-colors duration-150 ease-[cubic-bezier(0.33,1,0.68,1)] ${
                     isDarkText
                       ? 'text-[#1E1414] hover:text-[#0C310A]'
@@ -641,8 +830,8 @@ export const MegaMenuNavbar: React.FC = () => {
                   <span>How It Works</span>
                   <span
                     aria-hidden="true"
-                    className={`inline-flex items-center justify-center w-3 h-3 shrink-0 transition-transform duration-[400ms] ease-[cubic-bezier(0.175,0.885,0.32,1.125)] ${
-                      activeMenu === 'how-it-works' ? 'rotate-[135deg]' : 'rotate-0'
+                    className={`inline-flex items-center justify-center w-3 h-3 shrink-0 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                      activeMenu === 'how-it-works' ? 'rotate-45' : 'rotate-0'
                     }`}
                   >
                     <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round">
@@ -655,7 +844,7 @@ export const MegaMenuNavbar: React.FC = () => {
 
               {/* 4. Portfolio */}
               <button
-                onMouseEnter={() => handleItemMouseEnter(null)}
+                type="button"
                 onClick={navigateToPortfolio}
                 className={`py-2 cursor-pointer transition-colors duration-150 ease-[cubic-bezier(0.33,1,0.68,1)] ${
                   isDarkText
@@ -666,13 +855,12 @@ export const MegaMenuNavbar: React.FC = () => {
                 <span>Portfolio</span>
               </button>
 
-              {/* 5. Resources + */}
-              <div
-                className="relative"
-                onMouseEnter={() => handleItemMouseEnter('resources')}
-              >
+              {/* 5. Resources + (Click-driven HUTS trigger) */}
+              <div className="relative">
                 <button
-                  onClick={() => scrollToSection('process-section', 'home')}
+                  type="button"
+                  aria-expanded={activeMenu === 'resources'}
+                  onClick={() => handleToggleMenu('resources')}
                   className={`py-2 flex items-center gap-x-2 cursor-pointer transition-colors duration-150 ease-[cubic-bezier(0.33,1,0.68,1)] ${
                     isDarkText
                       ? 'text-[#1E1414] hover:text-[#0C310A]'
@@ -682,8 +870,8 @@ export const MegaMenuNavbar: React.FC = () => {
                   <span>Resources</span>
                   <span
                     aria-hidden="true"
-                    className={`inline-flex items-center justify-center w-3 h-3 shrink-0 transition-transform duration-[400ms] ease-[cubic-bezier(0.175,0.885,0.32,1.125)] ${
-                      activeMenu === 'resources' ? 'rotate-[135deg]' : 'rotate-0'
+                    className={`inline-flex items-center justify-center w-3 h-3 shrink-0 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                      activeMenu === 'resources' ? 'rotate-45' : 'rotate-0'
                     }`}
                   >
                     <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round">
@@ -701,7 +889,6 @@ export const MegaMenuNavbar: React.FC = () => {
               variant="nav"
               withArrow={false}
               to="/get-started"
-              onMouseEnter={() => handleItemMouseEnter(null)}
               onClick={(e) => {
                 if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
                   return;
@@ -716,6 +903,7 @@ export const MegaMenuNavbar: React.FC = () => {
 
             {/* Mobile Hamburger Toggle */}
             <button
+              type="button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               className={`p-2 rounded-lg lg:hidden transition-colors ${
                 isDarkText
@@ -730,34 +918,150 @@ export const MegaMenuNavbar: React.FC = () => {
 
         </div>
 
-        {/* Full-width MegaMenu Dropdown Panels: 100% GPU Opacity & Transform transition */}
+        {/* Full-width MegaMenu Dropdown Panels: Chuyển cảnh 2 pha + Co giãn chiều cao mượt chuẩn HUTS */}
         <div
+          ref={outerPanelRef}
           data-lenis-prevent
-          className={`dropdown-menu grid transition-[grid-template-rows,opacity] duration-[420ms] ease-[cubic-bezier(0.33,1,0.68,1)] ${
-            isMenuOpen
-              ? 'grid-rows-[1fr] opacity-100 pointer-events-auto visible'
-              : 'grid-rows-[0fr] opacity-0 pointer-events-none invisible'
+          style={{
+            height: `${panelHeight}px`,
+            transitionProperty: 'height',
+            transitionDuration: `${panelTransitionMs}ms`,
+            transitionTimingFunction: 'cubic-bezier(0.22, 1, 0.36, 1)',
+          }}
+          className={`dropdown-menu overflow-hidden ${
+            isPanelVisible ? 'pointer-events-auto visible' : 'pointer-events-none invisible'
           }`}
         >
-          <div className="overflow-hidden">
-            <div className="w-full px-[clamp(1.5rem,3.75587vw+0.619718rem,4rem)] pt-7 pb-12">
-              <div className="relative w-full">
-                {/* 1. HOUSING SOLUTIONS: 8 Archetypes */}
-                <div
-                  className={
-                    currentMenu === 'solutions'
-                      ? 'opacity-100 translate-y-0 pointer-events-auto relative z-10 transition-opacity duration-150 ease-[cubic-bezier(0.33,1,0.68,1)]'
-                      : 'opacity-0 pointer-events-none absolute inset-0 invisible z-0 transition-opacity duration-150 ease-[cubic-bezier(0.33,1,0.68,1)]'
-                  }
-                >
-                  <div className="grid grid-cols-1 md:grid-cols-2 min-[1100px]:grid-cols-3 gap-x-8 gap-y-7">
-                    {HOUSING_SOLUTIONS_ITEMS.map((item) => (
+          <div
+            ref={contentMeasureRef}
+            className="w-full px-[clamp(1.5rem,3.75587vw+0.619718rem,4rem)] pt-7 pb-12"
+          >
+            <div
+              style={{
+                transitionProperty: 'opacity, transform',
+                transitionDuration: `${contentTransitionMs}ms`,
+                transitionTimingFunction: 'cubic-bezier(0, 0, 0.2, 1)',
+              }}
+              className={
+                contentVisible
+                  ? 'opacity-100 translate-y-0 pointer-events-auto'
+                  : 'opacity-0 translate-y-1.5 pointer-events-none'
+              }
+            >
+              {/* 1. HOUSING SOLUTIONS: 8 Archetypes */}
+              {renderedMenu === 'solutions' && (
+                <div className="grid grid-cols-1 md:grid-cols-2 min-[1100px]:grid-cols-3 gap-x-8 gap-y-7">
+                  {HOUSING_SOLUTIONS_ITEMS.map((item) => (
+                    <a
+                      key={item.slug}
+                      href={`/housing-solutions/${item.slug}`}
+                      onClick={(e) => {
+                        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
+                          return;
+                        }
+                        e.preventDefault();
+                        handleSolutionSelect(item.slug);
+                      }}
+                      className="group grid grid-cols-[100px_1fr] gap-x-6 gap-y-2 items-start text-[#1E1414] no-underline cursor-pointer"
+                    >
+                      <figure className="w-[100px] h-[100px] shrink-0 rounded-[16px] bg-[#FFFDF6] border border-[#D0D4C8] overflow-hidden transition-colors duration-200 ease-[cubic-bezier(0.33,1,0.68,1)] group-hover:bg-[#D5E798] flex items-center justify-center">
+                        <img
+                          src={item.image}
+                          alt={item.title}
+                          className="w-[65%] h-[65%] object-contain select-none pointer-events-none"
+                          loading="eager"
+                          decoding="async"
+                        />
+                      </figure>
+                      <div className="flex flex-col justify-center min-h-[100px] gap-1.5">
+                        <span className="font-serif font-normal text-[20px] leading-[1.2] tracking-[-0.4px] text-[#1E1414] transition-colors duration-200 group-hover:text-[#57772E]">
+                          {item.title}
+                        </span>
+                        <p className="font-sans font-normal text-[clamp(0.875rem,0.830986rem+0.187793vw,1rem)] leading-[clamp(1.225rem,1.12817rem+0.413146vw,1.5rem)] text-[#664A42]">
+                          {item.byline}
+                        </p>
+                      </div>
+                    </a>
+                  ))}
+                </div>
+              )}
+
+              {/* 2. STANDARDS: 9 items */}
+              {renderedMenu === 'standards' && (
+                <div className="grid grid-cols-1 md:grid-cols-2 min-[1100px]:grid-cols-3 gap-x-8 gap-y-7">
+                  {STANDARDS_ITEMS.map((item) => {
+                    const itemHref =
+                      item.slug === 'what-is-a-standard'
+                        ? '/what-is-a-standard'
+                        : `/standards/${item.slug === 'adu' ? 'adus' : item.slug}`;
+                    const isIllustration = item.slug === 'what-is-a-standard';
+                    return (
                       <a
                         key={item.slug}
-                        href={`/housing-solutions/${item.slug}`}
+                        href={itemHref}
                         onClick={(e) => {
+                          if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
+                            return;
+                          }
                           e.preventDefault();
-                          handleSolutionSelect(item.slug);
+                          handleStandardItemClick(item.slug);
+                        }}
+                        className="group grid grid-cols-[100px_1fr] gap-x-6 gap-y-2 items-start text-[#1E1414] no-underline cursor-pointer"
+                      >
+                        <figure
+                          className={`w-[100px] h-[100px] shrink-0 rounded-[16px] bg-[#FFFDF6] border border-[#D0D4C8] overflow-hidden transition-colors duration-200 ease-[cubic-bezier(0.33,1,0.68,1)] group-hover:bg-[#D5E798] ${
+                            isIllustration ? 'flex items-center justify-center' : ''
+                          }`}
+                        >
+                          <img
+                            src={item.image}
+                            alt={item.title}
+                            className={`${
+                              isIllustration
+                                ? 'w-[65%] h-[65%] object-contain'
+                                : 'w-full h-full object-cover'
+                            } select-none pointer-events-none`}
+                            loading="eager"
+                            decoding="async"
+                          />
+                        </figure>
+                        <div className="flex flex-col justify-center min-h-[100px] gap-1.5">
+                          <span className="font-serif font-normal text-[20px] leading-[1.2] tracking-[-0.4px] text-[#1E1414] transition-colors duration-200 group-hover:text-[#57772E]">
+                            {item.title}
+                          </span>
+                          <p className="font-sans font-normal text-[clamp(0.875rem,0.830986rem+0.187793vw,1rem)] leading-[clamp(1.225rem,1.12817rem+0.413146vw,1.5rem)] text-[#664A42]">
+                            {item.byline}
+                          </p>
+                        </div>
+                      </a>
+                    );
+                  })}
+                </div>
+              )}
+
+              {/* 3. HOW IT WORKS: 2 Columns Grid (.two-across) */}
+              {renderedMenu === 'how-it-works' && (
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-7 max-w-[960px] mx-auto">
+                  {HOW_IT_WORKS_ITEMS.map((item) => {
+                    const targetPath =
+                      item.slug === 'our-services' ? '/our-services' : '/the-tie-approach';
+                    return (
+                      <a
+                        key={item.slug}
+                        href={targetPath}
+                        onClick={(e) => {
+                          if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
+                            return;
+                          }
+                          e.preventDefault();
+                          closeMegaMenu();
+                          setIsHeaderHovered(false);
+                          setMobileMenuOpen(false);
+                          if (typeof window !== 'undefined') {
+                            window.history.pushState({}, '', targetPath);
+                            window.dispatchEvent(new PopStateEvent('popstate'));
+                            window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+                          }
                         }}
                         className="group grid grid-cols-[100px_1fr] gap-x-6 gap-y-2 items-start text-[#1E1414] no-underline cursor-pointer"
                       >
@@ -779,191 +1083,77 @@ export const MegaMenuNavbar: React.FC = () => {
                           </p>
                         </div>
                       </a>
-                    ))}
-                  </div>
+                    );
+                  })}
                 </div>
+              )}
 
-                {/* 2. STANDARDS: 9 items */}
-                <div
-                  className={
-                    currentMenu === 'standards'
-                      ? 'opacity-100 translate-y-0 pointer-events-auto relative z-10 transition-opacity duration-150 ease-[cubic-bezier(0.33,1,0.68,1)]'
-                      : 'opacity-0 pointer-events-none absolute inset-0 invisible z-0 transition-opacity duration-150 ease-[cubic-bezier(0.33,1,0.68,1)]'
-                  }
-                >
-                  <div className="grid grid-cols-1 md:grid-cols-2 min-[1100px]:grid-cols-3 gap-x-8 gap-y-7">
-                    {STANDARDS_ITEMS.map((item) => {
-                      const itemHref =
-                        item.slug === 'what-is-a-standard'
-                          ? '/what-is-a-standard'
-                          : `/standards/${item.slug === 'adu' ? 'adus' : item.slug}`;
-                      const isIllustration = item.slug === 'what-is-a-standard';
-                      return (
-                        <a
-                          key={item.slug}
-                          href={itemHref}
-                          onClick={(e) => {
-                            e.preventDefault();
-                            handleStandardItemClick(item.slug);
-                          }}
-                          className="group grid grid-cols-[100px_1fr] gap-x-6 gap-y-2 items-start text-[#1E1414] no-underline cursor-pointer"
-                        >
-                          <figure
-                            className={`w-[100px] h-[100px] shrink-0 rounded-[16px] bg-[#FFFDF6] border border-[#D0D4C8] overflow-hidden transition-colors duration-200 ease-[cubic-bezier(0.33,1,0.68,1)] group-hover:bg-[#D5E798] ${
-                              isIllustration ? 'flex items-center justify-center' : ''
-                            }`}
-                          >
-                            <img
-                              src={item.image}
-                              alt={item.title}
-                              className={`${
-                                isIllustration
-                                  ? 'w-[65%] h-[65%] object-contain'
-                                  : 'w-full h-full object-cover'
-                              } select-none pointer-events-none`}
-                              loading="eager"
-                              decoding="async"
-                            />
-                          </figure>
-                          <div className="flex flex-col justify-center min-h-[100px] gap-1.5">
-                            <span className="font-serif font-normal text-[20px] leading-[1.2] tracking-[-0.4px] text-[#1E1414] transition-colors duration-200 group-hover:text-[#57772E]">
-                              {item.title}
-                            </span>
-                            <p className="font-sans font-normal text-[clamp(0.875rem,0.830986rem+0.187793vw,1rem)] leading-[clamp(1.225rem,1.12817rem+0.413146vw,1.5rem)] text-[#664A42]">
-                              {item.byline}
-                            </p>
-                          </div>
-                        </a>
-                      );
-                    })}
-                  </div>
-                </div>
-
-                {/* 3. HOW IT WORKS: 2 Columns Grid (.two-across) */}
-                <div
-                  className={
-                    currentMenu === 'how-it-works'
-                      ? 'opacity-100 translate-y-0 pointer-events-auto relative z-10 transition-opacity duration-150 ease-[cubic-bezier(0.33,1,0.68,1)]'
-                      : 'opacity-0 pointer-events-none absolute inset-0 invisible z-0 transition-opacity duration-150 ease-[cubic-bezier(0.33,1,0.68,1)]'
-                  }
-                >
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-7 max-w-[960px] mx-auto">
-                    {HOW_IT_WORKS_ITEMS.map((item) => {
-                      const targetPath =
-                        item.slug === 'our-services' ? '/our-services' : '/the-tie-approach';
-                      return (
-                        <a
-                          key={item.slug}
-                          href={targetPath}
-                          onClick={(e) => {
-                            e.preventDefault();
-                            setActiveMenu(null);
-                            setIsHeaderHovered(false);
-                            setMobileMenuOpen(false);
-                            if (typeof window !== 'undefined') {
-                              window.history.pushState({}, '', targetPath);
-                              window.dispatchEvent(new PopStateEvent('popstate'));
-                              window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+              {/* 4. RESOURCES: 6 items (3x2 horizontal grid matching HUTS) */}
+              {renderedMenu === 'resources' && (
+                <div className="grid grid-cols-1 md:grid-cols-2 min-[1100px]:grid-cols-3 gap-x-8 gap-y-7">
+                  {RESOURCES_ITEMS.map((item) => (
+                    <a
+                      key={item.slug}
+                      href={item.href}
+                      onClick={(e) => {
+                        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
+                          return;
+                        }
+                        e.preventDefault();
+                        if (item.slug === 'the-field-report') {
+                          navigateToFieldReport();
+                        } else if (item.slug === 'tie-guides') {
+                          navigateToGuides();
+                        } else if (item.slug === 'development-opportunities') {
+                          navigateToDevelopments();
+                        } else {
+                          let targetPath = item.href;
+                          if (item.slug === 'space-planner' && typeof window !== 'undefined') {
+                            let hasAuth = false;
+                            try {
+                              hasAuth = Boolean(window.localStorage.getItem('tie_auth_user'));
+                            } catch {
+                              hasAuth = false;
                             }
-                          }}
-                          className="group grid grid-cols-[100px_1fr] gap-x-6 gap-y-2 items-start text-[#1E1414] no-underline cursor-pointer"
-                        >
-                          <figure className="w-[100px] h-[100px] shrink-0 rounded-[16px] bg-[#FFFDF6] border border-[#D0D4C8] overflow-hidden transition-colors duration-200 ease-[cubic-bezier(0.33,1,0.68,1)] group-hover:bg-[#D5E798] flex items-center justify-center">
-                            <img
-                              src={item.image}
-                              alt={item.title}
-                              className="w-[65%] h-[65%] object-contain select-none pointer-events-none"
-                              loading="eager"
-                              decoding="async"
-                            />
-                          </figure>
-                          <div className="flex flex-col justify-center min-h-[100px] gap-1.5">
-                            <span className="font-serif font-normal text-[20px] leading-[1.2] tracking-[-0.4px] text-[#1E1414] transition-colors duration-200 group-hover:text-[#57772E]">
-                              {item.title}
-                            </span>
-                            <p className="font-sans font-normal text-[clamp(0.875rem,0.830986rem+0.187793vw,1rem)] leading-[clamp(1.225rem,1.12817rem+0.413146vw,1.5rem)] text-[#664A42]">
-                              {item.byline}
-                            </p>
-                          </div>
-                        </a>
-                      );
-                    })}
-                  </div>
-                </div>
-
-                {/* 4. RESOURCES: 6 items (3x2 horizontal grid matching HUTS) */}
-                <div
-                  className={
-                    currentMenu === 'resources'
-                      ? 'opacity-100 translate-y-0 pointer-events-auto relative z-10 transition-opacity duration-150 ease-[cubic-bezier(0.33,1,0.68,1)]'
-                      : 'opacity-0 pointer-events-none absolute inset-0 invisible z-0 transition-opacity duration-150 ease-[cubic-bezier(0.33,1,0.68,1)]'
-                  }
-                >
-                  <div className="grid grid-cols-1 md:grid-cols-2 min-[1100px]:grid-cols-3 gap-x-8 gap-y-7">
-                    {RESOURCES_ITEMS.map((item) => (
-                      <a
-                        key={item.slug}
-                        href={item.href}
-                        onClick={(e) => {
-                          if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
-                            return;
-                          }
-                          e.preventDefault();
-                          if (item.slug === 'the-field-report') {
-                            navigateToFieldReport();
-                          } else if (item.slug === 'tie-guides') {
-                            navigateToGuides();
-                          } else if (item.slug === 'development-opportunities') {
-                            navigateToDevelopments();
-                          } else {
-                            let targetPath = item.href;
-                            if (item.slug === 'space-planner' && typeof window !== 'undefined') {
-                              let hasAuth = false;
-                              try {
-                                hasAuth = Boolean(window.localStorage.getItem('tie_auth_user'));
-                              } catch {
-                                hasAuth = false;
-                              }
-                              if (!hasAuth) {
-                                targetPath = '/auth/register?return_to=%2Fspace-planner';
-                              }
-                            }
-                            closeSolutionDetail();
-                            closeStandardDetail();
-                            closeWhatIsAStandard();
-                            setMobileMenuOpen(false);
-                            setActiveMenu(null);
-                            setIsHeaderHovered(false);
-                            if (typeof window !== 'undefined') {
-                              window.history.pushState({}, '', targetPath);
-                              window.dispatchEvent(new PopStateEvent('popstate'));
+                            if (!hasAuth) {
+                              targetPath = '/auth/register?return_to=%2Fspace-planner';
                             }
                           }
-                        }}
-                        className="group grid grid-cols-[100px_1fr] gap-x-6 gap-y-2 items-start text-[#1E1414] no-underline cursor-pointer"
-                      >
-                        <figure className="w-[100px] h-[100px] shrink-0 rounded-[16px] bg-[#FFFDF6] border border-[#D0D4C8] overflow-hidden transition-colors duration-200 ease-[cubic-bezier(0.33,1,0.68,1)] group-hover:bg-[#D5E798] flex items-center justify-center m-0">
-                          <img
-                            src={item.image}
-                            alt={item.title}
-                            className="w-[65%] h-[65%] object-contain select-none pointer-events-none"
-                            loading="eager"
-                            decoding="async"
-                          />
-                        </figure>
-                        <div className="flex flex-col justify-center min-h-[100px] gap-1.5">
-                          <span className="font-serif font-normal text-[20px] leading-[1.2] tracking-[-0.4px] text-[#1E1414] transition-colors duration-200 group-hover:text-[#57772E]">
-                            {item.title}
-                          </span>
-                          <p className="font-sans font-normal text-[clamp(0.875rem,0.830986rem+0.187793vw,1rem)] leading-[clamp(1.225rem,1.12817rem+0.413146vw,1.5rem)] text-[#664A42]">
-                            {item.byline}
-                          </p>
-                        </div>
-                      </a>
-                    ))}
-                  </div>
+                          closeSolutionDetail();
+                          closeStandardDetail();
+                          closeWhatIsAStandard();
+                          setMobileMenuOpen(false);
+                          closeMegaMenu();
+                          setIsHeaderHovered(false);
+                          if (typeof window !== 'undefined') {
+                            window.history.pushState({}, '', targetPath);
+                            window.dispatchEvent(new PopStateEvent('popstate'));
+                          }
+                        }
+                      }}
+                      className="group grid grid-cols-[100px_1fr] gap-x-6 gap-y-2 items-start text-[#1E1414] no-underline cursor-pointer"
+                    >
+                      <figure className="w-[100px] h-[100px] shrink-0 rounded-[16px] bg-[#FFFDF6] border border-[#D0D4C8] overflow-hidden transition-colors duration-200 ease-[cubic-bezier(0.33,1,0.68,1)] group-hover:bg-[#D5E798] flex items-center justify-center m-0">
+                        <img
+                          src={item.image}
+                          alt={item.title}
+                          className="w-[65%] h-[65%] object-contain select-none pointer-events-none"
+                          loading="eager"
+                          decoding="async"
+                        />
+                      </figure>
+                      <div className="flex flex-col justify-center min-h-[100px] gap-1.5">
+                        <span className="font-serif font-normal text-[20px] leading-[1.2] tracking-[-0.4px] text-[#1E1414] transition-colors duration-200 group-hover:text-[#57772E]">
+                          {item.title}
+                        </span>
+                        <p className="font-sans font-normal text-[clamp(0.875rem,0.830986rem+0.187793vw,1rem)] leading-[clamp(1.225rem,1.12817rem+0.413146vw,1.5rem)] text-[#664A42]">
+                          {item.byline}
+                        </p>
+                      </div>
+                    </a>
+                  ))}
                 </div>
-              </div>
+              )}
             </div>
           </div>
         </div>
@@ -971,11 +1161,17 @@ export const MegaMenuNavbar: React.FC = () => {
 
       {/* Dimmed backdrop overlay when MegaMenu is active */}
       <div
-        className={`fixed inset-0 bg-[#1E1414]/60 z-40 transition-opacity duration-[350ms] ease-[cubic-bezier(0.33,1,0.68,1)] [transform:translateZ(0)] ${
+        aria-hidden="true"
+        style={{
+          transitionProperty: 'opacity',
+          transitionDuration: isMenuOpen ? '400ms' : '300ms',
+          transitionTimingFunction: 'cubic-bezier(0, 0, 0.2, 1)',
+        }}
+        className={`fixed inset-0 bg-black/40 z-40 [transform:translateZ(0)] ${
           isMenuOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
         }`}
         onClick={() => {
-          setActiveMenu(null);
+          closeMegaMenu();
           setIsHeaderHovered(false);
         }}
       />
