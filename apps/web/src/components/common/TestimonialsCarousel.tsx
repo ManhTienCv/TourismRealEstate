@@ -22,9 +22,9 @@ const TestimonialSlideCard: React.FC<{ item: TestimonialCarouselItem }> = ({
 }) => {
   return (
     <div className="px-[clamp(1.5rem,3.75587vw_+_0.619718rem,4rem)] w-full h-full">
-      <div className="relative w-full h-full select-none grid grid-rows-[1fr_auto] min-[940px]:block">
-        {/* Hộp chữ .content (9/12 cột ~ 75.5% bề ngang trên desktop) */}
-        <div className="w-full min-[940px]:w-[75.5%] h-full bg-[#FFFDF6] border border-[#D0D4C8] rounded-[clamp(16px,13.1831px_+_0.751174vw,24px)] pt-[clamp(1.5rem,0.795775rem_+_3.0047vw,3.5rem)] pb-[32%] min-[940px]:pb-[clamp(1.5rem,0.795775rem_+_3.0047vw,3.5rem)] pl-[clamp(1.5rem,0.795775rem_+_3.0047vw,3.5rem)] pr-[clamp(1.5rem,0.795775rem_+_3.0047vw,3.5rem)] min-[940px]:pr-[clamp(6.5rem,11.7vw,10.5rem)] flex flex-col justify-between">
+      <div className="relative max-w-[1300px] mx-auto w-full h-full select-none flex flex-col gap-4 min-[940px]:block">
+        {/* Hộp chữ .content (~960-980px x 556px trên desktop chuẩn HUTS) */}
+        <div className="w-full min-[940px]:w-[75.5%] lg:w-[960px] xl:w-[980px] max-w-full h-full min-h-[320px] min-[940px]:min-h-[520px] lg:min-h-[556px] bg-[#FFFDF6] border border-[#D0D4C8] rounded-[clamp(16px,13.1831px_+_0.751174vw,24px)] p-6 sm:p-8 min-[940px]:p-12 lg:p-14 min-[940px]:pr-[clamp(10rem,16vw,15.5rem)] flex flex-col justify-between">
           {/* Icon dấu ngoặc kép SVG màu #57772E */}
           <div className="h-[clamp(2rem,1.47183rem_+_2.25352vw,3.5rem)] shrink-0">
             <svg
@@ -49,13 +49,13 @@ const TestimonialSlideCard: React.FC<{ item: TestimonialCarouselItem }> = ({
 
             <div className="mt-[clamp(1.5rem,1.14789rem_+_1.50235vw,2.5rem)] flex flex-col font-sans text-[#1E1414] text-[clamp(0.875rem,0.786972rem_+_0.375587vw,1.125rem)] leading-[clamp(1.225rem,1.06215rem_+_0.694836vw,1.6875rem)] tracking-[clamp(-0.01125rem,0.00396127rem_-_0.0169014vw,0rem)]">
               <span className="font-medium">{item.author}</span>
-              <span className="opacity-50">{item.location}</span>
+              <span className="opacity-60">{item.location}</span>
             </div>
           </div>
         </div>
 
-        {/* Hộp ảnh .image (4/12 cột ~ 32.4% bề ngang, thụt đúng 3rem trên & dưới hộp trắng, không đổ bóng) */}
-        <div className="relative min-[940px]:absolute min-[940px]:top-12 min-[940px]:bottom-12 min-[940px]:right-0 min-[940px]:w-[32.4%] aspect-video min-[940px]:aspect-auto -mt-[25%] min-[940px]:mt-0 mx-[clamp(1.5rem,0.795775rem_+_3.0047vw,3.5rem)] min-[940px]:mx-0 rounded-[clamp(16px,13.1831px_+_0.751174vw,24px)] [overflow:clip] p-4 flex justify-end items-start bg-[#EAE6DF]">
+        {/* Hộp ảnh .image (~420x460px trên desktop, lồng gọn cân giữa trong biên trên/dưới thẻ kem với top/bottom 3rem) */}
+        <div className="relative min-[940px]:absolute min-[940px]:top-12 min-[940px]:bottom-12 min-[940px]:right-0 w-full min-[940px]:w-[32.4%] min-[940px]:max-w-[422px] aspect-[16/10] min-[940px]:aspect-auto rounded-[clamp(16px,13.1831px_+_0.751174vw,24px)] [overflow:clip] p-4 flex justify-end items-start bg-[#EAE6DF]">
           <div className="absolute inset-0 w-full h-full">
             <img
               src={`${item.image}?w=1200&q=85&auto=format`}
@@ -230,9 +230,11 @@ export const TestimonialsCarousel: React.FC<TestimonialsCarouselProps> = ({
       {/* Tiêu đề tùy chọn (chỉ trên Trang chủ) căn lề ngang y hệt thẻ */}
       {title && (
         <div className="px-[clamp(1.5rem,3.75587vw_+_0.619718rem,4rem)] mb-8 md:mb-12">
-          <h3 className="font-serif font-normal text-[clamp(1.75rem,2.63vw_+_1.13rem,3.5rem)] leading-[1.1] tracking-[-0.025em] text-[#0C310A] text-left">
-            {title}
-          </h3>
+          <div className="max-w-[1300px] mx-auto">
+            <h3 className="font-serif font-normal text-[clamp(1.75rem,2.63vw_+_1.13rem,3.5rem)] leading-[1.1] tracking-[-0.025em] text-[#0C310A] text-left">
+              {title}
+            </h3>
+          </div>
         </div>
       )}
 

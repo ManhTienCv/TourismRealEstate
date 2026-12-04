@@ -63,7 +63,7 @@ export const HeroSection: React.FC = () => {
   return (
     <section
       ref={sectionRef}
-      className="relative w-full min-h-[92vh] sm:min-h-screen flex items-center justify-center overflow-hidden"
+      className="relative w-full min-h-[100dvh] flex items-center justify-center overflow-hidden"
     >
       
       {/* FULL-BLEED HERO BACKGROUND VIDEO WITH GPU COMPOSITOR ISOLATION */}
@@ -93,23 +93,25 @@ export const HeroSection: React.FC = () => {
       {/* Cinematic Vignette Overlay (Darker at top for navbar readability, subtle in center) */}
       <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/30 to-black/55 pointer-events-none select-none [transform:translateZ(0)]" />
 
-      {/* CENTERED HERO CONTENT (Exact composition, line breaks, and underline from Banghi.mp4) */}
-      <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center pt-24 sm:pt-28 pb-16 flex flex-col items-center justify-center">
+      {/* CENTERED HERO CONTENT */}
+      <div className="relative z-10 w-full max-w-[960px] mx-auto px-4 sm:px-6 lg:px-8 text-center pt-24 sm:pt-28 pb-16 flex flex-col items-center justify-center">
         
-        {/* Editorial Serif Headline */}
+        {/* Editorial Serif Headline (96px at 1440px, matching HUTS scale) */}
         <motion.h1
           initial={{ opacity: 0, y: 25 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
-          className="font-serif text-4xl sm:text-6xl md:text-7xl lg:text-[76px] font-normal tracking-tight text-[#FAF7ED] leading-[1.12] drop-shadow-md max-w-4xl"
+          className="font-serif text-[clamp(3.125rem,4.32vw+2.11rem,6rem)] font-normal tracking-[-0.03em] text-[#FAF7ED] leading-[1.04] drop-shadow-md max-w-[900px]"
         >
-          The best{' '}
+          The{' '}
           <span className="relative inline-block">
-            way to design
-            {/* Hand-drawn Green Underline SVGs matching Image 1 & 2 */}
+            best way
+            {/* Hand-drawn Green Underline SVGs beneath "best way" */}
             <svg
-              className="absolute -bottom-2 sm:-bottom-3 left-0 w-full h-4 sm:h-5 text-[#A8C86D] overflow-visible"
+              aria-hidden="true"
+              className="absolute -bottom-1.5 sm:-bottom-2.5 left-0 w-full h-3.5 sm:h-5 text-[#A8C86D] overflow-visible pointer-events-none"
               viewBox="0 0 240 16"
+              preserveAspectRatio="none"
               fill="none"
             >
               <path
@@ -126,10 +128,11 @@ export const HeroSection: React.FC = () => {
                 opacity="0.85"
               />
             </svg>
-          </span>
-          <br />
+          </span>{' '}
+          to design
+          <br className="hidden md:inline" />{' '}
           and develop a property in
-          <br />
+          <br className="hidden md:inline" />{' '}
           the country
         </motion.h1>
 

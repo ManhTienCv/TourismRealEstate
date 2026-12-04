@@ -94,11 +94,11 @@ export const NarrativeJourneySection: React.FC = () => {
       {/* KHỐI 1: "WE DO IT ACROSS THE COUNTRY" (LƯỚI 2 CỘT ĐỀU NHAU) */}
       {/* ========================================================= */}
       <div className="max-w-[1440px] mx-auto">
-        <div className="grid grid-cols-1 lg:grid-cols-2 items-center gap-12 lg:gap-[160px] px-6 md:px-16 py-12">
+        <div className="grid grid-cols-1 lg:grid-cols-2 items-center gap-12 lg:gap-16 xl:gap-24 px-[clamp(1.5rem,3.75587vw+0.619718rem,4rem)] py-12">
           
-          {/* CỘT TRÁI: KHUNG 3 ẢNH XẾP CHỒNG ĐẶT P-[8%] */}
-          <div className="flex justify-center p-[8%]">
-            <div className="relative w-full max-w-[393px] aspect-square flex items-center justify-center select-none">
+          {/* CỘT TRÁI: KHUNG 3 ẢNH XẾP CHỒNG (~520-538px trên desktop, bám trục lề trái 64-72px) */}
+          <div className="flex justify-center lg:justify-start py-4 lg:pl-2">
+            <div className="relative w-full max-w-[330px] sm:max-w-[420px] lg:w-[520px] lg:max-w-none lg:h-[520px] xl:w-[538px] xl:h-[538px] aspect-square flex items-center justify-center select-none">
               {cards.map((card, index) => {
                 const isTop = index === 0;
                 const pos = STACK_POSITIONS[index] || { rotate: 0, x: 0, y: 0, scale: 0.95 };
@@ -140,7 +140,7 @@ export const NarrativeJourneySection: React.FC = () => {
                     <img
                       src={card.image}
                       alt={card.alt}
-                      className="w-full max-w-[393px] aspect-square rounded-[20px] object-cover select-none pointer-events-none"
+                      className="w-full h-full rounded-[20px] object-cover select-none pointer-events-none"
                       draggable={false}
                       loading={isTop ? 'eager' : 'lazy'}
                     />
@@ -190,7 +190,7 @@ export const NarrativeJourneySection: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-2 items-center gap-10 lg:gap-14 xl:gap-16 px-6 md:px-14 py-12">
           
           {/* CỘT TRÁI: BLOCK-TEXT & NÚT BẤM HOW IT WORKS */}
-          <div className="block-text max-w-[560px]">
+          <div className="block-text max-w-[445px] lg:justify-self-center">
             <h3 className="text-[clamp(1.9rem,2.2vw+1.15rem,3.25rem)] leading-[1.1] tracking-[-0.025em] font-serif font-normal text-[#0C310A] mb-6">
               Using a process built
               <br />

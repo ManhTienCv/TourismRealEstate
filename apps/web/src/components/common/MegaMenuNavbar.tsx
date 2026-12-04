@@ -895,8 +895,8 @@ export const MegaMenuNavbar: React.FC = () => {
           {/* Right Group: Navigation Links & CTA Button gathered together */}
           <div className="flex items-center gap-x-[clamp(1.125rem,0.9rem+0.8vw,1.75rem)] ml-auto">
             
-            {/* Desktop Navigation Links (HUTS typography: 14px leading-none font-normal, gap-x-6) */}
-            <nav className="hidden lg:flex items-center gap-x-6 font-sans text-[14px] leading-none font-normal">
+            {/* Desktop Navigation Links (HUTS typography: 14px leading-none font-normal, uniform 24px gap) */}
+            <nav className="hidden lg:flex items-center gap-6 font-sans text-[14px] leading-none font-normal">
               
               {/* 1. Housing Solutions + (Hover-intent + Click toggle) */}
               <div
@@ -989,18 +989,20 @@ export const MegaMenuNavbar: React.FC = () => {
               </div>
 
               {/* 4. Portfolio */}
-              <button
-                type="button"
-                onMouseEnter={handleNonDropdownHover}
-                onClick={navigateToPortfolio}
-                className={`py-2 cursor-pointer transition-colors duration-150 ease-[cubic-bezier(0.33,1,0.68,1)] ${
-                  isDarkText
-                    ? 'text-[#1E1414] hover:text-[#0C310A]'
-                    : 'text-[#FAF7ED] hover:text-white'
-                } ${getItemOpacityClass('portfolio')}`}
-              >
-                <span>Portfolio</span>
-              </button>
+              <div className="relative">
+                <button
+                  type="button"
+                  onMouseEnter={handleNonDropdownHover}
+                  onClick={navigateToPortfolio}
+                  className={`py-2 flex items-center cursor-pointer transition-colors duration-150 ease-[cubic-bezier(0.33,1,0.68,1)] ${
+                    isDarkText
+                      ? 'text-[#1E1414] hover:text-[#0C310A]'
+                      : 'text-[#FAF7ED] hover:text-white'
+                  } ${getItemOpacityClass('portfolio')}`}
+                >
+                  <span>Portfolio</span>
+                </button>
+              </div>
 
               {/* 5. Resources + (Hover-intent + Click toggle) */}
               <div

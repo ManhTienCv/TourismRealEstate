@@ -122,14 +122,14 @@ export const UseCaseSelector: React.FC = () => {
       id="solutions-section"
       className="card-slider relative h-[320vh] bg-[#FAF7ED]"
     >
-      {/* Scoped CSS để định hình chính xác kích thước tỷ lệ ~0.875 (7/8) của HUTS */}
+      {/* Scoped CSS để định hình dáng dọc thanh thoát ~421x564px (tỷ lệ ~0.75) chuẩn HUTS */}
       <style>{`
         #solutions-section .scroll-content {
           display: grid !important;
           grid-template-rows: auto 1fr !important;
-          row-gap: clamp(1.75rem, 1.5vw + 1.4rem, 2.75rem) !important;
-          padding-top: clamp(3rem, 3.38vw + 2.2rem, 4.75rem) !important;
-          padding-bottom: clamp(1.75rem, 1.8vw + 1.25rem, 2.75rem) !important;
+          row-gap: clamp(1.25rem, 1.4vw + 1rem, 2.25rem) !important;
+          padding-top: clamp(2.5rem, 2.8vw + 1.5rem, 4rem) !important;
+          padding-bottom: clamp(1.5rem, 1.5vw + 1rem, 2.25rem) !important;
           overflow: hidden !important;
           height: 100vh !important;
           height: 100dvh !important;
@@ -137,7 +137,7 @@ export const UseCaseSelector: React.FC = () => {
         }
 
         #solutions-section .heading-wrapper {
-          max-width: 920px !important;
+          max-width: 870px !important;
           margin: 0 auto !important;
           padding-left: 1.5rem !important;
           padding-right: 1.5rem !important;
@@ -145,14 +145,14 @@ export const UseCaseSelector: React.FC = () => {
         }
 
         #solutions-section .heading-wrapper h3 {
-          font-size: clamp(1.75rem, 2.63vw + 1.13rem, 3.5rem) !important;
-          line-height: 1.1 !important;
+          font-size: clamp(1.85rem, 2.85vw + 1.15rem, 4rem) !important;
+          line-height: 1.08 !important;
           letter-spacing: -0.03em !important;
           font-family: 'HW Cigars', Georgia, serif !important;
           font-weight: 400 !important;
           color: #0C310A !important;
           text-align: center !important;
-          max-width: 920px !important;
+          max-width: 870px !important;
           margin: 0 auto !important;
           text-wrap: balance !important;
           font-feature-settings: 'kern' 1 !important;
@@ -178,26 +178,33 @@ export const UseCaseSelector: React.FC = () => {
         }
 
         #solutions-section .card-wrapper {
-          height: min(485px, 59dvh) !important;
-          aspect-ratio: 7 / 8 !important;
+          height: min(440px, 56dvh) !important;
+          aspect-ratio: 421 / 564 !important;
           width: auto !important;
+          max-width: 82vw !important;
           flex-shrink: 0 !important;
           display: flex !important;
           flex-direction: column !important;
+        }
+        @media (min-width: 768px) {
+          #solutions-section .card-wrapper {
+            height: min(564px, 64dvh) !important;
+            max-width: none !important;
+          }
         }
 
         #solutions-section .card.illustration {
           width: 100% !important;
           height: 100% !important;
-          aspect-ratio: 7 / 8 !important;
+          aspect-ratio: 421 / 564 !important;
           max-height: none !important;
-          border-radius: 22px !important;
+          border-radius: 24px !important;
         }
 
         #solutions-section .card.illustration .card-inner,
         #solutions-section .card.illustration .card-front,
         #solutions-section .card.illustration .card-back {
-          border-radius: 22px !important;
+          border-radius: 24px !important;
         }
 
         #solutions-section .card.illustration .card-front {
@@ -331,8 +338,8 @@ export const UseCaseSelector: React.FC = () => {
       {/* 100dvh sticky container with grid-rows-[auto_1fr] chuẩn HUTS */}
       <div className="scroll-content sticky top-0 left-0 w-full h-[100dvh] grid grid-rows-[auto_1fr] gap-[clamp(1.75rem,1.5vw+1.4rem,2.75rem)] pt-[clamp(3rem,3.38vw+2.2rem,4.75rem)] pb-[clamp(1.75rem,1.8vw+1.25rem,2.75rem)] overflow-hidden select-none">
         {/* Section Header */}
-        <div className="heading-wrapper max-w-[920px] mx-auto px-6 shrink-0 text-center">
-          <h3 className="text-[clamp(1.75rem,2.63vw+1.13rem,3.5rem)] leading-[1.1] tracking-[-0.03em] font-serif font-normal text-[#0C310A] text-center max-w-[920px] mx-auto text-balance">
+        <div className="heading-wrapper max-w-[870px] mx-auto px-6 shrink-0 text-center">
+          <h3 className="text-[clamp(1.85rem,2.85vw+1.15rem,4rem)] leading-[1.08] tracking-[-0.03em] font-serif font-normal text-[#0C310A] text-center max-w-[870px] mx-auto text-balance">
             Whatever type of place you have <br className="hidden md:inline" />in mind
           </h3>
         </div>

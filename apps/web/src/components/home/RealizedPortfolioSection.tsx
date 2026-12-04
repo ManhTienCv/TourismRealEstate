@@ -123,7 +123,7 @@ export const RealizedPortfolioSection: React.FC = () => {
           <DoubleLoopArrow containerClassName="h-[230px] sm:h-[252px] md:h-[268px] w-auto" />
         </div>
 
-        <h2 className="font-serif text-[clamp(1.75rem,2.63vw+1.13rem,3.5rem)] font-normal tracking-[-0.025em] text-[#0C310A] leading-[1.1] max-w-[760px] mx-auto text-center">
+        <h2 className="font-serif text-[clamp(1.85rem,2.85vw+1.15rem,4rem)] font-normal tracking-[-0.025em] text-[#0C310A] leading-[1.08] max-w-[870px] mx-auto text-center">
           ...and we work with you to make <br className="hidden sm:inline" />it yours.
         </h2>
       </div>
@@ -175,18 +175,18 @@ export const RealizedPortfolioSection: React.FC = () => {
               {/* Content Layer: Switches seamlessly between fixed (curtain wipe) and absolute (clean float-up with card) */}
               <div
                 ref={isFirst ? firstContentRef : isLast ? lastContentRef : undefined}
-                className={`${initialPosClass} pointer-events-none flex items-center justify-between w-[82vw] max-w-[1260px] mx-auto z-10`}
+                className={`${initialPosClass} pointer-events-none flex flex-col md:flex-row items-start md:items-center justify-center md:justify-between gap-6 md:gap-8 w-[88vw] md:w-[82vw] max-w-[1260px] mx-auto z-10`}
               >
-                {/* Left Column: Title & 1-line Glassmorphism Pill Tags (NO hover effects) */}
-                <div className="w-[50%] lg:w-[560px] pointer-events-auto text-[#FAF7ED]">
-                  <h3 className="font-serif text-[42px] sm:text-[48px] md:text-[52px] lg:text-[60px] leading-[1.05] tracking-tight whitespace-pre-line mb-6 drop-shadow-md font-normal text-[#FAF7ED]">
+                {/* Left Column: 2-line Display Title & 1-line Glassmorphism Pill Tags (NO hover effects) */}
+                <div className="w-full md:w-[50%] lg:w-[540px] max-w-[540px] pointer-events-auto text-[#FAF7ED]">
+                  <h3 className="font-serif text-[clamp(2.5rem,5.2vw,4.75rem)] leading-[1.06] tracking-[-0.025em] whitespace-pre-line mb-6 drop-shadow-md font-normal text-[#FAF7ED] max-w-[540px]">
                     {project.title}
                   </h3>
-                  <div className="flex items-center flex-nowrap gap-2 whitespace-nowrap overflow-hidden">
+                  <div className="flex items-center flex-wrap md:flex-nowrap gap-2 whitespace-nowrap overflow-hidden">
                     {project.pills.map((pill, pIdx) => (
                       <span
                         key={pIdx}
-                        className="px-3 py-1 text-[11px] md:text-xs rounded-full bg-black/35 backdrop-blur-md border border-white/20 text-white font-medium shrink-0 shadow-sm"
+                        className="px-3 py-1 text-[12px] rounded-full bg-black/35 backdrop-blur-md border border-white/20 text-white font-medium shrink-0 shadow-sm"
                       >
                         {pill}
                       </span>
@@ -194,9 +194,9 @@ export const RealizedPortfolioSection: React.FC = () => {
                   </div>
                 </div>
 
-                {/* Right Column: Inset Image with w-[46%] lg:w-[550px] xl:w-[580px] shrink-0, aspect-[16/10], rounded-[14px] (NO hover effects) */}
-                <div className="w-[46%] lg:w-[550px] xl:w-[580px] shrink-0 pointer-events-auto">
-                  <div className="w-full aspect-[16/10] rounded-[14px] overflow-hidden shadow-2xl bg-neutral-900 border border-white/10">
+                {/* Right Column: Inset Interior Photo locked to 16:9 (~533x300px on desktop, NO hover effects) */}
+                <div className="w-full md:w-[45%] lg:w-[500px] xl:w-[533px] shrink-0 pointer-events-auto">
+                  <div className="w-full aspect-[16/9] rounded-2xl overflow-hidden shadow-2xl bg-neutral-900 border border-white/10">
                     <img
                       src={project.interiorImage}
                       alt={`${project.title.replace('\n', ' ')} interior`}

@@ -206,11 +206,11 @@ export const StandardsCatalogGrid: React.FC = () => {
       id="standards-section"
       className="card-slider relative w-full h-[350vh] bg-[#FAF7ED]"
     >
-      {/* Scoped CSS để định hình chính xác kích thước 388x388px, căn lề và padding thoáng đãng */}
+      {/* Scoped CSS để định hình dáng hơi đứng 420x474px (bo góc 24px) chuẩn HUTS */}
       <style>{`
         #standards-section .scroll-content {
-          padding-top: 6rem !important; /* pt-24 (96px) tránh Navbar che tiêu đề */
-          padding-bottom: 2.5rem !important; /* pb-10 */
+          padding-top: 5.5rem !important; /* pt-[88px] tránh Navbar che tiêu đề */
+          padding-bottom: 2rem !important;
           display: flex !important;
           flex-direction: column !important;
           justify-content: center !important;
@@ -219,35 +219,36 @@ export const StandardsCatalogGrid: React.FC = () => {
         }
 
         #standards-section .heading-wrapper {
-          margin-bottom: 2rem !important; /* mb-8 (32px) */
+          margin-bottom: 1.75rem !important;
         }
 
         #standards-section .card-wrapper {
-          width: 300px !important;
+          width: min(300px, 80vw) !important;
           height: auto !important;
           row-gap: 18px !important;
         }
         @media (min-width: 768px) {
           #standards-section .card-wrapper {
-            width: 388px !important;
+            width: 420px !important;
           }
         }
 
         #standards-section .card.standard {
           width: 100% !important;
-          height: 310px !important;
+          height: min(340px, 50dvh) !important;
           flex: none !important;
-          border-radius: 20px !important;
+          border-radius: 24px !important;
         }
         @media (min-width: 768px) {
           #standards-section .card.standard {
-            height: 388px !important;
+            height: min(474px, 60dvh) !important;
           }
         }
 
+        #standards-section .card.standard .card-inner,
         #standards-section .card.standard .card-front,
         #standards-section .card.standard .card-back {
-          border-radius: 20px !important;
+          border-radius: 24px !important;
         }
 
         #standards-section .card.standard .card-back {
@@ -285,13 +286,13 @@ export const StandardsCatalogGrid: React.FC = () => {
       <div className="scroll-content select-none pt-24 pb-10 flex flex-col justify-center">
         
         {/* Section Header */}
-        <div className="heading-wrapper mb-8">
+        <div className="heading-wrapper max-w-[870px] mx-auto px-6 mb-7">
           <div className="block-text">
             <div className="block-text-col">
-              <h3 className="text-[clamp(1.75rem,2.63vw+1.13rem,3.5rem)] leading-[1.1] tracking-[-0.03em] font-serif font-normal text-[#0C310A] text-center mb-[22px]">
+              <h3 className="text-[clamp(1.85rem,2.85vw+1.15rem,4rem)] leading-[1.08] tracking-[-0.03em] font-serif font-normal text-[#0C310A] text-center mb-4">
                 It all starts with our Standards...
               </h3>
-              <p className="max-w-[760px] mx-auto text-center text-[17px] lg:text-[19.5px] leading-[1.45] text-[#664A42] font-sans">
+              <p className="max-w-[820px] mx-auto text-center text-[16px] lg:text-[19px] leading-[1.45] text-[#664A42] font-sans">
                 They’re more than home plans, they’re home products—designed for real land, real budgets, and real life. TIE Standards combine timeless design with construction-ready details, making it faster and easier to build a home that feels anything but standard.
               </p>
             </div>
@@ -313,24 +314,24 @@ export const StandardsCatalogGrid: React.FC = () => {
               return (
                 <div
                   key={item.slug}
-                  className="card-wrapper w-[300px] md:w-[388px] shrink-0 flex flex-col gap-[18px] group"
+                  className="card-wrapper w-[300px] md:w-[420px] shrink-0 flex flex-col gap-[18px] group"
                 >
                   <a
                     href={targetHref}
                     draggable={false}
-                    className="card standard block w-full h-[310px] md:h-[388px] rounded-[20px] [perspective:1000px] cursor-pointer no-underline"
+                    className="card standard block w-full h-[340px] md:h-[474px] rounded-[24px] [perspective:1000px] cursor-pointer no-underline"
                     onClick={(e) => handleStandardClick(e, targetHref)}
                     onMouseEnter={() => handleCardMouseEnter(item.slug)}
                     onMouseMove={() => handleCardMouseMove(item.slug)}
                     onMouseLeave={handleCardMouseLeave}
                   >
                     <div
-                      className={`card-inner relative w-full h-full rounded-[20px] [transform-style:preserve-3d] transition-transform duration-[800ms] ease-[cubic-bezier(0.175,0.885,0.32,1.125)] ${
+                      className={`card-inner relative w-full h-full rounded-[24px] [transform-style:preserve-3d] transition-transform duration-[800ms] ease-[cubic-bezier(0.175,0.885,0.32,1.125)] ${
                         isFlipped ? '[transform:rotateY(180deg)]' : '[transform:rotateY(0deg)]'
                       }`}
                     >
                       {/* Front: Exterior Architectural Render */}
-                      <div className="card-front absolute inset-0 w-full h-full rounded-[20px] overflow-hidden [backface-visibility:hidden] bg-[#FFFDF6] border border-[#0C310A]/25">
+                      <div className="card-front absolute inset-0 w-full h-full rounded-[24px] overflow-hidden [backface-visibility:hidden] bg-[#FFFDF6] border border-[#0C310A]/25">
                         <figure className="w-full h-full">
                           <img
                             src={item.coverImg}
@@ -343,7 +344,7 @@ export const StandardsCatalogGrid: React.FC = () => {
                       </div>
 
                       {/* Back: 3D Axonometric Drawing on Pure White BG with Tags */}
-                      <div className="card-back absolute inset-0 w-full h-full rounded-[20px] overflow-hidden [backface-visibility:hidden] [transform:rotateY(180deg)] bg-[#FFFFFF] border border-[#57772E] flex flex-col justify-center items-center p-6">
+                      <div className="card-back absolute inset-0 w-full h-full rounded-[24px] overflow-hidden [backface-visibility:hidden] [transform:rotateY(180deg)] bg-[#FFFFFF] border border-[#57772E] flex flex-col justify-center items-center p-6">
                         <div className="image-wrapper w-full h-full flex items-center justify-center">
                           <figure className="w-full h-full flex items-center justify-center">
                             <img
