@@ -382,6 +382,13 @@ export const App: React.FC = () => {
     scrollTop();
   }, [routeTransitionKey, scrollTop]);
 
+  // Reset document.title khi quay lại Trang chủ qua điều hướng SPA
+  useEffect(() => {
+    if (isHomePage && typeof document !== 'undefined') {
+      document.title = 'TIE — Modular Architecture & PropTech Platform';
+    }
+  }, [isHomePage]);
+
   return (
     <div className="min-h-screen bg-[#FAF7ED] text-tie-ink flex flex-col font-sans selection:bg-tie-pine selection:text-tie-bg">
       {/* 1. Global MegaMenu Sticky Navigation Bar (hidden on standalone layouts: Quiz, Land Report, Tools, Auth, Space Planner) */}

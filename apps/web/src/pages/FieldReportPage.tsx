@@ -1,4 +1,4 @@
-import React, { Suspense, lazy, useCallback, useMemo, useState } from 'react';
+import React, { Suspense, lazy, useCallback, useEffect, useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import fieldReportRaw from '../data/fieldReportData.json';
 import portfolioIndexRaw from '../data/portfolioIndex.json';
@@ -52,6 +52,12 @@ export const FieldReportPage: React.FC = () => {
   const [activeStatus, setActiveStatus] = useState<ProjectStatusFilter>('All');
   const [mobileFilterOpen, setMobileFilterOpen] = useState(false);
   const [activeProjectTitle, setActiveProjectTitle] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (typeof document !== 'undefined') {
+      document.title = 'The Field Report — TIE';
+    }
+  }, []);
 
   const filteredMapProjects = useMemo(() => {
     if (activeStatus === 'All') return portfolioIndex.projects;
@@ -197,10 +203,10 @@ export const FieldReportPage: React.FC = () => {
             className="field-report-section px-[clamp(1.5rem,3.75587vw+0.619718rem,4rem)] py-[clamp(3rem,2.47183rem+2.25352vw,4.5rem)]"
           >
             {/* Split 2-Col Section Header */}
-            <div className="block-text split-header grid grid-cols-1 min-[940px]:grid-cols-2 items-start gap-6">
+            <div className="block-text split-header grid grid-cols-1 min-[940px]:grid-cols-2 items-start gap-x-8 gap-y-4">
               <h3 className="huts-h3">{section.heading}</h3>
               {section.description && (
-                <p className="huts-p min-[940px]:max-w-[30rem] min-[940px]:ml-auto">
+                <p className="huts-p min-[940px]:max-w-[30rem] min-[940px]:ml-auto min-[940px]:pt-1.5">
                   {section.description}
                 </p>
               )}

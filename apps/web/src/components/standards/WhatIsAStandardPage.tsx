@@ -15,6 +15,9 @@ export const WhatIsAStandardPage: React.FC = () => {
   const [activeStepIndex, setActiveStepIndex] = useState(0);
 
   useEffect(() => {
+    if (typeof document !== 'undefined') {
+      document.title = 'What is a Standard? — TIE';
+    }
     if (typeof window !== 'undefined') {
       window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
     }
@@ -23,7 +26,7 @@ export const WhatIsAStandardPage: React.FC = () => {
   return (
     <div className="w-full bg-[#FAF7ED] text-[#1E1414] overflow-x-clip font-sans selection:bg-[#CBE282] selection:text-[#0C310A]">
       {/* 1. HERO (section.page-header.page-header-centered.w-illo) */}
-      <section className="page-header page-header-centered w-illo min-h-[100svh] flex flex-col justify-center items-center text-center px-6 md:px-24 pt-28 pb-16 gap-10">
+      <section className="page-header page-header-centered w-illo min-h-[100svh] flex flex-col justify-center items-center text-center px-[clamp(1.5rem,3.75587vw+0.619718rem,4rem)] pt-28 pb-16 gap-10">
         {/* Hình minh họa Illo SVG */}
         <motion.figure
           className="illo w-[256px] md:w-[375px] aspect-square flex items-center justify-center"
@@ -102,7 +105,7 @@ export const WhatIsAStandardPage: React.FC = () => {
       </section>
 
       {/* 2. OVERVIEW (section.text-block) */}
-      <section className="text-block px-6 md:px-16 py-16 md:py-24 max-w-[960px] mx-auto text-center">
+      <section className="text-block px-[clamp(1.5rem,3.75587vw+0.619718rem,4rem)] py-16 md:py-24 max-w-[960px] mx-auto text-center">
         <p className="label text-[#57772E] text-[15.5px] font-sans mb-5 font-normal tracking-wide">
           Overview
         </p>
@@ -118,7 +121,7 @@ export const WhatIsAStandardPage: React.FC = () => {
           return (
             <div
               key={idx}
-              className="grid grid-cols-1 lg:grid-cols-2 items-center gap-12 lg:gap-[120px] px-6 md:px-16 py-8"
+              className="grid grid-cols-1 lg:grid-cols-2 items-center gap-12 lg:gap-[120px] px-[clamp(1.5rem,3.75587vw+0.619718rem,4rem)] py-8"
             >
               {/* Media: Video cho khối 1, Ảnh cho khối 2,3,4 */}
               <div
@@ -160,7 +163,7 @@ export const WhatIsAStandardPage: React.FC = () => {
       </section>
 
       {/* 4. KHỐI THE STEP-BY-STEP (section.accordion.w-multi-media) */}
-      <section className="step-by-step-accordion max-w-[1584px] mx-auto w-full px-6 md:px-16 py-24 bg-[#FAF7ED]">
+      <section className="step-by-step-accordion max-w-[1584px] mx-auto w-full px-[clamp(1.5rem,3.75587vw+0.619718rem,4rem)] py-24 bg-[#FAF7ED]">
         <div className="max-w-[700px] mb-14">
           <h3 className="text-[34px] lg:text-[50px] font-serif font-normal text-[#0C310A] mb-4 leading-[1.1] tracking-[-0.03em]">
             {data.stepByStepAccordion.title}

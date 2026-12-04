@@ -247,7 +247,11 @@ export const DevelopmentDetailPage: React.FC<DevelopmentDetailPageProps> = ({ sl
           onClick={handleCustomHtmlClick}
         >
           {combinedCustomStyles && (
-            <style dangerouslySetInnerHTML={{ __html: combinedCustomStyles }} />
+            <style
+              dangerouslySetInnerHTML={{
+                __html: `${combinedCustomStyles}\n.tie-dev-custom-root .a2{align-items:center !important;}\n.tie-dev-custom-root .ay,.tie-dev-custom-root .as{align-items:stretch !important;}\n.tie-dev-custom-root .ay>*,.tie-dev-custom-root .as>*{display:flex;flex-direction:column;justify-content:space-between;}`,
+              }}
+            />
           )}
 
           {claudeBlocks.map((block, idx) => (

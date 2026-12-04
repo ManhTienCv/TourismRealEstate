@@ -328,6 +328,9 @@ export const TheApproachPage: React.FC = () => {
   });
 
   useEffect(() => {
+    if (typeof document !== 'undefined') {
+      document.title = 'The TIE Approach — TIE';
+    }
     if (typeof window !== 'undefined') {
       window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
     }

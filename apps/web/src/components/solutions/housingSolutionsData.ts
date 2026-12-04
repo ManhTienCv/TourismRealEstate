@@ -206,7 +206,7 @@ export const HOUSING_SOLUTIONS_DATA: Record<string, HousingSolutionDetailData> =
       mediaUrl:
         'https://cdn.sanity.io/images/xi1ruvdt/production/3e6215eaa2d22eb8052c290de3e5f1cbd361606f-1670x1096.jpg',
       title: 'Why We Work on Starter Homes',
-      desc: 'The Starter Home isn’t just a small house — it’s a strategy. Our homes are designed to be financially attainable, emotionally satisfying, and structurally ready to grow. We help first-time buyers get into the market with confidence and a plan. At HUTS, we don’t believe in building something you’ll grow out of. We build something you can grow into.',
+      desc: 'The Starter Home isn’t just a small house — it’s a strategy. Our homes are designed to be financially attainable, emotionally satisfying, and structurally ready to grow. We help first-time buyers get into the market with confidence and a plan. At TIE, we don’t believe in building something you’ll grow out of. We build something you can grow into.',
     },
     standardsSlider: {
       title: 'Starter homes made easy with Standards',
@@ -311,7 +311,7 @@ export const HOUSING_SOLUTIONS_DATA: Record<string, HousingSolutionDetailData> =
       mediaType: 'image',
       mediaUrl:
         'https://cdn.sanity.io/images/xi1ruvdt/production/f22fcc480475fec2bd2859d1267bc719e1dd67fa-3000x1688.jpg',
-      title: 'Why HUTS Works on Forever Homes',
+      title: 'Why TIE Works on Forever Homes',
       desc: 'A forever home isn’t about size — it’s about fit. We don’t just help you build a house that looks great on day one. We help you create one that still works on day ten thousand. Our process brings clarity to big decisions, ensures your budget goes toward things that last, and delivers a home that’s as thoughtful as the life you’ll live in it. You bring the long view. We’ll bring the plan to get there.',
     },
     standardsSlider: {
@@ -431,8 +431,8 @@ export const HOUSING_SOLUTIONS_DATA: Record<string, HousingSolutionDetailData> =
       mediaType: 'video',
       mediaUrl:
         'https://cdn.sanity.io/files/xi1ruvdt/production/b44c2febc29e84c65537d50229ef26c4999cf817.mp4',
-      title: 'Why HUTS Works Here',
-      desc: 'A second home should feel easy, personal, and permanent — not like another transaction. We take the second-guessing out of second-home building. From land sourcing to permitting to design that fits your lifestyle, HUTS brings clarity and ease to the process. You bring the playlist. We’ll build the place you press play.',
+      title: 'Why TIE Works Here',
+      desc: 'A second home should feel easy, personal, and permanent — not like another transaction. We take the second-guessing out of second-home building. From land sourcing to permitting to design that fits your lifestyle, TIE brings clarity and ease to the process. You bring the playlist. We’ll build the place you press play.',
     },
     standardsSlider: {
       title: 'Build your Second Home with Standards',
@@ -551,8 +551,8 @@ export const HOUSING_SOLUTIONS_DATA: Record<string, HousingSolutionDetailData> =
       mediaType: 'image',
       mediaUrl:
         'https://cdn.sanity.io/images/xi1ruvdt/production/ad0b520aa33618093f05deca223dcb20815fb24d-2880x2160.png',
-      title: 'Why HUTS Works on Hybrid Homes',
-      desc: 'Most builders aren’t thinking about a home that lives two lives. We are. Hybrid Homes require a clear plan, thoughtful design, and a development process that balances emotion with economics. At HUTS, we don’t just help you build a house—we help you figure out how it all works, from the day you get the keys to the day it’s your full-time home. Or your launchpad. Or your long game.',
+      title: 'Why TIE Works on Hybrid Homes',
+      desc: 'Most builders aren’t thinking about a home that lives two lives. We are. Hybrid Homes require a clear plan, thoughtful design, and a development process that balances emotion with economics. At TIE, we don’t just help you build a house—we help you figure out how it all works, from the day you get the keys to the day it’s your full-time home. Or your launchpad. Or your long game.',
       galleryImages: [
         'https://cdn.sanity.io/images/xi1ruvdt/production/ad0b520aa33618093f05deca223dcb20815fb24d-2880x2160.png',
         'https://cdn.sanity.io/images/xi1ruvdt/production/24bfc69a3480a71bc23a5c2c643f04c262e1f48c-3200x2133.jpg',
@@ -690,8 +690,8 @@ export const HOUSING_SOLUTIONS_DATA: Record<string, HousingSolutionDetailData> =
       mediaType: 'image',
       mediaUrl:
         'https://cdn.sanity.io/images/xi1ruvdt/production/9437b22105811bc27a87f0d36211b449287212f8-3200x2133.jpg',
-      title: 'Why HUTS Works on ADUs',
-      desc: 'ADUs are small, but the process can be anything but. From setbacks to utility tie-ins to “can I Airbnb this?”, we’ve done the homework so you don’t have to. At HUTS, we bring together zoning expertise, purpose-built design, and a build process that keeps things on track. Whether it’s for family, income, or just peace of mind, we’ll help you add what’s missing — and make sure it fits.',
+      title: 'Why TIE Works on ADUs',
+      desc: 'ADUs are small, but the process can be anything but. From setbacks to utility tie-ins to “can I Airbnb this?”, we’ve done the homework so you don’t have to. At TIE, we bring together zoning expertise, purpose-built design, and a build process that keeps things on track. Whether it’s for family, income, or just peace of mind, we’ll help you add what’s missing — and make sure it fits.',
     },
     standardsSlider: null,
     projectFeature: {
@@ -806,7 +806,7 @@ export const HOUSING_SOLUTIONS_DATA: Record<string, HousingSolutionDetailData> =
       mediaType: 'image',
       mediaUrl:
         'https://cdn.sanity.io/images/xi1ruvdt/production/f272ddb798bcb5e4131623dfb7d9b3e0c2e07a2d-1440x810.png',
-      title: 'Why HUTS Works Here',
+      title: 'Why TIE Works Here',
       desc: 'We don’t see a conflict between good design and good investment. We design properties people want to book, buy, and brag about — while helping you stay on budget and on timeline. Whether you’re building your first rental or your fifth, we bring a framework that’s both creative and capital-conscious. It’s not just about what it looks like. It’s about what it earns — and how easy it is to own.',
     },
     standardsSlider: {
@@ -933,8 +933,8 @@ export const HOUSING_SOLUTIONS_DATA: Record<string, HousingSolutionDetailData> =
       mediaType: 'image',
       mediaUrl:
         'https://cdn.sanity.io/images/xi1ruvdt/production/f01d61086ed3aa0b8480096d2fa9573864a2e57d-4000x2400.jpg',
-      title: 'Why HUTS works on Microhospitality',
-      desc: 'We’ve built for guests before. And for owners. We know what makes a place both magical and manageable. Micro hospitality lives at the intersection of experience design, real estate development, and operations. HUTS is one of the few companies that actually operates at that intersection. We’ll help you build a place people can’t wait to stay at, and a business you’re proud to own.',
+      title: 'Why TIE works on Microhospitality',
+      desc: 'We’ve built for guests before. And for owners. We know what makes a place both magical and manageable. Micro hospitality lives at the intersection of experience design, real estate development, and operations. TIE is one of the few companies that actually operates at that intersection. We’ll help you build a place people can’t wait to stay at, and a business you’re proud to own.',
     },
     standardsSlider: {
       title: 'Create a destination worth staying with Standards',
@@ -1074,8 +1074,8 @@ export const HOUSING_SOLUTIONS_DATA: Record<string, HousingSolutionDetailData> =
       mediaType: 'image',
       mediaUrl:
         'https://cdn.sanity.io/images/xi1ruvdt/production/8baf2af60f94cee414fb6d98ea437d4795426a7d-2400x3000.jpg',
-      title: 'Why HUTS Works Here',
-      desc: 'Most builders aren’t thinking in generations. We are. Compounds require more than good design — they need legal awareness, infrastructure planning, and land use strategy. At HUTS, we help families shape land and build homes that support real life across time. Whether you\'re trying to get everyone under one property line, or simply want a place to come back to forever, we’ll help you get it right — from zoning to zero punch list.',
+      title: 'Why TIE Works Here',
+      desc: 'Most builders aren’t thinking in generations. We are. Compounds require more than good design — they need legal awareness, infrastructure planning, and land use strategy. At TIE, we help families shape land and build homes that support real life across time. Whether you\'re trying to get everyone under one property line, or simply want a place to come back to forever, we’ll help you get it right — from zoning to zero punch list.',
     },
     standardsSlider: {
       title: 'Build for the future with Standards',

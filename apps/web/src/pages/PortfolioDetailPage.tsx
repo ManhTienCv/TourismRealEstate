@@ -150,7 +150,7 @@ export const PortfolioDetailPage: React.FC<PortfolioDetailPageProps> = ({ slug }
               {categories.map((cat) => (
                 <span
                   key={cat.id || cat.title}
-                  className="tag dark px-[clamp(0.5rem,0.323944rem+0.751174vw,1rem)] py-[clamp(0.25rem,0.161972rem+0.375587vw,0.5rem)] rounded-full !bg-[#1E1414]/35 backdrop-blur-[8px] !border-[#534E4A] !text-[#FFFDF6] text-[clamp(0.625rem,0.580986rem+0.187793vw,0.75rem)] leading-[1.5] tracking-[clamp(-0.0075rem,-0.00580986rem-0.00187793vw,-0.00625rem)] whitespace-nowrap"
+                  className="tag dark px-3.5 py-1.5 rounded-full !bg-[#1E1414]/35 backdrop-blur-[8px] !border-[#534E4A] !text-[#FFFDF6] !text-[12px] leading-[1.35] tracking-[-0.0075rem] whitespace-nowrap"
                 >
                   {cat.title}
                 </span>

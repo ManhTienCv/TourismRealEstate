@@ -510,7 +510,7 @@ export const LandReportPage: React.FC = () => {
                     <div className="absolute inset-0 bg-gradient-to-r from-[#111510]/90 via-[#111510]/60 to-[#111510]/20" />
 
                     <div className="relative z-10 p-7 sm:p-10 md:p-14 max-w-[640px] text-white">
-                      <span className="inline-block text-[11px] uppercase tracking-[0.14em] text-[#D5E798] font-medium mb-3">
+                      <span className="inline-block text-[12px] uppercase tracking-[0.14em] text-[#D5E798] font-medium mb-3">
                         Latest Dispatch · {latestDispatch.dateLabel} · {latestDispatch.readTime}
                       </span>
                       <h1 className="font-serif font-normal text-[clamp(1.95rem,3.3vw+0.8rem,3.15rem)] leading-[1.08] tracking-[-0.02em] text-white">
@@ -562,7 +562,7 @@ export const LandReportPage: React.FC = () => {
                             <h3 className="font-serif font-normal text-[17px] leading-[1.28] text-[#0C310A] group-hover:text-[#57772E] transition-colors line-clamp-3">
                               {article.title}
                             </h3>
-                            <div className="mt-2.5 flex items-center gap-2 text-[11px] uppercase tracking-[0.06em] text-[#664A42]">
+                            <div className="mt-2.5 flex items-center gap-2 text-[12px] uppercase tracking-[0.06em] text-[#664A42]">
                               <span>{article.dateLabel}</span>
                               <span>·</span>
                               <span className="font-semibold text-[#0C310A]">TIE</span>
@@ -638,7 +638,7 @@ export const LandReportPage: React.FC = () => {
                             />
                           </div>
 
-                          <p className="mt-4 text-[11px] uppercase tracking-[0.09em] text-[#664A42]">
+                          <p className="mt-4 text-[12px] uppercase tracking-[0.09em] text-[#664A42]">
                             {article.categoryLabel} · {article.dateLabel} · {article.readTime}
                           </p>
 
@@ -706,7 +706,7 @@ export const LandReportPage: React.FC = () => {
                           />
                         </div>
 
-                        <p className="mt-4 text-[11px] uppercase tracking-[0.09em] text-[#57772E] font-medium">
+                        <p className="mt-4 text-[12px] uppercase tracking-[0.09em] text-[#57772E] font-medium">
                           {guide.townGuideNumber || guide.categoryLabel}
                         </p>
 
@@ -748,7 +748,7 @@ export const LandReportPage: React.FC = () => {
                           <div className="flex items-center gap-3 mb-3.5">
                             <span
                               aria-hidden="true"
-                              className="w-9 h-9 rounded-full bg-[#0C310A] text-[#D5E798] flex items-center justify-center text-[11px] font-bold tracking-[0.04em] shrink-0"
+                              className="w-9 h-9 rounded-full bg-[#0C310A] text-[#D5E798] flex items-center justify-center text-[12px] font-bold tracking-[0.04em] shrink-0"
                             >
                               TIE
                             </span>
@@ -885,7 +885,7 @@ export const LandReportPage: React.FC = () => {
                                 className="w-full py-5 flex items-center justify-between gap-6 text-left group cursor-pointer"
                               >
                                 <div className="flex-1 min-w-0">
-                                  <div className="text-[11px] uppercase tracking-[0.08em] text-[#664A42]">
+                                  <div className="text-[12px] uppercase tracking-[0.08em] text-[#664A42]">
                                     {article.dateLabel} · {article.kind}
                                   </div>
                                   <h3 className="mt-1 font-serif font-normal text-[21px] leading-[1.24] text-[#0C310A] group-hover:text-[#57772E] transition-colors line-clamp-1">
@@ -950,11 +950,11 @@ export const LandReportPage: React.FC = () => {
                 }}
                 placeholder="Type your email..."
                 aria-label="Email address for The Land Report"
-                className="flex-1 rounded-xl bg-white border border-[#D0D4C8] focus:border-[#57772E] px-4 py-2.5 text-[14.5px] text-[#1E1414] outline-none"
+                className="flex-1 rounded-full bg-white border border-[#D0D4C8] focus:border-[#57772E] px-5 py-2.5 text-[14.5px] text-[#1E1414] outline-none"
               />
               <button
                 type="submit"
-                className="rounded-xl bg-[#57772E] hover:bg-[#0C310A] text-white text-[14px] font-medium px-5 py-2.5 transition-colors cursor-pointer shrink-0"
+                className="rounded-full bg-[#57772E] hover:bg-[#0C310A] text-white text-[14px] font-medium px-6 py-2.5 transition-colors cursor-pointer shrink-0"
               >
                 Subscribe
               </button>

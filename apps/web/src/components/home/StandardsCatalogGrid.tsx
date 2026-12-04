@@ -361,7 +361,7 @@ export const StandardsCatalogGrid: React.FC = () => {
                           {item.tags.map((tag, tIdx) => (
                             <div
                               key={tIdx}
-                              className="tag text-[12px] leading-[1.5] text-[#1E1414] bg-[#FFFDF6]/65 border border-[#D0D4C8] rounded-full px-[14px] py-[5px] font-sans select-none"
+                              className="tag !text-[12px] leading-[1.4] text-[#1E1414] bg-[#FFFDF6]/65 border border-[#D0D4C8] rounded-full px-[14px] py-[5px] font-sans select-none"
                             >
                               <span>{tag}</span>
                             </div>

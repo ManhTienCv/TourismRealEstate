@@ -22,14 +22,17 @@ export const HousingSolutionPage: React.FC<HousingSolutionPageProps> = ({ slug: 
   const activeSlug = propSlug || storeSlug || 'starter-home';
   const data: HousingSolutionDetailData = getHousingSolution(activeSlug);
 
-  // Cuộn lên đầu trang khi đổi slug
+  // Cuộn lên đầu trang và đồng bộ tiêu đề tab khi đổi slug
   useEffect(() => {
+    if (typeof document !== 'undefined') {
+      document.title = `${data.label} — Housing Solutions — TIE`;
+    }
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior });
     const lenis = getLenis();
     if (lenis) {
       lenis.scrollTo(0, { immediate: true });
     }
-  }, [activeSlug]);
+  }, [activeSlug, data.label]);
 
   // Phân tích tiêu đề h1 có chứa [cụm từ gạch chân]
   const renderUnderlinedTitle = (title: string) => {
@@ -71,7 +74,7 @@ export const HousingSolutionPage: React.FC<HousingSolutionPageProps> = ({ slug: 
       className="w-full bg-[#FAF7ED] text-[#1E1414] overflow-x-clip font-sans selection:bg-[#CBE282] selection:text-[#0C310A]"
     >
       {/* 1. HERO SECTION (section.page-header.page-header-centered.w-illo) */}
-      <section className="page-header page-header-centered w-illo min-h-[100svh] flex flex-col justify-center items-center text-center px-6 md:px-24 pt-28 pb-16 gap-10">
+      <section className="page-header page-header-centered w-illo min-h-[100svh] flex flex-col justify-center items-center text-center px-[clamp(1.5rem,3.75587vw+0.619718rem,4rem)] pt-28 pb-16 gap-10">
         {/* Hình minh họa Illo SVG */}
         <motion.figure
           className="illo w-[256px] md:w-[375px] aspect-square flex items-center justify-center"
@@ -98,7 +101,7 @@ export const HousingSolutionPage: React.FC<HousingSolutionPageProps> = ({ slug: 
           <p className="label text-[#57772E] text-[15.5px] font-sans mb-3 font-normal tracking-wide">
             {data.label}
           </p>
-          <h1 className="font-serif font-normal text-[#0C310A] text-[34px] md:text-[50px] leading-[1.1] tracking-[-0.03em] mb-6">
+          <h1 className="font-serif font-normal text-[#0C310A] text-[clamp(2.5rem,5.2vw,4.75rem)] leading-[1.05] tracking-[-0.03em] mb-6">
             {renderUnderlinedTitle(data.h1)}
           </h1>
 
@@ -147,7 +150,7 @@ export const HousingSolutionPage: React.FC<HousingSolutionPageProps> = ({ slug: 
       {/* 4. HAI KHỐI DANH SÁCH (section.list: Design Considerations & Financial Conditions) */}
       <div className="py-12 md:py-20 space-y-16">
         {/* Block 1: Design Considerations */}
-        <section className="list grid grid-cols-1 lg:grid-cols-12 gap-10 px-6 md:px-16 py-12 max-w-[1584px] mx-auto">
+        <section className="list grid grid-cols-1 lg:grid-cols-12 gap-10 px-[clamp(1.5rem,3.75587vw+0.619718rem,4rem)] py-12 max-w-[1584px] mx-auto">
           <div className="lg:col-span-5">
             <h3 className="text-[34px] lg:text-[50px] leading-[1.1] tracking-[-0.03em] font-serif font-normal text-[#0C310A] lg:sticky lg:top-28">
               Design Considerations
@@ -179,7 +182,7 @@ export const HousingSolutionPage: React.FC<HousingSolutionPageProps> = ({ slug: 
         </section>
 
         {/* Block 2: Financial Conditions */}
-        <section className="list grid grid-cols-1 lg:grid-cols-12 gap-10 px-6 md:px-16 py-12 max-w-[1584px] mx-auto">
+        <section className="list grid grid-cols-1 lg:grid-cols-12 gap-10 px-[clamp(1.5rem,3.75587vw+0.619718rem,4rem)] py-12 max-w-[1584px] mx-auto">
           <div className="lg:col-span-5">
             <h3 className="text-[34px] lg:text-[50px] leading-[1.1] tracking-[-0.03em] font-serif font-normal text-[#0C310A] lg:sticky lg:top-28">
               Financial Conditions
@@ -215,7 +218,7 @@ export const HousingSolutionPage: React.FC<HousingSolutionPageProps> = ({ slug: 
 
       {/* 6. KHỐI GỢI Ý 3 THẺ STANDARDS (section.card-slider) */}
       {data.standardsSlider && (
-        <section className="card-slider px-6 md:px-16 py-16 md:py-24 max-w-[1584px] mx-auto">
+        <section className="card-slider px-[clamp(1.5rem,3.75587vw+0.619718rem,4rem)] py-16 md:py-24 max-w-[1584px] mx-auto">
           <div className="max-w-[800px] mx-auto text-center mb-10">
             <h3 className="text-[34px] lg:text-[50px] leading-[1.1] tracking-[-0.03em] font-serif font-normal text-[#0C310A] mb-4">
               {data.standardsSlider.title}

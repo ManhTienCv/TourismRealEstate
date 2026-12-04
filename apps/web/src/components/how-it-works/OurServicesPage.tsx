@@ -159,7 +159,7 @@ const PhaseAccordion: React.FC<{ phase: ServicePhaseItem }> = ({ phase }) => {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   return (
-    <div className="max-w-[1360px] mx-auto px-6 md:px-16 py-14 md:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
+    <div className="max-w-[1440px] mx-auto px-[clamp(1.5rem,3.75587vw+0.619718rem,4rem)] py-14 md:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
       {/* Cột trái: Nhãn Phase + Tiêu đề + Mô tả */}
       <div className="lg:col-span-5 flex flex-col gap-3">
         <span className="text-[13.5px] text-[#664A42] font-normal font-sans">
@@ -233,6 +233,9 @@ export const OurServicesPage: React.FC = () => {
   const all8Standards = getAllStandards();
 
   useEffect(() => {
+    if (typeof document !== 'undefined') {
+      document.title = 'Our Services — TIE';
+    }
     if (typeof window !== 'undefined') {
       window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
     }

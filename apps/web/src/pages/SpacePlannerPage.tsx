@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { HutsButton } from '../components/common/HutsButton';
+import { AuthPage } from './AuthPage';
 
 interface AuthUser {
   email: string;
@@ -207,8 +208,10 @@ export const SpacePlannerPage: React.FC = () => {
   const [changeNotes, setChangeNotes] = useState('');
 
   useEffect(() => {
-    document.title = 'Space Planner — TIE Tools';
-  }, []);
+    if (authUser) {
+      document.title = 'Space Planner — TIE Tools';
+    }
+  }, [authUser]);
 
   useEffect(() => {
     const syncAuth = () => setAuthUser(readAuthUser());
@@ -219,13 +222,6 @@ export const SpacePlannerPage: React.FC = () => {
       window.removeEventListener('storage', syncAuth);
     };
   }, []);
-
-  // Tự chuyển hướng sang /auth/register?return_to=%2Fspace-planner nếu chưa đăng nhập
-  useEffect(() => {
-    if (!authUser) {
-      navigateSpa('/auth/register?return_to=%2Fspace-planner', true);
-    }
-  }, [authUser]);
 
   const activeStandard = useMemo(
     () =>
@@ -304,7 +300,7 @@ export const SpacePlannerPage: React.FC = () => {
   };
 
   if (!authUser) {
-    return <div className="min-h-screen bg-[#FAF7ED]" />;
+    return <AuthPage mode="register" redirectContext="Space Planner" />;
   }
 
   return (

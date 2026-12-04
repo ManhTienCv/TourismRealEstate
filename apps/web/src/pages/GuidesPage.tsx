@@ -137,7 +137,7 @@ export const GuidesPage: React.FC = () => {
     <div className="bg-[#FAF7ED] text-[#1E1414] min-h-screen font-sans selection:bg-[#CBE282] selection:text-[#0C310A]">
       {/* 1. Header lọc danh mục (guides-index-header) */}
       <section className="guides-index-header mx-[clamp(1.5rem,3.75587vw+0.619718rem,4rem)] pt-[9rem] min-[940px]:pt-[33dvh] pb-10 border-b border-[#D0D4C8]">
-        <div className="huts-h1 font-serif font-normal text-[#0C310A] leading-[1.15]">
+        <h1 className="huts-h1 font-serif font-normal text-[#0C310A] leading-[1.15]">
           <span className="inline-block mr-[0.9rem]">Explore</span>
 
           <div className="relative inline-block" ref={dropdownRef}>
@@ -220,7 +220,7 @@ export const GuidesPage: React.FC = () => {
               )}
             </AnimatePresence>
           </div>
-        </div>
+        </h1>
       </section>
 
       {/* 2. Lưới bài viết Guides (guides-index-grid) */}

@@ -66,7 +66,7 @@ export const Footer: React.FC<FooterProps> = ({ hasPreFooter = true }) => {
             <div className="md:col-span-8 grid grid-cols-2 sm:grid-cols-4 gap-8 items-start text-left">
               {/* COLUMN 1: Housing Solutions (8 items) */}
               <div className="space-y-1">
-                <h4 className="font-sans text-[11px] font-medium text-[#CFE87B]/80 tracking-wide mb-3">
+                <h4 className="font-sans text-[12px] font-medium text-[#CFE87B]/80 tracking-wide mb-3">
                   Housing Solutions
                 </h4>
                 <ul className="space-y-0.5">
@@ -89,7 +89,7 @@ export const Footer: React.FC<FooterProps> = ({ hasPreFooter = true }) => {
 
               {/* COLUMN 2: Standards (9 items) */}
               <div className="space-y-1">
-                <h4 className="font-sans text-[11px] font-medium text-[#CFE87B]/80 tracking-wide mb-3">
+                <h4 className="font-sans text-[12px] font-medium text-[#CFE87B]/80 tracking-wide mb-3">
                   Standards
                 </h4>
                 <ul className="space-y-0.5">
@@ -112,7 +112,7 @@ export const Footer: React.FC<FooterProps> = ({ hasPreFooter = true }) => {
 
               {/* COLUMN 3: Company */}
               <div className="space-y-1">
-                <h4 className="font-sans text-[11px] font-medium text-[#CFE87B]/80 tracking-wide mb-3">
+                <h4 className="font-sans text-[12px] font-medium text-[#CFE87B]/80 tracking-wide mb-3">
                   Company
                 </h4>
                 <ul className="space-y-0.5">
@@ -167,7 +167,7 @@ export const Footer: React.FC<FooterProps> = ({ hasPreFooter = true }) => {
               {/* COLUMN 4: Resources & Contact */}
               <div className="space-y-5">
                 <div className="space-y-1">
-                  <h4 className="font-sans text-[11px] font-medium text-[#CFE87B]/80 tracking-wide mb-3">
+                  <h4 className="font-sans text-[12px] font-medium text-[#CFE87B]/80 tracking-wide mb-3">
                     Resources
                   </h4>
                   <ul className="space-y-0.5">
@@ -203,7 +203,7 @@ export const Footer: React.FC<FooterProps> = ({ hasPreFooter = true }) => {
                 </div>
 
                 <div className="space-y-1">
-                  <h4 className="font-sans text-[11px] font-medium text-[#CFE87B]/80 tracking-wide mb-3">
+                  <h4 className="font-sans text-[12px] font-medium text-[#CFE87B]/80 tracking-wide mb-3">
                     Contact
                   </h4>
                   <ul className="space-y-0.5">
@@ -228,7 +228,7 @@ export const Footer: React.FC<FooterProps> = ({ hasPreFooter = true }) => {
           </div>
 
           {/* Bottom Bar: Copyright & Terms Left + Social Pills Right */}
-          <div className="pt-6 border-t border-[#FAF7ED]/10 grid grid-cols-1 md:grid-cols-12 items-center gap-6 text-[11px] text-[#FAF7ED]/70">
+          <div className="pt-6 border-t border-[#FAF7ED]/10 grid grid-cols-1 md:grid-cols-12 items-center gap-6 text-[12px] text-[#FAF7ED]/70">
             <div className="md:col-span-4 flex items-center gap-6">
               <span className="font-sans">©2026 TIE</span>
               <div className="flex items-center gap-2 font-sans">

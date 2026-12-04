@@ -99,20 +99,18 @@ export const GuideCard: React.FC<GuideCardProps> = ({ guide, onNavigate }) => {
       </figure>
 
       <div>
-        {uniqueCategories.length > 0 && (
-          <div className="flex flex-wrap gap-2">
-            {uniqueCategories.map((cat) => (
-              <span
-                key={cat.id || cat.slug || cat.title}
-                className="tag px-3.5 py-1 rounded-full bg-[#FFFDF6]/40 border border-[#D0D4C8] text-[11.5px] leading-[1.35] text-[#1E1414] whitespace-nowrap"
-              >
-                {cat.title}
-              </span>
-            ))}
-          </div>
-        )}
+        <div className="flex flex-nowrap items-center gap-2 overflow-hidden min-h-[28px]">
+          {uniqueCategories.map((cat) => (
+            <span
+              key={cat.id || cat.slug || cat.title}
+              className="tag px-3.5 py-1 rounded-full bg-[#FFFDF6]/40 border border-[#D0D4C8] !text-[12px] leading-[1.35] text-[#1E1414] whitespace-nowrap shrink-0"
+            >
+              {cat.title}
+            </span>
+          ))}
+        </div>
 
-        <h5 className="huts-h5 mt-3 transition-colors duration-300 group-hover:!text-[#57772E]">
+        <h5 className="huts-h5 mt-3 line-clamp-2 min-h-[2.6em] transition-colors duration-300 group-hover:!text-[#57772E]">
           {guide.title}
         </h5>
       </div>

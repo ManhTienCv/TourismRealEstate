@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useMemo, useState } from 'react';
 
 export interface AuthPageProps {
   mode: 'register' | 'login';
+  redirectContext?: string;
 }
 
 const AUTH_STORAGE_KEY = 'tie_auth_user';
@@ -58,12 +59,22 @@ function navigateSpa(targetPath: string): void {
   window.dispatchEvent(new PopStateEvent('popstate'));
 }
 
-export const AuthPage: React.FC<AuthPageProps> = ({ mode }) => {
+export const AuthPage: React.FC<AuthPageProps> = ({ mode, redirectContext }) => {
   const prefill = useMemo(() => readQuizPrefill(), []);
   const returnTo = useMemo(() => {
     if (typeof window === 'undefined') return '/space-planner';
     return sanitizeReturnTo(new URLSearchParams(window.location.search).get('return_to'));
   }, []);
+  const resolvedContext = useMemo(() => {
+    if (redirectContext?.trim()) return redirectContext.trim();
+    if (
+      typeof window !== 'undefined' &&
+      new URLSearchParams(window.location.search).get('return_to') === '/space-planner'
+    ) {
+      return 'Space Planner';
+    }
+    return undefined;
+  }, [redirectContext]);
 
   const [fullName, setFullName] = useState(prefill.fullName);
   const [email, setEmail] = useState(prefill.email);
@@ -71,9 +82,13 @@ export const AuthPage: React.FC<AuthPageProps> = ({ mode }) => {
   const [errorMessage, setErrorMessage] = useState('');
 
   useEffect(() => {
-    document.title =
-      mode === 'register' ? 'Create your account — TIE Tools' : 'Sign in — TIE Tools';
-  }, [mode]);
+    if (resolvedContext) {
+      document.title = `${resolvedContext} — Sign in — TIE Tools`;
+    } else {
+      document.title =
+        mode === 'register' ? 'Create your account — TIE Tools' : 'Sign in — TIE Tools';
+    }
+  }, [mode, resolvedContext]);
 
   const switchModeHref = useMemo(() => {
     const targetBase = mode === 'register' ? '/auth/login' : '/auth/register';
@@ -165,9 +180,19 @@ export const AuthPage: React.FC<AuthPageProps> = ({ mode }) => {
           </span>
         </a>
 
-        <h1 className="font-serif font-normal text-[20px] text-[#0C310A] mt-3 mb-7">
+        <h1
+          className={`font-serif font-normal text-[1.75rem] md:text-[2rem] leading-[1.2] tracking-[-0.02em] text-[#0C310A] mt-4 ${
+            resolvedContext ? 'mb-2' : 'mb-7'
+          }`}
+        >
           {mode === 'register' ? 'Create your account' : 'Sign in'}
         </h1>
+
+        {resolvedContext && (
+          <p className="text-[14px] leading-[1.5] text-[#664A42] mb-6">
+            Sign in or create an account to open {resolvedContext} and customize your floor plan.
+          </p>
+        )}
 
         <form onSubmit={handleSubmit} noValidate className="space-y-4 text-left">
           {mode === 'register' && (

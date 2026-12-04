@@ -274,13 +274,16 @@ export const StandardDetailPage: React.FC<StandardDetailPageProps> = ({ slug: pr
 
   const [activeRowIndex, setActiveRowIndex] = useState(0);
 
-  // Tự động cuộn lên đỉnh khi đổi slug
+  // Tự động cuộn lên đỉnh và cập nhật tiêu đề tab khi đổi slug
   useEffect(() => {
+    if (typeof document !== 'undefined') {
+      document.title = `${data.title} — Standards — TIE`;
+    }
     if (typeof window !== 'undefined') {
       window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
     }
     setActiveRowIndex(0);
-  }, [activeSlug]);
+  }, [activeSlug, data.title]);
 
   const allStandards = getAllStandards();
   const otherStandards = allStandards.filter(
@@ -458,11 +461,11 @@ export const StandardDetailPage: React.FC<StandardDetailPageProps> = ({ slug: pr
                 <div className="flex flex-col gap-6 md:gap-8">
                   {leftColImages.map((imgItem, idx) => (
                     <div key={idx} className="flex flex-col">
-                      <div className="rounded-[20px] overflow-hidden bg-[#EAE6DF] border border-[#D0D4C8]/50 shadow-sm">
+                      <div className="aspect-[4/3] w-full rounded-2xl overflow-hidden bg-[#EAE6DF] border border-[#D0D4C8]/50 shadow-sm">
                         <img
                           src={imgItem.image}
                           alt={imgItem.caption || ''}
-                          className="w-full h-auto block select-none"
+                          className="w-full h-full object-cover block select-none"
                           loading="lazy"
                         />
                       </div>
@@ -477,11 +480,11 @@ export const StandardDetailPage: React.FC<StandardDetailPageProps> = ({ slug: pr
                 <div className="flex flex-col gap-6 md:gap-8">
                   {rightColImages.map((imgItem, idx) => (
                     <div key={idx} className="flex flex-col">
-                      <div className="rounded-[20px] overflow-hidden bg-[#EAE6DF] border border-[#D0D4C8]/50 shadow-sm">
+                      <div className="aspect-[4/3] w-full rounded-2xl overflow-hidden bg-[#EAE6DF] border border-[#D0D4C8]/50 shadow-sm">
                         <img
                           src={imgItem.image}
                           alt={imgItem.caption || ''}
-                          className="w-full h-auto block select-none"
+                          className="w-full h-full object-cover block select-none"
                           loading="lazy"
                         />
                       </div>
@@ -643,11 +646,11 @@ export const StandardDetailPage: React.FC<StandardDetailPageProps> = ({ slug: pr
                 <div className="flex flex-col gap-6 md:gap-8">
                   {leftColImages.map((imgItem, idx) => (
                     <div key={idx} className="flex flex-col">
-                      <div className="rounded-[20px] overflow-hidden bg-[#EAE6DF] border border-[#D0D4C8]/50 shadow-sm">
+                      <div className="aspect-[4/3] w-full rounded-2xl overflow-hidden bg-[#EAE6DF] border border-[#D0D4C8]/50 shadow-sm">
                         <img
                           src={imgItem.image}
                           alt={imgItem.caption || ''}
-                          className="w-full h-auto block select-none"
+                          className="w-full h-full object-cover block select-none"
                           loading="lazy"
                         />
                       </div>
@@ -662,11 +665,11 @@ export const StandardDetailPage: React.FC<StandardDetailPageProps> = ({ slug: pr
                 <div className="flex flex-col gap-6 md:gap-8">
                   {rightColImages.map((imgItem, idx) => (
                     <div key={idx} className="flex flex-col">
-                      <div className="rounded-[20px] overflow-hidden bg-[#EAE6DF] border border-[#D0D4C8]/50 shadow-sm">
+                      <div className="aspect-[4/3] w-full rounded-2xl overflow-hidden bg-[#EAE6DF] border border-[#D0D4C8]/50 shadow-sm">
                         <img
                           src={imgItem.image}
                           alt={imgItem.caption || ''}
-                          className="w-full h-auto block select-none"
+                          className="w-full h-full object-cover block select-none"
                           loading="lazy"
                         />
                       </div>

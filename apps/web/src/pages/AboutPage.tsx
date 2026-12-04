@@ -197,7 +197,7 @@ export const AboutPage: React.FC = () => {
           </figure>
         )}
 
-        <h1 className="huts-h3 max-w-[920px] mx-auto text-[#0C310A]">
+        <h1 className="font-serif font-normal text-[clamp(2.25rem,4.2vw,4.5rem)] leading-[1.08] tracking-[-0.03em] max-w-[920px] mx-auto text-[#0C310A]">
           {heroHeadline}
         </h1>
 

@@ -134,6 +134,12 @@ export const PortfolioPage: React.FC = () => {
   const viewRef = useRef<PortfolioViewMode>(view);
   viewRef.current = view;
 
+  useEffect(() => {
+    if (typeof document !== 'undefined') {
+      document.title = 'Portfolio — TIE';
+    }
+  }, []);
+
   // Multi-facet filter dùng chung: OR trong cùng nhóm, AND giữa các nhóm (tính trên toàn bộ 112 dự án)
   const mapFilteredProjects = useMemo(() => {
     const activeEntries = Object.entries(selectedByGroup).filter(
@@ -329,7 +335,7 @@ export const PortfolioPage: React.FC = () => {
         <section className="bg-[#FAF7ED] px-[clamp(1.5rem,3.75587vw+0.619718rem,4rem)] pt-[clamp(9.5rem,8.4rem+3.2vw,12rem)] pb-28">
           {/* Header 2 Columns */}
           <div className="header relative z-[2] grid grid-cols-1 min-[940px]:grid-cols-2 items-end gap-6">
-            <h5 className="huts-h5 max-w-[40rem]">{portfolioIndex.introText}</h5>
+            <h1 className="huts-h5 max-w-[40rem]">{portfolioIndex.introText}</h1>
 
             <menu className="flex items-center justify-end min-[940px]:ml-auto gap-x-[clamp(1rem,0.647887rem+1.50235vw,2rem)]">
               {/* Sort Dropdown */}

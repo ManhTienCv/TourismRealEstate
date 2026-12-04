@@ -38,6 +38,11 @@ export const PortfolioProjectCard: React.FC<PortfolioProjectCardProps> = ({ proj
     () => getUniqueCategories(project.categories || []),
     [project.categories]
   );
+  const visibleCategories = useMemo(
+    () => uniqueCategories.slice(0, 3),
+    [uniqueCategories]
+  );
+  const extraCategoryCount = Math.max(0, uniqueCategories.length - visibleCategories.length);
 
   const handleCardClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
@@ -79,28 +84,29 @@ export const PortfolioProjectCard: React.FC<PortfolioProjectCardProps> = ({ proj
       </figure>
 
       <div>
-        <h5 className="huts-h5 transition-colors duration-200 group-hover:text-[#57772E]">
+        <h5 className="huts-h5 line-clamp-1 transition-colors duration-200 group-hover:text-[#57772E]">
           {project.title}
         </h5>
-        {project.readableLocation && (
-          <p className="huts-p mt-0.5">
-            {project.readableLocation}
-          </p>
-        )}
+        <p className="huts-p mt-0.5 line-clamp-1">
+          {project.readableLocation?.trim() ? project.readableLocation : '\u00A0'}
+        </p>
       </div>
 
-      {uniqueCategories.length > 0 && (
-        <div className="flex flex-wrap gap-[clamp(0.25rem,0.161972rem+0.375587vw,0.5rem)]">
-          {uniqueCategories.map((cat) => (
-            <span
-              key={cat.id}
-              className="text-[clamp(0.625rem,0.580986rem+0.187793vw,0.75rem)] leading-[1.5] tracking-[clamp(-0.0075rem,-0.00580986rem-0.00187793vw,-0.00625rem)] text-[#1E1414] bg-[#FFFDF6]/40 backdrop-blur-[8px] border border-[#D0D4C8] rounded-full px-[clamp(0.5rem,0.323944rem+0.751174vw,1rem)] py-[clamp(0.25rem,0.161972rem+0.375587vw,0.5rem)] whitespace-nowrap"
-            >
-              {cat.title}
-            </span>
-          ))}
-        </div>
-      )}
+      <div className="flex flex-nowrap items-center gap-1.5 overflow-hidden min-h-[28px]">
+        {visibleCategories.map((cat) => (
+          <span
+            key={cat.id}
+            className="text-[12px] leading-[1.35] tracking-[-0.0075rem] text-[#1E1414] bg-[#FFFDF6]/40 backdrop-blur-[8px] border border-[#D0D4C8] rounded-full px-3 py-1 whitespace-nowrap shrink-0"
+          >
+            {cat.title}
+          </span>
+        ))}
+        {extraCategoryCount > 0 && (
+          <span className="text-[12px] leading-[1.35] tracking-[-0.0075rem] text-[#664A42] bg-[#FFFDF6]/60 border border-[#D0D4C8] rounded-full px-2.5 py-1 whitespace-nowrap shrink-0">
+            +{extraCategoryCount}
+          </span>
+        )}
+      </div>
     </a>
   );
 };

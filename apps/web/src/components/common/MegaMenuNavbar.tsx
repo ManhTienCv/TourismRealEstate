@@ -50,6 +50,21 @@ function parseNavbarSingleSegmentSlug(pathname: string, prefix: string): string 
   }
 }
 
+function optimizeMegaMenuSanityUrl(url: string): string {
+  if (!url || !url.includes('cdn.sanity.io/images/')) return url;
+  const pathWithoutQuery = url.split('?')[0].toLowerCase();
+  if (pathWithoutQuery.endsWith('.svg')) return url;
+  try {
+    const parsed = new URL(url);
+    parsed.searchParams.set('w', '240');
+    parsed.searchParams.set('q', '80');
+    parsed.searchParams.set('auto', 'format');
+    return parsed.toString();
+  } catch {
+    return url;
+  }
+}
+
 interface MegaMenuItem {
   slug: string;
   title: string;
@@ -235,6 +250,17 @@ const RESOURCES_ITEMS: Array<MegaMenuItem & { href: string }> = [
   },
 ];
 
+const MEGAMENU_PRELOAD_URLS: string[] = Array.from(
+  new Set(
+    [
+      ...HOUSING_SOLUTIONS_ITEMS,
+      ...STANDARDS_ITEMS,
+      ...HOW_IT_WORKS_ITEMS,
+      ...RESOURCES_ITEMS,
+    ].map((item) => optimizeMegaMenuSanityUrl(item.image))
+  )
+);
+
 export const MegaMenuNavbar: React.FC = () => {
   // Dùng selector cụ thể để tránh re-render toàn bộ Navbar khi store thay đổi
   const activeTab = useConfiguratorStore((s) => s.activeTab);
@@ -258,6 +284,36 @@ export const MegaMenuNavbar: React.FC = () => {
 
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+
+  // Preload nhẹ toàn bộ thumbnail MegaMenu khi trình duyệt rảnh để mở tab lần đầu không bị pop-in
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    let cancelled = false;
+    const preloadThumbnails = () => {
+      if (cancelled) return;
+      MEGAMENU_PRELOAD_URLS.forEach((src) => {
+        const img = new window.Image();
+        img.decoding = 'async';
+        img.src = src;
+      });
+    };
+    const winWithIdle = window as Window & {
+      requestIdleCallback?: (cb: () => void, opts?: { timeout?: number }) => number;
+      cancelIdleCallback?: (id: number) => void;
+    };
+    if (typeof winWithIdle.requestIdleCallback === 'function') {
+      const idleId = winWithIdle.requestIdleCallback(preloadThumbnails, { timeout: 1200 });
+      return () => {
+        cancelled = true;
+        winWithIdle.cancelIdleCallback?.(idleId);
+      };
+    }
+    const timerId = window.setTimeout(preloadThumbnails, 600);
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timerId);
+    };
+  }, []);
   const [isHidden, setIsHidden] = useState(false);
   const [isHeaderHovered, setIsHeaderHovered] = useState(false);
 
@@ -760,9 +816,7 @@ export const MegaMenuNavbar: React.FC = () => {
     isHeaderHovered ||
     isMenuOpen ||
     isPanelVisible ||
-    mobileMenuOpen ||
-    isWhatIsAStandard ||
-    selectedSolutionSlug !== null;
+    mobileMenuOpen;
   const isDarkText = isSolid || !isDarkHeroRoute;
 
   // Navbar chỉ ẩn khi isHidden === true VÀ người dùng KHÔNG mở menu / KHÔNG hover trên navbar / KHÔNG mở mobile drawer
@@ -1001,6 +1055,8 @@ export const MegaMenuNavbar: React.FC = () => {
             {/* Mobile Hamburger Toggle */}
             <button
               type="button"
+              aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              aria-expanded={mobileMenuOpen}
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               className={`p-2 rounded-lg lg:hidden transition-colors ${
                 isDarkText
@@ -1063,7 +1119,7 @@ export const MegaMenuNavbar: React.FC = () => {
                     >
                       <figure className="w-[100px] h-[100px] shrink-0 rounded-[16px] bg-[#FFFDF6] border border-[#D0D4C8] overflow-hidden transition-colors duration-200 ease-[cubic-bezier(0.33,1,0.68,1)] group-hover:bg-[#D5E798] flex items-center justify-center">
                         <img
-                          src={item.image}
+                          src={optimizeMegaMenuSanityUrl(item.image)}
                           alt={item.title}
                           className="w-[65%] h-[65%] object-contain select-none pointer-events-none"
                           loading="eager"
@@ -1106,7 +1162,7 @@ export const MegaMenuNavbar: React.FC = () => {
                       >
                         <figure className="w-[100px] h-[100px] shrink-0 rounded-[16px] bg-[#FFFDF6] border border-[#D0D4C8] overflow-hidden transition-colors duration-200 ease-[cubic-bezier(0.33,1,0.68,1)] group-hover:bg-[#D5E798]">
                           <img
-                            src={item.image}
+                            src={optimizeMegaMenuSanityUrl(item.image)}
                             alt={item.title}
                             className="w-full h-full object-cover select-none pointer-events-none"
                             loading="eager"
@@ -1155,7 +1211,7 @@ export const MegaMenuNavbar: React.FC = () => {
                       >
                         <figure className="w-[100px] h-[100px] shrink-0 rounded-[16px] bg-[#FFFDF6] border border-[#D0D4C8] overflow-hidden transition-colors duration-200 ease-[cubic-bezier(0.33,1,0.68,1)] group-hover:bg-[#D5E798] flex items-center justify-center">
                           <img
-                            src={item.image}
+                            src={optimizeMegaMenuSanityUrl(item.image)}
                             alt={item.title}
                             className="w-[65%] h-[65%] object-contain select-none pointer-events-none"
                             loading="eager"
@@ -1223,7 +1279,7 @@ export const MegaMenuNavbar: React.FC = () => {
                     >
                       <figure className="w-[100px] h-[100px] shrink-0 rounded-[16px] bg-[#FFFDF6] border border-[#D0D4C8] overflow-hidden transition-colors duration-200 ease-[cubic-bezier(0.33,1,0.68,1)] group-hover:bg-[#D5E798] flex items-center justify-center m-0">
                         <img
-                          src={item.image}
+                          src={optimizeMegaMenuSanityUrl(item.image)}
                           alt={item.title}
                           className="w-[65%] h-[65%] object-contain select-none pointer-events-none"
                           loading="eager"

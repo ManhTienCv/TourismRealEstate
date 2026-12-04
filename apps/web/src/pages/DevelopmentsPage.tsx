@@ -86,9 +86,9 @@ export const DevelopmentsPage: React.FC = () => {
         <div className="header grid grid-cols-1 min-[940px]:grid-cols-2 items-end gap-6">
           <div className="block-text">
             {developmentsIndex.introHeadline && (
-              <h5 className="huts-h5 text-[#0C310A] mb-[clamp(1rem,0.823944rem+0.751174vw,1.5rem)]">
+              <h1 className="huts-h5 text-[#0C310A] mb-[clamp(1rem,0.823944rem+0.751174vw,1.5rem)]">
                 {developmentsIndex.introHeadline}
-              </h5>
+              </h1>
             )}
             {developmentsIndex.introBody && (
               <p className="huts-p text-[#664A42]">{developmentsIndex.introBody}</p>

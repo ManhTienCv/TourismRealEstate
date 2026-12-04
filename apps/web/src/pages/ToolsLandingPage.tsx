@@ -152,7 +152,7 @@ export const ToolsLandingPage: React.FC = () => {
   return (
     <div className="min-h-screen bg-[#FAF7ED] text-[#1E1414] font-sans selection:bg-[#CBE282] selection:text-[#0C310A]">
       {/* Header SaaS độc lập */}
-      <header className="max-w-[1320px] mx-auto px-6 md:px-12 py-6 flex items-center justify-between gap-4">
+      <header className="w-full px-[clamp(1.5rem,3.75587vw+0.619718rem,4rem)] py-6 flex items-center justify-between gap-4">
         <a
           href="/"
           onClick={(e) => handleSpaLink(e, '/')}
@@ -222,7 +222,7 @@ export const ToolsLandingPage: React.FC = () => {
 
       <main>
         {/* Hero chia 2 cột */}
-        <section className="max-w-[1320px] mx-auto px-6 md:px-12 pt-8 md:pt-14 pb-20 md:pb-24">
+        <section className="w-full px-[clamp(1.5rem,3.75587vw+0.619718rem,4rem)] pt-8 md:pt-14 pb-20 md:pb-24">
           <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.15fr] gap-12 items-center">
             <div>
               <h1 className="huts-h1 text-[#0C310A] leading-[1.06]">
@@ -262,7 +262,7 @@ export const ToolsLandingPage: React.FC = () => {
         {/* Section 1: #the-tools (3 thẻ công cụ cốt lõi) */}
         <section
           id="the-tools"
-          className="max-w-[1320px] mx-auto px-6 md:px-12 py-16 md:py-20 border-t border-[#D0D4C8]"
+          className="w-full px-[clamp(1.5rem,3.75587vw+0.619718rem,4rem)] py-16 md:py-20 border-t border-[#D0D4C8]"
         >
           <div className="max-w-[680px] mb-12">
             <span className="text-[14px] text-[#57772E] font-medium">The tools</span>
@@ -326,7 +326,7 @@ export const ToolsLandingPage: React.FC = () => {
         {/* Section 2: #pricing ($29 / month single plan) */}
         <section
           id="pricing"
-          className="max-w-[1320px] mx-auto px-6 md:px-12 py-16 md:py-20 border-t border-[#D0D4C8]"
+          className="w-full px-[clamp(1.5rem,3.75587vw+0.619718rem,4rem)] py-16 md:py-20 border-t border-[#D0D4C8]"
         >
           <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] gap-10 lg:gap-16 items-center">
             <div>
@@ -397,7 +397,7 @@ export const ToolsLandingPage: React.FC = () => {
         {/* Section 3: #faqs (5 câu hỏi thường gặp) */}
         <section
           id="faqs"
-          className="max-w-[1320px] mx-auto px-6 md:px-12 py-16 md:py-20 border-t border-[#D0D4C8]"
+          className="w-full px-[clamp(1.5rem,3.75587vw+0.619718rem,4rem)] py-16 md:py-20 border-t border-[#D0D4C8]"
         >
           <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] gap-10 lg:gap-16 items-start">
             <div>
@@ -462,7 +462,7 @@ export const ToolsLandingPage: React.FC = () => {
       </main>
 
       {/* Footer tối giản của TIE Tools */}
-      <footer className="max-w-[1320px] mx-auto px-6 md:px-12 py-10 border-t border-[#D0D4C8] flex flex-col sm:flex-row items-center justify-between gap-4 text-[13.5px] text-[#664A42]">
+      <footer className="w-full px-[clamp(1.5rem,3.75587vw+0.619718rem,4rem)] py-10 border-t border-[#D0D4C8] flex flex-col sm:flex-row items-center justify-between gap-4 text-[13.5px] text-[#664A42]">
         <div className="flex items-center gap-3">
           <span className="font-sans font-black text-[#1E1414]">TIE</span>
           <span>©2026 TIE Tools</span>
