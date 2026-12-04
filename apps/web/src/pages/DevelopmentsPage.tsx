@@ -64,16 +64,6 @@ function prefetchDevelopmentDetail(slug: string): void {
   });
 }
 
-function getUniqueCategories(categories: DevelopmentCategoryRef[] = []): DevelopmentCategoryRef[] {
-  const seen = new Set<string>();
-  return categories.filter((cat) => {
-    const normalized = (cat.title || '').trim().toLowerCase();
-    if (!normalized || seen.has(normalized)) return false;
-    seen.add(normalized);
-    return true;
-  });
-}
-
 export const DevelopmentsPage: React.FC = () => {
   useEffect(() => {
     document.title = 'Development Opportunities — TIE';
@@ -107,11 +97,10 @@ export const DevelopmentsPage: React.FC = () => {
           <div aria-hidden="true" className="hidden min-[940px]:block" />
         </div>
 
-        {/* Grid 2 Columns (14 dự án cơ hội phát triển) */}
-        <div className="card-grid mt-[clamp(2.5rem,1.9rem+2vw,3.5rem)] grid grid-cols-1 min-[940px]:grid-cols-2 gap-x-[clamp(1rem,0.823944rem+0.751174vw,1.5rem)] gap-y-[clamp(2rem,1.47183rem+2.25352vw,3.5rem)]">
+        {/* Grid 3 Columns chuẩn HUTS (14 dự án cơ hội phát triển) */}
+        <div className="card-grid mt-[clamp(2.5rem,1.9rem+2vw,3.5rem)] grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-6 lg:gap-x-8 gap-y-10 lg:gap-y-12">
           {developmentsIndex.developments.map((dev) => {
             const imgSrc = buildDevelopmentImageUrl(dev.image, 1200, 82);
-            const uniqueCategories = getUniqueCategories(dev.categories || []);
             const href = `/developments/${dev.slug}`;
 
             return (
@@ -120,9 +109,9 @@ export const DevelopmentsPage: React.FC = () => {
                 href={href}
                 onMouseEnter={() => prefetchDevelopmentDetail(dev.slug)}
                 onClick={(e) => handleNavigateDetail(e, dev.slug)}
-                className="group flex flex-col gap-y-4 no-underline text-[#1E1414]"
+                className="group flex flex-col no-underline text-[#1E1414]"
               >
-                <figure className="relative w-full aspect-[5/3.5] rounded-[clamp(16px,13.1831px+0.751174vw,24px)] group-hover:rounded-[calc(1.75*clamp(16px,13.1831px+0.751174vw,24px))] [overflow:clip] bg-[#E9E4D4] transition-[border-radius,filter] duration-[400ms] ease-[cubic-bezier(0.33,1,0.68,1)] group-hover:brightness-[0.65] m-0">
+                <figure className="aspect-[4/3] w-full overflow-hidden rounded-2xl bg-[#EAE5D7] m-0">
                   {imgSrc && (
                     <img
                       src={imgSrc}
@@ -130,32 +119,19 @@ export const DevelopmentsPage: React.FC = () => {
                       loading="lazy"
                       decoding="async"
                       draggable={false}
-                      className="w-full h-full object-cover block select-none pointer-events-none"
+                      className="w-full h-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03] select-none pointer-events-none"
                     />
                   )}
                 </figure>
 
-                <div>
-                  <h5 className="huts-h5 transition-colors duration-300 group-hover:!text-[#57772E]">
+                <div className="mt-4">
+                  <h2 className="font-serif font-normal text-[1.35rem] md:text-[1.5rem] leading-[1.2] tracking-[-0.02em] text-[#0C310A] group-hover:text-[#57772E] transition-colors duration-300">
                     {dev.title}
-                  </h5>
+                  </h2>
 
-                  {dev.readableLocation && (
-                    <p className="huts-p mt-0.5 text-[#664A42]">{dev.readableLocation}</p>
-                  )}
-
-                  {uniqueCategories.length > 0 && (
-                    <div className="tags flex flex-wrap gap-2 mt-3">
-                      {uniqueCategories.map((cat) => (
-                        <span
-                          key={cat.id || cat.title}
-                          className="tag px-3.5 py-1 rounded-full bg-[#FFFDF6]/40 border border-[#D0D4C8] text-[11.5px] leading-[1.35] text-[#1E1414] whitespace-nowrap"
-                        >
-                          {cat.title}
-                        </span>
-                      ))}
-                    </div>
-                  )}
+                  <p className="font-sans text-[0.9rem] md:text-[0.95rem] leading-[1.4] text-[#664A42] mt-1">
+                    {dev.readableLocation?.trim() ? dev.readableLocation : '\u00A0'}
+                  </p>
                 </div>
               </a>
             );
