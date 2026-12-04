@@ -267,8 +267,22 @@ export const MegaMenuNavbar: React.FC = () => {
   const renderedMenuRef = useRef<MenuType>(null);
   const timersRef = useRef<ReturnType<typeof setTimeout>[]>([]);
   const rafIdsRef = useRef<number[]>([]);
+  const hoverIntentTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const hoverLeaveTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const lastOpenedAtRef = useRef<number>(0);
   const isInitialOpeningRef = useRef<boolean>(false);
   const isFadingOutSwitchRef = useRef<boolean>(false);
+
+  const clearHoverTimers = useCallback(() => {
+    if (hoverIntentTimerRef.current) {
+      clearTimeout(hoverIntentTimerRef.current);
+      hoverIntentTimerRef.current = null;
+    }
+    if (hoverLeaveTimerRef.current) {
+      clearTimeout(hoverLeaveTimerRef.current);
+      hoverLeaveTimerRef.current = null;
+    }
+  }, []);
 
   const clearPendingTransitions = useCallback(() => {
     for (const timer of timersRef.current) {
@@ -289,9 +303,10 @@ export const MegaMenuNavbar: React.FC = () => {
 
   useEffect(() => {
     return () => {
+      clearHoverTimers();
       clearPendingTransitions();
     };
-  }, [clearPendingTransitions]);
+  }, [clearHoverTimers, clearPendingTransitions]);
 
   // Đo và cập nhật chiều cao thật của tab đang mở (cho cả Pha 2 lẫn lúc mở lần đầu)
   useLayoutEffect(() => {
@@ -348,6 +363,7 @@ export const MegaMenuNavbar: React.FC = () => {
   }, []);
 
   const closeMegaMenu = useCallback(() => {
+    clearHoverTimers();
     if (activeMenuRef.current === null && renderedMenuRef.current === null) {
       return;
     }
@@ -367,13 +383,11 @@ export const MegaMenuNavbar: React.FC = () => {
       setRenderedMenu(null);
     }, 370);
     timersRef.current.push(resetTimer);
-  }, [clearPendingTransitions]);
+  }, [clearHoverTimers, clearPendingTransitions]);
 
-  const handleToggleMenu = useCallback(
+  const openOrSwitchMenu = useCallback(
     (nextMenu: Exclude<MenuType, null>) => {
-      // 1. Click lại chính tab đang mở -> đóng MegaMenu êm
       if (activeMenuRef.current === nextMenu) {
-        closeMegaMenu();
         return;
       }
 
@@ -381,8 +395,9 @@ export const MegaMenuNavbar: React.FC = () => {
       const wasActiveMenuNull = activeMenuRef.current === null;
       clearPendingTransitions();
       setIsHidden(false);
+      lastOpenedAtRef.current = Date.now();
 
-      // 2. Mở lần đầu (từ trạng thái đóng hoàn toàn)
+      // 1. Mở lần đầu (từ trạng thái đóng hoàn toàn)
       if (wasClosedAtZero) {
         isFadingOutSwitchRef.current = false;
         isInitialOpeningRef.current = true;
@@ -404,7 +419,7 @@ export const MegaMenuNavbar: React.FC = () => {
         return;
       }
 
-      // 3a. Re-click đúng tab đang thu gọn dở -> bật mở trở lại êm
+      // 2a. Mở lại đúng tab đang thu gọn dở -> bật mở trở lại êm
       if (renderedMenuRef.current === nextMenu) {
         isInitialOpeningRef.current = false;
         isFadingOutSwitchRef.current = false;
@@ -426,7 +441,7 @@ export const MegaMenuNavbar: React.FC = () => {
         return;
       }
 
-      // 3b. Chuyển giữa 2 tab đang mở (Pha 1: Fade-out 200ms -> Pha 2: Morph chiều cao 420ms + Fade-in 300ms)
+      // 2b. Chuyển giữa 2 tab đang mở (Pha 1: Fade-out 200ms -> Pha 2: Morph chiều cao 420ms + Fade-in 300ms)
       isInitialOpeningRef.current = false;
       isFadingOutSwitchRef.current = true;
 
@@ -455,8 +470,67 @@ export const MegaMenuNavbar: React.FC = () => {
       }, 200);
       timersRef.current.push(swapTimer);
     },
-    [clearPendingTransitions, closeMegaMenu, measureContentHeight]
+    [clearPendingTransitions, measureContentHeight]
   );
+
+  const handleToggleMenu = useCallback(
+    (nextMenu: Exclude<MenuType, null>) => {
+      clearHoverTimers();
+      if (activeMenuRef.current === nextMenu) {
+        // Nếu người dùng vừa rê chuột mở rồi bấm ngay trong <260ms, giữ menu mở tránh tự đóng ngoài ý muốn
+        if (Date.now() - lastOpenedAtRef.current < 260) {
+          return;
+        }
+        closeMegaMenu();
+        return;
+      }
+      openOrSwitchMenu(nextMenu);
+    },
+    [clearHoverTimers, closeMegaMenu, openOrSwitchMenu]
+  );
+
+  const handleItemHoverOpen = useCallback(
+    (nextMenu: Exclude<MenuType, null>) => {
+      if (hoverLeaveTimerRef.current) {
+        clearTimeout(hoverLeaveTimerRef.current);
+        hoverLeaveTimerRef.current = null;
+      }
+      if (hoverIntentTimerRef.current) {
+        clearTimeout(hoverIntentTimerRef.current);
+        hoverIntentTimerRef.current = null;
+      }
+      setIsHeaderHovered(true);
+      setIsHidden(false);
+
+      if (activeMenuRef.current === nextMenu) {
+        return;
+      }
+
+      // Hover intent debounce (75ms): rê lướt qua nhanh không bị giật, dừng nhẹ là chuyển/mở 2 pha mượt
+      hoverIntentTimerRef.current = setTimeout(() => {
+        hoverIntentTimerRef.current = null;
+        openOrSwitchMenu(nextMenu);
+      }, 75);
+    },
+    [openOrSwitchMenu]
+  );
+
+  const handleNonDropdownHover = useCallback(() => {
+    if (hoverIntentTimerRef.current) {
+      clearTimeout(hoverIntentTimerRef.current);
+      hoverIntentTimerRef.current = null;
+    }
+    if (hoverLeaveTimerRef.current) {
+      clearTimeout(hoverLeaveTimerRef.current);
+      hoverLeaveTimerRef.current = null;
+    }
+    if (activeMenuRef.current !== null || renderedMenuRef.current !== null) {
+      hoverIntentTimerRef.current = setTimeout(() => {
+        hoverIntentTimerRef.current = null;
+        closeMegaMenu();
+      }, 110);
+    }
+  }, [closeMegaMenu]);
 
   // Đóng MegaMenu khi nhấn phím Escape
   useEffect(() => {
@@ -502,12 +576,21 @@ export const MegaMenuNavbar: React.FC = () => {
   }, [activeMenu, renderedMenu, isHeaderHovered]);
 
   const handleHeaderMouseEnter = () => {
+    if (hoverLeaveTimerRef.current) {
+      clearTimeout(hoverLeaveTimerRef.current);
+      hoverLeaveTimerRef.current = null;
+    }
     setIsHeaderHovered(true);
     setIsHidden(false);
   };
 
   const handleHeaderMouseLeave = () => {
-    setIsHeaderHovered(false);
+    clearHoverTimers();
+    hoverLeaveTimerRef.current = setTimeout(() => {
+      hoverLeaveTimerRef.current = null;
+      setIsHeaderHovered(false);
+      closeMegaMenu();
+    }, 150);
   };
 
   const handleStandardItemClick = useCallback(
@@ -761,8 +844,11 @@ export const MegaMenuNavbar: React.FC = () => {
             {/* Desktop Navigation Links (HUTS typography: 14px leading-none font-normal, gap-x-6) */}
             <nav className="hidden lg:flex items-center gap-x-6 font-sans text-[14px] leading-none font-normal">
               
-              {/* 1. Housing Solutions + (Click-driven HUTS trigger) */}
-              <div className="relative">
+              {/* 1. Housing Solutions + (Hover-intent + Click toggle) */}
+              <div
+                className="relative"
+                onMouseEnter={() => handleItemHoverOpen('solutions')}
+              >
                 <button
                   type="button"
                   aria-expanded={activeMenu === 'solutions'}
@@ -788,8 +874,11 @@ export const MegaMenuNavbar: React.FC = () => {
                 </button>
               </div>
 
-              {/* 2. Standards + (Click-driven HUTS trigger) */}
-              <div className="relative">
+              {/* 2. Standards + (Hover-intent + Click toggle) */}
+              <div
+                className="relative"
+                onMouseEnter={() => handleItemHoverOpen('standards')}
+              >
                 <button
                   type="button"
                   aria-expanded={activeMenu === 'standards'}
@@ -815,8 +904,11 @@ export const MegaMenuNavbar: React.FC = () => {
                 </button>
               </div>
 
-              {/* 3. How It Works + (Click-driven HUTS trigger) */}
-              <div className="relative">
+              {/* 3. How It Works + (Hover-intent + Click toggle) */}
+              <div
+                className="relative"
+                onMouseEnter={() => handleItemHoverOpen('how-it-works')}
+              >
                 <button
                   type="button"
                   aria-expanded={activeMenu === 'how-it-works'}
@@ -845,6 +937,7 @@ export const MegaMenuNavbar: React.FC = () => {
               {/* 4. Portfolio */}
               <button
                 type="button"
+                onMouseEnter={handleNonDropdownHover}
                 onClick={navigateToPortfolio}
                 className={`py-2 cursor-pointer transition-colors duration-150 ease-[cubic-bezier(0.33,1,0.68,1)] ${
                   isDarkText
@@ -855,8 +948,11 @@ export const MegaMenuNavbar: React.FC = () => {
                 <span>Portfolio</span>
               </button>
 
-              {/* 5. Resources + (Click-driven HUTS trigger) */}
-              <div className="relative">
+              {/* 5. Resources + (Hover-intent + Click toggle) */}
+              <div
+                className="relative"
+                onMouseEnter={() => handleItemHoverOpen('resources')}
+              >
                 <button
                   type="button"
                   aria-expanded={activeMenu === 'resources'}
@@ -889,6 +985,7 @@ export const MegaMenuNavbar: React.FC = () => {
               variant="nav"
               withArrow={false}
               to="/get-started"
+              onMouseEnter={handleNonDropdownHover}
               onClick={(e) => {
                 if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
                   return;
