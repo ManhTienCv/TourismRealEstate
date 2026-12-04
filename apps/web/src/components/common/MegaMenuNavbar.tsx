@@ -1091,7 +1091,6 @@ export const MegaMenuNavbar: React.FC = () => {
                       item.slug === 'what-is-a-standard'
                         ? '/what-is-a-standard'
                         : `/standards/${item.slug === 'adu' ? 'adus' : item.slug}`;
-                    const isIllustration = item.slug === 'what-is-a-standard';
                     return (
                       <a
                         key={item.slug}
@@ -1105,19 +1104,11 @@ export const MegaMenuNavbar: React.FC = () => {
                         }}
                         className="group grid grid-cols-[100px_1fr] gap-x-6 gap-y-2 items-start text-[#1E1414] no-underline cursor-pointer"
                       >
-                        <figure
-                          className={`w-[100px] h-[100px] shrink-0 rounded-[16px] bg-[#FFFDF6] border border-[#D0D4C8] overflow-hidden transition-colors duration-200 ease-[cubic-bezier(0.33,1,0.68,1)] group-hover:bg-[#D5E798] ${
-                            isIllustration ? 'flex items-center justify-center' : ''
-                          }`}
-                        >
+                        <figure className="w-[100px] h-[100px] shrink-0 rounded-[16px] bg-[#FFFDF6] border border-[#D0D4C8] overflow-hidden transition-colors duration-200 ease-[cubic-bezier(0.33,1,0.68,1)] group-hover:bg-[#D5E798]">
                           <img
                             src={item.image}
                             alt={item.title}
-                            className={`${
-                              isIllustration
-                                ? 'w-[65%] h-[65%] object-contain'
-                                : 'w-full h-full object-cover'
-                            } select-none pointer-events-none`}
+                            className="w-full h-full object-cover select-none pointer-events-none"
                             loading="eager"
                             decoding="async"
                           />
