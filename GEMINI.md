@@ -91,6 +91,14 @@ Dự án là một nền tảng PropTech tích hợp 2 phân hệ gắn kết ch
 
 ---
 
+# QUY TRÌNH TIẾP NHẬN PROMPT & LÊN PLAN TRƯỚC KHI SỬA (BẮT BUỘC)
+
+- Với **mọi prompt yêu cầu sửa code hoặc chỉnh sửa dự án**, TUYỆT ĐỐI KHÔNG tự ý chỉnh sửa file ngay lập tức. Bắt buộc thực hiện trước 2 bước:
+  1. **Kiểm tra & rà soát prompt:** Đọc mã nguồn liên quan để đối chiếu yêu cầu trong prompt với hiện trạng thực tế, phát hiện sớm điểm chưa khớp, xung đột, rủi ro thoái lui hoặc thiếu sót về phạm vi file.
+  2. **Lên Plan ngắn gọn & rõ ràng:** Trình bày cụ thể phạm vi file sẽ sửa, phương án thay đổi từng mục, các lưu ý/rủi ro (nếu có) và tiêu chí kiểm thử, rồi mới bắt đầu thực hiện chỉnh sửa sau khi người dùng xác nhận (trừ khi người dùng ghi rõ thực thi ngay hoặc chỉ là thao tác đơn giản như `git commit` / hỏi đáp thuần túy).
+
+---
+
 # QUY TRÌNH SELF-REVIEW, KIỂM THỬ & TỰ ĐỘNG COMMIT BẮT BUỘC (LUÔN BẬT)
 
 - Sau mỗi lần thêm/sửa code, **TUYỆT ĐỐI KHÔNG** báo hoàn thành hoặc `git commit` trước khi hoàn tất 4 bước kiểm tra (Đối chiếu diff & callers → Static Self-Review → Runtime Verification Gate gồm Typecheck/Build + Test/Script → Vòng lặp tự sửa tối đa 3 vòng đạt `🔴 Critical` = 0) được quy định chi tiết tại `.agent/rules/self-review.md` và `.gemini/rules/self-review.md`.
