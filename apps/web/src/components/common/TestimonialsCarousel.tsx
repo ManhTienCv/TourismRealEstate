@@ -21,12 +21,12 @@ const TestimonialSlideCard: React.FC<{ item: TestimonialCarouselItem }> = ({
   item,
 }) => {
   return (
-    <div className="px-[clamp(1rem,3vw,3rem)] w-full h-full">
-      <div className="relative max-w-[min(92vw,1220px)] mx-auto w-full h-full select-none flex flex-col gap-4 min-[940px]:block">
-        {/* Hộp chữ .content: tỷ lệ co giãn mềm 76% + padding-right an toàn không bao giờ bị ảnh đè chữ */}
-        <div className="testimonial-quote-card w-full min-[940px]:w-[76%] max-w-full h-full min-h-[300px] min-[940px]:min-h-[clamp(350px,46dvh,450px)] bg-[#FFFDF6] border border-[#D0D4C8] rounded-[clamp(16px,1.5vw,24px)] p-6 sm:p-8 min-[940px]:py-10 min-[940px]:pl-10 lg:py-11 lg:pl-12 min-[940px]:pr-[clamp(9.5rem,13vw,12rem)] flex flex-col justify-between">
+    <div className="px-[clamp(1.5rem,4.4vw,4rem)] w-full h-full">
+      <div className="relative max-w-[1300px] mx-auto w-full h-full select-none flex flex-col gap-4 min-[940px]:block">
+        {/* Hộp chữ .content (~980x557px tại 1442px, quote serif 32px chuẩn HUTS, pr an toàn >= 48px cách ảnh) */}
+        <div className="w-full min-[940px]:w-[75.4%] max-w-full h-full min-h-[320px] min-[940px]:min-h-[clamp(465px,38.6vw,557px)] bg-[#FFFDF6] border border-[#D0D4C8] rounded-[clamp(16px,1.66vw,24px)] p-6 sm:p-8 min-[940px]:py-11 min-[940px]:pl-11 lg:py-12 lg:pl-12 xl:py-14 xl:pl-14 min-[940px]:pr-[clamp(10rem,13vw,12rem)] flex flex-col justify-between">
           {/* Icon dấu ngoặc kép SVG màu #57772E */}
-          <div className="h-[clamp(1.75rem,3.4dvh,2.75rem)] shrink-0">
+          <div className="h-[clamp(2rem,3.3vw,3rem)] shrink-0">
             <svg
               viewBox="0 0 64 48"
               fill="none"
@@ -41,21 +41,21 @@ const TestimonialSlideCard: React.FC<{ item: TestimonialCarouselItem }> = ({
             </svg>
           </div>
 
-          {/* Khối văn bản trích dẫn + tác giả */}
+          {/* Khối văn bản trích dẫn (32px HW Cigars) + tác giả (18px ABC Walter Neue) */}
           <div>
-            <h5 className="testimonial-quote-text mt-[clamp(1.25rem,3dvh,2.5rem)] font-serif font-normal text-[#0C310A] text-[clamp(1.05rem,1.45vw,1.4rem)] leading-[1.48] tracking-[-0.015em]">
+            <h5 className="mt-[clamp(1.5rem,3.2vw,3rem)] font-serif font-normal text-[#0C310A] text-[clamp(1.35rem,2.22vw,2rem)] leading-[1.3] tracking-[-0.02em]">
               {item.quote}
             </h5>
 
-            <div className="mt-[clamp(1.25rem,2.5dvh,2rem)] flex flex-col font-sans text-[#1E1414] text-[clamp(0.875rem,1vw,1rem)] leading-[1.45]">
-              <span className="font-medium">{item.author}</span>
-              <span className="opacity-60">{item.location}</span>
+            <div className="mt-[clamp(1.5rem,2.4vw,2.25rem)] flex flex-col font-sans font-normal text-[#1E1414] text-[clamp(0.95rem,1.25vw,1.125rem)] leading-[1.5] tracking-[-0.01em]">
+              <span>{item.author}</span>
+              <span className="opacity-65">{item.location}</span>
             </div>
           </div>
         </div>
 
-        {/* Hộp ảnh .image: co giãn mềm vw/dvh và căn giữa dọc gọn gàng, không chạm chữ */}
-        <div className="testimonial-photo-card relative min-[940px]:absolute min-[940px]:top-1/2 min-[940px]:-translate-y-1/2 min-[940px]:right-0 w-full min-[940px]:w-[clamp(280px,29vw,385px)] aspect-[16/10] min-[940px]:aspect-auto min-[940px]:h-[clamp(290px,38dvh,385px)] rounded-[clamp(16px,1.5vw,24px)] [overflow:clip] p-4 flex justify-end items-start bg-[#EAE6DF]">
+        {/* Hộp ảnh .image (~422x461px tại 1442px, lồng cân giữa cách mép trên/dưới thẻ kem 48px chuẩn HUTS) */}
+        <div className="relative min-[940px]:absolute min-[940px]:top-10 min-[940px]:bottom-10 xl:top-12 xl:bottom-12 min-[940px]:right-0 w-full min-[940px]:w-[clamp(300px,29.27vw,422px)] aspect-[16/10] min-[940px]:aspect-auto rounded-[clamp(16px,1.66vw,24px)] [overflow:clip] p-4 flex justify-end items-start bg-[#EAE6DF]">
           <div className="absolute inset-0 w-full h-full">
             <img
               src={`${item.image}?w=1200&q=85&auto=format`}
@@ -225,13 +225,13 @@ export const TestimonialsCarousel: React.FC<TestimonialsCarouselProps> = ({
 
   return (
     <section
-      className={`testimonials-carousel-section relative w-full py-[clamp(2rem,4.5dvh,3.75rem)] [overflow-x:clip] select-none ${className}`}
+      className={`relative w-full py-[clamp(2.5rem,4.5vw,4.5rem)] [overflow-x:clip] select-none ${className}`}
     >
-      {/* Tiêu đề tùy chọn (chỉ trên Trang chủ) căn lề ngang y hệt thẻ */}
+      {/* Tiêu đề tùy chọn (chỉ trên Trang chủ): h3=56px đồng bộ toàn trang căn thẳng mép trái thẻ */}
       {title && (
-        <div className="px-[clamp(1rem,3vw,3rem)] mb-6 md:mb-8">
-          <div className="max-w-[min(92vw,1220px)] mx-auto">
-            <h3 className="font-serif font-normal text-[clamp(1.75rem,3.1vw,3.15rem)] leading-[1.1] tracking-[-0.025em] text-[#0C310A] text-left">
+        <div className="px-[clamp(1.5rem,4.4vw,4rem)] mb-8 md:mb-10">
+          <div className="max-w-[1300px] mx-auto">
+            <h3 className="font-serif font-normal text-[clamp(2.25rem,3.88vw,3.5rem)] leading-[1.1] tracking-[-0.02em] text-[#0C310A] text-left">
               {title}
             </h3>
           </div>

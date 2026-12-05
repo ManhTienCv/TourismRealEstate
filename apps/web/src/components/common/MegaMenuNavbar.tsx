@@ -907,7 +907,7 @@ export const MegaMenuNavbar: React.FC = () => {
                   type="button"
                   aria-expanded={activeMenu === 'solutions'}
                   onClick={() => handleToggleMenu('solutions')}
-                  className={`py-2 flex items-center gap-x-2 cursor-pointer transition-colors duration-150 ease-[cubic-bezier(0.33,1,0.68,1)] ${
+                  className={`py-2 flex items-center gap-x-2.5 cursor-pointer transition-colors duration-150 ease-[cubic-bezier(0.33,1,0.68,1)] ${
                     isDarkText
                       ? 'text-[#1E1414] hover:text-[#0C310A]'
                       : 'text-[#FAF7ED] hover:text-white'
@@ -937,7 +937,7 @@ export const MegaMenuNavbar: React.FC = () => {
                   type="button"
                   aria-expanded={activeMenu === 'standards'}
                   onClick={() => handleToggleMenu('standards')}
-                  className={`py-2 flex items-center gap-x-2 cursor-pointer transition-colors duration-150 ease-[cubic-bezier(0.33,1,0.68,1)] ${
+                  className={`py-2 flex items-center gap-x-2.5 cursor-pointer transition-colors duration-150 ease-[cubic-bezier(0.33,1,0.68,1)] ${
                     isDarkText
                       ? 'text-[#1E1414] hover:text-[#0C310A]'
                       : 'text-[#FAF7ED] hover:text-white'
@@ -967,7 +967,7 @@ export const MegaMenuNavbar: React.FC = () => {
                   type="button"
                   aria-expanded={activeMenu === 'how-it-works'}
                   onClick={() => handleToggleMenu('how-it-works')}
-                  className={`py-2 flex items-center gap-x-2 cursor-pointer transition-colors duration-150 ease-[cubic-bezier(0.33,1,0.68,1)] ${
+                  className={`py-2 flex items-center gap-x-2.5 cursor-pointer transition-colors duration-150 ease-[cubic-bezier(0.33,1,0.68,1)] ${
                     isDarkText
                       ? 'text-[#1E1414] hover:text-[#0C310A]'
                       : 'text-[#FAF7ED] hover:text-white'
@@ -1013,7 +1013,7 @@ export const MegaMenuNavbar: React.FC = () => {
                   type="button"
                   aria-expanded={activeMenu === 'resources'}
                   onClick={() => handleToggleMenu('resources')}
-                  className={`py-2 flex items-center gap-x-2 cursor-pointer transition-colors duration-150 ease-[cubic-bezier(0.33,1,0.68,1)] ${
+                  className={`py-2 flex items-center gap-x-2.5 cursor-pointer transition-colors duration-150 ease-[cubic-bezier(0.33,1,0.68,1)] ${
                     isDarkText
                       ? 'text-[#1E1414] hover:text-[#0C310A]'
                       : 'text-[#FAF7ED] hover:text-white'

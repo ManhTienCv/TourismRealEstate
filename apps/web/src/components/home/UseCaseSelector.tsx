@@ -137,7 +137,7 @@ export const UseCaseSelector: React.FC = () => {
       id="solutions-section"
       className="card-slider relative h-[320vh] bg-[#FAF7ED]"
     >
-      {/* Scoped CSS với kích thước co giãn mềm vw/dvh: hiện rõ 3 thẻ trọn vẹn + mép thẻ thứ 4 và dư khoảng thoáng dưới đáy */}
+      {/* Scoped CSS chuẩn HUTS: 3 thẻ lớn ~422x461px tại 1442x788, thang chữ h3=56px & h5=32px đồng bộ */}
       <style>{`
         #solutions-section {
           padding-top: 0 !important;
@@ -147,26 +147,33 @@ export const UseCaseSelector: React.FC = () => {
           display: flex !important;
           flex-direction: column !important;
           justify-content: center !important;
-          padding-top: clamp(4.25rem, 6dvh, 5.25rem) !important;
-          padding-bottom: clamp(2rem, 4dvh, 3rem) !important;
+          padding-top: 5.5rem !important;
+          padding-bottom: 1.5rem !important;
           overflow: hidden !important;
           height: 100vh !important;
           height: 100dvh !important;
           box-sizing: border-box !important;
         }
+        @media (min-width: 768px) {
+          #solutions-section .scroll-content {
+            justify-content: flex-start !important;
+            padding-top: 98px !important; /* Luôn đứng dưới Navbar 86px + 12px buffer */
+            padding-bottom: 1.5rem !important;
+          }
+        }
 
         #solutions-section .heading-wrapper {
           max-width: min(92vw, 870px) !important;
-          margin: 0 auto clamp(1.25rem, 2.5dvh, 2rem) !important;
+          margin: 0 auto clamp(1.1rem, 2.6dvh, 1.65rem) !important;
           padding-left: 1.5rem !important;
           padding-right: 1.5rem !important;
           flex-shrink: 0 !important;
         }
 
         #solutions-section .heading-wrapper h3 {
-          font-size: clamp(2rem, 3.6vw, 3.5rem) !important;
-          line-height: 1.08 !important;
-          letter-spacing: -0.03em !important;
+          font-size: clamp(2.25rem, 3.88vw, 3.5rem) !important;
+          line-height: 1.1 !important;
+          letter-spacing: -0.02em !important;
           font-family: 'HW Cigars', Georgia, serif !important;
           font-weight: 400 !important;
           color: #0C310A !important;
@@ -190,15 +197,15 @@ export const UseCaseSelector: React.FC = () => {
         #solutions-section .h-scroll-content {
           display: flex !important;
           align-items: center !important;
-          column-gap: clamp(16px, 1.5vw, 22px) !important;
+          column-gap: clamp(18px, 1.66vw, 24px) !important;
           height: auto !important;
-          padding-left: clamp(1.5rem, 4vw, 4rem) !important;
-          padding-right: clamp(1.5rem, 4vw, 4rem) !important;
+          padding-left: clamp(1.5rem, 4.4vw, 4rem) !important;
+          padding-right: clamp(1.5rem, 4.4vw, 4rem) !important;
         }
 
         #solutions-section .card-wrapper {
-          width: clamp(260px, 76vw, 310px) !important;
-          height: min(410px, 52dvh) !important;
+          width: clamp(270px, 78vw, 320px) !important;
+          height: min(420px, 54dvh) !important;
           aspect-ratio: auto !important;
           max-width: none !important;
           flex-shrink: 0 !important;
@@ -207,8 +214,8 @@ export const UseCaseSelector: React.FC = () => {
         }
         @media (min-width: 768px) {
           #solutions-section .card-wrapper {
-            width: clamp(260px, 24.5vw, 380px) !important;
-            height: min(480px, 55dvh) !important;
+            width: clamp(320px, 29.27vw, 424px) !important;
+            height: clamp(385px, calc(100dvh - 327px), 465px) !important;
           }
         }
 
@@ -217,20 +224,20 @@ export const UseCaseSelector: React.FC = () => {
           height: 100% !important;
           aspect-ratio: auto !important;
           max-height: none !important;
-          border-radius: 22px !important;
+          border-radius: 24px !important;
         }
 
         #solutions-section .card.illustration .card-inner,
         #solutions-section .card.illustration .card-front,
         #solutions-section .card.illustration .card-back {
-          border-radius: 22px !important;
+          border-radius: 24px !important;
         }
 
         #solutions-section .card.illustration .card-front {
           display: grid !important;
           grid-template-rows: 1fr auto !important;
-          row-gap: clamp(0.85rem, 1.8dvh, 1.25rem) !important;
-          padding: clamp(1.35rem, 2.2vw, 2rem) !important;
+          row-gap: clamp(1rem, 2dvh, 1.35rem) !important;
+          padding: clamp(1.5rem, 2.5vw, 2.25rem) !important;
           box-sizing: border-box !important;
           background-color: #FAF8F1 !important;
           border: 1px solid #DFDCD0 !important;
@@ -276,9 +283,9 @@ export const UseCaseSelector: React.FC = () => {
         #solutions-section .card.illustration .card-front .text-wrapper h5 {
           font-family: 'HW Cigars', Georgia, serif !important;
           font-weight: 400 !important;
-          font-size: clamp(1.375rem, 0.94vw + 1.15rem, 2rem) !important;
-          line-height: 1.2 !important;
-          letter-spacing: -0.025em !important;
+          font-size: clamp(1.5rem, 2.22vw, 2rem) !important;
+          line-height: 1.3 !important;
+          letter-spacing: -0.02em !important;
           color: #0C310A !important;
           text-align: center !important;
         }
@@ -328,18 +335,18 @@ export const UseCaseSelector: React.FC = () => {
 
         #solutions-section .card.illustration .card-back .text-wrapper h5 {
           font-family: 'HW Cigars', Georgia, serif !important;
-          font-size: clamp(1.375rem, 0.94vw + 1.15rem, 1.85rem) !important;
+          font-size: clamp(1.45rem, 2.1vw, 1.95rem) !important;
           font-weight: 400 !important;
-          line-height: 1.2 !important;
-          letter-spacing: -0.025em !important;
+          line-height: 1.25 !important;
+          letter-spacing: -0.02em !important;
           color: #0C310A !important;
-          margin-bottom: 0.35rem !important;
+          margin-bottom: 0.45rem !important;
           text-align: center !important;
         }
 
         #solutions-section .card.illustration .card-back .text-wrapper p {
-          font-size: 14px !important;
-          line-height: 1.4 !important;
+          font-size: 16px !important;
+          line-height: 1.5 !important;
           color: #664A42 !important;
           text-align: center !important;
         }
@@ -352,8 +359,8 @@ export const UseCaseSelector: React.FC = () => {
       {/* 100dvh sticky container với phân bổ chiều dọc co giãn mềm vw/dvh */}
       <div className="scroll-content sticky top-0 left-0 w-full h-[100dvh] flex flex-col justify-center overflow-hidden select-none">
         {/* Section Header */}
-        <div className="heading-wrapper max-w-[min(92vw,870px)] mx-auto px-6 mb-6 md:mb-8 shrink-0 text-center">
-          <h3 className="text-[clamp(2rem,3.6vw,3.5rem)] leading-[1.08] tracking-[-0.03em] font-serif font-normal text-[#0C310A] text-center max-w-[870px] mx-auto text-balance">
+        <div className="heading-wrapper max-w-[min(92vw,870px)] mx-auto px-6 mb-5 md:mb-6 shrink-0 text-center">
+          <h3 className="text-[clamp(2.25rem,3.88vw,3.5rem)] leading-[1.1] tracking-[-0.02em] font-serif font-normal text-[#0C310A] text-center max-w-[870px] mx-auto text-balance">
             Whatever type of place you have <br className="hidden md:inline" />in mind
           </h3>
         </div>

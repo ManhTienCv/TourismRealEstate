@@ -209,15 +209,15 @@ export const StandardsCatalogGrid: React.FC = () => {
       id="standards-section"
       className="card-slider relative w-full h-[350vh] bg-[#FAF7ED]"
     >
-      {/* Scoped CSS co giãn mềm vw/dvh để thẻ + tên mẫu nhà luôn nằm trọn thoáng trong 1 khung laptop */}
+      {/* Scoped CSS chuẩn HUTS: 3 thẻ chữ nhật ngang ~422x361px tại 1442x788, h3=56px, h5=32px, rounded-24px */}
       <style>{`
         #standards-section {
           padding-top: 0 !important;
         }
 
         #standards-section .scroll-content {
-          padding-top: clamp(4.25rem, 6dvh, 5rem) !important; /* Tránh Navbar che tiêu đề */
-          padding-bottom: clamp(1.75rem, 3.5dvh, 2.5rem) !important;
+          padding-top: 5.5rem !important;
+          padding-bottom: 1.5rem !important;
           display: flex !important;
           flex-direction: column !important;
           justify-content: center !important;
@@ -225,9 +225,28 @@ export const StandardsCatalogGrid: React.FC = () => {
           height: 100dvh !important;
           box-sizing: border-box !important;
         }
+        @media (min-width: 768px) {
+          #standards-section .scroll-content {
+            justify-content: flex-start !important;
+            padding-top: 98px !important; /* Đứng dưới Navbar 86px + 12px buffer */
+            padding-bottom: 1.5rem !important;
+          }
+        }
 
         #standards-section .heading-wrapper {
-          margin-bottom: clamp(0.9rem, 2dvh, 1.5rem) !important;
+          margin-bottom: clamp(1rem, 2.2dvh, 1.4rem) !important;
+        }
+
+        #standards-section .heading-wrapper h3 {
+          font-size: clamp(2.25rem, 3.88vw, 3.5rem) !important;
+          line-height: 1.1 !important;
+          letter-spacing: -0.02em !important;
+        }
+
+        #standards-section .heading-wrapper p {
+          font-size: 16px !important;
+          line-height: 1.5 !important;
+          max-width: 750px !important;
         }
 
         #standards-section .h-scroll-container {
@@ -240,65 +259,67 @@ export const StandardsCatalogGrid: React.FC = () => {
         }
 
         #standards-section .card-wrapper {
-          width: clamp(260px, 76vw, 300px) !important;
+          width: clamp(270px, 78vw, 310px) !important;
           height: auto !important;
           row-gap: 14px !important;
         }
         @media (min-width: 768px) {
           #standards-section .card-wrapper {
-            width: clamp(270px, 25.5vw, 390px) !important;
+            width: clamp(320px, 29.27vw, 424px) !important;
+            row-gap: 14px !important;
           }
         }
 
         #standards-section .card.standard {
           width: 100% !important;
-          height: min(330px, 46dvh) !important;
+          height: min(320px, 44dvh) !important;
           flex: none !important;
-          border-radius: 22px !important;
+          border-radius: 24px !important;
         }
         @media (min-width: 768px) {
           #standards-section .card.standard {
-            height: min(410px, 47dvh) !important;
+            height: clamp(290px, calc(100dvh - 427px), 365px) !important;
           }
         }
 
         #standards-section .card.standard .card-inner,
         #standards-section .card.standard .card-front,
         #standards-section .card.standard .card-back {
-          border-radius: 22px !important;
+          border-radius: 24px !important;
         }
 
         #standards-section .card.standard .card-back {
           background-color: #FFFFFF !important;
           border: 1px solid #57772E !important;
-          padding: 1.25rem !important;
+          padding: 1.5rem !important;
         }
 
         #standards-section .card-wrapper > h5 {
           text-align: left !important;
-          font-size: clamp(1.2rem, 1.55vw, 1.55rem) !important;
-          line-height: 1.2 !important;
+          font-size: clamp(1.5rem, 2.22vw, 2rem) !important;
+          line-height: 1.3 !important;
+          letter-spacing: -0.02em !important;
         }
 
         #standards-section .h-scroll-content {
-          gap: clamp(16px, 1.5vw, 22px) !important;
-          column-gap: clamp(16px, 1.5vw, 22px) !important;
-          padding-left: clamp(1.5rem, 4vw, 4rem) !important;
-          padding-right: clamp(1.5rem, 4vw, 4rem) !important;
+          gap: clamp(18px, 1.66vw, 24px) !important;
+          column-gap: clamp(18px, 1.66vw, 24px) !important;
+          padding-left: clamp(1.5rem, 4.4vw, 4rem) !important;
+          padding-right: clamp(1.5rem, 4.4vw, 4rem) !important;
         }
       `}</style>
 
-      {/* 100dvh sticky container co giãn mềm theo chiều cao màn hình */}
+      {/* 100dvh sticky container chuẩn HUTS */}
       <div className="scroll-content select-none flex flex-col justify-center">
         
         {/* Section Header */}
         <div className="heading-wrapper max-w-[min(92vw,870px)] mx-auto px-6">
           <div className="block-text">
             <div className="block-text-col">
-              <h3 className="text-[clamp(2rem,3.6vw,3.5rem)] leading-[1.08] tracking-[-0.03em] font-serif font-normal text-[#0C310A] text-center mb-3">
+              <h3 className="text-[clamp(2.25rem,3.88vw,3.5rem)] leading-[1.1] tracking-[-0.02em] font-serif font-normal text-[#0C310A] text-center mb-3">
                 It all starts with our Standards...
               </h3>
-              <p className="max-w-[780px] mx-auto text-center text-[clamp(0.95rem,1.2vw,1.15rem)] leading-[1.45] text-[#664A42] font-sans">
+              <p className="max-w-[750px] mx-auto text-center text-[15px] md:text-[16px] leading-[1.5] text-[#664A42] font-sans">
                 They’re more than home plans, they’re home products—designed for real land, real budgets, and real life. TIE Standards combine timeless design with construction-ready details, making it faster and easier to build a home that feels anything but standard.
               </p>
             </div>
@@ -320,24 +341,24 @@ export const StandardsCatalogGrid: React.FC = () => {
               return (
                 <div
                   key={item.slug}
-                  className="card-wrapper w-[clamp(260px,76vw,300px)] md:w-[clamp(270px,25.5vw,390px)] shrink-0 flex flex-col gap-[14px] group"
+                  className="card-wrapper w-[clamp(270px,78vw,310px)] md:w-[clamp(320px,29.27vw,424px)] shrink-0 flex flex-col gap-[14px] group"
                 >
                   <a
                     href={targetHref}
                     draggable={false}
-                    className="card standard block w-full h-[min(330px,46dvh)] md:h-[min(410px,48dvh)] rounded-[22px] [perspective:1000px] cursor-pointer no-underline"
+                    className="card standard block w-full h-[min(320px,44dvh)] md:h-[clamp(290px,calc(100dvh-427px),365px)] rounded-[24px] [perspective:1000px] cursor-pointer no-underline"
                     onClick={(e) => handleStandardClick(e, targetHref)}
                     onMouseEnter={() => handleCardMouseEnter(item.slug)}
                     onMouseMove={() => handleCardMouseMove(item.slug)}
                     onMouseLeave={handleCardMouseLeave}
                   >
                     <div
-                      className={`card-inner relative w-full h-full rounded-[22px] [transform-style:preserve-3d] transition-transform duration-[800ms] ease-[cubic-bezier(0.175,0.885,0.32,1.125)] ${
+                      className={`card-inner relative w-full h-full rounded-[24px] [transform-style:preserve-3d] transition-transform duration-[800ms] ease-[cubic-bezier(0.175,0.885,0.32,1.125)] ${
                         isFlipped ? '[transform:rotateY(180deg)]' : '[transform:rotateY(0deg)]'
                       }`}
                     >
                       {/* Front: Exterior Architectural Render */}
-                      <div className="card-front absolute inset-0 w-full h-full rounded-[22px] overflow-hidden [backface-visibility:hidden] bg-[#FFFDF6] border border-[#0C310A]/25">
+                      <div className="card-front absolute inset-0 w-full h-full rounded-[24px] overflow-hidden [backface-visibility:hidden] bg-[#FFFDF6] border border-[#0C310A]/25">
                         <figure className="w-full h-full">
                           <img
                             src={item.coverImg}
@@ -350,7 +371,7 @@ export const StandardsCatalogGrid: React.FC = () => {
                       </div>
 
                       {/* Back: 3D Axonometric Drawing on Pure White BG with Tags */}
-                      <div className="card-back absolute inset-0 w-full h-full rounded-[22px] overflow-hidden [backface-visibility:hidden] [transform:rotateY(180deg)] bg-[#FFFFFF] border border-[#57772E] flex flex-col justify-center items-center p-5">
+                      <div className="card-back absolute inset-0 w-full h-full rounded-[24px] overflow-hidden [backface-visibility:hidden] [transform:rotateY(180deg)] bg-[#FFFFFF] border border-[#57772E] flex flex-col justify-center items-center p-6">
                         <div className="image-wrapper w-full h-full pb-10 flex items-center justify-center">
                           <figure className="w-full h-full flex items-center justify-center">
                             <img
@@ -364,7 +385,7 @@ export const StandardsCatalogGrid: React.FC = () => {
                         </div>
 
                         {/* Nhãn thông số ở góc dưới */}
-                        <div className="tags-wrapper absolute bottom-[16px] left-[16px] right-[16px] flex flex-wrap items-start gap-[8px]">
+                        <div className="tags-wrapper absolute bottom-[18px] left-[18px] right-[18px] flex flex-wrap items-start gap-[8px]">
                           {item.tags.map((tag, tIdx) => (
                             <div
                               key={tIdx}
@@ -378,9 +399,9 @@ export const StandardsCatalogGrid: React.FC = () => {
                     </div>
                   </a>
 
-                  {/* Sibling h5 title below card: Căn trái, đổi màu xanh #57772E khi thẻ lật */}
+                  {/* Sibling h5 title below card: Căn trái, cỡ 32px chuẩn HUTS, đổi màu xanh #57772E khi thẻ lật */}
                   <h5
-                    className={`text-[clamp(1.2rem,1.55vw,1.55rem)] leading-[1.2] tracking-[-0.025em] font-serif font-normal text-left transition-colors duration-200 ease-[cubic-bezier(0.33,1,0.68,1)] ${
+                    className={`text-[clamp(1.5rem,2.22vw,2rem)] leading-[1.3] tracking-[-0.02em] font-serif font-normal text-left transition-colors duration-200 ease-[cubic-bezier(0.33,1,0.68,1)] ${
                       isFlipped ? 'text-[#57772E]' : 'text-[#0C310A]'
                     }`}
                   >

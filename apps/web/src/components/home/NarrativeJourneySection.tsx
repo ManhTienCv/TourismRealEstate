@@ -84,21 +84,21 @@ export const NarrativeJourneySection: React.FC = () => {
       {/* ========================================================= */}
       {/* MŨI TÊN SỐ 1 (MẪU A — MŨI TÊN XOẮN) TRƯỚC "WE DO IT ACROSS THE COUNTRY" */}
       {/* ========================================================= */}
-      <section className="divider-arrow flex justify-center items-center my-[-28px] lg:my-[-34px] relative z-10 pointer-events-none">
-        <div className="h-[clamp(140px,21dvh,210px)] w-auto">
+      <section className="divider-arrow flex justify-center items-center my-[-32px] lg:my-[-36px] relative z-10 pointer-events-none">
+        <div className="h-[clamp(155px,24dvh,215px)] w-auto">
           <DividerArrow variant="loop" />
         </div>
       </section>
 
       {/* ========================================================= */}
-      {/* KHỐI 1: "WE DO IT ACROSS THE COUNTRY" (LƯỚI 2 CỘT ĐỀU NHAU) */}
+      {/* KHỐI 1: "WE DO IT ACROSS THE COUNTRY" (LƯỚI 2 CỘT ĐẦY ĐẶN CHUẨN HUTS) */}
       {/* ========================================================= */}
-      <div className="max-w-[min(94vw,1360px)] mx-auto">
-        <div className="grid grid-cols-1 lg:grid-cols-2 items-center gap-10 lg:gap-14 xl:gap-20 px-[clamp(1.5rem,3.75vw,4rem)] py-8 lg:py-10">
+      <div className="max-w-[1440px] mx-auto">
+        <div className="grid grid-cols-1 lg:grid-cols-2 items-center gap-12 lg:gap-16 xl:gap-20 px-[clamp(1.5rem,4.4vw,4rem)] py-10 lg:py-12">
           
-          {/* CỘT TRÁI: KHUNG 3 ẢNH XẾP CHỒNG (co giãn mềm theo vw & 58dvh, luôn thoáng trên dưới) */}
+          {/* CỘT TRÁI: KHUNG 3 ẢNH XẾP CHỒNG (~536px tại 1442x788, khớp HUTS) */}
           <div className="flex justify-center lg:justify-start py-2 lg:pl-2">
-            <div className="relative w-[min(310px,82vw)] md:w-[min(clamp(300px,33vw,460px),58dvh)] aspect-square flex items-center justify-center select-none">
+            <div className="relative w-[min(320px,84vw)] md:w-[min(clamp(360px,38vw,548px),68dvh)] aspect-square flex items-center justify-center select-none">
               {cards.map((card, index) => {
                 const isTop = index === 0;
                 const pos = STACK_POSITIONS[index] || { rotate: 0, x: 0, y: 0, scale: 0.95 };
@@ -150,13 +150,13 @@ export const NarrativeJourneySection: React.FC = () => {
             </div>
           </div>
 
-          {/* CỘT PHẢI: BLOCK-TEXT & NÚT BẤM SEE OUR PROJECTS */}
-          <div className="block-text max-w-[500px]">
-            <h3 className="text-[clamp(2rem,3.2vw,3.15rem)] leading-[1.1] tracking-[-0.025em] font-serif font-normal text-[#0C310A] mb-5">
+          {/* CỘT PHẢI: BLOCK-TEXT & NÚT BẤM SEE OUR PROJECTS (h4=40px & p.large=22px chuẩn HUTS) */}
+          <div className="block-text max-w-[540px]">
+            <h3 className="text-[clamp(1.85rem,2.78vw,2.5rem)] leading-[1.1] tracking-[-0.02em] font-serif font-normal text-[#0C310A] mb-5">
               We do it across the country
             </h3>
 
-            <p className="large text-[clamp(1rem,1.25vw,1.1875rem)] leading-[1.45] text-[#664A42] mb-7">
+            <p className="large text-[clamp(1.05rem,1.525vw,1.375rem)] leading-[1.4] text-[#664A42] mb-7">
               We focused exclusively on delivering in rural locations. Coast-to-coast, TIE crafts beautiful properties through guidance, intent, and care. Have a specific area or state in mind? We've either built there, or will soon.
             </p>
 
@@ -177,27 +177,27 @@ export const NarrativeJourneySection: React.FC = () => {
       {/* ========================================================= */}
       {/* MŨI TÊN SỐ 2 (MẪU B — MŨI TÊN VẮT CHÉO TỪ PHẢI SANG TRÁI) */}
       {/* ========================================================= */}
-      <section className="divider-arrow flex justify-center items-center my-[-26px] lg:my-[-32px] relative z-10 pointer-events-none">
-        <div className="h-[clamp(130px,19dvh,200px)] w-auto">
+      <section className="divider-arrow flex justify-center items-center my-[-30px] lg:my-[-36px] relative z-10 pointer-events-none">
+        <div className="h-[clamp(150px,23dvh,210px)] w-auto">
           <DividerArrow variant="sweep" />
         </div>
       </section>
 
       {/* ========================================================= */}
-      {/* KHỐI 2: "USING A PROCESS BUILT AROUND YOU" (VỪA TRỌN 1 MÀN HÌNH 1200x680 / 1280x720) */}
+      {/* KHỐI 2: "USING A PROCESS BUILT AROUND YOU" (h4=40px, p.large=22px, Sherpa đầy đặn ~536px) */}
       {/* ========================================================= */}
-      <div id="process-section" className="max-w-[min(92vw,1240px)] mx-auto">
-        <div className="grid grid-cols-1 lg:grid-cols-2 items-center gap-8 lg:gap-12 xl:gap-14 px-4 sm:px-6 md:px-10 py-6 lg:py-8">
+      <div id="process-section" className="max-w-[1340px] mx-auto">
+        <div className="grid grid-cols-1 lg:grid-cols-2 items-center gap-10 lg:gap-14 xl:gap-16 px-[clamp(1.5rem,4.4vw,4rem)] py-8 lg:py-10">
           
           {/* CỘT TRÁI: BLOCK-TEXT & NÚT BẤM HOW IT WORKS */}
-          <div className="block-text max-w-[440px] lg:justify-self-center">
-            <h3 className="text-[clamp(1.9rem,3.1vw,3.1rem)] leading-[1.1] tracking-[-0.025em] font-serif font-normal text-[#0C310A] mb-4 lg:mb-5">
+          <div className="block-text max-w-[445px] lg:justify-self-center">
+            <h3 className="text-[clamp(1.85rem,2.78vw,2.5rem)] leading-[1.1] tracking-[-0.02em] font-serif font-normal text-[#0C310A] mb-5">
               Using a process built
               <br />
               around you
             </h3>
 
-            <p className="large text-[clamp(0.975rem,1.25vw,1.1875rem)] leading-[1.45] text-[#664A42] mb-6 lg:mb-7">
+            <p className="large text-[clamp(1.05rem,1.525vw,1.375rem)] leading-[1.4] text-[#664A42] mb-7">
               We deliver properties differently think of us as your sherpa on the path to your perfect property. Our people-first process goes far beyond floor plans—we coordinate every player needed to take you from a spark of an idea to raw land to a finished home. It's a start-to-finish approach that's proven, vetted, and simply the best way to build.
             </p>
 
@@ -217,7 +217,7 @@ export const NarrativeJourneySection: React.FC = () => {
             <img
               src="/illustrations/process-sherpa-fireplace.svg"
               alt="Architectural sherpa enjoying tea by a cozy fireplace"
-              className="w-[clamp(280px,34vw,480px)] max-w-full max-h-[56dvh] h-auto object-contain select-none pointer-events-none"
+              className="w-[clamp(340px,38vw,548px)] max-w-full max-h-[68dvh] h-auto object-contain select-none pointer-events-none"
             />
           </div>
 

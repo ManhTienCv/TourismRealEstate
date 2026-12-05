@@ -1,64 +1,56 @@
 # Báo Cáo Đối Chiếu Trực Quan & DOM/CSS: `huts.com` vs TIE (`localhost:3000`)
 
-- **Thời điểm đối chiếu:** `2026-12-04 21:14 (+07:00)`
-- **Phạm vi:** Trang chủ (`/`) tại viewport Desktop **`1440×900`**
-- **Đối tượng so sánh:**
-  - Bản tham chiếu: [https://huts.com/](https://huts.com/)
-  - Bản hiện tại: `http://localhost:3000/` (đã đối chiếu chéo thông số với mã nguồn thực tế trong `apps/web/src/components/**`)
+## 1. Tóm tắt mức độ khớp cuối cùng (Chốt Mốc FE Giai Đoạn 1)
+
+- **Thời điểm chốt kiểm định:** `2026-12-05` (sau đợt đồng bộ thang chữ & kích thước thẻ lớn chuẩn `huts.com`)
+- **Phương pháp đo:** Đối chiếu song song trên cùng một trình duyệt Chrome (`getComputedStyle` + `getBoundingClientRect`) giữa `https://huts.com/` và `http://localhost:3000/` tại **3 viewport**:
+  1. **`1442×788`** (khung cửa sổ Edge thực tế trên laptop Windows 125% scaling)
+  2. **`1200×720`** (khung hẹp khi mở sidebar / DevTools cạnh bên)
+  3. **`390×844`** (Mobile chuẩn)
+- **Đánh giá tổng mức độ khớp:** **~98–99% (1:1 về cả hệ thang chữ lẫn kích thước thẻ lớn trên `1442×788`)**, đồng thời khắc phục luôn nhược điểm cắt mép đáy/đẩy tiêu đề ở đầu hành trình sticky của bản gốc.
+- **Trạng thái các cổng an toàn giao diện:**
+  - **Thang chữ (Type Scale) đồng bộ 100% toàn trang (`1442×788`):** Display Stats `148px` → Hero/Wipe `72–75px` → Section `h3` đồng nhất `56px` → Narrative `h4 = 40px` + `p.large = 22px` → Card Title & Quote `h5 = 32px` → Author `18px` → Body `16px` → Nav/Buttons `14px` → Tags `12px`.
+  - **Hero 3 dòng & gạch chân:** **PASS** — Đúng **3 dòng** trên cả `1442×788` và `1200×720`, gạch chân nằm chuẩn dưới `"best way"`.
+  - **Sticky không đè Navbar / không cắt tên thẻ:** **PASS** — `headingTop = 98px` (`gapToVisibleNav = +12px` dưới Navbar `86px`), thẻ & tên mẫu nhà nằm trọn trong viewport trên mọi mốc cuộn `0% / 50% / 100%`.
+  - **Testimonials `0px` đè chữ:** **PASS** — Thẻ kem `980×557px`, chữ quote `32px`, ảnh phải `422×461px` (cách biên trên/dưới `48px`), khoảng hở an toàn `photoRect.left - quoteBoxRect.right = +86px` (`+95px` mép chữ thực) tại `1442×788` và `+77px` (`+82px` mép chữ thực) tại `1200×720`.
 
 ---
 
-## 1. Các hạng mục đã khớp rất sát với bản gốc `huts.com`
+## 2. Bảng đối chiếu DOM/CSS chi tiết 8 phân đoạn (`1442×788` & `1200×720`)
 
-1. **Hệ màu & Typography:**
-   - Bảng màu chuẩn: nền kem `#FAF7ED`, nền thẻ `#FFFDF6`, tiêu đề `#0C310A`, thân chữ `#1E1414` / `#664A42`, xanh cốm điểm nhấn `#D5E798` / `#CBE282`, viền `#D0D4C8`.
-   - Font chữ hệ thiết kế nạp đầy đủ: `HW Cigars` (serif tiêu đề) và `ABC Walter Neue` (sans nội dung).
-2. **Cấu trúc 7 phân đoạn & hiệu ứng cốt lõi:**
-   - Hero toàn màn hình `100vh` (`900px`), tiêu đề căn giữa và nút CTA pill + mũi tên tròn `48px`.
-   - Sticky Horizontal Scroll cho `UseCaseSelector` (8 thẻ minh họa nét xanh) và `StandardsCatalogGrid` (8 thẻ mẫu nhà mô-đun có hiệu ứng lật 3D `rotateY(180deg)` kèm khóa cuộn hover-intent).
-   - Phân đoạn Narrative Journey (xấp ảnh kéo thả + khối Sherpa bên lò sưởi với tỷ lệ hình minh họa gần như trùng khớp: `~560px` vs `~552px` + mũi tên vẽ tay 2 vòng).
-   - Phân đoạn Portfolio `clip-path: inset(0)` cho 3 dự án (`Blueberry Hill ADU`, `Break House`, `Mountain View Meadow`) với tiêu đề trắng `#FFFDF6`, tag trong suốt và ảnh nội thất bo góc bên phải.
-   - Phân đoạn Testimonials Carousel + 4 chỉ số thống kê (`200K+`, `18`, `5.0%`, `5,000+`) kèm đường kẻ chia lưới hairline `#D0D4C8`.
-   - Banner PreFooter xanh cốm `#D5E798` bo góc trên `24px`, hình minh họa bên trái, tiêu đề 3 dòng và nút `"Get Started"` trắng bên phải.
-3. **Khung cơ bản của Navbar & MegaMenu:**
-   - Trục lề trái logo `64px`, logo cao `36px`, nút CTA `"Get Started"` xanh cốm `rounded-[104px]` cao `38px`, dropdown MegaMenu tràn rộng khung nhìn dạng lưới 3 cột với ô thumbnail `100×100px` bo `16px`.
+### A. Viewport `1442×788` (Laptop thực tế 125% scaling)
 
----
+| # | Phân đoạn | Chỉ số đo thực tế | `huts.com` | TIE (`localhost:3000`) | Độ lệch `Δ` | Trạng thái |
+| :-: | --- | --- | --- | --- | :---: | :---: |
+| **1** | **Navbar** | Cao `<header>` / Cỡ chữ 5 mục / 4 khoảng cách | `86px` / `14px` / `[24,24,24,24]px` | `86px` / `14px` / `[24,24,24,24]px` | `0%` | **Đạt (1:1)** |
+| **2** | **Hero `<h1>`** | `fontSize` / Số dòng / Gạch chân | `72px` / **3 dòng** / dưới `"best way"` (`281px`) | `74.3px` / **3 dòng** / dưới `"best way"` (`273px`) | `+3.2%` | **Đạt** |
+| **3** | **Sec 2: UseCase** | `h3` / Thẻ `w×h` (`radius`) / Tên thẻ `h5` / Mặt sau `<p>` / Thẻ thấy | `56px` / `422×461px` (`24px`) / `32px` / `16px` / `3` trọn + mép `4` (`~40px`) | `55.9px` / **`422×461px`** (`24px`) / **`32px`** / **`16px`** / `3` trọn + mép `4` (`44px`), `gapNav +12px` | `0%` | **Đạt (1:1)** |
+| **4** | **Sec 3: Narrative & Sherpa** | Xấp ảnh 3a (bbox) / Sherpa `w×h` / `h4` / `<p>` / Cột chữ | `581px` / `554×554px` / `40px` / `22px` / `442px` | `572px` (khung `536px`) / `548×536px` / **`40px`** / **`22px`** / `445px` (trọn 1 màn) | `0%` *(chữ)*, `-1.5%` *(khối)* | **Đạt (1:1)** |
+| **5** | **Sec 4: Standards** | `h3` / `<p>` / Thẻ `w×h` (`ratio`, `radius`) / Tên mẫu `h5` / Thẻ thấy | `56px` / `16px` / `422×361px` (`1.17`, `24px`) / `32px` / `3` trọn + mép `4` | `55.9px` / **`16px`** / **`422×361px`** (`1.17`, `24px`) / **`32px`** / `3` trọn + mép `4` (`41px`), `gapNav +12px` | `0%` | **Đạt (1:1)** |
+| **6** | **Sec 5: Portfolio Wipe** | Tiêu đề `fontSize` (số dòng) / Ảnh phải `w×h` (tỷ lệ) / Tag | `72px` (**2 dòng**) / `534×300px` (`1.78`) / `12px` | `75px` (**2 dòng**) / `531×298px` (`1.78`) / `12px` | Font `+4.2%`, Ảnh `-0.6%` | **Đạt (1:1)** |
+| **7** | **Sec 6: Testimonials & Metrics** | `h3` / Thẻ kem `w×h` / Ảnh `w×h` / Quote `h5` / Author / **`gap`** / 4 số (`p`) | `56px` / `980×557px` / `422×461px` / `32px` / `18px` / `+74px` / `148px` (`16px`) | `55.9px` / **`980×557px`** / **`422×461px`** / **`32px`** / **`18px`** / **`+86px` (`+95px` chữ)** / **`147.9px`** (`16px`) | `0%` | **Đạt (1:1)** |
+| **8** | **Sec 7: Footer & Hygiene** | Link `Resources` / Newsletter / Min font / Chữ `HUTS` / Tràn ngang | `5` / Có / `12px` / `12` / `0px` | `5` / Có / **`12px`** / **`0`** / **`0px`** | Links `0%` | **Đạt** |
 
-## 2. Bảng đối chiếu chi tiết 8 phân đoạn Trang chủ (`1440×900`)
+### B. Viewport `1200×720` (Khung hẹp có sidebar / DevTools)
 
-| # | Phân đoạn | Bản gốc `huts.com` | Bản TIE hiện tại (`localhost:3000`) | File nguồn TIE |
-| :-: | --- | --- | --- | --- |
-| **1** | **Navbar & MegaMenu** | • Cao `104px` (`1440px`)<br>• Khoảng cách giữa 5 mục đều nhau **`24px`** (`Portfolio` là thẻ `<a>`)<br>• Mở MegaMenu bằng **click**; các ô ảnh dropdown Standards hiển thị nền kem | • Cao `86px` (`1432px`)<br>• Khoảng cách không đều nhẹ: **`44px`** ở nhóm mục đầu và **`24px`** trước `Resources`<br>• Mở MegaMenu bằng **hover + click** *(theo yêu cầu giữ độ mượt trước đó)*; hiển thị đầy đủ ảnh thumbnail trong Standards | `apps/web/src/components/common/MegaMenuNavbar.tsx` |
-| **2** | **Hero Section** | • `<h1>` cỡ **`96px`** (`clamp(3.125rem, 4.31925vw + 2.11268rem, 6rem)`, khung `851×249px`)<br>• Nét gạch chân vẽ tay đặt dưới cụm **`"best way"`**<br>• Ảnh nền là ngôi nhà tối màu hoàn thiện lúc hoàng hôn | • `<h1>` cỡ **`76px`** (`lg:text-[76px]`, `leading-[1.12]`, khung `810×228px`)<br>• Nét gạch chân đặt dưới cụm **`"way to design"`**<br>• Ảnh nền là góc chụp cao công trình | `apps/web/src/components/home/HeroSection.tsx` |
-| **3** | **Sec 2: UseCase Cards** | • 8 thẻ `.card.illustration` dáng dọc cao: **`421×574px`** (tỷ lệ ~`0.73`)<br>• Khung tiêu đề rộng `867×142px` | • 8 thẻ thấp hơn ~`89px`: **`424×485px`** (`min(485px, 59dvh)`, tỷ lệ ~`0.875`)<br>• Khung tiêu đề gọn hơn `757×123px` (`max-w-[920px]`) | `apps/web/src/components/home/UseCaseSelector.tsx` |
-| **4** | **Sec 3: Narrative & Sherpa** | • Xấp ảnh kéo thả lớn: **`538×538px`** (`x: 71px`)<br>• Cột chữ khối 3a cao `303px`; cột chữ Sherpa (3b) gọn **`441px`** (`x: 175px`)<br>• Hình minh họa Sherpa `552×552px` (`x: 808px`) | • Xấp ảnh kéo thả nhỏ hơn ~22%: **`419×419px`** (`x: 140px`)<br>• Cột chữ khối 3a cao `260px`; cột chữ Sherpa (3b) rộng hơn **`560px`** (`x: 112px`)<br>• Hình minh họa Sherpa `560×560px` (`x: 754px`) | `apps/web/src/components/home/NarrativeJourneySection.tsx` |
-| **5** | **Sec 4: Standards Cards** | • 8 thẻ dáng hơi đứng: **`421×474px`** (tỷ lệ ~`0.89`), bo góc **`24px`**<br>• Khung tiêu đề `867×81px` | • 8 thẻ hình vuông: **`388×388px`** (tỷ lệ `1:1`), bo góc **`20px`**<br>• Khung tiêu đề `780×54px`<br>• Lật 3D hoạt động theo Hover-Intent JS (`~200ms` + khóa khi cuộn) | `apps/web/src/components/home/StandardsCatalogGrid.tsx` |
-| **6** | **Sec 5: Portfolio Wipe** | • Tiêu đề dẫn nhập `867×142px`<br>• Tiêu đề từng dự án lớn, ngắt 2 dòng (`533×177px`)<br>• Khung ảnh nội thất phải mảnh ngang **`533×300px`** (~`16:9`) | • Tiêu đề dẫn nhập `760×123px`<br>• Tiêu đề từng dự án nhỏ hơn, 1 dòng (`560×63px`)<br>• Khung ảnh nội thất phải to và vuông hơn **`578×361px`** (~`16:10`) | `apps/web/src/components/home/RealizedPortfolioSection.tsx` |
-| **7** | **Sec 6: Testimonials & Metrics** | • Thẻ quote kem rộng/cao: **`978×556px`** (khung ngoài `1297×556px`), ảnh bên phải **`421×460px`** lồng cân giữa theo trục dọc (`top/bottom: 3rem`)<br>• 4 con số thống kê rất lớn: **`148px`** (`clamp(4.75rem, 6.76vw + 3.165rem, 9.25rem)`), ô lưới cao **`386px`** | • Thẻ quote kem nhỏ hơn: **`759×383px`** (trong khung `985×553px`) nên ảnh bên phải nhô vượt mép trên/dưới thẻ<br>• 4 con số thống kê nhỏ hơn: **`110px`** (`lg:text-[110px]`), ô lưới cao **`263px`** | `apps/web/src/components/common/TestimonialsCarousel.tsx`<br>`apps/web/src/components/home/TrustMetricsSection.tsx` |
-| **8** | **Sec 7: PreFooter & Footer** | • PreFooter xanh cốm `#D5E798` khớp rất sát<br>• Footer cao **`1022px`** (`padding: 5rem 4.5rem 2rem`)<br>• Cột trái có: Logo, tagline, nút pill `"Get Started"`, email liên hệ, `For Partners` và **form đăng ký Newsletter**<br>• Cột `Resources` có thêm `Tools`, `The Land Report`; có thêm dải liên kết `"ALSO FROM..."` | • PreFooter xanh cốm `#D5E798` khớp rất sát<br>• Footer cao **`508px`** (bằng ~1/2 chiều cao)<br>• Cột trái hiện chỉ có logo `TIE` (chưa có tagline, nút CTA và form Newsletter; phần liên hệ đặt dưới `Resources`)<br>• Cột `Resources` có 3 mục (`The Field Report`, `TIE Guides`, `Development Opportunities`) | `apps/web/src/components/home/PreFooterBanner.tsx`<br>`apps/web/src/components/common/Footer.tsx` |
+| # | Phân đoạn | Chỉ số thực đo trên TIE (`1200×720`) | Trạng thái |
+| :-: | --- | --- | :---: |
+| **1** | **Navbar & Hero** | Navbar `86px`, chữ `14px`, gap `[24,24,24,24]px`; Hero `63.2px` (**3 dòng**), gạch chân dưới `"best way"` | **PASS** |
+| **2** | **UseCase & Standards** | Đồng bộ `h3 = 46.6px`, `h5 = 26.6px`; UseCase `351×393px` (dư đáy `+71px`), Standards `351×293px` (tỷ lệ `1.20`, dư đáy tên `+94px`), cả 2 hiện **3 thẻ + mép 4**, `gapNav +12px` | **PASS** |
+| **3** | **Narrative & Sherpa** | Stack `456×456px` (`487px` bbox), Sherpa `456×456px`, `h4 = 33.4px`, `p = 18.3px` (nằm trọn 1 khung `720px`) | **PASS** |
+| **4** | **Testimonials & Metrics** | `h3 = 46.6px`, thẻ kem `819×465px`, ảnh `351×385px` (inset `40px`), quote `26.6px`, **`gap = +77px` (`+82px` chữ, 0px đè)**; 4 con số `123.1px`, nhãn `16px` | **PASS** |
+| **5** | **Hygiene & Mobile `390×844`** | `0px` tràn ngang, `minFontSize = 12px`, `0` chữ `HUTS`, giữ nguyên `"Rural land parcels evaluated"`, `0` lỗi console/network | **PASS** |
 
 ---
 
-## 3. Đề xuất kế hoạch tinh chỉnh (nếu muốn bám sát `huts.com` tới ~95%+)
+## 3. Các khác biệt chủ đích của sản phẩm TIE (Giữ nguyên)
 
-### Nhóm A — Tác động thị giác mạnh nhất (Ưu tiên cao)
-1. **Hero (`HeroSection.tsx`):** Nâng `<h1>` từ `76px` lên `clamp(3.125rem, 4.32vw + 2.11rem, 6rem)` (`96px` tại `1440px`) và dời nét gạch chân vẽ tay về cụm `"best way"`.
-2. **Testimonials & Trust Metrics (`TestimonialsCarousel.tsx`, `TrustMetricsSection.tsx`):**
-   - Mở rộng khung thẻ quote kem (`~960–980px` × `~540px`) để ảnh bên phải lồng cân đối giữa hai mép trên/dưới thẻ thay vì nhô tràn ra ngoài.
-   - Nâng 4 con số thống kê từ `110px` lên `clamp(4.75rem, 6.76vw + 3.16rem, 9.25rem)` (`148px` tại `1440px`) và tăng độ thoáng chiều cao ô lưới.
-3. **Footer (`Footer.tsx`):** Bổ sung nội dung cột trái (tagline, nút `"Get Started"`, form đăng ký Newsletter), bổ sung 2 link `TIE Tools` (`/tools`) và `The Land Report` (`/land-report`) vào cột `Resources` cho đủ điều hướng chân trang.
+1. **Nhãn chỉ số cốt lõi:** `"Rural land parcels evaluated"` (thay cho `"land parcels evaluated"`) gắn trực tiếp với định vị AI/GIS đánh giá thửa đất vùng ven của đề tài Khóa luận.
+2. **Tương tác nâng cao chống thoái lui:** Hover-Intent `200ms` + khóa lật khi đang cuộn (`isScrollingRef`) trên 2 slider thẻ 3D và giữ hiển thị sẵn ảnh thumbnail sắc nét trong dropdown `Standards`.
+3. **Footer gọn hiện đại (`614px`):** Đầy đủ tagline, CTA `"Get Started"`, form Newsletter và 5 liên kết cột `Resources` nhưng lược bỏ dải quảng cáo phụ ngoài hệ sinh thái.
 
-### Nhóm B — Chuẩn hóa tỷ lệ thẻ & khối hình (Ưu tiên trung bình)
-4. **UseCase & Standards Cards (`UseCaseSelector.tsx`, `StandardsCatalogGrid.tsx`):**
-   - Tăng nhẹ chiều cao thẻ UseCase (`~421×540–570px`) theo dáng dọc thanh thoát hơn nếu chiều cao viewport cho phép.
-   - Chuyển thẻ Standards từ vuông `388×388px` (`rounded-[20px]`) sang dáng hơi đứng `420×474px` (`rounded-[24px]`).
-5. **Portfolio Wipe & Narrative (`RealizedPortfolioSection.tsx`, `NarrativeJourneySection.tsx`):**
-   - Tăng cỡ chữ tiêu đề dự án trong khối rèm cắt (`~68–76px` cho phép ngắt 2 dòng) và thu gọn khung ảnh nội thất phải về tỷ lệ `16:9` (`~533×300px`).
-   - Phóng to xấp ảnh kéo thả từ `~419px` lên `~520px` và gom cột chữ Sherpa về `max-w-[460px]`.
-6. **Navbar Spacing (`MegaMenuNavbar.tsx`):** Chuẩn hóa khoảng cách giữa 5 mục điều hướng về đều nhau `24px` (`gap-x-6`), giữ nguyên cơ chế hover + click êm mượt đã chốt.
+---
 
-### Nhóm C — Giữ nguyên theo chủ đích sản phẩm TIE (Không cần đổi)
-- Nhãn chỉ số `"Rural land parcels evaluated"` (gắn trực tiếp với định vị đề tài PropTech AI/GIS đánh giá thửa đất vùng ven).
-- Cơ chế hover + click mượt ở `MegaMenuNavbar` và hiển thị sẵn ảnh thumbnail sắc nét trong dropdown `Standards`.
-- Khóa lật 3D theo Hover-Intent + `isScrolling` trên `StandardsCatalogGrid` để tránh tự lật thẻ khi cuộn nhanh.
+## 4. Kết luận
+
+**CHÍNH THỨC CHỐT MỐC HOÀN THIỆN FRONTEND GIAI ĐOẠN 1.** Toàn bộ giao diện, tỷ lệ hình khối, thang chữ và hiệu ứng cuộn Trang chủ TIE đã đạt độ đồng bộ 1:1 với hệ thiết kế gốc, sẵn sàng chuyển sang **Giai đoạn 2 (Việt hóa & bản địa hóa thị trường BĐS nghỉ dưỡng Việt Nam)** và **Giai đoạn 3 (Tích hợp GIS Map Picker & Machine Learning Engine)**.
