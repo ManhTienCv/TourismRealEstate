@@ -282,3 +282,13 @@
 | **Đợt 2** | `FE-03`, `FE-04` (`HousingSolution`, `About`), `FE-05`, `FE-06`, `FE-08`, `FE-09` (`LandReport`), `FE-10` (`PortfolioCard`, `GuideCard`, `LandReport`) | `/portfolio?view=grid`, `/guides`, `/developments` đủ `1` thẻ `<h1>`; chiều cao nội dung thẻ cùng hàng giảm từ `44px`/`42px` về **`0px`**; `/developments` & `/tools` lề trái **`64px` = `logoLeft 64px`**; `/housing-solutions/starter-home` đạt **`h1 74.88px > h2 71.68px`**; nút `Subscribe` Weekly Dispatch `/land-report` đạt `borderRadius = 9999px`; `minMainFont = 12px` trên cả `1440` và `390`. |
 | **Đợt 3** | `FE-04` (`AuthPage`), `FE-07`, `FE-10` (`PortfolioDetail`, `StandardsCatalogGrid`), `FE-13`, `FE-14` | `/standards/adus` gallery 2 cột đạt **`imgRatioDelta = 0.00`** (`1.33` đều 4 ảnh), **`colHeightDelta = 0px`** (`986px` vs `986px`, xóa hụt đáy `528px`); tag Mobile trên `/portfolio/dalewood-road` & `/` đạt **`12px`**; `/developments/apple-tree-close` `.a2` `alignItems = center`, `.ay`/`.as` `alignItems = stretch` (`ayHeightDelta = 0px`, `asHeightDelta = 0px` trên Desktop); `/auth/*` & `/space-planner` đạt **`h1 = 32px` Desktop / `28px` Mobile**, `/space-planner` hiển thị rõ title `"Space Planner — Sign in — TIE Tools"` và ngữ cảnh Auth Gate. |
 
+---
+
+## 6. Trạng thái Khóa Cứng Mốc Frontend (FE v1 Freeze)
+
+- **`FE v1 Milestone: FROZEN (8.5/10)`**
+- **Ngày chốt:** `2026-12-05`
+- **Xác nhận CI/CD:** Pipeline GitHub Actions `build-and-lint` (`.github/workflows/ci.yml`) đã chuẩn hóa thứ tự phụ thuộc monorepo (`@tie/shared` → `prisma generate` → `lint/typecheck` → `@tie/api` → `@tie/web`) và kiểm chứng xanh **100% (`exit code 0`)**.
+- **Chính sách bảo toàn:** Kể từ mốc này, giao diện public của `@tie/web` được khóa cứng theo `FE Freeze Policy (v1 — Locked)` trong `GEMINI.md` để tập trung triển khai Backend, PostGIS và Machine Learning Engine.
+
+

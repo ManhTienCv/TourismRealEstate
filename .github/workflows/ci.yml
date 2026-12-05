@@ -22,23 +22,19 @@ jobs:
           cache: 'npm'
 
       - name: Install dependencies
-        env:
-          DATABASE_URL: "postgresql://postgres:postgres@localhost:5432/tie_db?schema=public"
         run: npm ci
-
-      - name: Generate Prisma client
-        env:
-          DATABASE_URL: "postgresql://postgres:postgres@localhost:5432/tie_db?schema=public"
-        run: npm run db:generate
 
       - name: Build shared packages
         run: npm run build --workspace=@tie/shared
+
+      - name: Generate Prisma client
+        run: npm run db:generate
+
+      - name: Lint and typecheck workspaces
+        run: npm run lint
 
       - name: Build API backend
         run: npm run build --workspace=@tie/api
 
       - name: Build Web frontend
         run: npm run build --workspace=@tie/web
-
-      - name: Lint verification
-        run: npm run lint

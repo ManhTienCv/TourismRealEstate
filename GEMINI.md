@@ -28,6 +28,12 @@ Dự án là một nền tảng PropTech tích hợp 2 phân hệ gắn kết ch
 - **Giai đoạn 2:** Việt hóa toàn bộ nội dung/ngôn ngữ giao diện, chuyển đổi dữ liệu và bối cảnh sang thị trường bất động sản nghỉ dưỡng vùng ven Việt Nam (Ba Vì, Sóc Sơn, Lương Sơn - Hòa Bình, Đà Lạt, Bảo Lộc...).
 - **Giai đoạn 3:** Xây dựng trọn vẹn luồng tương tác Configurator (Bản đồ GIS tương tác + Tích hợp API Học máy đánh giá đất & Đề xuất mẫu nhà) và Backend/PostGIS phục vụ chấm điểm và xuất báo cáo Pro-Forma.
 
+## FE Freeze Policy (v1 — Locked)
+- **Trạng thái chốt mốc (`2026-12-05`):** Toàn bộ giao diện Frontend `@tie/web` đã hoàn thiện kiểm định toàn diện và **KHÓA CỨNG ở mốc v1 (8.5/10)**.
+- **Quy tắc bắt buộc cho các giai đoạn tiếp theo (Backend NestJS, PostgreSQL/PostGIS, Python ML, Admin):**
+  1. **Cấm tự ý sửa UI đã khóa:** TUYỆT ĐỐI KHÔNG tự ý thay đổi layout, CSS, kích thước thẻ, thang typography, animation, `MegaMenuNavbar`, `Footer` hay trang `404` của các trang public hiện có.
+  2. **Chỉ thay tầng Data/API khi tích hợp:** Khi kết nối dữ liệu động từ Backend/ML, chỉ cập nhật tầng gọi API (`apps/web/src/api/**`, hooks/state lấy dữ liệu) và giữ nguyên 100% cấu trúc DOM/UI đã chốt, trừ khi người dùng có yêu cầu mở khóa nâng cấp giao diện rõ ràng.
+
 ---
 
 # QUY CHUẨN FRONTEND & ANIMATION (BẮT BUỘC TUÂN THỦ 100%)
