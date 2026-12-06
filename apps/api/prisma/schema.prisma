@@ -1,10 +1,12 @@
-datasource db {
-  provider = "postgresql"
-  url      = env("DATABASE_URL")
+generator client {
+  provider        = "prisma-client-js"
+  previewFeatures = ["postgresqlExtensions"]
 }
 
-generator client {
-  provider = "prisma-client-js"
+datasource db {
+  provider   = "postgresql"
+  url        = env("DATABASE_URL")
+  extensions = [postgis]
 }
 
 enum LandStatus {
@@ -13,42 +15,71 @@ enum LandStatus {
   evaluating
 }
 
-model HousingSolution {
-  id          String   @id @default(uuid())
-  name        String
-  slug        String   @unique
-  tagline     String
-  description String
-  svgIconUrl  String   @map("svg_icon_url")
-  createdAt   DateTime @default(now()) @map("created_at")
-  updatedAt   DateTime @updatedAt @map("updated_at")
+enum UserRole {
+  CLIENT
+  ADMIN
+}
 
-  standardPlans     SolutionStandardPlan[]
-  portfolioProjects PortfolioProject[]
-  projectEstimates  ProjectEstimate[]
+enum LeadSubmissionType {
+  QUIZ
+  CONTACT
+  NEWSLETTER
+}
+
+enum LandReportKind {
+  LAND_REPORT
+  TOWN_GUIDE
+}
+
+model HousingSolution {
+  id           String   @id @default(uuid())
+  name         String
+  slug         String   @unique
+  tagline      String
+  description  String
+  svgIconUrl   String   @map("svg_icon_url")
+  buyerPersona String   @default("") @map("buyer_persona")
+  heroImageUrl String   @default("") @map("hero_image_url")
+  accentColor  String?  @map("accent_color")
+  metadataJson Json     @default("{}") @map("metadata_json")
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  standardPlans            SolutionStandardPlan[]
+  portfolioProjects        PortfolioProject[]
+  developmentOpportunities DevelopmentOpportunity[]
+  projectEstimates         ProjectEstimate[]
 
   @@map("housing_solutions")
 }
 
 model StandardPlan {
-  id               String   @id @default(uuid())
-  name             String
-  slug             String   @unique
-  tagline          String
-  bedrooms         Float
-  bathrooms        Float
-  sqftArea         Int      @map("sqft_area")
-  baseCostPerSqft  Decimal  @map("base_cost_per_sqft") @db.Decimal(10, 2)
-  exteriorImageUrl String   @map("exterior_image_url")
-  axon3dImageUrl   String   @map("axon_3d_image_url")
-  floorplan2dUrl   String   @map("floorplan_2d_url")
-  specsJson        Json     @map("specs_json") // JSONB: dimensions, roof pitch, structural zones
-  createdAt        DateTime @default(now()) @map("created_at")
-  updatedAt        DateTime @updatedAt @map("updated_at")
+  id                String   @id @default(uuid())
+  name              String
+  slug              String   @unique
+  code              String   @default("")
+  tagline           String
+  description       String   @default("")
+  bedrooms          Float
+  bathrooms         Float
+  sqftArea          Int      @map("sqft_area")
+  moduleCount       Int      @default(1) @map("module_count")
+  baseCostPerSqft   Decimal  @map("base_cost_per_sqft") @db.Decimal(10, 2)
+  baseHardCost      Int      @default(0) @map("base_hard_cost")
+  baseTimelineWeeks Int      @default(16) @map("base_timeline_weeks")
+  exteriorImageUrl  String   @map("exterior_image_url")
+  axon3dImageUrl    String   @map("axon_3d_image_url")
+  floorplan2dUrl    String   @map("floorplan_2d_url")
+  specsJson         Json     @map("specs_json")
+  createdAt         DateTime @default(now()) @map("created_at")
+  updatedAt         DateTime @updatedAt @map("updated_at")
 
-  housingSolutions  SolutionStandardPlan[]
-  portfolioProjects PortfolioProject[]
-  projectEstimates  ProjectEstimate[]
+  housingSolutions         SolutionStandardPlan[]
+  portfolioProjects        PortfolioProject[]
+  developmentOpportunities DevelopmentOpportunity[]
+  spacePlans               SpacePlan[]
+  projectEstimates         ProjectEstimate[]
+  landEvaluations          LandSuitabilityEvaluation[]
 
   @@map("standard_plans")
 }
@@ -66,24 +97,271 @@ model SolutionStandardPlan {
 }
 
 model PortfolioProject {
-  id                String   @id @default(uuid())
+  id                String                               @id @default(uuid())
   title             String
-  slug              String   @unique
+  slug              String                               @unique
   location          String
-  actualSqft        Int      @map("actual_sqft")
-  standardPlanId    String   @map("standard_plan_id")
-  housingSolutionId String   @map("housing_solution_id")
-  clientName        String   @map("client_name")
-  clientQuote       String   @map("client_quote")
-  heroImageUrl      String   @map("hero_image_url")
-  galleryUrls       Json     @map("gallery_urls") // JSONB: array of image URLs and captions
-  createdAt         DateTime @default(now()) @map("created_at")
-  updatedAt         DateTime @updatedAt @map("updated_at")
+  status            String?
+  actualSqft        Int                                  @default(0) @map("actual_sqft")
+  bedrooms          Float?
+  bathrooms         Float?
+  standardPlanId    String?                              @map("standard_plan_id")
+  housingSolutionId String?                              @map("housing_solution_id")
+  clientName        String                               @default("") @map("client_name")
+  clientQuote       String                               @default("") @map("client_quote")
+  heroImageUrl      String                               @map("hero_image_url")
+  mobileImageUrl    String?                              @map("mobile_image_url")
+  hidePage          Boolean                              @default(false) @map("hide_page")
+  orderRank         String?                              @map("order_rank")
+  galleryUrls       Json                                 @default("[]") @map("gallery_urls")
+  categoriesJson    Json                                 @default("[]") @map("categories_json")
+  pageModulesJson   Json?                                @map("page_modules_json")
+  metadataJson      Json                                 @default("{}") @map("metadata_json")
+  latitude          Float?
+  longitude         Float?
+  geom              Unsupported("geometry(Point, 4326)")?
+  createdAt         DateTime                             @default(now()) @map("created_at")
+  updatedAt         DateTime                             @updatedAt @map("updated_at")
 
-  standardPlan    StandardPlan    @relation(fields: [standardPlanId], references: [id])
-  housingSolution HousingSolution @relation(fields: [housingSolutionId], references: [id])
+  standardPlan    StandardPlan?    @relation(fields: [standardPlanId], references: [id], onDelete: SetNull)
+  housingSolution HousingSolution? @relation(fields: [housingSolutionId], references: [id], onDelete: SetNull)
 
+  @@index([geom], type: Gist, map: "idx_portfolio_projects_geom_gist")
+  @@index([status])
   @@map("portfolio_projects")
+}
+
+model DevelopmentOpportunity {
+  id                String                               @id @default(uuid())
+  title             String
+  slug              String                               @unique
+  readableLocation  String                               @map("readable_location")
+  summary           String                               @default("")
+  imageUrl          String                               @map("image_url")
+  isCustomHtml      Boolean                              @default(false) @map("is_custom_html")
+  customHtml        String?                              @map("custom_html")
+  categoriesJson    Json                                 @default("[]") @map("categories_json")
+  tabbedNavJson     Json?                                @map("tabbed_nav_json")
+  pageModulesJson   Json?                                @map("page_modules_json")
+  seoJson           Json?                                @map("seo_json")
+  standardPlanId    String?                              @map("standard_plan_id")
+  housingSolutionId String?                              @map("housing_solution_id")
+  latitude          Float?
+  longitude         Float?
+  geom              Unsupported("geometry(Point, 4326)")?
+  createdAt         DateTime                             @default(now()) @map("created_at")
+  updatedAt         DateTime                             @updatedAt @map("updated_at")
+
+  standardPlan    StandardPlan?    @relation(fields: [standardPlanId], references: [id], onDelete: SetNull)
+  housingSolution HousingSolution? @relation(fields: [housingSolutionId], references: [id], onDelete: SetNull)
+
+  @@index([geom], type: Gist, map: "idx_development_opportunities_geom_gist")
+  @@map("development_opportunities")
+}
+
+model GuideCategory {
+  id        String   @id @default(uuid())
+  slug      String   @unique
+  title     String
+  sortOrder Int      @default(0) @map("sort_order")
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  articles GuideArticleCategory[]
+
+  @@map("guide_categories")
+}
+
+model GuideArticle {
+  id            String    @id @default(uuid())
+  slug          String    @unique
+  title         String
+  publishedDate String    @default("") @map("published_date")
+  publishedAt   DateTime? @map("published_at")
+  author        String    @default("")
+  heroImageUrl  String    @default("") @map("hero_image_url")
+  excerpt       String    @default("")
+  contentBlocks Json      @default("[]") @map("content_blocks")
+  createdAt     DateTime  @default(now()) @map("created_at")
+  updatedAt     DateTime  @updatedAt @map("updated_at")
+
+  categories GuideArticleCategory[]
+
+  @@index([publishedDate])
+  @@map("guide_articles")
+}
+
+model GuideArticleCategory {
+  id              String @id @default(uuid())
+  guideArticleId  String @map("guide_article_id")
+  guideCategoryId String @map("guide_category_id")
+
+  guideArticle  GuideArticle  @relation(fields: [guideArticleId], references: [id], onDelete: Cascade)
+  guideCategory GuideCategory @relation(fields: [guideCategoryId], references: [id], onDelete: Cascade)
+
+  @@unique([guideArticleId, guideCategoryId])
+  @@map("guide_article_categories")
+}
+
+model LandReportArticle {
+  id              String         @id @default(uuid())
+  slug            String         @unique
+  kind            LandReportKind
+  categoryLabel   String         @map("category_label")
+  townGuideNumber String?        @map("town_guide_number")
+  areaName        String?        @map("area_name")
+  region          String?
+  dateLabel       String         @map("date_label")
+  monthGroup      String         @map("month_group")
+  sortOrderLatest Int            @default(0) @map("sort_order_latest")
+  topScore        Int            @default(0) @map("top_score")
+  readTime        String         @map("read_time")
+  title           String
+  subtitle        String
+  coverImageUrl   String         @map("cover_image_url")
+  keyTakeaways    Json           @default("[]") @map("key_takeaways")
+  sections        Json           @default("[]")
+  createdAt       DateTime       @default(now()) @map("created_at")
+  updatedAt       DateTime       @updatedAt @map("updated_at")
+
+  notes LandReportNote[]
+
+  @@index([kind, sortOrderLatest])
+  @@map("land_report_articles")
+}
+
+model LandReportNote {
+  id        String   @id @default(uuid())
+  code      String   @unique
+  articleId String   @map("article_id")
+  author    String
+  dateLabel String   @map("date_label")
+  body      String
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  article LandReportArticle @relation(fields: [articleId], references: [id], onDelete: Cascade)
+
+  @@map("land_report_notes")
+}
+
+model User {
+  id               String   @id @default(uuid())
+  email            String   @unique
+  passwordHash     String   @map("password_hash")
+  fullName         String   @map("full_name")
+  phone            String?
+  role             UserRole @default(CLIENT)
+  refreshTokenHash String?  @map("refresh_token_hash")
+  createdAt        DateTime @default(now()) @map("created_at")
+  updatedAt        DateTime @updatedAt @map("updated_at")
+
+  spacePlans       SpacePlan[]
+  leadSubmissions  LeadSubmission[]
+  projectEstimates ProjectEstimate[]
+  landEvaluations  LandSuitabilityEvaluation[]
+
+  @@map("users")
+}
+
+model SpacePlan {
+  id                String                               @id @default(uuid())
+  userId            String                               @map("user_id")
+  standardPlanId    String                               @map("standard_plan_id")
+  name              String                               @default("Untitled Plan")
+  previewMode       String                               @default("axon") @map("preview_mode")
+  selectedBedrooms  String                               @default("2 Beds") @map("selected_bedrooms")
+  selectedAddons    Json                                 @default("[]") @map("selected_addons")
+  changeNotes       String                               @default("") @map("change_notes")
+  computedSqft      Int                                  @map("computed_sqft")
+  estimatedCostLow  Int                                  @map("estimated_cost_low")
+  estimatedCostHigh Int                                  @map("estimated_cost_high")
+  latitude          Float?
+  longitude         Float?
+  geom              Unsupported("geometry(Point, 4326)")?
+  createdAt         DateTime                             @default(now()) @map("created_at")
+  updatedAt         DateTime                             @updatedAt @map("updated_at")
+
+  user         User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  standardPlan StandardPlan @relation(fields: [standardPlanId], references: [id])
+
+  @@index([userId])
+  @@index([geom], type: Gist, map: "idx_space_plans_geom_gist")
+  @@map("space_plans")
+}
+
+model LeadSubmission {
+  id              String             @id @default(uuid())
+  type            LeadSubmissionType
+  email           String
+  fullName        String?            @map("full_name")
+  phone           String?
+  locationText    String?            @map("location_text")
+  partnershipType String?            @map("partnership_type")
+  payload         Json               @default("{}")
+  userId          String?            @map("user_id")
+  createdAt       DateTime           @default(now()) @map("created_at")
+  updatedAt       DateTime           @updatedAt @map("updated_at")
+
+  user User? @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([type, email])
+  @@map("lead_submissions")
+}
+
+model LandParcel {
+  id             String                                 @id @default(uuid())
+  parcelCode     String                                 @unique @map("parcel_code")
+  title          String?
+  regionCode     String                                 @map("region_code")
+  addressText    String?                                @map("address_text")
+  areaM2         Float                                  @map("area_m2")
+  elevationM     Float                                  @map("elevation_m")
+  slopeDeg       Float                                  @map("slope_deg")
+  aspectDeg      Float?                                 @map("aspect_deg")
+  ndvi           Float
+  mndwi          Float
+  distRoadM      Float                                  @map("dist_road_m")
+  distPowerM     Float                                  @map("dist_power_m")
+  distWaterM     Float?                                 @map("dist_water_m")
+  floodRiskIndex Float                                  @default(0) @map("flood_risk_index")
+  latitude       Float
+  longitude      Float
+  geom           Unsupported("geometry(Point, 4326)")?
+  boundary       Unsupported("geometry(Polygon, 4326)")?
+  sourceMetaJson Json?                                  @map("source_meta_json")
+  createdAt      DateTime                               @default(now()) @map("created_at")
+  updatedAt      DateTime                               @updatedAt @map("updated_at")
+
+  evaluations LandSuitabilityEvaluation[]
+
+  @@index([geom], type: Gist, map: "idx_land_parcels_geom_gist")
+  @@index([boundary], type: Gist, map: "idx_land_parcels_boundary_gist")
+  @@index([regionCode])
+  @@map("land_parcels")
+}
+
+model LandSuitabilityEvaluation {
+  id                String   @id @default(uuid())
+  referenceCode     String   @unique @map("reference_code")
+  landParcelId      String   @map("land_parcel_id")
+  userId            String?  @map("user_id")
+  recommendedPlanId String   @map("recommended_plan_id")
+  suitabilityScore  Float    @map("suitability_score")
+  grade             String   @default("B_GOOD")
+  subScoresJson     Json     @default("{}") @map("sub_scores_json")
+  rankedPlansJson   Json     @default("[]") @map("ranked_plans_json")
+  costEstimateJson  Json     @default("{}") @map("cost_estimate_json")
+  modelVersion      String   @default("v1.0.0") @map("model_version")
+  engineMode        String   @default("deterministic-fallback") @map("engine_mode")
+  createdAt         DateTime @default(now()) @map("created_at")
+
+  landParcel       LandParcel        @relation(fields: [landParcelId], references: [id], onDelete: Cascade)
+  user             User?             @relation(fields: [userId], references: [id], onDelete: SetNull)
+  recommendedPlan  StandardPlan      @relation(fields: [recommendedPlanId], references: [id])
+  projectEstimates ProjectEstimate[]
+
+  @@map("land_suitability_evaluations")
 }
 
 model ProjectEstimate {
@@ -91,15 +369,20 @@ model ProjectEstimate {
   referenceCode     String     @unique @map("reference_code")
   clientName        String     @map("client_name")
   clientEmail       String     @map("client_email")
+  clientPhone       String?    @map("client_phone")
   housingSolutionId String     @map("housing_solution_id")
   standardPlanId    String     @map("standard_plan_id")
+  userId            String?    @map("user_id")
+  landEvaluationId  String?    @map("land_evaluation_id")
   landStatus        LandStatus @map("land_status")
-  customConfig      Json       @map("custom_config") // JSONB: terrain, finish_tier, cladding, addons[]
-  costBreakdown     Json       @map("cost_breakdown") // JSONB: hard_cost, site_cost, soft_cost, contingency, total_cost
+  customConfig      Json       @map("custom_config")
+  costBreakdown     Json       @map("cost_breakdown")
   createdAt         DateTime   @default(now()) @map("created_at")
 
-  housingSolution HousingSolution @relation(fields: [housingSolutionId], references: [id])
-  standardPlan    StandardPlan    @relation(fields: [standardPlanId], references: [id])
+  housingSolution HousingSolution            @relation(fields: [housingSolutionId], references: [id])
+  standardPlan    StandardPlan               @relation(fields: [standardPlanId], references: [id])
+  user            User?                      @relation(fields: [userId], references: [id], onDelete: SetNull)
+  landEvaluation  LandSuitabilityEvaluation? @relation(fields: [landEvaluationId], references: [id], onDelete: SetNull)
 
   @@map("project_estimates")
 }
@@ -108,8 +391,9 @@ model FieldReport {
   id                 String   @id @default(uuid())
   projectCode        String   @unique @map("project_code")
   clientEmail        String   @map("client_email")
-  currentStage       Int      @map("current_stage") // 1 to 6
-  stageHistory       Json     @map("stage_history") // JSONB: 6-stage lifecycle details, inspection signs, timestamps
+  currentStage       Int      @map("current_stage")
+  stageHistory       Json     @map("stage_history")
+  reportPayload      Json?    @map("report_payload")
   estimatedBudget    Decimal  @map("estimated_budget") @db.Decimal(12, 2)
   actualSpent        Decimal  @map("actual_spent") @db.Decimal(12, 2)
   variancePercentage Float    @map("variance_percentage")

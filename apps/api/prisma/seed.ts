@@ -1,591 +1,906 @@
-import { PrismaClient, LandStatus } from '@prisma/client';
+import * as crypto from 'crypto';
+import * as fs from 'fs';
+import * as path from 'path';
+import * as vm from 'vm';
+import * as ts from 'typescript';
+import {
+  LandReportKind,
+  LandStatus,
+  Prisma,
+  PrismaClient,
+  UserRole,
+} from '@prisma/client';
+import {
+  SEED_FIELD_REPORT,
+  SEED_HOUSING_SOLUTIONS as SHARED_SOLUTIONS,
+  SEED_STANDARD_PLANS as SHARED_PLANS,
+} from '@tie/shared';
 
 const prisma = new PrismaClient();
 
-export const SEED_HOUSING_SOLUTIONS = [
-  {
-    id: 'sol-starter-home',
-    name: 'Starter Home',
-    slug: 'starter-home',
-    tagline: 'High-design architectural simplicity for first-time builders.',
-    description:
-      'Eliminate first-time builder anxiety. Pre-engineered modular floor plans, fixed-fee offsite predictability, and timeless Scandinavian materials designed to grow alongside your family or equity.',
-    svgIconUrl: 'https://cdn.jsdelivr.net/gh/lucide-icons/lucide/icons/home.svg',
-  },
-  {
-    id: 'sol-forever-home',
-    name: 'Forever Home',
-    slug: 'forever-home',
-    tagline: 'Generous light-filled modular living designed for multi-decade permanence.',
-    description:
-      'Engineered with commercial-grade timber posts, quadruple-sealed building envelopes, age-in-place zero-threshold transitions, cathedral gathering halls, and private acoustic wings.',
-    svgIconUrl: 'https://cdn.jsdelivr.net/gh/lucide-icons/lucide/icons/shield.svg',
-  },
-  {
-    id: 'sol-second-home',
-    name: 'Second Home',
-    slug: 'second-home',
-    tagline: 'Escape the city to a low-maintenance, turn-key natural refuge.',
-    description:
-      'Lock-and-leave simplicity with smart seasonal freeze drain downs, fire-resistant standing seam metal exteriors, and panoramic framed apertures that dissolve into wild topography.',
-    svgIconUrl: 'https://cdn.jsdelivr.net/gh/lucide-icons/lucide/icons/compass.svg',
-  },
-  {
-    id: 'sol-hybrid-home',
-    name: 'Hybrid Home',
-    slug: 'hybrid-home',
-    tagline: 'Acoustically isolated studios and creative workspaces built for remote focus.',
-    description:
-      'Intentionally partitioned floor layouts featuring an architectural breezeway or acoustic vestibule separating client meetings and creative studio work from domestic living quarters.',
-    svgIconUrl: 'https://cdn.jsdelivr.net/gh/lucide-icons/lucide/icons/briefcase.svg',
-  },
-  {
-    id: 'sol-adu',
-    name: 'ADU',
-    slug: 'adu',
-    tagline: 'Fast-track backyard dwellings for rental income, aging parents, or guest suites.',
-    description:
-      'Compliant with state-wide ADU pre-approved building bylaws. Rapid crane deployment without disturbing your primary residence lawn or requiring months of loud framing crews.',
-    svgIconUrl: 'https://cdn.jsdelivr.net/gh/lucide-icons/lucide/icons/layers.svg',
-  },
-  {
-    id: 'sol-investment-property',
-    name: 'Investment Property',
-    slug: 'investment-property',
-    tagline: 'High-durability rental cash-flow assets optimized for long-term ROI.',
-    description:
-      'Engineered specifically for short-term and mid-term rental operations. High-impact commercial finishes, programmable digital access control, lockable owner cupboards, and robust commercial MEP systems.',
-    svgIconUrl: 'https://cdn.jsdelivr.net/gh/lucide-icons/lucide/icons/trending-up.svg',
-  },
-  {
-    id: 'sol-micro-hospitality',
-    name: 'Micro-Hospitality',
-    slug: 'micro-hospitality',
-    tagline: 'Bespoke clusters of architectural cabins for boutique eco-resorts.',
-    description:
-      'Modular cabin constellations sharing central utility cores or operating entirely off-grid with localized solar micro-grids, compost bio-digesters, and communal cedar hot tubs.',
-    svgIconUrl: 'https://cdn.jsdelivr.net/gh/lucide-icons/lucide/icons/tent.svg',
-  },
-  {
-    id: 'sol-multi-gen-compound',
-    name: 'Multi-Gen Compound',
-    slug: 'multi-gen-compound',
-    tagline: 'Connected pavilions honoring autonomy and closeness under one roofline.',
-    description:
-      'Multiple modular wings linked by covered cedar breezeways, communal outdoor kitchens, and central courtyard gardens. Offers independent privacy for in-laws or grown children with shared heritage gathering space.',
-    svgIconUrl: 'https://cdn.jsdelivr.net/gh/lucide-icons/lucide/icons/users.svg',
-  },
-];
+const SOLUTION_ICONS: Record<string, string> = {
+  'starter-home': 'https://cdn.jsdelivr.net/gh/lucide-icons/lucide/icons/home.svg',
+  'forever-home': 'https://cdn.jsdelivr.net/gh/lucide-icons/lucide/icons/shield.svg',
+  'second-home': 'https://cdn.jsdelivr.net/gh/lucide-icons/lucide/icons/compass.svg',
+  'hybrid-home': 'https://cdn.jsdelivr.net/gh/lucide-icons/lucide/icons/briefcase.svg',
+  adu: 'https://cdn.jsdelivr.net/gh/lucide-icons/lucide/icons/layers.svg',
+  'investment-property': 'https://cdn.jsdelivr.net/gh/lucide-icons/lucide/icons/trending-up.svg',
+  'micro-hospitality': 'https://cdn.jsdelivr.net/gh/lucide-icons/lucide/icons/tent.svg',
+  'multi-gen-compound': 'https://cdn.jsdelivr.net/gh/lucide-icons/lucide/icons/users.svg',
+};
 
-export const SEED_STANDARD_PLANS = [
-  {
-    id: 'plan-adu',
-    name: 'ADU',
-    slug: 'adu',
-    tagline: 'Precision micro-dwelling for backyard density and serene living.',
-    bedrooms: 1.0,
-    bathrooms: 1.0,
-    sqftArea: 480,
-    baseCostPerSqft: 370.0,
-    exteriorImageUrl: 'https://images.unsplash.com/photo-1518780664697-55e3ad937233?auto=format&fit=crop&w=1400&q=80',
-    axon3dImageUrl: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1400&q=80&sat=-100&contrast=120',
-    floorplan2dUrl: 'https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1400&q=80',
-    specsJson: {
-      footprint: { widthFt: 16, lengthFt: 30 },
-      ceilingHeightFt: 10.5,
-      roofPitch: 'Flat / Slight Mono-Shed (1:12)',
-      moduleCount: 1,
-      structuralZones: ['Studio Living/Sleeping', 'Concealed Kitchenette Galley', 'Full Skylit Bath'],
-      windowSystem: 'Triple-pane European Tilt & Turn',
-      passiveHouseRating: 'ACH50 < 0.6',
-    },
-    solutionSlugs: ['adu', 'starter-home', 'micro-hospitality'],
-  },
-  {
-    id: 'plan-small-bar',
-    name: 'Small Bar',
-    slug: 'small-bar',
-    tagline: 'Linear efficiency with vaulted cathedral volume and panoramic vistas.',
-    bedrooms: 1.0,
-    bathrooms: 1.0,
-    sqftArea: 640,
-    baseCostPerSqft: 350.0,
-    exteriorImageUrl: 'https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1400&q=80',
-    axon3dImageUrl: 'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1400&q=80&sat=-100&contrast=120',
-    floorplan2dUrl: 'https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=1400&q=80',
-    specsJson: {
-      footprint: { widthFt: 16, lengthFt: 40 },
-      ceilingHeightFt: 13.0,
-      roofPitch: 'Symmetric Cathedral Gable (8:12)',
-      moduleCount: 2,
-      structuralZones: ['Cathedral Great Room & Hearth', 'Chefs Linear Galley', 'Private Primary Suite'],
-      windowSystem: 'Continuous 16ft Glazed Slider Wall',
-      passiveHouseRating: 'ACH50 < 0.55',
-    },
-    solutionSlugs: ['starter-home', 'second-home', 'micro-hospitality'],
-  },
-  {
-    id: 'plan-medium-bar',
-    name: 'Medium Bar',
-    slug: 'medium-bar',
-    tagline: 'Two-bedroom architectural linear elegance for balanced modern living.',
-    bedrooms: 2.0,
-    bathrooms: 2.0,
-    sqftArea: 1100,
-    baseCostPerSqft: 305.0,
-    exteriorImageUrl: 'https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1400&q=80',
-    axon3dImageUrl: 'https://images.unsplash.com/photo-1518780664697-55e3ad937233?auto=format&fit=crop&w=1400&q=80&sat=-100&contrast=120',
-    floorplan2dUrl: 'https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1400&q=80',
-    specsJson: {
-      footprint: { widthFt: 22, lengthFt: 50 },
-      ceilingHeightFt: 12.5,
-      roofPitch: 'Cathedral Gable (6:12)',
-      moduleCount: 2,
-      structuralZones: ['Acoustic Split Bedrooms', 'Central Kitchen Island Core', 'Dual En-suite Baths'],
-      windowSystem: 'Bifacial North/South Cross-Glazing',
-      passiveHouseRating: 'ACH50 < 0.5',
-    },
-    solutionSlugs: ['starter-home', 'second-home', 'investment-property'],
-  },
-  {
-    id: 'plan-big-bar',
-    name: 'Big Bar',
-    slug: 'big-bar',
-    tagline: 'Expansive three-bedroom modernist barn for family life and hospitality.',
-    bedrooms: 3.0,
-    bathrooms: 2.5,
-    sqftArea: 1650,
-    baseCostPerSqft: 282.0,
-    exteriorImageUrl: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1400&q=80',
-    axon3dImageUrl: 'https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1400&q=80&sat=-100&contrast=120',
-    floorplan2dUrl: 'https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=1400&q=80',
-    specsJson: {
-      footprint: { widthFt: 26, lengthFt: 64 },
-      ceilingHeightFt: 14.0,
-      roofPitch: 'Vaulted Scissor Truss (8:12)',
-      moduleCount: 3,
-      structuralZones: ['34ft Open Great Room', 'Owners Wing with Soaking Tub', 'Children/Guest Wing', 'Scullery & Mudroom'],
-      windowSystem: 'Continuous Clerestory Ribbon Windows',
-      passiveHouseRating: 'ACH50 < 0.48',
-    },
-    solutionSlugs: ['forever-home', 'second-home', 'investment-property'],
-  },
-  {
-    id: 'plan-dogtrot',
-    name: 'Dogtrot',
-    slug: 'dogtrot',
-    tagline: 'Modern reimagining of the regional vernacular breezeway home.',
-    bedrooms: 3.0,
-    bathrooms: 2.5,
-    sqftArea: 1850,
-    baseCostPerSqft: 281.0,
-    exteriorImageUrl: 'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1400&q=80',
-    axon3dImageUrl: 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1400&q=80&sat=-100&contrast=120',
-    floorplan2dUrl: 'https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1400&q=80',
-    specsJson: {
-      footprint: { widthFt: 32, lengthFt: 62 },
-      ceilingHeightFt: 13.5,
-      roofPitch: 'Continuous Standing Seam Bridge (7:12)',
-      moduleCount: 4,
-      structuralZones: ['Living/Dining Pavilion', '16ft Sheltered Outdoor Dogtrot Hearth', 'Isolated Work/Sleeping Wing'],
-      windowSystem: 'Quadruple Weather-sealed Lift & Slide Panels',
-      passiveHouseRating: 'ACH50 < 0.45',
-    },
-    solutionSlugs: ['hybrid-home', 'forever-home', 'second-home', 'multi-gen-compound'],
-  },
-  {
-    id: 'plan-small-l',
-    name: 'Small L',
-    slug: 'small-l',
-    tagline: 'Sheltered private micro-courtyard framing mountain and garden vistas.',
-    bedrooms: 2.0,
-    bathrooms: 2.0,
-    sqftArea: 1350,
-    baseCostPerSqft: 292.0,
-    exteriorImageUrl: 'https://images.unsplash.com/photo-1499793983690-e29da59ef1c2?auto=format&fit=crop&w=1400&q=80',
-    axon3dImageUrl: 'https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1400&q=80&sat=-100&contrast=120',
-    floorplan2dUrl: 'https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=1400&q=80',
-    specsJson: {
-      footprint: { widthFt: 38, lengthFt: 46 },
-      ceilingHeightFt: 12.0,
-      roofPitch: 'Dual Mono-Shed Inward Sloping (3:12)',
-      moduleCount: 3,
-      structuralZones: ['Inward Protected Courtyard', 'Linear Culinary Gallery', 'Autonomous Studio/Bedroom'],
-      windowSystem: 'Zero-post 90-degree Glazed Corner',
-      passiveHouseRating: 'ACH50 < 0.52',
-    },
-    solutionSlugs: ['starter-home', 'hybrid-home', 'second-home'],
-  },
-  {
-    id: 'plan-big-l',
-    name: 'Big L',
-    slug: 'big-l',
-    tagline: 'Grand perimeter architecture embracing a central swimming or dining terrace.',
-    bedrooms: 4.0,
-    bathrooms: 3.5,
-    sqftArea: 2200,
-    baseCostPerSqft: 277.0,
-    exteriorImageUrl: 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1400&q=80',
-    axon3dImageUrl: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1400&q=80&sat=-100&contrast=120',
-    floorplan2dUrl: 'https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1400&q=80',
-    specsJson: {
-      footprint: { widthFt: 54, lengthFt: 58 },
-      ceilingHeightFt: 14.5,
-      roofPitch: 'Symmetric Cathedral Wings (8:12)',
-      moduleCount: 4,
-      structuralZones: ['750 sqft Sheltered Pool Terrace', 'Secluded Northern Primary Wing', 'Multi-Gen Junior Suite', 'Wine Storage & Scullery'],
-      windowSystem: 'Thermally Broken Structural Curtain Wall',
-      passiveHouseRating: 'ACH50 < 0.44',
-    },
-    solutionSlugs: ['forever-home', 'multi-gen-compound', 'investment-property'],
-  },
-  {
-    id: 'plan-village',
-    name: 'Village',
-    slug: 'village',
-    tagline: 'Multi-pavilion architectural constellation for multi-gen or hospitality estate.',
-    bedrooms: 5.0,
-    bathrooms: 4.5,
-    sqftArea: 3200,
-    baseCostPerSqft: 275.0,
-    exteriorImageUrl: 'https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=1400&q=80',
-    axon3dImageUrl: 'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1400&q=80&sat=-100&contrast=120',
-    floorplan2dUrl: 'https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=1400&q=80',
-    specsJson: {
-      footprint: { widthFt: 75, lengthFt: 85 },
-      ceilingHeightFt: 15.0,
-      roofPitch: 'Tri-Pavilion Cathedral Gable (8:12)',
-      moduleCount: 6,
-      structuralZones: ['Main Gathering Pavilion', 'Sleeping Sanctuary Wing', 'Two Guest Pod Studios', 'Covered Cedar Boardwalk Commons'],
-      windowSystem: 'Commercial Grade Acoustic Triple Glazing',
-      passiveHouseRating: 'ACH50 < 0.42',
-    },
-    solutionSlugs: ['multi-gen-compound', 'micro-hospitality', 'forever-home'],
-  },
-];
+const PLAN_SOLUTION_PIVOTS: Record<string, string[]> = {
+  adu: ['adu', 'starter-home', 'micro-hospitality'],
+  'small-bar': ['starter-home', 'second-home', 'micro-hospitality'],
+  'medium-bar': ['starter-home', 'second-home', 'investment-property'],
+  'big-bar': ['forever-home', 'second-home', 'investment-property'],
+  dogtrot: ['hybrid-home', 'forever-home', 'second-home', 'multi-gen-compound'],
+  'small-l': ['starter-home', 'hybrid-home', 'second-home'],
+  'big-l': ['forever-home', 'multi-gen-compound', 'investment-property'],
+  village: ['multi-gen-compound', 'micro-hospitality', 'forever-home'],
+};
 
-export const SEED_PORTFOLIO_PROJECTS = [
-  {
-    id: 'proj-blueberry-hill',
-    title: 'Blueberry Hill ADU',
-    slug: 'blueberry-hill-adu',
-    location: 'Great Barrington, Massachusetts',
-    actualSqft: 480,
-    standardPlanSlug: 'adu',
-    housingSolutionSlug: 'adu',
-    clientName: 'Sarah & Noah Greenfield',
-    clientQuote:
-      'The crane hoisted the entire home over our century-old maple trees and placed it onto helical piers in under 3 hours. It is easily the highest-quality building on our property.',
-    heroImageUrl: 'https://images.unsplash.com/photo-1518780664697-55e3ad937233?auto=format&fit=crop&w=1600&q=80',
-    galleryUrls: [
-      { url: 'https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1200&q=80', caption: 'Interior natural birch ply built-in cabinetry' },
-      { url: 'https://images.unsplash.com/photo-1507089947368-19c1da9775ae?auto=format&fit=crop&w=1200&q=80', caption: 'Curbless bathroom with overhead skylight' },
-    ],
-  },
-  {
-    id: 'proj-break-house',
-    title: 'Break House',
-    slug: 'break-house',
-    location: 'Rhinebeck, New York',
-    actualSqft: 640,
-    standardPlanSlug: 'small-bar',
-    housingSolutionSlug: 'starter-home',
-    clientName: 'Julian & Maya Sterling',
-    clientQuote:
-      'As first-time homebuilders, the horror stories from friends had us terrified. TIE gave us real numbers up front that did not change. The finished house feels like an architectural masterpiece.',
-    heroImageUrl: 'https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1600&q=80',
-    galleryUrls: [
-      { url: 'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1200&q=80', caption: 'Vaulted Scandinavian living hall with soapstone hearth' },
-      { url: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80', caption: 'Integrated cedar patio deck overlooking orchard' },
-    ],
-  },
-  {
-    id: 'proj-mountain-view-meadow',
-    title: 'Mountain View Meadow',
-    slug: 'mountain-view-meadow',
-    location: 'Woodstock, New York',
-    actualSqft: 1850,
-    standardPlanSlug: 'dogtrot',
-    housingSolutionSlug: 'second-home',
-    clientName: 'Marcus & Elena Vance',
-    clientQuote:
-      'TIE transformed what would have been an excruciating two-year rural build into a calm 22-week timeline. Seeing the crane place the central dogtrot module in single morning was unforgettable.',
-    heroImageUrl: 'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1600&q=80',
-    galleryUrls: [
-      { url: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80', caption: 'Open breezeway living pavilion with mountain view' },
-      { url: 'https://images.unsplash.com/photo-1600566752355-35792bedcfea?auto=format&fit=crop&w=1200&q=80', caption: 'European white oak custom kitchen millwork' },
-      { url: 'https://images.unsplash.com/photo-1600585154363-67eb9e2e2099?auto=format&fit=crop&w=1200&q=80', caption: 'Charred Shou Sugi Ban exterior rainscreen' },
-    ],
-  },
-  {
-    id: 'proj-creekside-compound',
-    title: 'Creekside Compound',
-    slug: 'creekside-compound',
-    location: 'Healdsburg, California',
-    actualSqft: 2200,
-    standardPlanSlug: 'big-l',
-    housingSolutionSlug: 'forever-home',
-    clientName: 'David & Catherine Chen',
-    clientQuote:
-      'The L-geometry creates an oasis of stillness against valley winds. Having our acoustic work studio connected yet completely isolated from the children’s wing gave us our sanctuary.',
-    heroImageUrl: 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1600&q=80',
-    galleryUrls: [
-      { url: 'https://images.unsplash.com/photo-1600585152220-90363fe7e115?auto=format&fit=crop&w=1200&q=80', caption: 'Sheltered courtyard terrace with integrated plunge pool' },
-      { url: 'https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1200&q=80', caption: 'Continuous corner glass slider wall' },
-    ],
-  },
-];
+const SOLUTION_CATEGORY_ID_TO_SLUG: Record<string, string> = {
+  'bdbe0b53-e452-4350-9c8b-fb4c901321fe': 'adu',
+  '7e80fb78-0d01-44a3-a6ef-dd1d476c3174': 'starter-home',
+  '07a4e30f-7e47-4c1c-8c19-f1e0b08c53d3': 'forever-home',
+  '91e6a2be-56da-4d78-b1a3-8dfc42db4ec3': 'second-home',
+  'ee11aca6-a411-4456-9d23-4f04c9893408': 'hybrid-home',
+  'da65750e-5902-4353-af41-1b4660511a76': 'investment-property',
+  '24fae7fa-6717-4943-83b1-f76259b7fd14': 'micro-hospitality',
+  'b5cd187e-149d-4cc4-aa42-5d3bc195e7d5': 'multi-gen-compound',
+};
 
-export const SEED_FIELD_REPORTS = [
-  {
-    id: 'fr-tie-catskills-0482',
-    projectCode: 'TIE-FR-CATSKILLS-0482',
-    clientEmail: 'harrison.thorne@example.com',
-    currentStage: 4, // 04. Custom Modification & Crane Set
-    estimatedBudget: 620000.0,
-    actualSpent: 418500.0,
-    variancePercentage: -1.8, // 1.8% under budget
-    stageHistory: [
-      {
-        stageIndex: 1,
-        code: 'stage_01',
-        title: '01. Site Analysis',
-        status: 'completed',
-        completedAt: '2026-08-20',
-        inspectorName: 'Thomas Caldwell, PE',
-        deliverables: ['LIDAR drone topography survey', 'Geotechnical soil test (4,200 psf confirmed)', 'Zoning code compliance review'],
-      },
-      {
-        stageIndex: 2,
-        code: 'stage_02',
-        title: '02. Budget & Program',
-        status: 'completed',
-        completedAt: '2026-09-02',
-        inspectorName: 'Elena Vance, Principal Architect',
-        deliverables: ['Pro-Forma itemized cost lock', 'Land clearing & septic engineering plan', 'Site prep contractor mobilization'],
-      },
-      {
-        stageIndex: 3,
-        code: 'stage_03',
-        title: '03. Standard Selection',
-        status: 'completed',
-        completedAt: '2026-09-15',
-        inspectorName: 'Marcus Lindqvist, Factory Director',
-        deliverables: ['Standard Plan: TIE Dogtrot 1850 locked', 'Orientation and solar path modeling', 'Foundation anchor engineering'],
-      },
-      {
-        stageIndex: 4,
-        code: 'stage_04',
-        title: '04. Custom Modification',
-        status: 'in_progress',
-        completedAt: null,
-        inspectorName: 'Klaus Lindemann, Field Superintendent',
-        deliverables: ['Offsite modular precision fabrication (100% complete)', '120-ton crane staging & anchor welding (Active)', 'Dogtrot central roof tie-in'],
-      },
-      {
-        stageIndex: 5,
-        code: 'stage_05',
-        title: '05. Permitting',
-        status: 'completed',
-        completedAt: '2026-09-28',
-        inspectorName: 'Ulster County Building Department',
-        deliverables: ['Building Permit #BP-2026-0891 stamped & posted', 'DOH Septic permit approved', 'Highway curb cut clearance'],
-      },
-      {
-        stageIndex: 6,
-        code: 'stage_06',
-        title: '06. Construction & Commissioning',
-        status: 'upcoming',
-        completedAt: null,
-        inspectorName: 'Passive House Institute US (PHIUS)',
-        deliverables: ['Blower door test (< 0.6 ACH50)', 'Zehnder ERV commissioning', 'Certificate of Occupancy & keys handover'],
-      },
-    ],
-  },
-];
+const SOLUTION_LABEL_TO_SLUG: Record<string, string> = {
+  'starter home': 'starter-home',
+  'forever home': 'forever-home',
+  'second home': 'second-home',
+  'hybrid home': 'hybrid-home',
+  'investment property': 'investment-property',
+  'micro hospitality': 'micro-hospitality',
+  'micro-hospitality': 'micro-hospitality',
+  'multi-generational compound': 'multi-gen-compound',
+  'multi-gen compound': 'multi-gen-compound',
+};
 
-async function main() {
-  console.log('🌱 Starting TIE PropTech Database Seeding...');
+const STANDARD_CATEGORY_ID_TO_SLUG: Record<string, string> = {
+  '3ed52592-1a8e-4837-8860-4ce30cf794e9': 'adu',
+  'abd6fe98-e64e-4d4c-a89c-8da4db454842': 'dogtrot',
+  '91f68832-4281-4cd0-ae29-87f524ede2f9': 'small-bar',
+  '902012a3-1db6-4a55-b153-366229e92025': 'medium-bar',
+  'c2388cd4-93e6-4cc4-bd0e-202020ad162d': 'big-bar',
+  '2b2cce19-5cd4-4df1-9043-e0009ceb838b': 'village',
+  '003594a7-2d2b-49cb-a4ce-9ad0a37b405b': 'small-l',
+  'f91ae3c3-a007-42f9-8841-ba28af9d85f5': 'big-l',
+};
 
-  // 1. Seed Housing Solutions
-  for (const sol of SEED_HOUSING_SOLUTIONS) {
-    await prisma.housingSolution.upsert({
-      where: { slug: sol.slug },
-      update: {
-        name: sol.name,
-        tagline: sol.tagline,
-        description: sol.description,
-        svgIconUrl: sol.svgIconUrl,
-      },
-      create: {
-        id: sol.id,
-        name: sol.name,
-        slug: sol.slug,
-        tagline: sol.tagline,
-        description: sol.description,
-        svgIconUrl: sol.svgIconUrl,
-      },
+const STANDARD_LABEL_TO_SLUG: Record<string, string> = {
+  dogtrot: 'dogtrot',
+  'small bar': 'small-bar',
+  'medium bar': 'medium-bar',
+  'big bar': 'big-bar',
+  village: 'village',
+  'small l': 'small-l',
+  'big l': 'big-l',
+};
+
+const FALLBACK_DEV_COORDS: Record<string, { lat: number; lng: number }> = {
+  'apple-tree-close': { lat: 42.2998, lng: -74.554 },
+  'inn-at-long-trail': { lat: 43.6631, lng: -72.8423 },
+  'lake-breeze-resort': { lat: 46.8794, lng: -91.9301 },
+  'pullman-michigan': { lat: 42.4956, lng: -86.0861 },
+  'roxbury-new-york': { lat: 42.3084, lng: -74.5612 },
+  'weaver-hollow': { lat: 42.1904, lng: -74.7865 },
+};
+
+function resolveWebPath(...segments: string[]): string {
+  return path.resolve(__dirname, '../../../apps/web', ...segments);
+}
+
+function readJsonSafe<T>(filePath: string): T | null {
+  if (!fs.existsSync(filePath)) return null;
+  return JSON.parse(fs.readFileSync(filePath, 'utf8')) as T;
+}
+
+function parseBedroomsFromCategories(
+  bedroomsNum: number | undefined,
+  categories: Array<{ id?: string; title?: string }>
+): number | null {
+  if (typeof bedroomsNum === 'number' && !Number.isNaN(bedroomsNum)) {
+    return bedroomsNum;
+  }
+  for (const cat of categories) {
+    const label = (cat.title || '').trim().toLowerCase();
+    if (label === 'studio') return 0;
+    const match = label.match(/^(\d+(?:\.\d+)?)\+?\s*bed/);
+    if (match) return Number(match[1]);
+  }
+  return null;
+}
+
+function parseBathroomsFromCategories(
+  categories: Array<{ id?: string; title?: string }>
+): number | null {
+  for (const cat of categories) {
+    const label = (cat.title || '').trim().toLowerCase();
+    const match = label.match(/^(\d+(?:\.\d+)?)\+?\s*bath/);
+    if (match) return Number(match[1]);
+  }
+  return null;
+}
+
+function extractGalleryFromModules(pageModules: unknown): Array<{ url: string; caption?: string }> {
+  if (!Array.isArray(pageModules)) return [];
+  const urls: Array<{ url: string; caption?: string }> = [];
+  const visit = (node: unknown) => {
+    if (!node || typeof node !== 'object') return;
+    if (Array.isArray(node)) {
+      node.forEach(visit);
+      return;
+    }
+    const obj = node as Record<string, unknown>;
+    if (typeof obj.image === 'string' && obj.image.startsWith('http')) {
+      urls.push({
+        url: obj.image,
+        caption: typeof obj.caption === 'string' ? obj.caption : undefined,
+      });
+    }
+    if (typeof obj.url === 'string' && obj.url.includes('cdn.sanity.io/images')) {
+      urls.push({
+        url: obj.url,
+        caption: typeof obj.alt === 'string' ? obj.alt : undefined,
+      });
+    }
+    for (const val of Object.values(obj)) {
+      if (val && typeof val === 'object') visit(val);
+    }
+  };
+  visit(pageModules);
+  const dedup = new Map<string, { url: string; caption?: string }>();
+  for (const item of urls) {
+    if (!dedup.has(item.url)) dedup.set(item.url, item);
+  }
+  return Array.from(dedup.values()).slice(0, 24);
+}
+
+interface RawLandReportArticle {
+  id: string;
+  kind: 'Land Report' | 'Town Guides';
+  categoryLabel: string;
+  townGuideNumber?: string;
+  areaName?: string;
+  region?: string;
+  dateLabel: string;
+  monthGroup: string;
+  sortOrderLatest: number;
+  topScore: number;
+  readTime: string;
+  title: string;
+  subtitle: string;
+  coverImage: string;
+  keyTakeaways: string[];
+  sections: Array<{ heading: string; paragraphs: string[] }>;
+}
+
+interface RawLandReportNote {
+  id: string;
+  author: string;
+  date: string;
+  body: string;
+  attachedArticleId: string;
+}
+
+function loadLandReportDataset(): {
+  articles: RawLandReportArticle[];
+  notes: RawLandReportNote[];
+} {
+  const tsPath = resolveWebPath('src/data/landReportData.ts');
+  const sourceText = fs.readFileSync(tsPath, 'utf8');
+  const transpiled = ts.transpileModule(sourceText, {
+    compilerOptions: {
+      module: ts.ModuleKind.CommonJS,
+      target: ts.ScriptTarget.ES2022,
+    },
+  });
+  const sandbox: { exports: Record<string, unknown> } = { exports: {} };
+  vm.runInNewContext(transpiled.outputText, sandbox);
+
+  const articles = (sandbox.exports.LAND_REPORT_ARTICLES || []) as RawLandReportArticle[];
+  const baseNotes = [
+    ...((sandbox.exports.LAND_REPORT_NOTES || []) as RawLandReportNote[]),
+  ];
+
+  if (!baseNotes.some((n) => n.id === 'note-2026-09-solar')) {
+    baseNotes.push({
+      id: 'note-2026-09-solar',
+      author: 'TIE Land Research',
+      date: 'SEP 29, 2026',
+      body: 'Orienting linear bar modules within 15 degrees of true south along open upland clearings cuts winter heating demand by up to 24% while preserving summer canopy shade on west elevations.',
+      attachedArticleId: 'lr-2026-06-solar-siting',
     });
   }
-  console.log(`✓ Seeded ${SEED_HOUSING_SOLUTIONS.length} Housing Solutions`);
 
-  // 2. Seed Standard Plans
-  for (const plan of SEED_STANDARD_PLANS) {
-    const createdPlan = await prisma.standardPlan.upsert({
+  return { articles, notes: baseNotes };
+}
+
+function hashPasswordScrypt(plainPassword: string, fixedSaltHex: string): string {
+  const derived = crypto.scryptSync(plainPassword, fixedSaltHex, 64).toString('hex');
+  return `scrypt$${fixedSaltHex}$${derived}`;
+}
+
+export async function runSeed() {
+  console.log('🌱 Bắt đầu nạp dữ liệu Idempotent (Upsert 4 Pha + PostGIS)...');
+
+  // =========================================================================
+  // PHA A: Danh mục gốc từ @tie/shared (8 Solutions, 8 Standards, 25 Pivots, 1 FieldReport)
+  // =========================================================================
+  const solutionIdBySlug = new Map<string, string>();
+  for (const sol of SHARED_SOLUTIONS) {
+    const record = await prisma.housingSolution.upsert({
+      where: { slug: sol.slug },
+      update: {
+        name: sol.title,
+        tagline: sol.subtitle,
+        description: sol.description,
+        svgIconUrl: SOLUTION_ICONS[sol.slug] || SOLUTION_ICONS['starter-home'],
+        buyerPersona: sol.buyerPersona,
+        heroImageUrl: sol.heroImageUrl,
+        accentColor: sol.accentColor || '#2C4A3E',
+        metadataJson: {
+          recommendedBudget: sol.recommendedBudget,
+          keyBenefits: sol.keyBenefits,
+          idealPlans: sol.idealPlans,
+        },
+      },
+      create: {
+        name: sol.title,
+        slug: sol.slug,
+        tagline: sol.subtitle,
+        description: sol.description,
+        svgIconUrl: SOLUTION_ICONS[sol.slug] || SOLUTION_ICONS['starter-home'],
+        buyerPersona: sol.buyerPersona,
+        heroImageUrl: sol.heroImageUrl,
+        accentColor: sol.accentColor || '#2C4A3E',
+        metadataJson: {
+          recommendedBudget: sol.recommendedBudget,
+          keyBenefits: sol.keyBenefits,
+          idealPlans: sol.idealPlans,
+        },
+      },
+    });
+    solutionIdBySlug.set(sol.slug, record.id);
+  }
+
+  const planIdBySlug = new Map<string, string>();
+  for (const plan of SHARED_PLANS) {
+    const baseCostPerSqft = Number((plan.baseHardCost / plan.sqft).toFixed(2));
+    const specsPayload = {
+      footprint: plan.footprint,
+      ceilingHeightFt: plan.ceilingHeightFt,
+      moduleCount: plan.moduleCount,
+      interiorImages: plan.interiorImages,
+      features: plan.features,
+      idealSolutions: plan.idealSolutions,
+      architecturalNotes: plan.architecturalNotes,
+    };
+
+    const record = await prisma.standardPlan.upsert({
       where: { slug: plan.slug },
       update: {
         name: plan.name,
+        code: plan.code,
         tagline: plan.tagline,
+        description: plan.description,
         bedrooms: plan.bedrooms,
         bathrooms: plan.bathrooms,
-        sqftArea: plan.sqftArea,
-        baseCostPerSqft: plan.baseCostPerSqft,
+        sqftArea: plan.sqft,
+        moduleCount: plan.moduleCount,
+        baseCostPerSqft,
+        baseHardCost: plan.baseHardCost,
+        baseTimelineWeeks: plan.baseTimelineWeeks,
         exteriorImageUrl: plan.exteriorImageUrl,
         axon3dImageUrl: plan.axon3dImageUrl,
-        floorplan2dUrl: plan.floorplan2dUrl,
-        specsJson: plan.specsJson,
+        floorplan2dUrl: plan.floorPlanUrl,
+        specsJson: specsPayload,
       },
       create: {
-        id: plan.id,
         name: plan.name,
         slug: plan.slug,
+        code: plan.code,
         tagline: plan.tagline,
+        description: plan.description,
         bedrooms: plan.bedrooms,
         bathrooms: plan.bathrooms,
-        sqftArea: plan.sqftArea,
-        baseCostPerSqft: plan.baseCostPerSqft,
+        sqftArea: plan.sqft,
+        moduleCount: plan.moduleCount,
+        baseCostPerSqft,
+        baseHardCost: plan.baseHardCost,
+        baseTimelineWeeks: plan.baseTimelineWeeks,
         exteriorImageUrl: plan.exteriorImageUrl,
         axon3dImageUrl: plan.axon3dImageUrl,
-        floorplan2dUrl: plan.floorplan2dUrl,
-        specsJson: plan.specsJson,
+        floorplan2dUrl: plan.floorPlanUrl,
+        specsJson: specsPayload,
+      },
+    });
+    planIdBySlug.set(plan.slug, record.id);
+  }
+
+  let pivotCount = 0;
+  for (const [planSlug, solSlugs] of Object.entries(PLAN_SOLUTION_PIVOTS)) {
+    const standardPlanId = planIdBySlug.get(planSlug);
+    if (!standardPlanId) continue;
+    for (const solSlug of solSlugs) {
+      const housingSolutionId = solutionIdBySlug.get(solSlug);
+      if (!housingSolutionId) continue;
+      await prisma.solutionStandardPlan.upsert({
+        where: {
+          housingSolutionId_standardPlanId: {
+            housingSolutionId,
+            standardPlanId,
+          },
+        },
+        update: {},
+        create: {
+          housingSolutionId,
+          standardPlanId,
+        },
+      });
+      pivotCount++;
+    }
+  }
+
+  await prisma.fieldReport.upsert({
+    where: { projectCode: SEED_FIELD_REPORT.reportCode },
+    update: {
+      clientEmail: 'harrison.thorne@example.com',
+      currentStage: SEED_FIELD_REPORT.currentStageIndex + 1,
+      stageHistory: SEED_FIELD_REPORT.stages as unknown as object,
+      reportPayload: SEED_FIELD_REPORT as unknown as object,
+      estimatedBudget: 620000.0,
+      actualSpent: 418500.0,
+      variancePercentage: -1.8,
+    },
+    create: {
+      projectCode: SEED_FIELD_REPORT.reportCode,
+      clientEmail: 'harrison.thorne@example.com',
+      currentStage: SEED_FIELD_REPORT.currentStageIndex + 1,
+      stageHistory: SEED_FIELD_REPORT.stages as unknown as object,
+      reportPayload: SEED_FIELD_REPORT as unknown as object,
+      estimatedBudget: 620000.0,
+      actualSpent: 418500.0,
+      variancePercentage: -1.8,
+    },
+  });
+
+  const dogtrotId = planIdBySlug.get('dogtrot')!;
+  const secondHomeId = solutionIdBySlug.get('second-home')!;
+  await prisma.projectEstimate.upsert({
+    where: { referenceCode: 'TIE-EST-2026-0001' },
+    update: {
+      clientName: 'Elena Vance',
+      clientEmail: 'elena.vance@example.com',
+      housingSolutionId: secondHomeId,
+      standardPlanId: dogtrotId,
+      landStatus: LandStatus.owned,
+      customConfig: {
+        terrain: 'sloped',
+        finish_tier: 'signature',
+        cladding: 'pine',
+        addons: ['deck_400sqft', 'detached_cedar_sauna'],
+      },
+      costBreakdown: {
+        hard_cost: 679925,
+        site_cost: 34000,
+        soft_cost: 84691,
+        contingency: 39931,
+        total_cost: 838547,
+        price_per_sqft: 453,
+        estimated_timeline_weeks: 24,
+      },
+    },
+    create: {
+      referenceCode: 'TIE-EST-2026-0001',
+      clientName: 'Elena Vance',
+      clientEmail: 'elena.vance@example.com',
+      housingSolutionId: secondHomeId,
+      standardPlanId: dogtrotId,
+      landStatus: LandStatus.owned,
+      customConfig: {
+        terrain: 'sloped',
+        finish_tier: 'signature',
+        cladding: 'pine',
+        addons: ['deck_400sqft', 'detached_cedar_sauna'],
+      },
+      costBreakdown: {
+        hard_cost: 679925,
+        site_cost: 34000,
+        soft_cost: 84691,
+        contingency: 39931,
+        total_cost: 838547,
+        price_per_sqft: 453,
+        estimated_timeline_weeks: 24,
+      },
+    },
+  });
+
+  console.log(
+    `✓ Pha A hoàn tất: ${solutionIdBySlug.size} Solutions, ${planIdBySlug.size} Standards, ${pivotCount} Pivots, 1 FieldReport`
+  );
+
+  // =========================================================================
+  // PHA B: Nạp dữ liệu thật từ kho JSON của @tie/web
+  // =========================================================================
+  interface RawPortfolioIndexItem {
+    id: string;
+    title: string;
+    slug: string;
+    readableLocation?: string;
+    hidePage?: boolean;
+    orderRank?: string;
+    location?: { lat?: number; lng?: number } | null;
+    image?: string;
+    mobileImage?: string;
+    categories?: Array<{ id?: string; title?: string }>;
+    sqft?: number;
+    bedroomsNum?: number;
+    status?: string;
+  }
+
+  const portfolioIndex = readJsonSafe<{ projects: RawPortfolioIndexItem[] }>(
+    resolveWebPath('src/data/portfolioIndex.json')
+  );
+  if (!portfolioIndex?.projects?.length) {
+    throw new Error('Không đọc được apps/web/src/data/portfolioIndex.json');
+  }
+
+  for (const item of portfolioIndex.projects) {
+    const detail = readJsonSafe<Record<string, unknown>>(
+      resolveWebPath('public/data/portfolio', `${item.slug}.json`)
+    );
+    const categories = item.categories || (detail?.categories as Array<{ id?: string; title?: string }>) || [];
+
+    let standardPlanId: string | null = null;
+    let housingSolutionId: string | null = null;
+    for (const cat of categories) {
+      const cid = cat.id || '';
+      const labelLower = (cat.title || '').trim().toLowerCase();
+      if (!standardPlanId && STANDARD_CATEGORY_ID_TO_SLUG[cid]) {
+        standardPlanId = planIdBySlug.get(STANDARD_CATEGORY_ID_TO_SLUG[cid]) || null;
+      } else if (!standardPlanId && STANDARD_LABEL_TO_SLUG[labelLower]) {
+        standardPlanId = planIdBySlug.get(STANDARD_LABEL_TO_SLUG[labelLower]) || null;
+      }
+      if (!housingSolutionId && SOLUTION_CATEGORY_ID_TO_SLUG[cid]) {
+        housingSolutionId = solutionIdBySlug.get(SOLUTION_CATEGORY_ID_TO_SLUG[cid]) || null;
+      } else if (!housingSolutionId && SOLUTION_LABEL_TO_SLUG[labelLower]) {
+        housingSolutionId = solutionIdBySlug.get(SOLUTION_LABEL_TO_SLUG[labelLower]) || null;
+      }
+    }
+
+    const lat =
+      typeof item.location?.lat === 'number'
+        ? item.location.lat
+        : typeof (detail?.location as { lat?: number } | undefined)?.lat === 'number'
+        ? (detail!.location as { lat: number }).lat
+        : null;
+    const lng =
+      typeof item.location?.lng === 'number'
+        ? item.location.lng
+        : typeof (detail?.location as { lng?: number } | undefined)?.lng === 'number'
+        ? (detail!.location as { lng: number }).lng
+        : null;
+
+    const pageModules = detail?.pageModules ?? null;
+    const gallery = extractGalleryFromModules(pageModules);
+    const bedrooms = parseBedroomsFromCategories(item.bedroomsNum, categories);
+    const bathrooms = parseBathroomsFromCategories(categories);
+    const readableLocation =
+      item.readableLocation ||
+      (typeof detail?.readableLocation === 'string' ? detail.readableLocation : 'Rural US');
+    const heroImageUrl =
+      item.image ||
+      (typeof detail?.image === 'string' ? detail.image : '');
+    const mobileImageUrl =
+      item.mobileImage ||
+      (typeof detail?.mobileImage === 'string' ? detail.mobileImage : null);
+
+    const payload: Prisma.PortfolioProjectUncheckedUpdateInput = {
+      title: item.title,
+      location: readableLocation,
+      status: item.status || null,
+      actualSqft: typeof item.sqft === 'number' ? item.sqft : 0,
+      bedrooms,
+      bathrooms,
+      standardPlanId,
+      housingSolutionId,
+      clientName: 'TIE Client',
+      clientQuote: '',
+      heroImageUrl,
+      mobileImageUrl,
+      hidePage: Boolean(item.hidePage),
+      orderRank: item.orderRank || null,
+      galleryUrls: gallery as unknown as Prisma.InputJsonValue,
+      categoriesJson: categories as unknown as Prisma.InputJsonValue,
+      pageModulesJson: pageModules
+        ? (pageModules as Prisma.InputJsonValue)
+        : Prisma.DbNull,
+      metadataJson: {
+        sourceId: item.id,
+        seo: (detail?.seo ?? null) as Prisma.InputJsonValue,
+      } as Prisma.InputJsonValue,
+      latitude: lat,
+      longitude: lng,
+    };
+
+    const createPayload: Prisma.PortfolioProjectUncheckedCreateInput = {
+      slug: item.slug,
+      title: item.title,
+      location: readableLocation,
+      status: item.status || null,
+      actualSqft: typeof item.sqft === 'number' ? item.sqft : 0,
+      bedrooms,
+      bathrooms,
+      standardPlanId,
+      housingSolutionId,
+      clientName: 'TIE Client',
+      clientQuote: '',
+      heroImageUrl,
+      mobileImageUrl,
+      hidePage: Boolean(item.hidePage),
+      orderRank: item.orderRank || null,
+      galleryUrls: gallery as unknown as Prisma.InputJsonValue,
+      categoriesJson: categories as unknown as Prisma.InputJsonValue,
+      pageModulesJson: pageModules
+        ? (pageModules as Prisma.InputJsonValue)
+        : Prisma.DbNull,
+      metadataJson: {
+        sourceId: item.id,
+        seo: (detail?.seo ?? null) as Prisma.InputJsonValue,
+      } as Prisma.InputJsonValue,
+      latitude: lat,
+      longitude: lng,
+    };
+
+    await prisma.portfolioProject.upsert({
+      where: { slug: item.slug },
+      update: payload,
+      create: createPayload,
+    });
+  }
+
+  // 2. Developments (14 records)
+  interface RawDevIndexItem {
+    id: string;
+    title: string;
+    slug: string;
+    readableLocation: string;
+    image: string;
+    location?: { lat?: number; lng?: number } | null;
+    categories?: Array<{ id?: string; title?: string; slug?: string }>;
+    summary?: string;
+    isCustomHtml?: boolean;
+  }
+
+  const devIndex = readJsonSafe<{ developments: RawDevIndexItem[] }>(
+    resolveWebPath('src/data/developmentsIndex.json')
+  );
+  if (!devIndex?.developments?.length) {
+    throw new Error('Không đọc được apps/web/src/data/developmentsIndex.json');
+  }
+
+  for (const dev of devIndex.developments) {
+    const detail = readJsonSafe<Record<string, unknown>>(
+      resolveWebPath('public/data/developments', `${dev.slug}.json`)
+    );
+    const categories = dev.categories || [];
+    let standardPlanId: string | null = null;
+    let housingSolutionId: string | null = null;
+
+    for (const cat of categories) {
+      const cid = cat.id || '';
+      const labelLower = (cat.title || '').trim().toLowerCase();
+      if (!standardPlanId && STANDARD_CATEGORY_ID_TO_SLUG[cid]) {
+        standardPlanId = planIdBySlug.get(STANDARD_CATEGORY_ID_TO_SLUG[cid]) || null;
+      } else if (!standardPlanId && STANDARD_LABEL_TO_SLUG[labelLower]) {
+        standardPlanId = planIdBySlug.get(STANDARD_LABEL_TO_SLUG[labelLower]) || null;
+      }
+      if (!housingSolutionId && SOLUTION_CATEGORY_ID_TO_SLUG[cid]) {
+        housingSolutionId = solutionIdBySlug.get(SOLUTION_CATEGORY_ID_TO_SLUG[cid]) || null;
+      } else if (!housingSolutionId && SOLUTION_LABEL_TO_SLUG[labelLower]) {
+        housingSolutionId = solutionIdBySlug.get(SOLUTION_LABEL_TO_SLUG[labelLower]) || null;
+      }
+    }
+
+    const fallbackCoord = FALLBACK_DEV_COORDS[dev.slug];
+    const lat =
+      typeof dev.location?.lat === 'number'
+        ? dev.location.lat
+        : fallbackCoord?.lat ?? null;
+    const lng =
+      typeof dev.location?.lng === 'number'
+        ? dev.location.lng
+        : fallbackCoord?.lng ?? null;
+
+    const devUpdatePayload: Prisma.DevelopmentOpportunityUncheckedUpdateInput = {
+      title: dev.title,
+      readableLocation: dev.readableLocation || '',
+      summary: dev.summary || '',
+      imageUrl: dev.image || '',
+      isCustomHtml: Boolean(detail?.isCustomHtml ?? dev.isCustomHtml),
+      customHtml: typeof detail?.customHtml === 'string' ? detail.customHtml : null,
+      categoriesJson: categories as unknown as Prisma.InputJsonValue,
+      tabbedNavJson: detail?.tabbedNav
+        ? (detail.tabbedNav as Prisma.InputJsonValue)
+        : Prisma.DbNull,
+      pageModulesJson: detail?.pageModules
+        ? (detail.pageModules as Prisma.InputJsonValue)
+        : Prisma.DbNull,
+      seoJson: detail?.seo ? (detail.seo as Prisma.InputJsonValue) : Prisma.DbNull,
+      standardPlanId,
+      housingSolutionId,
+      latitude: lat,
+      longitude: lng,
+    };
+
+    const devCreatePayload: Prisma.DevelopmentOpportunityUncheckedCreateInput = {
+      slug: dev.slug,
+      title: dev.title,
+      readableLocation: dev.readableLocation || '',
+      summary: dev.summary || '',
+      imageUrl: dev.image || '',
+      isCustomHtml: Boolean(detail?.isCustomHtml ?? dev.isCustomHtml),
+      customHtml: typeof detail?.customHtml === 'string' ? detail.customHtml : null,
+      categoriesJson: categories as unknown as Prisma.InputJsonValue,
+      tabbedNavJson: detail?.tabbedNav
+        ? (detail.tabbedNav as Prisma.InputJsonValue)
+        : Prisma.DbNull,
+      pageModulesJson: detail?.pageModules
+        ? (detail.pageModules as Prisma.InputJsonValue)
+        : Prisma.DbNull,
+      seoJson: detail?.seo ? (detail.seo as Prisma.InputJsonValue) : Prisma.DbNull,
+      standardPlanId,
+      housingSolutionId,
+      latitude: lat,
+      longitude: lng,
+    };
+
+    await prisma.developmentOpportunity.upsert({
+      where: { slug: dev.slug },
+      update: devUpdatePayload,
+      create: devCreatePayload,
+    });
+  }
+
+  // 3. Guides (5 categories + 100 articles + pivots)
+  interface RawGuidesIndex {
+    categories: Array<{ id: string; title: string; slug: string }>;
+    guides: Array<{
+      id: string;
+      title: string;
+      slug: string;
+      date?: string;
+      author?: string;
+      heroImage?: string;
+      categories?: Array<{ id?: string; title?: string; slug?: string }>;
+      excerpt?: string;
+    }>;
+  }
+
+  const guidesIndex = readJsonSafe<RawGuidesIndex>(
+    resolveWebPath('src/data/guidesIndex.json')
+  );
+  if (!guidesIndex?.guides?.length) {
+    throw new Error('Không đọc được apps/web/src/data/guidesIndex.json');
+  }
+
+  const guideCategoryIdBySlug = new Map<string, string>();
+  for (let i = 0; i < guidesIndex.categories.length; i++) {
+    const cat = guidesIndex.categories[i];
+    const saved = await prisma.guideCategory.upsert({
+      where: { slug: cat.slug },
+      update: {
+        title: cat.title,
+        sortOrder: i + 1,
+      },
+      create: {
+        slug: cat.slug,
+        title: cat.title,
+        sortOrder: i + 1,
+      },
+    });
+    guideCategoryIdBySlug.set(cat.slug, saved.id);
+  }
+
+  for (const guide of guidesIndex.guides) {
+    const detail = readJsonSafe<{ content?: unknown[] }>(
+      resolveWebPath('public/data/guides', `${guide.slug}.json`)
+    );
+    const parsedDate =
+      guide.date && !Number.isNaN(Date.parse(`${guide.date}T00:00:00.000Z`))
+        ? new Date(`${guide.date}T00:00:00.000Z`)
+        : null;
+
+    const savedArticle = await prisma.guideArticle.upsert({
+      where: { slug: guide.slug },
+      update: {
+        title: guide.title,
+        publishedDate: guide.date || '',
+        publishedAt: parsedDate,
+        author: guide.author || 'TIE',
+        heroImageUrl: guide.heroImage || '',
+        excerpt: guide.excerpt || '',
+        contentBlocks: (detail?.content || []) as object,
+      },
+      create: {
+        slug: guide.slug,
+        title: guide.title,
+        publishedDate: guide.date || '',
+        publishedAt: parsedDate,
+        author: guide.author || 'TIE',
+        heroImageUrl: guide.heroImage || '',
+        excerpt: guide.excerpt || '',
+        contentBlocks: (detail?.content || []) as object,
       },
     });
 
-    // 3. Connect SolutionStandardPlan pivot table
-    for (const solSlug of plan.solutionSlugs) {
-      const solution = await prisma.housingSolution.findUnique({ where: { slug: solSlug } });
-      if (solution) {
-        await prisma.solutionStandardPlan.upsert({
-          where: {
-            housingSolutionId_standardPlanId: {
-              housingSolutionId: solution.id,
-              standardPlanId: createdPlan.id,
-            },
+    for (const cat of guide.categories || []) {
+      const catSlug = cat.slug || '';
+      const guideCategoryId = guideCategoryIdBySlug.get(catSlug);
+      if (!guideCategoryId) continue;
+      await prisma.guideArticleCategory.upsert({
+        where: {
+          guideArticleId_guideCategoryId: {
+            guideArticleId: savedArticle.id,
+            guideCategoryId,
           },
-          update: {},
-          create: {
-            housingSolutionId: solution.id,
-            standardPlanId: createdPlan.id,
-          },
-        });
-      }
-    }
-  }
-  console.log(`✓ Seeded ${SEED_STANDARD_PLANS.length} Standard Plans and linked pivot relationships`);
-
-  // 4. Seed Portfolio Projects
-  for (const proj of SEED_PORTFOLIO_PROJECTS) {
-    const plan = await prisma.standardPlan.findUnique({ where: { slug: proj.standardPlanSlug } });
-    const solution = await prisma.housingSolution.findUnique({ where: { slug: proj.housingSolutionSlug } });
-
-    if (plan && solution) {
-      await prisma.portfolioProject.upsert({
-        where: { slug: proj.slug },
-        update: {
-          title: proj.title,
-          location: proj.location,
-          actualSqft: proj.actualSqft,
-          standardPlanId: plan.id,
-          housingSolutionId: solution.id,
-          clientName: proj.clientName,
-          clientQuote: proj.clientQuote,
-          heroImageUrl: proj.heroImageUrl,
-          galleryUrls: proj.galleryUrls,
         },
+        update: {},
         create: {
-          id: proj.id,
-          title: proj.title,
-          slug: proj.slug,
-          location: proj.location,
-          actualSqft: proj.actualSqft,
-          standardPlanId: plan.id,
-          housingSolutionId: solution.id,
-          clientName: proj.clientName,
-          clientQuote: proj.clientQuote,
-          heroImageUrl: proj.heroImageUrl,
-          galleryUrls: proj.galleryUrls,
+          guideArticleId: savedArticle.id,
+          guideCategoryId,
         },
       });
     }
   }
-  console.log(`✓ Seeded ${SEED_PORTFOLIO_PROJECTS.length} Realized Portfolio Projects`);
 
-  // 5. Seed Field Reports
-  for (const rep of SEED_FIELD_REPORTS) {
-    await prisma.fieldReport.upsert({
-      where: { projectCode: rep.projectCode },
+  // 4. Land Report Articles (12) + Land Report Notes (5)
+  const { articles: lrArticles, notes: lrNotes } = loadLandReportDataset();
+  const lrArticleIdBySlug = new Map<string, string>();
+  for (const art of lrArticles) {
+    const kind =
+      art.kind === 'Town Guides' ? LandReportKind.TOWN_GUIDE : LandReportKind.LAND_REPORT;
+    const saved = await prisma.landReportArticle.upsert({
+      where: { slug: art.id },
       update: {
-        clientEmail: rep.clientEmail,
-        currentStage: rep.currentStage,
-        stageHistory: rep.stageHistory,
-        estimatedBudget: rep.estimatedBudget,
-        actualSpent: rep.actualSpent,
-        variancePercentage: rep.variancePercentage,
+        kind,
+        categoryLabel: art.categoryLabel,
+        townGuideNumber: art.townGuideNumber || null,
+        areaName: art.areaName || null,
+        region: art.region || null,
+        dateLabel: art.dateLabel,
+        monthGroup: art.monthGroup,
+        sortOrderLatest: art.sortOrderLatest,
+        topScore: art.topScore,
+        readTime: art.readTime,
+        title: art.title,
+        subtitle: art.subtitle,
+        coverImageUrl: art.coverImage,
+        keyTakeaways: art.keyTakeaways as unknown as object,
+        sections: art.sections as unknown as object,
       },
       create: {
-        id: rep.id,
-        projectCode: rep.projectCode,
-        clientEmail: rep.clientEmail,
-        currentStage: rep.currentStage,
-        stageHistory: rep.stageHistory,
-        estimatedBudget: rep.estimatedBudget,
-        actualSpent: rep.actualSpent,
-        variancePercentage: rep.variancePercentage,
+        slug: art.id,
+        kind,
+        categoryLabel: art.categoryLabel,
+        townGuideNumber: art.townGuideNumber || null,
+        areaName: art.areaName || null,
+        region: art.region || null,
+        dateLabel: art.dateLabel,
+        monthGroup: art.monthGroup,
+        sortOrderLatest: art.sortOrderLatest,
+        topScore: art.topScore,
+        readTime: art.readTime,
+        title: art.title,
+        subtitle: art.subtitle,
+        coverImageUrl: art.coverImage,
+        keyTakeaways: art.keyTakeaways as unknown as object,
+        sections: art.sections as unknown as object,
+      },
+    });
+    lrArticleIdBySlug.set(art.id, saved.id);
+  }
+
+  for (const note of lrNotes) {
+    const articleId = lrArticleIdBySlug.get(note.attachedArticleId);
+    if (!articleId) continue;
+    await prisma.landReportNote.upsert({
+      where: { code: note.id },
+      update: {
+        articleId,
+        author: note.author,
+        dateLabel: note.date,
+        body: note.body,
+      },
+      create: {
+        code: note.id,
+        articleId,
+        author: note.author,
+        dateLabel: note.date,
+        body: note.body,
       },
     });
   }
-  console.log(`✓ Seeded ${SEED_FIELD_REPORTS.length} Field Reports (6-Stage Lifecycle)`);
 
-  // 6. Seed Sample Estimate
-  const samplePlan = await prisma.standardPlan.findUnique({ where: { slug: 'dogtrot' } });
-  const sampleSolution = await prisma.housingSolution.findUnique({ where: { slug: 'second-home' } });
-  if (samplePlan && sampleSolution) {
-    await prisma.projectEstimate.upsert({
-      where: { referenceCode: 'TIE-EST-WOODSTOCK-01' },
-      update: {},
-      create: {
-        id: 'est-sample-01',
-        referenceCode: 'TIE-EST-WOODSTOCK-01',
-        clientName: 'Harrison & Claire Thorne',
-        clientEmail: 'harrison.thorne@example.com',
-        housingSolutionId: sampleSolution.id,
-        standardPlanId: samplePlan.id,
-        landStatus: LandStatus.owned,
-        customConfig: {
-          terrain: 'sloped',
-          finish_tier: 'signature',
-          cladding: 'thermally_modified_pine',
-          addons: ['deck_400sqft', 'detached_cedar_sauna', 'screened_porch'],
-        },
-        costBreakdown: {
-          hard_cost: 585000,
-          site_cost: 32000,
-          soft_cost: 72000,
-          contingency: 34450,
-          total_cost: 723450,
-        },
-      },
-    });
-    console.log('✓ Seeded sample ProjectEstimate with JSONB configuration and cost breakdown');
-  }
+  console.log(
+    `✓ Pha B hoàn tất: ${portfolioIndex.projects.length} Portfolio, ${devIndex.developments.length} Developments, ${guidesIndex.categories.length} GuideCategories, ${guidesIndex.guides.length} Guides, ${lrArticles.length} LandReportArticles, ${lrNotes.length} LandReportNotes`
+  );
 
-  console.log('🌲 TIE PropTech Database Seeding Completed Successfully!');
+  // =========================================================================
+  // PHA C: Đồng bộ hình học không gian PostGIS (geom = Point SRID 4326)
+  // =========================================================================
+  const updatedPortfolioGeom = await prisma.$executeRaw`
+    UPDATE portfolio_projects
+    SET geom = ST_SetSRID(ST_MakePoint(longitude, latitude), 4326)
+    WHERE longitude IS NOT NULL
+      AND latitude IS NOT NULL
+  `;
+
+  const updatedDevGeom = await prisma.$executeRaw`
+    UPDATE development_opportunities
+    SET geom = ST_SetSRID(ST_MakePoint(longitude, latitude), 4326)
+    WHERE longitude IS NOT NULL
+      AND latitude IS NOT NULL
+  `;
+
+  console.log(
+    `✓ Pha C (PostGIS) hoàn tất: geom cập nhật cho ${updatedPortfolioGeom} portfolio_projects & ${updatedDevGeom} development_opportunities`
+  );
+
+  // =========================================================================
+  // PHA D: Tài khoản mẫu (Mật khẩu băm scrypt an toàn, không lưu plain-text)
+  // =========================================================================
+  const demoPasswordHash = hashPasswordScrypt('TieDemo@2026!', 'a1f09e5d7c4b8321e6d2049f18b7a5c3');
+  const adminPasswordHash = hashPasswordScrypt('TieAdmin@2026!', 'c8e24b71a93d056f42b8179c6e30d4a2');
+
+  await prisma.user.upsert({
+    where: { email: 'demo@tie.vn' },
+    update: {
+      fullName: 'TIE Demo Client',
+      role: UserRole.CLIENT,
+      passwordHash: demoPasswordHash,
+    },
+    create: {
+      email: 'demo@tie.vn',
+      fullName: 'TIE Demo Client',
+      phone: '+84901234567',
+      role: UserRole.CLIENT,
+      passwordHash: demoPasswordHash,
+    },
+  });
+
+  await prisma.user.upsert({
+    where: { email: 'admin@tie.vn' },
+    update: {
+      fullName: 'TIE Platform Admin',
+      role: UserRole.ADMIN,
+      passwordHash: adminPasswordHash,
+    },
+    create: {
+      email: 'admin@tie.vn',
+      fullName: 'TIE Platform Admin',
+      phone: '+84909888999',
+      role: UserRole.ADMIN,
+      passwordHash: adminPasswordHash,
+    },
+  });
+
+  console.log('✓ Pha D hoàn tất: 2 tài khoản mẫu (demo@tie.vn, admin@tie.vn)');
+  console.log('🎉 Seed Idempotent 4 pha hoàn tất thành công!');
 }
 
 if (require.main === module) {
-  main()
-    .catch((e) => {
-      console.error('Error during seeding:', e);
+  runSeed()
+    .catch((err) => {
+      console.error('❌ Lỗi khi chạy seed:', err);
       process.exit(1);
     })
     .finally(async () => {

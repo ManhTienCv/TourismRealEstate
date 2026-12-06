@@ -1,49 +1,97 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
+import { FieldReportProject, SEED_FIELD_REPORT } from '@tie/shared';
 import { PrismaService } from '../../prisma/prisma.service';
-import { SEED_FIELD_REPORTS } from '../../../prisma/seed';
 
 @Injectable()
 export class FieldReportService {
   constructor(private readonly prisma: PrismaService) {}
 
-  /**
-   * GET /api/v1/field-reports/:projectCode
-   * Fetches 6-stage construction tracking data and budget variance metrics.
-   */
-  async getByProjectCode(projectCode: string) {
-    if (this.prisma.isConnected) {
-      try {
-        const found = await this.prisma.fieldReport.findUnique({
-          where: { projectCode },
-        });
-        if (found) {
-          return {
-            ...found,
-            estimatedBudget: Number(found.estimatedBudget),
-            actualSpent: Number(found.actualSpent),
-          };
-        }
-      } catch (err) {
-        // Fallback
-      }
-    }
+  private serializeFieldReport(dbRow: any): FieldReportProject & Record<string, any> {
+    const payload =
+      dbRow.reportPayload && typeof dbRow.reportPayload === 'object'
+        ? (dbRow.reportPayload as Partial<FieldReportProject>)
+        : {};
 
-    const fallback = SEED_FIELD_REPORTS.find(
-      (r) =>
-        r.projectCode.toLowerCase() === projectCode.toLowerCase() ||
-        projectCode.toLowerCase() === 'latest' ||
-        projectCode.toLowerCase() === 'demo'
-    );
+    const stages = Array.isArray(payload.stages)
+      ? payload.stages
+      : Array.isArray(dbRow.stageHistory)
+      ? dbRow.stageHistory
+      : SEED_FIELD_REPORT.stages;
 
-    if (!fallback) {
-      throw new NotFoundException(`Field Report with project code "${projectCode}" was not found.`);
-    }
-
-    return fallback;
+    return {
+      ...SEED_FIELD_REPORT,
+      ...payload,
+      id: dbRow.id || payload.id || SEED_FIELD_REPORT.id,
+      reportCode: dbRow.projectCode || payload.reportCode || SEED_FIELD_REPORT.reportCode,
+      projectCode: dbRow.projectCode,
+      clientEmail: dbRow.clientEmail,
+      currentStage: dbRow.currentStage,
+      currentStageIndex:
+        typeof payload.currentStageIndex === 'number'
+          ? payload.currentStageIndex
+          : Math.max(0, Number(dbRow.currentStage ?? 1) - 1),
+      stages,
+      stageHistory: dbRow.stageHistory,
+      estimatedBudget: Number(dbRow.estimatedBudget),
+      actualSpent: Number(dbRow.actualSpent),
+      variancePercentage: Number(dbRow.variancePercentage),
+    };
   }
 
   /**
-   * Helper: List all active field reports for administration or multi-project client portal
+   * GET /api/v1/field-reports/:projectCode
+   */
+  async getByProjectCode(projectCode: string) {
+    const normalized = projectCode.trim().toLowerCase();
+    const isLatestAlias = normalized === 'latest' || normalized === 'demo';
+
+    if (this.prisma.isConnected) {
+      try {
+        const found = isLatestAlias
+          ? await this.prisma.fieldReport.findFirst({
+              orderBy: { updatedAt: 'desc' },
+            })
+          : await this.prisma.fieldReport.findFirst({
+              where: {
+                projectCode: {
+                  equals: projectCode.trim(),
+                  mode: 'insensitive',
+                },
+              },
+            });
+
+        if (found) {
+          return this.serializeFieldReport(found);
+        }
+      } catch {
+        // Fallback below
+      }
+
+      throw new NotFoundException(
+        `Field Report with project code "${projectCode}" was not found.`
+      );
+    }
+
+    if (
+      isLatestAlias ||
+      SEED_FIELD_REPORT.reportCode.toLowerCase() === normalized
+    ) {
+      return {
+        ...SEED_FIELD_REPORT,
+        projectCode: SEED_FIELD_REPORT.reportCode,
+        estimatedBudget: 620000,
+        actualSpent: 418500,
+        variancePercentage: -1.8,
+      };
+    }
+
+    throw new NotFoundException(
+      `Field Report with project code "${projectCode}" was not found.`
+    );
+  }
+
+  /**
+   * GET /api/v1/field-reports
    */
   async getAllReports() {
     if (this.prisma.isConnected) {
@@ -52,17 +100,21 @@ export class FieldReportService {
           orderBy: { createdAt: 'desc' },
         });
         if (reports.length > 0) {
-          return reports.map((r) => ({
-            ...r,
-            estimatedBudget: Number(r.estimatedBudget),
-            actualSpent: Number(r.actualSpent),
-          }));
+          return reports.map((r) => this.serializeFieldReport(r));
         }
-      } catch (err) {
+      } catch {
         // Fallback
       }
     }
 
-    return SEED_FIELD_REPORTS;
+    return [
+      {
+        ...SEED_FIELD_REPORT,
+        projectCode: SEED_FIELD_REPORT.reportCode,
+        estimatedBudget: 620000,
+        actualSpent: 418500,
+        variancePercentage: -1.8,
+      },
+    ];
   }
 }

@@ -1,5 +1,12 @@
-import { ApiProperty } from '@nestjs/swagger';
-import { IsArray, IsEnum, IsNotEmpty, IsOptional, IsString } from 'class-validator';
+import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import {
+  IsArray,
+  IsEnum,
+  IsNotEmpty,
+  IsOptional,
+  IsString,
+  ValidateIf,
+} from 'class-validator';
 
 export enum TerrainType {
   FLAT = 'flat',
@@ -30,14 +37,25 @@ export class CustomConfigDto {
   @IsNotEmpty()
   terrain: TerrainType;
 
-  @ApiProperty({
-    description: 'Interior architectural craft and finish tier',
+  @ApiPropertyOptional({
+    description: 'Interior architectural craft and finish tier (camelCase used by @tie/web)',
     enum: FinishTier,
     example: FinishTier.SIGNATURE,
   })
+  @ValidateIf((o: CustomConfigDto) => !o.finish_tier)
   @IsEnum(FinishTier)
   @IsNotEmpty()
-  finish_tier: FinishTier;
+  finishTier?: FinishTier;
+
+  @ApiPropertyOptional({
+    description: 'Interior architectural craft and finish tier (legacy snake_case alias)',
+    enum: FinishTier,
+    example: FinishTier.SIGNATURE,
+  })
+  @ValidateIf((o: CustomConfigDto) => !o.finishTier)
+  @IsEnum(FinishTier)
+  @IsNotEmpty()
+  finish_tier?: FinishTier;
 
   @ApiProperty({
     description: 'Exterior architectural rainscreen cladding material',
@@ -48,13 +66,13 @@ export class CustomConfigDto {
   @IsNotEmpty()
   cladding: CladdingChoice;
 
-  @ApiProperty({
+  @ApiPropertyOptional({
     description: 'Array of selected lifestyle and exterior structural additions',
-    example: ['deck_400sqft', 'detached_cedar_sauna', 'screened_porch'],
+    example: ['wraparoundDeck', 'detachedSauna', 'screenedPorch'],
     type: [String],
   })
   @IsArray()
   @IsString({ each: true })
   @IsOptional()
-  addons: string[];
+  addons?: string[];
 }

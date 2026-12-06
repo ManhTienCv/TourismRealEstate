@@ -1,4 +1,4 @@
-import { Body, Controller, Post } from '@nestjs/common';
+import { Body, Controller, HttpCode, HttpStatus, Post } from '@nestjs/common';
 import { ApiTags, ApiOperation, ApiResponse } from '@nestjs/swagger';
 import { EstimatorService } from './estimator.service';
 import { CalculateEstimateDto } from './dto/calculate-estimate.dto';
@@ -10,6 +10,7 @@ export class EstimatorController {
   constructor(private readonly estimatorService: EstimatorService) {}
 
   @Post('calculate')
+  @HttpCode(HttpStatus.OK)
   @ApiOperation({
     summary: 'Stateless real-time Pro-Forma cost calculation',
     description:

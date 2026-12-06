@@ -1,16 +1,32 @@
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
-import { IsNotEmpty, IsObject, IsString, ValidateNested } from 'class-validator';
+import {
+  IsNotEmpty,
+  IsObject,
+  IsString,
+  ValidateIf,
+  ValidateNested,
+} from 'class-validator';
 import { CustomConfigDto } from './custom-config.dto';
 
 export class CalculateEstimateDto {
-  @ApiProperty({
-    description: 'UUID or unique slug of the Standard Plan (e.g. dogtrot, small-bar, adu, big-l)',
-    example: 'dogtrot',
+  @ApiPropertyOptional({
+    description: 'Unique slug of the Standard Plan used by @tie/web (e.g. dogtrot, medium-bar)',
+    example: 'medium-bar',
   })
+  @ValidateIf((o: CalculateEstimateDto) => !o.standardPlanId)
   @IsString()
   @IsNotEmpty()
-  standardPlanId: string;
+  standardPlanSlug?: string;
+
+  @ApiPropertyOptional({
+    description: 'UUID or slug of the Standard Plan (legacy alias)',
+    example: 'dogtrot',
+  })
+  @ValidateIf((o: CalculateEstimateDto) => !o.standardPlanSlug)
+  @IsString()
+  @IsNotEmpty()
+  standardPlanId?: string;
 
   @ApiProperty({
     description: 'Custom architectural configuration parameters',
