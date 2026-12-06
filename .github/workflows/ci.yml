@@ -38,3 +38,30 @@ jobs:
 
       - name: Build Web frontend
         run: npm run build --workspace=@tie/web
+
+      - name: Run API unit test suite
+        run: npm run test --workspace=@tie/api
+
+  ml-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+          cache-dependency-path: 'services/ml/requirements.txt'
+
+      - name: Install ML dependencies
+        run: pip install -r services/ml/requirements.txt
+
+      - name: Generate rural parcel dataset & train ML models
+        run: python services/ml/scripts/generate_and_train.py
+
+      - name: Run pytest suite on ML microservice
+        env:
+          PYTHONPATH: services/ml
+        run: pytest services/ml/tests -v

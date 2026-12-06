@@ -894,7 +894,103 @@ export async function runSeed() {
   });
 
   console.log('✓ Pha D hoàn tất: 2 tài khoản mẫu (demo@tie.vn, admin@tie.vn)');
-  console.log('🎉 Seed Idempotent 4 pha hoàn tất thành công!');
+
+  // =========================================================================
+  // PHA E: 24 Thửa đất GIS mẫu (land_parcels) kèm PostGIS Point + Polygon(4326)
+  // =========================================================================
+  const SEED_LAND_PARCELS = [
+    // VN-BAVI (4)
+    { parcelCode: 'TIE-LP-BAVI-01', title: 'Đồi thông Yên Bài — Lô A1', regionCode: 'VN-BAVI', addressText: 'Yên Bài, Ba Vì, Hà Nội', areaM2: 1850, elevationM: 215.4, slopeDeg: 8.6, aspectDeg: 162, ndvi: 0.71, mndwi: -0.26, distRoadM: 55, distPowerM: 75, distWaterM: 280, floodRiskIndex: 0.06, latitude: 21.0835, longitude: 105.3672 },
+    { parcelCode: 'TIE-LP-BAVI-02', title: 'Sườn mây Vân Hòa — Lô B3', regionCode: 'VN-BAVI', addressText: 'Vân Hòa, Ba Vì, Hà Nội', areaM2: 2400, elevationM: 268.0, slopeDeg: 11.4, aspectDeg: 148, ndvi: 0.74, mndwi: -0.31, distRoadM: 95, distPowerM: 120, distWaterM: 410, floodRiskIndex: 0.04, latitude: 21.0692, longitude: 105.3845 },
+    { parcelCode: 'TIE-LP-BAVI-03', title: 'Thung lũng Suối Hai — Lô C2', regionCode: 'VN-BAVI', addressText: 'Tản Lĩnh, Ba Vì, Hà Nội', areaM2: 1420, elevationM: 128.5, slopeDeg: 5.2, aspectDeg: 175, ndvi: 0.63, mndwi: 0.08, distRoadM: 40, distPowerM: 60, distWaterM: 95, floodRiskIndex: 0.16, latitude: 21.1048, longitude: 105.4012 },
+    { parcelCode: 'TIE-LP-BAVI-04', title: 'Vườn chè Ba Trại — Lô D4', regionCode: 'VN-BAVI', addressText: 'Ba Trại, Ba Vì, Hà Nội', areaM2: 3200, elevationM: 192.0, slopeDeg: 14.2, aspectDeg: 135, ndvi: 0.69, mndwi: -0.22, distRoadM: 180, distPowerM: 210, distWaterM: 350, floodRiskIndex: 0.07, latitude: 21.0915, longitude: 105.3490 },
+    // VN-SOCSON (4)
+    { parcelCode: 'TIE-LP-SOCSON-01', title: 'Rừng thông Minh Phú — Lô S1', regionCode: 'VN-SOCSON', addressText: 'Minh Phú, Sóc Sơn, Hà Nội', areaM2: 1650, elevationM: 142.0, slopeDeg: 7.8, aspectDeg: 168, ndvi: 0.73, mndwi: -0.28, distRoadM: 65, distPowerM: 85, distWaterM: 320, floodRiskIndex: 0.05, latitude: 21.2814, longitude: 105.7925 },
+    { parcelCode: 'TIE-LP-SOCSON-02', title: 'Ven hồ Đồng Đò — Lô S2', regionCode: 'VN-SOCSON', addressText: 'Minh Trí, Sóc Sơn, Hà Nội', areaM2: 2100, elevationM: 118.0, slopeDeg: 6.4, aspectDeg: 190, ndvi: 0.66, mndwi: 0.12, distRoadM: 70, distPowerM: 90, distWaterM: 85, floodRiskIndex: 0.18, latitude: 21.2962, longitude: 105.7810 },
+    { parcelCode: 'TIE-LP-SOCSON-03', title: 'Đồi Hàm Lợn — Lô S3', regionCode: 'VN-SOCSON', addressText: 'Nam Sơn, Sóc Sơn, Hà Nội', areaM2: 2950, elevationM: 185.0, slopeDeg: 13.5, aspectDeg: 152, ndvi: 0.76, mndwi: -0.24, distRoadM: 150, distPowerM: 195, distWaterM: 260, floodRiskIndex: 0.06, latitude: 21.3055, longitude: 105.8118 },
+    { parcelCode: 'TIE-LP-SOCSON-04', title: 'Bãi bằng Hiền Ninh — Lô S4', regionCode: 'VN-SOCSON', addressText: 'Hiền Ninh, Sóc Sơn, Hà Nội', areaM2: 620, elevationM: 76.0, slopeDeg: 3.1, aspectDeg: 180, ndvi: 0.54, mndwi: -0.18, distRoadM: 25, distPowerM: 35, distWaterM: 480, floodRiskIndex: 0.09, latitude: 21.2640, longitude: 105.8240 },
+    // VN-LUONGSON (3)
+    { parcelCode: 'TIE-LP-LUONGSON-01', title: 'Sườn đồi Nhuận Trạch — Lô L1', regionCode: 'VN-LUONGSON', addressText: 'Nhuận Trạch, Lương Sơn, Hòa Bình', areaM2: 1950, elevationM: 164.0, slopeDeg: 9.4, aspectDeg: 158, ndvi: 0.68, mndwi: -0.21, distRoadM: 80, distPowerM: 110, distWaterM: 290, floodRiskIndex: 0.07, latitude: 20.8842, longitude: 105.5316 },
+    { parcelCode: 'TIE-LP-LUONGSON-02', title: 'Thung lũng Cư Yên — Lô L2', regionCode: 'VN-LUONGSON', addressText: 'Cư Yên, Lương Sơn, Hòa Bình', areaM2: 3600, elevationM: 198.0, slopeDeg: 10.8, aspectDeg: 145, ndvi: 0.72, mndwi: -0.15, distRoadM: 130, distPowerM: 165, distWaterM: 190, floodRiskIndex: 0.08, latitude: 20.8715, longitude: 105.5480 },
+    { parcelCode: 'TIE-LP-LUONGSON-03', title: 'Mỏm đá Hòa Sơn — Lô L3', regionCode: 'VN-LUONGSON', addressText: 'Hòa Sơn, Lương Sơn, Hòa Bình', areaM2: 1280, elevationM: 245.0, slopeDeg: 19.6, aspectDeg: 120, ndvi: 0.61, mndwi: -0.34, distRoadM: 310, distPowerM: 420, distWaterM: 610, floodRiskIndex: 0.03, latitude: 20.8960, longitude: 105.5195 },
+    // VN-DALAT (4)
+    { parcelCode: 'TIE-LP-DALAT-01', title: 'Đồi cầu đất Xuân Trường — Lô DL1', regionCode: 'VN-DALAT', addressText: 'Xuân Trường, Đà Lạt, Lâm Đồng', areaM2: 2250, elevationM: 1540.0, slopeDeg: 10.2, aspectDeg: 155, ndvi: 0.77, mndwi: -0.29, distRoadM: 75, distPowerM: 95, distWaterM: 340, floodRiskIndex: 0.04, latitude: 11.8945, longitude: 108.5082 },
+    { parcelCode: 'TIE-LP-DALAT-02', title: 'Rừng thông Tà Nung — Lô DL2', regionCode: 'VN-DALAT', addressText: 'Tà Nung, Đà Lạt, Lâm Đồng', areaM2: 1780, elevationM: 1395.0, slopeDeg: 12.6, aspectDeg: 170, ndvi: 0.79, mndwi: -0.25, distRoadM: 110, distPowerM: 140, distWaterM: 220, floodRiskIndex: 0.05, latitude: 11.9120, longitude: 108.3915 },
+    { parcelCode: 'TIE-LP-DALAT-03', title: 'Triền nắng Xuân Thọ — Lô DL3', regionCode: 'VN-DALAT', addressText: 'Xuân Thọ, Đà Lạt, Lâm Đồng', areaM2: 1150, elevationM: 1490.0, slopeDeg: 6.8, aspectDeg: 165, ndvi: 0.68, mndwi: -0.23, distRoadM: 45, distPowerM: 55, distWaterM: 380, floodRiskIndex: 0.05, latitude: 11.9380, longitude: 108.4920 },
+    { parcelCode: 'TIE-LP-DALAT-04', title: 'Đèo sương Trại Mát — Lô DL4', regionCode: 'VN-DALAT', addressText: 'Phường 11, Đà Lạt, Lâm Đồng', areaM2: 2800, elevationM: 1585.0, slopeDeg: 24.5, aspectDeg: 110, ndvi: 0.74, mndwi: -0.32, distRoadM: 480, distPowerM: 560, distWaterM: 720, floodRiskIndex: 0.03, latitude: 11.9265, longitude: 108.4785 },
+    // VN-BAOLOC (3)
+    { parcelCode: 'TIE-LP-BAOLOC-01', title: 'Đồi chè Đambri — Lô BL1', regionCode: 'VN-BAOLOC', addressText: 'Đambri, Bảo Lộc, Lâm Đồng', areaM2: 2050, elevationM: 865.0, slopeDeg: 8.2, aspectDeg: 160, ndvi: 0.75, mndwi: -0.19, distRoadM: 60, distPowerM: 85, distWaterM: 210, floodRiskIndex: 0.07, latitude: 11.5940, longitude: 107.7580 },
+    { parcelCode: 'TIE-LP-BAOLOC-02', title: 'Hồ ngọc Lộc Tân — Lô BL2', regionCode: 'VN-BAOLOC', addressText: 'Lộc Tân, Bảo Lâm, Lâm Đồng', areaM2: 3400, elevationM: 830.0, slopeDeg: 7.4, aspectDeg: 178, ndvi: 0.71, mndwi: 0.09, distRoadM: 90, distPowerM: 130, distWaterM: 110, floodRiskIndex: 0.14, latitude: 11.5785, longitude: 107.7412 },
+    { parcelCode: 'TIE-LP-BAOLOC-03', title: 'Sườn đồi Đại Lào — Lô BL3', regionCode: 'VN-BAOLOC', addressText: 'Đại Lào, Bảo Lộc, Lâm Đồng', areaM2: 1520, elevationM: 790.0, slopeDeg: 15.8, aspectDeg: 140, ndvi: 0.67, mndwi: -0.27, distRoadM: 220, distPowerM: 290, distWaterM: 430, floodRiskIndex: 0.06, latitude: 11.5390, longitude: 107.7895 },
+    // US-CATSKILLS (3)
+    { parcelCode: 'TIE-LP-CATSKILLS-01', title: 'Callicoon Hemlock Bench', regionCode: 'US-CATSKILLS', addressText: 'Callicoon, Sullivan County, NY', areaM2: 4200, elevationM: 445.0, slopeDeg: 8.9, aspectDeg: 166, ndvi: 0.72, mndwi: -0.24, distRoadM: 85, distPowerM: 95, distWaterM: 260, floodRiskIndex: 0.05, latitude: 41.7685, longitude: -75.0540 },
+    { parcelCode: 'TIE-LP-CATSKILLS-02', title: 'Livingston Manor Spring Lot', regionCode: 'US-CATSKILLS', addressText: 'Livingston Manor, NY', areaM2: 2650, elevationM: 512.0, slopeDeg: 10.4, aspectDeg: 154, ndvi: 0.76, mndwi: -0.14, distRoadM: 115, distPowerM: 140, distWaterM: 145, floodRiskIndex: 0.09, latitude: 41.8160, longitude: -74.7780 },
+    { parcelCode: 'TIE-LP-CATSKILLS-03', title: 'Andes High Watershed Parcel', regionCode: 'US-CATSKILLS', addressText: 'Andes, Delaware County, NY', areaM2: 5100, elevationM: 618.0, slopeDeg: 12.2, aspectDeg: 172, ndvi: 0.74, mndwi: -0.28, distRoadM: 160, distPowerM: 190, distWaterM: 390, floodRiskIndex: 0.04, latitude: 42.1920, longitude: -74.7840 },
+    // US-HUDSON (3)
+    { parcelCode: 'TIE-LP-HUDSON-01', title: 'Saugerties Quarry Overlook', regionCode: 'US-HUDSON', addressText: 'Saugerties, Ulster County, NY', areaM2: 2150, elevationM: 184.0, slopeDeg: 6.5, aspectDeg: 160, ndvi: 0.69, mndwi: -0.22, distRoadM: 50, distPowerM: 65, distWaterM: 310, floodRiskIndex: 0.06, latitude: 42.0790, longitude: -73.9510 },
+    { parcelCode: 'TIE-LP-HUDSON-02', title: 'Rhinebeck Meadow Clearing', regionCode: 'US-HUDSON', addressText: 'Rhinebeck, Dutchess County, NY', areaM2: 1750, elevationM: 112.0, slopeDeg: 4.2, aspectDeg: 175, ndvi: 0.64, mndwi: -0.20, distRoadM: 35, distPowerM: 45, distWaterM: 420, floodRiskIndex: 0.05, latitude: 41.9315, longitude: -73.9085 },
+    { parcelCode: 'TIE-LP-HUDSON-03', title: 'Woodstock Maple Shelf', regionCode: 'US-HUDSON', addressText: 'Woodstock, Ulster County, NY', areaM2: 2850, elevationM: 295.0, slopeDeg: 9.7, aspectDeg: 150, ndvi: 0.78, mndwi: -0.27, distRoadM: 95, distPowerM: 115, distWaterM: 245, floodRiskIndex: 0.05, latitude: 42.0425, longitude: -74.1180 },
+  ];
+
+  for (const lp of SEED_LAND_PARCELS) {
+    const parcelPayload = {
+      title: lp.title,
+      regionCode: lp.regionCode,
+      addressText: lp.addressText,
+      areaM2: lp.areaM2,
+      elevationM: lp.elevationM,
+      slopeDeg: lp.slopeDeg,
+      aspectDeg: lp.aspectDeg,
+      ndvi: lp.ndvi,
+      mndwi: lp.mndwi,
+      distRoadM: lp.distRoadM,
+      distPowerM: lp.distPowerM,
+      distWaterM: lp.distWaterM,
+      floodRiskIndex: lp.floodRiskIndex,
+      latitude: lp.latitude,
+      longitude: lp.longitude,
+      sourceMetaJson: {
+        demSource: 'Copernicus DEM GLO-30',
+        opticalSource: 'Sentinel-2 L2A (NDVI/MNDWI)',
+        infraSource: 'OpenStreetMap Roads & Power Lines',
+      } as Prisma.InputJsonValue,
+    };
+
+    await prisma.landParcel.upsert({
+      where: { parcelCode: lp.parcelCode },
+      update: parcelPayload,
+      create: {
+        parcelCode: lp.parcelCode,
+        ...parcelPayload,
+      },
+    });
+
+    // Build valid closed counter-clockwise WGS84 rectangular polygon matching areaM2
+    const halfWidthM = Math.sqrt(lp.areaM2 * 1.35) / 2.0;
+    const halfHeightM = lp.areaM2 / (2.0 * halfWidthM) / 2.0;
+    const dLat = halfHeightM / 111320.0;
+    const dLng =
+      halfWidthM / (111320.0 * Math.cos((lp.latitude * Math.PI) / 180.0));
+
+    const minLng = (lp.longitude - dLng).toFixed(7);
+    const maxLng = (lp.longitude + dLng).toFixed(7);
+    const minLat = (lp.latitude - dLat).toFixed(7);
+    const maxLat = (lp.latitude + dLat).toFixed(7);
+    const polygonWkt = `POLYGON((${minLng} ${minLat}, ${maxLng} ${minLat}, ${maxLng} ${maxLat}, ${minLng} ${maxLat}, ${minLng} ${minLat}))`;
+
+    await prisma.$executeRaw(Prisma.sql`
+      UPDATE land_parcels
+      SET
+        geom = ST_SetSRID(ST_MakePoint(${lp.longitude}, ${lp.latitude}), 4326),
+        boundary = ST_SetSRID(ST_GeomFromText(${polygonWkt}), 4326)
+      WHERE parcel_code = ${lp.parcelCode}
+    `);
+  }
+
+  console.log(
+    `✓ Pha E (PostGIS Land Parcels) hoàn tất: ${SEED_LAND_PARCELS.length} thửa đất đồng bộ geom Point + boundary Polygon(4326)`
+  );
+  console.log('🎉 Seed Idempotent 5 pha hoàn tất thành công!');
 }
 
 if (require.main === module) {

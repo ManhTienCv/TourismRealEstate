@@ -1,0 +1,79 @@
+{
+  "modelVersion": "tie-ml-v1.0.0",
+  "datasetRows": 5200,
+  "trainRows": 4160,
+  "testRows": 1040,
+  "cvFolds": 5,
+  "suitabilityR2": 0.9438,
+  "suitabilityCvR2Mean": 0.9406,
+  "suitabilityMae": 1.7237,
+  "standardTop1Accuracy": 0.9933,
+  "standardTop3Accuracy": 1.0,
+  "standardMacroF1": 0.9941,
+  "costMapePct": 2.4061,
+  "costMaeUsd": 1369.12,
+  "costR2": 0.9878,
+  "regionMultipliers": {
+    "VN-BAVI": 0.92,
+    "VN-SOCSON": 0.9,
+    "VN-LUONGSON": 0.89,
+    "VN-DALAT": 1.04,
+    "VN-BAOLOC": 0.95,
+    "US-CATSKILLS": 1.08,
+    "US-HUDSON": 1.12
+  },
+  "featureImportances": [
+    {
+      "feature": "dist_road_m",
+      "importance": 0.6654
+    },
+    {
+      "feature": "slope_deg",
+      "importance": 0.1927
+    },
+    {
+      "feature": "dist_power_m",
+      "importance": 0.0502
+    },
+    {
+      "feature": "ndvi",
+      "importance": 0.0357
+    },
+    {
+      "feature": "aspect_deg",
+      "importance": 0.0211
+    },
+    {
+      "feature": "flood_risk_index",
+      "importance": 0.0137
+    },
+    {
+      "feature": "dist_water_m",
+      "importance": 0.0066
+    },
+    {
+      "feature": "mndwi",
+      "importance": 0.0065
+    },
+    {
+      "feature": "elevation_m",
+      "importance": 0.0029
+    },
+    {
+      "feature": "parcel_area_m2",
+      "importance": 0.0027
+    },
+    {
+      "feature": "intended_use",
+      "importance": 0.0011
+    },
+    {
+      "feature": "region_code",
+      "importance": 0.0009
+    },
+    {
+      "feature": "target_bedrooms",
+      "importance": 0.0005
+    }
+  ]
+}

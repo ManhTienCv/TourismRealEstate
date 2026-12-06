@@ -84,4 +84,11 @@ PROMPTS_UI_UX_HUTS.md
 *Huts*.html
 huts-reference.html
 
+# Python & ML Microservice local environments/caches
+services/ml/.venv/
+.venv/
+**/__pycache__/
+**/*.py[cod]
+.pytest_cache/
+
 Thumbs.db
