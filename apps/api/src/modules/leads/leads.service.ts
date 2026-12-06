@@ -24,7 +24,7 @@ export class LeadsService {
     return `TIE-${prefix}-${token}`;
   }
 
-  async submitQuizLead(dto: CreateQuizLeadDto) {
+  async submitQuizLead(dto: CreateQuizLeadDto, userId?: string | null) {
     const email = this.normalizeEmail(dto.email);
     const fullName = dto.fullName.trim();
     const referenceCode = this.generateRefCode('QUIZ');
@@ -42,6 +42,7 @@ export class LeadsService {
           fullName,
           phone: dto.phone?.trim() || null,
           locationText: dto.locationText?.trim() || null,
+          userId: userId || null,
           payload: payloadJson,
         },
       });
@@ -52,6 +53,7 @@ export class LeadsService {
         type: created.type,
         email: created.email,
         fullName: created.fullName,
+        userId: created.userId,
         createdAt: created.createdAt,
       };
     }
@@ -62,11 +64,12 @@ export class LeadsService {
       type: LeadSubmissionType.QUIZ,
       email,
       fullName,
+      userId: userId || null,
       createdAt: new Date(),
     };
   }
 
-  async submitContactLead(dto: CreateContactLeadDto) {
+  async submitContactLead(dto: CreateContactLeadDto, userId?: string | null) {
     const email = this.normalizeEmail(dto.email);
     const resolvedName = (dto.fullName || dto.name || '').trim();
     if (!resolvedName) {
@@ -90,6 +93,7 @@ export class LeadsService {
           fullName: resolvedName,
           phone: dto.phone?.trim() || null,
           partnershipType,
+          userId: userId || null,
           payload: payloadJson,
         },
       });
@@ -101,6 +105,7 @@ export class LeadsService {
         email: created.email,
         fullName: created.fullName,
         partnershipType: created.partnershipType,
+        userId: created.userId,
         createdAt: created.createdAt,
       };
     }
@@ -112,6 +117,7 @@ export class LeadsService {
       email,
       fullName: resolvedName,
       partnershipType,
+      userId: userId || null,
       createdAt: new Date(),
     };
   }

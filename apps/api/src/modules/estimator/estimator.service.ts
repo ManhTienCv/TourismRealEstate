@@ -284,7 +284,7 @@ export class EstimatorService {
   /**
    * 2. POST /api/v1/estimator/submit
    */
-  async submitEstimate(dto: SubmitEstimateDto) {
+  async submitEstimate(dto: SubmitEstimateDto, userId?: string | null) {
     const planIdentifier = dto.standardPlanSlug || dto.standardPlanId;
     const solutionIdentifier = dto.housingSolutionSlug || dto.housingSolutionId;
 
@@ -322,6 +322,7 @@ export class EstimatorService {
             clientPhone: dto.clientPhone || null,
             housingSolutionId: solution.id,
             standardPlanId: plan.id,
+            userId: userId || null,
             landStatus: dto.landStatus,
             customConfig: normalizedConfig as object,
             costBreakdown: proForma as unknown as object,
@@ -340,6 +341,7 @@ export class EstimatorService {
       referenceCode,
       clientName: dto.clientName,
       clientEmail: dto.clientEmail,
+      userId: userId || null,
       costBreakdown: proForma,
       brief: {
         client: {

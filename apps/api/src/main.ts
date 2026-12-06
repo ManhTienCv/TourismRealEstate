@@ -40,6 +40,7 @@ async function bootstrap() {
         '- Field Reports: 6-stage construction progress tracker (Site Analysis -> Budget & Program -> Standard Selection -> Custom Modification -> Permitting -> Construction) with budget variance metrics.'
     )
     .setVersion('1.0.0')
+    .addBearerAuth()
     .addTag('Catalog (Solutions, Standards & Portfolio)', 'Architectural housing solutions, pre-engineered standards, and realized case studies')
     .addTag('Estimator (Pro-Forma Calculation & Configuration Engine)', 'Stateless construction pro-forma calculator and JSONB brief submissions')
     .addTag('Field Reports (6-Stage Construction Progress Tracker)', 'Client-facing 6-stage construction milestone tracker with budget variance metrics')

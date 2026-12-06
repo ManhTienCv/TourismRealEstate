@@ -1,5 +1,8 @@
-import { Body, Controller, HttpCode, HttpStatus, Post } from '@nestjs/common';
-import { ApiTags, ApiOperation, ApiResponse } from '@nestjs/swagger';
+import { Body, Controller, HttpCode, HttpStatus, Post, UseGuards } from '@nestjs/common';
+import { ApiBearerAuth, ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
+import { JwtUserPayload } from '../auth/auth.constants';
+import { CurrentUser } from '../auth/current-user.decorator';
+import { OptionalJwtAuthGuard } from '../auth/optional-jwt-auth.guard';
 import { EstimatorService } from './estimator.service';
 import { CalculateEstimateDto } from './dto/calculate-estimate.dto';
 import { SubmitEstimateDto } from './dto/submit-estimate.dto';
@@ -25,16 +28,21 @@ export class EstimatorController {
   }
 
   @Post('submit')
+  @UseGuards(OptionalJwtAuthGuard)
+  @ApiBearerAuth()
   @ApiOperation({
     summary: 'Save configuration to PostgreSQL JSONB and generate structured project brief',
     description:
-      'Persists custom configuration specs and itemized pro-forma breakdown into the project_estimates table (utilizing PostgreSQL JSONB fields), issuing a unique reference code.',
+      'Persists custom configuration specs and itemized pro-forma breakdown into the project_estimates table (utilizing PostgreSQL JSONB fields), issuing a unique reference code and optionally attaching authenticated userId.',
   })
   @ApiResponse({
     status: 201,
     description: 'Estimate successfully saved with generated reference code and project brief',
   })
-  async submit(@Body() dto: SubmitEstimateDto) {
-    return this.estimatorService.submitEstimate(dto);
+  async submit(
+    @Body() dto: SubmitEstimateDto,
+    @CurrentUser() user?: JwtUserPayload | null
+  ) {
+    return this.estimatorService.submitEstimate(dto, user?.sub);
   }
 }
