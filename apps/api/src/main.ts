@@ -1,13 +1,20 @@
+import { loadBackendEnv } from './common/env-loader.util';
+loadBackendEnv();
+
 import { NestFactory } from '@nestjs/core';
 import { ValidationPipe } from '@nestjs/common';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 import { AppModule } from './app.module';
+import { PrismaExceptionFilter } from './common/prisma-exception.filter';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
 
   // Global Routing Prefix: /api/v1
   app.setGlobalPrefix('api/v1');
+
+  // Global Prisma exception mapping (P2002->409, P2025->404, P2003->400)
+  app.useGlobalFilters(new PrismaExceptionFilter());
 
   // Enable Cross-Origin Resource Sharing (CORS) for Frontend
   app.enableCors({

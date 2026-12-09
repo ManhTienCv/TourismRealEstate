@@ -200,6 +200,7 @@ export class LandEvaluationService {
       lng: filter.lng,
       radiusKm: filter.radiusKm,
     });
+    const includeCustom = filter.includeCustom === true;
     const shouldPaginate = filter.page !== undefined || filter.limit !== undefined;
     const page = filter.page ?? 1;
     const limit = filter.limit ?? 24;
@@ -207,12 +208,16 @@ export class LandEvaluationService {
     if (this.prisma.isConnected) {
       let allowedIds: Set<string> | null = null;
       const distanceMap = new Map<string, number>();
+      const customExclusionSql = includeCustom
+        ? Prisma.empty
+        : Prisma.sql`AND parcel_code NOT LIKE 'TIE-CUSTOM-%'`;
 
       if (parsedBbox) {
         const bboxRows = await this.prisma.$queryRaw<Array<{ id: string }>>(Prisma.sql`
           SELECT id
           FROM land_parcels
           WHERE geom IS NOT NULL
+            ${customExclusionSql}
             AND geom && ST_MakeEnvelope(${parsedBbox.minLng}, ${parsedBbox.minLat}, ${parsedBbox.maxLng}, ${parsedBbox.maxLat}, 4326)
             AND ST_Intersects(
               geom,
@@ -237,6 +242,11 @@ export class LandEvaluationService {
             )::numeric, 2)::double precision AS "distanceKm"
           FROM land_parcels
           WHERE geom IS NOT NULL
+            ${customExclusionSql}
+            AND geom && ST_Expand(
+              ST_SetSRID(ST_MakePoint(${parsedRadius.lng}, ${parsedRadius.lat}), 4326),
+              (${parsedRadius.radiusKm} / 109.0) / GREATEST(0.15, COS(RADIANS(${parsedRadius.lat})))
+            )
             AND ST_DWithin(
               geom::geography,
               ST_SetSRID(ST_MakePoint(${parsedRadius.lng}, ${parsedRadius.lat}), 4326)::geography,
@@ -258,6 +268,13 @@ export class LandEvaluationService {
       }
 
       const whereClause: Prisma.LandParcelWhereInput = {};
+      if (!includeCustom) {
+        whereClause.NOT = {
+          parcelCode: {
+            startsWith: 'TIE-CUSTOM-',
+          },
+        };
+      }
       if (allowedIds !== null) {
         whereClause.id = { in: Array.from(allowedIds) };
       }
@@ -374,8 +391,25 @@ export class LandEvaluationService {
 
     let resolvedParcel: any = null;
     let boundaryGeoJson: Record<string, unknown> | null = null;
+    let pendingCustomParcel: {
+      data: Prisma.LandParcelCreateInput;
+      lat: number;
+      lng: number;
+      polyWkt: string;
+    } | null = null;
+    let safeUserId: string | null = userId || null;
 
     if (this.prisma.isConnected) {
+      if (safeUserId) {
+        const existingUser = await this.prisma.user.findUnique({
+          where: { id: safeUserId },
+          select: { id: true },
+        });
+        if (!existingUser) {
+          safeUserId = null;
+        }
+      }
+
       if (hasParcelCode) {
         const found = await this.prisma.landParcel.findUnique({
           where: { parcelCode: dto.parcelCode!.trim() },
@@ -390,6 +424,7 @@ export class LandEvaluationService {
         const lat = Number(dto.latitude);
         const lng = Number(dto.longitude);
 
+        // Always interpolate from curated benchmark parcels (exclude ad-hoc TIE-CUSTOM-* pins)
         const nearestRows = await this.prisma.$queryRaw<
           Array<{ id: string; distanceMeters: number }>
         >(Prisma.sql`
@@ -401,6 +436,7 @@ export class LandEvaluationService {
             )::double precision AS "distanceMeters"
           FROM land_parcels
           WHERE geom IS NOT NULL
+            AND parcel_code NOT LIKE 'TIE-CUSTOM-%'
           ORDER BY geom::geography <-> ST_SetSRID(ST_MakePoint(${lng}, ${lat}), 4326)::geography
           LIMIT 1
         `);
@@ -428,58 +464,55 @@ export class LandEvaluationService {
             (lat >= 8 && lat <= 24 && lng >= 102 && lng <= 110 ? 'VN-BAVI' : 'US-CATSKILLS')
           ).toUpperCase();
 
-          const createdParcel = await this.prisma.landParcel.create({
-            data: {
-              parcelCode: customCode,
-              title: `Custom Map Parcel (${lat.toFixed(4)}, ${lng.toFixed(4)})`,
-              regionCode,
-              addressText: nearestParcel?.addressText || null,
-              areaM2,
-              elevationM: overrides.elevationM ?? nearestParcel?.elevationM ?? 195.0,
-              slopeDeg: overrides.slopeDeg ?? nearestParcel?.slopeDeg ?? 9.2,
-              aspectDeg: overrides.aspectDeg ?? nearestParcel?.aspectDeg ?? 160.0,
-              ndvi: overrides.ndvi ?? nearestParcel?.ndvi ?? 0.68,
-              mndwi: overrides.mndwi ?? nearestParcel?.mndwi ?? -0.22,
-              distRoadM: overrides.distRoadM ?? nearestParcel?.distRoadM ?? 85.0,
-              distPowerM: overrides.distPowerM ?? nearestParcel?.distPowerM ?? 110.0,
-              distWaterM: overrides.distWaterM ?? nearestParcel?.distWaterM ?? 280.0,
-              floodRiskIndex:
-                overrides.floodRiskIndex ?? nearestParcel?.floodRiskIndex ?? 0.06,
-              latitude: lat,
-              longitude: lng,
-              sourceMetaJson: {
-                interpolatedFrom: nearestParcel?.parcelCode || null,
-                userOverridesApplied: Object.keys(overrides).length > 0,
-              } as Prisma.InputJsonValue,
-            },
-          });
+          const customData: Prisma.LandParcelCreateInput = {
+            parcelCode: customCode,
+            title: `Custom Map Parcel (${lat.toFixed(4)}, ${lng.toFixed(4)})`,
+            regionCode,
+            addressText: nearestParcel?.addressText || null,
+            areaM2,
+            elevationM: overrides.elevationM ?? nearestParcel?.elevationM ?? 195.0,
+            slopeDeg: overrides.slopeDeg ?? nearestParcel?.slopeDeg ?? 9.2,
+            aspectDeg: overrides.aspectDeg ?? nearestParcel?.aspectDeg ?? 160.0,
+            ndvi: overrides.ndvi ?? nearestParcel?.ndvi ?? 0.68,
+            mndwi: overrides.mndwi ?? nearestParcel?.mndwi ?? -0.22,
+            distRoadM: overrides.distRoadM ?? nearestParcel?.distRoadM ?? 85.0,
+            distPowerM: overrides.distPowerM ?? nearestParcel?.distPowerM ?? 110.0,
+            distWaterM: overrides.distWaterM ?? nearestParcel?.distWaterM ?? 280.0,
+            floodRiskIndex:
+              overrides.floodRiskIndex ?? nearestParcel?.floodRiskIndex ?? 0.06,
+            latitude: lat,
+            longitude: lng,
+            sourceMetaJson: {
+              interpolatedFrom: nearestParcel?.parcelCode || null,
+              userOverridesApplied: Object.keys(overrides).length > 0,
+            } as Prisma.InputJsonValue,
+          };
 
-          const polyWkt = this.buildPolygonWkt(lat, lng, areaM2);
-          await this.prisma.$executeRaw(Prisma.sql`
-            UPDATE land_parcels
-            SET
-              geom = ST_SetSRID(ST_MakePoint(${lng}, ${lat}), 4326),
-              boundary = ST_SetSRID(ST_GeomFromText(${polyWkt}), 4326)
-            WHERE id = ${createdParcel.id}
-          `);
-
-          resolvedParcel = createdParcel;
+          pendingCustomParcel = {
+            data: customData,
+            lat,
+            lng,
+            polyWkt: this.buildPolygonWkt(lat, lng, areaM2),
+          };
+          resolvedParcel = { id: '', ...customData };
         }
       }
 
-      const geoRows = await this.prisma.$queryRaw<Array<{ geojson: string | null }>>(
-        Prisma.sql`
-          SELECT ST_AsGeoJSON(boundary)::text AS "geojson"
-          FROM land_parcels
-          WHERE id = ${resolvedParcel.id}
-            AND boundary IS NOT NULL
-        `
-      );
-      if (geoRows[0]?.geojson) {
-        try {
-          boundaryGeoJson = JSON.parse(geoRows[0].geojson);
-        } catch {
-          boundaryGeoJson = null;
+      if (!pendingCustomParcel && resolvedParcel?.id) {
+        const geoRows = await this.prisma.$queryRaw<Array<{ geojson: string | null }>>(
+          Prisma.sql`
+            SELECT ST_AsGeoJSON(boundary)::text AS "geojson"
+            FROM land_parcels
+            WHERE id = ${resolvedParcel.id}
+              AND boundary IS NOT NULL
+          `
+        );
+        if (geoRows[0]?.geojson) {
+          try {
+            boundaryGeoJson = JSON.parse(geoRows[0].geojson);
+          } catch {
+            boundaryGeoJson = null;
+          }
         }
       }
     } else {
@@ -559,49 +592,104 @@ export class LandEvaluationService {
     const referenceCode = `TIE-LSE-${crypto.randomBytes(3).toString('hex').toUpperCase()}`;
 
     if (this.prisma.isConnected) {
-      const savedEval = await this.prisma.landSuitabilityEvaluation.create({
-        data: {
-          referenceCode,
-          landParcelId: resolvedParcel.id,
-          userId: userId || null,
-          recommendedPlanId: recommendedPlan.id,
-          suitabilityScore: mlResult.suitability.overallScore,
-          grade: mlResult.suitability.grade,
-          subScoresJson: {
-            ...mlResult.suitability.subScores,
-            buildable: mlResult.suitability.buildable,
-            riskFlags: mlResult.suitability.riskFlags,
-            featureContributions: mlResult.suitability.featureContributions,
-          } as unknown as Prisma.InputJsonValue,
-          rankedPlansJson: mlResult.recommendations as unknown as Prisma.InputJsonValue,
-          costEstimateJson: costEstimate as unknown as Prisma.InputJsonValue,
-          modelVersion: mlResult.modelVersion,
-          engineMode: mlResult.engineMode,
-        },
+      const txResult = await this.prisma.$transaction(async (tx) => {
+        let finalParcel = resolvedParcel;
+        let finalBoundary = boundaryGeoJson;
+
+        if (pendingCustomParcel) {
+          const createdParcel = await tx.landParcel.create({
+            data: pendingCustomParcel.data,
+          });
+          await tx.$executeRaw(Prisma.sql`
+            UPDATE land_parcels
+            SET
+              geom = ST_SetSRID(ST_MakePoint(${pendingCustomParcel.lng}, ${pendingCustomParcel.lat}), 4326),
+              boundary = ST_SetSRID(ST_GeomFromText(${pendingCustomParcel.polyWkt}), 4326)
+            WHERE id = ${createdParcel.id}
+          `);
+          const geoRows = await tx.$queryRaw<Array<{ geojson: string | null }>>(
+            Prisma.sql`
+              SELECT ST_AsGeoJSON(boundary)::text AS "geojson"
+              FROM land_parcels
+              WHERE id = ${createdParcel.id}
+                AND boundary IS NOT NULL
+            `
+          );
+          if (geoRows[0]?.geojson) {
+            try {
+              finalBoundary = JSON.parse(geoRows[0].geojson);
+            } catch {
+              finalBoundary = null;
+            }
+          }
+          finalParcel = createdParcel;
+        }
+
+        const savedEval = await tx.landSuitabilityEvaluation.create({
+          data: {
+            referenceCode,
+            landParcelId: finalParcel.id,
+            userId: safeUserId,
+            recommendedPlanId: recommendedPlan.id,
+            suitabilityScore: mlResult.suitability.overallScore,
+            grade: mlResult.suitability.grade,
+            subScoresJson: {
+              ...mlResult.suitability.subScores,
+              buildable: mlResult.suitability.buildable,
+              riskFlags: mlResult.suitability.riskFlags,
+              featureContributions: mlResult.suitability.featureContributions,
+              appliedGisFeatures: gisFeatures,
+              appliedAreaM2: effectiveAreaM2,
+              appliedRegionCode: effectiveRegion,
+            } as unknown as Prisma.InputJsonValue,
+            rankedPlansJson: mlResult.recommendations as unknown as Prisma.InputJsonValue,
+            costEstimateJson: costEstimate as unknown as Prisma.InputJsonValue,
+            modelVersion: mlResult.modelVersion,
+            engineMode: mlResult.engineMode,
+          },
+        });
+
+        return { savedEval, finalParcel, finalBoundary };
       });
 
+      const effectiveParcelView = {
+        ...txResult.finalParcel,
+        areaM2: effectiveAreaM2,
+        regionCode: effectiveRegion,
+        ...gisFeatures,
+      };
+
       return {
-        id: savedEval.id,
-        referenceCode: savedEval.referenceCode,
-        engineMode: savedEval.engineMode,
-        modelVersion: savedEval.modelVersion,
-        userId: savedEval.userId,
-        parcel: this.serializeParcel(resolvedParcel, boundaryGeoJson),
+        id: txResult.savedEval.id,
+        referenceCode: txResult.savedEval.referenceCode,
+        engineMode: txResult.savedEval.engineMode,
+        modelVersion: txResult.savedEval.modelVersion,
+        userId: txResult.savedEval.userId,
+        parcel: this.serializeParcel(effectiveParcelView, txResult.finalBoundary),
+        appliedGisFeatures: gisFeatures,
         suitability: mlResult.suitability,
         recommendedPlan,
         recommendations: mlResult.recommendations,
         costEstimate,
-        createdAt: savedEval.createdAt,
+        createdAt: txResult.savedEval.createdAt,
       };
     }
+
+    const effectiveOfflineParcel = {
+      ...resolvedParcel,
+      areaM2: effectiveAreaM2,
+      regionCode: effectiveRegion,
+      ...gisFeatures,
+    };
 
     const offlineRecord = {
       id: crypto.randomUUID(),
       referenceCode,
       engineMode: mlResult.engineMode,
       modelVersion: mlResult.modelVersion,
-      userId: userId || null,
-      parcel: this.serializeParcel(resolvedParcel, null),
+      userId: safeUserId,
+      parcel: this.serializeParcel(effectiveOfflineParcel, null),
+      appliedGisFeatures: gisFeatures,
       suitability: mlResult.suitability,
       recommendedPlan,
       recommendations: mlResult.recommendations,
@@ -648,13 +736,35 @@ export class LandEvaluationService {
       }
 
       const subObj = (found.subScoresJson || {}) as Record<string, any>;
+      const storedAppliedGis =
+        subObj.appliedGisFeatures && typeof subObj.appliedGisFeatures === 'object'
+          ? subObj.appliedGisFeatures
+          : {
+              elevationM: Number(found.landParcel.elevationM),
+              slopeDeg: Number(found.landParcel.slopeDeg),
+              aspectDeg: Number(found.landParcel.aspectDeg ?? 165),
+              ndvi: Number(found.landParcel.ndvi),
+              mndwi: Number(found.landParcel.mndwi),
+              distRoadM: Number(found.landParcel.distRoadM),
+              distPowerM: Number(found.landParcel.distPowerM),
+              distWaterM: Number(found.landParcel.distWaterM ?? 300),
+              floodRiskIndex: Number(found.landParcel.floodRiskIndex ?? 0.05),
+            };
+      const effectiveParcelView = {
+        ...found.landParcel,
+        ...(subObj.appliedAreaM2 !== undefined ? { areaM2: Number(subObj.appliedAreaM2) } : {}),
+        ...(subObj.appliedRegionCode ? { regionCode: String(subObj.appliedRegionCode) } : {}),
+        ...storedAppliedGis,
+      };
+
       return {
         id: found.id,
         referenceCode: found.referenceCode,
         engineMode: found.engineMode,
         modelVersion: found.modelVersion,
         userId: found.userId,
-        parcel: this.serializeParcel(found.landParcel, boundaryGeoJson),
+        parcel: this.serializeParcel(effectiveParcelView, boundaryGeoJson),
+        appliedGisFeatures: storedAppliedGis,
         suitability: {
           overallScore: found.suitabilityScore,
           grade: found.grade,

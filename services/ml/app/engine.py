@@ -182,6 +182,53 @@ class ParcelMlEngine:
         return flags
 
     @staticmethod
+    def _compute_local_feature_contributions(
+        req: EvaluateParcelRequest,
+    ) -> List[FeatureContributionDto]:
+        """Compute parcel-specific local geotechnical feature contributions (Top-5 normalized)."""
+        g = req.gisFeatures
+
+        slope_impact = (
+            1.35 * max(0.0, g.slopeDeg - 6.0)
+            + 0.055 * (max(0.0, g.slopeDeg - 14.0) ** 2)
+            + ((6.0 - g.slopeDeg) * 1.1 if g.slopeDeg <= 6.0 else 0.0)
+        )
+        road_impact = abs(
+            24.0 * math.log1p(g.distRoadM / 65.0)
+            - 24.0 * math.log1p(185.0 / 65.0)
+        ) + (12.0 if g.distRoadM > 300.0 else (8.0 if g.distRoadM < 80.0 else 2.0))
+        power_impact = abs(
+            15.0 * math.log1p(g.distPowerM / 95.0)
+            - 15.0 * math.log1p(210.0 / 95.0)
+        ) + (8.0 if g.distPowerM > 400.0 else 2.0)
+        flood_impact = (
+            34.0 * abs(g.floodRiskIndex - 0.12)
+            + 38.0 * max(0.0, g.floodRiskIndex - 0.30)
+            + (10.0 if g.floodRiskIndex >= 0.45 else 1.5)
+        )
+        ndvi_impact = 42.0 * abs(max(0.0, min(0.85, g.ndvi)) - 0.62) + 3.0
+        water_bonus = 10.0 * math.exp(-((g.distWaterM - 220.0) ** 2) / (2.0 * 210.0**2))
+        water_impact = abs(water_bonus - 5.0) + 1.5
+        aspect_impact = abs(6.0 * math.cos(math.radians(g.aspectDeg - 155.0))) + 1.0
+
+        raw_scores = [
+            ("slope_deg", max(0.5, slope_impact)),
+            ("dist_road_m", max(0.5, road_impact)),
+            ("flood_risk_index", max(0.5, flood_impact)),
+            ("dist_power_m", max(0.5, power_impact)),
+            ("ndvi", max(0.5, ndvi_impact)),
+            ("dist_water_m", max(0.5, water_impact)),
+            ("aspect_deg", max(0.5, aspect_impact)),
+        ]
+        raw_scores.sort(key=lambda item: item[1], reverse=True)
+        top5 = raw_scores[:5]
+        total = sum(score for _, score in top5) or 1.0
+        return [
+            FeatureContributionDto(feature=name, impact=round(score / total, 4))
+            for name, score in top5
+        ]
+
+    @staticmethod
     def _select_foundation_and_energy(req: EvaluateParcelRequest) -> tuple[str, str]:
         g = req.gisFeatures
         if g.slopeDeg < 6.0 and g.floodRiskIndex < 0.25:
@@ -243,18 +290,7 @@ class ParcelMlEngine:
 
         sub_scores = self._compute_sub_scores(req)
         risk_flags = self._build_risk_flags(req)
-
-        raw_importances = self.metrics.get("featureImportances", [])
-        contributions: List[FeatureContributionDto] = []
-        if isinstance(raw_importances, list):
-            for entry in raw_importances[:5]:
-                if isinstance(entry, dict) and "feature" in entry and "importance" in entry:
-                    contributions.append(
-                        FeatureContributionDto(
-                            feature=str(entry["feature"]),
-                            impact=round(float(entry["importance"]), 4),
-                        )
-                    )
+        contributions = self._compute_local_feature_contributions(req)
 
         probs = self.standard_model.predict_proba(input_df)[0]
         classes = list(self.standard_model.named_steps["model"].classes_)

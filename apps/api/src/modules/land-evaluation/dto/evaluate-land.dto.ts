@@ -10,69 +10,80 @@ import {
   Max,
   MaxLength,
   Min,
+  MinLength,
   ValidateIf,
   ValidateNested,
 } from 'class-validator';
+import { TransformStrictNumberBody } from '../../../common/dto-transforms.util';
 
 export class GisOverridesDto {
   @ApiPropertyOptional({ example: 215.4 })
-  @IsOptional()
+  @TransformStrictNumberBody()
+  @ValidateIf((_, v) => v !== undefined)
   @IsNumber()
   @Min(-50)
   @Max(5000)
   elevationM?: number;
 
   @ApiPropertyOptional({ example: 9.2 })
-  @IsOptional()
+  @TransformStrictNumberBody()
+  @ValidateIf((_, v) => v !== undefined)
   @IsNumber()
   @Min(0)
   @Max(65)
   slopeDeg?: number;
 
   @ApiPropertyOptional({ example: 165 })
-  @IsOptional()
+  @TransformStrictNumberBody()
+  @ValidateIf((_, v) => v !== undefined)
   @IsNumber()
   @Min(0)
   @Max(360)
   aspectDeg?: number;
 
   @ApiPropertyOptional({ example: 0.68 })
-  @IsOptional()
+  @TransformStrictNumberBody()
+  @ValidateIf((_, v) => v !== undefined)
   @IsNumber()
   @Min(-1)
   @Max(1)
   ndvi?: number;
 
   @ApiPropertyOptional({ example: -0.24 })
-  @IsOptional()
+  @TransformStrictNumberBody()
+  @ValidateIf((_, v) => v !== undefined)
   @IsNumber()
   @Min(-1)
   @Max(1)
   mndwi?: number;
 
   @ApiPropertyOptional({ example: 65 })
-  @IsOptional()
+  @TransformStrictNumberBody()
+  @ValidateIf((_, v) => v !== undefined)
   @IsNumber()
   @Min(0)
   @Max(20000)
   distRoadM?: number;
 
   @ApiPropertyOptional({ example: 85 })
-  @IsOptional()
+  @TransformStrictNumberBody()
+  @ValidateIf((_, v) => v !== undefined)
   @IsNumber()
   @Min(0)
   @Max(20000)
   distPowerM?: number;
 
   @ApiPropertyOptional({ example: 280 })
-  @IsOptional()
+  @TransformStrictNumberBody()
+  @ValidateIf((_, v) => v !== undefined)
   @IsNumber()
   @Min(0)
   @Max(50000)
   distWaterM?: number;
 
   @ApiPropertyOptional({ example: 0.06 })
-  @IsOptional()
+  @TransformStrictNumberBody()
+  @ValidateIf((_, v) => v !== undefined)
   @IsNumber()
   @Min(0)
   @Max(1)
@@ -85,6 +96,7 @@ export class EvaluateLandDto {
     example: 'TIE-LP-BAVI-01',
   })
   @IsOptional()
+  @Transform(({ value }) => (typeof value === 'string' ? value.trim() : value))
   @IsString()
   @MaxLength(80)
   parcelCode?: string;
@@ -93,7 +105,7 @@ export class EvaluateLandDto {
     description: 'Selected map pin latitude (-90..90) when evaluating custom coordinates',
     example: 21.0835,
   })
-  @Transform(({ obj, key, value }) => (obj?.[key] !== undefined ? obj[key] : value))
+  @TransformStrictNumberBody()
   @ValidateIf((_, v) => v !== undefined)
   @IsNumber()
   @Min(-90)
@@ -104,7 +116,7 @@ export class EvaluateLandDto {
     description: 'Selected map pin longitude (-180..180) when evaluating custom coordinates',
     example: 105.3672,
   })
-  @Transform(({ obj, key, value }) => (obj?.[key] !== undefined ? obj[key] : value))
+  @TransformStrictNumberBody()
   @ValidateIf((_, v) => v !== undefined)
   @IsNumber()
   @Min(-180)
@@ -116,7 +128,9 @@ export class EvaluateLandDto {
     example: 'VN-BAVI',
   })
   @IsOptional()
+  @Transform(({ value }) => (typeof value === 'string' ? value.trim() : value))
   @IsString()
+  @MinLength(2)
   @MaxLength(40)
   regionCode?: string;
 
@@ -124,7 +138,8 @@ export class EvaluateLandDto {
     description: 'Parcel area in square meters (defaults to parcel record or 1,800 m2)',
     example: 1850,
   })
-  @IsOptional()
+  @TransformStrictNumberBody()
+  @ValidateIf((_, v) => v !== undefined)
   @IsNumber()
   @Min(100)
   @Max(500000)
@@ -135,7 +150,9 @@ export class EvaluateLandDto {
     example: 'second-home',
   })
   @IsOptional()
+  @Transform(({ value }) => (typeof value === 'string' ? value.trim() : value))
   @IsString()
+  @MinLength(2)
   @MaxLength(64)
   intendedUseSlug?: string;
 
@@ -143,7 +160,8 @@ export class EvaluateLandDto {
     description: 'Desired bedroom count (0..8)',
     example: 2,
   })
-  @IsOptional()
+  @TransformStrictNumberBody()
+  @ValidateIf((_, v) => v !== undefined)
   @IsInt()
   @Min(0)
   @Max(8)

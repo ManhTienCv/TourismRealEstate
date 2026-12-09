@@ -1,5 +1,4 @@
 import { ApiPropertyOptional } from '@nestjs/swagger';
-import { Transform, Type } from 'class-transformer';
 import {
   IsBoolean,
   IsInt,
@@ -9,6 +8,11 @@ import {
   Max,
   Min,
 } from 'class-validator';
+import {
+  TransformOptionalNumberQuery,
+  TransformSpatialNumberQuery,
+  TransformStrictBooleanQuery,
+} from '../../../common/dto-transforms.util';
 
 export class PortfolioFilterDto {
   @ApiPropertyOptional({
@@ -65,12 +69,7 @@ export class PortfolioFilterDto {
     example: true,
   })
   @IsOptional()
-  @Transform(({ obj, key, value }) => {
-    const raw = obj?.[key] ?? value;
-    if (raw === true || raw === 'true' || raw === '1') return true;
-    if (raw === false || raw === 'false' || raw === '0') return false;
-    return value;
-  })
+  @TransformStrictBooleanQuery()
   @IsBoolean()
   includeHidden?: boolean;
 
@@ -79,7 +78,7 @@ export class PortfolioFilterDto {
     example: 1,
   })
   @IsOptional()
-  @Type(() => Number)
+  @TransformOptionalNumberQuery()
   @IsInt()
   @Min(1)
   page?: number;
@@ -89,7 +88,7 @@ export class PortfolioFilterDto {
     example: 12,
   })
   @IsOptional()
-  @Type(() => Number)
+  @TransformOptionalNumberQuery()
   @IsInt()
   @Min(1)
   @Max(200)
@@ -109,7 +108,7 @@ export class PortfolioFilterDto {
     example: 42.0,
   })
   @IsOptional()
-  @Type(() => Number)
+  @TransformSpatialNumberQuery()
   @IsNumber()
   @Min(-90)
   @Max(90)
@@ -120,7 +119,7 @@ export class PortfolioFilterDto {
     example: -74.2,
   })
   @IsOptional()
-  @Type(() => Number)
+  @TransformSpatialNumberQuery()
   @IsNumber()
   @Min(-180)
   @Max(180)
@@ -131,7 +130,7 @@ export class PortfolioFilterDto {
     example: 100,
   })
   @IsOptional()
-  @Type(() => Number)
+  @TransformSpatialNumberQuery()
   @IsNumber()
   @Min(0.1)
   @Max(20000)

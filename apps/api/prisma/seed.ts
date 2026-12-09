@@ -956,15 +956,6 @@ export async function runSeed() {
       } as Prisma.InputJsonValue,
     };
 
-    await prisma.landParcel.upsert({
-      where: { parcelCode: lp.parcelCode },
-      update: parcelPayload,
-      create: {
-        parcelCode: lp.parcelCode,
-        ...parcelPayload,
-      },
-    });
-
     // Build valid closed counter-clockwise WGS84 rectangular polygon matching areaM2
     const halfWidthM = Math.sqrt(lp.areaM2 * 1.35) / 2.0;
     const halfHeightM = lp.areaM2 / (2.0 * halfWidthM) / 2.0;
@@ -978,13 +969,24 @@ export async function runSeed() {
     const maxLat = (lp.latitude + dLat).toFixed(7);
     const polygonWkt = `POLYGON((${minLng} ${minLat}, ${maxLng} ${minLat}, ${maxLng} ${maxLat}, ${minLng} ${maxLat}, ${minLng} ${minLat}))`;
 
-    await prisma.$executeRaw(Prisma.sql`
-      UPDATE land_parcels
-      SET
-        geom = ST_SetSRID(ST_MakePoint(${lp.longitude}, ${lp.latitude}), 4326),
-        boundary = ST_SetSRID(ST_GeomFromText(${polygonWkt}), 4326)
-      WHERE parcel_code = ${lp.parcelCode}
-    `);
+    await prisma.$transaction(async (tx) => {
+      await tx.landParcel.upsert({
+        where: { parcelCode: lp.parcelCode },
+        update: parcelPayload,
+        create: {
+          parcelCode: lp.parcelCode,
+          ...parcelPayload,
+        },
+      });
+
+      await tx.$executeRaw(Prisma.sql`
+        UPDATE land_parcels
+        SET
+          geom = ST_SetSRID(ST_MakePoint(${lp.longitude}, ${lp.latitude}), 4326),
+          boundary = ST_SetSRID(ST_GeomFromText(${polygonWkt}), 4326)
+        WHERE parcel_code = ${lp.parcelCode}
+      `);
+    });
   }
 
   console.log(

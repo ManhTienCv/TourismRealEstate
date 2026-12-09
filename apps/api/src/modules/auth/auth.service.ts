@@ -6,7 +6,7 @@ import {
   UnauthorizedException,
 } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
-import { UserRole } from '@prisma/client';
+import { Prisma, UserRole } from '@prisma/client';
 import { PrismaService } from '../../prisma/prisma.service';
 import { getAuthConfig, JwtUserPayload, sanitizeUser } from './auth.constants';
 import { LoginDto } from './dto/login.dto';
@@ -93,38 +93,52 @@ export class AuthService {
         throw new ConflictException('An account with this email already exists.');
       }
 
-      const created = await this.prisma.user.create({
-        data: {
-          email,
-          passwordHash,
-          fullName,
-          phone,
-          role: UserRole.CLIENT,
-        },
-      });
+      try {
+        const result = await this.prisma.$transaction(async (tx) => {
+          const created = await tx.user.create({
+            data: {
+              email,
+              passwordHash,
+              fullName,
+              phone,
+              role: UserRole.CLIENT,
+            },
+          });
 
-      // Automatically link any prior anonymous lead submissions sharing this email
-      await this.prisma.leadSubmission.updateMany({
-        where: {
-          email,
-          userId: null,
-        },
-        data: {
-          userId: created.id,
-        },
-      });
+          // Automatically link any prior anonymous lead submissions sharing this email
+          await tx.leadSubmission.updateMany({
+            where: {
+              email,
+              userId: null,
+            },
+            data: {
+              userId: created.id,
+            },
+          });
 
-      const tokens = await this.issueTokenPair(created);
-      const updated = await this.prisma.user.update({
-        where: { id: created.id },
-        data: { refreshTokenHash: tokens.refreshTokenHash },
-      });
+          const tokens = await this.issueTokenPair(created);
+          const updated = await tx.user.update({
+            where: { id: created.id },
+            data: { refreshTokenHash: tokens.refreshTokenHash },
+          });
 
-      return {
-        user: sanitizeUser(updated),
-        accessToken: tokens.accessToken,
-        refreshToken: tokens.refreshToken,
-      };
+          return {
+            user: sanitizeUser(updated),
+            accessToken: tokens.accessToken,
+            refreshToken: tokens.refreshToken,
+          };
+        });
+
+        return result;
+      } catch (err) {
+        if (
+          err instanceof Prisma.PrismaClientKnownRequestError &&
+          err.code === 'P2002'
+        ) {
+          throw new ConflictException('An account with this email already exists.');
+        }
+        throw err;
+      }
     }
 
     for (const u of this.offlineUsers.values()) {
@@ -286,6 +300,7 @@ export class AuthService {
               spacePlans: true,
               projectEstimates: true,
               leadSubmissions: true,
+              landEvaluations: true,
             },
           },
         },
@@ -301,6 +316,7 @@ export class AuthService {
           spacePlansCount: found._count.spacePlans,
           estimatesCount: found._count.projectEstimates,
           leadsCount: found._count.leadSubmissions,
+          landEvaluationsCount: found._count.landEvaluations,
         },
       };
     }
@@ -316,6 +332,7 @@ export class AuthService {
         spacePlansCount: 0,
         estimatesCount: 0,
         leadsCount: 0,
+        landEvaluationsCount: 0,
       },
     };
   }

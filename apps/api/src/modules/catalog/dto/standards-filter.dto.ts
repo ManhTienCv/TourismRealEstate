@@ -1,6 +1,6 @@
 import { ApiPropertyOptional } from '@nestjs/swagger';
-import { Type } from 'class-transformer';
-import { IsEnum, IsNumber, IsOptional, IsString } from 'class-validator';
+import { IsEnum, IsNumber, IsOptional, IsString, Min } from 'class-validator';
+import { TransformOptionalNumberQuery } from '../../../common/dto-transforms.util';
 
 export enum StandardSortOption {
   SQFT_ASC = 'sqft_asc',
@@ -20,21 +20,23 @@ export class StandardsFilterDto {
   solutionSlug?: string;
 
   @ApiPropertyOptional({
-    description: 'Minimum number of bedrooms',
+    description: 'Minimum number of bedrooms (>= 0)',
     example: 2,
   })
   @IsOptional()
-  @Type(() => Number)
+  @TransformOptionalNumberQuery()
   @IsNumber()
+  @Min(0)
   minBeds?: number;
 
   @ApiPropertyOptional({
-    description: 'Maximum square footage area',
+    description: 'Maximum square footage area (>= 0)',
     example: 2000,
   })
   @IsOptional()
-  @Type(() => Number)
+  @TransformOptionalNumberQuery()
   @IsNumber()
+  @Min(0)
   maxSqft?: number;
 
   @ApiPropertyOptional({

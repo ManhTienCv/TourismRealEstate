@@ -42,7 +42,56 @@ import type {
 export * from './authToken';
 export * from './types';
 
-const API_BASE = '/api';
+function resolveApiBase(): string {
+  const envUrl = (
+    import.meta as unknown as { env?: Record<string, string | undefined> }
+  )?.env?.VITE_API_URL;
+  const raw = (envUrl || '/api').trim().replace(/\/+$/, '');
+  if (!raw) return '/api';
+  if (raw.endsWith('/api/v1')) return raw.slice(0, -3);
+  if (raw.endsWith('/api')) return raw;
+  return `${raw}/api`;
+}
+
+const API_BASE = resolveApiBase();
+
+class ApiHttpError extends Error {
+  public readonly status: number;
+
+  constructor(status: number, message: string) {
+    super(message);
+    this.name = 'ApiHttpError';
+    this.status = status;
+  }
+}
+
+async function extractErrorMessage(res: Response, fallback: string): Promise<string> {
+  try {
+    const errBody = await res.json();
+    if (Array.isArray(errBody?.message)) {
+      return errBody.message.join('; ');
+    }
+    if (typeof errBody?.message === 'string' && errBody.message.trim()) {
+      return errBody.message;
+    }
+  } catch {
+    // Non-JSON error body
+  }
+  return fallback;
+}
+
+function isGatewayUnavailable(status: number): boolean {
+  return status === 502 || status === 503 || status === 504;
+}
+
+async function assertOkOrThrowIfNotGatewayError(
+  res: Response,
+  fallbackMsg: string
+): Promise<boolean> {
+  if (res.ok) return true;
+  if (isGatewayUnavailable(res.status)) return false;
+  throw new ApiHttpError(res.status, await extractErrorMessage(res, fallbackMsg));
+}
 
 export interface SubmitEstimatePayload {
   clientName: string;
@@ -54,17 +103,17 @@ export interface SubmitEstimatePayload {
   terrain: 'flat' | 'sloped' | 'mountainous';
   finishTier: 'essential' | 'signature' | 'bespoke';
   cladding: 'pine' | 'zinc' | 'cedar' | 'shou_sugi_ban';
-  addons: Record<string, boolean> | any;
+  addons: Record<string, boolean> | string[] | any;
 }
 
-let refreshPromise: Promise<string | null> | null = null;
+let refreshSessionPromise: Promise<AuthSessionResponse | null> | null = null;
 
-async function tryRefreshAccessToken(): Promise<string | null> {
-  if (refreshPromise) return refreshPromise;
+async function runSingleFlightRefresh(): Promise<AuthSessionResponse | null> {
+  if (refreshSessionPromise) return refreshSessionPromise;
   const currentRefresh = getRefreshToken();
   if (!currentRefresh) return null;
 
-  refreshPromise = (async () => {
+  refreshSessionPromise = (async () => {
     try {
       const res = await fetch(`${API_BASE}/v1/auth/refresh`, {
         method: 'POST',
@@ -80,15 +129,20 @@ async function tryRefreshAccessToken(): Promise<string | null> {
         accessToken: data.accessToken,
         refreshToken: data.refreshToken,
       });
-      return data.accessToken;
+      return data;
     } catch {
       return null;
     } finally {
-      refreshPromise = null;
+      refreshSessionPromise = null;
     }
   })();
 
-  return refreshPromise;
+  return refreshSessionPromise;
+}
+
+async function tryRefreshAccessToken(): Promise<string | null> {
+  const session = await runSingleFlightRefresh();
+  return session?.accessToken ?? null;
 }
 
 async function fetchWithAuth(
@@ -156,8 +210,10 @@ export const apiClient = {
       body: JSON.stringify(dto),
     });
     if (!res.ok) {
-      const errBody = await res.json().catch(() => ({}));
-      throw new Error(errBody?.message || 'Registration failed');
+      throw new ApiHttpError(
+        res.status,
+        await extractErrorMessage(res, 'Registration failed')
+      );
     }
     const session = (await res.json()) as AuthSessionResponse;
     setAuthTokens({
@@ -174,8 +230,10 @@ export const apiClient = {
       body: JSON.stringify(dto),
     });
     if (!res.ok) {
-      const errBody = await res.json().catch(() => ({}));
-      throw new Error(errBody?.message || 'Invalid email or password');
+      throw new ApiHttpError(
+        res.status,
+        await extractErrorMessage(res, 'Invalid email or password')
+      );
     }
     const session = (await res.json()) as AuthSessionResponse;
     setAuthTokens({
@@ -186,23 +244,7 @@ export const apiClient = {
   },
 
   async refreshSession(): Promise<AuthSessionResponse | null> {
-    const refreshToken = getRefreshToken();
-    if (!refreshToken) return null;
-    const res = await fetch(`${API_BASE}/v1/auth/refresh`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ refreshToken }),
-    });
-    if (!res.ok) {
-      clearAuthTokens();
-      return null;
-    }
-    const session = (await res.json()) as AuthSessionResponse;
-    setAuthTokens({
-      accessToken: session.accessToken,
-      refreshToken: session.refreshToken,
-    });
-    return session;
+    return runSingleFlightRefresh();
   },
 
   async getMe(): Promise<AuthMeResponse> {
@@ -233,9 +275,11 @@ export const apiClient = {
   async getHousingSolutions(): Promise<HousingSolution[]> {
     try {
       const res = await fetch(`${API_BASE}/v1/solutions`);
-      if (res.ok) return await res.json();
-    } catch {
-      // Fallback
+      if (await assertOkOrThrowIfNotGatewayError(res, 'Failed to load housing solutions')) {
+        return await res.json();
+      }
+    } catch (err) {
+      if (err instanceof ApiHttpError) throw err;
     }
     return SEED_HOUSING_SOLUTIONS;
   },
@@ -243,9 +287,11 @@ export const apiClient = {
   async getHousingSolution(slug: string): Promise<HousingSolution> {
     try {
       const res = await fetch(`${API_BASE}/v1/solutions/${encodeURIComponent(slug)}`);
-      if (res.ok) return await res.json();
-    } catch {
-      // Fallback
+      if (await assertOkOrThrowIfNotGatewayError(res, 'Housing solution not found')) {
+        return await res.json();
+      }
+    } catch (err) {
+      if (err instanceof ApiHttpError) throw err;
     }
     const found = SEED_HOUSING_SOLUTIONS.find((s) => s.slug === slug);
     if (!found) throw new Error('Solution not found');
@@ -264,9 +310,11 @@ export const apiClient = {
     try {
       const qs = buildQueryString(filters as Record<string, unknown>);
       const res = await fetch(`${API_BASE}/v1/standards${qs}`);
-      if (res.ok) return await res.json();
-    } catch {
-      // Fallback
+      if (await assertOkOrThrowIfNotGatewayError(res, 'Failed to load standard plans')) {
+        return await res.json();
+      }
+    } catch (err) {
+      if (err instanceof ApiHttpError) throw err;
     }
 
     let results = [...SEED_STANDARD_PLANS];
@@ -285,9 +333,11 @@ export const apiClient = {
   async getStandardPlan(slug: string): Promise<StandardPlan> {
     try {
       const res = await fetch(`${API_BASE}/v1/standards/${encodeURIComponent(slug)}`);
-      if (res.ok) return await res.json();
-    } catch {
-      // Fallback
+      if (await assertOkOrThrowIfNotGatewayError(res, 'Standard plan not found')) {
+        return await res.json();
+      }
+    } catch (err) {
+      if (err instanceof ApiHttpError) throw err;
     }
     const found = SEED_STANDARD_PLANS.find((p) => p.slug === slug);
     if (!found) throw new Error('Plan not found');
@@ -303,9 +353,11 @@ export const apiClient = {
     try {
       const qs = buildQueryString(filters as Record<string, unknown>);
       const res = await fetch(`${API_BASE}/v1/portfolio${qs}`);
-      if (res.ok) return await res.json();
-    } catch {
-      // Fallback
+      if (await assertOkOrThrowIfNotGatewayError(res, 'Failed to load portfolio projects')) {
+        return await res.json();
+      }
+    } catch (err) {
+      if (err instanceof ApiHttpError) throw err;
     }
     if (filters?.page !== undefined || filters?.limit !== undefined) {
       const page = filters.page ?? 1;
@@ -328,12 +380,12 @@ export const apiClient = {
     try {
       const qs = buildQueryString(filters as Record<string, unknown>);
       const res = await fetch(`${API_BASE}/v1/portfolio${qs}`);
-      if (res.ok) {
+      if (await assertOkOrThrowIfNotGatewayError(res, 'Failed to load portfolio projects')) {
         const data = await res.json();
         return Array.isArray(data) ? data : data.items || [];
       }
-    } catch {
-      // Fallback
+    } catch (err) {
+      if (err instanceof ApiHttpError) throw err;
     }
     return SEED_PORTFOLIO_PROJECTS;
   },
@@ -341,9 +393,11 @@ export const apiClient = {
   async getPortfolioProject(slug: string): Promise<PortfolioProject & Record<string, any>> {
     try {
       const res = await fetch(`${API_BASE}/v1/portfolio/${encodeURIComponent(slug)}`);
-      if (res.ok) return await res.json();
-    } catch {
-      // Fallback
+      if (await assertOkOrThrowIfNotGatewayError(res, 'Portfolio project not found')) {
+        return await res.json();
+      }
+    } catch (err) {
+      if (err instanceof ApiHttpError) throw err;
     }
     const found = SEED_PORTFOLIO_PROJECTS.find((p) => p.slug === slug);
     if (!found) throw new Error('Project not found');
@@ -368,9 +422,11 @@ export const apiClient = {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(dto),
       });
-      if (res.ok) return await res.json();
-    } catch {
-      // Fallback
+      if (await assertOkOrThrowIfNotGatewayError(res, 'Failed to calculate pro-forma estimate')) {
+        return await res.json();
+      }
+    } catch (err) {
+      if (err instanceof ApiHttpError) throw err;
     }
     const plan =
       SEED_STANDARD_PLANS.find((p) => p.slug === dto.standardPlanSlug) ||
@@ -402,13 +458,20 @@ export const apiClient = {
     referenceCode: string;
     clientName: string;
     clientEmail: string;
+    userId?: string | null;
     costBreakdown: ProFormaCostBreakdown;
+    brief?: Record<string, any>;
     message: string;
   }> {
     try {
-      const activeAddons = Object.entries(payload.addons || {})
-        .filter(([_, v]) => Boolean(v))
-        .map(([k]) => k);
+      const activeAddons = Array.isArray(payload.addons)
+        ? payload.addons.filter(
+            (item: unknown): item is string =>
+              typeof item === 'string' && item.trim().length > 0
+          )
+        : Object.entries(payload.addons || {})
+            .filter(([_, v]) => Boolean(v))
+            .map(([k]) => k);
 
       const body = {
         clientName: payload.clientName,
@@ -431,9 +494,11 @@ export const apiClient = {
         body: JSON.stringify(body),
       });
 
-      if (res.ok) return await res.json();
-    } catch {
-      // Fallback
+      if (await assertOkOrThrowIfNotGatewayError(res, 'Failed to submit project estimate')) {
+        return await res.json();
+      }
+    } catch (err) {
+      if (err instanceof ApiHttpError) throw err;
     }
 
     const ref = `TIE-${Date.now().toString(36).toUpperCase()}`;
@@ -455,9 +520,11 @@ export const apiClient = {
       const res = await fetch(
         `${API_BASE}/v1/field-reports/${encodeURIComponent(projectCode)}`
       );
-      if (res.ok) return await res.json();
-    } catch {
-      // Fallback
+      if (await assertOkOrThrowIfNotGatewayError(res, 'Field report not found')) {
+        return await res.json();
+      }
+    } catch (err) {
+      if (err instanceof ApiHttpError) throw err;
     }
     return SEED_FIELD_REPORT;
   },
@@ -475,11 +542,13 @@ export const apiClient = {
     try {
       const qs = buildQueryString(filters as Record<string, unknown>);
       const res = await fetch(`${API_BASE}/v1/developments${qs}`);
-      if (res.ok) return await res.json();
-    } catch {
-      // Fallback to static index
+      if (await assertOkOrThrowIfNotGatewayError(res, 'Failed to load development opportunities')) {
+        return await res.json();
+      }
+    } catch (err) {
+      if (err instanceof ApiHttpError) throw err;
     }
-    const fallbackItems: DevelopmentParcelItem[] = (
+    let fallbackItems: DevelopmentParcelItem[] = (
       (developmentsIndexRaw as any).developments || []
     ).map((d: any) => ({
       id: d.id,
@@ -498,15 +567,44 @@ export const apiClient = {
           ? { lat: d.location.lat, lng: d.location.lng }
           : null,
     }));
+
+    if (filters?.category?.trim()) {
+      const target = filters.category.trim().toLowerCase();
+      fallbackItems = fallbackItems.filter((item) =>
+        item.categories.some((c) => {
+          const title = (c.title || '').trim().toLowerCase();
+          const slug = (c.slug || '').trim().toLowerCase();
+          return title === target || slug === target || title.replace(/\s+/g, '-') === target;
+        })
+      );
+    }
+
+    if (filters?.page !== undefined || filters?.limit !== undefined) {
+      const page = filters.page ?? 1;
+      const limit = filters.limit ?? 14;
+      const start = (page - 1) * limit;
+      return {
+        items: fallbackItems.slice(start, start + limit),
+        meta: {
+          total: fallbackItems.length,
+          page,
+          limit,
+          totalPages: Math.max(1, Math.ceil(fallbackItems.length / limit)),
+        },
+      };
+    }
+
     return fallbackItems;
   },
 
   async getDevelopment(slug: string): Promise<DevelopmentDetailItem> {
     try {
       const res = await fetch(`${API_BASE}/v1/developments/${encodeURIComponent(slug)}`);
-      if (res.ok) return await res.json();
-    } catch {
-      // Fallback to static public JSON
+      if (await assertOkOrThrowIfNotGatewayError(res, 'Development opportunity not found')) {
+        return await res.json();
+      }
+    } catch (err) {
+      if (err instanceof ApiHttpError) throw err;
     }
     const staticRes = await fetch(`/data/developments/${encodeURIComponent(slug)}.json`);
     if (!staticRes.ok) throw new Error('Development opportunity not found');
@@ -519,9 +617,11 @@ export const apiClient = {
   async getGuideCategories(): Promise<GuideCategoryItem[]> {
     try {
       const res = await fetch(`${API_BASE}/v1/guides/categories`);
-      if (res.ok) return await res.json();
-    } catch {
-      // Fallback
+      if (await assertOkOrThrowIfNotGatewayError(res, 'Failed to load guide categories')) {
+        return await res.json();
+      }
+    } catch (err) {
+      if (err instanceof ApiHttpError) throw err;
     }
     const cats = (guidesIndexRaw as any).categories || [];
     const guides = (guidesIndexRaw as any).guides || [];
@@ -545,9 +645,11 @@ export const apiClient = {
     try {
       const qs = buildQueryString(filters as Record<string, unknown>);
       const res = await fetch(`${API_BASE}/v1/guides${qs}`);
-      if (res.ok) return await res.json();
-    } catch {
-      // Fallback
+      if (await assertOkOrThrowIfNotGatewayError(res, 'Failed to load guide articles')) {
+        return await res.json();
+      }
+    } catch (err) {
+      if (err instanceof ApiHttpError) throw err;
     }
     const page = filters?.page ?? 1;
     const limit = filters?.limit ?? 12;
@@ -580,9 +682,11 @@ export const apiClient = {
   async getGuide(slug: string): Promise<GuideArticleDetail> {
     try {
       const res = await fetch(`${API_BASE}/v1/guides/${encodeURIComponent(slug)}`);
-      if (res.ok) return await res.json();
-    } catch {
-      // Fallback to static public JSON
+      if (await assertOkOrThrowIfNotGatewayError(res, 'Guide article not found')) {
+        return await res.json();
+      }
+    } catch (err) {
+      if (err instanceof ApiHttpError) throw err;
     }
     const staticRes = await fetch(`/data/guides/${encodeURIComponent(slug)}.json`);
     if (!staticRes.ok) throw new Error('Guide article not found');
@@ -616,9 +720,11 @@ export const apiClient = {
     try {
       const qs = buildQueryString(filters as Record<string, unknown>);
       const res = await fetch(`${API_BASE}/v1/land-reports${qs}`);
-      if (res.ok) return await res.json();
-    } catch {
-      // Fallback
+      if (await assertOkOrThrowIfNotGatewayError(res, 'Failed to load land reports')) {
+        return await res.json();
+      }
+    } catch (err) {
+      if (err instanceof ApiHttpError) throw err;
     }
     return LAND_REPORT_ARTICLES.map((a) => ({
       id: a.id,
@@ -650,9 +756,11 @@ export const apiClient = {
     try {
       const qs = buildQueryString(filters as Record<string, unknown>);
       const res = await fetch(`${API_BASE}/v1/land-reports/notes${qs}`);
-      if (res.ok) return await res.json();
-    } catch {
-      // Fallback
+      if (await assertOkOrThrowIfNotGatewayError(res, 'Failed to load land report notes')) {
+        return await res.json();
+      }
+    } catch (err) {
+      if (err instanceof ApiHttpError) throw err;
     }
     return LAND_REPORT_NOTES.map((n) => ({
       id: n.id,
@@ -671,9 +779,11 @@ export const apiClient = {
       const res = await fetch(
         `${API_BASE}/v1/land-reports/${encodeURIComponent(slugOrId)}`
       );
-      if (res.ok) return await res.json();
-    } catch {
-      // Fallback
+      if (await assertOkOrThrowIfNotGatewayError(res, 'Land Report article not found')) {
+        return await res.json();
+      }
+    } catch (err) {
+      if (err instanceof ApiHttpError) throw err;
     }
     const found = LAND_REPORT_ARTICLES.find((a) => a.id === slugOrId);
     if (!found) throw new Error('Land Report article not found');
@@ -716,8 +826,10 @@ export const apiClient = {
       body: JSON.stringify(dto),
     });
     if (!res.ok) {
-      const errBody = await res.json().catch(() => ({}));
-      throw new Error(errBody?.message || 'Failed to save Space Plan');
+      throw new ApiHttpError(
+        res.status,
+        await extractErrorMessage(res, 'Failed to save Space Plan')
+      );
     }
     return (await res.json()) as SpacePlanItem;
   },
@@ -726,7 +838,12 @@ export const apiClient = {
     const res = await fetchWithAuth(
       `${API_BASE}/v1/space-plans/${encodeURIComponent(id)}`
     );
-    if (!res.ok) throw new Error('Space Plan not found');
+    if (!res.ok) {
+      throw new ApiHttpError(
+        res.status,
+        await extractErrorMessage(res, 'Space Plan not found')
+      );
+    }
     return (await res.json()) as SpacePlanItem;
   },
 
@@ -743,8 +860,10 @@ export const apiClient = {
       }
     );
     if (!res.ok) {
-      const errBody = await res.json().catch(() => ({}));
-      throw new Error(errBody?.message || 'Failed to update Space Plan');
+      throw new ApiHttpError(
+        res.status,
+        await extractErrorMessage(res, 'Failed to update Space Plan')
+      );
     }
     return (await res.json()) as SpacePlanItem;
   },
@@ -754,7 +873,12 @@ export const apiClient = {
       `${API_BASE}/v1/space-plans/${encodeURIComponent(id)}`,
       { method: 'DELETE' }
     );
-    if (!res.ok) throw new Error('Failed to delete Space Plan');
+    if (!res.ok) {
+      throw new ApiHttpError(
+        res.status,
+        await extractErrorMessage(res, 'Failed to delete Space Plan')
+      );
+    }
     return (await res.json()) as { deleted: boolean; id: string };
   },
 
@@ -767,13 +891,26 @@ export const apiClient = {
     phone?: string;
     locationText?: string;
     answers: Record<string, unknown>;
-  }): Promise<{ id: string; referenceCode: string; type: string; createdAt: string }> {
+  }): Promise<{
+    id: string;
+    referenceCode: string;
+    type: string;
+    email: string;
+    fullName: string;
+    userId: string | null;
+    createdAt: string;
+  }> {
     const res = await fetchWithAuth(`${API_BASE}/v1/leads/quiz`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(dto),
     });
-    if (!res.ok) throw new Error('Failed to submit onboarding quiz');
+    if (!res.ok) {
+      throw new ApiHttpError(
+        res.status,
+        await extractErrorMessage(res, 'Failed to submit onboarding quiz')
+      );
+    }
     return await res.json();
   },
 
@@ -785,13 +922,27 @@ export const apiClient = {
     partnershipType?: string;
     message: string;
     fields?: Record<string, unknown>;
-  }): Promise<{ id: string; referenceCode: string; type: string; createdAt: string }> {
+  }): Promise<{
+    id: string;
+    referenceCode: string;
+    type: string;
+    email: string;
+    fullName: string;
+    partnershipType: string | null;
+    userId: string | null;
+    createdAt: string;
+  }> {
     const res = await fetchWithAuth(`${API_BASE}/v1/leads/contact`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(dto),
     });
-    if (!res.ok) throw new Error('Failed to submit contact inquiry');
+    if (!res.ok) {
+      throw new ApiHttpError(
+        res.status,
+        await extractErrorMessage(res, 'Failed to submit contact inquiry')
+      );
+    }
     return await res.json();
   },
 
@@ -803,13 +954,19 @@ export const apiClient = {
     email: string;
     subscribed: boolean;
     alreadySubscribed: boolean;
+    createdAt?: string;
   }> {
     const res = await fetch(`${API_BASE}/v1/leads/newsletter`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(dto),
     });
-    if (!res.ok) throw new Error('Failed to subscribe to newsletter');
+    if (!res.ok) {
+      throw new ApiHttpError(
+        res.status,
+        await extractErrorMessage(res, 'Failed to subscribe to newsletter')
+      );
+    }
     return await res.json();
   },
 
@@ -821,13 +978,19 @@ export const apiClient = {
       regionCode?: string;
       minAreaM2?: number;
       maxSlopeDeg?: number;
+      includeCustom?: boolean;
       page?: number;
       limit?: number;
     }
   ): Promise<LandParcelDto[] | PaginatedResponse<LandParcelDto>> {
     const qs = buildQueryString(filters as Record<string, unknown>);
     const res = await fetch(`${API_BASE}/v1/land-evaluations/parcels${qs}`);
-    if (!res.ok) throw new Error('Failed to load GIS land parcels');
+    if (!res.ok) {
+      throw new ApiHttpError(
+        res.status,
+        await extractErrorMessage(res, 'Failed to load GIS land parcels')
+      );
+    }
     return await res.json();
   },
 
@@ -840,8 +1003,10 @@ export const apiClient = {
       body: JSON.stringify(dto),
     });
     if (!res.ok) {
-      const errBody = await res.json().catch(() => ({}));
-      throw new Error(errBody?.message || 'Failed to evaluate land parcel');
+      throw new ApiHttpError(
+        res.status,
+        await extractErrorMessage(res, 'Failed to evaluate land parcel')
+      );
     }
     return (await res.json()) as LandEvaluationReportDto;
   },
@@ -852,7 +1017,12 @@ export const apiClient = {
     const res = await fetch(
       `${API_BASE}/v1/land-evaluations/${encodeURIComponent(referenceCode)}`
     );
-    if (!res.ok) throw new Error('Land evaluation report not found');
+    if (!res.ok) {
+      throw new ApiHttpError(
+        res.status,
+        await extractErrorMessage(res, 'Land evaluation report not found')
+      );
+    }
     return (await res.json()) as LandEvaluationReportDto;
   },
 };

@@ -51,6 +51,7 @@ export interface AuthMeResponse {
     spacePlansCount: number;
     estimatesCount: number;
     leadsCount: number;
+    landEvaluationsCount?: number;
   };
 }
 
@@ -67,6 +68,8 @@ export interface DevelopmentParcelItem {
   latitude: number | null;
   longitude: number | null;
   location: { lat: number; lng: number } | null;
+  standardPlan?: { id: string; slug: string; name: string } | null;
+  housingSolution?: { id: string; slug: string; name: string } | null;
   distanceKm?: number;
 }
 
@@ -74,6 +77,7 @@ export interface DevelopmentDetailItem extends DevelopmentParcelItem {
   tabbedNav?: Record<string, unknown> | null;
   pageModules?: unknown[];
   customHtml?: string | null;
+  seo?: Record<string, unknown> | null;
   nearbyDevelopments?: Array<{
     id: string;
     slug: string;
@@ -100,6 +104,7 @@ export interface GuideArticleSummary {
   title: string;
   date: string;
   publishedDate: string;
+  publishedAt?: string | null;
   author: string;
   heroImage: string;
   heroImageUrl: string;
@@ -133,6 +138,7 @@ export interface LandReportArticleDto {
   coverImageUrl: string;
   keyTakeaways: string[];
   sections?: Array<{ heading: string; paragraphs: string[] }>;
+  notes?: LandReportNoteDto[];
 }
 
 export interface LandReportNoteDto {
@@ -181,7 +187,8 @@ export interface SpacePlanItem {
 
 export interface CreateSpacePlanInput {
   name: string;
-  standardPlanSlug: string;
+  standardPlanSlug?: string;
+  standardPlanId?: string;
   previewMode?: 'axon' | 'cover';
   selectedBedrooms?: string | number;
   selectedAddons?: string[];
@@ -242,6 +249,18 @@ export interface EvaluateLandInput {
   }>;
 }
 
+export interface AppliedGisFeaturesDto {
+  elevationM: number;
+  slopeDeg: number;
+  aspectDeg: number;
+  ndvi: number;
+  mndwi: number;
+  distRoadM: number;
+  distPowerM: number;
+  distWaterM: number;
+  floodRiskIndex: number;
+}
+
 export interface LandEvaluationReportDto {
   id: string;
   referenceCode: string;
@@ -249,6 +268,7 @@ export interface LandEvaluationReportDto {
   modelVersion: string;
   userId: string | null;
   parcel: LandParcelDto;
+  appliedGisFeatures?: AppliedGisFeaturesDto;
   suitability: {
     overallScore: number;
     grade: string;

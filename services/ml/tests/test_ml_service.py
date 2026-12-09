@@ -39,8 +39,8 @@ def test_dataset_and_model_metrics_meet_thesis_targets() -> None:
     assert METRICS_PATH.exists(), "metrics.json must be generated"
     metrics = json.loads(METRICS_PATH.read_text(encoding="utf-8"))
     assert metrics["datasetRows"] >= 5000
-    assert metrics["suitabilityR2"] >= 0.85
-    assert metrics["standardTop3Accuracy"] >= 0.90
+    assert metrics["suitabilityR2"] >= 0.88
+    assert metrics["standardTop3Accuracy"] >= 0.94
     assert metrics["costMapePct"] < 5.0
 
 
@@ -138,3 +138,66 @@ def test_validation_rejects_out_of_bounds_coordinates_and_slope() -> None:
             },
         )
         assert bad_res.status_code == 422
+
+
+def test_local_feature_contributions_adapt_dynamically_per_parcel() -> None:
+    with TestClient(app) as client:
+        steep_near_road = client.post(
+            "/internal/v1/ml/evaluate-parcel",
+            json={
+                "coordinates": {"lat": 11.9265, "lng": 108.4785},
+                "regionCode": "VN-DALAT",
+                "parcelAreaM2": 2200.0,
+                "gisFeatures": {
+                    "elevationM": 1520.0,
+                    "slopeDeg": 34.0,
+                    "aspectDeg": 155.0,
+                    "ndvi": 0.62,
+                    "mndwi": -0.22,
+                    "distRoadM": 180.0,
+                    "distPowerM": 200.0,
+                    "distWaterM": 220.0,
+                    "floodRiskIndex": 0.10,
+                },
+                "clientPreferences": {
+                    "intendedUseSlug": "second-home",
+                    "targetBedrooms": 2,
+                    "finishTier": "essential",
+                },
+            },
+        )
+        assert steep_near_road.status_code == 200
+        steep_contribs = steep_near_road.json()["suitability"]["featureContributions"]
+        assert len(steep_contribs) == 5
+        assert steep_contribs[0]["feature"] == "slope_deg"
+        assert 0.98 <= sum(c["impact"] for c in steep_contribs) <= 1.02
+
+        flat_remote = client.post(
+            "/internal/v1/ml/evaluate-parcel",
+            json={
+                "coordinates": {"lat": 21.0835, "lng": 105.3672},
+                "regionCode": "VN-BAVI",
+                "parcelAreaM2": 2200.0,
+                "gisFeatures": {
+                    "elevationM": 210.0,
+                    "slopeDeg": 6.5,
+                    "aspectDeg": 155.0,
+                    "ndvi": 0.62,
+                    "mndwi": -0.22,
+                    "distRoadM": 2200.0,
+                    "distPowerM": 220.0,
+                    "distWaterM": 220.0,
+                    "floodRiskIndex": 0.10,
+                },
+                "clientPreferences": {
+                    "intendedUseSlug": "second-home",
+                    "targetBedrooms": 2,
+                    "finishTier": "essential",
+                },
+            },
+        )
+        assert flat_remote.status_code == 200
+        remote_contribs = flat_remote.json()["suitability"]["featureContributions"]
+        assert len(remote_contribs) == 5
+        assert remote_contribs[0]["feature"] == "dist_road_m"
+        assert steep_contribs[0]["feature"] != remote_contribs[0]["feature"]

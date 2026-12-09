@@ -205,6 +205,7 @@ describe('TIE Backend Phase 3 E2E Suite (Auth JWT Rotation, SpacePlans PostGIS &
       spacePlansCount: 0,
       estimatesCount: 0,
       leadsCount: 1,
+      landEvaluationsCount: 0,
     });
 
     // 5. Refresh Token Rotation: 1st call succeeds, 2nd call with old token -> 401

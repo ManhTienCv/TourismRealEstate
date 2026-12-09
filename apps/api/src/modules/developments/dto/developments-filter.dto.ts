@@ -1,6 +1,9 @@
 import { ApiPropertyOptional } from '@nestjs/swagger';
-import { Type } from 'class-transformer';
 import { IsInt, IsNumber, IsOptional, IsString, Max, Min } from 'class-validator';
+import {
+  TransformOptionalNumberQuery,
+  TransformSpatialNumberQuery,
+} from '../../../common/dto-transforms.util';
 
 export class DevelopmentsFilterDto {
   @ApiPropertyOptional({
@@ -16,7 +19,7 @@ export class DevelopmentsFilterDto {
     example: 1,
   })
   @IsOptional()
-  @Type(() => Number)
+  @TransformOptionalNumberQuery()
   @IsInt()
   @Min(1)
   page?: number;
@@ -26,7 +29,7 @@ export class DevelopmentsFilterDto {
     example: 12,
   })
   @IsOptional()
-  @Type(() => Number)
+  @TransformOptionalNumberQuery()
   @IsInt()
   @Min(1)
   @Max(100)
@@ -45,7 +48,7 @@ export class DevelopmentsFilterDto {
     example: 41.7672,
   })
   @IsOptional()
-  @Type(() => Number)
+  @TransformSpatialNumberQuery()
   @IsNumber()
   @Min(-90)
   @Max(90)
@@ -56,7 +59,7 @@ export class DevelopmentsFilterDto {
     example: -75.0562,
   })
   @IsOptional()
-  @Type(() => Number)
+  @TransformSpatialNumberQuery()
   @IsNumber()
   @Min(-180)
   @Max(180)
@@ -67,7 +70,7 @@ export class DevelopmentsFilterDto {
     example: 80,
   })
   @IsOptional()
-  @Type(() => Number)
+  @TransformSpatialNumberQuery()
   @IsNumber()
   @Min(0.1)
   @Max(20000)

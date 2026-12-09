@@ -1,6 +1,6 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { LandStatus } from '@prisma/client';
-import { Type } from 'class-transformer';
+import { Transform, Type } from 'class-transformer';
 import {
   IsEmail,
   IsEnum,
@@ -8,6 +8,7 @@ import {
   IsObject,
   IsOptional,
   IsString,
+  MaxLength,
   ValidateIf,
   ValidateNested,
 } from 'class-validator';
@@ -18,16 +19,22 @@ export class SubmitEstimateDto {
     description: 'Prospective client full name',
     example: 'Elena Vance',
   })
+  @Transform(({ value }) => (typeof value === 'string' ? value.trim() : value))
   @IsString()
   @IsNotEmpty()
+  @MaxLength(160)
   clientName: string;
 
   @ApiProperty({
     description: 'Prospective client contact email',
     example: 'elena.vance@example.com',
   })
+  @Transform(({ value }) =>
+    typeof value === 'string' ? value.trim().toLowerCase() : value
+  )
   @IsEmail()
   @IsNotEmpty()
+  @MaxLength(254)
   clientEmail: string;
 
   @ApiPropertyOptional({
@@ -35,7 +42,9 @@ export class SubmitEstimateDto {
     example: '+15551234567',
   })
   @IsOptional()
+  @Transform(({ value }) => (typeof value === 'string' ? value.trim() : value))
   @IsString()
+  @MaxLength(40)
   clientPhone?: string;
 
   @ApiPropertyOptional({

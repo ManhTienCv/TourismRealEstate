@@ -310,28 +310,39 @@ export class EstimatorService {
       100 + Math.random() * 900
     )}`;
     let recordId: string = crypto.randomUUID();
+    let safeUserId: string | null = userId || null;
+
+    const normalizedName = dto.clientName.trim();
+    const normalizedEmail = dto.clientEmail.trim().toLowerCase();
+    const normalizedPhone = dto.clientPhone?.trim() || null;
 
     if (this.prisma.isConnected) {
-      try {
-        const saved = await this.prisma.projectEstimate.create({
-          data: {
-            id: recordId,
-            referenceCode,
-            clientName: dto.clientName,
-            clientEmail: dto.clientEmail,
-            clientPhone: dto.clientPhone || null,
-            housingSolutionId: solution.id,
-            standardPlanId: plan.id,
-            userId: userId || null,
-            landStatus: dto.landStatus,
-            customConfig: normalizedConfig as object,
-            costBreakdown: proForma as unknown as object,
-          },
+      if (safeUserId) {
+        const existingUser = await this.prisma.user.findUnique({
+          where: { id: safeUserId },
+          select: { id: true },
         });
-        recordId = saved.id;
-      } catch {
-        // Fallback when running without DB
+        if (!existingUser) {
+          safeUserId = null;
+        }
       }
+
+      const saved = await this.prisma.projectEstimate.create({
+        data: {
+          id: recordId,
+          referenceCode,
+          clientName: normalizedName,
+          clientEmail: normalizedEmail,
+          clientPhone: normalizedPhone,
+          housingSolutionId: solution.id,
+          standardPlanId: plan.id,
+          userId: safeUserId,
+          landStatus: dto.landStatus,
+          customConfig: normalizedConfig as object,
+          costBreakdown: proForma as unknown as object,
+        },
+      });
+      recordId = saved.id;
     }
 
     return {
@@ -339,15 +350,15 @@ export class EstimatorService {
       status: 'success',
       message: 'Architectural pro-forma estimate successfully locked and recorded.',
       referenceCode,
-      clientName: dto.clientName,
-      clientEmail: dto.clientEmail,
-      userId: userId || null,
+      clientName: normalizedName,
+      clientEmail: normalizedEmail,
+      userId: safeUserId,
       costBreakdown: proForma,
       brief: {
         client: {
-          name: dto.clientName,
-          email: dto.clientEmail,
-          phone: dto.clientPhone || null,
+          name: normalizedName,
+          email: normalizedEmail,
+          phone: normalizedPhone,
           landStatus: dto.landStatus,
         },
         selection: {

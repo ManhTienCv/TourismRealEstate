@@ -1,119 +1,95 @@
-# TIE — Productized Architecture & PropTech Platform
+# TIE — Modular Architecture, Spatial GIS & PropTech Platform
 
-[![TypeScript](https://img.shields.io/badge/TypeScript-5.4-blue.svg)](https://www.typescriptlang.org/)
-[![React](https://img.shields.io/badge/React-18.3-61dafb.svg)](https://reactjs.org/)
-[![NestJS](https://img.shields.io/badge/NestJS-10.3-ea2845.svg)](https://nestjs.com/)
-[![Tailwind CSS](https://img.shields.io/badge/Tailwind-3.4-38bdf8.svg)](https://tailwindcss.com/)
-[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-336791.svg)](https://www.postgresql.org/)
-[![Prisma ORM](https://img.shields.io/badge/Prisma-5.14-2d3748.svg)](https://www.prisma.io/)
+**TIE** is a full-stack PropTech platform combining a Warm Editorial Digital Showroom with a PostGIS Spatial Engine and Python Machine Learning scoring pipeline for rural land suitability evaluation, modular home pairing, and `< 5%` variance construction Pro-Forma estimation.
 
-> **TIE** is an architectural PropTech platform delivering pre-engineered modular homes with fixed pro-forma pricing, interactive 5-step configuration, and 6-stage digital field construction tracking. Inspired by Huts.com's warm editorial minimalism and consultative e-commerce flow.
+## Architecture Overview (3-Tier Monorepo + ML Microservice)
 
----
+- **Frontend (`apps/web` — React 18, Vite, Tailwind CSS, Framer Motion, MapLibre GL, Zustand):** Digital showroom, 8 Housing Solutions, 8 TIE Standards, 112-project Spatial Portfolio, Developments Map, TIE Guides, Land Report, Space Planner, and Onboarding Quiz.
+- **Backend API (`apps/api` — NestJS 10, Prisma 5, Swagger/OpenAPI, JWT Rotation):** 33+ REST endpoints under `/api/v1` with PostGIS spatial queries (`bbox` & `ST_DWithin` GiST-accelerated), JWT refresh rotation, Space Planner CRUD, Leads, Pro-Forma Estimator, and Land Evaluation orchestration.
+- **Database (PostgreSQL 18 + PostGIS 3.6):** 17 relational/spatial tables with 5 GiST spatial indexes (`Point` & `Polygon` WGS84 SRID 4326) and idempotent 5-phase seed.
+- **Spatial ML Engine (`services/ml` — Python FastAPI + scikit-learn):** 5,200-parcel rural benchmark dataset powering 3 models (`RandomForestRegressor`, `RandomForestClassifier`, `GradientBoostingRegressor` with `< 5%` MAPE) plus automatic deterministic geotechnical fallback in `@tie/api`.
+- **Shared Package (`packages/shared`):** Domain interfaces, canonical seed structures, and stateless Pro-Forma cost calculations.
 
-## 1. Brand & Design System (TIE Warm Editorial Palette)
-
-Never uses cold pure whites or generic Tailwind blues. Built on warm architectural paper tones and forest greens:
-
-| Token | Hex | Role | Usage |
-| :--- | :--- | :--- | :--- |
-| `bg-tie-bg` | `#F7F5F0` | Warm Alabaster Paper | Primary page background |
-| `bg-tie-surface` | `#EFECE6` | Architectural Card Surface | Secondary cards, sections, header |
-| `border-tie-border` | `#E2DDD5` | Hairline Rule | Delicate architectural separator borders |
-| `text-tie-ink` | `#1C1B18` | Deep Charcoal Ink | Primary typography & headings |
-| `text-tie-muted` | `#68645E` | Warm Graphite | Secondary body copy & descriptions |
-| `bg-tie-pine` | `#2C4A3E` | Nordic Pine Green | Primary CTA buttons, active state, links |
-| `bg-tie-terracotta` | `#D46A43` | Terracotta Brick | Cost variance badges, active status pills |
-
-### Typography Hierarchy
-- **Editorial Serif** (`Playfair Display`, `Instrument Serif`): Hero titles, section headings, numbers.
-- **Modern Sans** (`Plus Jakarta Sans`): Body text, forms, navigation.
-- **Architectural Monospace** (`JetBrains Mono`): Sqft, Bed/Bath pills, pro-forma financial items, stage codes.
-
----
-
-## 2. Core Domain Terminology
-
-1. **`HousingSolution` (8 Buyer Archetypes)**:
-   - *The Modern Starter* (280k–480k)
-   - *The Forever Sanctuary* (540k–920k)
-   - *The Weekend Retreat* (350k–620k)
-   - *The Work/Live Hybrid* (420k–710k)
-   - *The Backyard ADU* (210k–340k)
-   - *The Yield Portfolio Asset* (380k–680k)
-   - *Micro-Hospitality Outpost* (650k–1.85M)
-   - *The Multi-Gen Family Compound* (890k–1.65M)
-
-2. **`StandardPlan` (8 Modular Base Architectural Designs)**:
-   - `TIE ADU 480` (480 sqft &bull; 1 Module)
-   - `Small Bar 640` (640 sqft &bull; 2 Modules)
-   - `Medium Bar 1100` (1,100 sqft &bull; 2 Modules)
-   - `Big Bar 1650` (1,650 sqft &bull; 3 Modules)
-   - `Catskills Dogtrot 1850` (1,850 sqft &bull; 4 Modules &bull; Breezeway)
-   - `Courtyard Small L 1350` (1,350 sqft &bull; 3 Modules)
-   - `Panorama Big L 2200` (2,200 sqft &bull; 4 Modules)
-   - `The Village Compound 3200` (3,200 sqft &bull; 6 Modules &bull; 3 Pavilions)
-   - **Dual-Image Assets**: Default photographic exterior view seamlessly transitions on hover to clean 3D axonometric diagram on white background.
-
-3. **`PortfolioProject` (Realized Architectural Case Studies)**:
-   - Real-world builds (Woodstock NY, Rhinebeck NY, Healdsburg CA, Great Barrington MA).
-   - Cross-linked to both a `StandardPlan` and a `HousingSolution`.
-   - Realized turnkey costs, delivery timeline in months, client quotes, and specifications.
-
-4. **`ProjectEstimate` (Interactive Pro-Forma Configurator)**:
-   - 5-step consultative configuration flow.
-   - Calculates real-time Pro-Forma: Hard Cost + Site Prep Cost + Soft Cost + 5% Contingency Buffer.
-   - Stores custom options and full calculation output into PostgreSQL `JSONB`.
-
-5. **`FieldReportProject` (6-Stage Construction Progress Tracker)**:
-   - Client portal tracking ongoing builds in real time.
-   - 6 standard stages:
-     1. Feasibility, Survey & Engineering Permitting
-     2. Site Prep & Foundation Pour
-     3. Offsite Precision Factory Fabrication
-     4. Module Transport & Crane Set
-     5. Interior & Exterior Architectural Fit-Out
-     6. Commissioning, Blower Door Test (<0.6 ACH50) & Handover
-   - Includes site weather station, milestone checklist, weekly photo logs, torque certifications.
-
----
-
-## 3. Monorepo Architecture
+## Monorepo Structure
 
 ```
-TourismRealEstate/
-├── packages/
-│   └── shared/              # @tie/shared (Domain types, enums, Pro-Forma calculator, seed data)
+TIE/
 ├── apps/
-│   ├── api/                 # @tie/api (NestJS, Swagger, Prisma ORM, JSONB storage)
-│   └── web/                 # @tie/web (React 18, Vite, Tailwind CSS, Zustand, Framer Motion)
-├── package.json             # Root npm workspaces configuration
-└── README.md
+│   ├── web/              # React + Vite frontend (port 3000, proxies /api -> 3001)
+│   └── api/              # NestJS + Prisma + PostGIS backend (port 3001, Swagger /api/docs)
+├── packages/
+│   └── shared/           # Shared TypeScript types & Pro-Forma helpers
+├── services/
+│   └── ml/               # Python FastAPI + scikit-learn ML microservice (port 8000)
+├── docs/                 # Architecture, PostGIS/ML Plan & Audit reports
+└── .github/workflows/    # CI: build-and-lint (Node 20) + ml-test (Python 3.11)
 ```
 
----
+## Quick Start (All 3 Tiers)
 
-## 4. Getting Started
+### 1. Prerequisites
+- Node.js `>= 20` & npm workspaces
+- PostgreSQL `18` with **PostGIS `3.6`** extension enabled
+- Python `3.11+` (recommended venv inside `services/ml/.venv`)
 
-### Prerequisites
-- Node.js 18+ (tested on Node 24)
-- PostgreSQL 16 (database: `tie_proptech_db`)
-
-### Installation & Development
+### 2. Configure Environment
 ```bash
-# Install dependencies
-npm install
-
-# Build shared package
-npm run build --workspace=@tie/shared
-
-# Run NestJS API backend (http://localhost:3001)
-npm run start:dev --workspace=@tie/api
-
-# Run React Frontend (http://localhost:3000)
-npm run dev --workspace=@tie/web
+cp .env.example .env
+cp .env.example apps/api/.env
+# Update DATABASE_URL, JWT_SECRET, JWT_REFRESH_SECRET as needed
 ```
 
-### Swagger Documentation
-Once the API is running, visit:
-**`http://localhost:3001/api/docs`**
+### 3. Install & Prepare Database
+```bash
+npm install
+npm run build --workspace=@tie/shared
+npm run db:generate
+npx prisma migrate deploy --schema=apps/api/prisma/schema.prisma
+npm run db:seed
+```
+
+### 4. Setup Python ML Microservice (`services/ml`)
+```bash
+python -m venv services/ml/.venv
+# Windows PowerShell:
+.\services\ml\.venv\Scripts\Activate.ps1
+# macOS / Linux:
+# source services/ml/.venv/bin/activate
+
+pip install -r services/ml/requirements.txt
+npm run ml:train
+```
+
+### 5. Run All 3 Services Simultaneously
+- **Terminal 1 — Python ML Engine (Port `8000`):**
+  ```bash
+  # With services/ml/.venv activated:
+  npm run dev:ml
+  ```
+- **Terminal 2 — NestJS Backend API (Port `3001`):**
+  ```bash
+  npm run dev:api
+  # Swagger UI: http://localhost:3001/api/docs
+  ```
+- **Terminal 3 — React Frontend (Port `3000`):**
+  ```bash
+  npm run dev:web
+  # Web App: http://localhost:3000
+  ```
+
+## Verification & Testing Commands
+
+```bash
+# Typecheck & build all JS/TS workspaces
+npm run lint
+npm run build
+
+# NestJS offline unit suite (CI-safe)
+npm run test:api
+
+# NestJS PostGIS + Live FastAPI E2E suite (requires local PostgreSQL + PostGIS)
+npm run test:api:e2e
+
+# Python ML dataset, model accuracy (< 5% MAPE) & FastAPI test suite
+PYTHONPATH=services/ml pytest services/ml/tests -v
+```

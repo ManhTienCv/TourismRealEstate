@@ -13,6 +13,12 @@ import {
   ValidateIf,
 } from 'class-validator';
 
+import {
+  IsValidSpacePlanBedrooms,
+  TransformSpacePlanBedrooms,
+  TransformStrictNumberBody,
+} from '../../../common/dto-transforms.util';
+
 export class UpdateSpacePlanDto {
   @ApiPropertyOptional({
     description: 'Updated floorplan configuration name',
@@ -51,17 +57,14 @@ export class UpdateSpacePlanDto {
   previewMode?: string;
 
   @ApiPropertyOptional({
-    description: 'Updated bedroom count (int >= 0) or label ("Studio / 1 Bed", "2 Beds", "3 Beds", "4+ Beds")',
+    description: 'Updated bedroom count (int 0..12) or label ("Studio / 1 Bed", "2 Beds", "3 Beds", "4+ Beds")',
     example: '3 Beds',
   })
   @IsOptional()
-  @Transform(({ obj, key, value }) => {
-    const raw = obj?.[key] ?? value;
-    if (raw === undefined || raw === null) return undefined;
-    return String(raw);
-  })
+  @TransformSpacePlanBedrooms()
   @IsString()
   @MaxLength(40)
+  @IsValidSpacePlanBedrooms()
   selectedBedrooms?: string;
 
   @ApiPropertyOptional({
@@ -87,7 +90,7 @@ export class UpdateSpacePlanDto {
     example: 42.0776,
     nullable: true,
   })
-  @Transform(({ obj, key, value }) => (obj?.[key] !== undefined ? obj[key] : value))
+  @TransformStrictNumberBody({ allowNull: true })
   @ValidateIf((_, v) => v !== undefined && v !== null)
   @IsNumber()
   @Min(-90)
@@ -99,7 +102,7 @@ export class UpdateSpacePlanDto {
     example: -73.9529,
     nullable: true,
   })
-  @Transform(({ obj, key, value }) => (obj?.[key] !== undefined ? obj[key] : value))
+  @TransformStrictNumberBody({ allowNull: true })
   @ValidateIf((_, v) => v !== undefined && v !== null)
   @IsNumber()
   @Min(-180)

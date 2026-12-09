@@ -183,10 +183,18 @@ export class MlScoringService {
         ? 'crawl_space'
         : 'pier_and_beam';
 
-    const energy =
-      g.distPowerM > 500.0
-        ? 'net_zero_passive_battery'
-        : 'solar_ready_heatpump';
+    let energy = 'high_efficiency_grid';
+    if (g.distPowerM > 500.0) {
+      energy = 'net_zero_passive_battery';
+    } else if (
+      g.ndvi <= 0.72 ||
+      prefs.finishTier === 'signature' ||
+      prefs.finishTier === 'bespoke'
+    ) {
+      energy = 'solar_ready_heatpump';
+    }
+
+    const localContributions = this.computeLocalFeatureContributions(g);
 
     const candidates = this.rankFallbackStandards(
       input.parcelAreaM2,
@@ -228,13 +236,7 @@ export class MlScoringService {
           infrastructureAccess: Number(infrastructureAccess.toFixed(1)),
         },
         riskFlags,
-        featureContributions: [
-          { feature: 'dist_road_m', impact: 0.31 },
-          { feature: 'slope_deg', impact: 0.27 },
-          { feature: 'flood_risk_index', impact: 0.19 },
-          { feature: 'ndvi', impact: 0.13 },
-          { feature: 'dist_power_m', impact: 0.1 },
-        ],
+        featureContributions: localContributions,
       },
       recommendations,
       costPrediction: {
@@ -243,6 +245,57 @@ export class MlScoringService {
         expectedVariancePct: 4.2,
       },
     };
+  }
+
+  private computeLocalFeatureContributions(
+    g: MlEvaluateParcelInput['gisFeatures']
+  ): Array<{ feature: string; impact: number }> {
+    // Synchronized 1:1 with services/ml/app/engine.py local geotechnical sensitivity
+    const slopeImpact =
+      1.35 * Math.max(0.0, g.slopeDeg - 6.0) +
+      0.055 * Math.pow(Math.max(0.0, g.slopeDeg - 14.0), 2) +
+      (g.slopeDeg <= 6.0 ? (6.0 - g.slopeDeg) * 1.1 : 0.0);
+
+    const roadImpact =
+      Math.abs(24.0 * Math.log1p(g.distRoadM / 65.0) - 24.0 * Math.log1p(185.0 / 65.0)) +
+      (g.distRoadM > 300 ? 12.0 : g.distRoadM < 80 ? 8.0 : 2.0);
+
+    const powerImpact =
+      Math.abs(15.0 * Math.log1p(g.distPowerM / 95.0) - 15.0 * Math.log1p(210.0 / 95.0)) +
+      (g.distPowerM > 400 ? 8.0 : 2.0);
+
+    const floodImpact =
+      34.0 * Math.abs(g.floodRiskIndex - 0.12) +
+      38.0 * Math.max(0.0, g.floodRiskIndex - 0.3) +
+      (g.floodRiskIndex >= 0.45 ? 10.0 : 1.5);
+
+    const ndviImpact =
+      42.0 * Math.abs(Math.max(0.0, Math.min(0.85, g.ndvi)) - 0.62) + 3.0;
+
+    const waterBonus =
+      10.0 * Math.exp(-Math.pow(g.distWaterM - 220.0, 2) / (2.0 * Math.pow(210.0, 2)));
+    const waterImpact = Math.abs(waterBonus - 5.0) + 1.5;
+
+    const aspectImpact =
+      Math.abs(6.0 * Math.cos(((g.aspectDeg - 155.0) * Math.PI) / 180.0)) + 1.0;
+
+    const rawScores: Array<{ feature: string; score: number }> = [
+      { feature: 'slope_deg', score: Math.max(0.5, slopeImpact) },
+      { feature: 'dist_road_m', score: Math.max(0.5, roadImpact) },
+      { feature: 'flood_risk_index', score: Math.max(0.5, floodImpact) },
+      { feature: 'dist_power_m', score: Math.max(0.5, powerImpact) },
+      { feature: 'ndvi', score: Math.max(0.5, ndviImpact) },
+      { feature: 'dist_water_m', score: Math.max(0.5, waterImpact) },
+      { feature: 'aspect_deg', score: Math.max(0.5, aspectImpact) },
+    ];
+
+    rawScores.sort((a, b) => b.score - a.score);
+    const top5 = rawScores.slice(0, 5);
+    const total = top5.reduce((acc, item) => acc + item.score, 0) || 1;
+    return top5.map((item) => ({
+      feature: item.feature,
+      impact: Number((item.score / total).toFixed(4)),
+    }));
   }
 
   private rankFallbackStandards(

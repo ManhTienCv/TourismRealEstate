@@ -4,9 +4,11 @@ import {
   ForbiddenException,
   Injectable,
   NotFoundException,
+  UnauthorizedException,
 } from '@nestjs/common';
 import { Prisma } from '@prisma/client';
 import { SEED_STANDARD_PLANS } from '@tie/shared';
+import { MAX_SPACE_PLAN_BEDROOMS } from '../../common/dto-transforms.util';
 import { PrismaService } from '../../prisma/prisma.service';
 import { CreateSpacePlanDto } from './dto/create-space-plan.dto';
 import { UpdateSpacePlanDto } from './dto/update-space-plan.dto';
@@ -83,9 +85,14 @@ export class SpacePlansService {
     }
 
     const parsedNum = Number(trimmed);
-    if (!Number.isFinite(parsedNum) || !Number.isInteger(parsedNum) || parsedNum < 0) {
+    if (
+      !Number.isFinite(parsedNum) ||
+      !Number.isInteger(parsedNum) ||
+      parsedNum < 0 ||
+      parsedNum > MAX_SPACE_PLAN_BEDROOMS
+    ) {
       throw new BadRequestException(
-        'Invalid selectedBedrooms value. Expected a non-negative integer or valid bedroom label.'
+        `Invalid selectedBedrooms value. Expected an integer between 0 and ${MAX_SPACE_PLAN_BEDROOMS} or a valid bedroom label.`
       );
     }
 
@@ -316,37 +323,59 @@ export class SpacePlansService {
     const changeNotes = dto.changeNotes?.trim() || '';
 
     if (this.prisma.isConnected) {
-      const created = await this.prisma.spacePlan.create({
-        data: {
-          userId,
-          standardPlanId: plan.id,
-          name: dto.name.trim(),
-          previewMode,
-          selectedBedrooms: metrics.selectedBedrooms,
-          selectedAddons: addons as Prisma.InputJsonValue,
-          changeNotes,
-          computedSqft: metrics.computedSqft,
-          estimatedCostLow: metrics.estimatedCostLow,
-          estimatedCostHigh: metrics.estimatedCostHigh,
-          latitude: coords.latitude,
-          longitude: coords.longitude,
-        },
-        include: {
-          standardPlan: {
-            select: { id: true, slug: true, name: true },
-          },
-        },
+      const existingUser = await this.prisma.user.findUnique({
+        where: { id: userId },
+        select: { id: true },
       });
-
-      if (coords.latitude !== null && coords.longitude !== null) {
-        await this.prisma.$executeRaw(Prisma.sql`
-          UPDATE space_plans
-          SET geom = ST_SetSRID(ST_MakePoint(${coords.longitude}, ${coords.latitude}), 4326)
-          WHERE id = ${created.id}
-        `);
+      if (!existingUser) {
+        throw new UnauthorizedException('Authenticated user account no longer exists.');
       }
 
-      return this.serializeSpacePlan(created);
+      try {
+        const created = await this.prisma.$transaction(async (tx) => {
+          const row = await tx.spacePlan.create({
+            data: {
+              userId,
+              standardPlanId: plan.id,
+              name: dto.name.trim(),
+              previewMode,
+              selectedBedrooms: metrics.selectedBedrooms,
+              selectedAddons: addons as Prisma.InputJsonValue,
+              changeNotes,
+              computedSqft: metrics.computedSqft,
+              estimatedCostLow: metrics.estimatedCostLow,
+              estimatedCostHigh: metrics.estimatedCostHigh,
+              latitude: coords.latitude,
+              longitude: coords.longitude,
+            },
+            include: {
+              standardPlan: {
+                select: { id: true, slug: true, name: true },
+              },
+            },
+          });
+
+          if (coords.latitude !== null && coords.longitude !== null) {
+            await tx.$executeRaw(Prisma.sql`
+              UPDATE space_plans
+              SET geom = ST_SetSRID(ST_MakePoint(${coords.longitude}, ${coords.latitude}), 4326)
+              WHERE id = ${row.id}
+            `);
+          }
+
+          return row;
+        });
+
+        return this.serializeSpacePlan(created);
+      } catch (err) {
+        if (
+          err instanceof Prisma.PrismaClientKnownRequestError &&
+          err.code === 'P2003'
+        ) {
+          throw new UnauthorizedException('Authenticated user account no longer exists.');
+        }
+        throw err;
+      }
     }
 
     const now = new Date();
@@ -443,50 +472,54 @@ export class SpacePlansService {
 
       const metrics = this.computeMetrics(nextPlan, bedroomInput, nextAddons);
 
-      const updated = await this.prisma.spacePlan.update({
-        where: { id },
-        data: {
-          name: dto.name !== undefined ? dto.name.trim() : existing.name,
-          standardPlanId: nextPlan.id,
-          previewMode: dto.previewMode ?? existing.previewMode,
-          selectedBedrooms: metrics.selectedBedrooms,
-          selectedAddons: nextAddons as Prisma.InputJsonValue,
-          changeNotes:
-            dto.changeNotes !== undefined
-              ? dto.changeNotes.trim()
-              : existing.changeNotes,
-          computedSqft: metrics.computedSqft,
-          estimatedCostLow: metrics.estimatedCostLow,
-          estimatedCostHigh: metrics.estimatedCostHigh,
-          ...(coords.shouldUpdateCoords
-            ? {
-                latitude: coords.latitude,
-                longitude: coords.longitude,
-              }
-            : {}),
-        },
-        include: {
-          standardPlan: {
-            select: { id: true, slug: true, name: true },
+      const updated = await this.prisma.$transaction(async (tx) => {
+        const row = await tx.spacePlan.update({
+          where: { id },
+          data: {
+            name: dto.name !== undefined ? dto.name.trim() : existing.name,
+            standardPlanId: nextPlan.id,
+            previewMode: dto.previewMode ?? existing.previewMode,
+            selectedBedrooms: metrics.selectedBedrooms,
+            selectedAddons: nextAddons as Prisma.InputJsonValue,
+            changeNotes:
+              dto.changeNotes !== undefined
+                ? dto.changeNotes.trim()
+                : existing.changeNotes,
+            computedSqft: metrics.computedSqft,
+            estimatedCostLow: metrics.estimatedCostLow,
+            estimatedCostHigh: metrics.estimatedCostHigh,
+            ...(coords.shouldUpdateCoords
+              ? {
+                  latitude: coords.latitude,
+                  longitude: coords.longitude,
+                }
+              : {}),
           },
-        },
-      });
+          include: {
+            standardPlan: {
+              select: { id: true, slug: true, name: true },
+            },
+          },
+        });
 
-      if (coords.shouldUpdateCoords) {
-        if (coords.latitude !== null && coords.longitude !== null) {
-          await this.prisma.$executeRaw(Prisma.sql`
-            UPDATE space_plans
-            SET geom = ST_SetSRID(ST_MakePoint(${coords.longitude}, ${coords.latitude}), 4326)
-            WHERE id = ${id}
-          `);
-        } else {
-          await this.prisma.$executeRaw(Prisma.sql`
-            UPDATE space_plans
-            SET geom = NULL
-            WHERE id = ${id}
-          `);
+        if (coords.shouldUpdateCoords) {
+          if (coords.latitude !== null && coords.longitude !== null) {
+            await tx.$executeRaw(Prisma.sql`
+              UPDATE space_plans
+              SET geom = ST_SetSRID(ST_MakePoint(${coords.longitude}, ${coords.latitude}), 4326)
+              WHERE id = ${id}
+            `);
+          } else {
+            await tx.$executeRaw(Prisma.sql`
+              UPDATE space_plans
+              SET geom = NULL
+              WHERE id = ${id}
+            `);
+          }
         }
-      }
+
+        return row;
+      });
 
       return this.serializeSpacePlan(updated);
     }

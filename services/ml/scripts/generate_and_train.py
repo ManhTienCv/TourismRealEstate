@@ -99,33 +99,43 @@ def assign_optimal_standard(row: pd.Series, rng: np.random.Generator) -> str:
     use = str(row["intended_use"])
     beds = int(row["target_bedrooms"])
 
+    # Determine primary architectural baseline by site physics & client program
     if use == "adu" or area < 680 or beds == 0:
-        return "adu"
-
-    if use in ("multi-gen-compound", "micro-hospitality") and area >= 2400 and beds >= 4:
-        return "village"
-
-    if beds >= 4 and slope <= 14.0 and area >= 1900:
-        return "big-l"
-
-    if beds <= 1 or (slope > 16.5 and beds <= 2) or area < 1050:
-        return "small-bar"
-
-    if use == "hybrid-home" and area >= 1350 and slope <= 15.0:
-        return "dogtrot"
-
-    if beds == 3 and area >= 1650:
+        primary = "adu"
+        alternates = ["small-bar"]
+    elif use in ("multi-gen-compound", "micro-hospitality") and area >= 2400 and beds >= 4:
+        primary = "village"
+        alternates = ["big-l", "dogtrot"]
+    elif beds >= 4 and slope <= 14.0 and area >= 1900:
+        primary = "big-l"
+        alternates = ["village", "big-bar"]
+    elif beds <= 1 or (slope > 16.5 and beds <= 2) or area < 1050:
+        primary = "small-bar"
+        alternates = ["medium-bar", "adu"]
+    elif use == "hybrid-home" and area >= 1350 and slope <= 15.0:
+        primary = "dogtrot"
+        alternates = ["small-l", "medium-bar"]
+    elif beds == 3 and area >= 1650:
         if slope <= 10.5 and use in ("forever-home", "multi-gen-compound"):
-            return "big-l" if area >= 2100 else "big-bar"
-        return "big-bar"
+            primary = "big-l" if area >= 2100 else "big-bar"
+            alternates = ["big-bar", "dogtrot"] if primary == "big-l" else ["big-l", "dogtrot"]
+        else:
+            primary = "big-bar"
+            alternates = ["dogtrot", "big-l"]
+    elif beds == 2 and slope <= 9.5 and area >= 1450 and use in ("starter-home", "forever-home"):
+        primary = "small-l"
+        alternates = ["medium-bar", "dogtrot"]
+    elif beds >= 3 and use in ("second-home", "investment-property") and slope <= 13.0 and area >= 1600:
+        primary = "dogtrot" if rng.random() < 0.45 else "big-bar"
+        alternates = ["big-bar", "medium-bar"] if primary == "dogtrot" else ["dogtrot", "medium-bar"]
+    else:
+        primary = "medium-bar"
+        alternates = ["small-l", "dogtrot"]
 
-    if beds == 2 and slope <= 9.5 and area >= 1450 and use in ("starter-home", "forever-home"):
-        return "small-l"
-
-    if beds >= 3 and use in ("second-home", "investment-property") and slope <= 13.0 and area >= 1600:
-        return "dogtrot" if rng.random() < 0.45 else "big-bar"
-
-    return "medium-bar"
+    # Realistic ~7% homeowner aesthetic/layout preference variation among compatible adjacent plans
+    if rng.random() < 0.07:
+        return str(rng.choice(alternates))
+    return primary
 
 
 def generate_dataset(n_rows: int = DATASET_ROWS, seed: int = RANDOM_SEED) -> pd.DataFrame:
@@ -225,7 +235,7 @@ def generate_dataset(n_rows: int = DATASET_ROWS, seed: int = RANDOM_SEED) -> pd.
         0.38 * topo_score
         + 0.28 * eco_score
         + 0.34 * infra_score
-        + rng.normal(0.0, 1.35, size=n_rows),
+        + rng.normal(0.0, 1.85, size=n_rows),
         8.0,
         99.0,
     )
@@ -248,9 +258,9 @@ def generate_dataset(n_rows: int = DATASET_ROWS, seed: int = RANDOM_SEED) -> pd.
         + flood_drainage
     ) * region_mult
 
-    # Realistic < 2% site contractor variance so GBR achieves MAPE well under 5%
+    # Realistic ~2.2% field contractor quote variance so GBR achieves MAPE well under 5%
     site_prep_cost_usd = np.round(
-        deterministic_cost * rng.normal(1.0, 0.016, size=n_rows),
+        deterministic_cost * rng.normal(1.0, 0.022, size=n_rows),
         2,
     )
 

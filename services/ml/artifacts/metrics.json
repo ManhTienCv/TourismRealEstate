@@ -4,15 +4,15 @@
   "trainRows": 4160,
   "testRows": 1040,
   "cvFolds": 5,
-  "suitabilityR2": 0.9438,
-  "suitabilityCvR2Mean": 0.9406,
-  "suitabilityMae": 1.7237,
-  "standardTop1Accuracy": 0.9933,
-  "standardTop3Accuracy": 1.0,
-  "standardMacroF1": 0.9941,
-  "costMapePct": 2.4061,
-  "costMaeUsd": 1369.12,
-  "costR2": 0.9878,
+  "suitabilityR2": 0.9279,
+  "suitabilityCvR2Mean": 0.9224,
+  "suitabilityMae": 1.9668,
+  "standardTop1Accuracy": 0.9154,
+  "standardTop3Accuracy": 0.9865,
+  "standardMacroF1": 0.9001,
+  "costMapePct": 2.7332,
+  "costMaeUsd": 1595.3,
+  "costR2": 0.9808,
   "regionMultipliers": {
     "VN-BAVI": 0.92,
     "VN-SOCSON": 0.9,
@@ -25,55 +25,55 @@
   "featureImportances": [
     {
       "feature": "dist_road_m",
-      "importance": 0.6654
+      "importance": 0.5991
     },
     {
       "feature": "slope_deg",
-      "importance": 0.1927
+      "importance": 0.1938
     },
     {
       "feature": "dist_power_m",
-      "importance": 0.0502
+      "importance": 0.1037
     },
     {
       "feature": "ndvi",
-      "importance": 0.0357
+      "importance": 0.0375
     },
     {
       "feature": "aspect_deg",
-      "importance": 0.0211
+      "importance": 0.0222
     },
     {
       "feature": "flood_risk_index",
-      "importance": 0.0137
+      "importance": 0.0156
     },
     {
       "feature": "dist_water_m",
-      "importance": 0.0066
+      "importance": 0.0093
     },
     {
       "feature": "mndwi",
-      "importance": 0.0065
+      "importance": 0.0083
     },
     {
       "feature": "elevation_m",
-      "importance": 0.0029
+      "importance": 0.0037
     },
     {
       "feature": "parcel_area_m2",
-      "importance": 0.0027
-    },
-    {
-      "feature": "intended_use",
-      "importance": 0.0011
+      "importance": 0.0036
     },
     {
       "feature": "region_code",
-      "importance": 0.0009
+      "importance": 0.0013
+    },
+    {
+      "feature": "intended_use",
+      "importance": 0.0013
     },
     {
       "feature": "target_bedrooms",
-      "importance": 0.0005
+      "importance": 0.0006
     }
   ]
 }

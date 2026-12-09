@@ -654,6 +654,10 @@ export class CatalogService {
             )::numeric, 2)::double precision AS "distanceKm"
           FROM portfolio_projects
           WHERE geom IS NOT NULL
+            AND geom && ST_Expand(
+              ST_SetSRID(ST_MakePoint(${parsedRadius.lng}, ${parsedRadius.lat}), 4326),
+              (${parsedRadius.radiusKm} / 109.0) / GREATEST(0.15, COS(RADIANS(${parsedRadius.lat})))
+            )
             AND ST_DWithin(
               geom::geography,
               ST_SetSRID(ST_MakePoint(${parsedRadius.lng}, ${parsedRadius.lat}), 4326)::geography,

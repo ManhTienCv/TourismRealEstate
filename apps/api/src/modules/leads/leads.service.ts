@@ -24,10 +24,21 @@ export class LeadsService {
     return `TIE-${prefix}-${token}`;
   }
 
+  private async resolveValidUserId(userId?: string | null): Promise<string | null> {
+    if (!userId) return null;
+    if (!this.prisma.isConnected) return userId;
+    const found = await this.prisma.user.findUnique({
+      where: { id: userId },
+      select: { id: true },
+    });
+    return found ? found.id : null;
+  }
+
   async submitQuizLead(dto: CreateQuizLeadDto, userId?: string | null) {
     const email = this.normalizeEmail(dto.email);
     const fullName = dto.fullName.trim();
     const referenceCode = this.generateRefCode('QUIZ');
+    const safeUserId = await this.resolveValidUserId(userId);
 
     const payloadJson: Prisma.InputJsonValue = {
       referenceCode,
@@ -42,7 +53,7 @@ export class LeadsService {
           fullName,
           phone: dto.phone?.trim() || null,
           locationText: dto.locationText?.trim() || null,
-          userId: userId || null,
+          userId: safeUserId,
           payload: payloadJson,
         },
       });
@@ -64,7 +75,7 @@ export class LeadsService {
       type: LeadSubmissionType.QUIZ,
       email,
       fullName,
-      userId: userId || null,
+      userId: safeUserId,
       createdAt: new Date(),
     };
   }
@@ -78,6 +89,7 @@ export class LeadsService {
 
     const referenceCode = this.generateRefCode('CON');
     const partnershipType = dto.partnershipType?.trim() || null;
+    const safeUserId = await this.resolveValidUserId(userId);
 
     const payloadJson: Prisma.InputJsonValue = {
       referenceCode,
@@ -93,7 +105,7 @@ export class LeadsService {
           fullName: resolvedName,
           phone: dto.phone?.trim() || null,
           partnershipType,
-          userId: userId || null,
+          userId: safeUserId,
           payload: payloadJson,
         },
       });
@@ -117,7 +129,7 @@ export class LeadsService {
       email,
       fullName: resolvedName,
       partnershipType,
-      userId: userId || null,
+      userId: safeUserId,
       createdAt: new Date(),
     };
   }

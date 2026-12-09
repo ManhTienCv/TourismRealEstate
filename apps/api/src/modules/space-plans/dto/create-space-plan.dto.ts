@@ -13,6 +13,12 @@ import {
   ValidateIf,
 } from 'class-validator';
 
+import {
+  IsValidSpacePlanBedrooms,
+  TransformSpacePlanBedrooms,
+  TransformStrictNumberBody,
+} from '../../../common/dto-transforms.util';
+
 export class CreateSpacePlanDto {
   @ApiProperty({
     description: 'User-defined name for the floorplan configuration',
@@ -52,17 +58,14 @@ export class CreateSpacePlanDto {
 
   @ApiPropertyOptional({
     description:
-      'Selected bedroom configuration: accepts non-negative integer (0, 1, 2, 3, 4) or SpacePlanner label ("Studio / 1 Bed", "2 Beds", "3 Beds", "4+ Beds")',
+      'Selected bedroom configuration: accepts integer (0..12) or SpacePlanner label ("Studio / 1 Bed", "2 Beds", "3 Beds", "4+ Beds")',
     example: '2 Beds',
   })
   @IsOptional()
-  @Transform(({ obj, key, value }) => {
-    const raw = obj?.[key] ?? value;
-    if (raw === undefined || raw === null) return undefined;
-    return String(raw);
-  })
+  @TransformSpacePlanBedrooms()
   @IsString()
   @MaxLength(40)
+  @IsValidSpacePlanBedrooms()
   selectedBedrooms?: string;
 
   @ApiPropertyOptional({
@@ -89,7 +92,7 @@ export class CreateSpacePlanDto {
     description: 'Optional parcel latitude (-90..90); must be paired with longitude',
     example: 41.8144,
   })
-  @Transform(({ obj, key, value }) => (obj?.[key] !== undefined ? obj[key] : value))
+  @TransformStrictNumberBody()
   @ValidateIf((_, v) => v !== undefined)
   @IsNumber()
   @Min(-90)
@@ -100,7 +103,7 @@ export class CreateSpacePlanDto {
     description: 'Optional parcel longitude (-180..180); must be paired with latitude',
     example: -74.7799,
   })
-  @Transform(({ obj, key, value }) => (obj?.[key] !== undefined ? obj[key] : value))
+  @TransformStrictNumberBody()
   @ValidateIf((_, v) => v !== undefined)
   @IsNumber()
   @Min(-180)

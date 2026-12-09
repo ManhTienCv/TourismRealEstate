@@ -1,6 +1,6 @@
 import { ApiPropertyOptional } from '@nestjs/swagger';
-import { Type } from 'class-transformer';
 import {
+  IsBoolean,
   IsInt,
   IsNumber,
   IsOptional,
@@ -9,6 +9,11 @@ import {
   MaxLength,
   Min,
 } from 'class-validator';
+import {
+  TransformOptionalNumberQuery,
+  TransformSpatialNumberQuery,
+  TransformStrictBooleanQuery,
+} from '../../../common/dto-transforms.util';
 
 export class LandParcelsFilterDto {
   @ApiPropertyOptional({
@@ -26,7 +31,7 @@ export class LandParcelsFilterDto {
     example: 1200,
   })
   @IsOptional()
-  @Type(() => Number)
+  @TransformOptionalNumberQuery()
   @IsNumber()
   @Min(0)
   minAreaM2?: number;
@@ -36,18 +41,27 @@ export class LandParcelsFilterDto {
     example: 15,
   })
   @IsOptional()
-  @Type(() => Number)
+  @TransformOptionalNumberQuery()
   @IsNumber()
   @Min(0)
   @Max(90)
   maxSlopeDeg?: number;
 
   @ApiPropertyOptional({
+    description: 'Include ad-hoc custom evaluated parcels (TIE-CUSTOM-*). Defaults to false.',
+    example: false,
+  })
+  @IsOptional()
+  @TransformStrictBooleanQuery()
+  @IsBoolean()
+  includeCustom?: boolean;
+
+  @ApiPropertyOptional({
     description: '1-based page index. When page or limit is passed, returns { items, meta }',
     example: 1,
   })
   @IsOptional()
-  @Type(() => Number)
+  @TransformOptionalNumberQuery()
   @IsInt()
   @Min(1)
   page?: number;
@@ -57,7 +71,7 @@ export class LandParcelsFilterDto {
     example: 12,
   })
   @IsOptional()
-  @Type(() => Number)
+  @TransformOptionalNumberQuery()
   @IsInt()
   @Min(1)
   @Max(100)
@@ -76,7 +90,7 @@ export class LandParcelsFilterDto {
     example: 21.0835,
   })
   @IsOptional()
-  @Type(() => Number)
+  @TransformSpatialNumberQuery()
   @IsNumber()
   @Min(-90)
   @Max(90)
@@ -87,7 +101,7 @@ export class LandParcelsFilterDto {
     example: 105.3672,
   })
   @IsOptional()
-  @Type(() => Number)
+  @TransformSpatialNumberQuery()
   @IsNumber()
   @Min(-180)
   @Max(180)
@@ -98,7 +112,7 @@ export class LandParcelsFilterDto {
     example: 25,
   })
   @IsOptional()
-  @Type(() => Number)
+  @TransformSpatialNumberQuery()
   @IsNumber()
   @Min(0.1)
   @Max(20000)
