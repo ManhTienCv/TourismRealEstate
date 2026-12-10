@@ -1,5 +1,11 @@
-import React, { useState } from 'react';
-import { SEED_FIELD_REPORT, FieldReportStage, FieldReportLogUpdate } from '@tie/shared';
+import React, { useEffect, useState } from 'react';
+import {
+  FieldReportLogUpdate,
+  FieldReportProject,
+  FieldReportStage,
+  SEED_FIELD_REPORT,
+} from '@tie/shared';
+import { ApiHttpError, apiClient } from '../../api/client';
 import { useConfiguratorStore } from '../../store/useConfiguratorStore';
 import {
   Hammer,
@@ -9,15 +15,53 @@ import {
   MapPin,
 } from 'lucide-react';
 
-export const FieldReportPortal: React.FC = () => {
+export interface FieldReportPortalProps {
+  projectCode?: string;
+}
+
+export const FieldReportPortal: React.FC<FieldReportPortalProps> = ({
+  projectCode = 'latest',
+}) => {
   const { setActiveTab } = useConfiguratorStore();
-  const report = SEED_FIELD_REPORT;
-  const [selectedStageIndex, setSelectedStageIndex] = useState<number | null>(report.currentStageIndex);
+  const [report, setReport] = useState<FieldReportProject>(SEED_FIELD_REPORT);
+  const [notFoundError, setNotFoundError] = useState<string | null>(null);
+  const [selectedStageIndex, setSelectedStageIndex] = useState<number | null>(
+    SEED_FIELD_REPORT.currentStageIndex
+  );
   const [activePhotoModal, setActivePhotoModal] = useState<string | null>(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    setNotFoundError(null);
+    apiClient
+      .getFieldReport(projectCode)
+      .then((data) => {
+        if (cancelled || !data) return;
+        setReport(data);
+        setSelectedStageIndex(data.currentStageIndex ?? 0);
+      })
+      .catch((err) => {
+        if (cancelled) return;
+        if (err instanceof ApiHttpError && err.status === 404) {
+          setNotFoundError(`Field report "${projectCode}" was not found.`);
+        }
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [projectCode]);
 
   return (
     <div className="py-12 bg-tie-bg min-h-screen">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+        {notFoundError && (
+          <div
+            role="alert"
+            className="rounded-sm border border-[#D0D4C8] bg-[#FFFDF6] px-5 py-3 text-xs font-mono text-[#664A42]"
+          >
+            {notFoundError} Displaying the latest active TIE build overview instead.
+          </div>
+        )}
         
         {/* Top Breadcrumb & Navigation */}
         <div className="flex items-center justify-between border-b border-tie-border pb-4">

@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
+import { ApiHttpError, apiClient } from '../api/client';
 import corePagesRaw from '../data/corePagesData.json';
 import { HutsButton } from '../components/common/HutsButton';
 import {
@@ -74,10 +75,13 @@ export const ContactPage: React.FC = () => {
   const [partnershipType, setPartnershipType] = useState<PartnershipType | ''>('');
   const [message, setMessage] = useState('');
   const [errors, setErrors] = useState<Record<string, string>>({});
+  const [submitError, setSubmitError] = useState('');
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [submittedRecord, setSubmittedRecord] = useState<{
     name: string;
     email: string;
     partnershipType: string;
+    referenceCode?: string;
   } | null>(null);
 
   useEffect(() => {
@@ -120,8 +124,9 @@ export const ContactPage: React.FC = () => {
     }
   };
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (isSubmitting) return;
     const nextErrors: Record<string, string> = {};
 
     for (const field of formFields) {
@@ -146,31 +151,70 @@ export const ContactPage: React.FC = () => {
       return;
     }
 
-    const trimmedPayload = {
-      first_name: (values.first_name || '').trim(),
-      last_name: (values.last_name || '').trim(),
-      email: (values.email || '').trim(),
-      phone: (values.phone || '').trim(),
-      partnershipType: partnershipType || 'General Partner',
-      message: message.trim(),
-      submittedAt: new Date().toISOString(),
-    };
-
-    try {
-      window.sessionStorage.setItem(
-        'tie_partner_contact',
-        JSON.stringify(trimmedPayload)
-      );
-    } catch {
-      // Ignore storage quota or private-mode restrictions
-    }
+    const firstName = (values.first_name || '').trim();
+    const lastName = (values.last_name || '').trim();
+    const fullName = `${firstName} ${lastName}`.trim();
+    const emailValue = (values.email || '').trim().toLowerCase();
+    const phoneValue = (values.phone || '').trim();
+    const resolvedPartnerType = partnershipType || 'General Partner';
+    const trimmedMessage = message.trim();
+    const messageForApi =
+      trimmedMessage ||
+      `Partnership inquiry (${resolvedPartnerType}) submitted via TIE Contact page by ${fullName || emailValue}.`;
 
     setErrors({});
-    setSubmittedRecord({
-      name: `${trimmedPayload.first_name} ${trimmedPayload.last_name}`.trim(),
-      email: trimmedPayload.email,
-      partnershipType: trimmedPayload.partnershipType,
-    });
+    setSubmitError('');
+    setIsSubmitting(true);
+
+    try {
+      const saved = await apiClient.submitContactLead({
+        fullName,
+        email: emailValue,
+        ...(phoneValue ? { phone: phoneValue } : {}),
+        partnershipType: resolvedPartnerType,
+        message: messageForApi,
+        fields: {
+          first_name: firstName,
+          last_name: lastName,
+          ...(trimmedMessage ? { hasCustomMessage: true } : { hasCustomMessage: false }),
+        },
+      });
+
+      const trimmedPayload = {
+        first_name: firstName,
+        last_name: lastName,
+        email: emailValue,
+        phone: phoneValue,
+        partnershipType: resolvedPartnerType,
+        message: trimmedMessage,
+        referenceCode: saved.referenceCode,
+        submittedAt: new Date().toISOString(),
+      };
+
+      try {
+        window.sessionStorage.setItem(
+          'tie_partner_contact',
+          JSON.stringify(trimmedPayload)
+        );
+      } catch {
+        // Ignore storage quota or private-mode restrictions
+      }
+
+      setSubmittedRecord({
+        name: fullName,
+        email: emailValue,
+        partnershipType: resolvedPartnerType,
+        referenceCode: saved.referenceCode,
+      });
+    } catch (err) {
+      if (err instanceof ApiHttpError) {
+        setSubmitError(err.message || 'Please check your form details and try again.');
+      } else {
+        setSubmitError('Unable to reach the TIE server right now. Please try again in a moment.');
+      }
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const handleReset = () => {
@@ -182,6 +226,7 @@ export const ContactPage: React.FC = () => {
     setPartnershipType('');
     setMessage('');
     setErrors({});
+    setSubmitError('');
     setSubmittedRecord(null);
   };
 
@@ -264,6 +309,9 @@ export const ContactPage: React.FC = () => {
                   >
                     <span className="inline-flex items-center px-3 py-1 rounded-full bg-[#CBE282]/55 text-[#0C310A] text-[12px] font-medium mb-4">
                       Inquiry Received
+                      {submittedRecord.referenceCode
+                        ? ` · ${submittedRecord.referenceCode}`
+                        : ''}
                     </span>
                     <h4 className="huts-h4 text-[#0C310A] mb-3">
                       Thanks, {submittedRecord.name || 'partner'}!
@@ -399,13 +447,22 @@ export const ContactPage: React.FC = () => {
                       />
                     </div>
 
+                    {submitError && (
+                      <p role="alert" className="text-[13px] text-[#B4432C] pl-2">
+                        {submitError}
+                      </p>
+                    )}
+
                     <div className="pt-2">
                       <HutsButton
                         variant="primary"
                         withArrow
                         type="submit"
+                        className={isSubmitting ? 'opacity-65 pointer-events-none' : undefined}
                       >
-                        {corePagesData.contactForm?.btnText || 'Submit'}
+                        {isSubmitting
+                          ? 'Sending...'
+                          : corePagesData.contactForm?.btnText || 'Submit'}
                       </HutsButton>
                     </div>
                   </motion.form>

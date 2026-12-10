@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
+import { ApiHttpError, apiClient } from '../api/client';
 import onboardingQuizDataRaw from '../data/onboardingQuizData.json';
 import { HutsButton } from '../components/common/HutsButton';
 import {
@@ -275,6 +276,8 @@ export const GetStartedQuizPage: React.FC = () => {
   const [authUser, setAuthUser] = useState<AuthUser | null>(() => readAuthUser());
 
   const [step, setStep] = useState(0);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState('');
   const [answers, setAnswers] = useState<QuizAnswers>(() => {
     const initial: QuizAnswers = {};
     const mappedUseCase = SOLUTION_TO_USE_CASE[initialSolution];
@@ -396,9 +399,58 @@ export const GetStartedQuizPage: React.FC = () => {
     setStep((prev) => Math.max(0, prev - 1));
   }, []);
 
-  const handleSubmitQuiz = useCallback(() => {
+  const handleSubmitQuiz = useCallback(async () => {
+    if (isSubmitting) return;
+    setSubmitError('');
+    setIsSubmitting(true);
+
     const selectedUseCase = typeof answers.use_case === 'string' ? answers.use_case : '';
     const activeBudgetVariant = USE_CASE_TO_BUDGET_VARIANT[selectedUseCase] || null;
+
+    const firstName = typeof answers.first_name === 'string' ? answers.first_name.trim() : '';
+    const lastName = typeof answers.last_name === 'string' ? answers.last_name.trim() : '';
+    const fullName =
+      [firstName, lastName].filter(Boolean).join(' ') ||
+      authUser?.fullName?.trim() ||
+      'TIE Prospective Client';
+    const email =
+      (typeof answers.user_email === 'string' && answers.user_email.trim().toLowerCase()) ||
+      (typeof answers.email === 'string' && answers.email.trim().toLowerCase()) ||
+      authUser?.email?.trim().toLowerCase() ||
+      '';
+    const phone = typeof answers.phone === 'string' ? answers.phone.trim() : '';
+    const town = typeof answers.town === 'string' ? answers.town.trim() : '';
+    const state = typeof answers.state === 'string' ? answers.state.trim() : '';
+    const locationText = [town, state].filter(Boolean).join(', ');
+
+    let referenceCode: string | null = null;
+    let leadId: string | null = null;
+
+    try {
+      const saved = await apiClient.submitQuizLead({
+        email,
+        fullName,
+        ...(phone ? { phone } : {}),
+        ...(locationText ? { locationText } : {}),
+        answers: {
+          ...answers,
+          ...(initialSolution ? { solutionContext: initialSolution } : {}),
+          ...(activeBudgetVariant ? { activeBudgetVariant } : {}),
+        },
+      });
+      referenceCode = saved.referenceCode;
+      leadId = saved.id;
+    } catch (err) {
+      if (err instanceof ApiHttpError && err.status >= 400 && err.status < 500) {
+        setSubmitError(
+          err.message || 'Please review your contact details before submitting.'
+        );
+        setIsSubmitting(false);
+        return;
+      }
+      // Offline / gateway fallback: still preserve submission locally and proceed smoothly
+    }
+
     try {
       sessionStorage.setItem(
         'tie_onboarding_submission',
@@ -406,23 +458,27 @@ export const GetStartedQuizPage: React.FC = () => {
           submittedAt: new Date().toISOString(),
           solutionContext: initialSolution || null,
           activeBudgetVariant,
+          referenceCode,
+          leadId,
           answers,
         })
       );
     } catch {
       // Bỏ qua lỗi quota / privacy mode khi ghi sessionStorage
     }
+    setIsSubmitting(false);
     navigateSpa('/results/success');
-  }, [answers, initialSolution]);
+  }, [answers, authUser, initialSolution, isSubmitting]);
 
   const handleNext = useCallback(() => {
-    if (!isCurrentValid) return;
+    if (!isCurrentValid || isSubmitting) return;
+    setSubmitError('');
     if (step >= totalSteps - 1) {
-      handleSubmitQuiz();
+      void handleSubmitQuiz();
       return;
     }
     setStep((prev) => Math.min(totalSteps - 1, prev + 1));
-  }, [isCurrentValid, step, totalSteps, handleSubmitQuiz]);
+  }, [isCurrentValid, isSubmitting, step, totalSteps, handleSubmitQuiz]);
 
   const handleBooleanSelect = useCallback(
     (questionId: string, optionValue: string) => {
@@ -460,7 +516,11 @@ export const GetStartedQuizPage: React.FC = () => {
 
   const pageBgHex = BG_COLOR_MAP[currentQuestion.bgColor] || '#FAF7ED';
   const isLastStep = step === totalSteps - 1;
-  const nextButtonText = isLastStep ? 'Submit' : 'Next Question';
+  const nextButtonText = isLastStep
+    ? isSubmitting
+      ? 'Submitting...'
+      : 'Submit'
+    : 'Next Question';
   const scaleMin = currentQuestion.scaleMin ?? 1;
   const scaleMax = currentQuestion.scaleMax ?? 10;
   const currentScaleValue =
@@ -766,6 +826,11 @@ export const GetStartedQuizPage: React.FC = () => {
                 </div>
               </div>
             )}
+            {submitError && (
+              <p role="alert" className="mt-5 text-[13.5px] text-[#B4432C]">
+                {submitError}
+              </p>
+            )}
           </motion.div>
         </AnimatePresence>
       </main>
@@ -785,7 +850,7 @@ export const GetStartedQuizPage: React.FC = () => {
         </div>
 
         <div>
-          {isCurrentValid ? (
+          {isCurrentValid && !isSubmitting ? (
             <HutsButton
               variant="primary"
               withArrow

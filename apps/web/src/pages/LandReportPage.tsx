@@ -1,5 +1,11 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
+import {
+  ApiHttpError,
+  LandReportArticleDto,
+  LandReportNoteDto,
+  apiClient,
+} from '../api/client';
 import { PreFooterBanner } from '../components/home/PreFooterBanner';
 import { Footer } from '../components/common/Footer';
 import { getLenis } from '../utils/smoothScroll';
@@ -8,6 +14,7 @@ import {
   LAND_REPORT_NOTES,
   LandReportArticle,
   LandReportArticleKind,
+  LandReportNote,
 } from '../data/landReportData';
 
 type PublicationTab = 'Home' | 'Town Guides' | 'Notes' | 'Archive';
@@ -15,8 +22,59 @@ type HomeSortMode = 'Latest' | 'Top';
 type ArchiveFilterKind = 'All' | LandReportArticleKind;
 
 const TABS: PublicationTab[] = ['Home', 'Town Guides', 'Notes', 'Archive'];
-const SUBSCRIBERS_STORAGE_KEY = 'tie_land_report_subscribers';
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+const STATIC_LAND_REPORT_BY_SLUG = new Map(
+  LAND_REPORT_ARTICLES.map((art) => [art.id, art] as const)
+);
+
+interface HydratedLandReportArticle extends LandReportArticle {
+  slug?: string;
+}
+
+function mapDtoToLandReportArticle(dto: LandReportArticleDto): HydratedLandReportArticle {
+  const staticFallback =
+    STATIC_LAND_REPORT_BY_SLUG.get(dto.slug) || STATIC_LAND_REPORT_BY_SLUG.get(dto.id);
+  const kind: LandReportArticleKind =
+    dto.kind === 'TOWN_GUIDE' || dto.kindLabel === 'Town Guides'
+      ? 'Town Guides'
+      : 'Land Report';
+
+  return {
+    id: dto.slug || dto.id,
+    slug: dto.slug || dto.id,
+    kind,
+    categoryLabel: dto.categoryLabel,
+    townGuideNumber: dto.townGuideNumber || undefined,
+    areaName: dto.areaName || undefined,
+    region: dto.region || undefined,
+    dateLabel: dto.dateLabel,
+    monthGroup: dto.monthGroup,
+    sortOrderLatest: dto.sortOrderLatest,
+    topScore: dto.topScore,
+    readTime: dto.readTime,
+    title: dto.title,
+    subtitle: dto.subtitle,
+    coverImage: dto.coverImage || dto.coverImageUrl || staticFallback?.coverImage || '',
+    keyTakeaways: Array.isArray(dto.keyTakeaways)
+      ? dto.keyTakeaways
+      : staticFallback?.keyTakeaways || [],
+    sections:
+      Array.isArray(dto.sections) && dto.sections.length > 0
+        ? dto.sections
+        : staticFallback?.sections || [],
+  };
+}
+
+function mapDtoToLandReportNote(dto: LandReportNoteDto): LandReportNote {
+  return {
+    id: dto.id || dto.code,
+    author: dto.author || 'TIE Land Research',
+    date: dto.date || dto.dateLabel || '',
+    body: dto.body,
+    attachedArticleId: dto.attachedArticleId || dto.article?.slug || dto.articleId,
+  };
+}
 
 function buildSanityUrl(url: string | undefined, width = 1200): string {
   if (!url) return '';
@@ -42,18 +100,45 @@ function scrollPageToTopSmooth(): void {
 }
 
 export const LandReportPage: React.FC = () => {
+  const [articles, setArticles] = useState<HydratedLandReportArticle[]>(
+    () => LAND_REPORT_ARTICLES
+  );
+  const [notes, setNotes] = useState<LandReportNote[]>(() => LAND_REPORT_NOTES);
   const [activeTab, setActiveTab] = useState<PublicationTab>('Home');
   const [homeSort, setHomeSort] = useState<HomeSortMode>('Latest');
   const [archiveFilter, setArchiveFilter] = useState<ArchiveFilterKind>('All');
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
-  const [selectedArticle, setSelectedArticle] = useState<LandReportArticle | null>(null);
+  const [selectedArticle, setSelectedArticle] =
+    useState<HydratedLandReportArticle | null>(null);
   const [subscriberEmail, setSubscriberEmail] = useState('');
+  const [isSubscribing, setIsSubscribing] = useState(false);
   const [subscribeError, setSubscribeError] = useState('');
   const [subscribedMessage, setSubscribedMessage] = useState('');
 
   const subscribeInputRef = useRef<HTMLInputElement>(null);
   const headerSearchInputRef = useRef<HTMLInputElement>(null);
+
+  // Hydrate Land Report articles & Field Notes từ PostgreSQL API (giữ static initial state 0 CLS)
+  useEffect(() => {
+    let cancelled = false;
+    Promise.all([apiClient.getLandReports(), apiClient.getLandReportNotes()])
+      .then(([apiArticles, apiNotes]) => {
+        if (cancelled) return;
+        if (Array.isArray(apiArticles) && apiArticles.length > 0) {
+          setArticles(apiArticles.map(mapDtoToLandReportArticle));
+        }
+        if (Array.isArray(apiNotes) && apiNotes.length > 0) {
+          setNotes(apiNotes.map(mapDtoToLandReportNote));
+        }
+      })
+      .catch(() => {
+        // Giữ fallback tĩnh nếu server tạm gián đoạn
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   // Sync document.title and close internal reader on Escape
   useEffect(() => {
@@ -74,16 +159,19 @@ export const LandReportPage: React.FC = () => {
   }, [selectedArticle]);
 
   const articleById = useMemo(() => {
-    const map = new Map<string, LandReportArticle>();
-    for (const art of LAND_REPORT_ARTICLES) {
+    const map = new Map<string, HydratedLandReportArticle>();
+    for (const art of articles) {
       map.set(art.id, art);
+      if (art.slug) {
+        map.set(art.slug, art);
+      }
     }
     return map;
-  }, []);
+  }, [articles]);
 
   const articlesSortedLatest = useMemo(
-    () => [...LAND_REPORT_ARTICLES].sort((a, b) => b.sortOrderLatest - a.sortOrderLatest),
-    []
+    () => [...articles].sort((a, b) => b.sortOrderLatest - a.sortOrderLatest),
+    [articles]
   );
 
   const latestDispatch = useMemo(
@@ -94,20 +182,20 @@ export const LandReportPage: React.FC = () => {
 
   const mostPopularArticles = useMemo(
     () =>
-      [...LAND_REPORT_ARTICLES]
+      [...articles]
         .filter((art) => art.id !== latestDispatch.id)
         .sort((a, b) => b.topScore - a.topScore)
         .slice(0, 4),
-    [latestDispatch.id]
+    [articles, latestDispatch.id]
   );
 
   const homeFeedArticles = useMemo(() => {
-    const base = [...LAND_REPORT_ARTICLES];
+    const base = [...articles];
     if (homeSort === 'Top') {
       return base.sort((a, b) => b.topScore - a.topScore).slice(0, 6);
     }
     return base.sort((a, b) => b.sortOrderLatest - a.sortOrderLatest).slice(0, 6);
-  }, [homeSort]);
+  }, [articles, homeSort]);
 
   const townGuides = useMemo(
     () => articlesSortedLatest.filter((art) => art.kind === 'Town Guides'),
@@ -135,7 +223,7 @@ export const LandReportPage: React.FC = () => {
   }, [archiveFilter, articlesSortedLatest, searchQuery]);
 
   const archiveGroupedByMonth = useMemo(() => {
-    const groups: Array<{ month: string; items: LandReportArticle[] }> = [];
+    const groups: Array<{ month: string; items: HydratedLandReportArticle[] }> = [];
     const seenIndex = new Map<string, number>();
     for (const art of archiveFilteredArticles) {
       const idx = seenIndex.get(art.monthGroup);
@@ -149,9 +237,23 @@ export const LandReportPage: React.FC = () => {
     return groups;
   }, [archiveFilteredArticles]);
 
-  const openArticleReader = useCallback((article: LandReportArticle) => {
+  const openArticleReader = useCallback((article: HydratedLandReportArticle) => {
     setSelectedArticle(article);
     scrollPageToTopSmooth();
+    const lookupKey = article.slug || article.id;
+    apiClient
+      .getLandReport(lookupKey)
+      .then((detailDto) => {
+        const hydrated = mapDtoToLandReportArticle(detailDto);
+        setSelectedArticle((current) =>
+          current && (current.id === article.id || current.slug === lookupKey)
+            ? hydrated
+            : current
+        );
+      })
+      .catch(() => {
+        // Giữ sections đã có trong state
+      });
   }, []);
 
   const closeArticleReader = useCallback(() => {
@@ -186,32 +288,40 @@ export const LandReportPage: React.FC = () => {
     }, 350);
   };
 
-  const handleSubscribeSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubscribeSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (isSubscribing) return;
     const cleaned = subscriberEmail.trim().toLowerCase();
     if (!EMAIL_PATTERN.test(cleaned)) {
       setSubscribeError('Please enter a valid email address.');
       return;
     }
 
-    try {
-      const existingRaw = window.localStorage.getItem(SUBSCRIBERS_STORAGE_KEY);
-      const existing: Array<{ email: string; subscribedAt: string }> = existingRaw
-        ? JSON.parse(existingRaw)
-        : [];
-      if (!existing.some((item) => item.email === cleaned)) {
-        existing.push({ email: cleaned, subscribedAt: new Date().toISOString() });
-        window.localStorage.setItem(SUBSCRIBERS_STORAGE_KEY, JSON.stringify(existing));
-      }
-    } catch {
-      // Ignore storage quota / private mode
-    }
-
     setSubscribeError('');
-    setSubscribedMessage(
-      `You're subscribed with ${cleaned}. Expect our next Land Report dispatch soon.`
-    );
-    setSubscriberEmail('');
+    setSubscribedMessage('');
+    setIsSubscribing(true);
+    try {
+      const res = await apiClient.subscribeNewsletter({
+        email: cleaned,
+        sourcePage: '/land-report',
+      });
+      if (res.alreadySubscribed) {
+        setSubscribedMessage(`${cleaned} is already subscribed to The Land Report.`);
+      } else {
+        setSubscribedMessage(
+          `You're subscribed with ${cleaned}. Expect our next Land Report dispatch soon.`
+        );
+      }
+      setSubscriberEmail('');
+    } catch (err) {
+      if (err instanceof ApiHttpError) {
+        setSubscribeError(err.message || 'Please enter a valid email address.');
+      } else {
+        setSubscribeError('Unable to subscribe right now. Please try again in a moment.');
+      }
+    } finally {
+      setIsSubscribing(false);
+    }
   };
 
   return (
@@ -741,7 +851,7 @@ export const LandReportPage: React.FC = () => {
                   </div>
 
                   <div className="divide-y divide-[#0C310A]/12">
-                    {LAND_REPORT_NOTES.map((note) => {
+                    {notes.map((note) => {
                       const attachedArticle = articleById.get(note.attachedArticleId);
                       return (
                         <article key={note.id} className="py-7">
@@ -954,9 +1064,10 @@ export const LandReportPage: React.FC = () => {
               />
               <button
                 type="submit"
-                className="rounded-full bg-[#57772E] hover:bg-[#0C310A] text-white text-[14px] font-medium px-6 py-2.5 transition-colors cursor-pointer shrink-0"
+                disabled={isSubscribing}
+                className="rounded-full bg-[#57772E] hover:bg-[#0C310A] disabled:opacity-65 text-white text-[14px] font-medium px-6 py-2.5 transition-colors cursor-pointer shrink-0"
               >
-                Subscribe
+                {isSubscribing ? 'Subscribing...' : 'Subscribe'}
               </button>
             </form>
 

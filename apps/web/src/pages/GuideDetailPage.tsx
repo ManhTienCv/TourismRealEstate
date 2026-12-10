@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useMemo } from 'react';
 import { useQuery } from '@tanstack/react-query';
+import { ApiHttpError, apiClient } from '../api/client';
 import guidesIndexRaw from '../data/guidesIndex.json';
 import {
   buildGuideImageUrl,
@@ -61,6 +62,7 @@ interface GuideDetailData {
   heroImage: string;
   categories: GuideCategoryRef[];
   content: GuideContentBlock[];
+  relatedArticles?: GuideSummary[];
   seo?: {
     title?: string;
     description?: string;
@@ -111,19 +113,40 @@ function navigateSpa(url: string): void {
 }
 
 async function fetchGuideDetail(cleanSlug: string): Promise<GuideDetailData> {
-  const res = await fetch(`/data/guides/${encodeURIComponent(cleanSlug)}.json`);
-  if (!res.ok) {
-    throw new Error(`Guide not found: ${cleanSlug}`);
-  }
-  const contentType = res.headers.get('content-type') || '';
-  if (!contentType.includes('application/json') && !contentType.includes('text/plain')) {
-    throw new Error(`Invalid response type for guide: ${cleanSlug}`);
-  }
-  const data = (await res.json()) as GuideDetailData;
+  const data = await apiClient.getGuide(cleanSlug);
   if (!data || !data.slug) {
     throw new Error(`Invalid guide data: ${cleanSlug}`);
   }
-  return data;
+  const blocks = (Array.isArray(data.content)
+    ? data.content
+    : Array.isArray(data.contentBlocks)
+      ? data.contentBlocks
+      : []) as GuideContentBlock[];
+
+  const relatedArticles: GuideSummary[] = Array.isArray(data.relatedArticles)
+    ? data.relatedArticles.map((r) => ({
+        id: r.id,
+        slug: r.slug,
+        title: r.title,
+        date: r.date || r.publishedDate || '',
+        author: r.author || 'TIE',
+        heroImage: r.heroImage || r.heroImageUrl || '',
+        excerpt: r.excerpt || '',
+        categories: r.categories || [],
+      }))
+    : [];
+
+  return {
+    id: data.id,
+    title: data.title,
+    slug: data.slug,
+    date: data.date || data.publishedDate || '',
+    author: data.author || 'TIE',
+    heroImage: data.heroImage || data.heroImageUrl || '',
+    categories: data.categories || [],
+    content: blocks,
+    relatedArticles,
+  };
 }
 
 function buildBlockMarkDefMap(block: GuideTextBlock): Map<string, GuideMarkDef> {
@@ -270,30 +293,32 @@ export interface GuideDetailPageProps {
 }
 
 export const GuideDetailPage: React.FC<GuideDetailPageProps> = ({ slug }) => {
-  const cleanSlug = useMemo(() => slug.replace(/^\/+|\/+$/g, ''), [slug]);
-  const isKnownGuideSlug = useMemo(
-    () => Boolean(cleanSlug) && guidesIndex.guides.some((g) => g.slug === cleanSlug),
-    [cleanSlug]
-  );
+  const cleanSlug = useMemo(() => slug.replace(/^\/+|\/+$/g, '').trim(), [slug]);
 
   const { data: guide, isLoading, isError } = useQuery({
     queryKey: ['guide-detail', cleanSlug],
     queryFn: () => fetchGuideDetail(cleanSlug),
-    enabled: isKnownGuideSlug,
+    enabled: Boolean(cleanSlug),
     staleTime: 30 * 60 * 1000,
-    retry: 1,
+    retry: (failureCount, err) => {
+      if (err instanceof ApiHttpError && err.status === 404) return false;
+      return failureCount < 1;
+    },
   });
 
   useEffect(() => {
     if (guide?.title) {
       document.title = `${guide.title} — TIE Guides`;
-    } else if (isKnownGuideSlug && isLoading) {
+    } else if (cleanSlug && isLoading) {
       document.title = 'TIE Guides — TIE';
     }
-  }, [guide?.title, isKnownGuideSlug, isLoading]);
+  }, [guide?.title, cleanSlug, isLoading]);
 
   const relatedGuides = useMemo(() => {
     if (!guide) return [];
+    if (guide.relatedArticles && guide.relatedArticles.length > 0) {
+      return guide.relatedArticles.slice(0, 3);
+    }
     const primaryCatSlugs = new Set((guide.categories || []).map((c) => c.slug));
     const candidates = guidesIndex.guides.filter((g) => g.slug !== guide.slug);
     const sameCategory = candidates.filter((g) =>
@@ -323,11 +348,11 @@ export const GuideDetailPage: React.FC<GuideDetailPageProps> = ({ slug }) => {
     []
   );
 
-  if (isLoading && isKnownGuideSlug) {
+  if (isLoading && Boolean(cleanSlug)) {
     return <div className="min-h-screen bg-[#FAF7ED]" />;
   }
 
-  if (!isKnownGuideSlug || isError || !guide) {
+  if (!cleanSlug || isError || !guide) {
     return <NotFoundPage />;
   }
 

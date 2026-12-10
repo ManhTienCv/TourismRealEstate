@@ -1,4 +1,5 @@
 import React, { useCallback, useState } from 'react';
+import { ApiHttpError, apiClient } from '../../api/client';
 import { FOOTER_SOLUTIONS, FOOTER_STANDARDS } from './footer/footerData';
 import { FooterSocialLinks } from './footer/FooterSocialLinks';
 
@@ -27,7 +28,10 @@ function resolveStandardPath(rawSlug?: string): string {
 
 export const Footer: React.FC<FooterProps> = ({ hasPreFooter = true }) => {
   const [newsletterEmail, setNewsletterEmail] = useState('');
-  const [newsletterStatus, setNewsletterStatus] = useState<'idle' | 'error' | 'subscribed'>('idle');
+  const [newsletterStatus, setNewsletterStatus] = useState<
+    'idle' | 'submitting' | 'error' | 'subscribed' | 'already'
+  >('idle');
+  const [newsletterMessage, setNewsletterMessage] = useState('');
 
   const handleSpaNav = useCallback(
     (e: React.MouseEvent<HTMLAnchorElement>, targetPath: string) => {
@@ -48,17 +52,41 @@ export const Footer: React.FC<FooterProps> = ({ hasPreFooter = true }) => {
   );
 
   const handleNewsletterSubmit = useCallback(
-    (e: React.FormEvent<HTMLFormElement>) => {
+    async (e: React.FormEvent<HTMLFormElement>) => {
       e.preventDefault();
-      const trimmed = newsletterEmail.trim();
+      if (newsletterStatus === 'submitting') return;
+      const trimmed = newsletterEmail.trim().toLowerCase();
       if (!NEWSLETTER_EMAIL_REGEX.test(trimmed)) {
         setNewsletterStatus('error');
+        setNewsletterMessage('Please enter a valid email address.');
         return;
       }
-      setNewsletterStatus('subscribed');
-      setNewsletterEmail('');
+      setNewsletterStatus('submitting');
+      setNewsletterMessage('');
+      try {
+        const res = await apiClient.subscribeNewsletter({
+          email: trimmed,
+          sourcePage:
+            typeof window !== 'undefined' ? window.location.pathname || '/' : '/',
+        });
+        if (res.alreadySubscribed) {
+          setNewsletterStatus('already');
+          setNewsletterMessage("You're already subscribed to the TIE dispatch list.");
+        } else {
+          setNewsletterStatus('subscribed');
+          setNewsletterMessage("Thanks for subscribing! You're on the TIE dispatch list.");
+        }
+        setNewsletterEmail('');
+      } catch (err) {
+        setNewsletterStatus('error');
+        if (err instanceof ApiHttpError) {
+          setNewsletterMessage(err.message || 'Please enter a valid email address.');
+        } else {
+          setNewsletterMessage('Unable to subscribe right now. Please try again shortly.');
+        }
+      }
     },
-    [newsletterEmail]
+    [newsletterEmail, newsletterStatus]
   );
 
   const footerLinkClass =
@@ -131,26 +159,31 @@ export const Footer: React.FC<FooterProps> = ({ hasPreFooter = true }) => {
                     value={newsletterEmail}
                     onChange={(e) => {
                       setNewsletterEmail(e.target.value);
-                      if (newsletterStatus !== 'idle') setNewsletterStatus('idle');
+                      if (newsletterStatus !== 'idle') {
+                        setNewsletterStatus('idle');
+                        setNewsletterMessage('');
+                      }
                     }}
                     placeholder="you@example.com"
                     className="flex-1 min-w-0 rounded-full bg-[#FAF7ED]/10 border border-[#FAF7ED]/20 focus:border-[#D5E798] px-4 py-2.5 text-[14px] text-[#FAF7ED] placeholder:text-[#FAF7ED]/50 outline-none transition-colors select-text"
                   />
                   <button
                     type="submit"
-                    className="rounded-full bg-[#D5E798] hover:bg-[#CBE282] text-[#0C310A] font-sans text-[14px] font-medium px-5 py-2.5 transition-colors cursor-pointer shrink-0"
+                    disabled={newsletterStatus === 'submitting'}
+                    className="rounded-full bg-[#D5E798] hover:bg-[#CBE282] disabled:opacity-65 text-[#0C310A] font-sans text-[14px] font-medium px-5 py-2.5 transition-colors cursor-pointer shrink-0"
                   >
-                    Subscribe
+                    {newsletterStatus === 'submitting' ? 'Saving...' : 'Subscribe'}
                   </button>
                 </form>
                 {newsletterStatus === 'error' && (
                   <p role="alert" className="mt-2 font-sans text-[12px] text-[#F5C2A3]">
-                    Please enter a valid email address.
+                    {newsletterMessage || 'Please enter a valid email address.'}
                   </p>
                 )}
-                {newsletterStatus === 'subscribed' && (
+                {(newsletterStatus === 'subscribed' || newsletterStatus === 'already') && (
                   <p role="status" className="mt-2 font-sans text-[12px] text-[#CFE87B]">
-                    Thanks for subscribing! You&apos;re on the TIE dispatch list.
+                    {newsletterMessage ||
+                      "Thanks for subscribing! You're on the TIE dispatch list."}
                   </p>
                 )}
               </div>

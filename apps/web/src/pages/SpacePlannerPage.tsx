@@ -1,13 +1,14 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import {
+  ApiHttpError,
+  SpacePlanItem,
+  StoredAuthUser,
+  apiClient,
+  clearAuthTokens,
+  getStoredAuthUser,
+  hasAuthTokens,
+} from '../api/client';
 import { HutsButton } from '../components/common/HutsButton';
-import { AuthPage } from './AuthPage';
-
-interface AuthUser {
-  email: string;
-  fullName: string;
-  plan?: string;
-  loggedInAt?: string;
-}
 
 interface PlannerStandardOption {
   slug: string;
@@ -30,7 +31,6 @@ interface PlannerAddon {
   detail: string;
 }
 
-const AUTH_STORAGE_KEY = 'tie_auth_user';
 const AUTH_EVENT = 'tie-auth-change';
 const PLANNER_DRAFT_KEY = 'tie_space_planner_draft';
 
@@ -173,16 +173,27 @@ const PLANNER_ADDONS: PlannerAddon[] = [
 
 const BEDROOM_OPTIONS = ['Studio / 1 Bed', '2 Beds', '3 Beds', '4+ Beds'] as const;
 
-function readAuthUser(): AuthUser | null {
-  if (typeof window === 'undefined') return null;
-  try {
-    const raw = window.localStorage.getItem(AUTH_STORAGE_KEY);
-    if (!raw) return null;
-    const parsed = JSON.parse(raw) as AuthUser;
-    return parsed && typeof parsed.email === 'string' && parsed.email.trim() ? parsed : null;
-  } catch {
-    return null;
+function bedroomOptionToNumeric(option: string, fallback: number): number {
+  const lower = option.trim().toLowerCase();
+  if (lower.includes('studio') || lower.startsWith('1')) return 1;
+  if (lower.startsWith('2')) return 2;
+  if (lower.startsWith('3')) return 3;
+  if (lower.startsWith('4')) return 4;
+  const parsed = Number(option);
+  return Number.isFinite(parsed) && parsed >= 0 ? parsed : fallback;
+}
+
+function normalizeBedroomOption(raw: string | undefined, baseBeds: number): string {
+  const lower = (raw || '').trim().toLowerCase();
+  if (lower.includes('studio') || lower === '1' || lower.startsWith('1 ')) {
+    return 'Studio / 1 Bed';
   }
+  if (lower === '2' || lower.startsWith('2 ')) return '2 Beds';
+  if (lower === '3' || lower.startsWith('3 ')) return '3 Beds';
+  if (lower.startsWith('4')) return '4+ Beds';
+  if (baseBeds <= 1) return 'Studio / 1 Bed';
+  if (baseBeds === 2) return '2 Beds';
+  return '3 Beds';
 }
 
 function navigateSpa(targetPath: string, replace = false): void {
@@ -200,12 +211,57 @@ function formatUsdCompact(amount: number): string {
 }
 
 export const SpacePlannerPage: React.FC = () => {
-  const [authUser, setAuthUser] = useState<AuthUser | null>(() => readAuthUser());
+  const [authUser, setAuthUser] = useState<StoredAuthUser | null>(() =>
+    hasAuthTokens() ? getStoredAuthUser() : null
+  );
+  const [isCheckingAuth, setIsCheckingAuth] = useState<boolean>(() => hasAuthTokens());
+
+  const [savedPlans, setSavedPlans] = useState<SpacePlanItem[]>([]);
+  const [activePlanId, setActivePlanId] = useState<string | null>(null);
+  const [planName, setPlanName] = useState<string>('Medium Bar Concept');
   const [selectedSlug, setSelectedSlug] = useState<string>('medium-bar');
   const [previewMode, setPreviewMode] = useState<'axon' | 'cover'>('axon');
   const [selectedBedrooms, setSelectedBedrooms] = useState<string>('2 Beds');
   const [selectedAddons, setSelectedAddons] = useState<string[]>(['mudroom', 'screened-porch']);
   const [changeNotes, setChangeNotes] = useState('');
+  const [latitudeInput, setLatitudeInput] = useState('');
+  const [longitudeInput, setLongitudeInput] = useState('');
+
+  const [isLoadingPlans, setIsLoadingPlans] = useState(false);
+  const [isSaving, setIsSaving] = useState(false);
+  const [isDeletingId, setIsDeletingId] = useState<string | null>(null);
+  const [statusMessage, setStatusMessage] = useState<string>('');
+  const [errorMessage, setErrorMessage] = useState<string>('');
+
+  const hydrateFromPlan = useCallback((plan: SpacePlanItem) => {
+    const slug = plan.standardPlan?.slug || 'medium-bar';
+    const std = PLANNER_STANDARDS.find((s) => s.slug === slug) || PLANNER_STANDARDS[2];
+    setActivePlanId(plan.id);
+    setPlanName(plan.name || `${std.title} Concept`);
+    setSelectedSlug(std.slug);
+    setPreviewMode(plan.previewMode === 'cover' ? 'cover' : 'axon');
+    setSelectedBedrooms(normalizeBedroomOption(plan.selectedBedrooms, std.baseBeds));
+    setSelectedAddons(
+      Array.isArray(plan.selectedAddons)
+        ? plan.selectedAddons.filter((id) => PLANNER_ADDONS.some((a) => a.id === id))
+        : []
+    );
+    setChangeNotes(plan.changeNotes || '');
+    setLatitudeInput(typeof plan.latitude === 'number' ? String(plan.latitude) : '');
+    setLongitudeInput(typeof plan.longitude === 'number' ? String(plan.longitude) : '');
+    setErrorMessage('');
+  }, []);
+
+  const resetToNewDraft = useCallback(() => {
+    const std = PLANNER_STANDARDS.find((s) => s.slug === selectedSlug) || PLANNER_STANDARDS[2];
+    setActivePlanId(null);
+    setPlanName(`${std.title} Concept`);
+    setChangeNotes('');
+    setLatitudeInput('');
+    setLongitudeInput('');
+    setStatusMessage('');
+    setErrorMessage('');
+  }, [selectedSlug]);
 
   useEffect(() => {
     if (authUser) {
@@ -214,7 +270,96 @@ export const SpacePlannerPage: React.FC = () => {
   }, [authUser]);
 
   useEffect(() => {
-    const syncAuth = () => setAuthUser(readAuthUser());
+    let cancelled = false;
+
+    const verifyAndLoad = async () => {
+      if (!hasAuthTokens()) {
+        clearAuthTokens();
+        if (!cancelled) {
+          setAuthUser(null);
+          setIsCheckingAuth(false);
+          navigateSpa('/auth/login?return_to=%2Fspace-planner', true);
+        }
+        return;
+      }
+
+      setIsCheckingAuth(true);
+      try {
+        const me = await apiClient.getMe();
+        if (cancelled) return;
+        setAuthUser({
+          id: me.user.id,
+          email: me.user.email,
+          fullName: me.user.fullName,
+          phone: me.user.phone,
+          role: me.user.role,
+          plan: me.user.role === 'ADMIN' ? 'Admin' : 'TIE Member',
+        });
+        setIsCheckingAuth(false);
+
+        setIsLoadingPlans(true);
+        try {
+          const plans = await apiClient.getSpacePlans();
+          if (cancelled) return;
+          setSavedPlans(plans);
+          if (plans.length > 0) {
+            hydrateFromPlan(plans[0]);
+          }
+        } catch (plansErr) {
+          if (!cancelled) {
+            if (plansErr instanceof ApiHttpError && plansErr.status === 401) {
+              clearAuthTokens();
+              navigateSpa('/auth/login?return_to=%2Fspace-planner', true);
+              return;
+            }
+            setErrorMessage(
+              plansErr instanceof Error
+                ? plansErr.message
+                : 'Unable to load your saved floor plans.'
+            );
+          }
+        } finally {
+          if (!cancelled) setIsLoadingPlans(false);
+        }
+      } catch (err) {
+        if (cancelled) return;
+        if (err instanceof ApiHttpError && err.status === 401) {
+          clearAuthTokens();
+          setAuthUser(null);
+          setIsCheckingAuth(false);
+          navigateSpa('/auth/login?return_to=%2Fspace-planner', true);
+          return;
+        }
+        // Network error when offline: keep stored user if present, otherwise redirect
+        const stored = getStoredAuthUser();
+        if (stored) {
+          setAuthUser(stored);
+          setIsCheckingAuth(false);
+          setErrorMessage('Server temporarily unavailable. Your local workspace is still active.');
+        } else {
+          clearAuthTokens();
+          setAuthUser(null);
+          setIsCheckingAuth(false);
+          navigateSpa('/auth/login?return_to=%2Fspace-planner', true);
+        }
+      }
+    };
+
+    void verifyAndLoad();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [hydrateFromPlan]);
+
+  useEffect(() => {
+    const syncAuth = () => {
+      if (!hasAuthTokens()) {
+        setAuthUser(null);
+        return;
+      }
+      setAuthUser(getStoredAuthUser());
+    };
     window.addEventListener(AUTH_EVENT, syncAuth);
     window.addEventListener('storage', syncAuth);
     return () => {
@@ -231,28 +376,163 @@ export const SpacePlannerPage: React.FC = () => {
 
   const handleSelectStandard = (std: PlannerStandardOption) => {
     setSelectedSlug(std.slug);
+    if (!activePlanId) {
+      setPlanName(`${std.title} Concept`);
+    }
     if (std.baseBeds <= 1) setSelectedBedrooms('Studio / 1 Bed');
     else if (std.baseBeds === 2) setSelectedBedrooms('2 Beds');
     else setSelectedBedrooms('3 Beds');
+    setStatusMessage('');
   };
 
   const toggleAddon = (addonId: string) => {
     setSelectedAddons((prev) =>
       prev.includes(addonId) ? prev.filter((id) => id !== addonId) : [...prev, addonId]
     );
+    setStatusMessage('');
   };
 
   const { totalSqft, estLow, estHigh, activeAddonObjects } = useMemo(() => {
     const activeObjs = PLANNER_ADDONS.filter((a) => selectedAddons.includes(a.id));
     const extraSqft = activeObjs.reduce((sum, a) => sum + a.extraSqft, 0);
     const extraCost = activeObjs.reduce((sum, a) => sum + a.extraCost, 0);
+    const numericBeds = bedroomOptionToNumeric(selectedBedrooms, activeStandard.baseBeds);
+    const extraBedSteps = Math.max(0, numericBeds - activeStandard.baseBeds);
     return {
-      totalSqft: activeStandard.baseSqft + extraSqft,
-      estLow: activeStandard.baseCostLow + extraCost,
-      estHigh: activeStandard.baseCostHigh + extraCost,
+      totalSqft: activeStandard.baseSqft + extraSqft + extraBedSteps * 140,
+      estLow: activeStandard.baseCostLow + extraCost + extraBedSteps * 35000,
+      estHigh: activeStandard.baseCostHigh + extraCost + extraBedSteps * 45000,
       activeAddonObjects: activeObjs,
     };
-  }, [activeStandard, selectedAddons]);
+  }, [activeStandard, selectedAddons, selectedBedrooms]);
+
+  const parseCoordinateInputs = (): {
+    valid: boolean;
+    error?: string;
+    latitude?: number | null;
+    longitude?: number | null;
+  } => {
+    const latStr = latitudeInput.trim();
+    const lngStr = longitudeInput.trim();
+    if (!latStr && !lngStr) {
+      return activePlanId
+        ? { valid: true, latitude: null, longitude: null }
+        : { valid: true };
+    }
+    if (!latStr || !lngStr) {
+      return {
+        valid: false,
+        error: 'Please enter both latitude and longitude, or leave both blank.',
+      };
+    }
+    const lat = Number(latStr);
+    const lng = Number(lngStr);
+    if (!Number.isFinite(lat) || lat < -90 || lat > 90) {
+      return { valid: false, error: 'Latitude must be a number between -90 and 90.' };
+    }
+    if (!Number.isFinite(lng) || lng < -180 || lng > 180) {
+      return { valid: false, error: 'Longitude must be a number between -180 and 180.' };
+    }
+    return { valid: true, latitude: lat, longitude: lng };
+  };
+
+  const handleSavePlan = async (saveAsNew = false) => {
+    if (isSaving) return;
+    const trimmedName = planName.trim() || `${activeStandard.title} Concept`;
+    const coordCheck = parseCoordinateInputs();
+    if (!coordCheck.valid) {
+      setErrorMessage(coordCheck.error || 'Invalid coordinates.');
+      return;
+    }
+
+    setErrorMessage('');
+    setStatusMessage('');
+    setIsSaving(true);
+
+    try {
+      if (!saveAsNew && activePlanId) {
+        const updated = await apiClient.updateSpacePlan(activePlanId, {
+          name: trimmedName,
+          standardPlanSlug: activeStandard.slug,
+          previewMode,
+          selectedBedrooms,
+          selectedAddons,
+          changeNotes: changeNotes.trim(),
+          latitude: coordCheck.latitude ?? null,
+          longitude: coordCheck.longitude ?? null,
+        });
+        setSavedPlans((prev) => [
+          updated,
+          ...prev.filter((item) => item.id !== updated.id),
+        ]);
+        hydrateFromPlan(updated);
+        setStatusMessage(`Updated "${updated.name}" (${updated.computedSqft.toLocaleString()} sqft).`);
+      } else {
+        const created = await apiClient.createSpacePlan({
+          name: trimmedName,
+          standardPlanSlug: activeStandard.slug,
+          previewMode,
+          selectedBedrooms,
+          selectedAddons,
+          ...(changeNotes.trim() ? { changeNotes: changeNotes.trim() } : {}),
+          ...(typeof coordCheck.latitude === 'number' && typeof coordCheck.longitude === 'number'
+            ? { latitude: coordCheck.latitude, longitude: coordCheck.longitude }
+            : {}),
+        });
+        setSavedPlans((prev) => [created, ...prev.filter((item) => item.id !== created.id)]);
+        hydrateFromPlan(created);
+        setStatusMessage(`Saved "${created.name}" to your TIE account.`);
+      }
+    } catch (err) {
+      if (err instanceof ApiHttpError && err.status === 401) {
+        clearAuthTokens();
+        navigateSpa('/auth/login?return_to=%2Fspace-planner', true);
+        return;
+      }
+      setErrorMessage(
+        err instanceof Error ? err.message : 'Unable to save Space Plan right now.'
+      );
+    } finally {
+      setIsSaving(false);
+    }
+  };
+
+  const handleDeletePlan = async (planId: string) => {
+    if (isDeletingId) return;
+    setErrorMessage('');
+    setStatusMessage('');
+    setIsDeletingId(planId);
+    try {
+      await apiClient.deleteSpacePlan(planId);
+      setSavedPlans((prev) => {
+        const next = prev.filter((item) => item.id !== planId);
+        if (activePlanId === planId) {
+          if (next.length > 0) {
+            hydrateFromPlan(next[0]);
+          } else {
+            setActivePlanId(null);
+            setPlanName(`${activeStandard.title} Concept`);
+            setChangeNotes('');
+            setLatitudeInput('');
+            setLongitudeInput('');
+          }
+        }
+        return next;
+      });
+      setStatusMessage('Saved plan deleted.');
+    } catch (err) {
+      if (err instanceof ApiHttpError && err.status === 401) {
+        clearAuthTokens();
+        navigateSpa('/auth/login?return_to=%2Fspace-planner', true);
+        return;
+      }
+      setErrorMessage(
+        err instanceof Error ? err.message : 'Unable to delete Space Plan right now.'
+      );
+    } finally {
+      setIsDeletingId(null);
+    }
+  };
 
   const handleSpaLink = useCallback(
     (e: React.MouseEvent, targetPath: string) => {
@@ -265,13 +545,9 @@ export const SpacePlannerPage: React.FC = () => {
     []
   );
 
-  const handleSignOut = () => {
-    try {
-      window.localStorage.removeItem(AUTH_STORAGE_KEY);
-    } catch {
-      // Ignore storage errors
-    }
-    window.dispatchEvent(new Event(AUTH_EVENT));
+  const handleSignOut = async () => {
+    await apiClient.logout();
+    setAuthUser(null);
     navigateSpa('/tools');
   };
 
@@ -284,6 +560,8 @@ export const SpacePlannerPage: React.FC = () => {
       window.sessionStorage.setItem(
         PLANNER_DRAFT_KEY,
         JSON.stringify({
+          spacePlanId: activePlanId,
+          planName: planName.trim() || `${activeStandard.title} Concept`,
           standardSlug: activeStandard.slug,
           standardTitle: activeStandard.title,
           bedrooms: selectedBedrooms,
@@ -299,8 +577,12 @@ export const SpacePlannerPage: React.FC = () => {
     navigateSpa(`/get-started?standard=${encodeURIComponent(activeStandard.slug)}`);
   };
 
-  if (!authUser) {
-    return <AuthPage mode="register" redirectContext="Space Planner" />;
+  if (isCheckingAuth || !authUser) {
+    return (
+      <div className="min-h-screen bg-[#FAF7ED] flex items-center justify-center p-6 font-sans text-[#664A42]">
+        <p className="text-[14px]">Verifying your TIE session...</p>
+      </div>
+    );
   }
 
   return (
@@ -358,12 +640,77 @@ export const SpacePlannerPage: React.FC = () => {
       <main className="max-w-[1320px] mx-auto px-6 md:px-12 py-10 md:py-14">
         <div className="max-w-[740px] mb-10">
           <span className="text-[13.5px] font-medium text-[#57772E]">
-            Signed in as {authUser.fullName || authUser.email} · {authUser.plan || 'Free Trial'}
+            Signed in as {authUser.fullName || authUser.email} · {authUser.plan || 'TIE Member'}
           </span>
           <h1 className="huts-h2 text-[#0C310A] mt-2">
             Start from a proven layout, then tell us what you&apos;d change.
           </h1>
         </div>
+
+        {/* Saved Space Plans Bar (PostgreSQL/PostGIS Synced) */}
+        <section className="mb-8 bg-[#FFFDF6] border border-[#D0D4C8] rounded-[20px] px-5 py-4">
+          <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
+            <div>
+              <span className="text-[12px] uppercase tracking-[0.08em] text-[#57772E] font-medium">
+                Saved Floor Plans
+              </span>
+              <span className="ml-2 text-[13px] text-[#664A42]">
+                {isLoadingPlans
+                  ? 'Loading...'
+                  : `${savedPlans.length} saved ${savedPlans.length === 1 ? 'plan' : 'plans'}`}
+              </span>
+            </div>
+            <button
+              type="button"
+              onClick={resetToNewDraft}
+              className="px-3.5 py-1.5 rounded-full text-[12.5px] border border-[#D0D4C8] bg-[#FAF7ED] text-[#0C310A] hover:border-[#57772E] transition-colors cursor-pointer"
+            >
+              + New Draft
+            </button>
+          </div>
+
+          {savedPlans.length === 0 ? (
+            <p className="text-[13.5px] text-[#664A42]">
+              No saved floor plans yet. Configure a Standard below and click &ldquo;Save Floor Plan&rdquo; to store it in your account.
+            </p>
+          ) : (
+            <div className="flex flex-wrap gap-2.5">
+              {savedPlans.map((plan) => {
+                const isSelected = plan.id === activePlanId;
+                return (
+                  <div
+                    key={plan.id}
+                    className={`inline-flex items-center gap-2 rounded-full border pl-4 pr-2 py-1.5 text-[13px] transition-colors ${
+                      isSelected
+                        ? 'bg-[#EDF4D4] border-[#57772E] text-[#0C310A]'
+                        : 'bg-[#FAF7ED] border-[#D0D4C8] text-[#1E1414] hover:border-[#57772E]/70'
+                    }`}
+                  >
+                    <button
+                      type="button"
+                      onClick={() => hydrateFromPlan(plan)}
+                      className="text-left cursor-pointer"
+                    >
+                      <span className="font-medium">{plan.name}</span>
+                      <span className="text-[#664A42] ml-1.5">
+                        · {plan.computedSqft.toLocaleString()} sqft
+                      </span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => handleDeletePlan(plan.id)}
+                      disabled={isDeletingId === plan.id}
+                      aria-label={`Delete ${plan.name}`}
+                      className="w-6 h-6 rounded-full inline-flex items-center justify-center text-[12px] text-[#664A42] hover:bg-[#0C310A] hover:text-[#FAF7ED] disabled:opacity-45 transition-colors cursor-pointer"
+                    >
+                      ×
+                    </button>
+                  </div>
+                );
+              })}
+            </div>
+          )}
+        </section>
 
         <div className="grid grid-cols-1 lg:grid-cols-[1.25fr_0.9fr] gap-10 items-start">
           {/* Cột trái: 3 bước cấu hình */}
@@ -472,21 +819,76 @@ export const SpacePlannerPage: React.FC = () => {
                 </div>
               </div>
 
-              <div className="pt-5 border-t border-[#D0D4C8]">
-                <label
-                  htmlFor="space-planner-notes"
-                  className="block huts-h5 text-[#0C310A] mb-2"
-                >
-                  4. Tell us what you&apos;d change
-                </label>
-                <textarea
-                  id="space-planner-notes"
-                  rows={4}
-                  value={changeNotes}
-                  onChange={(e) => setChangeNotes(e.target.value)}
-                  placeholder="E.g. Flip the kitchen to face south views, enlarge the primary closet, add a wood stove alcove..."
-                  className="w-full rounded-[16px] bg-[#FAF7ED] border border-[#D0D4C8] focus:border-[#57772E] px-4 py-3 text-[14.5px] text-[#1E1414] placeholder:text-[#664A42]/60 outline-none resize-y"
-                />
+              <div className="pt-5 border-t border-[#D0D4C8] space-y-4">
+                <div>
+                  <label
+                    htmlFor="space-planner-notes"
+                    className="block huts-h5 text-[#0C310A] mb-2"
+                  >
+                    4. Tell us what you&apos;d change
+                  </label>
+                  <textarea
+                    id="space-planner-notes"
+                    rows={4}
+                    value={changeNotes}
+                    onChange={(e) => setChangeNotes(e.target.value)}
+                    placeholder="E.g. Flip the kitchen to face south views, enlarge the primary closet, add a wood stove alcove..."
+                    className="w-full rounded-[16px] bg-[#FAF7ED] border border-[#D0D4C8] focus:border-[#57772E] px-4 py-3 text-[14.5px] text-[#1E1414] placeholder:text-[#664A42]/60 outline-none resize-y"
+                  />
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+                  <div>
+                    <label
+                      htmlFor="space-planner-name"
+                      className="block text-[12px] font-medium text-[#0C310A] mb-1"
+                    >
+                      Plan Name
+                    </label>
+                    <input
+                      id="space-planner-name"
+                      type="text"
+                      value={planName}
+                      onChange={(e) => setPlanName(e.target.value)}
+                      placeholder="My Retreat Layout"
+                      className="w-full rounded-full bg-[#FAF7ED] border border-[#D0D4C8] focus:border-[#57772E] px-4 py-2 text-[13.5px] text-[#1E1414] outline-none"
+                    />
+                  </div>
+                  <div>
+                    <label
+                      htmlFor="space-planner-lat"
+                      className="block text-[12px] font-medium text-[#0C310A] mb-1"
+                    >
+                      Parcel Latitude (Optional)
+                    </label>
+                    <input
+                      id="space-planner-lat"
+                      type="text"
+                      inputMode="decimal"
+                      value={latitudeInput}
+                      onChange={(e) => setLatitudeInput(e.target.value)}
+                      placeholder="e.g. 41.8144"
+                      className="w-full rounded-full bg-[#FAF7ED] border border-[#D0D4C8] focus:border-[#57772E] px-4 py-2 text-[13.5px] text-[#1E1414] outline-none"
+                    />
+                  </div>
+                  <div>
+                    <label
+                      htmlFor="space-planner-lng"
+                      className="block text-[12px] font-medium text-[#0C310A] mb-1"
+                    >
+                      Parcel Longitude (Optional)
+                    </label>
+                    <input
+                      id="space-planner-lng"
+                      type="text"
+                      inputMode="decimal"
+                      value={longitudeInput}
+                      onChange={(e) => setLongitudeInput(e.target.value)}
+                      placeholder="e.g. -74.7799"
+                      className="w-full rounded-full bg-[#FAF7ED] border border-[#D0D4C8] focus:border-[#57772E] px-4 py-2 text-[13.5px] text-[#1E1414] outline-none"
+                    />
+                  </div>
+                </div>
               </div>
             </section>
           </div>
@@ -578,6 +980,42 @@ export const SpacePlannerPage: React.FC = () => {
                   </span>
                 ))}
               </div>
+            </div>
+
+            {errorMessage && (
+              <p role="alert" className="text-[13px] text-[#B4432C] mb-3">
+                {errorMessage}
+              </p>
+            )}
+            {statusMessage && (
+              <p className="text-[13px] text-[#57772E] font-medium mb-3">
+                {statusMessage}
+              </p>
+            )}
+
+            <div className="flex flex-wrap gap-2.5 mb-3">
+              <button
+                type="button"
+                disabled={isSaving}
+                onClick={() => handleSavePlan(false)}
+                className="flex-1 rounded-full bg-[#0C310A] hover:bg-[#57772E] disabled:opacity-60 text-[#FAF7ED] py-2.5 px-5 text-[13.5px] font-medium transition-colors cursor-pointer"
+              >
+                {isSaving
+                  ? 'Saving...'
+                  : activePlanId
+                    ? 'Save Changes'
+                    : 'Save Floor Plan'}
+              </button>
+              {activePlanId && (
+                <button
+                  type="button"
+                  disabled={isSaving}
+                  onClick={() => handleSavePlan(true)}
+                  className="rounded-full border border-[#D0D4C8] bg-[#FAF7ED] hover:border-[#57772E] disabled:opacity-60 text-[#0C310A] py-2.5 px-4 text-[13px] font-medium transition-colors cursor-pointer"
+                >
+                  Save as New
+                </button>
+              )}
             </div>
 
             <HutsButton

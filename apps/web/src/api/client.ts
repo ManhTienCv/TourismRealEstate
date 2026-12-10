@@ -17,7 +17,9 @@ import {
   getAccessToken,
   getRefreshToken,
   setAuthTokens,
+  setStoredAuthUser,
 } from './authToken';
+import { normalizeEstimatorAddonKey } from './normalizers';
 import type {
   AuthMeResponse,
   AuthSessionResponse,
@@ -40,6 +42,7 @@ import type {
 } from './types';
 
 export * from './authToken';
+export * from './normalizers';
 export * from './types';
 
 function resolveApiBase(): string {
@@ -55,7 +58,7 @@ function resolveApiBase(): string {
 
 const API_BASE = resolveApiBase();
 
-class ApiHttpError extends Error {
+export class ApiHttpError extends Error {
   public readonly status: number;
 
   constructor(status: number, message: string) {
@@ -125,10 +128,13 @@ async function runSingleFlightRefresh(): Promise<AuthSessionResponse | null> {
         return null;
       }
       const data = (await res.json()) as AuthSessionResponse;
-      setAuthTokens({
-        accessToken: data.accessToken,
-        refreshToken: data.refreshToken,
-      });
+      setAuthTokens(
+        {
+          accessToken: data.accessToken,
+          refreshToken: data.refreshToken,
+        },
+        data.user
+      );
       return data;
     } catch {
       return null;
@@ -216,10 +222,13 @@ export const apiClient = {
       );
     }
     const session = (await res.json()) as AuthSessionResponse;
-    setAuthTokens({
-      accessToken: session.accessToken,
-      refreshToken: session.refreshToken,
-    });
+    setAuthTokens(
+      {
+        accessToken: session.accessToken,
+        refreshToken: session.refreshToken,
+      },
+      session.user
+    );
     return session;
   },
 
@@ -236,10 +245,13 @@ export const apiClient = {
       );
     }
     const session = (await res.json()) as AuthSessionResponse;
-    setAuthTokens({
-      accessToken: session.accessToken,
-      refreshToken: session.refreshToken,
-    });
+    setAuthTokens(
+      {
+        accessToken: session.accessToken,
+        refreshToken: session.refreshToken,
+      },
+      session.user
+    );
     return session;
   },
 
@@ -249,8 +261,20 @@ export const apiClient = {
 
   async getMe(): Promise<AuthMeResponse> {
     const res = await fetchWithAuth(`${API_BASE}/v1/auth/me`);
-    if (!res.ok) throw new Error('Unauthenticated');
-    return (await res.json()) as AuthMeResponse;
+    if (!res.ok) {
+      if (res.status === 401) {
+        clearAuthTokens();
+      }
+      throw new ApiHttpError(
+        res.status,
+        await extractErrorMessage(res, 'Unauthenticated')
+      );
+    }
+    const data = (await res.json()) as AuthMeResponse;
+    if (data?.user) {
+      setStoredAuthUser(data.user);
+    }
+    return data;
   },
 
   async logout(): Promise<{ loggedOut: boolean }> {
@@ -399,6 +423,14 @@ export const apiClient = {
     } catch (err) {
       if (err instanceof ApiHttpError) throw err;
     }
+    try {
+      const staticRes = await fetch(`/data/portfolio/${encodeURIComponent(slug)}.json`);
+      if (staticRes.ok) {
+        return await staticRes.json();
+      }
+    } catch {
+      // Fall back to SEED_PORTFOLIO_PROJECTS
+    }
     const found = SEED_PORTFOLIO_PROJECTS.find((p) => p.slug === slug);
     if (!found) throw new Error('Project not found');
     return found;
@@ -416,11 +448,18 @@ export const apiClient = {
       addons: string[];
     };
   }): Promise<ProFormaCostBreakdown> {
+    const normalizedDto = {
+      ...dto,
+      customConfig: {
+        ...dto.customConfig,
+        addons: (dto.customConfig.addons || []).map(normalizeEstimatorAddonKey),
+      },
+    };
     try {
       const res = await fetch(`${API_BASE}/v1/estimator/calculate`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(dto),
+        body: JSON.stringify(normalizedDto),
       });
       if (await assertOkOrThrowIfNotGatewayError(res, 'Failed to calculate pro-forma estimate')) {
         return await res.json();
@@ -429,14 +468,14 @@ export const apiClient = {
       if (err instanceof ApiHttpError) throw err;
     }
     const plan =
-      SEED_STANDARD_PLANS.find((p) => p.slug === dto.standardPlanSlug) ||
+      SEED_STANDARD_PLANS.find((p) => p.slug === normalizedDto.standardPlanSlug) ||
       SEED_STANDARD_PLANS[0];
     const { calculateProForma } = await import('@tie/shared');
     return calculateProForma(plan, {
       sitePrepLevel:
-        dto.customConfig.terrain === 'mountainous'
+        normalizedDto.customConfig.terrain === 'mountainous'
           ? 'steep_rocky'
-          : dto.customConfig.terrain === 'sloped'
+          : normalizedDto.customConfig.terrain === 'sloped'
           ? 'moderate_slope'
           : 'flat_cleared',
       foundationType: 'crawl_space',
@@ -445,10 +484,10 @@ export const apiClient = {
       interiorFinish: 'essential_nordic',
       energyPackage: 'high_efficiency_grid',
       additions: {
-        outdoorDeckSqft: dto.customConfig.addons?.includes('wraparoundDeck') ? 400 : 0,
-        detachedSauna: dto.customConfig.addons?.includes('detachedSauna') || false,
-        screenedPorch: dto.customConfig.addons?.includes('screenedPorch') || false,
-        carportEV: dto.customConfig.addons?.includes('evCarport') || false,
+        outdoorDeckSqft: normalizedDto.customConfig.addons?.includes('wraparoundDeck') ? 400 : 0,
+        detachedSauna: normalizedDto.customConfig.addons?.includes('detachedSauna') || false,
+        screenedPorch: normalizedDto.customConfig.addons?.includes('screenedPorch') || false,
+        carportEV: normalizedDto.customConfig.addons?.includes('evCarport') || false,
       },
     });
   },
@@ -464,14 +503,16 @@ export const apiClient = {
     message: string;
   }> {
     try {
-      const activeAddons = Array.isArray(payload.addons)
-        ? payload.addons.filter(
-            (item: unknown): item is string =>
-              typeof item === 'string' && item.trim().length > 0
-          )
-        : Object.entries(payload.addons || {})
-            .filter(([_, v]) => Boolean(v))
-            .map(([k]) => k);
+      const activeAddons = (
+        Array.isArray(payload.addons)
+          ? payload.addons.filter(
+              (item: unknown): item is string =>
+                typeof item === 'string' && item.trim().length > 0
+            )
+          : Object.entries(payload.addons || {})
+              .filter(([_, v]) => Boolean(v))
+              .map(([k]) => k)
+      ).map(normalizeEstimatorAddonKey);
 
       const body = {
         clientName: payload.clientName,
@@ -815,7 +856,12 @@ export const apiClient = {
   // =========================================================================
   async getSpacePlans(): Promise<SpacePlanItem[]> {
     const res = await fetchWithAuth(`${API_BASE}/v1/space-plans`);
-    if (!res.ok) throw new Error('Failed to load saved Space Plans');
+    if (!res.ok) {
+      throw new ApiHttpError(
+        res.status,
+        await extractErrorMessage(res, 'Failed to load saved Space Plans')
+      );
+    }
     return (await res.json()) as SpacePlanItem[];
   },
 

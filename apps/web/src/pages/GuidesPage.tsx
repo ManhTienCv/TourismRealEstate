@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
+import { apiClient, GuideCategoryItem } from '../api/client';
 import guidesIndexRaw from '../data/guidesIndex.json';
 import { GuideCard, GuideCategoryRef, GuideSummary } from '../components/resources/GuideCard';
 import { HutsButton } from '../components/common/HutsButton';
@@ -23,10 +24,16 @@ function getValidCategoryFromUrl(categories: GuideCategoryRef[]): string {
 }
 
 export const GuidesPage: React.FC = () => {
+  const [categories, setCategories] = useState<Array<GuideCategoryRef & { articleCount?: number }>>(
+    () => guidesIndex.categories
+  );
   const [activeCategorySlug, setActiveCategorySlug] = useState<string>(() =>
     getValidCategoryFromUrl(guidesIndex.categories)
   );
-  const [visibleCount, setVisibleCount] = useState<number>(VISIBLE_STEP);
+  const [page, setPage] = useState<number>(1);
+  const [apiGuides, setApiGuides] = useState<GuideSummary[] | null>(null);
+  const [apiTotal, setApiTotal] = useState<number>(guidesIndex.guides.length);
+  const [isLoadingMore, setIsLoadingMore] = useState<boolean>(false);
   const [dropdownOpen, setDropdownOpen] = useState<boolean>(false);
   const dropdownRef = useRef<HTMLDivElement | null>(null);
 
@@ -34,18 +41,84 @@ export const GuidesPage: React.FC = () => {
     document.title = 'TIE Guides — TIE';
   }, []);
 
+  // Hydrate danh mục Guides từ PostgreSQL API
+  useEffect(() => {
+    let cancelled = false;
+    apiClient
+      .getGuideCategories()
+      .then((cats: GuideCategoryItem[]) => {
+        if (cancelled || !Array.isArray(cats) || cats.length === 0) return;
+        setCategories(
+          cats.map((c) => ({
+            id: c.id,
+            slug: c.slug,
+            title: c.title,
+            articleCount: c.articleCount,
+          }))
+        );
+      })
+      .catch(() => {
+        // Giữ danh mục fallback tĩnh
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  // Tải bài viết theo danh mục & phân trang từ PostgreSQL API
+  useEffect(() => {
+    let cancelled = false;
+    if (page > 1) setIsLoadingMore(true);
+
+    apiClient
+      .getGuides({
+        category: activeCategorySlug === 'all' ? undefined : activeCategorySlug,
+        page,
+        limit: VISIBLE_STEP,
+      })
+      .then((res) => {
+        if (cancelled || !res || !Array.isArray(res.items)) return;
+        const mapped: GuideSummary[] = res.items.map((item) => ({
+          id: item.id,
+          slug: item.slug,
+          title: item.title,
+          date: item.date || item.publishedDate || '',
+          author: item.author || 'TIE',
+          heroImage: item.heroImage || item.heroImageUrl || '',
+          excerpt: item.excerpt || '',
+          categories: item.categories || [],
+        }));
+        setApiTotal(res.meta?.total ?? mapped.length);
+        setApiGuides((prev) => {
+          if (page === 1 || !prev) return mapped;
+          const seen = new Set(prev.map((g) => g.slug));
+          return [...prev, ...mapped.filter((g) => !seen.has(g.slug))];
+        });
+      })
+      .catch(() => {
+        // Giữ fallback tĩnh nếu server tạm gián đoạn
+      })
+      .finally(() => {
+        if (!cancelled) setIsLoadingMore(false);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [activeCategorySlug, page]);
+
   // Đồng bộ URL query khi dùng nút Back/Forward hoặc bấm tag danh mục từ trang chi tiết
   useEffect(() => {
     if (typeof window === 'undefined') return;
     const handlePopState = () => {
-      const nextCat = getValidCategoryFromUrl(guidesIndex.categories);
+      const nextCat = getValidCategoryFromUrl(categories);
       setActiveCategorySlug(nextCat);
-      setVisibleCount(VISIBLE_STEP);
+      setPage(1);
       setDropdownOpen(false);
     };
     window.addEventListener('popstate', handlePopState);
     return () => window.removeEventListener('popstate', handlePopState);
-  }, []);
+  }, [categories]);
 
   // Đóng dropdown khi click ra ngoài hoặc bấm phím Escape
   useEffect(() => {
@@ -69,8 +142,19 @@ export const GuidesPage: React.FC = () => {
   }, [dropdownOpen]);
 
   const categoryCounts = useMemo(() => {
+    const hasServerCounts = categories.some((c) => typeof c.articleCount === 'number');
+    if (hasServerCounts) {
+      const counts: Record<string, number> = {
+        all: activeCategorySlug === 'all' ? apiTotal : guidesIndex.guides.length,
+      };
+      for (const cat of categories) {
+        counts[cat.slug] = cat.articleCount ?? 0;
+      }
+      return counts;
+    }
+
     const counts: Record<string, number> = { all: guidesIndex.guides.length };
-    for (const cat of guidesIndex.categories) {
+    for (const cat of categories) {
       counts[cat.slug] = 0;
     }
     for (const g of guidesIndex.guides) {
@@ -84,31 +168,33 @@ export const GuidesPage: React.FC = () => {
       }
     }
     return counts;
-  }, []);
+  }, [categories, activeCategorySlug, apiTotal]);
 
-  const filteredGuides = useMemo(() => {
+  const fallbackFilteredGuides = useMemo(() => {
     if (activeCategorySlug === 'all') return guidesIndex.guides;
     return guidesIndex.guides.filter((g) =>
       (g.categories || []).some((c) => c.slug.toLowerCase() === activeCategorySlug)
     );
   }, [activeCategorySlug]);
 
-  const visibleGuides = useMemo(
-    () => filteredGuides.slice(0, visibleCount),
-    [filteredGuides, visibleCount]
-  );
+  const visibleGuides = useMemo(() => {
+    if (apiGuides !== null) return apiGuides;
+    return fallbackFilteredGuides.slice(0, page * VISIBLE_STEP);
+  }, [apiGuides, fallbackFilteredGuides, page]);
+
+  const totalAvailable = apiGuides !== null ? apiTotal : fallbackFilteredGuides.length;
 
   const activeCategoryLabel = useMemo(() => {
     if (activeCategorySlug === 'all') return 'All Guides';
     return (
-      guidesIndex.categories.find((c) => c.slug.toLowerCase() === activeCategorySlug)?.title ||
+      categories.find((c) => c.slug.toLowerCase() === activeCategorySlug)?.title ||
       'All Guides'
     );
-  }, [activeCategorySlug]);
+  }, [activeCategorySlug, categories]);
 
   const handleSelectCategory = useCallback((slug: string) => {
     setActiveCategorySlug(slug);
-    setVisibleCount(VISIBLE_STEP);
+    setPage(1);
     setDropdownOpen(false);
     if (typeof window !== 'undefined') {
       const targetUrl = slug === 'all' ? '/guides' : `/guides?category=${encodeURIComponent(slug)}`;
@@ -125,12 +211,12 @@ export const GuidesPage: React.FC = () => {
   const dropdownOptions = useMemo(
     () => [
       { id: 'all', title: 'All Guides', slug: 'all', count: categoryCounts.all || 0 },
-      ...guidesIndex.categories.map((cat) => ({
+      ...categories.map((cat) => ({
         ...cat,
         count: categoryCounts[cat.slug] || 0,
       })),
     ],
-    [categoryCounts]
+    [categories, categoryCounts]
   );
 
   return (
@@ -237,14 +323,19 @@ export const GuidesPage: React.FC = () => {
           ))}
         </div>
 
-        {visibleCount < filteredGuides.length && (
+        {visibleGuides.length < totalAvailable && (
           <div className="mt-14 flex justify-center">
             <HutsButton
               variant="primary"
               withArrow={false}
-              onClick={() => setVisibleCount((prev) => prev + VISIBLE_STEP)}
+              className={isLoadingMore ? 'opacity-65 pointer-events-none' : undefined}
+              onClick={() => {
+                if (!isLoadingMore) {
+                  setPage((prev) => prev + 1);
+                }
+              }}
             >
-              Load More
+              {isLoadingMore ? 'Loading...' : 'Load More'}
             </HutsButton>
           </div>
         )}

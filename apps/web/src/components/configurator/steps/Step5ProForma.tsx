@@ -30,6 +30,7 @@ interface Step5ProFormaProps {
   clientPhone: string;
   siteLocation: string;
   isSubmitting: boolean;
+  submitError?: string;
   onSetName: (name: string) => void;
   onSetEmail: (email: string) => void;
   onSetPhone: (phone: string) => void;
@@ -49,6 +50,7 @@ export const Step5ProForma: React.FC<Step5ProFormaProps> = ({
   clientPhone,
   siteLocation,
   isSubmitting,
+  submitError,
   onSetName,
   onSetEmail,
   onSetPhone,
@@ -276,6 +278,12 @@ export const Step5ProForma: React.FC<Step5ProFormaProps> = ({
               />
             </div>
           </div>
+
+          {submitError && (
+            <p role="alert" className="text-xs font-sans text-[#B4432C]">
+              {submitError}
+            </p>
+          )}
 
           <div className="pt-2">
             <button

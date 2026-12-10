@@ -1,7 +1,7 @@
-import React, { useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { useConfiguratorStore } from '../../store/useConfiguratorStore';
-import { SEED_STANDARD_PLANS } from '@tie/shared';
-import { apiClient } from '../../api/client';
+import { ProFormaCostBreakdown, SEED_STANDARD_PLANS } from '@tie/shared';
+import { ApiHttpError, apiClient, normalizeEstimatorAddonKey } from '../../api/client';
 import confetti from 'canvas-confetti';
 import { X, ChevronLeft, ChevronRight } from 'lucide-react';
 import { WIZARD_STEPS } from './configuratorConstants';
@@ -42,32 +42,96 @@ export const GetStartedWizard: React.FC = () => {
   const [clientPhone, setClientPhone] = useState('');
   const [siteLocation, setSiteLocation] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState('');
+  const [serverProForma, setServerProForma] = useState<ProFormaCostBreakdown | null>(null);
   const [submittedBrief, setSubmittedBrief] = useState<{
     referenceCode: string;
     message: string;
   } | null>(null);
 
+  const activeAddonKeys = useMemo(
+    () =>
+      Object.entries(wizardAddons)
+        .filter(([, enabled]) => Boolean(enabled))
+        .map(([key]) => normalizeEstimatorAddonKey(key)),
+    [wizardAddons]
+  );
+
+  useEffect(() => {
+    if (!isConfiguratorOpen) return;
+    let cancelled = false;
+    apiClient
+      .calculateProForma({
+        standardPlanSlug,
+        customConfig: {
+          terrain,
+          finishTier,
+          cladding,
+          addons: activeAddonKeys,
+        },
+      })
+      .then((computed) => {
+        if (
+          !cancelled &&
+          computed &&
+          typeof computed.grandTotalCost === 'number' &&
+          Array.isArray(computed.costItems)
+        ) {
+          setServerProForma(computed);
+        }
+      })
+      .catch(() => {
+        // Keep local store proForma fallback on validation/network failure
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [isConfiguratorOpen, standardPlanSlug, terrain, finishTier, cladding, activeAddonKeys]);
+
   if (!isConfiguratorOpen) return null;
+
+  const activeProForma = serverProForma || proForma;
 
   const currentPlan =
     SEED_STANDARD_PLANS.find((p) => p.slug === standardPlanSlug) || SEED_STANDARD_PLANS[0];
 
   const handleSubmitBrief = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (isSubmitting) return;
+    const trimmedName = clientName.trim();
+    const trimmedEmail = clientEmail.trim().toLowerCase();
+    if (!trimmedName) {
+      setSubmitError('Please enter your full name.');
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
+      setSubmitError('Please enter a valid email address.');
+      return;
+    }
+
+    setSubmitError('');
     setIsSubmitting(true);
     try {
       const res = await apiClient.submitEstimate({
-        clientName: clientName || 'Prospective Homebuilder',
-        clientEmail: clientEmail || 'client@tiearchitecture.com',
-        clientPhone,
+        clientName: trimmedName,
+        clientEmail: trimmedEmail,
+        ...(clientPhone.trim() ? { clientPhone: clientPhone.trim() } : {}),
         housingSolutionSlug,
         standardPlanSlug,
         landStatus,
         terrain,
         finishTier,
         cladding,
-        addons: wizardAddons,
+        addons: activeAddonKeys,
       });
+
+      if (
+        res.costBreakdown &&
+        typeof res.costBreakdown.grandTotalCost === 'number' &&
+        Array.isArray(res.costBreakdown.costItems)
+      ) {
+        setServerProForma(res.costBreakdown);
+      }
 
       setSubmittedBrief({
         referenceCode: res.referenceCode || `TIE-${Date.now().toString(36).toUpperCase()}`,
@@ -85,17 +149,22 @@ export const GetStartedWizard: React.FC = () => {
         // Confetti fallback
       }
     } catch (err) {
-      console.error('Submission error:', err);
+      if (err instanceof ApiHttpError) {
+        setSubmitError(err.message || 'Unable to submit brief. Please check your inputs.');
+      } else {
+        setSubmitError('Unable to reach the TIE server right now. Please try again.');
+      }
     } finally {
       setIsSubmitting(false);
     }
   };
 
   // Stacked Bar Calculation Percentages
-  const hardPct = Math.max(5, Math.round((proForma.totalHardCost / proForma.grandTotalCost) * 100));
-  const sitePct = Math.max(5, Math.round((proForma.sitePrepCost / proForma.grandTotalCost) * 100));
-  const softPct = Math.max(5, Math.round((proForma.softCost / proForma.grandTotalCost) * 100));
-  const contPct = 100 - (hardPct + sitePct + softPct);
+  const grandTotalSafe = Math.max(1, activeProForma.grandTotalCost);
+  const hardPct = Math.max(5, Math.round((activeProForma.totalHardCost / grandTotalSafe) * 100));
+  const sitePct = Math.max(5, Math.round((activeProForma.sitePrepCost / grandTotalSafe) * 100));
+  const softPct = Math.max(5, Math.round((activeProForma.softCost / grandTotalSafe) * 100));
+  const contPct = Math.max(0, 100 - (hardPct + sitePct + softPct));
 
   return (
     <div className="fixed inset-0 z-50 overflow-y-auto bg-tie-ink/80 backdrop-blur-md flex items-center justify-center p-2 sm:p-4 md:p-6 animate-fadeIn">
@@ -126,7 +195,7 @@ export const GetStartedWizard: React.FC = () => {
             <div className="hidden md:flex items-center space-x-2 text-xs font-mono bg-tie-bg px-3 py-1.5 rounded border border-tie-border">
               <span className="text-tie-muted uppercase">ESTIMATED ALL-IN:</span>
               <span className="font-bold text-tie-pine text-sm">
-                ${proForma.grandTotalCost.toLocaleString()}
+                ${activeProForma.grandTotalCost.toLocaleString()}
               </span>
             </div>
 
@@ -170,8 +239,8 @@ export const GetStartedWizard: React.FC = () => {
             <WizardSuccessView
               submittedBrief={submittedBrief}
               currentPlan={currentPlan}
-              grandTotalCost={proForma.grandTotalCost}
-              estimatedTimelineWeeks={proForma.estimatedTimelineWeeks}
+              grandTotalCost={activeProForma.grandTotalCost}
+              estimatedTimelineWeeks={activeProForma.estimatedTimelineWeeks}
               onClose={closeConfigurator}
             />
           ) : (
@@ -213,7 +282,7 @@ export const GetStartedWizard: React.FC = () => {
 
               {step === 5 && (
                 <Step5ProForma
-                  proForma={proForma}
+                  proForma={activeProForma}
                   hardPct={hardPct}
                   sitePct={sitePct}
                   softPct={softPct}
@@ -224,8 +293,15 @@ export const GetStartedWizard: React.FC = () => {
                   clientPhone={clientPhone}
                   siteLocation={siteLocation}
                   isSubmitting={isSubmitting}
-                  onSetName={setClientName}
-                  onSetEmail={setClientEmail}
+                  submitError={submitError}
+                  onSetName={(v) => {
+                    setClientName(v);
+                    if (submitError) setSubmitError('');
+                  }}
+                  onSetEmail={(v) => {
+                    setClientEmail(v);
+                    if (submitError) setSubmitError('');
+                  }}
                   onSetPhone={setClientPhone}
                   onSetLocation={setSiteLocation}
                   onSubmitBrief={handleSubmitBrief}

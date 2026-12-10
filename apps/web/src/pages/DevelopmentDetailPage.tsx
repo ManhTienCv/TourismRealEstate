@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useMemo } from 'react';
 import { useQuery } from '@tanstack/react-query';
+import { ApiHttpError, apiClient } from '../api/client';
 import { buildDevelopmentImageUrl, DevelopmentCategoryRef } from './DevelopmentsPage';
 import {
   normalizeInternalPath,
@@ -12,14 +13,7 @@ import { TabbedNav, TabbedNavItem } from '../components/resources/TabbedNav';
 import { PreFooterBanner } from '../components/home/PreFooterBanner';
 import { Footer } from '../components/common/Footer';
 import { getLenis } from '../utils/smoothScroll';
-import developmentsIndexRaw from '../data/developmentsIndex.json';
 import { NotFoundPage } from './NotFoundPage';
-
-const VALID_DEVELOPMENT_SLUGS = new Set(
-  (developmentsIndexRaw as { developments?: Array<{ slug?: string }> }).developments
-    ?.filter((d) => d.slug)
-    .map((d) => d.slug as string) || []
-);
 
 interface RawTabbedNav {
   active?: boolean;
@@ -96,19 +90,28 @@ function getTextBlockPlainTitle(mod: TextBlockModule): string {
 }
 
 async function fetchDevelopmentDetail(cleanSlug: string): Promise<DevelopmentDetailData> {
-  const res = await fetch(`/data/developments/${encodeURIComponent(cleanSlug)}.json`);
-  if (!res.ok) {
-    throw new Error(`Development not found: ${cleanSlug}`);
-  }
-  const contentType = res.headers.get('content-type') || '';
-  if (!contentType.includes('application/json') && !contentType.includes('text/plain')) {
-    throw new Error(`Invalid response type for development: ${cleanSlug}`);
-  }
-  const data = (await res.json()) as DevelopmentDetailData;
+  const data = await apiClient.getDevelopment(cleanSlug);
   if (!data || !data.slug) {
     throw new Error(`Invalid development data: ${cleanSlug}`);
   }
-  return data;
+  return {
+    id: data.id,
+    title: data.title,
+    slug: data.slug,
+    readableLocation: data.readableLocation,
+    image: data.image || data.imageUrl,
+    location: data.location ?? null,
+    categories: (data.categories || []).map((c, idx) => ({
+      id: c.id || c.slug || c.title || `dev-cat-${idx}`,
+      title: c.title,
+      slug: c.slug,
+    })),
+    tabbedNav: (data.tabbedNav as RawTabbedNav | null) ?? null,
+    pageModules: (Array.isArray(data.pageModules)
+      ? data.pageModules
+      : []) as DevelopmentModule[],
+    seo: (data.seo as { title?: string; description?: string } | undefined) ?? undefined,
+  };
 }
 
 export interface DevelopmentDetailPageProps {
@@ -116,27 +119,26 @@ export interface DevelopmentDetailPageProps {
 }
 
 export const DevelopmentDetailPage: React.FC<DevelopmentDetailPageProps> = ({ slug }) => {
-  const cleanSlug = useMemo(() => slug.replace(/^\/+|\/+$/g, ''), [slug]);
-  const isKnownDevSlug = useMemo(
-    () => Boolean(cleanSlug) && VALID_DEVELOPMENT_SLUGS.has(cleanSlug),
-    [cleanSlug]
-  );
+  const cleanSlug = useMemo(() => slug.replace(/^\/+|\/+$/g, '').trim(), [slug]);
 
   const { data: dev, isLoading, isError } = useQuery({
     queryKey: ['development-detail', cleanSlug],
     queryFn: () => fetchDevelopmentDetail(cleanSlug),
-    enabled: isKnownDevSlug,
+    enabled: Boolean(cleanSlug),
     staleTime: 30 * 60 * 1000,
-    retry: 1,
+    retry: (failureCount, err) => {
+      if (err instanceof ApiHttpError && err.status === 404) return false;
+      return failureCount < 1;
+    },
   });
 
   useEffect(() => {
     if (dev?.title) {
       document.title = `${dev.title} — Development Opportunities — TIE`;
-    } else if (isKnownDevSlug && isLoading) {
+    } else if (cleanSlug && isLoading) {
       document.title = 'Development Opportunities — TIE';
     }
-  }, [dev?.title, isKnownDevSlug, isLoading]);
+  }, [dev?.title, cleanSlug, isLoading]);
 
   const claudeBlocks = useMemo(
     () =>
@@ -229,11 +231,11 @@ export const DevelopmentDetailPage: React.FC<DevelopmentDetailPageProps> = ({ sl
     }
   }, []);
 
-  if (isLoading && isKnownDevSlug) {
+  if (isLoading && Boolean(cleanSlug)) {
     return <div className="min-h-screen bg-[#FAF7ED]" />;
   }
 
-  if (!isKnownDevSlug || isError || !dev) {
+  if (!cleanSlug || isError || !dev) {
     return <NotFoundPage />;
   }
 

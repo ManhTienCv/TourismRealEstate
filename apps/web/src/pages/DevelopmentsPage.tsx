@@ -1,4 +1,5 @@
-import React, { useCallback, useEffect } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
+import { apiClient } from '../api/client';
 import developmentsIndexRaw from '../data/developmentsIndex.json';
 import { PreFooterBanner } from '../components/home/PreFooterBanner';
 import { Footer } from '../components/common/Footer';
@@ -59,14 +60,53 @@ function prefetchDevelopmentDetail(slug: string): void {
   const cleanSlug = slug.replace(/^\/+|\/+$/g, '');
   if (!cleanSlug || prefetchedDevelopmentSlugs.has(cleanSlug)) return;
   prefetchedDevelopmentSlugs.add(cleanSlug);
-  fetch(`/data/developments/${encodeURIComponent(cleanSlug)}.json`).catch(() => {
+  apiClient.getDevelopment(cleanSlug).catch(() => {
     prefetchedDevelopmentSlugs.delete(cleanSlug);
   });
 }
 
 export const DevelopmentsPage: React.FC = () => {
+  const [developments, setDevelopments] = useState<DevelopmentSummary[]>(
+    () => developmentsIndex.developments
+  );
+
   useEffect(() => {
     document.title = 'Development Opportunities — TIE';
+  }, []);
+
+  useEffect(() => {
+    let cancelled = false;
+    apiClient
+      .getDevelopments()
+      .then((res) => {
+        if (cancelled) return;
+        const items = Array.isArray(res) ? res : res?.items || [];
+        if (items.length > 0) {
+          setDevelopments(
+            items.map((d) => ({
+              id: d.id,
+              title: d.title,
+              slug: d.slug,
+              readableLocation: d.readableLocation || '',
+              image: d.image || d.imageUrl || '',
+              location: d.location ?? null,
+              categories: (d.categories || []).map((c, idx) => ({
+                id: c.id || c.slug || c.title || `dev-cat-${idx}`,
+                title: c.title,
+                slug: c.slug,
+              })),
+              summary: d.summary || '',
+              isCustomHtml: Boolean(d.isCustomHtml),
+            }))
+          );
+        }
+      })
+      .catch(() => {
+        // Keep static initial fallback if server is temporarily unreachable
+      });
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   const handleNavigateDetail = useCallback((e: React.MouseEvent<HTMLAnchorElement>, slug: string) => {
@@ -99,7 +139,7 @@ export const DevelopmentsPage: React.FC = () => {
 
         {/* Grid 3 Columns chuẩn HUTS (14 dự án cơ hội phát triển) */}
         <div className="card-grid mt-[clamp(2.5rem,1.9rem+2vw,3.5rem)] grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-6 lg:gap-x-8 gap-y-10 lg:gap-y-12">
-          {developmentsIndex.developments.map((dev) => {
+          {developments.map((dev) => {
             const imgSrc = buildDevelopmentImageUrl(dev.image, 1200, 82);
             const href = `/developments/${dev.slug}`;
 

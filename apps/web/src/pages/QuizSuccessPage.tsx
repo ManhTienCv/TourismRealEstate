@@ -55,12 +55,22 @@ function readAuthUser(): AuthUser | null {
   }
 }
 
-function readSubmittedProfile(): { firstName: string; fullName: string; email: string } {
-  if (typeof window === 'undefined') return { firstName: '', fullName: '', email: '' };
+function readSubmittedProfile(): {
+  firstName: string;
+  fullName: string;
+  email: string;
+  referenceCode: string;
+} {
+  if (typeof window === 'undefined') {
+    return { firstName: '', fullName: '', email: '', referenceCode: '' };
+  }
   try {
     const raw = sessionStorage.getItem('tie_onboarding_submission');
-    if (!raw) return { firstName: '', fullName: '', email: '' };
-    const parsed = JSON.parse(raw) as { answers?: Record<string, unknown> };
+    if (!raw) return { firstName: '', fullName: '', email: '', referenceCode: '' };
+    const parsed = JSON.parse(raw) as {
+      answers?: Record<string, unknown>;
+      referenceCode?: string | null;
+    };
     const answers = parsed?.answers || {};
     const first = typeof answers.first_name === 'string' ? answers.first_name.trim() : '';
     const last = typeof answers.last_name === 'string' ? answers.last_name.trim() : '';
@@ -72,9 +82,11 @@ function readSubmittedProfile(): { firstName: string; fullName: string; email: s
       firstName: first,
       fullName: [first, last].filter(Boolean).join(' '),
       email,
+      referenceCode:
+        typeof parsed?.referenceCode === 'string' ? parsed.referenceCode.trim() : '',
     };
   } catch {
-    return { firstName: '', fullName: '', email: '' };
+    return { firstName: '', fullName: '', email: '', referenceCode: '' };
   }
 }
 
@@ -201,6 +213,9 @@ export const QuizSuccessPage: React.FC = () => {
           <div className="max-w-[490px]">
             <span className="text-[13px] font-medium text-[#57772E]">
               {authUser ? 'TIE Tools Unlocked' : 'Next Step'}
+              {submittedProfile.referenceCode
+                ? ` · Ref ${submittedProfile.referenceCode}`
+                : ''}
             </span>
             <h3 className="huts-h4 text-[#0C310A] mt-1.5">
               {authUser

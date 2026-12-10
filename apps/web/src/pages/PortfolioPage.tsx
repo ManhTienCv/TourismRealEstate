@@ -1,4 +1,5 @@
 import React, { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { apiClient, normalizePortfolioProjectItem } from '../api/client';
 import { getLenis } from '../utils/smoothScroll';
 import portfolioIndexRaw from '../data/portfolioIndex.json';
 import { HutsButton } from '../components/common/HutsButton';
@@ -15,6 +16,9 @@ import {
 const PortfolioMapView = lazy(() => import('../components/portfolio/PortfolioMapView'));
 
 const portfolioIndex = portfolioIndexRaw as PortfolioIndexData;
+const STATIC_PORTFOLIO_BY_SLUG = new Map(
+  portfolioIndex.projects.map((p) => [p.slug, p] as const)
+);
 const BATCH_SIZE = 18;
 
 const AREA_TIER_BY_ID: Record<string, number> = {};
@@ -119,6 +123,9 @@ function scrollPortfolioTop(): void {
 export const PortfolioPage: React.FC = () => {
   const initialState = useMemo(() => readSearchState(), []);
 
+  const [allProjects, setAllProjects] = useState<PortfolioProjectItem[]>(
+    () => portfolioIndex.projects
+  );
   const [view, setView] = useState<PortfolioViewMode>(initialState.view);
   const [hasMountedMap, setHasMountedMap] = useState<boolean>(initialState.view === 'map');
   const [activeProjectTitle, setActiveProjectTitle] = useState<string | null>(
@@ -140,6 +147,26 @@ export const PortfolioPage: React.FC = () => {
     }
   }, []);
 
+  // Hydrate toàn bộ dự án từ PostgreSQL/PostGIS API (giữ portfolioIndex làm initial state 0 CLS)
+  useEffect(() => {
+    let cancelled = false;
+    apiClient
+      .getPortfolioProjects({ includeHidden: true })
+      .then((apiItems) => {
+        if (cancelled || !Array.isArray(apiItems) || apiItems.length === 0) return;
+        const normalized = apiItems.map((item) =>
+          normalizePortfolioProjectItem(item as Record<string, any>, STATIC_PORTFOLIO_BY_SLUG)
+        );
+        setAllProjects(normalized);
+      })
+      .catch(() => {
+        // Giữ dữ liệu fallback tĩnh nếu server tạm gián đoạn
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
   // Multi-facet filter dùng chung: OR trong cùng nhóm, AND giữa các nhóm (tính trên toàn bộ 112 dự án)
   const mapFilteredProjects = useMemo(() => {
     const activeEntries = Object.entries(selectedByGroup).filter(
@@ -147,10 +174,10 @@ export const PortfolioPage: React.FC = () => {
     );
 
     if (activeEntries.length === 0) {
-      return portfolioIndex.projects;
+      return allProjects;
     }
 
-    return portfolioIndex.projects.filter((project) =>
+    return allProjects.filter((project) =>
       activeEntries.every(([groupKey, selectedValues]) => {
         if (groupKey === 'status') {
           return selectedValues.includes(project.status);
@@ -158,7 +185,7 @@ export const PortfolioPage: React.FC = () => {
         return project.categories.some((cat) => selectedValues.includes(cat.id));
       })
     );
-  }, [selectedByGroup]);
+  }, [allProjects, selectedByGroup]);
 
   // Grid lọc trên 93 dự án có trang chi tiết
   const gridFilteredProjects = useMemo(

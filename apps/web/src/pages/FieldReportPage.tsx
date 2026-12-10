@@ -1,5 +1,10 @@
 import React, { Suspense, lazy, useCallback, useEffect, useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
+import {
+  ApiHttpError,
+  apiClient,
+  normalizePortfolioProjectItem,
+} from '../api/client';
 import fieldReportRaw from '../data/fieldReportData.json';
 import portfolioIndexRaw from '../data/portfolioIndex.json';
 import { PortfolioIndexData, PortfolioProjectItem } from '../components/portfolio/types';
@@ -47,8 +52,15 @@ interface FieldReportDataset {
 
 const fieldReportData = fieldReportRaw as FieldReportDataset;
 const portfolioIndex = portfolioIndexRaw as PortfolioIndexData;
+const STATIC_PORTFOLIO_BY_SLUG = new Map(
+  portfolioIndex.projects.map((p) => [p.slug, p] as const)
+);
 
 export const FieldReportPage: React.FC = () => {
+  const [mapProjects, setMapProjects] = useState<PortfolioProjectItem[]>(
+    () => portfolioIndex.projects
+  );
+  const [reportNotFoundCode, setReportNotFoundCode] = useState<string | null>(null);
   const [activeStatus, setActiveStatus] = useState<ProjectStatusFilter>('All');
   const [mobileFilterOpen, setMobileFilterOpen] = useState(false);
   const [activeProjectTitle, setActiveProjectTitle] = useState<string | null>(null);
@@ -59,10 +71,48 @@ export const FieldReportPage: React.FC = () => {
     }
   }, []);
 
+  // Hydrate danh sách dự án bản đồ & tra cứu Field Report theo ?code= từ PostgreSQL/PostGIS API
+  useEffect(() => {
+    let cancelled = false;
+    apiClient
+      .getPortfolioProjects({ includeHidden: true })
+      .then((apiItems) => {
+        if (cancelled || !Array.isArray(apiItems) || apiItems.length === 0) return;
+        setMapProjects(
+          apiItems.map((item) =>
+            normalizePortfolioProjectItem(item as Record<string, any>, STATIC_PORTFOLIO_BY_SLUG)
+          )
+        );
+      })
+      .catch(() => {
+        // Giữ fallback tĩnh nếu server tạm gián đoạn
+      });
+
+    const requestedCode =
+      typeof window !== 'undefined'
+        ? (new URLSearchParams(window.location.search).get('code') || '').trim()
+        : '';
+    apiClient
+      .getFieldReport(requestedCode || 'latest')
+      .then(() => {
+        if (!cancelled) setReportNotFoundCode(null);
+      })
+      .catch((err) => {
+        if (cancelled) return;
+        if (requestedCode && err instanceof ApiHttpError && err.status === 404) {
+          setReportNotFoundCode(requestedCode);
+        }
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
   const filteredMapProjects = useMemo(() => {
-    if (activeStatus === 'All') return portfolioIndex.projects;
-    return portfolioIndex.projects.filter((project) => project.status === activeStatus);
-  }, [activeStatus]);
+    if (activeStatus === 'All') return mapProjects;
+    return mapProjects.filter((project) => project.status === activeStatus);
+  }, [activeStatus, mapProjects]);
 
   const handleSelectProject = useCallback((project: PortfolioProjectItem | null) => {
     setActiveProjectTitle(project ? project.title : null);
@@ -87,6 +137,15 @@ export const FieldReportPage: React.FC = () => {
       {/* 1. Simple Centered Page Header */}
       <section className="page-header-simple bg-[#FAF7ED] pt-[clamp(6rem,4.41549rem+6.76056vw,10.5rem)] pb-[clamp(3rem,2.20775rem+3.38028vw,5.25rem)] px-[clamp(1.5rem,3.75587vw+0.619718rem,4rem)] text-center">
         <h1 className="huts-h1 mx-auto">{fieldReportData.title || 'The Field Report'}</h1>
+        {reportNotFoundCode && (
+          <p
+            role="alert"
+            className="mt-4 inline-block rounded-full border border-[#D0D4C8] bg-[#FFFDF6] px-5 py-2 text-[13.5px] text-[#664A42]"
+          >
+            Project field report &ldquo;{reportNotFoundCode}&rdquo; was not found. Showing the
+            overall TIE Field Report below.
+          </p>
+        )}
       </section>
 
       {/* 2. Embedded Interactive Map Module + Floating Status Filter */}

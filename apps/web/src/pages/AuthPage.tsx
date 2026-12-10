@@ -1,12 +1,11 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import { ApiHttpError, apiClient } from '../api/client';
 
 export interface AuthPageProps {
   mode: 'register' | 'login';
   redirectContext?: string;
 }
 
-const AUTH_STORAGE_KEY = 'tie_auth_user';
-const AUTH_EVENT = 'tie-auth-change';
 const QUIZ_SUBMISSION_KEY = 'tie_onboarding_submission';
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -19,14 +18,15 @@ function sanitizeReturnTo(raw: string | null): string {
   return trimmed;
 }
 
-function readQuizPrefill(): { email: string; fullName: string } {
-  if (typeof window === 'undefined') return { email: '', fullName: '' };
+function readQuizPrefill(): { email: string; fullName: string; phone: string } {
+  if (typeof window === 'undefined') return { email: '', fullName: '', phone: '' };
   const params = new URLSearchParams(window.location.search);
   const queryEmail = (params.get('email') || '').trim();
   const queryName = (params.get('name') || '').trim();
 
   let quizEmail = '';
   let quizName = '';
+  let quizPhone = '';
   try {
     const raw = window.sessionStorage.getItem(QUIZ_SUBMISSION_KEY);
     if (raw) {
@@ -42,6 +42,9 @@ function readQuizPrefill(): { email: string; fullName: string } {
         (typeof answers.email === 'string' && answers.email.trim()) ||
         '';
       if (rawEmail) quizEmail = rawEmail;
+
+      const rawPhone = typeof answers.phone === 'string' ? answers.phone.trim() : '';
+      if (rawPhone) quizPhone = rawPhone;
     }
   } catch {
     // Ignore storage read errors
@@ -50,6 +53,7 @@ function readQuizPrefill(): { email: string; fullName: string } {
   return {
     email: queryEmail || quizEmail,
     fullName: queryName || quizName,
+    phone: quizPhone,
   };
 }
 
@@ -80,6 +84,7 @@ export const AuthPage: React.FC<AuthPageProps> = ({ mode, redirectContext }) => 
   const [email, setEmail] = useState(prefill.email);
   const [password, setPassword] = useState('');
   const [errorMessage, setErrorMessage] = useState('');
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   useEffect(() => {
     if (resolvedContext) {
@@ -119,8 +124,10 @@ export const AuthPage: React.FC<AuthPageProps> = ({ mode, redirectContext }) => 
     []
   );
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (isSubmitting) return;
+
     const cleanedEmail = email.trim().toLowerCase();
     const cleanedName = fullName.trim();
 
@@ -132,35 +139,50 @@ export const AuthPage: React.FC<AuthPageProps> = ({ mode, redirectContext }) => 
       setErrorMessage('Please enter a valid email address.');
       return;
     }
-    if (password.length < 6) {
-      setErrorMessage('Password must be at least 6 characters.');
+    if (mode === 'register' && password.length < 8) {
+      setErrorMessage('Password must be at least 8 characters.');
+      return;
+    }
+    if (mode === 'login' && password.length === 0) {
+      setErrorMessage('Please enter your password.');
       return;
     }
 
-    const derivedName =
-      cleanedName ||
-      prefill.fullName ||
-      cleanedEmail
-        .split('@')[0]
-        .replace(/[._-]+/g, ' ')
-        .replace(/\b\w/g, (ch) => ch.toUpperCase());
-
-    const authPayload = {
-      email: cleanedEmail,
-      fullName: derivedName,
-      plan: 'Free Trial',
-      loggedInAt: new Date().toISOString(),
-    };
+    setErrorMessage('');
+    setIsSubmitting(true);
 
     try {
-      window.localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(authPayload));
-    } catch {
-      // Ignore storage quota / private mode
+      if (mode === 'register') {
+        await apiClient.register({
+          fullName: cleanedName,
+          email: cleanedEmail,
+          password,
+          ...(prefill.phone ? { phone: prefill.phone } : {}),
+        });
+      } else {
+        await apiClient.login({
+          email: cleanedEmail,
+          password,
+        });
+      }
+      navigateSpa(returnTo);
+    } catch (err) {
+      if (err instanceof ApiHttpError) {
+        if (err.status === 401) {
+          setErrorMessage(err.message || 'Invalid email or password.');
+        } else if (err.status === 409) {
+          setErrorMessage(
+            err.message || 'An account with this email already exists. Please sign in instead.'
+          );
+        } else {
+          setErrorMessage(err.message || 'Unable to complete authentication.');
+        }
+      } else {
+        setErrorMessage('Unable to connect to the TIE server. Please try again in a moment.');
+      }
+    } finally {
+      setIsSubmitting(false);
     }
-
-    window.dispatchEvent(new Event(AUTH_EVENT));
-    setErrorMessage('');
-    navigateSpa(returnTo);
   };
 
   return (
@@ -256,13 +278,15 @@ export const AuthPage: React.FC<AuthPageProps> = ({ mode, redirectContext }) => 
               type="password"
               autoComplete={mode === 'register' ? 'new-password' : 'current-password'}
               required
-              minLength={6}
+              minLength={mode === 'register' ? 8 : 1}
               value={password}
               onChange={(e) => {
                 setPassword(e.target.value);
                 if (errorMessage) setErrorMessage('');
               }}
-              placeholder="At least 6 characters"
+              placeholder={
+                mode === 'register' ? 'At least 8 characters' : 'Enter your password'
+              }
               className="w-full rounded-full bg-[#FAF7ED] border border-[#D0D4C8] focus:border-[#57772E] px-5 py-3 text-[15px] text-[#1E1414] placeholder:text-[#664A42]/55 outline-none transition-colors"
             />
           </div>
@@ -275,9 +299,16 @@ export const AuthPage: React.FC<AuthPageProps> = ({ mode, redirectContext }) => 
 
           <button
             type="submit"
-            className="w-full mt-2 rounded-full bg-[#57772E] hover:bg-[#476325] text-white py-3.5 text-[15px] font-medium transition-colors cursor-pointer"
+            disabled={isSubmitting}
+            className="w-full mt-2 rounded-full bg-[#57772E] hover:bg-[#476325] disabled:opacity-60 disabled:cursor-not-allowed text-white py-3.5 text-[15px] font-medium transition-colors cursor-pointer"
           >
-            {mode === 'register' ? 'Create account' : 'Sign in'}
+            {isSubmitting
+              ? mode === 'register'
+                ? 'Creating account...'
+                : 'Signing in...'
+              : mode === 'register'
+                ? 'Create account'
+                : 'Sign in'}
           </button>
         </form>
 

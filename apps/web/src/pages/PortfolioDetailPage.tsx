@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import portfolioIndexRaw from '../data/portfolioIndex.json';
+import { ApiHttpError, apiClient } from '../api/client';
 import { Footer } from '../components/common/Footer';
 import { PreFooterBanner } from '../components/home/PreFooterBanner';
 import {
@@ -8,11 +8,9 @@ import {
   PortfolioDetailData,
   PortfolioDetailModules,
 } from '../components/portfolio/PortfolioDetailModules';
-import { PortfolioCategory, PortfolioIndexData } from '../components/portfolio/types';
+import { PortfolioCategory } from '../components/portfolio/types';
 import { getLenis } from '../utils/smoothScroll';
 import { NotFoundPage } from './NotFoundPage';
-
-const PORTFOLIO_INDEX = portfolioIndexRaw as PortfolioIndexData;
 
 function getUniqueCategories(categories: PortfolioCategory[]): PortfolioCategory[] {
   const seen = new Set<string>();
@@ -30,39 +28,65 @@ export interface PortfolioDetailPageProps {
   slug: string;
 }
 
-export async function fetchPortfolioDetail(slug: string): Promise<PortfolioDetailData> {
-  const res = await fetch(`/data/portfolio/${encodeURIComponent(slug)}.json`);
-  if (!res.ok) {
-    throw new Error(`Project detail "${slug}" not found (${res.status})`);
+type HydratedPortfolioDetailData = PortfolioDetailData & {
+  hidePage?: boolean;
+};
+
+export async function fetchPortfolioDetail(slug: string): Promise<HydratedPortfolioDetailData> {
+  const raw = await apiClient.getPortfolioProject(slug);
+  if (!raw || !raw.slug) {
+    throw new Error(`Project detail "${slug}" not found`);
   }
-  const contentType = res.headers.get('content-type') || '';
-  if (contentType.includes('text/html')) {
-    throw new Error(`Project detail "${slug}" does not exist`);
-  }
-  return (await res.json()) as PortfolioDetailData;
+  const locationObj =
+    raw.coordinates &&
+    typeof raw.coordinates.lat === 'number' &&
+    typeof raw.coordinates.lng === 'number'
+      ? { lat: raw.coordinates.lat, lng: raw.coordinates.lng }
+      : raw.location && typeof raw.location === 'object'
+        ? (raw.location as { lat: number; lng: number })
+        : typeof raw.latitude === 'number' && typeof raw.longitude === 'number'
+          ? { lat: raw.latitude, lng: raw.longitude }
+          : null;
+
+  return {
+    id: String(raw.id || raw.slug),
+    title: String(raw.title || ''),
+    slug: String(raw.slug),
+    readableLocation:
+      typeof raw.readableLocation === 'string'
+        ? raw.readableLocation
+        : typeof raw.location === 'string'
+          ? raw.location
+          : '',
+    hidePage: Boolean(raw.hidePage),
+    location: locationObj,
+    image: String(raw.image || raw.heroImage || raw.heroImageUrl || ''),
+    mobileImage: String(raw.mobileImage || raw.mobileImageUrl || ''),
+    categories: Array.isArray(raw.categories) ? raw.categories : [],
+    pageModules: Array.isArray(raw.pageModules) ? raw.pageModules : [],
+    seo: raw.seo ?? undefined,
+  };
 }
 
 export const PortfolioDetailPage: React.FC<PortfolioDetailPageProps> = ({ slug }) => {
   const cleanSlug = useMemo(() => slug.replace(/^\/+|\/+$/g, '').trim(), [slug]);
 
-  const indexEntry = useMemo(
-    () => PORTFOLIO_INDEX.projects.find((p) => p.slug === cleanSlug),
-    [cleanSlug]
-  );
-
-  const isHiddenOrMissing = !indexEntry || Boolean(indexEntry.hidePage);
-
   const {
     data: project,
     isLoading,
     isError,
-  } = useQuery<PortfolioDetailData>({
+  } = useQuery<HydratedPortfolioDetailData>({
     queryKey: ['portfolio-detail', cleanSlug],
     queryFn: () => fetchPortfolioDetail(cleanSlug),
-    enabled: Boolean(cleanSlug) && !isHiddenOrMissing,
+    enabled: Boolean(cleanSlug),
     staleTime: 30 * 60 * 1000,
-    retry: 1,
+    retry: (failureCount, err) => {
+      if (err instanceof ApiHttpError && err.status === 404) return false;
+      return failureCount < 1;
+    },
   });
+
+  const isHiddenOrMissing = !cleanSlug || Boolean(project?.hidePage);
 
   const categories = useMemo(
     () => getUniqueCategories(project?.categories || []),
@@ -81,15 +105,15 @@ export const PortfolioDetailPage: React.FC<PortfolioDetailPageProps> = ({ slug }
 
   // Đồng bộ document.title theo tên dự án (nhường title cho NotFoundPage khi 404)
   useEffect(() => {
-    if (project?.title) {
+    if (project?.title && !project.hidePage) {
       document.title = `${project.title} — TIE`;
-    } else if (!isHiddenOrMissing && isLoading) {
+    } else if (cleanSlug && isLoading) {
       document.title = 'Portfolio — TIE';
     }
-  }, [project?.title, isHiddenOrMissing, isLoading]);
+  }, [project?.title, project?.hidePage, cleanSlug, isLoading]);
 
-  // Skeleton toàn màn hình sạch sẽ tránh nhấp nháy layout trong lúc tải JSON
-  if (isLoading && !isHiddenOrMissing) {
+  // Skeleton toàn màn hình sạch sẽ tránh nhấp nháy layout trong lúc tải API
+  if (isLoading && Boolean(cleanSlug)) {
     return (
       <div className="bg-[#FAF7ED]">
         <section className="relative w-full h-[100dvh] [overflow:clip] bg-[#484631]">
