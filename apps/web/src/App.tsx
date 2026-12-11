@@ -66,6 +66,9 @@ const SpacePlannerPage = lazy(() =>
 const LandEvaluatorPage = lazy(() =>
   import('./pages/LandEvaluatorPage').then((m) => ({ default: m.LandEvaluatorPage }))
 );
+const MyEvaluationsPage = lazy(() =>
+  import('./pages/MyEvaluationsPage').then((m) => ({ default: m.MyEvaluationsPage }))
+);
 const PortfolioGalleryModal = lazy(() =>
   import('./components/portfolio/PortfolioGalleryModal').then((m) => ({ default: m.PortfolioGalleryModal }))
 );
@@ -170,6 +173,8 @@ export const App: React.FC = () => {
   const isSpacePlannerPage = normalizedPath === '/space-planner';
   const isLandEvaluatorPage =
     normalizedPath === '/tools/land-evaluator' || normalizedPath === '/land-evaluator';
+  const isMyEvaluationsPage =
+    normalizedPath === '/my-evaluations' || normalizedPath === '/account';
   const isAdminRoute =
     normalizedPath === '/admin' || normalizedPath.startsWith('/admin/');
   const isStandalonePage =
@@ -222,6 +227,7 @@ export const App: React.FC = () => {
     !isFieldReportPage &&
     !isWhatIsAStandardPage &&
     !isLandEvaluatorPage &&
+    !isMyEvaluationsPage &&
     !isAdminRoute &&
     !validStandardSlug &&
     !validSolutionSlug;
@@ -463,6 +469,10 @@ export const App: React.FC = () => {
               <Suspense fallback={<div className="min-h-screen bg-[#FAF7ED]" />}>
                 <LandEvaluatorPage />
               </Suspense>
+            ) : isMyEvaluationsPage ? (
+              <Suspense fallback={<div className="min-h-screen bg-[#FAF7ED]" />}>
+                <MyEvaluationsPage />
+              </Suspense>
             ) : isQuizSuccess ? (
               <Suspense fallback={<div className="min-h-screen bg-[#FAF7ED]" />}>
                 <QuizSuccessPage />
@@ -577,6 +587,7 @@ export const App: React.FC = () => {
         !isQuizSuccess &&
         !isCoreStaticPage &&
         !isFieldReportPage &&
+        !isMyEvaluationsPage &&
         !isNotFoundPage && (
         <div className="relative z-20">
           {!isStandalonePage && <PreFooterBanner />}

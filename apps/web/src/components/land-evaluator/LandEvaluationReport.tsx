@@ -6,10 +6,13 @@ import {
   CheckCircle2,
   Copy,
   Cpu,
+  FileDown,
+  GitCompareArrows,
   ShieldAlert,
   Sparkles,
 } from 'lucide-react';
 import type { LandEvaluationReportDto } from '../../api/types';
+import { printSingleDossier } from './printableDossier';
 import {
   ENERGY_PACKAGE_LABELS,
   formatCurrencyUsd,
@@ -24,6 +27,10 @@ export interface LandEvaluationReportProps {
   report: LandEvaluationReportDto | null;
   isEvaluating: boolean;
   onNavigateSpa: (targetPath: string) => void;
+  isPinnedForCompare?: boolean;
+  canPinMore?: boolean;
+  onTogglePinCompare?: (referenceCode: string) => void;
+  onExportPdf?: (report: LandEvaluationReportDto) => void;
 }
 
 function getSeverityBadge(severity: string): { box: string; label: string } {
@@ -50,6 +57,10 @@ export const LandEvaluationReport: React.FC<LandEvaluationReportProps> = ({
   report,
   isEvaluating,
   onNavigateSpa,
+  isPinnedForCompare = false,
+  canPinMore = true,
+  onTogglePinCompare,
+  onExportPdf,
 }) => {
   const [copiedRef, setCopiedRef] = useState(false);
 
@@ -154,6 +165,43 @@ export const LandEvaluationReport: React.FC<LandEvaluationReportProps> = ({
                   <span>Copy Share Link</span>
                 </>
               )}
+            </button>
+
+            {onTogglePinCompare && (
+              <button
+                type="button"
+                disabled={!isPinnedForCompare && !canPinMore}
+                onClick={() => onTogglePinCompare(report.referenceCode)}
+                className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full border text-[12px] font-medium transition-colors cursor-pointer disabled:opacity-50 ${
+                  isPinnedForCompare
+                    ? 'bg-[#D5E798] border-[#57772E] text-[#0C310A]'
+                    : 'bg-[#FAF7ED] hover:bg-[#EDF4D4] border-[#D0D4C8] text-[#0C310A]'
+                }`}
+              >
+                <GitCompareArrows className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>
+                  {isPinnedForCompare
+                    ? 'Pinned to Compare'
+                    : canPinMore
+                      ? 'Pin to Compare'
+                      : 'Compare Full (3)'}
+                </span>
+              </button>
+            )}
+
+            <button
+              type="button"
+              onClick={() => {
+                if (onExportPdf) {
+                  onExportPdf(report);
+                } else {
+                  printSingleDossier(report);
+                }
+              }}
+              className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#0C310A] hover:bg-[#174814] border border-[#0C310A] text-[12px] font-medium text-[#FAF7ED] transition-colors cursor-pointer"
+            >
+              <FileDown className="w-3.5 h-3.5 text-[#D5E798]" aria-hidden="true" />
+              <span>Export PDF Report</span>
             </button>
           </div>
 

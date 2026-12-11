@@ -377,4 +377,76 @@ export class EstimatorService {
       },
     };
   }
+
+  /**
+   * 3. GET /api/v1/estimator/mine
+   */
+  async getMyEstimates(userId: string, query: { page?: number; limit?: number } = {}) {
+    const page = query.page ?? 1;
+    const limit = query.limit ?? 20;
+
+    if (!this.prisma.isConnected) {
+      return {
+        items: [],
+        meta: {
+          total: 0,
+          page,
+          limit,
+          totalPages: 1,
+        },
+      };
+    }
+
+    const where = { userId };
+    const [total, rows] = await this.prisma.$transaction([
+      this.prisma.projectEstimate.count({ where }),
+      this.prisma.projectEstimate.findMany({
+        where,
+        orderBy: { createdAt: 'desc' },
+        skip: (page - 1) * limit,
+        take: limit,
+        include: {
+          standardPlan: {
+            select: { id: true, slug: true, name: true, sqftArea: true },
+          },
+          housingSolution: {
+            select: { id: true, slug: true, name: true },
+          },
+        },
+      }),
+    ]);
+
+    return {
+      items: rows.map((row) => {
+        const cb =
+          row.costBreakdown && typeof row.costBreakdown === 'object'
+            ? (row.costBreakdown as Record<string, unknown>)
+            : {};
+        const rawTotal = cb.grandTotalCost ?? cb.total_cost ?? 0;
+        const totalCost = Number.isFinite(Number(rawTotal)) ? Number(rawTotal) : 0;
+
+        return {
+          id: row.id,
+          referenceCode: row.referenceCode,
+          clientName: row.clientName,
+          clientEmail: row.clientEmail,
+          clientPhone: row.clientPhone,
+          landStatus: row.landStatus,
+          landEvaluationId: row.landEvaluationId,
+          standardPlan: row.standardPlan,
+          housingSolution: row.housingSolution,
+          customConfig: row.customConfig,
+          costBreakdown: row.costBreakdown,
+          totalCost,
+          createdAt: row.createdAt,
+        };
+      }),
+      meta: {
+        total,
+        page,
+        limit,
+        totalPages: Math.max(1, Math.ceil(total / limit)),
+      },
+    };
+  }
 }

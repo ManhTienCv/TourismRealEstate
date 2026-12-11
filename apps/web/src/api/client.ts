@@ -37,9 +37,11 @@ import type {
   GuideArticleSummary,
   GuideCategoryItem,
   LandEvaluationReportDto,
+  LandComparisonResponseDto,
   LandParcelDto,
   LandReportArticleDto,
   LandReportNoteDto,
+  MyEstimateItemDto,
   PaginatedResponse,
   PortfolioQueryParams,
   SpacePlanItem,
@@ -1093,6 +1095,53 @@ export const apiClient = {
       );
     }
     return (await res.json()) as LandEvaluationReportDto;
+  },
+
+  async getMyLandEvaluations(filters?: {
+    page?: number;
+    limit?: number;
+  }): Promise<PaginatedResponse<LandEvaluationReportDto>> {
+    const qs = buildQueryString(filters as Record<string, unknown>);
+    const res = await fetchWithAuth(`${API_BASE}/v1/land-evaluations/mine${qs}`, {
+      method: 'GET',
+    });
+    if (!res.ok) {
+      throw new ApiHttpError(
+        res.status,
+        await extractErrorMessage(res, 'Failed to load your saved land evaluations')
+      );
+    }
+    return (await res.json()) as PaginatedResponse<LandEvaluationReportDto>;
+  },
+
+  async compareLandEvaluations(refs: string[]): Promise<LandComparisonResponseDto> {
+    const normalized = refs.map((r) => r.trim().toUpperCase()).filter(Boolean);
+    const qs = buildQueryString({ refs: normalized.join(',') });
+    const res = await fetch(`${API_BASE}/v1/land-evaluations/compare${qs}`);
+    if (!res.ok) {
+      throw new ApiHttpError(
+        res.status,
+        await extractErrorMessage(res, 'Failed to compare land evaluation reports')
+      );
+    }
+    return (await res.json()) as LandComparisonResponseDto;
+  },
+
+  async getMyEstimates(filters?: {
+    page?: number;
+    limit?: number;
+  }): Promise<PaginatedResponse<MyEstimateItemDto>> {
+    const qs = buildQueryString(filters as Record<string, unknown>);
+    const res = await fetchWithAuth(`${API_BASE}/v1/estimator/mine${qs}`, {
+      method: 'GET',
+    });
+    if (!res.ok) {
+      throw new ApiHttpError(
+        res.status,
+        await extractErrorMessage(res, 'Failed to load your saved project estimates')
+      );
+    }
+    return (await res.json()) as PaginatedResponse<MyEstimateItemDto>;
   },
 
   // =========================================================================

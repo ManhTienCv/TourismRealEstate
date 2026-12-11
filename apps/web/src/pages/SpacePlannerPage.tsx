@@ -613,6 +613,13 @@ export const SpacePlannerPage: React.FC = () => {
                 TIE Tools
               </a>
               <a
+                href="/my-evaluations"
+                onClick={(e) => handleSpaLink(e, '/my-evaluations')}
+                className="text-[#664A42] hover:text-[#0C310A] transition-colors no-underline"
+              >
+                My Dossier
+              </a>
+              <a
                 href="/"
                 onClick={(e) => handleSpaLink(e, '/')}
                 className="text-[#664A42] hover:text-[#0C310A] transition-colors no-underline"
@@ -623,6 +630,13 @@ export const SpacePlannerPage: React.FC = () => {
           </div>
 
           <div className="flex items-center gap-3 text-[13.5px]">
+            <a
+              href="/my-evaluations"
+              onClick={(e) => handleSpaLink(e, '/my-evaluations')}
+              className="sm:hidden px-3 py-1.5 rounded-full bg-[#EDF4D4] border border-[#57772E]/30 text-[12px] font-medium text-[#0C310A] no-underline"
+            >
+              My Dossier
+            </a>
             <span className="px-3.5 py-1.5 rounded-full bg-[#FFFDF6] border border-[#D0D4C8] text-[#0C310A] max-w-[200px] truncate">
               {authUser.email}
             </span>

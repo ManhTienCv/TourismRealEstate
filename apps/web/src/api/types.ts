@@ -488,3 +488,45 @@ export interface CreateAdminParcelInput {
 }
 
 export type UpdateAdminParcelInput = Partial<CreateAdminParcelInput>;
+
+// =========================================================================
+// Phase 7 — Parcel Comparison & Personal Account Dossier Types
+// =========================================================================
+export interface LandComparisonHighlightsDto {
+  highestOverallScoreRef: string;
+  highestTopographyRef: string;
+  highestEcologyRef: string;
+  highestInfrastructureRef: string;
+  lowestGrandTotalCostRef: string;
+  lowestSlopeRef: string;
+}
+
+export interface LandComparisonResponseDto {
+  items: LandEvaluationReportDto[];
+  highlights: LandComparisonHighlightsDto;
+}
+
+export interface MyEstimateItemDto {
+  id: string;
+  referenceCode: string;
+  clientName: string;
+  clientEmail: string;
+  clientPhone: string | null;
+  landStatus: string;
+  landEvaluationId: string | null;
+  standardPlan: {
+    id: string;
+    slug: string;
+    name: string;
+    sqftArea: number;
+  } | null;
+  housingSolution: {
+    id: string;
+    slug: string;
+    name: string;
+  } | null;
+  customConfig: Record<string, unknown>;
+  costBreakdown: Record<string, unknown>;
+  totalCost: number;
+  createdAt: string;
+}

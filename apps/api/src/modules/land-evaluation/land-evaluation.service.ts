@@ -10,6 +10,7 @@ import { parseBboxParam, parseRadiusParams } from '../../common/spatial-query.ut
 import { PrismaService } from '../../prisma/prisma.service';
 import { MlScoringService } from '../ml-scoring/ml-scoring.service';
 import { EvaluateLandDto } from './dto/evaluate-land.dto';
+import { MyEvaluationsQueryDto } from './dto/compare-evaluations.dto';
 import { LandParcelsFilterDto } from './dto/land-parcels-filter.dto';
 
 const OFFLINE_PARCELS_FALLBACK = [
@@ -700,8 +701,265 @@ export class LandEvaluationService {
     return offlineRecord;
   }
 
+  private async fetchBoundaryMap(
+    parcelIds: string[]
+  ): Promise<Map<string, Record<string, unknown>>> {
+    const map = new Map<string, Record<string, unknown>>();
+    const uniqueIds = Array.from(new Set(parcelIds.filter(Boolean)));
+    if (!this.prisma.isConnected || uniqueIds.length === 0) {
+      return map;
+    }
+
+    const geoRows = await this.prisma.$queryRaw<
+      Array<{ id: string; geojson: string | null }>
+    >(Prisma.sql`
+      SELECT id, ST_AsGeoJSON(boundary)::text AS "geojson"
+      FROM land_parcels
+      WHERE id IN (${Prisma.join(uniqueIds)})
+        AND boundary IS NOT NULL
+    `);
+
+    for (const row of geoRows) {
+      if (row.geojson) {
+        try {
+          map.set(row.id, JSON.parse(row.geojson) as Record<string, unknown>);
+        } catch {
+          // Ignore malformed JSON
+        }
+      }
+    }
+
+    return map;
+  }
+
+  private serializeEvaluationRecord(
+    found: any,
+    boundaryGeoJson: Record<string, unknown> | null
+  ) {
+    const subObj = (found.subScoresJson || {}) as Record<string, any>;
+    const storedAppliedGis =
+      subObj.appliedGisFeatures && typeof subObj.appliedGisFeatures === 'object'
+        ? subObj.appliedGisFeatures
+        : {
+            elevationM: Number(found.landParcel.elevationM),
+            slopeDeg: Number(found.landParcel.slopeDeg),
+            aspectDeg: Number(found.landParcel.aspectDeg ?? 165),
+            ndvi: Number(found.landParcel.ndvi),
+            mndwi: Number(found.landParcel.mndwi),
+            distRoadM: Number(found.landParcel.distRoadM),
+            distPowerM: Number(found.landParcel.distPowerM),
+            distWaterM: Number(found.landParcel.distWaterM ?? 300),
+            floodRiskIndex: Number(found.landParcel.floodRiskIndex ?? 0.05),
+          };
+    const effectiveParcelView = {
+      ...found.landParcel,
+      ...(subObj.appliedAreaM2 !== undefined ? { areaM2: Number(subObj.appliedAreaM2) } : {}),
+      ...(subObj.appliedRegionCode ? { regionCode: String(subObj.appliedRegionCode) } : {}),
+      ...storedAppliedGis,
+    };
+
+    return {
+      id: found.id,
+      referenceCode: found.referenceCode,
+      engineMode: found.engineMode,
+      modelVersion: found.modelVersion,
+      userId: found.userId,
+      parcel: this.serializeParcel(effectiveParcelView, boundaryGeoJson),
+      appliedGisFeatures: storedAppliedGis,
+      suitability: {
+        overallScore: Number(found.suitabilityScore),
+        grade: found.grade,
+        buildable: subObj.buildable ?? Number(found.suitabilityScore) >= 45,
+        subScores: {
+          topography: Number(subObj.topography ?? 0),
+          landscapeEcology: Number(subObj.landscapeEcology ?? 0),
+          infrastructureAccess: Number(subObj.infrastructureAccess ?? 0),
+        },
+        riskFlags: Array.isArray(subObj.riskFlags) ? subObj.riskFlags : [],
+        featureContributions: Array.isArray(subObj.featureContributions)
+          ? subObj.featureContributions
+          : [],
+      },
+      recommendedPlan: {
+        id: found.recommendedPlan.id,
+        slug: found.recommendedPlan.slug,
+        name: found.recommendedPlan.name,
+        sqftArea: found.recommendedPlan.sqftArea,
+        bedrooms: Number(found.recommendedPlan.bedrooms),
+        bathrooms: Number(found.recommendedPlan.bathrooms),
+        baseCostPerSqft: Number(found.recommendedPlan.baseCostPerSqft),
+        exteriorImageUrl: found.recommendedPlan.exteriorImageUrl,
+        axon3dImageUrl: found.recommendedPlan.axon3dImageUrl,
+      },
+      recommendations: Array.isArray(found.rankedPlansJson) ? found.rankedPlansJson : [],
+      costEstimate: found.costEstimateJson,
+      createdAt: found.createdAt,
+    };
+  }
+
+  async getMyEvaluations(userId: string, query: MyEvaluationsQueryDto = {}) {
+    const page = query.page ?? 1;
+    const limit = query.limit ?? 20;
+
+    if (this.prisma.isConnected) {
+      const where: Prisma.LandSuitabilityEvaluationWhereInput = { userId };
+      const [total, rows] = await this.prisma.$transaction([
+        this.prisma.landSuitabilityEvaluation.count({ where }),
+        this.prisma.landSuitabilityEvaluation.findMany({
+          where,
+          orderBy: { createdAt: 'desc' },
+          skip: (page - 1) * limit,
+          take: limit,
+          include: {
+            landParcel: true,
+            recommendedPlan: true,
+          },
+        }),
+      ]);
+
+      const boundaryMap = await this.fetchBoundaryMap(rows.map((r) => r.landParcelId));
+
+      return {
+        items: rows.map((row) =>
+          this.serializeEvaluationRecord(row, boundaryMap.get(row.landParcelId) ?? null)
+        ),
+        meta: {
+          total,
+          page,
+          limit,
+          totalPages: Math.max(1, Math.ceil(total / limit)),
+        },
+      };
+    }
+
+    const matching = Array.from(this.offlineEvaluations.values())
+      .filter((item) => item.userId === userId)
+      .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
+    const total = matching.length;
+    const start = (page - 1) * limit;
+    return {
+      items: matching.slice(start, start + limit),
+      meta: {
+        total,
+        page,
+        limit,
+        totalPages: Math.max(1, Math.ceil(total / limit)),
+      },
+    };
+  }
+
+  async compareEvaluations(rawRefs: string) {
+    const seen = new Set<string>();
+    const refs: string[] = [];
+    for (const part of String(rawRefs || '').split(',')) {
+      const normalized = part.trim().toUpperCase();
+      if (!normalized || seen.has(normalized)) continue;
+      seen.add(normalized);
+      refs.push(normalized);
+    }
+
+    if (refs.length < 2 || refs.length > 3) {
+      throw new BadRequestException(
+        'Provide between 2 and 3 unique evaluation reference codes to compare.'
+      );
+    }
+
+    let orderedItems: any[] = [];
+
+    if (this.prisma.isConnected) {
+      const rows = await this.prisma.landSuitabilityEvaluation.findMany({
+        where: {
+          referenceCode: { in: refs },
+        },
+        include: {
+          landParcel: true,
+          recommendedPlan: true,
+        },
+      });
+
+      const byCode = new Map<string, any>();
+      for (const row of rows) {
+        byCode.set(row.referenceCode.toUpperCase(), row);
+      }
+
+      const missingRefs = refs.filter((code) => !byCode.has(code));
+      if (missingRefs.length > 0) {
+        throw new NotFoundException({
+          message: `Land evaluation reference code(s) not found: ${missingRefs.join(', ')}`,
+          missingRefs,
+        });
+      }
+
+      const boundaryMap = await this.fetchBoundaryMap(rows.map((r) => r.landParcelId));
+      orderedItems = refs.map((code) => {
+        const row = byCode.get(code);
+        return this.serializeEvaluationRecord(
+          row,
+          boundaryMap.get(row.landParcelId) ?? null
+        );
+      });
+    } else {
+      const missingRefs = refs.filter((code) => !this.offlineEvaluations.has(code));
+      if (missingRefs.length > 0) {
+        throw new NotFoundException({
+          message: `Land evaluation reference code(s) not found: ${missingRefs.join(', ')}`,
+          missingRefs,
+        });
+      }
+      orderedItems = refs.map((code) => this.offlineEvaluations.get(code));
+    }
+
+    const pickMaxRef = (selector: (item: any) => number): string => {
+      let best = orderedItems[0];
+      let bestVal = selector(best);
+      for (let i = 1; i < orderedItems.length; i += 1) {
+        const val = selector(orderedItems[i]);
+        if (val > bestVal) {
+          bestVal = val;
+          best = orderedItems[i];
+        }
+      }
+      return best.referenceCode;
+    };
+
+    const pickMinRef = (selector: (item: any) => number): string => {
+      let best = orderedItems[0];
+      let bestVal = selector(best);
+      for (let i = 1; i < orderedItems.length; i += 1) {
+        const val = selector(orderedItems[i]);
+        if (val < bestVal) {
+          bestVal = val;
+          best = orderedItems[i];
+        }
+      }
+      return best.referenceCode;
+    };
+
+    return {
+      items: orderedItems,
+      highlights: {
+        highestOverallScoreRef: pickMaxRef((it) => Number(it.suitability?.overallScore ?? 0)),
+        highestTopographyRef: pickMaxRef((it) =>
+          Number(it.suitability?.subScores?.topography ?? 0)
+        ),
+        highestEcologyRef: pickMaxRef((it) =>
+          Number(it.suitability?.subScores?.landscapeEcology ?? 0)
+        ),
+        highestInfrastructureRef: pickMaxRef((it) =>
+          Number(it.suitability?.subScores?.infrastructureAccess ?? 0)
+        ),
+        lowestGrandTotalCostRef: pickMinRef((it) =>
+          Number(it.costEstimate?.grandTotalCost ?? Number.POSITIVE_INFINITY)
+        ),
+        lowestSlopeRef: pickMinRef((it) =>
+          Number(it.appliedGisFeatures?.slopeDeg ?? it.parcel?.slopeDeg ?? Number.POSITIVE_INFINITY)
+        ),
+      },
+    };
+  }
+
   async getEvaluationByReferenceCode(referenceCode: string) {
-    const code = referenceCode.trim();
+    const code = referenceCode.trim().toUpperCase();
 
     if (this.prisma.isConnected) {
       const found = await this.prisma.landSuitabilityEvaluation.findUnique({
@@ -718,82 +976,11 @@ export class LandEvaluationService {
         );
       }
 
-      let boundaryGeoJson: Record<string, unknown> | null = null;
-      const geoRows = await this.prisma.$queryRaw<Array<{ geojson: string | null }>>(
-        Prisma.sql`
-          SELECT ST_AsGeoJSON(boundary)::text AS "geojson"
-          FROM land_parcels
-          WHERE id = ${found.landParcelId}
-            AND boundary IS NOT NULL
-        `
+      const boundaryMap = await this.fetchBoundaryMap([found.landParcelId]);
+      return this.serializeEvaluationRecord(
+        found,
+        boundaryMap.get(found.landParcelId) ?? null
       );
-      if (geoRows[0]?.geojson) {
-        try {
-          boundaryGeoJson = JSON.parse(geoRows[0].geojson);
-        } catch {
-          boundaryGeoJson = null;
-        }
-      }
-
-      const subObj = (found.subScoresJson || {}) as Record<string, any>;
-      const storedAppliedGis =
-        subObj.appliedGisFeatures && typeof subObj.appliedGisFeatures === 'object'
-          ? subObj.appliedGisFeatures
-          : {
-              elevationM: Number(found.landParcel.elevationM),
-              slopeDeg: Number(found.landParcel.slopeDeg),
-              aspectDeg: Number(found.landParcel.aspectDeg ?? 165),
-              ndvi: Number(found.landParcel.ndvi),
-              mndwi: Number(found.landParcel.mndwi),
-              distRoadM: Number(found.landParcel.distRoadM),
-              distPowerM: Number(found.landParcel.distPowerM),
-              distWaterM: Number(found.landParcel.distWaterM ?? 300),
-              floodRiskIndex: Number(found.landParcel.floodRiskIndex ?? 0.05),
-            };
-      const effectiveParcelView = {
-        ...found.landParcel,
-        ...(subObj.appliedAreaM2 !== undefined ? { areaM2: Number(subObj.appliedAreaM2) } : {}),
-        ...(subObj.appliedRegionCode ? { regionCode: String(subObj.appliedRegionCode) } : {}),
-        ...storedAppliedGis,
-      };
-
-      return {
-        id: found.id,
-        referenceCode: found.referenceCode,
-        engineMode: found.engineMode,
-        modelVersion: found.modelVersion,
-        userId: found.userId,
-        parcel: this.serializeParcel(effectiveParcelView, boundaryGeoJson),
-        appliedGisFeatures: storedAppliedGis,
-        suitability: {
-          overallScore: found.suitabilityScore,
-          grade: found.grade,
-          buildable: subObj.buildable ?? found.suitabilityScore >= 45,
-          subScores: {
-            topography: Number(subObj.topography ?? 0),
-            landscapeEcology: Number(subObj.landscapeEcology ?? 0),
-            infrastructureAccess: Number(subObj.infrastructureAccess ?? 0),
-          },
-          riskFlags: Array.isArray(subObj.riskFlags) ? subObj.riskFlags : [],
-          featureContributions: Array.isArray(subObj.featureContributions)
-            ? subObj.featureContributions
-            : [],
-        },
-        recommendedPlan: {
-          id: found.recommendedPlan.id,
-          slug: found.recommendedPlan.slug,
-          name: found.recommendedPlan.name,
-          sqftArea: found.recommendedPlan.sqftArea,
-          bedrooms: Number(found.recommendedPlan.bedrooms),
-          bathrooms: Number(found.recommendedPlan.bathrooms),
-          baseCostPerSqft: Number(found.recommendedPlan.baseCostPerSqft),
-          exteriorImageUrl: found.recommendedPlan.exteriorImageUrl,
-          axon3dImageUrl: found.recommendedPlan.axon3dImageUrl,
-        },
-        recommendations: Array.isArray(found.rankedPlansJson) ? found.rankedPlansJson : [],
-        costEstimate: found.costEstimateJson,
-        createdAt: found.createdAt,
-      };
     }
 
     const offline = this.offlineEvaluations.get(code);

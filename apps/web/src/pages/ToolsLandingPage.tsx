@@ -334,6 +334,32 @@ export const ToolsLandingPage: React.FC = () => {
               );
             })}
           </div>
+
+          {/* Saved Dossier & Account History Banner */}
+          <div className="mt-6">
+            <a
+              href="/my-evaluations"
+              onClick={(e) => handleSpaLink(e, '/my-evaluations')}
+              className="group bg-[#FFFDF6] border border-[#D0D4C8] hover:border-[#57772E] rounded-[20px] p-6 md:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-5 transition-colors no-underline"
+            >
+              <div className="space-y-1.5 max-w-[740px]">
+                <span className="inline-block text-[12px] px-3 py-1 rounded-full bg-[#EDF4D4] border border-[#57772E]/30 text-[#0C310A] font-medium">
+                  Account Dossier
+                </span>
+                <h3 className="huts-h5 text-[#0C310A] group-hover:!text-[#57772E] transition-colors">
+                  Saved Dossier &amp; History
+                </h3>
+                <p className="huts-p text-[#664A42] leading-[1.55]">
+                  Reopen your saved AI land evaluations, compare 2–3 parcels side-by-side, export
+                  A4 feasibility PDFs, and review locked Space Plans &amp; Pro-Forma estimates.
+                </p>
+              </div>
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#0C310A] group-hover:bg-[#57772E] text-[#FAF7ED] px-5 py-2.5 text-[13.5px] font-medium transition-colors shrink-0 self-start sm:self-center">
+                <span>Open My Dossier</span>
+                <span aria-hidden="true">→</span>
+              </span>
+            </a>
+          </div>
         </section>
 
         {/* Section 2: #pricing ($29 / month single plan) */}

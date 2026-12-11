@@ -20,7 +20,9 @@ import { JwtUserPayload } from '../auth/auth.constants';
 import { CurrentUser } from '../auth/current-user.decorator';
 import { OptionalJwtAuthGuard } from '../auth/optional-jwt-auth.guard';
 import { EvaluateLandDto } from './dto/evaluate-land.dto';
+import { CompareEvaluationsDto, MyEvaluationsQueryDto } from './dto/compare-evaluations.dto';
 import { LandParcelsFilterDto } from './dto/land-parcels-filter.dto';
+import { JwtAuthGuard } from '../auth/jwt-auth.guard';
 import { LandEvaluationService } from './land-evaluation.service';
 
 @ApiTags('Land Evaluations (PostGIS GIS Picker & Machine Learning Engine)')
@@ -39,6 +41,36 @@ export class LandEvaluationController {
   @ApiResponse({ status: 400, description: 'Invalid spatial bbox or radius query parameters' })
   async getParcels(@Query() filterDto: LandParcelsFilterDto) {
     return this.landEvaluationService.getParcels(filterDto);
+  }
+
+  // Declared BEFORE :referenceCode so "/land-evaluations/mine" is never swallowed
+  @Get('mine')
+  @UseGuards(JwtAuthGuard)
+  @ApiBearerAuth()
+  @ApiOperation({
+    summary: 'List saved Land Suitability Evaluations owned by the authenticated user',
+  })
+  @ApiResponse({ status: 200, description: 'Paginated list of user-owned land evaluations' })
+  @ApiResponse({ status: 401, description: 'Missing or invalid Bearer token' })
+  async getMyEvaluations(
+    @CurrentUser() user: JwtUserPayload,
+    @Query() query: MyEvaluationsQueryDto
+  ) {
+    return this.landEvaluationService.getMyEvaluations(user.sub, query);
+  }
+
+  // Declared BEFORE :referenceCode so "/land-evaluations/compare" is never swallowed
+  @Get('compare')
+  @ApiOperation({
+    summary: 'Compare 2 to 3 saved Land Suitability Evaluation reports side-by-side',
+    description:
+      'Accepts comma-separated reference codes in ?refs=REF1,REF2[,REF3], returns reports in requested order alongside computed best-in-category highlights.',
+  })
+  @ApiResponse({ status: 200, description: 'Ordered comparison reports and computed highlights' })
+  @ApiResponse({ status: 400, description: 'Fewer than 2 or more than 3 unique reference codes' })
+  @ApiResponse({ status: 404, description: 'One or more reference codes were not found' })
+  async compareEvaluations(@Query() query: CompareEvaluationsDto) {
+    return this.landEvaluationService.compareEvaluations(query.refs);
   }
 
   @Post('evaluate')
