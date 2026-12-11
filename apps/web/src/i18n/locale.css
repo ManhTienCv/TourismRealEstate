@@ -1,0 +1,29 @@
+/*
+ * Isolated Vietnamese typography rules for TIE Phase 8.
+ * Strictly scoped to [data-tie-locale="vi"] so Visual Freeze v1 public pages
+ * (HomePage, MegaMenuNavbar, PreFooterBanner, Footer) retain HW Cigars & ABC Walter Neue untouched.
+ */
+[data-tie-locale="vi"],
+[data-tie-locale="vi"] *:not(.font-mono):not(code):not(pre):not(svg):not(svg *) {
+  font-family: 'Be Vietnam Pro', system-ui, -apple-system, BlinkMacSystemFont, sans-serif !important;
+}
+
+[data-tie-locale="vi"] .font-mono,
+[data-tie-locale="vi"] code,
+[data-tie-locale="vi"] pre {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace !important;
+}
+
+[data-tie-locale="vi"] h1,
+[data-tie-locale="vi"] h2,
+[data-tie-locale="vi"] h3,
+[data-tie-locale="vi"] h4,
+[data-tie-locale="vi"] h5,
+[data-tie-locale="vi"] .huts-h1,
+[data-tie-locale="vi"] .huts-h2,
+[data-tie-locale="vi"] .huts-h3,
+[data-tie-locale="vi"] .huts-h4,
+[data-tie-locale="vi"] .huts-h5 {
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}

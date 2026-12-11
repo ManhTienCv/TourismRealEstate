@@ -12,16 +12,22 @@ import {
   Sparkles,
 } from 'lucide-react';
 import type { LandEvaluationReportDto } from '../../api/types';
-import { printSingleDossier } from './printableDossier';
 import {
-  ENERGY_PACKAGE_LABELS,
-  formatCurrencyUsd,
-  formatFeatureLabel,
-  formatStandardHref,
-  FOUNDATION_LABELS,
-  GRADE_META,
-  STANDARD_PLAN_LABELS,
-} from './types';
+  formatDualCurrency,
+  formatMoney,
+  getEnergyPackageLabel,
+  getExchangeRateNote,
+  getFeatureLabelLocalized,
+  getFinishTierLabel,
+  getFoundationLabel,
+  getGradeMetaLocalized,
+  getPlanRationaleLocalized,
+  getRiskFlagMessageLocalized,
+  getRiskSeverityLocalized,
+  useLocale,
+} from '../../i18n';
+import { printSingleDossier } from './printableDossier';
+import { formatStandardHref, STANDARD_PLAN_LABELS } from './types';
 
 export interface LandEvaluationReportProps {
   report: LandEvaluationReportDto | null;
@@ -33,26 +39,6 @@ export interface LandEvaluationReportProps {
   onExportPdf?: (report: LandEvaluationReportDto) => void;
 }
 
-function getSeverityBadge(severity: string): { box: string; label: string } {
-  const lower = (severity || '').toLowerCase();
-  if (lower === 'high' || lower === 'critical') {
-    return {
-      box: 'bg-[#FDE8E4] border-[#B4432C]/35 text-[#8A2616]',
-      label: 'High Priority',
-    };
-  }
-  if (lower === 'medium' || lower === 'warning') {
-    return {
-      box: 'bg-[#FEF3C7] border-[#D97706]/35 text-[#854D0E]',
-      label: 'Moderate Notice',
-    };
-  }
-  return {
-    box: 'bg-[#EDF4D4]/70 border-[#57772E]/30 text-[#0C310A]',
-    label: 'Advisory',
-  };
-}
-
 export const LandEvaluationReport: React.FC<LandEvaluationReportProps> = ({
   report,
   isEvaluating,
@@ -62,6 +48,9 @@ export const LandEvaluationReport: React.FC<LandEvaluationReportProps> = ({
   onTogglePinCompare,
   onExportPdf,
 }) => {
+  const { locale, currency } = useLocale();
+  const isVi = locale === 'vi';
+  const numLocale = isVi ? 'vi-VN' : 'en-US';
   const [copiedRef, setCopiedRef] = useState(false);
 
   const handleCopyShareLink = async () => {
@@ -94,26 +83,26 @@ export const LandEvaluationReport: React.FC<LandEvaluationReportProps> = ({
       <aside className="bg-[#FFFDF6] border border-[#D0D4C8] rounded-[24px] p-7 sm:p-9 text-left space-y-4">
         <span className="inline-flex items-center gap-2 rounded-full bg-[#EDF4D4] px-3.5 py-1 text-[12px] font-medium text-[#0C310A]">
           <Sparkles className="w-3.5 h-3.5 text-[#57772E]" aria-hidden="true" />
-          <span>Ready for Spatial ML Scoring</span>
+          <span>
+            {isVi ? 'Sẵn sàng chấm điểm AI Không gian' : 'Ready for Spatial ML Scoring'}
+          </span>
         </span>
         <h2 className="font-serif text-[26px] leading-[1.2] text-[#0C310A]">
-          Select a parcel or drop a custom pin to generate an AI Feasibility &amp; Pro-Forma Report.
+          {isVi
+            ? 'Chọn một thửa đất hoặc chấm tọa độ tùy chọn để tạo Báo cáo Khả thi & Dự toán AI.'
+            : 'Select a parcel or drop a custom pin to generate an AI Feasibility & Pro-Forma Report.'}
         </h2>
         <p className="text-[14.5px] leading-[1.6] text-[#664A42]">
-          Our 3-tier engine extracts PostGIS topography &amp; Sentinel-2 metrics, runs Random Forest
-          suitability + Standard classification alongside Gradient Boosting site-prep regression
-          (&lt; 5% target variance), and returns an explainable build recommendation.
+          {isVi
+            ? 'Hệ thống 3 tầng tự động trích xuất địa hình DEM & viễn thám Sentinel-2 từ PostGIS, chạy mô hình Random Forest chấm điểm + đề xuất mẫu nhà kết hợp Gradient Boosting dự toán mặt bằng (sai số mục tiêu < 5%).'
+            : 'Our 3-tier engine extracts PostGIS topography & Sentinel-2 metrics, runs Random Forest suitability + Standard classification alongside Gradient Boosting site-prep regression (< 5% target variance), and returns an explainable build recommendation.'}
         </p>
       </aside>
     );
   }
 
   const isLiveMl = report.engineMode === 'ml-random-forest';
-  const gradeInfo = GRADE_META[report.suitability.grade] || {
-    short: report.suitability.grade,
-    label: 'Evaluated Site',
-    badgeClass: 'bg-[#FAF7ED] text-[#0C310A] border-[#D0D4C8]',
-  };
+  const gradeInfo = getGradeMetaLocalized(report.suitability.grade, locale);
   const applied = report.appliedGisFeatures || report.parcel;
   const contributions = [...(report.suitability.featureContributions || [])]
     .sort((a, b) => b.impact - a.impact)
@@ -121,13 +110,18 @@ export const LandEvaluationReport: React.FC<LandEvaluationReportProps> = ({
   const maxContribution = Math.max(0.01, ...contributions.map((c) => c.impact));
 
   const subScoreItems = [
-    { label: 'Topography (DEM)', value: report.suitability.subScores.topography },
     {
-      label: 'Landscape & Ecology (NDVI / MNDWI)',
+      label: isVi ? 'Địa hình & Độ dốc (DEM)' : 'Topography (DEM)',
+      value: report.suitability.subScores.topography,
+    },
+    {
+      label: isVi
+        ? 'Cảnh quan & Sinh thái (NDVI / MNDWI)'
+        : 'Landscape & Ecology (NDVI / MNDWI)',
       value: report.suitability.subScores.landscapeEcology,
     },
     {
-      label: 'Infrastructure Access',
+      label: isVi ? 'Khả năng kết nối Hạ tầng' : 'Infrastructure Access',
       value: report.suitability.subScores.infrastructureAccess,
     },
   ];
@@ -140,13 +134,37 @@ export const LandEvaluationReport: React.FC<LandEvaluationReportProps> = ({
     onNavigateSpa(href);
   };
 
+  const renderDualPrice = (usdAmount: number, bold = false, accent = false) => {
+    const { primary, usdReference } = formatDualCurrency(usdAmount, currency, locale, {
+      compact: false,
+    });
+    return (
+      <div className="text-right shrink-0">
+        <span
+          className={`block tabular-nums ${
+            accent ? 'font-semibold text-[#57772E]' : bold ? 'font-semibold text-[#0C310A]' : 'font-medium text-[#0C310A]'
+          }`}
+        >
+          {primary}
+        </span>
+        {usdReference && (
+          <span className="block text-[12px] text-[#664A42] tabular-nums">{usdReference}</span>
+        )}
+      </div>
+    );
+  };
+
+  const grandTotalDual = formatDualCurrency(report.costEstimate.grandTotalCost, currency, locale, {
+    compact: false,
+  });
+
   return (
     <aside className="space-y-6 min-w-0">
       {/* 1. Model Transparency Header + Overall Suitability Score */}
       <section className="bg-[#FFFDF6] border border-[#D0D4C8] rounded-[24px] p-6 sm:p-7 space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#D0D4C8]">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="px-3.5 py-1 rounded-full bg-[#FAF7ED] border border-[#D0D4C8] text-[12.5px] font-semibold text-[#0C310A]">
+            <span className="px-3.5 py-1 rounded-full bg-[#FAF7ED] border border-[#D0D4C8] text-[12.5px] font-semibold text-[#0C310A] font-mono">
               {report.referenceCode}
             </span>
             <button
@@ -157,12 +175,12 @@ export const LandEvaluationReport: React.FC<LandEvaluationReportProps> = ({
               {copiedRef ? (
                 <>
                   <Check className="w-3.5 h-3.5 text-[#57772E]" aria-hidden="true" />
-                  <span>Link Copied</span>
+                  <span>{isVi ? 'Đã sao chép' : 'Link Copied'}</span>
                 </>
               ) : (
                 <>
                   <Copy className="w-3.5 h-3.5" aria-hidden="true" />
-                  <span>Copy Share Link</span>
+                  <span>{isVi ? 'Chép link chia sẻ' : 'Copy Share Link'}</span>
                 </>
               )}
             </button>
@@ -181,10 +199,16 @@ export const LandEvaluationReport: React.FC<LandEvaluationReportProps> = ({
                 <GitCompareArrows className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>
                   {isPinnedForCompare
-                    ? 'Pinned to Compare'
+                    ? isVi
+                      ? 'Đã ghim so sánh'
+                      : 'Pinned to Compare'
                     : canPinMore
-                      ? 'Pin to Compare'
-                      : 'Compare Full (3)'}
+                      ? isVi
+                        ? 'Ghim so sánh'
+                        : 'Pin to Compare'
+                      : isVi
+                        ? 'Đã đủ 3 thửa'
+                        : 'Compare Full (3)'}
                 </span>
               </button>
             )}
@@ -195,13 +219,13 @@ export const LandEvaluationReport: React.FC<LandEvaluationReportProps> = ({
                 if (onExportPdf) {
                   onExportPdf(report);
                 } else {
-                  printSingleDossier(report);
+                  printSingleDossier(report, { locale, currency });
                 }
               }}
               className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#0C310A] hover:bg-[#174814] border border-[#0C310A] text-[12px] font-medium text-[#FAF7ED] transition-colors cursor-pointer"
             >
               <FileDown className="w-3.5 h-3.5 text-[#D5E798]" aria-hidden="true" />
-              <span>Export PDF Report</span>
+              <span>{isVi ? 'Xuất PDF A4' : 'Export PDF Report'}</span>
             </button>
           </div>
 
@@ -216,11 +240,15 @@ export const LandEvaluationReport: React.FC<LandEvaluationReportProps> = ({
               <Cpu className="w-3.5 h-3.5" aria-hidden="true" />
               <span>
                 {isLiveMl
-                  ? 'AI Engine: Random Forest + GBR'
-                  : 'Geotech Deterministic Fallback'}
+                  ? isVi
+                    ? 'AI Học máy: Random Forest + GBR'
+                    : 'AI Engine: Random Forest + GBR'
+                  : isVi
+                    ? 'Dự phòng Địa kỹ thuật Tất định'
+                    : 'Geotech Deterministic Fallback'}
               </span>
             </span>
-            <span className="px-3 py-1 rounded-full bg-[#FAF7ED] border border-[#D0D4C8] text-[12px] text-[#664A42]">
+            <span className="px-3 py-1 rounded-full bg-[#FAF7ED] border border-[#D0D4C8] text-[12px] text-[#664A42] font-mono">
               {report.modelVersion}
             </span>
           </div>
@@ -254,7 +282,13 @@ export const LandEvaluationReport: React.FC<LandEvaluationReportProps> = ({
                   <ShieldAlert className="w-3.5 h-3.5 text-[#B4432C]" aria-hidden="true" />
                 )}
                 <span>
-                  {report.suitability.buildable ? 'Buildable Parcel' : 'Mitigation Required'}
+                  {report.suitability.buildable
+                    ? isVi
+                      ? 'Đủ điều kiện xây dựng'
+                      : 'Buildable Parcel'
+                    : isVi
+                      ? 'Cần xử lý địa kỹ thuật'
+                      : 'Mitigation Required'}
                 </span>
               </span>
             </div>
@@ -262,12 +296,14 @@ export const LandEvaluationReport: React.FC<LandEvaluationReportProps> = ({
 
           <div className="rounded-[20px] bg-[#FAF7ED] border border-[#D0D4C8] px-6 py-4 text-center shrink-0">
             <span className="block text-[12px] uppercase tracking-[0.06em] text-[#664A42]">
-              Suitability Score
+              {isVi ? 'Điểm khả thi' : 'Suitability Score'}
             </span>
-            <div className="font-serif text-[44px] leading-none text-[#0C310A] mt-1">
+            <div className="font-serif text-[44px] leading-none text-[#0C310A] mt-1 tabular-nums">
               {report.suitability.overallScore.toFixed(1)}
             </div>
-            <span className="block text-[12px] text-[#57772E] mt-1">out of 100</span>
+            <span className="block text-[12px] text-[#57772E] mt-1">
+              {isVi ? 'trên thang 100' : 'out of 100'}
+            </span>
           </div>
         </div>
 
@@ -299,14 +335,17 @@ export const LandEvaluationReport: React.FC<LandEvaluationReportProps> = ({
       <section className="bg-[#FFFDF6] border border-[#D0D4C8] rounded-[24px] p-6 sm:p-7 space-y-6">
         <div>
           <span className="text-[12px] uppercase tracking-[0.08em] font-medium text-[#57772E]">
-            Local AI Explainability
+            {isVi ? 'Giải thích Mô hình AI Cục bộ' : 'Local AI Explainability'}
           </span>
           <h3 className="font-serif text-[22px] text-[#0C310A] mt-1">
-            Top-5 Parcel Feature Contributions
+            {isVi
+              ? 'Top-5 Đặc trưng Tác động đến Điểm Thửa đất'
+              : 'Top-5 Parcel Feature Contributions'}
           </h3>
           <p className="text-[13.5px] text-[#664A42] mt-1">
-            Relative weight of each physical &amp; remote-sensing variable driving this parcel&apos;s
-            score.
+            {isVi
+              ? 'Tỷ trọng tương đối của từng biến vật lý địa hình và viễn thám quyết định điểm số của riêng thửa đất này.'
+              : "Relative weight of each physical & remote-sensing variable driving this parcel's score."}
           </p>
 
           <div className="mt-4 space-y-3">
@@ -317,11 +356,9 @@ export const LandEvaluationReport: React.FC<LandEvaluationReportProps> = ({
                 <div key={`${item.feature}-${idx}`} className="space-y-1">
                   <div className="flex items-center justify-between gap-2 text-[13px]">
                     <span className="font-medium text-[#0C310A]">
-                      {idx + 1}. {formatFeatureLabel(item.feature)}
+                      {idx + 1}. {getFeatureLabelLocalized(item.feature, locale)}
                     </span>
-                    <span className="font-semibold text-[#0C310A] tabular-nums">
-                      {pctDisplay}%
-                    </span>
+                    <span className="font-semibold text-[#0C310A] tabular-nums">{pctDisplay}%</span>
                   </div>
                   <div className="h-2.5 w-full rounded-full bg-[#FAF7ED] border border-[#D0D4C8]/80 overflow-hidden">
                     <div
@@ -340,17 +377,28 @@ export const LandEvaluationReport: React.FC<LandEvaluationReportProps> = ({
         {/* Geotechnical Risk Flags */}
         <div className="pt-5 border-t border-[#D0D4C8] space-y-3">
           <h4 className="font-serif text-[19px] text-[#0C310A]">
-            Geotechnical Alerts &amp; Site Advisories
+            {isVi
+              ? 'Cảnh báo Địa kỹ thuật & Khuyến nghị Thực địa'
+              : 'Geotechnical Alerts & Site Advisories'}
           </h4>
           {report.suitability.riskFlags.length === 0 ? (
             <div className="rounded-[14px] bg-[#EDF4D4]/60 border border-[#57772E]/30 px-4 py-3 flex items-center gap-2.5 text-[13.5px] text-[#0C310A]">
               <CheckCircle2 className="w-4 h-4 text-[#57772E] shrink-0" aria-hidden="true" />
-              <span>No critical slope, flood, or access hazards detected on this parcel.</span>
+              <span>
+                {isVi
+                  ? 'Không phát hiện rủi ro nghiêm trọng về độ dốc, ngập lụt hoặc tiếp cận đường trên thửa đất này.'
+                  : 'No critical slope, flood, or access hazards detected on this parcel.'}
+              </span>
             </div>
           ) : (
             <div className="space-y-2.5">
               {report.suitability.riskFlags.map((flag, idx) => {
-                const style = getSeverityBadge(flag.severity);
+                const style = getRiskSeverityLocalized(flag.severity, locale);
+                const msg = getRiskFlagMessageLocalized(flag, locale, {
+                  slopeDeg: applied.slopeDeg,
+                  distRoadM: applied.distRoadM,
+                  distPowerM: applied.distPowerM,
+                });
                 return (
                   <div
                     key={`${flag.code}-${idx}`}
@@ -362,9 +410,9 @@ export const LandEvaluationReport: React.FC<LandEvaluationReportProps> = ({
                         <span className="font-semibold text-[12px] uppercase tracking-[0.04em]">
                           {style.label}
                         </span>
-                        <span className="text-[12px] opacity-80">· {flag.code}</span>
+                        <span className="text-[12px] opacity-80 font-mono">· {flag.code}</span>
                       </div>
-                      <p className="mt-0.5 leading-snug">{flag.message}</p>
+                      <p className="mt-0.5 leading-snug">{msg}</p>
                     </div>
                   </div>
                 );
@@ -376,15 +424,19 @@ export const LandEvaluationReport: React.FC<LandEvaluationReportProps> = ({
         {/* Applied Effective GIS Parameters */}
         <div className="pt-5 border-t border-[#D0D4C8]">
           <h4 className="text-[13px] font-semibold uppercase tracking-[0.06em] text-[#664A42] mb-3">
-            Applied Effective GIS Features
+            {isVi ? 'Thông số GIS Hiệu lực Đã Áp dụng' : 'Applied Effective GIS Features'}
           </h4>
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 text-[13px]">
             <div className="rounded-[12px] bg-[#FAF7ED] border border-[#D0D4C8]/80 px-3.5 py-2.5">
-              <span className="block text-[12px] text-[#664A42]">DEM Slope</span>
+              <span className="block text-[12px] text-[#664A42]">
+                {isVi ? 'Độ dốc DEM' : 'DEM Slope'}
+              </span>
               <span className="font-semibold text-[#0C310A]">{applied.slopeDeg.toFixed(1)}°</span>
             </div>
             <div className="rounded-[12px] bg-[#FAF7ED] border border-[#D0D4C8]/80 px-3.5 py-2.5">
-              <span className="block text-[12px] text-[#664A42]">Elevation</span>
+              <span className="block text-[12px] text-[#664A42]">
+                {isVi ? 'Cao độ' : 'Elevation'}
+              </span>
               <span className="font-semibold text-[#0C310A]">{Math.round(applied.elevationM)} m</span>
             </div>
             <div className="rounded-[12px] bg-[#FAF7ED] border border-[#D0D4C8]/80 px-3.5 py-2.5">
@@ -394,15 +446,21 @@ export const LandEvaluationReport: React.FC<LandEvaluationReportProps> = ({
               </span>
             </div>
             <div className="rounded-[12px] bg-[#FAF7ED] border border-[#D0D4C8]/80 px-3.5 py-2.5">
-              <span className="block text-[12px] text-[#664A42]">Road Distance</span>
+              <span className="block text-[12px] text-[#664A42]">
+                {isVi ? 'Cách đường bộ' : 'Road Distance'}
+              </span>
               <span className="font-semibold text-[#0C310A]">{Math.round(applied.distRoadM)} m</span>
             </div>
             <div className="rounded-[12px] bg-[#FAF7ED] border border-[#D0D4C8]/80 px-3.5 py-2.5">
-              <span className="block text-[12px] text-[#664A42]">Power Distance</span>
+              <span className="block text-[12px] text-[#664A42]">
+                {isVi ? 'Cách lưới điện' : 'Power Distance'}
+              </span>
               <span className="font-semibold text-[#0C310A]">{Math.round(applied.distPowerM)} m</span>
             </div>
             <div className="rounded-[12px] bg-[#FAF7ED] border border-[#D0D4C8]/80 px-3.5 py-2.5">
-              <span className="block text-[12px] text-[#664A42]">Flood Risk</span>
+              <span className="block text-[12px] text-[#664A42]">
+                {isVi ? 'Rủi ro ngập' : 'Flood Risk'}
+              </span>
               <span className="font-semibold text-[#0C310A]">
                 {applied.floodRiskIndex.toFixed(2)}
               </span>
@@ -415,10 +473,10 @@ export const LandEvaluationReport: React.FC<LandEvaluationReportProps> = ({
       <section className="bg-[#FFFDF6] border border-[#D0D4C8] rounded-[24px] p-6 sm:p-7 space-y-4">
         <div>
           <span className="text-[12px] uppercase tracking-[0.08em] font-medium text-[#57772E]">
-            Random Forest Classifier Output
+            {isVi ? 'Kết quả Phân loại Random Forest' : 'Random Forest Classifier Output'}
           </span>
           <h3 className="font-serif text-[22px] text-[#0C310A] mt-1">
-            Top-3 Recommended TIE Standards
+            {isVi ? 'Top-3 Mẫu nhà Mô-đun TIE Đề xuất' : 'Top-3 Recommended TIE Standards'}
           </h3>
         </div>
 
@@ -427,11 +485,13 @@ export const LandEvaluationReport: React.FC<LandEvaluationReportProps> = ({
             const displayName =
               STANDARD_PLAN_LABELS[rec.standardPlanSlug] || rec.standardPlanSlug;
             const confidencePct = Math.round(rec.confidence * 100);
-            const foundationLabel =
-              FOUNDATION_LABELS[rec.recommendedFoundation] || rec.recommendedFoundation;
-            const energyLabel =
-              ENERGY_PACKAGE_LABELS[rec.recommendedEnergyPackage] ||
-              rec.recommendedEnergyPackage;
+            const foundationLabel = getFoundationLabel(rec.recommendedFoundation, locale);
+            const energyLabel = getEnergyPackageLabel(rec.recommendedEnergyPackage, locale);
+            const rationale = getPlanRationaleLocalized(
+              rec.standardPlanSlug,
+              rec.rationale,
+              locale
+            );
             const standardHref = formatStandardHref(rec.standardPlanSlug);
 
             return (
@@ -453,25 +513,25 @@ export const LandEvaluationReport: React.FC<LandEvaluationReportProps> = ({
                     </h4>
                     {idx === 0 && (
                       <span className="px-2.5 py-0.5 rounded-full bg-[#D5E798] text-[#0C310A] text-[12px] font-medium">
-                        Best Fit
+                        {isVi ? 'Tối ưu nhất' : 'Best Fit'}
                       </span>
                     )}
                   </div>
                   <span className="text-[13.5px] font-semibold text-[#57772E] tabular-nums">
-                    {confidencePct}% match
+                    {confidencePct}% {isVi ? 'phù hợp' : 'match'}
                   </span>
                 </div>
 
                 <div className="flex flex-wrap gap-2 text-[12.5px]">
                   <span className="px-3 py-1 rounded-full bg-[#FFFDF6] border border-[#D0D4C8] text-[#0C310A]">
-                    Foundation: <strong>{foundationLabel}</strong>
+                    {isVi ? 'Móng:' : 'Foundation:'} <strong>{foundationLabel}</strong>
                   </span>
                   <span className="px-3 py-1 rounded-full bg-[#FFFDF6] border border-[#D0D4C8] text-[#0C310A]">
-                    Energy: <strong>{energyLabel}</strong>
+                    {isVi ? 'Năng lượng:' : 'Energy:'} <strong>{energyLabel}</strong>
                   </span>
                 </div>
 
-                <p className="text-[13.5px] text-[#664A42] leading-[1.55]">{rec.rationale}</p>
+                <p className="text-[13.5px] text-[#664A42] leading-[1.55]">{rationale}</p>
 
                 <div className="flex flex-wrap items-center gap-3 pt-1">
                   <a
@@ -479,7 +539,7 @@ export const LandEvaluationReport: React.FC<LandEvaluationReportProps> = ({
                     onClick={(e) => handleLinkClick(e, standardHref)}
                     className="inline-flex items-center gap-1.5 text-[13.5px] font-medium text-[#0C310A] hover:text-[#57772E] transition-colors no-underline"
                   >
-                    <span>Explore {displayName}</span>
+                    <span>{isVi ? `Xem mẫu ${displayName}` : `Explore ${displayName}`}</span>
                     <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                   </a>
                   <span className="text-[#D0D4C8]" aria-hidden="true">
@@ -490,7 +550,9 @@ export const LandEvaluationReport: React.FC<LandEvaluationReportProps> = ({
                     onClick={(e) => handleLinkClick(e, '/space-planner')}
                     className="inline-flex items-center gap-1.5 text-[13.5px] font-medium text-[#57772E] hover:text-[#0C310A] transition-colors no-underline"
                   >
-                    <span>Customize in Space Planner</span>
+                    <span>
+                      {isVi ? 'Tùy biến trong Space Planner' : 'Customize in Space Planner'}
+                    </span>
                     <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                   </a>
                 </div>
@@ -505,73 +567,95 @@ export const LandEvaluationReport: React.FC<LandEvaluationReportProps> = ({
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
             <span className="text-[12px] uppercase tracking-[0.08em] font-medium text-[#57772E]">
-              Gradient Boosting Cost Regression
+              {isVi ? 'Hồi quy Chi phí Gradient Boosting' : 'Gradient Boosting Cost Regression'}
             </span>
             <h3 className="font-serif text-[22px] text-[#0C310A] mt-1">
-              Site-Adjusted Cost Pro-Forma
+              {isVi ? 'Bảng Dự toán Pro-Forma Thực địa' : 'Site-Adjusted Cost Pro-Forma'}
             </h3>
             <p className="text-[13px] text-[#664A42] mt-0.5">
-              Based on {report.costEstimate.recommendedPlanName} ·{' '}
-              {report.costEstimate.sqft.toLocaleString()} sqft · {report.costEstimate.finishTier}{' '}
-              finish
+              {isVi ? 'Theo mẫu' : 'Based on'} {report.costEstimate.recommendedPlanName} ·{' '}
+              {report.costEstimate.sqft.toLocaleString(numLocale)} sqft ·{' '}
+              {getFinishTierLabel(report.costEstimate.finishTier, locale)}
             </p>
           </div>
 
           <span className="px-3.5 py-1.5 rounded-full bg-[#EDF4D4] border border-[#57772E]/35 text-[12px] font-semibold text-[#0C310A]">
-            Target Variance ±{report.costEstimate.expectedVariancePct.toFixed(1)}% (&lt; 5%)
+            {isVi
+              ? `Sai số mục tiêu ±${report.costEstimate.expectedVariancePct.toFixed(1)}% (< 5%)`
+              : `Target Variance ±${report.costEstimate.expectedVariancePct.toFixed(1)}% (< 5%)`}
           </span>
         </div>
 
         <div className="divide-y divide-[#D0D4C8]/80 text-[14px]">
           <div className="py-3 flex items-center justify-between gap-4">
             <span className="text-[#664A42]">
-              Base Modular Hard Cost (Regional Index ×
-              {report.costEstimate.regionalHardCostMultiplier.toFixed(2)})
+              {isVi
+                ? `Chi phí xây dựng mô-đun cơ sở (Hệ số vùng ×${report.costEstimate.regionalHardCostMultiplier.toFixed(2)})`
+                : `Base Modular Hard Cost (Regional Index ×${report.costEstimate.regionalHardCostMultiplier.toFixed(2)})`}
             </span>
-            <span className="font-medium text-[#0C310A] tabular-nums">
-              {formatCurrencyUsd(report.costEstimate.baseHardCost)}
-            </span>
-          </div>
-          <div className="py-3 flex items-center justify-between gap-4">
-            <span className="text-[#664A42]">Interior Finish &amp; Architectural Cladding</span>
-            <span className="font-medium text-[#0C310A] tabular-nums">
-              {formatCurrencyUsd(report.costEstimate.finishAndCladdingCost)}
-            </span>
+            {renderDualPrice(report.costEstimate.baseHardCost)}
           </div>
           <div className="py-3 flex items-center justify-between gap-4">
             <span className="text-[#664A42]">
-              ML Site Preparation, Grading &amp; Utilities (GBR)
+              {isVi
+                ? 'Hoàn thiện nội thất & Lớp vỏ bao che kiến trúc'
+                : 'Interior Finish & Architectural Cladding'}
             </span>
-            <span className="font-semibold text-[#57772E] tabular-nums">
-              {formatCurrencyUsd(report.costEstimate.sitePrepCost)}
-            </span>
+            {renderDualPrice(report.costEstimate.finishAndCladdingCost)}
           </div>
           <div className="py-3 flex items-center justify-between gap-4">
-            <span className="text-[#664A42]">Architectural Engineering &amp; Soft Costs</span>
-            <span className="font-medium text-[#0C310A] tabular-nums">
-              {formatCurrencyUsd(report.costEstimate.softCost)}
+            <span className="text-[#664A42]">
+              {isVi
+                ? 'Chuẩn bị mặt bằng, san nền & hạ tầng (AI GBR)'
+                : 'ML Site Preparation, Grading & Utilities (GBR)'}
             </span>
+            {renderDualPrice(report.costEstimate.sitePrepCost, true, true)}
           </div>
           <div className="py-3 flex items-center justify-between gap-4">
-            <span className="text-[#664A42]">5% Owner Contingency Reserve</span>
-            <span className="font-medium text-[#0C310A] tabular-nums">
-              {formatCurrencyUsd(report.costEstimate.contingencyCost)}
+            <span className="text-[#664A42]">
+              {isVi
+                ? 'Tư vấn kiến trúc, kết cấu & pháp lý (Soft Costs)'
+                : 'Architectural Engineering & Soft Costs'}
             </span>
+            {renderDualPrice(report.costEstimate.softCost)}
+          </div>
+          <div className="py-3 flex items-center justify-between gap-4">
+            <span className="text-[#664A42]">
+              {isVi ? 'Dự phòng phát sinh chủ đầu tư (5%)' : '5% Owner Contingency Reserve'}
+            </span>
+            {renderDualPrice(report.costEstimate.contingencyCost)}
           </div>
           <div className="pt-4 flex flex-wrap items-baseline justify-between gap-4">
             <div>
               <span className="block font-serif text-[20px] text-[#0C310A]">
-                Estimated All-In Project Cost
+                {isVi ? 'Tổng mức đầu tư ước tính' : 'Estimated All-In Project Cost'}
               </span>
               <span className="text-[12.5px] text-[#664A42]">
-                Effective rate: {formatCurrencyUsd(report.costEstimate.pricePerSqft)} / sqft
+                {isVi ? 'Đơn giá bình quân:' : 'Effective rate:'}{' '}
+                {formatMoney(report.costEstimate.pricePerSqft, currency, locale, {
+                  compact: false,
+                })}{' '}
+                / sqft
               </span>
             </div>
-            <span className="font-serif text-[32px] leading-none text-[#0C310A] tabular-nums">
-              {formatCurrencyUsd(report.costEstimate.grandTotalCost)}
-            </span>
+            <div className="text-right">
+              <span className="block font-serif text-[28px] sm:text-[32px] leading-none text-[#0C310A] tabular-nums">
+                {grandTotalDual.primary}
+              </span>
+              {grandTotalDual.usdReference && (
+                <span className="block text-[12.5px] font-medium text-[#57772E] mt-1 tabular-nums">
+                  {grandTotalDual.usdReference}
+                </span>
+              )}
+            </div>
           </div>
         </div>
+
+        {currency === 'VND' && (
+          <p className="text-[12px] text-[#664A42] pt-2 border-t border-[#D0D4C8]/60">
+            {getExchangeRateNote(locale)}
+          </p>
+        )}
       </section>
     </aside>
   );

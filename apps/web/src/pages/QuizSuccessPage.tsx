@@ -9,6 +9,7 @@ import {
 import { HutsButton } from '../components/common/HutsButton';
 import { PreFooterBanner } from '../components/home/PreFooterBanner';
 import { Footer } from '../components/common/Footer';
+import { LocaleCurrencySwitcher, useLocale } from '../i18n';
 
 interface PageHeaderModule {
   _type: 'pageHeader';
@@ -91,13 +92,17 @@ function readSubmittedProfile(): {
 }
 
 export const QuizSuccessPage: React.FC = () => {
+  const { locale } = useLocale();
+  const isVi = locale === 'vi';
   const submittedProfile = useMemo(() => readSubmittedProfile(), []);
   const firstName = submittedProfile.firstName;
   const [authUser, setAuthUser] = useState<AuthUser | null>(() => readAuthUser());
 
   useEffect(() => {
-    document.title = 'Your Journey Starts Now — TIE';
-  }, []);
+    document.title = isVi
+      ? 'Hành trình của bạn bắt đầu — TIE'
+      : 'Your Journey Starts Now — TIE';
+  }, [isVi]);
 
   useEffect(() => {
     const syncAuth = () => setAuthUser(readAuthUser());
@@ -177,135 +182,176 @@ export const QuizSuccessPage: React.FC = () => {
 
   return (
     <article className="bg-[#FAF7ED] text-[#1E1414] min-h-screen font-sans selection:bg-[#CBE282] selection:text-[#0C310A]">
-      {/* 1. Centered Hero with SVG Illustration & H1 */}
-      <section className="page-header page-header-centered w-illo min-h-[82svh] flex flex-col justify-center items-center text-center px-[clamp(1.5rem,3.75587vw+0.619718rem,4rem)] pt-32 pb-12 gap-8">
-        {illoUrl && (
-          <figure className="illo w-[200px] md:w-[270px] aspect-square flex items-center justify-center m-0">
-            <img
-              src={illoUrl}
-              alt={headerHeadline || 'Journey starts now'}
-              className="w-full h-full object-contain select-none pointer-events-none"
-              decoding="async"
-            />
-          </figure>
-        )}
-
-        <div className="max-w-[920px] mx-auto flex flex-col items-center">
-          {headerLabel && (
-            <p className="label text-[#57772E] text-[15.5px] font-sans mb-3 font-normal tracking-wide">
-              {headerLabel}
-            </p>
-          )}
-          {headerHeadline && <h1 className="huts-h1 text-[#0C310A]">{headerHeadline}</h1>}
-        </div>
-      </section>
-
-      {/* 2. Confirmation TextBlock */}
-      {confirmationTextModules.length > 0 && (
-        <div className="bg-[#FAF7ED]">
-          <PortfolioDetailModules modules={confirmationTextModules} />
-        </div>
-      )}
-
-      {/* 2b. Cầu nối sang Cổng Tài Khoản & TIE Tools / Space Planner */}
-      <section className="px-[clamp(1.5rem,3.75587vw+0.619718rem,4rem)] pb-10">
-        <div className="max-w-[820px] mx-auto rounded-[20px] bg-[#FFFDF6] border border-[#D0D4C8] p-7 md:p-9 flex flex-col md:flex-row md:items-center justify-between gap-6">
-          <div className="max-w-[490px]">
-            <span className="text-[13px] font-medium text-[#57772E]">
-              {authUser ? 'TIE Tools Unlocked' : 'Next Step'}
-              {submittedProfile.referenceCode
-                ? ` · Ref ${submittedProfile.referenceCode}`
-                : ''}
-            </span>
-            <h3 className="huts-h4 text-[#0C310A] mt-1.5">
-              {authUser
-                ? 'Customize your layout in Space Planner'
-                : 'Save your project profile & unlock TIE Tools'}
-            </h3>
-            <p className="huts-p text-[#664A42] mt-2 leading-[1.6]">
-              {authUser
-                ? `Signed in as ${authUser.email}. Jump straight into Space Planner to start from a proven Standard and note any changes.`
-                : 'Keep your onboarding answers on file and jump directly into TIE Space Planner to customize floorplans and estimate build budgets.'}
-            </p>
+      {/* Scoped i18n content wrapper (strictly excludes frozen PreFooterBanner & Footer) */}
+      <div data-tie-locale={locale}>
+        {/* 1. Centered Hero with SVG Illustration & H1 */}
+        <section className="page-header page-header-centered w-illo min-h-[82svh] flex flex-col justify-center items-center text-center px-[clamp(1.5rem,3.75587vw+0.619718rem,4rem)] pt-32 pb-12 gap-8">
+          <div className="flex justify-center">
+            <LocaleCurrencySwitcher showCurrency={false} compact />
           </div>
 
-          <div className="shrink-0">
-            {authUser ? (
-              <HutsButton
-                variant="primary"
-                withArrow
-                href="/space-planner"
-                onClick={(e) => {
-                  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
-                    return;
-                  }
-                  e.preventDefault();
-                  navigateSpa('/space-planner');
-                }}
-              >
-                Open Space Planner
-              </HutsButton>
-            ) : (
-              <HutsButton
-                variant="primary"
-                withArrow
-                href={registerHref}
-                onClick={(e) => {
-                  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
-                    return;
-                  }
-                  e.preventDefault();
-                  navigateSpa(registerHref);
-                }}
-              >
-                Create account / Sign in
-              </HutsButton>
+          {illoUrl && (
+            <figure className="illo w-[200px] md:w-[270px] aspect-square flex items-center justify-center m-0">
+              <img
+                src={illoUrl}
+                alt={headerHeadline || 'Journey starts now'}
+                className="w-full h-full object-contain select-none pointer-events-none"
+                decoding="async"
+              />
+            </figure>
+          )}
+
+          <div className="max-w-[920px] mx-auto flex flex-col items-center">
+            {(headerLabel || isVi) && (
+              <p className="label text-[#57772E] text-[15.5px] font-sans mb-3 font-normal tracking-wide">
+                {isVi ? 'Đã tiếp nhận hồ sơ khởi tạo dự án' : headerLabel}
+              </p>
+            )}
+            {(headerHeadline || isVi) && (
+              <h1 className="huts-h1 text-[#0C310A]">
+                {isVi ? 'Hành trình ngôi nhà của bạn bắt đầu từ đây.' : headerHeadline}
+              </h1>
             )}
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* 2c. BackAndForth (Find your land) */}
-      {trailingModules.length > 0 && (
-        <div className="bg-[#FAF7ED]">
-          <PortfolioDetailModules modules={trailingModules} />
-        </div>
-      )}
+        {/* 2. Confirmation TextBlock */}
+        {isVi ? (
+          <section className="px-[clamp(1.5rem,3.75587vw+0.619718rem,4rem)] pb-10">
+            <div className="max-w-[720px] mx-auto text-center space-y-3">
+              <p className="huts-p text-[#0C310A] text-[17px] leading-[1.65]">
+                {firstName
+                  ? `Cảm ơn ${firstName}. Hồ sơ nhu cầu dự án của bạn đã được lưu vào hệ thống TIE.`
+                  : 'Cảm ơn bạn. Hồ sơ nhu cầu dự án của bạn đã được lưu vào hệ thống TIE.'}
+              </p>
+              <p className="huts-p text-[#664A42] leading-[1.65]">
+                Đội ngũ kiến trúc sư và chuyên viên GIS của chúng tôi sẽ rà soát mục tiêu sử dụng,
+                khu vực quỹ đất và ngân sách để phản hồi trong thời gian sớm nhất.
+              </p>
+            </div>
+          </section>
+        ) : (
+          confirmationTextModules.length > 0 && (
+            <div className="bg-[#FAF7ED]">
+              <PortfolioDetailModules modules={confirmationTextModules} />
+            </div>
+          )
+        )}
 
-      {/* 3. Navigation Actions Back to Portfolio or Home */}
-      <section className="px-[clamp(1.5rem,3.75587vw+0.619718rem,4rem)] pb-16 pt-4 flex flex-wrap items-center justify-center gap-4">
-        <HutsButton
-          variant="primary"
-          withArrow
-          href="/portfolio"
-          onClick={(e) => {
-            if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
-              return;
-            }
-            e.preventDefault();
-            navigateSpa('/portfolio');
-          }}
-        >
-          Explore Portfolio
-        </HutsButton>
+        {/* 2b. Cầu nối sang Cổng Tài Khoản & TIE Tools / Space Planner */}
+        <section className="px-[clamp(1.5rem,3.75587vw+0.619718rem,4rem)] pb-10">
+          <div className="max-w-[820px] mx-auto rounded-[20px] bg-[#FFFDF6] border border-[#D0D4C8] p-7 md:p-9 flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <div className="max-w-[490px]">
+              <span className="text-[13px] font-medium text-[#57772E]">
+                {authUser
+                  ? isVi
+                    ? 'Đã mở khóa TIE Tools'
+                    : 'TIE Tools Unlocked'
+                  : isVi
+                    ? 'Bước tiếp theo'
+                    : 'Next Step'}
+                {submittedProfile.referenceCode
+                  ? ` · ${isVi ? 'Mã hồ sơ' : 'Ref'} ${submittedProfile.referenceCode}`
+                  : ''}
+              </span>
+              <h3 className="huts-h4 text-[#0C310A] mt-1.5">
+                {authUser
+                  ? isVi
+                    ? 'Tùy biến mặt bằng trong Space Planner'
+                    : 'Customize your layout in Space Planner'
+                  : isVi
+                    ? 'Lưu hồ sơ dự án & mở khóa TIE Tools'
+                    : 'Save your project profile & unlock TIE Tools'}
+              </h3>
+              <p className="huts-p text-[#664A42] mt-2 leading-[1.6]">
+                {authUser
+                  ? isVi
+                    ? `Đang đăng nhập với ${authUser.email}. Mở ngay Space Planner để chọn mẫu TIE Standard và ghi chú các tùy biến mong muốn.`
+                    : `Signed in as ${authUser.email}. Jump straight into Space Planner to start from a proven Standard and note any changes.`
+                  : isVi
+                    ? 'Lưu giữ toàn bộ câu trả lời khảo sát vào tài khoản cá nhân để mở TIE Space Planner và công cụ Thẩm định Đất AI & GIS.'
+                    : 'Keep your onboarding answers on file and jump directly into TIE Space Planner to customize floorplans and estimate build budgets.'}
+              </p>
+            </div>
 
-        <HutsButton
-          variant="secondary"
-          withArrow
-          href="/"
-          onClick={(e) => {
-            if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
-              return;
-            }
-            e.preventDefault();
-            navigateSpa('/');
-          }}
-        >
-          Back to Home
-        </HutsButton>
-      </section>
+            <div className="shrink-0">
+              {authUser ? (
+                <HutsButton
+                  variant="primary"
+                  withArrow
+                  href="/space-planner"
+                  onClick={(e) => {
+                    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
+                      return;
+                    }
+                    e.preventDefault();
+                    navigateSpa('/space-planner');
+                  }}
+                >
+                  {isVi ? 'Mở Space Planner' : 'Open Space Planner'}
+                </HutsButton>
+              ) : (
+                <HutsButton
+                  variant="primary"
+                  withArrow
+                  href={registerHref}
+                  onClick={(e) => {
+                    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
+                      return;
+                    }
+                    e.preventDefault();
+                    navigateSpa(registerHref);
+                  }}
+                >
+                  {isVi ? 'Tạo tài khoản / Đăng nhập' : 'Create account / Sign in'}
+                </HutsButton>
+              )}
+            </div>
+          </div>
+        </section>
 
-      {/* 4. PreFooterBanner & Footer */}
+        {/* 2c. BackAndForth (Find your land) */}
+        {!isVi && trailingModules.length > 0 && (
+          <div className="bg-[#FAF7ED]">
+            <PortfolioDetailModules modules={trailingModules} />
+          </div>
+        )}
+
+        {/* 3. Navigation Actions Back to Portfolio or Home */}
+        <section className="px-[clamp(1.5rem,3.75587vw+0.619718rem,4rem)] pb-16 pt-4 flex flex-wrap items-center justify-center gap-4">
+          <HutsButton
+            variant="primary"
+            withArrow
+            href={isVi ? '/tools/land-evaluator' : '/portfolio'}
+            onClick={(e) => {
+              if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
+                return;
+              }
+              e.preventDefault();
+              navigateSpa(isVi ? '/tools/land-evaluator' : '/portfolio');
+            }}
+          >
+            {isVi ? 'Mở Thẩm định Đất AI & GIS' : 'Explore Portfolio'}
+          </HutsButton>
+
+          <HutsButton
+            variant="secondary"
+            withArrow
+            href="/"
+            onClick={(e) => {
+              if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
+                return;
+              }
+              e.preventDefault();
+              navigateSpa('/');
+            }}
+          >
+            {isVi ? 'Quay lại Trang chủ' : 'Back to Home'}
+          </HutsButton>
+        </section>
+      </div>
+
+      {/* 4. PreFooterBanner & Footer (100% Visual Freeze v1 — outside data-tie-locale) */}
       <div className="relative z-20">
         <PreFooterBanner />
         <Footer hasPreFooter />

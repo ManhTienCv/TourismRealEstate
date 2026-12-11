@@ -10,6 +10,12 @@ import {
 } from 'lucide-react';
 import type { LandParcelDto } from '../../api/types';
 import {
+  getFinishTierLabel,
+  getIntendedUseLabel,
+  getRegionLabel,
+  useLocale,
+} from '../../i18n';
+import {
   EvaluationInputMode,
   FINISH_TIER_OPTIONS,
   GisOverrideValues,
@@ -57,13 +63,6 @@ export interface LandParcelControlsProps {
 }
 
 const BEDROOM_CHOICES = [1, 2, 3, 4, 5, 6];
-const RADIUS_CHOICES = [
-  { value: '', label: 'Radius: Off' },
-  { value: '10', label: 'Within 10 km' },
-  { value: '25', label: 'Within 25 km' },
-  { value: '50', label: 'Within 50 km' },
-  { value: '100', label: 'Within 100 km' },
-];
 
 export const LandParcelControls: React.FC<LandParcelControlsProps> = ({
   activeRegionCode,
@@ -100,6 +99,26 @@ export const LandParcelControls: React.FC<LandParcelControlsProps> = ({
   onFinishTierChange,
   onRunEvaluation,
 }) => {
+  const { locale } = useLocale();
+  const isVi = locale === 'vi';
+  const numLocale = isVi ? 'vi-VN' : 'en-US';
+
+  const radiusChoices = isVi
+    ? [
+        { value: '', label: 'Bán kính: Tắt' },
+        { value: '10', label: 'Trong vòng 10 km' },
+        { value: '25', label: 'Trong vòng 25 km' },
+        { value: '50', label: 'Trong vòng 50 km' },
+        { value: '100', label: 'Trong vòng 100 km' },
+      ]
+    : [
+        { value: '', label: 'Radius: Off' },
+        { value: '10', label: 'Within 10 km' },
+        { value: '25', label: 'Within 25 km' },
+        { value: '50', label: 'Within 50 km' },
+        { value: '100', label: 'Within 100 km' },
+      ];
+
   const canEvaluate =
     !isEvaluating &&
     ((inputMode === 'catalog' && Boolean(selectedParcel)) ||
@@ -113,7 +132,7 @@ export const LandParcelControls: React.FC<LandParcelControlsProps> = ({
           <div className="flex items-center gap-2">
             <Compass className="w-4 h-4 text-[#57772E]" aria-hidden="true" />
             <h2 className="font-serif text-[20px] leading-tight text-[#0C310A]">
-              Region &amp; Spatial Query
+              {isVi ? 'Khu vực & Lọc không gian PostGIS' : 'Region & Spatial Query'}
             </h2>
           </div>
 
@@ -123,8 +142,10 @@ export const LandParcelControls: React.FC<LandParcelControlsProps> = ({
               type="text"
               value={refLookupInput}
               onChange={(e) => onRefLookupInputChange(e.target.value)}
-              placeholder="Lookup TIE-LSE-..."
-              aria-label="Lookup evaluation by reference code"
+              placeholder={isVi ? 'Tra mã TIE-LSE-...' : 'Lookup TIE-LSE-...'}
+              aria-label={
+                isVi ? 'Tra cứu hồ sơ thẩm định theo mã' : 'Lookup evaluation by reference code'
+              }
               className="flex-1 sm:w-[190px] rounded-full bg-[#FAF7ED] border border-[#D0D4C8] focus:border-[#57772E] px-4 py-1.5 text-[13px] text-[#1E1414] placeholder:text-[#664A42]/60 outline-none"
             />
             <button
@@ -133,13 +154,25 @@ export const LandParcelControls: React.FC<LandParcelControlsProps> = ({
               className="inline-flex items-center gap-1.5 rounded-full bg-[#FAF7ED] hover:bg-[#D5E798] border border-[#D0D4C8] disabled:opacity-50 px-3.5 py-1.5 text-[13px] font-medium text-[#0C310A] transition-colors cursor-pointer shrink-0"
             >
               <Search className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>{isLookingUpRef ? 'Loading...' : 'Load'}</span>
+              <span>
+                {isLookingUpRef
+                  ? isVi
+                    ? 'Đang tải...'
+                    : 'Loading...'
+                  : isVi
+                    ? 'Tra cứu'
+                    : 'Load'}
+              </span>
             </button>
           </form>
         </div>
 
         {/* Region Filter Pills */}
-        <div className="flex flex-wrap gap-2" role="group" aria-label="Select land region">
+        <div
+          className="flex flex-wrap gap-2"
+          role="group"
+          aria-label={isVi ? 'Chọn cụm vùng địa lý' : 'Select land region'}
+        >
           {REGION_OPTIONS.map((region) => {
             const isActive = activeRegionCode === region.code;
             return (
@@ -154,7 +187,7 @@ export const LandParcelControls: React.FC<LandParcelControlsProps> = ({
                     : 'bg-[#FAF7ED] text-[#1E1414] border-[#D0D4C8] hover:border-[#57772E]'
                 }`}
               >
-                {region.label}
+                {getRegionLabel(region.code, locale)}
               </button>
             );
           })}
@@ -167,7 +200,7 @@ export const LandParcelControls: React.FC<LandParcelControlsProps> = ({
               htmlFor="filter-max-slope"
               className="block text-[12px] font-medium text-[#664A42] mb-1"
             >
-              Max DEM Slope (°)
+              {isVi ? 'Độ dốc DEM tối đa (°)' : 'Max DEM Slope (°)'}
             </label>
             <input
               id="filter-max-slope"
@@ -177,7 +210,7 @@ export const LandParcelControls: React.FC<LandParcelControlsProps> = ({
               step={1}
               value={maxSlopeDeg}
               onChange={(e) => onMaxSlopeChange(e.target.value)}
-              placeholder="Any slope"
+              placeholder={isVi ? 'Mọi độ dốc' : 'Any slope'}
               className="w-full rounded-full bg-[#FAF7ED] border border-[#D0D4C8] focus:border-[#57772E] px-4 py-2 text-[13.5px] text-[#1E1414] outline-none"
             />
           </div>
@@ -186,7 +219,7 @@ export const LandParcelControls: React.FC<LandParcelControlsProps> = ({
               htmlFor="filter-min-area"
               className="block text-[12px] font-medium text-[#664A42] mb-1"
             >
-              Min Parcel Area (m²)
+              {isVi ? 'Diện tích tối thiểu (m²)' : 'Min Parcel Area (m²)'}
             </label>
             <input
               id="filter-min-area"
@@ -196,7 +229,7 @@ export const LandParcelControls: React.FC<LandParcelControlsProps> = ({
               step={100}
               value={minAreaM2}
               onChange={(e) => onMinAreaChange(e.target.value)}
-              placeholder="Any area"
+              placeholder={isVi ? 'Mọi diện tích' : 'Any area'}
               className="w-full rounded-full bg-[#FAF7ED] border border-[#D0D4C8] focus:border-[#57772E] px-4 py-2 text-[13.5px] text-[#1E1414] outline-none"
             />
           </div>
@@ -205,7 +238,7 @@ export const LandParcelControls: React.FC<LandParcelControlsProps> = ({
               htmlFor="filter-radius-km"
               className="block text-[12px] font-medium text-[#664A42] mb-1"
             >
-              PostGIS Radius Filter
+              {isVi ? 'Lọc bán kính PostGIS' : 'PostGIS Radius Filter'}
             </label>
             <select
               id="filter-radius-km"
@@ -213,7 +246,7 @@ export const LandParcelControls: React.FC<LandParcelControlsProps> = ({
               onChange={(e) => onRadiusKmChange(e.target.value)}
               className="w-full rounded-full bg-[#FAF7ED] border border-[#D0D4C8] focus:border-[#57772E] px-4 py-2 text-[13.5px] text-[#1E1414] outline-none cursor-pointer"
             >
-              {RADIUS_CHOICES.map((opt) => (
+              {radiusChoices.map((opt) => (
                 <option key={opt.value || 'off'} value={opt.value}>
                   {opt.label}
                 </option>
@@ -237,7 +270,11 @@ export const LandParcelControls: React.FC<LandParcelControlsProps> = ({
               }`}
             >
               <MapPin className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>Catalog Parcels ({parcels.length})</span>
+              <span>
+                {isVi
+                  ? `Thửa đất số hóa (${parcels.length})`
+                  : `Catalog Parcels (${parcels.length})`}
+              </span>
             </button>
             <button
               type="button"
@@ -249,13 +286,13 @@ export const LandParcelControls: React.FC<LandParcelControlsProps> = ({
               }`}
             >
               <Crosshair className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>Custom Map Pin</span>
+              <span>{isVi ? 'Chấm tọa độ tùy chọn' : 'Custom Map Pin'}</span>
             </button>
           </div>
 
           {selectedParcel && inputMode === 'catalog' && (
             <span className="text-[12px] font-medium text-[#57772E] px-3 py-1 rounded-full bg-[#EDF4D4]">
-              Selected: {selectedParcel.parcelCode}
+              {isVi ? 'Đang chọn:' : 'Selected:'} {selectedParcel.parcelCode}
             </span>
           )}
         </div>
@@ -269,8 +306,9 @@ export const LandParcelControls: React.FC<LandParcelControlsProps> = ({
               </div>
             ) : parcels.length === 0 ? (
               <div className="rounded-[14px] bg-[#FAF7ED] border border-[#D0D4C8] p-4 text-[13.5px] text-[#664A42]">
-                No digitized parcels matched your current spatial filter. Try widening Max Slope,
-                Min Area, or switching back to All Regions.
+                {isVi
+                  ? 'Không có thửa đất số hóa nào khớp bộ lọc hiện tại. Hãy nới rộng độ dốc tối đa, diện tích tối thiểu hoặc chọn lại Tất cả khu vực.'
+                  : 'No digitized parcels matched your current spatial filter. Try widening Max Slope, Min Area, or switching back to All Regions.'}
               </div>
             ) : (
               <div
@@ -295,16 +333,16 @@ export const LandParcelControls: React.FC<LandParcelControlsProps> = ({
                         <span className="text-[12px] font-semibold text-[#57772E]">
                           {parcel.parcelCode}
                         </span>
-                        <span className="text-[12px] text-[#664A42]">
-                          {parcel.regionCode}
-                        </span>
+                        <span className="text-[12px] text-[#664A42]">{parcel.regionCode}</span>
                       </div>
                       <div className="font-serif text-[16px] text-[#0C310A] leading-snug mt-0.5 line-clamp-1">
                         {parcel.title}
                       </div>
                       <div className="mt-1.5 flex flex-wrap gap-x-3 gap-y-0.5 text-[12px] text-[#664A42]">
-                        <span>{Math.round(parcel.areaM2).toLocaleString()} m²</span>
-                        <span>Slope {parcel.slopeDeg.toFixed(1)}°</span>
+                        <span>{Math.round(parcel.areaM2).toLocaleString(numLocale)} m²</span>
+                        <span>
+                          {isVi ? 'Dốc' : 'Slope'} {parcel.slopeDeg.toFixed(1)}°
+                        </span>
                         <span>NDVI {parcel.ndvi.toFixed(2)}</span>
                         {typeof parcel.distanceKm === 'number' && (
                           <span className="text-[#0C310A] font-medium">
@@ -330,26 +368,32 @@ export const LandParcelControls: React.FC<LandParcelControlsProps> = ({
                       <div className="text-[13px] text-[#664A42]">{selectedParcel.addressText}</div>
                     )}
                   </div>
-                  <span className="text-[12px] font-medium text-[#664A42]">
+                  <span className="text-[12px] font-medium text-[#664A42] font-mono">
                     {selectedParcel.latitude.toFixed(4)}, {selectedParcel.longitude.toFixed(4)}
                   </span>
                 </div>
 
                 <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5 pt-2 border-t border-[#D0D4C8]/80 text-[12.5px]">
                   <div>
-                    <span className="block text-[12px] text-[#664A42]">Area</span>
+                    <span className="block text-[12px] text-[#664A42]">
+                      {isVi ? 'Diện tích' : 'Area'}
+                    </span>
                     <span className="font-medium text-[#0C310A]">
-                      {Math.round(selectedParcel.areaM2).toLocaleString()} m²
+                      {Math.round(selectedParcel.areaM2).toLocaleString(numLocale)} m²
                     </span>
                   </div>
                   <div>
-                    <span className="block text-[12px] text-[#664A42]">Elevation</span>
+                    <span className="block text-[12px] text-[#664A42]">
+                      {isVi ? 'Cao độ' : 'Elevation'}
+                    </span>
                     <span className="font-medium text-[#0C310A]">
                       {Math.round(selectedParcel.elevationM)} m
                     </span>
                   </div>
                   <div>
-                    <span className="block text-[12px] text-[#664A42]">DEM Slope</span>
+                    <span className="block text-[12px] text-[#664A42]">
+                      {isVi ? 'Độ dốc DEM' : 'DEM Slope'}
+                    </span>
                     <span className="font-medium text-[#0C310A]">
                       {selectedParcel.slopeDeg.toFixed(1)}°
                     </span>
@@ -361,9 +405,12 @@ export const LandParcelControls: React.FC<LandParcelControlsProps> = ({
                     </span>
                   </div>
                   <div>
-                    <span className="block text-[12px] text-[#664A42]">Road / Power</span>
+                    <span className="block text-[12px] text-[#664A42]">
+                      {isVi ? 'Đường / Điện' : 'Road / Power'}
+                    </span>
                     <span className="font-medium text-[#0C310A]">
-                      {Math.round(selectedParcel.distRoadM)}m / {Math.round(selectedParcel.distPowerM)}m
+                      {Math.round(selectedParcel.distRoadM)}m /{' '}
+                      {Math.round(selectedParcel.distPowerM)}m
                     </span>
                   </div>
                 </div>
@@ -373,9 +420,9 @@ export const LandParcelControls: React.FC<LandParcelControlsProps> = ({
         ) : (
           <div className="rounded-[14px] bg-[#FAF7ED] border border-[#D0D4C8] p-4 space-y-3">
             <p className="text-[13.5px] text-[#664A42] leading-relaxed">
-              Click any point on the WebGIS map above or enter WGS84 coordinates manually. PostGIS
-              will interpolate regional DEM &amp; Sentinel-2 features from the nearest curated
-              parcel and apply your What-If overrides below.
+              {isVi
+                ? 'Click bất kỳ vị trí nào trên bản đồ WebGIS phía trên hoặc nhập tọa độ WGS84 thủ công. PostGIS sẽ tự nội suy thông số DEM & Sentinel-2 từ thửa chuẩn gần nhất và áp dụng giả lập What-If bên dưới.'
+                : 'Click any point on the WebGIS map above or enter WGS84 coordinates manually. PostGIS will interpolate regional DEM & Sentinel-2 features from the nearest curated parcel and apply your What-If overrides below.'}
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
@@ -383,7 +430,7 @@ export const LandParcelControls: React.FC<LandParcelControlsProps> = ({
                   htmlFor="custom-pin-lat"
                   className="block text-[12px] font-medium text-[#0C310A] mb-1"
                 >
-                  Latitude (-90..90)
+                  {isVi ? 'Vĩ độ — Latitude (-90..90)' : 'Latitude (-90..90)'}
                 </label>
                 <input
                   id="custom-pin-lat"
@@ -408,7 +455,7 @@ export const LandParcelControls: React.FC<LandParcelControlsProps> = ({
                   htmlFor="custom-pin-lng"
                   className="block text-[12px] font-medium text-[#0C310A] mb-1"
                 >
-                  Longitude (-180..180)
+                  {isVi ? 'Kinh độ — Longitude (-180..180)' : 'Longitude (-180..180)'}
                 </label>
                 <input
                   id="custom-pin-lng"
@@ -435,7 +482,6 @@ export const LandParcelControls: React.FC<LandParcelControlsProps> = ({
 
       {/* 3. What-If GIS Overrides & Build Preferences + Evaluate Action */}
       <section className="bg-[#FFFDF6] border border-[#D0D4C8] rounded-[20px] p-5 space-y-5">
-        {/* What-If GIS Overrides Accordion Toggle */}
         <div className="space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <label className="inline-flex items-center gap-2.5 cursor-pointer select-none">
@@ -447,7 +493,9 @@ export const LandParcelControls: React.FC<LandParcelControlsProps> = ({
               />
               <Sliders className="w-4 h-4 text-[#57772E]" aria-hidden="true" />
               <span className="text-[14px] font-medium text-[#0C310A]">
-                Enable What-If GIS Overrides (Sensitivity Simulation)
+                {isVi
+                  ? 'Bật Giả lập What-If GIS (Kiểm thử độ nhạy mô hình AI)'
+                  : 'Enable What-If GIS Overrides (Sensitivity Simulation)'}
               </span>
             </label>
 
@@ -458,7 +506,7 @@ export const LandParcelControls: React.FC<LandParcelControlsProps> = ({
                 className="inline-flex items-center gap-1 text-[12.5px] text-[#57772E] hover:text-[#0C310A] cursor-pointer"
               >
                 <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>Reset to Measured GIS</span>
+                <span>{isVi ? 'Khôi phục số đo thực' : 'Reset to Measured GIS'}</span>
               </button>
             )}
           </div>
@@ -470,7 +518,7 @@ export const LandParcelControls: React.FC<LandParcelControlsProps> = ({
                   htmlFor="override-slope"
                   className="flex justify-between text-[12px] font-medium text-[#0C310A] mb-1"
                 >
-                  <span>DEM Slope (°)</span>
+                  <span>{isVi ? 'Độ dốc DEM (°)' : 'DEM Slope (°)'}</span>
                   <span className="text-[#57772E]">{overrides.slopeDeg.toFixed(1)}°</span>
                 </label>
                 <input
@@ -481,7 +529,10 @@ export const LandParcelControls: React.FC<LandParcelControlsProps> = ({
                   step={0.5}
                   value={overrides.slopeDeg}
                   onChange={(e) =>
-                    onOverrideFieldChange('slopeDeg', Math.min(65, Math.max(0, Number(e.target.value) || 0)))
+                    onOverrideFieldChange(
+                      'slopeDeg',
+                      Math.min(65, Math.max(0, Number(e.target.value) || 0))
+                    )
                   }
                   className="w-full rounded-full bg-[#FFFDF6] border border-[#D0D4C8] px-3.5 py-1.5 text-[13px] text-[#1E1414] outline-none"
                 />
@@ -492,7 +543,7 @@ export const LandParcelControls: React.FC<LandParcelControlsProps> = ({
                   htmlFor="override-ndvi"
                   className="flex justify-between text-[12px] font-medium text-[#0C310A] mb-1"
                 >
-                  <span>NDVI Vegetation</span>
+                  <span>{isVi ? 'Thực vật NDVI' : 'NDVI Vegetation'}</span>
                   <span className="text-[#57772E]">{overrides.ndvi.toFixed(2)}</span>
                 </label>
                 <input
@@ -503,7 +554,10 @@ export const LandParcelControls: React.FC<LandParcelControlsProps> = ({
                   step={0.05}
                   value={overrides.ndvi}
                   onChange={(e) =>
-                    onOverrideFieldChange('ndvi', Math.min(1, Math.max(-1, Number(e.target.value) || 0)))
+                    onOverrideFieldChange(
+                      'ndvi',
+                      Math.min(1, Math.max(-1, Number(e.target.value) || 0))
+                    )
                   }
                   className="w-full rounded-full bg-[#FFFDF6] border border-[#D0D4C8] px-3.5 py-1.5 text-[13px] text-[#1E1414] outline-none"
                 />
@@ -514,7 +568,7 @@ export const LandParcelControls: React.FC<LandParcelControlsProps> = ({
                   htmlFor="override-road"
                   className="flex justify-between text-[12px] font-medium text-[#0C310A] mb-1"
                 >
-                  <span>Dist. to Road (m)</span>
+                  <span>{isVi ? 'Cách đường bộ (m)' : 'Dist. to Road (m)'}</span>
                   <span className="text-[#57772E]">{Math.round(overrides.distRoadM)} m</span>
                 </label>
                 <input
@@ -525,7 +579,10 @@ export const LandParcelControls: React.FC<LandParcelControlsProps> = ({
                   step={25}
                   value={overrides.distRoadM}
                   onChange={(e) =>
-                    onOverrideFieldChange('distRoadM', Math.min(20000, Math.max(0, Number(e.target.value) || 0)))
+                    onOverrideFieldChange(
+                      'distRoadM',
+                      Math.min(20000, Math.max(0, Number(e.target.value) || 0))
+                    )
                   }
                   className="w-full rounded-full bg-[#FFFDF6] border border-[#D0D4C8] px-3.5 py-1.5 text-[13px] text-[#1E1414] outline-none"
                 />
@@ -536,7 +593,7 @@ export const LandParcelControls: React.FC<LandParcelControlsProps> = ({
                   htmlFor="override-power"
                   className="flex justify-between text-[12px] font-medium text-[#0C310A] mb-1"
                 >
-                  <span>Dist. to Power (m)</span>
+                  <span>{isVi ? 'Cách lưới điện (m)' : 'Dist. to Power (m)'}</span>
                   <span className="text-[#57772E]">{Math.round(overrides.distPowerM)} m</span>
                 </label>
                 <input
@@ -547,7 +604,10 @@ export const LandParcelControls: React.FC<LandParcelControlsProps> = ({
                   step={25}
                   value={overrides.distPowerM}
                   onChange={(e) =>
-                    onOverrideFieldChange('distPowerM', Math.min(20000, Math.max(0, Number(e.target.value) || 0)))
+                    onOverrideFieldChange(
+                      'distPowerM',
+                      Math.min(20000, Math.max(0, Number(e.target.value) || 0))
+                    )
                   }
                   className="w-full rounded-full bg-[#FFFDF6] border border-[#D0D4C8] px-3.5 py-1.5 text-[13px] text-[#1E1414] outline-none"
                 />
@@ -558,7 +618,7 @@ export const LandParcelControls: React.FC<LandParcelControlsProps> = ({
                   htmlFor="override-flood"
                   className="flex justify-between text-[12px] font-medium text-[#0C310A] mb-1"
                 >
-                  <span>Flood Risk (0–1)</span>
+                  <span>{isVi ? 'Rủi ro ngập (0–1)' : 'Flood Risk (0–1)'}</span>
                   <span className="text-[#57772E]">{overrides.floodRiskIndex.toFixed(2)}</span>
                 </label>
                 <input
@@ -583,7 +643,7 @@ export const LandParcelControls: React.FC<LandParcelControlsProps> = ({
                   htmlFor="override-area"
                   className="flex justify-between text-[12px] font-medium text-[#0C310A] mb-1"
                 >
-                  <span>Parcel Area (m²)</span>
+                  <span>{isVi ? 'Diện tích (m²)' : 'Parcel Area (m²)'}</span>
                   <span className="text-[#57772E]">{Math.round(overrides.areaM2)} m²</span>
                 </label>
                 <input
@@ -613,7 +673,7 @@ export const LandParcelControls: React.FC<LandParcelControlsProps> = ({
               htmlFor="eval-intended-use"
               className="block text-[12.5px] font-medium text-[#0C310A] mb-1.5"
             >
-              Intended Use
+              {isVi ? 'Mục đích khai thác' : 'Intended Use'}
             </label>
             <select
               id="eval-intended-use"
@@ -623,7 +683,7 @@ export const LandParcelControls: React.FC<LandParcelControlsProps> = ({
             >
               {INTENDED_USE_OPTIONS.map((opt) => (
                 <option key={opt.slug} value={opt.slug}>
-                  {opt.label}
+                  {getIntendedUseLabel(opt.slug, locale)}
                 </option>
               ))}
             </select>
@@ -631,7 +691,7 @@ export const LandParcelControls: React.FC<LandParcelControlsProps> = ({
 
           <div>
             <span className="block text-[12.5px] font-medium text-[#0C310A] mb-1.5">
-              Target Bedrooms
+              {isVi ? 'Số phòng ngủ mục tiêu' : 'Target Bedrooms'}
             </span>
             <div className="flex flex-wrap gap-1.5">
               {BEDROOM_CHOICES.map((beds) => {
@@ -657,7 +717,7 @@ export const LandParcelControls: React.FC<LandParcelControlsProps> = ({
 
           <div>
             <span className="block text-[12.5px] font-medium text-[#0C310A] mb-1.5">
-              Interior Finish Tier
+              {isVi ? 'Gói hoàn thiện nội thất' : 'Interior Finish Tier'}
             </span>
             <div className="flex flex-wrap gap-1.5">
               {FINISH_TIER_OPTIONS.map((tier) => {
@@ -674,7 +734,13 @@ export const LandParcelControls: React.FC<LandParcelControlsProps> = ({
                         : 'bg-[#FAF7ED] text-[#1E1414] border-[#D0D4C8] hover:border-[#57772E]'
                     }`}
                   >
-                    {tier.label}
+                    {isVi
+                      ? tier.value === 'essential'
+                        ? 'Tiêu chuẩn'
+                        : tier.value === 'signature'
+                          ? 'Đặc trưng'
+                          : 'Cao cấp'
+                      : getFinishTierLabel(tier.value, 'en')}
                   </button>
                 );
               })}
@@ -693,8 +759,12 @@ export const LandParcelControls: React.FC<LandParcelControlsProps> = ({
             <Sparkles className="w-4 h-4 text-[#D5E798]" aria-hidden="true" />
             <span>
               {isEvaluating
-                ? 'Running AI & PostGIS Evaluation...'
-                : 'Evaluate Parcel with AI & GIS Engine'}
+                ? isVi
+                  ? 'Đang chạy thẩm định AI & PostGIS...'
+                  : 'Running AI & PostGIS Evaluation...'
+                : isVi
+                  ? 'Chấm điểm & Đề xuất bằng AI + GIS'
+                  : 'Evaluate Parcel with AI & GIS Engine'}
             </span>
           </button>
         </div>

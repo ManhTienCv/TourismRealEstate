@@ -1,5 +1,5 @@
 import React, { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { FolderKanban, Layers, Sparkles } from 'lucide-react';
+import { FolderKanban, Layers, MapPin, Mountain, Sparkles } from 'lucide-react';
 import {
   ApiHttpError,
   EvaluateLandInput,
@@ -8,6 +8,11 @@ import {
   LandParcelDto,
   apiClient,
 } from '../api/client';
+import {
+  getRegionalFieldContext,
+  LocaleCurrencySwitcher,
+  useLocale,
+} from '../i18n';
 import {
   LandComparisonPanel,
   MAX_COMPARE_REFS,
@@ -22,6 +27,7 @@ import {
   extractOverridesFromParcel,
   GisOverrideValues,
   REGION_OPTIONS,
+  STANDARD_PLAN_LABELS,
 } from '../components/land-evaluator/types';
 
 const LandGisMap = lazy(() =>
@@ -56,6 +62,8 @@ function readInitialCompareRefs(): string[] {
 }
 
 export const LandEvaluatorPage: React.FC = () => {
+  const { locale, currency } = useLocale();
+  const isVi = locale === 'vi';
   const initialRef = useMemo(() => readInitialRefCode(), []);
   const initialCompareRefs = useMemo(() => readInitialCompareRefs(), []);
 
@@ -107,8 +115,10 @@ export const LandEvaluatorPage: React.FC = () => {
   const initialCompareLoadedRef = useRef<boolean>(false);
 
   useEffect(() => {
-    document.title = 'AI & GIS Land Evaluator — TIE Tools';
-  }, []);
+    document.title = isVi
+      ? 'Thẩm định Thửa đất AI & GIS — TIE Tools'
+      : 'AI & GIS Land Evaluator — TIE Tools';
+  }, [isVi]);
 
   // Derive spatial anchor when PostGIS radius filter is enabled
   const activeRadiusCenter = useMemo<{ lat: number; lng: number } | null>(() => {
@@ -454,13 +464,26 @@ export const LandEvaluatorPage: React.FC = () => {
   const numericRadiusKm =
     radiusKm.trim() !== '' && Number.isFinite(Number(radiusKm)) ? Number(radiusKm) : null;
 
+  const activeFieldContext = useMemo(() => {
+    if (activeRegionCode !== 'ALL') {
+      return getRegionalFieldContext(activeRegionCode);
+    }
+    if (selectedParcel?.regionCode) {
+      return getRegionalFieldContext(selectedParcel.regionCode);
+    }
+    return null;
+  }, [activeRegionCode, selectedParcel]);
+
   return (
-    <div className="min-h-screen bg-[#FAF7ED] text-[#1E1414] font-sans [overflow-x:clip] selection:bg-[#CBE282] selection:text-[#0C310A]">
+    <div
+      data-tie-locale={locale}
+      className="min-h-screen bg-[#FAF7ED] text-[#1E1414] font-sans [overflow-x:clip] selection:bg-[#CBE282] selection:text-[#0C310A]"
+    >
       {/* Safe top padding below fixed 86px MegaMenuNavbar (>= 22px clearance) */}
       <div className="max-w-[1400px] mx-auto px-[clamp(1.25rem,3vw,3.5rem)] pt-[108px] md:pt-[118px] pb-16">
         {/* Page Header */}
         <header className="mb-8 flex flex-col lg:flex-row lg:items-end justify-between gap-5 pb-7 border-b border-[#D0D4C8]">
-          <div className="max-w-[780px] space-y-2.5">
+          <div className="max-w-[760px] space-y-2.5">
             <div className="flex flex-wrap items-center gap-2 text-[13px] text-[#57772E] font-medium">
               <a
                 href="/tools"
@@ -476,40 +499,51 @@ export const LandEvaluatorPage: React.FC = () => {
               <span aria-hidden="true">·</span>
               <span className="inline-flex items-center gap-1.5">
                 <Layers className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>PostGIS WebGIS + Machine Learning Engine</span>
+                <span>
+                  {isVi
+                    ? 'WebGIS PostGIS + Động cơ Học máy (ML)'
+                    : 'PostGIS WebGIS + Machine Learning Engine'}
+                </span>
               </span>
             </div>
 
             <h1 className="huts-h2 text-[#0C310A] leading-[1.08]">
-              AI &amp; GIS Land Suitability Evaluator
+              {isVi
+                ? 'Thẩm định Độ khả thi Thửa đất AI & GIS'
+                : 'AI & GIS Land Suitability Evaluator'}
             </h1>
             <p className="huts-p text-[#664A42] max-w-[680px]">
-              Evaluate digitized rural parcels or drop a custom pin anywhere on the map to run live
-              DEM topography, Sentinel-2 vegetation, Standard matching, and site-adjusted Pro-Forma
-              estimates.
+              {isVi
+                ? 'Đánh giá trực tiếp các thửa đất số hóa vùng ven Việt Nam hoặc chấm tọa độ bất kỳ trên bản đồ để phân tích địa hình DEM, viễn thám Sentinel-2, đề xuất mẫu nhà mô-đun và dự toán chi phí Pro-Forma.'
+                : 'Evaluate digitized rural parcels or drop a custom pin anywhere on the map to run live DEM topography, Sentinel-2 vegetation, Standard matching, and site-adjusted Pro-Forma estimates.'}
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2.5 shrink-0">
-            <a
-              href="/my-evaluations"
-              onClick={(e) => {
-                if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
-                e.preventDefault();
-                navigateSpa('/my-evaluations');
-              }}
-              className="inline-flex items-center gap-1.5 rounded-full bg-[#0C310A] hover:bg-[#174814] px-4 py-2 text-[12.5px] font-medium text-[#FAF7ED] transition-colors no-underline"
-            >
-              <FolderKanban className="w-3.5 h-3.5 text-[#D5E798]" aria-hidden="true" />
-              <span>My Dossier</span>
-            </a>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FFFDF6] border border-[#D0D4C8] px-4 py-2 text-[12.5px] font-medium text-[#0C310A]">
-              <Sparkles className="w-3.5 h-3.5 text-[#57772E]" aria-hidden="true" />
-              <span>5,200-Parcel ML Training Corpus</span>
-            </span>
-            <span className="inline-flex items-center rounded-full bg-[#EDF4D4] border border-[#57772E]/35 px-4 py-2 text-[12.5px] font-medium text-[#0C310A]">
-              GBR Cost Error &lt; 5%
-            </span>
+          <div className="flex flex-col items-start lg:items-end gap-3 shrink-0">
+            <LocaleCurrencySwitcher />
+            <div className="flex flex-wrap items-center gap-2.5">
+              <a
+                href="/my-evaluations"
+                onClick={(e) => {
+                  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                  e.preventDefault();
+                  navigateSpa('/my-evaluations');
+                }}
+                className="inline-flex items-center gap-1.5 rounded-full bg-[#0C310A] hover:bg-[#174814] px-4 py-2 text-[12.5px] font-medium text-[#FAF7ED] transition-colors no-underline"
+              >
+                <FolderKanban className="w-3.5 h-3.5 text-[#D5E798]" aria-hidden="true" />
+                <span>{isVi ? 'Tủ Hồ sơ của tôi' : 'My Dossier'}</span>
+              </a>
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FFFDF6] border border-[#D0D4C8] px-4 py-2 text-[12.5px] font-medium text-[#0C310A]">
+                <Sparkles className="w-3.5 h-3.5 text-[#57772E]" aria-hidden="true" />
+                <span>
+                  {isVi ? '5.200+ mẫu đất huấn luyện AI' : '5,200-Parcel ML Training Corpus'}
+                </span>
+              </span>
+              <span className="inline-flex items-center rounded-full bg-[#EDF4D4] border border-[#57772E]/35 px-4 py-2 text-[12.5px] font-medium text-[#0C310A]">
+                {isVi ? 'Sai số dự toán GBR < 5%' : 'GBR Cost Error < 5%'}
+              </span>
+            </div>
           </div>
         </header>
 
@@ -525,12 +559,12 @@ export const LandEvaluatorPage: React.FC = () => {
 
         {/* Interactive Split Workspace: Left (Map + Controls) | Right (AI Report) */}
         <div className="grid grid-cols-1 xl:grid-cols-[1.15fr_0.95fr] gap-8 items-start">
-          {/* Left Column: MapLibre WebGIS + Region/Parcel Controls */}
+          {/* Left Column: MapLibre WebGIS + Regional Field Context + Controls */}
           <div className="space-y-6 min-w-0">
             <Suspense
               fallback={
                 <div className="w-full h-[420px] sm:h-[480px] lg:h-[560px] rounded-[20px] border border-[#D0D4C8] bg-[#F2EFE4] flex items-center justify-center text-[14px] text-[#664A42]">
-                  Loading interactive WebGIS map...
+                  {isVi ? 'Đang tải bản đồ WebGIS tương tác...' : 'Loading interactive WebGIS map...'}
                 </div>
               }
             >
@@ -547,6 +581,112 @@ export const LandEvaluatorPage: React.FC = () => {
                 onPickCustomCoords={handlePickCustomCoords}
               />
             </Suspense>
+
+            {/* Regional Field Context Card (Full profile for 5 VN clusters; compact benchmark note for US) */}
+            {activeFieldContext && (
+              <section
+                data-testid="vn-regional-context-card"
+                data-region-code={activeFieldContext.code}
+                className="rounded-[20px] border border-[#57772E]/35 bg-[#FFFDF6] p-5 space-y-3.5"
+              >
+                <div className="flex flex-wrap items-start justify-between gap-2.5">
+                  <div className="space-y-0.5 min-w-0">
+                    <div className="inline-flex items-center gap-1.5 text-[12px] font-semibold uppercase tracking-[0.06em] text-[#57772E]">
+                      <Mountain className="w-3.5 h-3.5" aria-hidden="true" />
+                      <span>
+                        {activeFieldContext.country === 'VN'
+                          ? isVi
+                            ? 'Hồ sơ Bối cảnh Thực địa Việt Nam'
+                            : 'Vietnam Regional Field Context'
+                          : isVi
+                            ? 'Vùng Đối chiếu Quốc tế (Benchmark)'
+                            : 'International Benchmark Region'}
+                      </span>
+                    </div>
+                    <h2 className="font-serif text-[20px] leading-snug text-[#0C310A]">
+                      {activeFieldContext.name[locale]} ·{' '}
+                      <span className="text-[15px] font-normal text-[#664A42]">
+                        {activeFieldContext.province[locale]}
+                      </span>
+                    </h2>
+                  </div>
+                  <span className="inline-flex items-center gap-1 rounded-full bg-[#EDF4D4] border border-[#57772E]/30 px-3 py-1 text-[12px] font-semibold text-[#0C310A] font-mono shrink-0">
+                    <MapPin className="w-3 h-3 text-[#57772E]" aria-hidden="true" />
+                    <span>{activeFieldContext.code}</span>
+                  </span>
+                </div>
+
+                {activeFieldContext.country === 'VN' ? (
+                  <>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-[13px]">
+                      <div className="rounded-[12px] bg-[#FAF7ED] border border-[#D0D4C8]/80 px-3.5 py-2.5">
+                        <span className="block text-[12px] font-medium text-[#57772E]">
+                          {isVi ? 'Kết nối giao thông' : 'Hub Connectivity'}
+                        </span>
+                        <span className="text-[#0C310A] leading-snug">
+                          {activeFieldContext.distanceFromHub[locale]}
+                        </span>
+                      </div>
+                      <div className="rounded-[12px] bg-[#FAF7ED] border border-[#D0D4C8]/80 px-3.5 py-2.5">
+                        <span className="block text-[12px] font-medium text-[#57772E]">
+                          {isVi ? 'Địa hình & Cao độ' : 'Elevation & Terrain'}
+                        </span>
+                        <span className="text-[#0C310A] leading-snug">
+                          {activeFieldContext.elevationBand[locale]}
+                        </span>
+                      </div>
+                    </div>
+
+                    <div className="space-y-1.5 text-[13px] text-[#664A42] leading-[1.55]">
+                      <p>
+                        <strong className="text-[#0C310A]">
+                          {isVi ? 'Khí hậu & Cảnh quan: ' : 'Climate & Landscape: '}
+                        </strong>
+                        {activeFieldContext.terrainAndClimate[locale]}
+                      </p>
+                      <p>
+                        <strong className="text-[#0C310A]">
+                          {isVi ? 'Địa kỹ thuật & Móng: ' : 'Geotech & Foundation: '}
+                        </strong>
+                        {activeFieldContext.geotechAndFoundation[locale]}
+                      </p>
+                      <p>
+                        <strong className="text-[#0C310A]">
+                          {isVi ? 'Mô hình khai thác gợi ý: ' : 'Recommended Use Cases: '}
+                        </strong>
+                        {activeFieldContext.recommendedUseCases[locale]}
+                      </p>
+                    </div>
+
+                    <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[#D0D4C8]/80 text-[12px]">
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <span className="font-medium text-[#664A42]">
+                          {isVi ? 'Mẫu TIE ưu tiên:' : 'Priority Standards:'}
+                        </span>
+                        {activeFieldContext.recommendedStandards.map((slug) => (
+                          <span
+                            key={slug}
+                            className="rounded-full bg-[#FAF7ED] border border-[#D0D4C8] px-2.5 py-0.5 font-medium text-[#0C310A]"
+                          >
+                            {STANDARD_PLAN_LABELS[slug] || slug}
+                          </span>
+                        ))}
+                      </div>
+                      <span className="text-[#57772E] font-medium">
+                        {activeFieldContext.costMultiplierNote[locale]}
+                      </span>
+                    </div>
+                  </>
+                ) : (
+                  <p className="text-[13px] text-[#664A42] leading-[1.55]">
+                    {activeFieldContext.terrainAndClimate[locale]}{' '}
+                    <span className="text-[#57772E] font-medium">
+                      ({activeFieldContext.costMultiplierNote[locale]})
+                    </span>
+                  </p>
+                )}
+              </section>
+            )}
 
             <LandParcelControls
               activeRegionCode={activeRegionCode}
@@ -605,7 +745,7 @@ export const LandEvaluatorPage: React.FC = () => {
               canPinMore={pinnedRefs.length < MAX_COMPARE_REFS}
               onTogglePinCompare={handleTogglePinCompare}
               onExportPdf={(rep) => {
-                printSingleDossier(rep);
+                printSingleDossier(rep, { locale, currency });
               }}
             />
           </div>

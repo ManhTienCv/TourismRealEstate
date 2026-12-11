@@ -28,15 +28,21 @@ import {
   hasAuthTokens,
 } from '../api/client';
 import {
+  BEDROOM_LABELS_VI,
+  formatDualCurrency,
+  formatMoneyRange,
+  getExchangeRateNote,
+  getGradeMetaLocalized,
+  LocaleCurrencySwitcher,
+  useLocale,
+  type Locale,
+} from '../i18n';
+import {
   MAX_COMPARE_REFS,
   writePinnedCompareRefs,
 } from '../components/land-evaluator/LandComparisonPanel';
 import { printSingleDossier } from '../components/land-evaluator/printableDossier';
-import {
-  formatCurrencyUsd,
-  GRADE_META,
-  STANDARD_PLAN_LABELS,
-} from '../components/land-evaluator/types';
+import { STANDARD_PLAN_LABELS } from '../components/land-evaluator/types';
 
 type DossierTabId = 'evaluations' | 'space-plans' | 'estimates';
 
@@ -46,11 +52,11 @@ function navigateSpa(targetPath: string): void {
   window.dispatchEvent(new PopStateEvent('popstate'));
 }
 
-function formatDateTime(iso?: string | null): string {
+function formatDateTime(iso: string | null | undefined, locale: Locale): string {
   if (!iso) return '—';
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return '—';
-  return d.toLocaleString('en-US', {
+  return d.toLocaleString(locale === 'vi' ? 'vi-VN' : 'en-US', {
     year: 'numeric',
     month: 'short',
     day: '2-digit',
@@ -59,7 +65,20 @@ function formatDateTime(iso?: string | null): string {
   });
 }
 
+function translateLandStatus(raw: string, locale: Locale): string {
+  if (locale === 'en') return raw;
+  const lower = (raw || '').toLowerCase();
+  if (lower === 'owned') return 'Đã sở hữu đất';
+  if (lower === 'looking') return 'Đang tìm đất';
+  if (lower === 'evaluating') return 'Đang thẩm định đất';
+  return raw;
+}
+
 export const MyEvaluationsPage: React.FC = () => {
+  const { locale, currency } = useLocale();
+  const isVi = locale === 'vi';
+  const numLocale = isVi ? 'vi-VN' : 'en-US';
+
   const [activeTab, setActiveTab] = useState<DossierTabId>('evaluations');
   const [checkingAuth, setCheckingAuth] = useState(true);
   const [me, setMe] = useState<AuthMeResponse | null>(null);
@@ -71,18 +90,16 @@ export const MyEvaluationsPage: React.FC = () => {
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [noticeMessage, setNoticeMessage] = useState<string | null>(null);
 
-  // Multi-select checkboxes for comparing 2-3 saved evaluations
   const [selectedCompareRefs, setSelectedCompareRefs] = useState<string[]>([]);
 
-  // In-app modals (never window.confirm / window.alert)
   const [deletingPlan, setDeletingPlan] = useState<SpacePlanItem | null>(null);
   const [isDeletingPlan, setIsDeletingPlan] = useState(false);
   const [inspectingEstimate, setInspectingEstimate] =
     useState<MyEstimateItemDto | null>(null);
 
   useEffect(() => {
-    document.title = 'My Dossier — TIE';
-  }, []);
+    document.title = isVi ? 'Tủ Hồ sơ Cá nhân — TIE' : 'My Dossier — TIE';
+  }, [isVi]);
 
   const loadAccountDossier = useCallback(async () => {
     if (!hasAuthTokens()) {
@@ -108,7 +125,6 @@ export const MyEvaluationsPage: React.FC = () => {
       setSpacePlans(Array.isArray(plansRes) ? plansRes : []);
       setEstimates(estRes.items || []);
     } catch (err) {
-      // Smoothly transition back to sign-in prompt if session/refresh token expired (401)
       if (err instanceof ApiHttpError && err.status === 401) {
         clearAuthTokens();
         setMe(null);
@@ -181,7 +197,11 @@ export const MyEvaluationsPage: React.FC = () => {
             }
           : prev
       );
-      setNoticeMessage(`Deleted space plan "${deletingPlan.name}".`);
+      setNoticeMessage(
+        isVi
+          ? `Đã xóa bản vẽ mặt bằng "${deletingPlan.name}".`
+          : `Deleted space plan "${deletingPlan.name}".`
+      );
       setDeletingPlan(null);
     } catch (err) {
       if (err instanceof ApiHttpError && err.status === 401) {
@@ -190,7 +210,11 @@ export const MyEvaluationsPage: React.FC = () => {
         setDeletingPlan(null);
       } else {
         setErrorMessage(
-          err instanceof Error ? err.message : 'Unable to delete space plan.'
+          err instanceof Error
+            ? err.message
+            : isVi
+              ? 'Không thể xóa bản vẽ mặt bằng lúc này.'
+              : 'Unable to delete space plan.'
         );
       }
     } finally {
@@ -210,11 +234,18 @@ export const MyEvaluationsPage: React.FC = () => {
   // 1. Loading session verification
   if (checkingAuth) {
     return (
-      <div className="min-h-screen bg-[#FAF7ED] text-[#0C310A] font-sans [overflow-x:clip]">
+      <div
+        data-tie-locale={locale}
+        className="min-h-screen bg-[#FAF7ED] text-[#0C310A] font-sans [overflow-x:clip]"
+      >
         <div className="max-w-[1280px] mx-auto px-[clamp(1.25rem,3vw,3.5rem)] pt-[118px] pb-20 flex items-center justify-center">
           <div className="inline-flex items-center gap-3 rounded-[20px] border border-[#D0D4C8] bg-[#FFFDF6] px-6 py-4 text-[14px] text-[#664A42]">
             <Loader2 className="w-4 h-4 animate-spin text-[#57772E]" aria-hidden="true" />
-            <span>Verifying your TIE account session...</span>
+            <span>
+              {isVi
+                ? 'Đang xác thực phiên tài khoản TIE của bạn...'
+                : 'Verifying your TIE account session...'}
+            </span>
           </div>
         </div>
       </div>
@@ -226,22 +257,30 @@ export const MyEvaluationsPage: React.FC = () => {
     const loginHref = '/auth/login?return_to=%2Fmy-evaluations';
     const registerHref = '/auth/register?return_to=%2Fmy-evaluations';
     return (
-      <div className="min-h-screen bg-[#FAF7ED] text-[#0C310A] font-sans [overflow-x:clip] selection:bg-[#CBE282] selection:text-[#0C310A]">
+      <div
+        data-tie-locale={locale}
+        className="min-h-screen bg-[#FAF7ED] text-[#0C310A] font-sans [overflow-x:clip] selection:bg-[#CBE282] selection:text-[#0C310A]"
+      >
         <div className="max-w-[1280px] mx-auto px-[clamp(1.25rem,3vw,3.5rem)] pt-[114px] md:pt-[128px] pb-20">
           <div className="max-w-[640px] mx-auto rounded-[24px] border border-[#D0D4C8] bg-[#FFFDF6] p-7 sm:p-10 shadow-sm space-y-5">
-            <div className="inline-flex items-center gap-2 rounded-full bg-[#EDF4D4] border border-[#57772E]/30 px-3.5 py-1 text-[12px] font-medium text-[#0C310A]">
-              <Lock className="w-3.5 h-3.5 text-[#57772E]" aria-hidden="true" />
-              <span>Personal Account Dossier</span>
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div className="inline-flex items-center gap-2 rounded-full bg-[#EDF4D4] border border-[#57772E]/30 px-3.5 py-1 text-[12px] font-medium text-[#0C310A]">
+                <Lock className="w-3.5 h-3.5 text-[#57772E]" aria-hidden="true" />
+                <span>{isVi ? 'Tủ Hồ sơ Cá nhân' : 'Personal Account Dossier'}</span>
+              </div>
+              <LocaleCurrencySwitcher compact />
             </div>
 
-            <h1 className="font-serif text-[32px] sm:text-[38px] leading-[1.12] text-[#0C310A]">
-              Sign in to access your saved land evaluations, floor plans &amp; estimates.
+            <h1 className="font-serif text-[30px] sm:text-[36px] leading-[1.15] text-[#0C310A]">
+              {isVi
+                ? 'Đăng nhập để mở toàn bộ báo cáo thẩm định đất, bản vẽ mặt bằng & dự toán đã lưu.'
+                : 'Sign in to access your saved land evaluations, floor plans & estimates.'}
             </h1>
 
             <p className="text-[15px] leading-[1.6] text-[#664A42]">
-              Your TIE account keeps every AI &amp; GIS parcel assessment, customized Space
-              Planner draft, and Pro-Forma cost brief synced in PostgreSQL so you can compare
-              sites or export A4 feasibility PDFs anytime.
+              {isVi
+                ? 'Tài khoản TIE lưu trữ đồng bộ trên PostgreSQL toàn bộ hồ sơ chấm điểm đất AI & GIS, bản vẽ Space Planner và dự toán Pro-Forma để bạn so sánh nhiều thửa đất hoặc xuất PDF A4 bất cứ lúc nào.'
+                : 'Your TIE account keeps every AI & GIS parcel assessment, customized Space Planner draft, and Pro-Forma cost brief synced in PostgreSQL so you can compare sites or export A4 feasibility PDFs anytime.'}
             </p>
 
             <div className="flex flex-wrap items-center gap-3 pt-2">
@@ -250,7 +289,7 @@ export const MyEvaluationsPage: React.FC = () => {
                 onClick={(e) => handleLinkClick(e, loginHref)}
                 className="inline-flex items-center gap-2 rounded-[104px] bg-[#0C310A] hover:bg-[#174814] px-6 py-3 text-[14px] font-medium text-[#FAF7ED] transition-colors no-underline"
               >
-                <span>Sign In to My Dossier</span>
+                <span>{isVi ? 'Đăng nhập vào Tủ Hồ sơ' : 'Sign In to My Dossier'}</span>
                 <ArrowRight className="w-4 h-4 text-[#D5E798]" aria-hidden="true" />
               </a>
 
@@ -259,18 +298,18 @@ export const MyEvaluationsPage: React.FC = () => {
                 onClick={(e) => handleLinkClick(e, registerHref)}
                 className="inline-flex items-center gap-2 rounded-[104px] border border-[#D0D4C8] bg-[#FAF7ED] hover:bg-[#EDF4D4] px-5 py-3 text-[14px] font-medium text-[#0C310A] transition-colors no-underline"
               >
-                <span>Create Free Account</span>
+                <span>{isVi ? 'Tạo tài khoản miễn phí' : 'Create Free Account'}</span>
               </a>
             </div>
 
             <div className="pt-4 border-t border-[#D0D4C8] text-[13px] text-[#664A42]">
-              Want to evaluate a parcel first?{' '}
+              {isVi ? 'Muốn thử chấm điểm một thửa đất trước? ' : 'Want to evaluate a parcel first? '}
               <a
                 href="/tools/land-evaluator"
                 onClick={(e) => handleLinkClick(e, '/tools/land-evaluator')}
                 className="font-medium text-[#0C310A] hover:text-[#57772E] underline underline-offset-2"
               >
-                Open AI &amp; GIS Land Evaluator
+                {isVi ? 'Mở công cụ Thẩm định Đất AI & GIS' : 'Open AI & GIS Land Evaluator'}
               </a>
             </div>
           </div>
@@ -288,26 +327,29 @@ export const MyEvaluationsPage: React.FC = () => {
   }> = [
     {
       id: 'evaluations',
-      label: 'Land Evaluations',
+      label: isVi ? 'Thẩm định Đất AI' : 'Land Evaluations',
       count: evaluations.length,
       icon: Compass,
     },
     {
       id: 'space-plans',
-      label: 'Space Plans',
+      label: isVi ? 'Bản vẽ Mặt bằng' : 'Space Plans',
       count: spacePlans.length,
       icon: LayoutGrid,
     },
     {
       id: 'estimates',
-      label: 'Project Estimates',
+      label: isVi ? 'Dự toán Pro-Forma' : 'Project Estimates',
       count: estimates.length,
       icon: Calculator,
     },
   ];
 
   return (
-    <div className="min-h-screen bg-[#FAF7ED] text-[#1E1414] font-sans [overflow-x:clip] selection:bg-[#CBE282] selection:text-[#0C310A]">
+    <div
+      data-tie-locale={locale}
+      className="min-h-screen bg-[#FAF7ED] text-[#1E1414] font-sans [overflow-x:clip] selection:bg-[#CBE282] selection:text-[#0C310A]"
+    >
       {/* Safe top padding below fixed 86px MegaMenuNavbar (>= 22px clearance) */}
       <div className="max-w-[1320px] mx-auto px-[clamp(1.25rem,3vw,3.5rem)] pt-[108px] md:pt-[118px] pb-20 space-y-7">
         {/* Account Header */}
@@ -316,7 +358,7 @@ export const MyEvaluationsPage: React.FC = () => {
             <div className="space-y-2 min-w-0">
               <div className="flex flex-wrap items-center gap-2 text-[12.5px] font-medium text-[#57772E]">
                 <FolderKanban className="w-4 h-4" aria-hidden="true" />
-                <span>Saved Account Dossier</span>
+                <span>{isVi ? 'Tủ Hồ sơ Cá nhân Đã lưu' : 'Saved Account Dossier'}</span>
                 <span aria-hidden="true">·</span>
                 <span className="rounded-full bg-[#EDF4D4] border border-[#57772E]/30 px-2.5 py-0.5 text-[12px] text-[#0C310A]">
                   {me.user.role}
@@ -328,31 +370,34 @@ export const MyEvaluationsPage: React.FC = () => {
               <p className="text-[14px] text-[#664A42] break-all">{me.user.email}</p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2.5 shrink-0">
-              <a
-                href="/tools/land-evaluator"
-                onClick={(e) => handleLinkClick(e, '/tools/land-evaluator')}
-                className="inline-flex items-center gap-1.5 rounded-[104px] bg-[#0C310A] hover:bg-[#174814] px-4 py-2.5 text-[13px] font-medium text-[#FAF7ED] transition-colors no-underline"
-              >
-                <Compass className="w-3.5 h-3.5 text-[#D5E798]" aria-hidden="true" />
-                <span>New Land Evaluation</span>
-              </a>
-              <a
-                href="/space-planner"
-                onClick={(e) => handleLinkClick(e, '/space-planner')}
-                className="inline-flex items-center gap-1.5 rounded-[104px] border border-[#D0D4C8] bg-[#FAF7ED] hover:bg-[#EDF4D4] px-4 py-2.5 text-[13px] font-medium text-[#0C310A] transition-colors no-underline"
-              >
-                <LayoutGrid className="w-3.5 h-3.5 text-[#57772E]" aria-hidden="true" />
-                <span>Space Planner</span>
-              </a>
-              <button
-                type="button"
-                onClick={handleSignOut}
-                className="inline-flex items-center gap-1.5 rounded-[104px] border border-[#D0D4C8] bg-[#FFFDF6] hover:bg-[#FDE8E4] hover:border-[#B4432C]/35 hover:text-[#8A2616] px-4 py-2.5 text-[13px] font-medium text-[#664A42] transition-colors cursor-pointer"
-              >
-                <LogOut className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>Sign Out</span>
-              </button>
+            <div className="flex flex-col items-start lg:items-end gap-3 shrink-0">
+              <LocaleCurrencySwitcher compact />
+              <div className="flex flex-wrap items-center gap-2.5">
+                <a
+                  href="/tools/land-evaluator"
+                  onClick={(e) => handleLinkClick(e, '/tools/land-evaluator')}
+                  className="inline-flex items-center gap-1.5 rounded-[104px] bg-[#0C310A] hover:bg-[#174814] px-4 py-2.5 text-[13px] font-medium text-[#FAF7ED] transition-colors no-underline"
+                >
+                  <Compass className="w-3.5 h-3.5 text-[#D5E798]" aria-hidden="true" />
+                  <span>{isVi ? 'Thẩm định thửa mới' : 'New Land Evaluation'}</span>
+                </a>
+                <a
+                  href="/space-planner"
+                  onClick={(e) => handleLinkClick(e, '/space-planner')}
+                  className="inline-flex items-center gap-1.5 rounded-[104px] border border-[#D0D4C8] bg-[#FAF7ED] hover:bg-[#EDF4D4] px-4 py-2.5 text-[13px] font-medium text-[#0C310A] transition-colors no-underline"
+                >
+                  <LayoutGrid className="w-3.5 h-3.5 text-[#57772E]" aria-hidden="true" />
+                  <span>Space Planner</span>
+                </a>
+                <button
+                  type="button"
+                  onClick={handleSignOut}
+                  className="inline-flex items-center gap-1.5 rounded-[104px] border border-[#D0D4C8] bg-[#FFFDF6] hover:bg-[#FDE8E4] hover:border-[#B4432C]/35 hover:text-[#8A2616] px-4 py-2.5 text-[13px] font-medium text-[#664A42] transition-colors cursor-pointer"
+                >
+                  <LogOut className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>{isVi ? 'Đăng xuất' : 'Sign Out'}</span>
+                </button>
+              </div>
             </div>
           </div>
 
@@ -360,7 +405,7 @@ export const MyEvaluationsPage: React.FC = () => {
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 pt-4 border-t border-[#D0D4C8]">
             <div className="rounded-[16px] bg-[#FAF7ED] border border-[#D0D4C8] px-4 py-3.5">
               <span className="block text-[12px] uppercase tracking-[0.06em] text-[#664A42]">
-                Saved Land Evaluations
+                {isVi ? 'Hồ sơ thẩm định đất' : 'Saved Land Evaluations'}
               </span>
               <span className="font-serif text-[30px] leading-tight text-[#0C310A] tabular-nums">
                 {evaluations.length}
@@ -368,7 +413,7 @@ export const MyEvaluationsPage: React.FC = () => {
             </div>
             <div className="rounded-[16px] bg-[#FAF7ED] border border-[#D0D4C8] px-4 py-3.5">
               <span className="block text-[12px] uppercase tracking-[0.06em] text-[#664A42]">
-                Saved Space Plans
+                {isVi ? 'Bản vẽ Space Planner' : 'Saved Space Plans'}
               </span>
               <span className="font-serif text-[30px] leading-tight text-[#0C310A] tabular-nums">
                 {spacePlans.length}
@@ -376,7 +421,7 @@ export const MyEvaluationsPage: React.FC = () => {
             </div>
             <div className="rounded-[16px] bg-[#FAF7ED] border border-[#D0D4C8] px-4 py-3.5">
               <span className="block text-[12px] uppercase tracking-[0.06em] text-[#664A42]">
-                Locked Pro-Forma Estimates
+                {isVi ? 'Bảng dự toán Pro-Forma' : 'Locked Pro-Forma Estimates'}
               </span>
               <span className="font-serif text-[30px] leading-tight text-[#0C310A] tabular-nums">
                 {estimates.length}
@@ -391,7 +436,7 @@ export const MyEvaluationsPage: React.FC = () => {
             <span>{noticeMessage}</span>
             <button
               type="button"
-              aria-label="Dismiss notice"
+              aria-label={isVi ? 'Đóng thông báo' : 'Dismiss notice'}
               onClick={() => setNoticeMessage(null)}
               className="text-[#0C310A] hover:opacity-70 cursor-pointer"
             >
@@ -412,7 +457,7 @@ export const MyEvaluationsPage: React.FC = () => {
         {/* Tab Bar */}
         <div
           role="tablist"
-          aria-label="Account dossier sections"
+          aria-label={isVi ? 'Các mục trong tủ hồ sơ' : 'Account dossier sections'}
           className="flex flex-wrap items-center justify-between gap-3"
         >
           <div className="flex flex-wrap items-center gap-2">
@@ -454,7 +499,7 @@ export const MyEvaluationsPage: React.FC = () => {
           {activeTab === 'evaluations' && evaluations.length >= 2 && (
             <div className="flex flex-wrap items-center gap-2">
               <span className="text-[12.5px] text-[#664A42]">
-                Selected {selectedCompareRefs.length}/{MAX_COMPARE_REFS}
+                {isVi ? 'Đã chọn' : 'Selected'} {selectedCompareRefs.length}/{MAX_COMPARE_REFS}
               </span>
               <button
                 type="button"
@@ -463,7 +508,9 @@ export const MyEvaluationsPage: React.FC = () => {
                 className="inline-flex items-center gap-1.5 rounded-[104px] bg-[#0C310A] hover:bg-[#174814] disabled:opacity-45 px-4 py-2 text-[13px] font-medium text-[#FAF7ED] transition-colors cursor-pointer"
               >
                 <GitCompareArrows className="w-4 h-4 text-[#D5E798]" aria-hidden="true" />
-                <span>Compare Selected ({selectedCompareRefs.length})</span>
+                <span>
+                  {isVi ? 'So sánh đã chọn' : 'Compare Selected'} ({selectedCompareRefs.length})
+                </span>
               </button>
             </div>
           )}
@@ -473,7 +520,9 @@ export const MyEvaluationsPage: React.FC = () => {
         {loadingData ? (
           <div className="rounded-[24px] border border-[#D0D4C8] bg-[#FFFDF6] p-12 flex flex-col items-center justify-center gap-3 text-[14px] text-[#664A42]">
             <Loader2 className="w-6 h-6 animate-spin text-[#57772E]" aria-hidden="true" />
-            <span>Loading your saved TIE records...</span>
+            <span>
+              {isVi ? 'Đang tải hồ sơ đã lưu từ hệ thống TIE...' : 'Loading your saved TIE records...'}
+            </span>
           </div>
         ) : (
           <>
@@ -483,18 +532,23 @@ export const MyEvaluationsPage: React.FC = () => {
                 {evaluations.length === 0 ? (
                   <div className="rounded-[24px] border border-[#D0D4C8] bg-[#FFFDF6] p-8 sm:p-10 text-center space-y-4">
                     <h2 className="font-serif text-[24px] text-[#0C310A]">
-                      No AI &amp; GIS land evaluations saved yet.
+                      {isVi
+                        ? 'Chưa có báo cáo thẩm định đất AI & GIS nào được lưu.'
+                        : 'No AI & GIS land evaluations saved yet.'}
                     </h2>
                     <p className="text-[14px] text-[#664A42] max-w-[520px] mx-auto">
-                      Evaluate digitized PostGIS parcels or drop a custom pin while signed in to
-                      save reports here for side-by-side comparison and A4 PDF export.
+                      {isVi
+                        ? 'Hãy chấm điểm các thửa đất số hóa PostGIS hoặc chấm tọa độ tùy chọn khi đang đăng nhập để lưu báo cáo, so sánh 2–3 thửa đất và xuất PDF A4.'
+                        : 'Evaluate digitized PostGIS parcels or drop a custom pin while signed in to save reports here for side-by-side comparison and A4 PDF export.'}
                     </p>
                     <a
                       href="/tools/land-evaluator"
                       onClick={(e) => handleLinkClick(e, '/tools/land-evaluator')}
                       className="inline-flex items-center gap-2 rounded-[104px] bg-[#0C310A] hover:bg-[#174814] px-5 py-2.5 text-[13.5px] font-medium text-[#FAF7ED] no-underline"
                     >
-                      <span>Open AI &amp; GIS Land Evaluator</span>
+                      <span>
+                        {isVi ? 'Mở công cụ Thẩm định Đất AI & GIS' : 'Open AI & GIS Land Evaluator'}
+                      </span>
                       <ArrowRight className="w-4 h-4 text-[#D5E798]" aria-hidden="true" />
                     </a>
                   </div>
@@ -506,11 +560,7 @@ export const MyEvaluationsPage: React.FC = () => {
                       const disableNewSelect =
                         !isSelected && selectedCompareRefs.length >= MAX_COMPARE_REFS;
                       const isLiveMl = item.engineMode === 'ml-random-forest';
-                      const gradeInfo = GRADE_META[item.suitability.grade] || {
-                        short: item.suitability.grade,
-                        label: '',
-                        badgeClass: 'bg-[#FAF7ED] text-[#0C310A] border-[#D0D4C8]',
-                      };
+                      const gradeInfo = getGradeMetaLocalized(item.suitability.grade, locale);
                       const topPlanSlug =
                         item.recommendations[0]?.standardPlanSlug || item.recommendedPlan.slug;
                       const topPlanLabel =
@@ -518,6 +568,12 @@ export const MyEvaluationsPage: React.FC = () => {
                       const openHref = `/tools/land-evaluator?ref=${encodeURIComponent(
                         item.referenceCode
                       )}`;
+                      const costDual = formatDualCurrency(
+                        item.costEstimate.grandTotalCost,
+                        currency,
+                        locale,
+                        { compact: currency === 'VND' }
+                      );
 
                       return (
                         <article
@@ -535,13 +591,13 @@ export const MyEvaluationsPage: React.FC = () => {
                                 onChange={() => handleToggleSelectCompare(item.referenceCode)}
                                 className="w-4 h-4 rounded border-[#D0D4C8] accent-[#0C310A] cursor-pointer disabled:opacity-40"
                               />
-                              <span className="rounded-full bg-[#FAF7ED] border border-[#D0D4C8] px-3 py-0.5 text-[12px] font-semibold text-[#0C310A]">
+                              <span className="rounded-full bg-[#FAF7ED] border border-[#D0D4C8] px-3 py-0.5 text-[12px] font-semibold text-[#0C310A] font-mono">
                                 {item.referenceCode}
                               </span>
                               {isSelected && (
                                 <span className="inline-flex items-center gap-1 text-[12px] font-medium text-[#57772E]">
                                   <Check className="w-3.5 h-3.5" aria-hidden="true" />
-                                  Selected
+                                  {isVi ? 'Đã chọn' : 'Selected'}
                                 </span>
                               )}
                             </label>
@@ -554,7 +610,9 @@ export const MyEvaluationsPage: React.FC = () => {
                               }`}
                             >
                               <Cpu className="w-3 h-3" aria-hidden="true" />
-                              <span>{isLiveMl ? 'ML RF + GBR' : 'Fallback'}</span>
+                              <span>
+                                {isLiveMl ? 'ML RF + GBR' : isVi ? 'Dự phòng' : 'Fallback'}
+                              </span>
                             </span>
                           </div>
 
@@ -567,9 +625,12 @@ export const MyEvaluationsPage: React.FC = () => {
                                 {item.parcel.title}
                               </h2>
                               <p className="text-[12.5px] text-[#664A42] mt-1">
-                                {Math.round(item.parcel.areaM2).toLocaleString('en-US')} m² · Slope{' '}
-                                {(item.appliedGisFeatures?.slopeDeg ?? item.parcel.slopeDeg).toFixed(1)}° ·{' '}
-                                {formatDateTime(item.createdAt)}
+                                {Math.round(item.parcel.areaM2).toLocaleString(numLocale)} m² ·{' '}
+                                {isVi ? 'Dốc' : 'Slope'}{' '}
+                                {(item.appliedGisFeatures?.slopeDeg ?? item.parcel.slopeDeg).toFixed(
+                                  1
+                                )}
+                                ° · {formatDateTime(item.createdAt, locale)}
                               </p>
                             </div>
 
@@ -588,17 +649,22 @@ export const MyEvaluationsPage: React.FC = () => {
                           <div className="grid grid-cols-2 gap-2.5 text-[12.5px]">
                             <div className="rounded-[12px] bg-[#FAF7ED] border border-[#D0D4C8]/80 px-3 py-2">
                               <span className="block text-[12px] text-[#664A42]">
-                                Recommended Standard
+                                {isVi ? 'Mẫu nhà đề xuất' : 'Recommended Standard'}
                               </span>
                               <span className="font-semibold text-[#0C310A]">{topPlanLabel}</span>
                             </div>
                             <div className="rounded-[12px] bg-[#FAF7ED] border border-[#D0D4C8]/80 px-3 py-2">
                               <span className="block text-[12px] text-[#664A42]">
-                                Estimated Pro-Forma
+                                {isVi ? 'Dự toán Pro-Forma' : 'Estimated Pro-Forma'}
                               </span>
-                              <span className="font-semibold text-[#0C310A] tabular-nums">
-                                {formatCurrencyUsd(item.costEstimate.grandTotalCost)}
+                              <span className="block font-semibold text-[#0C310A] tabular-nums">
+                                {costDual.primary}
                               </span>
+                              {costDual.usdReference && (
+                                <span className="block text-[12px] text-[#664A42] tabular-nums">
+                                  {costDual.usdReference}
+                                </span>
+                              )}
                             </div>
                           </div>
 
@@ -608,17 +674,17 @@ export const MyEvaluationsPage: React.FC = () => {
                               onClick={(e) => handleLinkClick(e, openHref)}
                               className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[#0C310A] hover:text-[#57772E] no-underline"
                             >
-                              <span>Open Full Report</span>
+                              <span>{isVi ? 'Mở báo cáo chi tiết' : 'Open Full Report'}</span>
                               <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                             </a>
 
                             <button
                               type="button"
-                              onClick={() => printSingleDossier(item)}
+                              onClick={() => printSingleDossier(item, { locale, currency })}
                               className="inline-flex items-center gap-1.5 rounded-[104px] border border-[#D0D4C8] bg-[#FAF7ED] hover:bg-[#EDF4D4] px-3.5 py-1.5 text-[12px] font-medium text-[#0C310A] transition-colors cursor-pointer"
                             >
                               <FileDown className="w-3.5 h-3.5 text-[#57772E]" aria-hidden="true" />
-                              <span>Export PDF</span>
+                              <span>{isVi ? 'Xuất PDF' : 'Export PDF'}</span>
                             </button>
                           </div>
                         </article>
@@ -635,18 +701,21 @@ export const MyEvaluationsPage: React.FC = () => {
                 {spacePlans.length === 0 ? (
                   <div className="rounded-[24px] border border-[#D0D4C8] bg-[#FFFDF6] p-8 sm:p-10 text-center space-y-4">
                     <h2 className="font-serif text-[24px] text-[#0C310A]">
-                      No customized Space Plans saved yet.
+                      {isVi
+                        ? 'Chưa có bản vẽ Space Planner nào được lưu.'
+                        : 'No customized Space Plans saved yet.'}
                     </h2>
                     <p className="text-[14px] text-[#664A42] max-w-[520px] mx-auto">
-                      Configure bedrooms, mudrooms, screened porches, and PostGIS site pins inside
-                      TIE Space Planner to store layouts in your dossier.
+                      {isVi
+                        ? 'Tùy biến số phòng ngủ, sảnh đệm, hiên lưới và tọa độ thửa đất trong TIE Space Planner để lưu mặt bằng vào hồ sơ.'
+                        : 'Configure bedrooms, mudrooms, screened porches, and PostGIS site pins inside TIE Space Planner to store layouts in your dossier.'}
                     </p>
                     <a
                       href="/space-planner"
                       onClick={(e) => handleLinkClick(e, '/space-planner')}
                       className="inline-flex items-center gap-2 rounded-[104px] bg-[#0C310A] hover:bg-[#174814] px-5 py-2.5 text-[13.5px] font-medium text-[#FAF7ED] no-underline"
                     >
-                      <span>Open Space Planner</span>
+                      <span>{isVi ? 'Mở Space Planner' : 'Open Space Planner'}</span>
                       <ArrowRight className="w-4 h-4 text-[#D5E798]" aria-hidden="true" />
                     </a>
                   </div>
@@ -666,30 +735,52 @@ export const MyEvaluationsPage: React.FC = () => {
                               {plan.name}
                             </h2>
                             <p className="text-[12.5px] text-[#664A42] mt-0.5">
-                              Updated {formatDateTime(plan.updatedAt)}
+                              {isVi ? 'Cập nhật' : 'Updated'}{' '}
+                              {formatDateTime(plan.updatedAt, locale)}
                             </p>
                           </div>
 
                           <div className="text-right shrink-0">
                             <span className="block font-serif text-[20px] text-[#0C310A] tabular-nums">
-                              {plan.computedSqft.toLocaleString('en-US')} sqft
+                              {plan.computedSqft.toLocaleString(numLocale)} sqft
                             </span>
                             <span className="block text-[12px] text-[#57772E] font-medium tabular-nums">
-                              {formatCurrencyUsd(plan.estimatedCostLow)} –{' '}
-                              {formatCurrencyUsd(plan.estimatedCostHigh)}
+                              {formatMoneyRange(
+                                plan.estimatedCostLow,
+                                plan.estimatedCostHigh,
+                                currency,
+                                locale,
+                                true
+                              )}
                             </span>
+                            {currency === 'VND' && (
+                              <span className="block text-[12px] text-[#664A42] tabular-nums">
+                                ≈{' '}
+                                {formatMoneyRange(
+                                  plan.estimatedCostLow,
+                                  plan.estimatedCostHigh,
+                                  'USD',
+                                  locale,
+                                  true
+                                )}
+                              </span>
+                            )}
                           </div>
                         </div>
 
                         <div className="flex flex-wrap gap-2 text-[12px]">
                           <span className="rounded-full bg-[#FAF7ED] border border-[#D0D4C8] px-3 py-1 text-[#0C310A]">
-                            {plan.selectedBedrooms}
+                            {isVi
+                              ? BEDROOM_LABELS_VI[plan.selectedBedrooms] || plan.selectedBedrooms
+                              : plan.selectedBedrooms}
                           </span>
                           <span className="rounded-full bg-[#FAF7ED] border border-[#D0D4C8] px-3 py-1 text-[#664A42]">
-                            {plan.selectedAddons.length} add-on(s)
+                            {isVi
+                              ? `${plan.selectedAddons.length} mô-đun mở rộng`
+                              : `${plan.selectedAddons.length} add-on(s)`}
                           </span>
                           {plan.latitude !== null && plan.longitude !== null && (
-                            <span className="rounded-full bg-[#FAF7ED] border border-[#D0D4C8] px-3 py-1 text-[#57772E]">
+                            <span className="rounded-full bg-[#FAF7ED] border border-[#D0D4C8] px-3 py-1 text-[#57772E] font-mono">
                               GIS Pin: {plan.latitude.toFixed(4)}, {plan.longitude.toFixed(4)}
                             </span>
                           )}
@@ -701,7 +792,9 @@ export const MyEvaluationsPage: React.FC = () => {
                             onClick={(e) => handleLinkClick(e, '/space-planner')}
                             className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[#0C310A] hover:text-[#57772E] no-underline"
                           >
-                            <span>Edit in Space Planner</span>
+                            <span>
+                              {isVi ? 'Chỉnh sửa trong Space Planner' : 'Edit in Space Planner'}
+                            </span>
                             <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                           </a>
 
@@ -711,7 +804,7 @@ export const MyEvaluationsPage: React.FC = () => {
                             className="inline-flex items-center gap-1.5 rounded-[104px] border border-[#B4432C]/30 bg-[#FFFDF6] hover:bg-[#FDE8E4] px-3.5 py-1.5 text-[12px] font-medium text-[#8A2616] transition-colors cursor-pointer"
                           >
                             <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
-                            <span>Delete</span>
+                            <span>{isVi ? 'Xóa' : 'Delete'}</span>
                           </button>
                         </div>
                       </article>
@@ -727,18 +820,21 @@ export const MyEvaluationsPage: React.FC = () => {
                 {estimates.length === 0 ? (
                   <div className="rounded-[24px] border border-[#D0D4C8] bg-[#FFFDF6] p-8 sm:p-10 text-center space-y-4">
                     <h2 className="font-serif text-[24px] text-[#0C310A]">
-                      No Pro-Forma project estimates locked yet.
+                      {isVi
+                        ? 'Chưa có bảng dự toán Pro-Forma nào được khóa.'
+                        : 'No Pro-Forma project estimates locked yet.'}
                     </h2>
                     <p className="text-[14px] text-[#664A42] max-w-[520px] mx-auto">
-                      Submit a custom architectural brief through our Pro-Forma Configurator while
-                      signed in to track itemized costs here.
+                      {isVi
+                        ? 'Gửi yêu cầu cấu hình trong bộ Dự toán Pro-Forma khi đang đăng nhập để theo dõi bảng chi phí chi tiết tại đây.'
+                        : 'Submit a custom architectural brief through our Pro-Forma Configurator while signed in to track itemized costs here.'}
                     </p>
                     <a
                       href="/get-started"
                       onClick={(e) => handleLinkClick(e, '/get-started')}
                       className="inline-flex items-center gap-2 rounded-[104px] bg-[#0C310A] hover:bg-[#174814] px-5 py-2.5 text-[13.5px] font-medium text-[#FAF7ED] no-underline"
                     >
-                      <span>Start Project Onboarding</span>
+                      <span>{isVi ? 'Bắt đầu Khởi tạo Dự án' : 'Start Project Onboarding'}</span>
                       <ArrowRight className="w-4 h-4 text-[#D5E798]" aria-hidden="true" />
                     </a>
                   </div>
@@ -748,49 +844,73 @@ export const MyEvaluationsPage: React.FC = () => {
                       <table className="w-full min-w-[680px] text-left border-collapse text-[13px]">
                         <thead>
                           <tr className="border-b border-[#D0D4C8] bg-[#FAF7ED] text-[12px] text-[#664A42]">
-                            <th className="px-4 py-3 font-medium">Reference Code</th>
-                            <th className="px-4 py-3 font-medium">Standard &amp; Solution</th>
-                            <th className="px-4 py-3 font-medium">Land Status</th>
-                            <th className="px-4 py-3 font-medium">All-In Total</th>
-                            <th className="px-4 py-3 font-medium">Submitted</th>
+                            <th className="px-4 py-3 font-medium">
+                              {isVi ? 'Mã hồ sơ' : 'Reference Code'}
+                            </th>
+                            <th className="px-4 py-3 font-medium">
+                              {isVi ? 'Mẫu nhà & Giải pháp' : 'Standard & Solution'}
+                            </th>
+                            <th className="px-4 py-3 font-medium">
+                              {isVi ? 'Trạng thái đất' : 'Land Status'}
+                            </th>
+                            <th className="px-4 py-3 font-medium">
+                              {isVi ? 'Tổng dự toán' : 'All-In Total'}
+                            </th>
+                            <th className="px-4 py-3 font-medium">
+                              {isVi ? 'Thời gian gửi' : 'Submitted'}
+                            </th>
                             <th className="px-4 py-3 font-medium text-right">Pro-Forma</th>
                           </tr>
                         </thead>
                         <tbody className="divide-y divide-[#D0D4C8]/70">
-                          {estimates.map((est) => (
-                            <tr key={est.id} className="hover:bg-[#FAF7ED]/60 transition-colors">
-                              <td className="px-4 py-3 font-semibold text-[#0C310A] whitespace-nowrap">
-                                {est.referenceCode}
-                              </td>
-                              <td className="px-4 py-3">
-                                <p className="font-medium text-[#0C310A]">
-                                  {est.standardPlan?.name || '—'}
-                                </p>
-                                <p className="text-[12px] text-[#664A42]">
-                                  {est.housingSolution?.name || 'Custom Build'}
-                                </p>
-                              </td>
-                              <td className="px-4 py-3 capitalize text-[#664A42]">
-                                {est.landStatus}
-                              </td>
-                              <td className="px-4 py-3 font-semibold text-[#0C310A] tabular-nums whitespace-nowrap">
-                                {formatCurrencyUsd(est.totalCost)}
-                              </td>
-                              <td className="px-4 py-3 text-[12.5px] text-[#664A42] whitespace-nowrap">
-                                {formatDateTime(est.createdAt)}
-                              </td>
-                              <td className="px-4 py-3 text-right whitespace-nowrap">
-                                <button
-                                  type="button"
-                                  onClick={() => setInspectingEstimate(est)}
-                                  className="inline-flex items-center gap-1.5 rounded-[104px] border border-[#D0D4C8] bg-[#FAF7ED] hover:bg-[#EDF4D4] px-3 py-1 text-[12px] font-medium text-[#0C310A] cursor-pointer"
-                                >
-                                  <Eye className="w-3.5 h-3.5" aria-hidden="true" />
-                                  <span>Breakdown</span>
-                                </button>
-                              </td>
-                            </tr>
-                          ))}
+                          {estimates.map((est) => {
+                            const totalDual = formatDualCurrency(
+                              est.totalCost,
+                              currency,
+                              locale,
+                              { compact: currency === 'VND' }
+                            );
+                            return (
+                              <tr key={est.id} className="hover:bg-[#FAF7ED]/60 transition-colors">
+                                <td className="px-4 py-3 font-semibold text-[#0C310A] whitespace-nowrap font-mono">
+                                  {est.referenceCode}
+                                </td>
+                                <td className="px-4 py-3">
+                                  <p className="font-medium text-[#0C310A]">
+                                    {est.standardPlan?.name || '—'}
+                                  </p>
+                                  <p className="text-[12px] text-[#664A42]">
+                                    {est.housingSolution?.name ||
+                                      (isVi ? 'Thiết kế tùy biến' : 'Custom Build')}
+                                  </p>
+                                </td>
+                                <td className="px-4 py-3 capitalize text-[#664A42]">
+                                  {translateLandStatus(est.landStatus, locale)}
+                                </td>
+                                <td className="px-4 py-3 font-semibold text-[#0C310A] tabular-nums whitespace-nowrap">
+                                  <div>{totalDual.primary}</div>
+                                  {totalDual.usdReference && (
+                                    <div className="text-[12px] font-normal text-[#664A42]">
+                                      {totalDual.usdReference}
+                                    </div>
+                                  )}
+                                </td>
+                                <td className="px-4 py-3 text-[12.5px] text-[#664A42] whitespace-nowrap">
+                                  {formatDateTime(est.createdAt, locale)}
+                                </td>
+                                <td className="px-4 py-3 text-right whitespace-nowrap">
+                                  <button
+                                    type="button"
+                                    onClick={() => setInspectingEstimate(est)}
+                                    className="inline-flex items-center gap-1.5 rounded-[104px] border border-[#D0D4C8] bg-[#FAF7ED] hover:bg-[#EDF4D4] px-3 py-1 text-[12px] font-medium text-[#0C310A] cursor-pointer"
+                                  >
+                                    <Eye className="w-3.5 h-3.5" aria-hidden="true" />
+                                    <span>{isVi ? 'Chi tiết' : 'Breakdown'}</span>
+                                  </button>
+                                </td>
+                              </tr>
+                            );
+                          })}
                         </tbody>
                       </table>
                     </div>
@@ -800,11 +920,16 @@ export const MyEvaluationsPage: React.FC = () => {
             )}
           </>
         )}
+
+        {currency === 'VND' && (
+          <p className="text-[12px] text-[#664A42]">{getExchangeRateNote(locale)}</p>
+        )}
       </div>
 
       {/* In-App Delete SpacePlan Modal */}
       {deletingPlan && (
         <div
+          data-tie-locale={locale}
           role="dialog"
           aria-modal="true"
           className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0C310A]/45"
@@ -815,10 +940,22 @@ export const MyEvaluationsPage: React.FC = () => {
                 <AlertTriangle className="w-5 h-5 text-[#8A2616]" aria-hidden="true" />
               </div>
               <div>
-                <h3 className="font-serif text-[21px] text-[#0C310A]">Delete Space Plan</h3>
+                <h3 className="font-serif text-[21px] text-[#0C310A]">
+                  {isVi ? 'Xóa bản vẽ mặt bằng' : 'Delete Space Plan'}
+                </h3>
                 <p className="text-[13px] text-[#664A42] mt-1">
-                  Permanently remove <strong className="text-[#0C310A]">{deletingPlan.name}</strong>{' '}
-                  from your TIE account?
+                  {isVi ? (
+                    <>
+                      Xóa vĩnh viễn <strong className="text-[#0C310A]">{deletingPlan.name}</strong>{' '}
+                      khỏi tài khoản TIE của bạn?
+                    </>
+                  ) : (
+                    <>
+                      Permanently remove{' '}
+                      <strong className="text-[#0C310A]">{deletingPlan.name}</strong> from your TIE
+                      account?
+                    </>
+                  )}
                 </p>
               </div>
             </div>
@@ -830,7 +967,7 @@ export const MyEvaluationsPage: React.FC = () => {
                 onClick={() => setDeletingPlan(null)}
                 className="rounded-[104px] border border-[#D0D4C8] bg-[#FAF7ED] px-4 py-2 text-[13px] font-medium text-[#0C310A] cursor-pointer"
               >
-                Cancel
+                {isVi ? 'Hủy' : 'Cancel'}
               </button>
               <button
                 type="button"
@@ -839,7 +976,7 @@ export const MyEvaluationsPage: React.FC = () => {
                 className="inline-flex items-center gap-1.5 rounded-[104px] bg-[#8A2616] hover:bg-[#701D10] disabled:opacity-60 px-4 py-2 text-[13px] font-medium text-[#FAF7ED] cursor-pointer"
               >
                 {isDeletingPlan && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
-                <span>Confirm Delete</span>
+                <span>{isVi ? 'Xác nhận xóa' : 'Confirm Delete'}</span>
               </button>
             </div>
           </div>
@@ -849,6 +986,7 @@ export const MyEvaluationsPage: React.FC = () => {
       {/* In-App Estimate Breakdown Modal */}
       {inspectingEstimate && (
         <div
+          data-tie-locale={locale}
           role="dialog"
           aria-modal="true"
           className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0C310A]/45"
@@ -861,12 +999,13 @@ export const MyEvaluationsPage: React.FC = () => {
                 </h3>
                 <p className="text-[12.5px] text-[#664A42]">
                   {inspectingEstimate.standardPlan?.name || 'TIE Standard'} ·{' '}
-                  {inspectingEstimate.housingSolution?.name || inspectingEstimate.landStatus}
+                  {inspectingEstimate.housingSolution?.name ||
+                    translateLandStatus(inspectingEstimate.landStatus, locale)}
                 </p>
               </div>
               <button
                 type="button"
-                aria-label="Close estimate breakdown"
+                aria-label={isVi ? 'Đóng chi tiết dự toán' : 'Close estimate breakdown'}
                 onClick={() => setInspectingEstimate(null)}
                 className="rounded-full p-2 hover:bg-[#EAE5D7] text-[#0C310A] cursor-pointer"
               >
@@ -875,43 +1014,88 @@ export const MyEvaluationsPage: React.FC = () => {
             </div>
             <div className="p-5 overflow-y-auto space-y-4 text-[13px]">
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                <div className="rounded-[12px] bg-[#FAF7ED] border border-[#D0D4C8] p-3">
-                  <span className="block text-[12px] text-[#664A42]">Estimated Total</span>
-                  <span className="font-serif text-[22px] text-[#0C310A] tabular-nums">
-                    {formatCurrencyUsd(inspectingEstimate.totalCost)}
-                  </span>
-                </div>
-                <div className="rounded-[12px] bg-[#FAF7ED] border border-[#D0D4C8] p-3">
-                  <span className="block text-[12px] text-[#664A42]">Hard Cost</span>
-                  <span className="font-semibold text-[#0C310A] tabular-nums">
-                    {formatCurrencyUsd(
-                      Number(
-                        inspectingEstimate.costBreakdown?.totalHardCost ??
-                          inspectingEstimate.costBreakdown?.hard_cost ??
-                          0
-                      )
-                    )}
-                  </span>
-                </div>
-                <div className="rounded-[12px] bg-[#FAF7ED] border border-[#D0D4C8] p-3">
-                  <span className="block text-[12px] text-[#664A42]">Site Prep</span>
-                  <span className="font-semibold text-[#57772E] tabular-nums">
-                    {formatCurrencyUsd(
-                      Number(
-                        inspectingEstimate.costBreakdown?.sitePrepCost ??
-                          inspectingEstimate.costBreakdown?.site_cost ??
-                          0
-                      )
-                    )}
-                  </span>
-                </div>
+                {(() => {
+                  const totalD = formatDualCurrency(
+                    inspectingEstimate.totalCost,
+                    currency,
+                    locale,
+                    { compact: currency === 'VND' }
+                  );
+                  const hardD = formatDualCurrency(
+                    Number(
+                      inspectingEstimate.costBreakdown?.totalHardCost ??
+                        inspectingEstimate.costBreakdown?.hard_cost ??
+                        0
+                    ),
+                    currency,
+                    locale,
+                    { compact: currency === 'VND' }
+                  );
+                  const siteD = formatDualCurrency(
+                    Number(
+                      inspectingEstimate.costBreakdown?.sitePrepCost ??
+                        inspectingEstimate.costBreakdown?.site_cost ??
+                        0
+                    ),
+                    currency,
+                    locale,
+                    { compact: currency === 'VND' }
+                  );
+                  return (
+                    <>
+                      <div className="rounded-[12px] bg-[#FAF7ED] border border-[#D0D4C8] p-3">
+                        <span className="block text-[12px] text-[#664A42]">
+                          {isVi ? 'Tổng dự toán' : 'Estimated Total'}
+                        </span>
+                        <span className="block font-serif text-[20px] text-[#0C310A] tabular-nums">
+                          {totalD.primary}
+                        </span>
+                        {totalD.usdReference && (
+                          <span className="block text-[12px] text-[#664A42]">
+                            {totalD.usdReference}
+                          </span>
+                        )}
+                      </div>
+                      <div className="rounded-[12px] bg-[#FAF7ED] border border-[#D0D4C8] p-3">
+                        <span className="block text-[12px] text-[#664A42]">
+                          {isVi ? 'Chi phí xây dựng' : 'Hard Cost'}
+                        </span>
+                        <span className="block font-semibold text-[#0C310A] tabular-nums">
+                          {hardD.primary}
+                        </span>
+                        {hardD.usdReference && (
+                          <span className="block text-[12px] text-[#664A42]">
+                            {hardD.usdReference}
+                          </span>
+                        )}
+                      </div>
+                      <div className="rounded-[12px] bg-[#FAF7ED] border border-[#D0D4C8] p-3">
+                        <span className="block text-[12px] text-[#664A42]">
+                          {isVi ? 'Chuẩn bị mặt bằng' : 'Site Prep'}
+                        </span>
+                        <span className="block font-semibold text-[#57772E] tabular-nums">
+                          {siteD.primary}
+                        </span>
+                        {siteD.usdReference && (
+                          <span className="block text-[12px] text-[#664A42]">
+                            {siteD.usdReference}
+                          </span>
+                        )}
+                      </div>
+                    </>
+                  );
+                })()}
               </div>
+
+              {currency === 'VND' && (
+                <p className="text-[12px] text-[#664A42]">{getExchangeRateNote(locale)}</p>
+              )}
 
               <div>
                 <h4 className="text-[12.5px] font-semibold uppercase tracking-[0.06em] text-[#664A42] mb-2">
-                  Itemized Cost Breakdown
+                  {isVi ? 'Dữ liệu phân rã chi phí (JSON gốc USD)' : 'Itemized Cost Breakdown'}
                 </h4>
-                <pre className="rounded-[14px] border border-[#D0D4C8] bg-[#FAF7ED] p-4 text-[12px] text-[#0C310A] overflow-x-auto whitespace-pre-wrap break-words">
+                <pre className="rounded-[14px] border border-[#D0D4C8] bg-[#FAF7ED] p-4 text-[12px] text-[#0C310A] overflow-x-auto whitespace-pre-wrap break-words font-mono">
                   {JSON.stringify(inspectingEstimate.costBreakdown, null, 2)}
                 </pre>
               </div>

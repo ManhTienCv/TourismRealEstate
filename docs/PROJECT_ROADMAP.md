@@ -2,8 +2,8 @@
 
 - **Đề tài Khóa luận Tốt nghiệp:** *"Xây dựng nền tảng PropTech ứng dụng học máy, dữ liệu không gian để đánh giá thửa đất và đề xuất bất động sản nghỉ dưỡng"*
 - **Thương hiệu giao diện:** **TIE** (*Turnkey Country Property & Productized Architecture Platform*)
-- **Cập nhật lần cuối:** `2026-12-11` (Đợt 6.5 — Tách Workspace `@tie/admin` Cổng `3002` & Tái thiết kế Chuẩn Dashboard)
-- **Trạng thái hiện tại:** Đã hoàn thiện trọn vẹn **Kiến trúc 4 dịch vụ chạy thực tế** (`@tie/web` `:3000` + `@tie/admin` `:3002` <-> `@tie/api` `:3001` PostGIS <-> `services/ml` `:8000` Python FastAPI) cùng trọn bộ **Tính năng Demo & Phản biện Khóa luận** (So sánh 2–3 thửa đất, Xuất PDF A4 vector, Tủ hồ sơ cá nhân `/my-evaluations`, Operations Console độc lập `@tie/admin`) với toàn bộ pipeline CI & test xanh 100%.
+- **Cập nhật lần cuối:** `2026-12-11` (Đợt 8 — Song ngữ `EN | VI`, Quy đổi `USD | VNĐ` & Bối cảnh 5 Cụm đất Việt Nam)
+- **Trạng thái hiện tại:** Đã hoàn thiện trọn vẹn **Kiến trúc 4 dịch vụ chạy thực tế** (`@tie/web` `:3000` + `@tie/admin` `:3002` <-> `@tie/api` `:3001` PostGIS <-> `services/ml` `:8000` Python FastAPI), đầy đủ **Tính năng Demo Khóa luận** (So sánh 2–3 thửa đất, Xuất PDF A4 song ngữ, Tủ hồ sơ cá nhân `/my-evaluations`, Operations Console `@tie/admin`) và lớp **Song ngữ `EN | VI` + Quy đổi `USD | VNĐ` + Bối cảnh 5 Cụm đất Việt Nam** với toàn bộ pipeline CI & test xanh 100%.
 
 ---
 
@@ -21,13 +21,13 @@
 | **Đợt 5B — WebGIS & AI Land Evaluator UI** | `688fbc7` | Xây dựng trang công cụ `/tools/land-evaluator` (alias `/land-evaluator`) với MapLibre vẽ đa giác `Polygon` PostGIS, chấm pin tùy chọn, giả lập What-If `gisOverrides`, báo cáo `ml-random-forest` + Top-3 Standards + Pro-Forma GBR, gắn thẻ truy cập từ `/tools`. | **HOÀN THÀNH** |
 | **Đợt 6 — Admin Portal & Quản trị Vận hành (RBAC)** | `9b9da7b` | Xây dựng phân hệ quản trị độc lập `/admin/*` (`AdminApp` standalone lazy-load) & Backend RBAC (`RolesGuard`, `@Roles(UserRole.ADMIN)`, `AdminModule`): KPI & Live Health (PostGIS + FastAPI ML), quản lý & xuất CSV formula-safe cho Leads/Estimates, tra cứu AI Evaluations, CRUD Land Parcels đồng bộ PostGIS `Point` + `Polygon` qua MapLibre Picker. | **HOÀN THÀNH** |
 | **Đợt 7 — Tính năng Nâng cao cho Demo Khóa luận** | `7459e07` | Bổ sung API `/land-evaluations/mine`, `/land-evaluations/compare`, `/estimator/mine`; ma trận so sánh song song 2–3 thửa đất (`?compare=` + 6 huy hiệu `Best`); xuất báo cáo PDF A4 chuẩn in ấn HTML/SVG chống XSS (`printableDossier.ts`); và Tủ hồ sơ cá nhân `/my-evaluations` (`/account`) 3 tab. | **HOÀN THÀNH** |
-| **Đợt 6.5 — Tách Workspace `@tie/admin` (`:3002`) & Redesign UI/UX** | *Đang nghiệm thu* | Tách toàn bộ Admin Portal ra workspace độc lập `apps/admin` (`@tie/admin`, cổng `3002`, proxy `/api -> :3001`), khôi phục `404 NotFoundPage` chuẩn HUTS trên `@tie/web/admin` (`0` chunk Admin trong `@tie/web`), lột xác App Shell khóa cố định, font `Be Vietnam Pro` + `JetBrains Mono`, phân trang số (`8/10/20`) và Modal sticky Header/Footer; cập nhật CORS `:3002`, CI & Việt hóa `README.md`. | **HOÀN THÀNH** |
-| **Đợt 8 — Việt hóa Song ngữ (VI / EN) & Bối cảnh Việt Nam** | *Dự kiến* | Hiện thực hóa Giai đoạn 2 trong `GEMINI.md`: lớp đa ngôn ngữ `i18n` (Tiếng Việt / English) có công tắc chuyển mượt mà, chuyển đổi nội dung/đơn vị tiền tệ (`VNĐ` / `USD`) cho thị trường Ba Vì, Sóc Sơn, Lương Sơn, Đà Lạt, Bảo Lộc mà không phá vỡ bố cục Visual Freeze v1. | **KẾ HOẠCH** |
+| **Đợt 6.5 — Tách Workspace `@tie/admin` (`:3002`) & Redesign UI/UX** | `dea5899` | Tách toàn bộ Admin Portal ra workspace độc lập `apps/admin` (`@tie/admin`, cổng `3002`, proxy `/api -> :3001`), khôi phục `404 NotFoundPage` chuẩn HUTS trên `@tie/web/admin` (`0` chunk Admin trong `@tie/web`), lột xác App Shell khóa cố định, font `Be Vietnam Pro` + `JetBrains Mono`, phân trang số (`8/10/20`) và Modal sticky Header/Footer; cập nhật CORS `:3002`, CI & Việt hóa `README.md`. | **HOÀN THÀNH** |
+| **Đợt 8 — Việt hóa Song ngữ (EN \| VI), Quy đổi USD \| VNĐ & Bối cảnh Việt Nam** | *Đang nghiệm thu* | Xây dựng tầng `apps/web/src/i18n/**` thuần TypeScript không thư viện ngoài (`tie_locale`, `tie_currency` độc lập), cô lập font `Be Vietnam Pro` trong `[data-tie-locale="vi"]`, bổ sung Hồ sơ Bối cảnh Thực địa 5 cụm đất Việt Nam (`Ba Vì`, `Sóc Sơn`, `Lương Sơn`, `Đà Lạt`, `Bảo Lộc`), nâng cấp bản in PDF A4 song ngữ + `VNĐ` đối chiếu `USD` và Việt hóa trọn vẹn 8 trang công cụ/phễu cốt lõi mà bảo toàn 100% Visual Freeze v1 trên `/`. | **HOÀN THÀNH** |
 | **Đợt 9 — Đóng gói Docker, CI/CD Production & Hồ sơ Khóa luận** | *Dự kiến* | Hoàn thiện `docker-compose.yml` chạy 1 lệnh cho cả 4 container (`postgis`, `ml`, `api`, `web`), kiểm thử hiệu năng/bảo mật cuối, xuất bộ biểu đồ thực nghiệm ML & kiến trúc phục vụ quyển báo cáo và slide bảo vệ khóa luận. | **KẾ HOẠCH** |
 
 ---
 
-## 2. Chỉ số Kỹ thuật & Thực nghiệm Đã Đạt Được (Đến hết Đợt 6.5)
+## 2. Chỉ số Kỹ thuật & Thực nghiệm Đã Đạt Được (Đến hết Đợt 8)
 
 ### A. Dữ liệu & Không gian (PostgreSQL 18 + PostGIS 3.6)
 - **17 bảng quan hệ & không gian**, **5 chỉ mục `GiST`** tăng tốc truy vấn `bbox` (`ST_Intersects`) và bán kính (`geom && ST_Expand(...)` + `ST_DWithin(::geography)`).
@@ -74,12 +74,13 @@
   - Bổ sung CORS mặc định cho `:3002` trong `apps/api/src/main.ts`, cập nhật script `dev:admin` / `build:admin`, nối `build @tie/admin` vào CI và Việt hóa đầy đủ [README.md](file:///d:/WebsiteAppFullProject/TourismRealEstate/README.md).
 - **Báo cáo thực nghiệm chi tiết:** [docs/reports/PHASE_6_5_ADMIN_APP_REDESIGN_REPORT.md](file:///d:/WebsiteAppFullProject/TourismRealEstate/docs/reports/PHASE_6_5_ADMIN_APP_REDESIGN_REPORT.md)
 
-### Đợt 8 — Việt hóa Song ngữ (VI / EN) & Bối cảnh Việt Nam
-- **Mục tiêu:** Hoàn thiện Giai đoạn 2 trong [GEMINI.md](file:///d:/WebsiteAppFullProject/TourismRealEstate/GEMINI.md#L28) với kiểm soát chặt để giữ nguyên thẩm mỹ Visual Freeze v1.
-- **Hạng mục triển khai:**
-  - Thiết lập bộ từ điển `i18n` gọn nhẹ (`vi` / `en`), hỗ trợ chuyển đổi ngôn ngữ mượt mà mà không vỡ độ dài dòng hay tràn khung thẻ.
-  - Ưu tiên Việt hóa đầy đủ công cụ cốt lõi (`/tools/land-evaluator`, `/space-planner`, `/get-started`, `/auth/*`, `/contact`), đồng thời hỗ trợ hiển thị quy đổi ước tính `VNĐ` bên cạnh `USD` trên bảng Pro-Forma.
-  - Bổ sung mô tả chi tiết cho các cụm đất nghỉ dưỡng trọng điểm Việt Nam (`Ba Vì`, `Sóc Sơn`, `Lương Sơn`, `Đà Lạt`, `Bảo Lộc`).
+### Đợt 8 — Việt hóa Song ngữ (`EN | VI`), Quy đổi `USD | VNĐ` & Bối cảnh Việt Nam — *ĐÃ HOÀN THÀNH*
+- **Mục tiêu:** Hoàn thiện Giai đoạn 2 trong [GEMINI.md](file:///d:/WebsiteAppFullProject/TourismRealEstate/GEMINI.md#L28) theo Phương án A: Việt hóa trọn vẹn cụm công cụ & phễu cốt lõi đồng thời bảo toàn 100% Visual Freeze v1 trên Trang chủ `/`, `MegaMenuNavbar`, `PreFooterBanner` và `Footer`.
+- **Đã triển khai (`apps/web/src/i18n/**` + 15 file `@tie/web`):**
+  - Tầng `i18n` & tiền tệ thuần TypeScript (`LocaleProvider`, `useLocale`, `LocaleCurrencySwitcher`, `currency.ts` tỷ giá tham chiếu `1 USD ≈ 25.400 VNĐ`, `locale.css` cô lập `Be Vietnam Pro` strictly trong `[data-tie-locale="vi"]`).
+  - Hồ sơ Bối cảnh Thực địa song ngữ (`vietnamRegions.ts`) cho 5 cụm nghỉ dưỡng Việt Nam (`VN-BAVI`, `VN-SOCSON`, `VN-LUONGSON`, `VN-DALAT`, `VN-BAOLOC`) hiển thị trực tiếp trong `/tools/land-evaluator`.
+  - Song ngữ trọn vẹn `/tools/land-evaluator`, `LandGisMap`, `LandComparisonPanel`, `printableDossier.ts` (PDF A4 `<html lang="vi">` + `Be Vietnam Pro` + `VNĐ`/`USD` + `escapeHtml()`), `/my-evaluations`, `/space-planner`, `/get-started` (21 bước), `/results/success`, `/auth/*`, `/contact` và `/tools`.
+- **Báo cáo thực nghiệm chi tiết:** [docs/reports/PHASE_8_BILINGUAL_VN_CONTEXT_REPORT.md](file:///d:/WebsiteAppFullProject/TourismRealEstate/docs/reports/PHASE_8_BILINGUAL_VN_CONTEXT_REPORT.md)
 
 ### Đợt 9 — Đóng gói Triển khai (Docker) & Tài liệu Khóa luận
 - **Mục tiêu:** Sẵn sàng bàn giao, cài đặt nhanh trên máy mới và trình bày học thuật.
@@ -100,4 +101,5 @@
 - Báo cáo kết quả thực nghiệm Đợt 6 (Admin Portal & RBAC): [docs/reports/PHASE_6_ADMIN_RBAC_REPORT.md](file:///d:/WebsiteAppFullProject/TourismRealEstate/docs/reports/PHASE_6_ADMIN_RBAC_REPORT.md)
 - Báo cáo kết quả thực nghiệm Đợt 7 (So sánh Đa thửa đất, Xuất PDF A4 & Tủ Hồ sơ Cá nhân): [docs/reports/PHASE_7_DEMO_ENHANCEMENTS_REPORT.md](file:///d:/WebsiteAppFullProject/TourismRealEstate/docs/reports/PHASE_7_DEMO_ENHANCEMENTS_REPORT.md)
 - Báo cáo kết quả thực nghiệm Đợt 6.5 (Tách Workspace `@tie/admin` Cổng `3002` & Tái thiết kế Dashboard): [docs/reports/PHASE_6_5_ADMIN_APP_REDESIGN_REPORT.md](file:///d:/WebsiteAppFullProject/TourismRealEstate/docs/reports/PHASE_6_5_ADMIN_APP_REDESIGN_REPORT.md)
+- Báo cáo kết quả thực nghiệm Đợt 8 (Song ngữ `EN | VI`, Quy đổi `USD | VNĐ` & Bối cảnh 5 Cụm đất Việt Nam): [docs/reports/PHASE_8_BILINGUAL_VN_CONTEXT_REPORT.md](file:///d:/WebsiteAppFullProject/TourismRealEstate/docs/reports/PHASE_8_BILINGUAL_VN_CONTEXT_REPORT.md)
 - Checklist gốc 7 section Trang chủ: [list-todo/00_PROJECT_ROADMAP_AND_CHECKLIST.md](file:///d:/WebsiteAppFullProject/TourismRealEstate/list-todo/00_PROJECT_ROADMAP_AND_CHECKLIST.md)

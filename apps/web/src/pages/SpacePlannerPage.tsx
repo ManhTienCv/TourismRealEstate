@@ -9,6 +9,15 @@ import {
   hasAuthTokens,
 } from '../api/client';
 import { HutsButton } from '../components/common/HutsButton';
+import {
+  BEDROOM_LABELS_VI,
+  formatMoneyRange,
+  getExchangeRateNote,
+  LocaleCurrencySwitcher,
+  SPACE_PLANNER_ADDONS_VI,
+  SPACE_PLANNER_STANDARDS_VI,
+  useLocale,
+} from '../i18n';
 
 interface PlannerStandardOption {
   slug: string;
@@ -206,11 +215,10 @@ function navigateSpa(targetPath: string, replace = false): void {
   window.dispatchEvent(new PopStateEvent('popstate'));
 }
 
-function formatUsdCompact(amount: number): string {
-  return `$${Math.round(amount / 1000)}K`;
-}
-
 export const SpacePlannerPage: React.FC = () => {
+  const { locale, currency } = useLocale();
+  const isVi = locale === 'vi';
+  const numLocale = isVi ? 'vi-VN' : 'en-US';
   const [authUser, setAuthUser] = useState<StoredAuthUser | null>(() =>
     hasAuthTokens() ? getStoredAuthUser() : null
   );
@@ -265,9 +273,11 @@ export const SpacePlannerPage: React.FC = () => {
 
   useEffect(() => {
     if (authUser) {
-      document.title = 'Space Planner — TIE Tools';
+      document.title = isVi
+        ? 'Thiết kế Mặt bằng Space Planner — TIE Tools'
+        : 'Space Planner — TIE Tools';
     }
-  }, [authUser]);
+  }, [authUser, isVi]);
 
   useEffect(() => {
     let cancelled = false;
@@ -579,14 +589,22 @@ export const SpacePlannerPage: React.FC = () => {
 
   if (isCheckingAuth || !authUser) {
     return (
-      <div className="min-h-screen bg-[#FAF7ED] flex items-center justify-center p-6 font-sans text-[#664A42]">
-        <p className="text-[14px]">Verifying your TIE session...</p>
+      <div
+        data-tie-locale={locale}
+        className="min-h-screen bg-[#FAF7ED] flex items-center justify-center p-6 font-sans text-[#664A42]"
+      >
+        <p className="text-[14px]">
+          {isVi ? 'Đang xác thực phiên TIE của bạn...' : 'Verifying your TIE session...'}
+        </p>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-[#FAF7ED] text-[#1E1414] font-sans selection:bg-[#CBE282] selection:text-[#0C310A]">
+    <div
+      data-tie-locale={locale}
+      className="min-h-screen bg-[#FAF7ED] text-[#1E1414] font-sans selection:bg-[#CBE282] selection:text-[#0C310A]"
+    >
       {/* Header riêng cho TIE Space Planner */}
       <header className="border-b border-[#D0D4C8] bg-[#FAF7ED]/95 backdrop-blur-sm sticky top-0 z-30">
         <div className="max-w-[1320px] mx-auto px-6 md:px-12 py-4 flex flex-wrap items-center justify-between gap-4">
@@ -617,7 +635,7 @@ export const SpacePlannerPage: React.FC = () => {
                 onClick={(e) => handleSpaLink(e, '/my-evaluations')}
                 className="text-[#664A42] hover:text-[#0C310A] transition-colors no-underline"
               >
-                My Dossier
+                {isVi ? 'Tủ Hồ sơ' : 'My Dossier'}
               </a>
               <a
                 href="/"
@@ -629,13 +647,14 @@ export const SpacePlannerPage: React.FC = () => {
             </div>
           </div>
 
-          <div className="flex items-center gap-3 text-[13.5px]">
+          <div className="flex flex-wrap items-center gap-3 text-[13.5px]">
+            <LocaleCurrencySwitcher compact />
             <a
               href="/my-evaluations"
               onClick={(e) => handleSpaLink(e, '/my-evaluations')}
               className="sm:hidden px-3 py-1.5 rounded-full bg-[#EDF4D4] border border-[#57772E]/30 text-[12px] font-medium text-[#0C310A] no-underline"
             >
-              My Dossier
+              {isVi ? 'Tủ Hồ sơ' : 'My Dossier'}
             </a>
             <span className="px-3.5 py-1.5 rounded-full bg-[#FFFDF6] border border-[#D0D4C8] text-[#0C310A] max-w-[200px] truncate">
               {authUser.email}
@@ -645,7 +664,7 @@ export const SpacePlannerPage: React.FC = () => {
               onClick={handleSignOut}
               className="text-[#664A42] hover:text-[#0C310A] underline underline-offset-4 cursor-pointer"
             >
-              Sign out
+              {isVi ? 'Đăng xuất' : 'Sign out'}
             </button>
           </div>
         </div>
@@ -654,10 +673,13 @@ export const SpacePlannerPage: React.FC = () => {
       <main className="max-w-[1320px] mx-auto px-6 md:px-12 py-10 md:py-14">
         <div className="max-w-[740px] mb-10">
           <span className="text-[13.5px] font-medium text-[#57772E]">
-            Signed in as {authUser.fullName || authUser.email} · {authUser.plan || 'TIE Member'}
+            {isVi ? 'Đang đăng nhập:' : 'Signed in as'} {authUser.fullName || authUser.email} ·{' '}
+            {authUser.plan || 'TIE Member'}
           </span>
           <h1 className="huts-h2 text-[#0C310A] mt-2">
-            Start from a proven layout, then tell us what you&apos;d change.
+            {isVi
+              ? 'Bắt đầu từ một mẫu mặt bằng chuẩn, sau đó tùy biến theo nhu cầu của bạn.'
+              : "Start from a proven layout, then tell us what you'd change."}
           </h1>
         </div>
 
@@ -666,12 +688,16 @@ export const SpacePlannerPage: React.FC = () => {
           <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
             <div>
               <span className="text-[12px] uppercase tracking-[0.08em] text-[#57772E] font-medium">
-                Saved Floor Plans
+                {isVi ? 'Bản vẽ Mặt bằng Đã lưu' : 'Saved Floor Plans'}
               </span>
               <span className="ml-2 text-[13px] text-[#664A42]">
                 {isLoadingPlans
-                  ? 'Loading...'
-                  : `${savedPlans.length} saved ${savedPlans.length === 1 ? 'plan' : 'plans'}`}
+                  ? isVi
+                    ? 'Đang tải...'
+                    : 'Loading...'
+                  : isVi
+                    ? `${savedPlans.length} bản vẽ đã lưu`
+                    : `${savedPlans.length} saved ${savedPlans.length === 1 ? 'plan' : 'plans'}`}
               </span>
             </div>
             <button
@@ -679,13 +705,15 @@ export const SpacePlannerPage: React.FC = () => {
               onClick={resetToNewDraft}
               className="px-3.5 py-1.5 rounded-full text-[12.5px] border border-[#D0D4C8] bg-[#FAF7ED] text-[#0C310A] hover:border-[#57772E] transition-colors cursor-pointer"
             >
-              + New Draft
+              {isVi ? '+ Bản nháp mới' : '+ New Draft'}
             </button>
           </div>
 
           {savedPlans.length === 0 ? (
             <p className="text-[13.5px] text-[#664A42]">
-              No saved floor plans yet. Configure a Standard below and click &ldquo;Save Floor Plan&rdquo; to store it in your account.
+              {isVi
+                ? 'Chưa có bản vẽ mặt bằng nào được lưu. Hãy chọn một mẫu TIE Standard bên dưới và bấm “Lưu bản vẽ mặt bằng” để đồng bộ lên tài khoản.'
+                : 'No saved floor plans yet. Configure a Standard below and click “Save Floor Plan” to store it in your account.'}
             </p>
           ) : (
             <div className="flex flex-wrap gap-2.5">
@@ -707,14 +735,14 @@ export const SpacePlannerPage: React.FC = () => {
                     >
                       <span className="font-medium">{plan.name}</span>
                       <span className="text-[#664A42] ml-1.5">
-                        · {plan.computedSqft.toLocaleString()} sqft
+                        · {plan.computedSqft.toLocaleString(numLocale)} sqft
                       </span>
                     </button>
                     <button
                       type="button"
                       onClick={() => handleDeletePlan(plan.id)}
                       disabled={isDeletingId === plan.id}
-                      aria-label={`Delete ${plan.name}`}
+                      aria-label={isVi ? `Xóa ${plan.name}` : `Delete ${plan.name}`}
                       className="w-6 h-6 rounded-full inline-flex items-center justify-center text-[12px] text-[#664A42] hover:bg-[#0C310A] hover:text-[#FAF7ED] disabled:opacity-45 transition-colors cursor-pointer"
                     >
                       ×
@@ -732,8 +760,12 @@ export const SpacePlannerPage: React.FC = () => {
             {/* Bước 1: Chọn 1 trong 8 TIE Standards */}
             <section>
               <div className="flex items-baseline justify-between mb-4">
-                <h2 className="huts-h5 text-[#0C310A]">1. Choose a base TIE Standard</h2>
-                <span className="text-[13px] text-[#664A42]">8 proven layouts</span>
+                <h2 className="huts-h5 text-[#0C310A]">
+                  {isVi ? '1. Chọn mẫu TIE Standard nền tảng' : '1. Choose a base TIE Standard'}
+                </h2>
+                <span className="text-[13px] text-[#664A42]">
+                  {isVi ? '8 mặt bằng tiêu chuẩn' : '8 proven layouts'}
+                </span>
               </div>
 
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
@@ -763,7 +795,7 @@ export const SpacePlannerPage: React.FC = () => {
                         {std.title}
                       </div>
                       <div className="text-[12px] text-[#664A42] mt-0.5">
-                        {std.baseSqft.toLocaleString()} sqft
+                        {std.baseSqft.toLocaleString(numLocale)} sqft
                       </div>
                     </button>
                   );
@@ -774,7 +806,9 @@ export const SpacePlannerPage: React.FC = () => {
             {/* Bước 2: Số phòng ngủ & Tùy biến không gian */}
             <section className="bg-[#FFFDF6] border border-[#D0D4C8] rounded-[20px] p-6 md:p-7 space-y-6">
               <div>
-                <h2 className="huts-h5 text-[#0C310A] mb-3">2. Target bedroom count</h2>
+                <h2 className="huts-h5 text-[#0C310A] mb-3">
+                  {isVi ? '2. Số phòng ngủ mục tiêu' : '2. Target bedroom count'}
+                </h2>
                 <div className="flex flex-wrap gap-2.5">
                   {BEDROOM_OPTIONS.map((option) => {
                     const active = selectedBedrooms === option;
@@ -790,7 +824,7 @@ export const SpacePlannerPage: React.FC = () => {
                             : 'bg-[#FAF7ED] text-[#1E1414] border-[#D0D4C8] hover:border-[#57772E]'
                         }`}
                       >
-                        {option}
+                        {isVi ? BEDROOM_LABELS_VI[option] || option : option}
                       </button>
                     );
                   })}
@@ -799,11 +833,12 @@ export const SpacePlannerPage: React.FC = () => {
 
               <div className="pt-5 border-t border-[#D0D4C8]">
                 <h2 className="huts-h5 text-[#0C310A] mb-3">
-                  3. Select architectural add-ons
+                  {isVi ? '3. Chọn các mô-đun kiến trúc mở rộng' : '3. Select architectural add-ons'}
                 </h2>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   {PLANNER_ADDONS.map((addon) => {
                     const checked = selectedAddons.includes(addon.id);
+                    const viAddon = SPACE_PLANNER_ADDONS_VI[addon.id];
                     return (
                       <button
                         key={addon.id}
@@ -818,14 +853,14 @@ export const SpacePlannerPage: React.FC = () => {
                       >
                         <div className="flex items-center justify-between gap-2">
                           <span className="font-medium text-[14.5px] text-[#0C310A]">
-                            {addon.label}
+                            {isVi && viAddon ? viAddon.label : addon.label}
                           </span>
                           <span className="text-[12px] text-[#57772E] font-medium">
                             {addon.extraSqft > 0 ? `+${addon.extraSqft} sqft` : 'Net-Zero'}
                           </span>
                         </div>
                         <p className="text-[12.5px] text-[#664A42] mt-1 leading-[1.45]">
-                          {addon.detail}
+                          {isVi && viAddon ? viAddon.detail : addon.detail}
                         </p>
                       </button>
                     );
@@ -839,14 +874,20 @@ export const SpacePlannerPage: React.FC = () => {
                     htmlFor="space-planner-notes"
                     className="block huts-h5 text-[#0C310A] mb-2"
                   >
-                    4. Tell us what you&apos;d change
+                    {isVi
+                      ? '4. Ghi chú điều chỉnh mặt bằng cho kiến trúc sư'
+                      : "4. Tell us what you'd change"}
                   </label>
                   <textarea
                     id="space-planner-notes"
                     rows={4}
                     value={changeNotes}
                     onChange={(e) => setChangeNotes(e.target.value)}
-                    placeholder="E.g. Flip the kitchen to face south views, enlarge the primary closet, add a wood stove alcove..."
+                    placeholder={
+                      isVi
+                        ? 'Ví dụ: Xoay hướng bếp nhìn ra thung lũng phía Nam, mở rộng tủ đồ phòng ngủ chính, thêm góc lò sưởi...'
+                        : 'E.g. Flip the kitchen to face south views, enlarge the primary closet, add a wood stove alcove...'
+                    }
                     className="w-full rounded-[16px] bg-[#FAF7ED] border border-[#D0D4C8] focus:border-[#57772E] px-4 py-3 text-[14.5px] text-[#1E1414] placeholder:text-[#664A42]/60 outline-none resize-y"
                   />
                 </div>
@@ -857,14 +898,14 @@ export const SpacePlannerPage: React.FC = () => {
                       htmlFor="space-planner-name"
                       className="block text-[12px] font-medium text-[#0C310A] mb-1"
                     >
-                      Plan Name
+                      {isVi ? 'Tên bản vẽ' : 'Plan Name'}
                     </label>
                     <input
                       id="space-planner-name"
                       type="text"
                       value={planName}
                       onChange={(e) => setPlanName(e.target.value)}
-                      placeholder="My Retreat Layout"
+                      placeholder={isVi ? 'Phương án Nhà vườn Ba Vì' : 'My Retreat Layout'}
                       className="w-full rounded-full bg-[#FAF7ED] border border-[#D0D4C8] focus:border-[#57772E] px-4 py-2 text-[13.5px] text-[#1E1414] outline-none"
                     />
                   </div>
@@ -873,7 +914,7 @@ export const SpacePlannerPage: React.FC = () => {
                       htmlFor="space-planner-lat"
                       className="block text-[12px] font-medium text-[#0C310A] mb-1"
                     >
-                      Parcel Latitude (Optional)
+                      {isVi ? 'Vĩ độ thửa đất (Tùy chọn)' : 'Parcel Latitude (Optional)'}
                     </label>
                     <input
                       id="space-planner-lat"
@@ -881,7 +922,7 @@ export const SpacePlannerPage: React.FC = () => {
                       inputMode="decimal"
                       value={latitudeInput}
                       onChange={(e) => setLatitudeInput(e.target.value)}
-                      placeholder="e.g. 41.8144"
+                      placeholder={isVi ? 'VD: 21.0835' : 'e.g. 41.8144'}
                       className="w-full rounded-full bg-[#FAF7ED] border border-[#D0D4C8] focus:border-[#57772E] px-4 py-2 text-[13.5px] text-[#1E1414] outline-none"
                     />
                   </div>
@@ -890,7 +931,7 @@ export const SpacePlannerPage: React.FC = () => {
                       htmlFor="space-planner-lng"
                       className="block text-[12px] font-medium text-[#0C310A] mb-1"
                     >
-                      Parcel Longitude (Optional)
+                      {isVi ? 'Kinh độ thửa đất (Tùy chọn)' : 'Parcel Longitude (Optional)'}
                     </label>
                     <input
                       id="space-planner-lng"
@@ -898,7 +939,7 @@ export const SpacePlannerPage: React.FC = () => {
                       inputMode="decimal"
                       value={longitudeInput}
                       onChange={(e) => setLongitudeInput(e.target.value)}
-                      placeholder="e.g. -74.7799"
+                      placeholder={isVi ? 'VD: 105.3672' : 'e.g. -74.7799'}
                       className="w-full rounded-full bg-[#FAF7ED] border border-[#D0D4C8] focus:border-[#57772E] px-4 py-2 text-[13.5px] text-[#1E1414] outline-none"
                     />
                   </div>
@@ -912,7 +953,7 @@ export const SpacePlannerPage: React.FC = () => {
             <div className="flex items-center justify-between gap-3 mb-4">
               <div>
                 <span className="text-[12px] uppercase tracking-[0.08em] text-[#57772E] font-medium">
-                  Active Layout
+                  {isVi ? 'Mặt bằng đang chọn' : 'Active Layout'}
                 </span>
                 <h2 className="huts-h4 text-[#0C310A]">{activeStandard.title}</h2>
               </div>
@@ -927,7 +968,7 @@ export const SpacePlannerPage: React.FC = () => {
                       : 'text-[#664A42] hover:text-[#0C310A]'
                   }`}
                 >
-                  3D Plan
+                  {isVi ? 'Phối cảnh 3D' : '3D Plan'}
                 </button>
                 <button
                   type="button"
@@ -938,7 +979,7 @@ export const SpacePlannerPage: React.FC = () => {
                       : 'text-[#664A42] hover:text-[#0C310A]'
                   }`}
                 >
-                  Exterior
+                  {isVi ? 'Ngoại thất' : 'Exterior'}
                 </button>
               </div>
             </div>
@@ -956,43 +997,66 @@ export const SpacePlannerPage: React.FC = () => {
             </div>
 
             <p className="text-[14px] text-[#664A42] leading-[1.55] mb-5">
-              {activeStandard.tagline}
+              {isVi
+                ? SPACE_PLANNER_STANDARDS_VI[activeStandard.slug]?.tagline || activeStandard.tagline
+                : activeStandard.tagline}
             </p>
 
             <div className="grid grid-cols-2 gap-3 py-4 border-y border-[#D0D4C8] mb-5">
               <div>
-                <span className="block text-[12px] text-[#664A42]">Estimated Area</span>
-                <span className="font-serif text-[24px] text-[#0C310A]">
-                  {totalSqft.toLocaleString()} sqft
+                <span className="block text-[12px] text-[#664A42]">
+                  {isVi ? 'Diện tích ước tính' : 'Estimated Area'}
+                </span>
+                <span className="font-serif text-[22px] sm:text-[24px] text-[#0C310A] tabular-nums">
+                  {totalSqft.toLocaleString(numLocale)} sqft
                 </span>
               </div>
               <div>
-                <span className="block text-[12px] text-[#664A42]">Target Build Range</span>
-                <span className="font-serif text-[24px] text-[#0C310A]">
-                  {formatUsdCompact(estLow)}–{formatUsdCompact(estHigh)}
+                <span className="block text-[12px] text-[#664A42]">
+                  {isVi ? 'Khoảng chi phí dự kiến' : 'Target Build Range'}
                 </span>
+                <span className="block font-serif text-[20px] sm:text-[22px] text-[#0C310A] tabular-nums leading-tight mt-0.5">
+                  {formatMoneyRange(estLow, estHigh, currency, locale, true)}
+                </span>
+                {currency === 'VND' && (
+                  <span className="block text-[12px] text-[#57772E] mt-0.5 tabular-nums">
+                    ≈ {formatMoneyRange(estLow, estHigh, 'USD', locale, true)}
+                  </span>
+                )}
               </div>
             </div>
 
+            {currency === 'VND' && (
+              <p className="text-[12px] text-[#664A42] -mt-3 mb-4">
+                {getExchangeRateNote(locale)}
+              </p>
+            )}
+
             <div className="mb-6">
               <div className="text-[12.5px] font-medium text-[#0C310A] mb-2">
-                Selected Specifications
+                {isVi ? 'Thông số đã chọn' : 'Selected Specifications'}
               </div>
               <div className="flex flex-wrap gap-1.5">
                 <span className="px-3 py-1 rounded-full text-[12px] bg-[#FAF7ED] border border-[#D0D4C8] text-[#1E1414]">
-                  {selectedBedrooms}
+                  {isVi ? BEDROOM_LABELS_VI[selectedBedrooms] || selectedBedrooms : selectedBedrooms}
                 </span>
                 <span className="px-3 py-1 rounded-full text-[12px] bg-[#FAF7ED] border border-[#D0D4C8] text-[#1E1414]">
-                  {activeStandard.bathsLabel}
+                  {isVi
+                    ? SPACE_PLANNER_STANDARDS_VI[activeStandard.slug]?.bathsLabel ||
+                      activeStandard.bathsLabel
+                    : activeStandard.bathsLabel}
                 </span>
-                {activeAddonObjects.map((addon) => (
-                  <span
-                    key={addon.id}
-                    className="px-3 py-1 rounded-full text-[12px] bg-[#CBE282]/45 border border-[#57772E]/30 text-[#0C310A]"
-                  >
-                    {addon.label}
-                  </span>
-                ))}
+                {activeAddonObjects.map((addon) => {
+                  const viAddon = SPACE_PLANNER_ADDONS_VI[addon.id];
+                  return (
+                    <span
+                      key={addon.id}
+                      className="px-3 py-1 rounded-full text-[12px] bg-[#CBE282]/45 border border-[#57772E]/30 text-[#0C310A]"
+                    >
+                      {isVi && viAddon ? viAddon.label : addon.label}
+                    </span>
+                  );
+                })}
               </div>
             </div>
 
@@ -1002,9 +1066,7 @@ export const SpacePlannerPage: React.FC = () => {
               </p>
             )}
             {statusMessage && (
-              <p className="text-[13px] text-[#57772E] font-medium mb-3">
-                {statusMessage}
-              </p>
+              <p className="text-[13px] text-[#57772E] font-medium mb-3">{statusMessage}</p>
             )}
 
             <div className="flex flex-wrap gap-2.5 mb-3">
@@ -1015,10 +1077,16 @@ export const SpacePlannerPage: React.FC = () => {
                 className="flex-1 rounded-full bg-[#0C310A] hover:bg-[#57772E] disabled:opacity-60 text-[#FAF7ED] py-2.5 px-5 text-[13.5px] font-medium transition-colors cursor-pointer"
               >
                 {isSaving
-                  ? 'Saving...'
+                  ? isVi
+                    ? 'Đang lưu...'
+                    : 'Saving...'
                   : activePlanId
-                    ? 'Save Changes'
-                    : 'Save Floor Plan'}
+                    ? isVi
+                      ? 'Lưu thay đổi'
+                      : 'Save Changes'
+                    : isVi
+                      ? 'Lưu bản vẽ mặt bằng'
+                      : 'Save Floor Plan'}
               </button>
               {activePlanId && (
                 <button
@@ -1027,7 +1095,7 @@ export const SpacePlannerPage: React.FC = () => {
                   onClick={() => handleSavePlan(true)}
                   className="rounded-full border border-[#D0D4C8] bg-[#FAF7ED] hover:border-[#57772E] disabled:opacity-60 text-[#0C310A] py-2.5 px-4 text-[13px] font-medium transition-colors cursor-pointer"
                 >
-                  Save as New
+                  {isVi ? 'Lưu bản mới' : 'Save as New'}
                 </button>
               )}
             </div>
@@ -1039,7 +1107,7 @@ export const SpacePlannerPage: React.FC = () => {
               onClick={handleContinueOnboarding}
               className="w-full justify-center"
             >
-              Continue to Project Onboarding
+              {isVi ? 'Tiếp tục Khởi tạo Dự án' : 'Continue to Project Onboarding'}
             </HutsButton>
           </aside>
         </div>

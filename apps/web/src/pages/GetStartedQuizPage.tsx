@@ -4,6 +4,13 @@ import { ApiHttpError, apiClient } from '../api/client';
 import onboardingQuizDataRaw from '../data/onboardingQuizData.json';
 import { HutsButton } from '../components/common/HutsButton';
 import {
+  formatQuizBudgetOptionLabel,
+  LocaleCurrencySwitcher,
+  QUIZ_TRANSLATIONS_VI,
+  useLocale,
+  VN_LOCATION_SUGGESTIONS,
+} from '../i18n';
+import {
   navigateSpa,
   normalizeInternalPath,
   PortableTextBlock,
@@ -272,6 +279,8 @@ function isFieldValueValid(field: QuizInputField, val: string): boolean {
 }
 
 export const GetStartedQuizPage: React.FC = () => {
+  const { locale, currency } = useLocale();
+  const isVi = locale === 'vi';
   const initialSolution = useMemo(() => readInitialSolutionSlug(), []);
   const [authUser, setAuthUser] = useState<AuthUser | null>(() => readAuthUser());
 
@@ -295,8 +304,10 @@ export const GetStartedQuizPage: React.FC = () => {
   });
 
   useEffect(() => {
-    document.title = 'Get Started — Onboarding Quiz — TIE';
-  }, []);
+    document.title = isVi
+      ? 'Bắt đầu Dự án — Khảo sát Nhu cầu — TIE'
+      : 'Get Started — Onboarding Quiz — TIE';
+  }, [isVi]);
 
   useEffect(() => {
     const syncAuth = () => {
@@ -518,9 +529,15 @@ export const GetStartedQuizPage: React.FC = () => {
   const isLastStep = step === totalSteps - 1;
   const nextButtonText = isLastStep
     ? isSubmitting
-      ? 'Submitting...'
-      : 'Submit'
-    : 'Next Question';
+      ? isVi
+        ? 'Đang gửi...'
+        : 'Submitting...'
+      : isVi
+        ? 'Hoàn tất gửi'
+        : 'Submit'
+    : isVi
+      ? 'Câu tiếp theo'
+      : 'Next Question';
   const scaleMin = currentQuestion.scaleMin ?? 1;
   const scaleMax = currentQuestion.scaleMax ?? 10;
   const currentScaleValue =
@@ -529,31 +546,40 @@ export const GetStartedQuizPage: React.FC = () => {
       : Math.round((scaleMin + scaleMax) / 2);
 
   const activeQuestionKey = `${step}-${currentQuestion.variantLabel || currentQuestion.questionId}`;
+  const viQ = isVi ? QUIZ_TRANSLATIONS_VI[currentQuestion.questionId] : undefined;
+  const displayLabel = viQ?.label ?? currentQuestion.blockText.label;
+  const displayHeadline = viQ?.headline ?? currentQuestion.blockText.headline;
+  const displayDescription = viQ?.description ?? currentQuestion.blockText.description;
+  const displayStartText = viQ?.startText ?? currentQuestion.startText;
+  const displayEndText = viQ?.endText ?? currentQuestion.endText;
+  const stateSuggestions = isVi ? VN_LOCATION_SUGGESTIONS : US_STATES;
 
   return (
     <div
+      data-tie-locale={locale}
       style={{ backgroundColor: pageBgHex }}
       className="min-h-[100dvh] w-full [overflow-x:clip] flex flex-col justify-between transition-colors duration-500 text-[#1E1414] font-sans selection:bg-[#CBE282] selection:text-[#0C310A]"
     >
-      {/* Datalist gợi ý 50 bang Hoa Kỳ cho câu hỏi Location */}
+      {/* Datalist gợi ý địa điểm (50 bang Hoa Kỳ cho EN / Tỉnh thành nghỉ dưỡng Việt Nam cho VI) */}
       <datalist id="tie-us-states-datalist">
-        {US_STATES.map((stateName) => (
+        {stateSuggestions.map((stateName) => (
           <option key={stateName} value={stateName} />
         ))}
       </datalist>
 
       {/* 1. Header Quiz cố định trên cùng */}
-      <header className="px-[clamp(1.5rem,3.75587vw+0.619718rem,4rem)] py-6 flex items-center justify-between">
+      <header className="px-[clamp(1.5rem,3.75587vw+0.619718rem,4rem)] py-6 flex flex-wrap items-center justify-between gap-3">
         <a
           href="/"
           onClick={handleGoHome}
-          aria-label="Return to TIE homepage"
+          aria-label={isVi ? 'Quay lại trang chủ TIE' : 'Return to TIE homepage'}
           className="font-sans font-black tracking-tight text-[28px] md:text-[32px] leading-none text-[#1E1414] hover:opacity-75 transition-opacity no-underline"
         >
           TIE
         </a>
 
-        <div className="flex items-center">
+        <div className="flex flex-wrap items-center gap-3">
+          <LocaleCurrencySwitcher compact />
           {authUser ? (
             <a
               href="/space-planner"
@@ -564,7 +590,7 @@ export const GetStartedQuizPage: React.FC = () => {
                 e.preventDefault();
                 navigateSpa('/space-planner');
               }}
-              className="hidden sm:inline-block max-w-[180px] truncate text-[13px] font-medium text-[#57772E] hover:text-[#0C310A] mr-4 no-underline transition-colors"
+              className="hidden sm:inline-block max-w-[180px] truncate text-[13px] font-medium text-[#57772E] hover:text-[#0C310A] no-underline transition-colors"
             >
               {authUser.email}
             </a>
@@ -578,21 +604,21 @@ export const GetStartedQuizPage: React.FC = () => {
                 e.preventDefault();
                 navigateSpa('/auth/login?return_to=%2Fget-started');
               }}
-              className="text-[13.5px] font-medium text-[#57772E] hover:text-[#0C310A] underline underline-offset-4 mr-4 transition-colors"
+              className="text-[13.5px] font-medium text-[#57772E] hover:text-[#0C310A] underline underline-offset-4 transition-colors"
             >
-              Sign in
+              {isVi ? 'Đăng nhập' : 'Sign in'}
             </a>
           )}
           <span
-            aria-label="Quiz progress"
-            className="text-[14px] text-[#664A42] tabular-nums mr-4 select-none"
+            aria-label={isVi ? 'Tiến độ khảo sát' : 'Quiz progress'}
+            className="text-[14px] text-[#664A42] tabular-nums select-none"
           >
             {step + 1} / {totalSteps}
           </span>
           <button
             type="button"
             onClick={handleClose}
-            aria-label="Close quiz"
+            aria-label={isVi ? 'Đóng khảo sát' : 'Close quiz'}
             className="w-11 h-11 rounded-full border border-[#1E1414]/40 flex items-center justify-center text-[#1E1414] hover:bg-[#1E1414] hover:text-[#FFFDF6] transition-colors cursor-pointer"
           >
             <svg
@@ -625,19 +651,17 @@ export const GetStartedQuizPage: React.FC = () => {
             transition={{ duration: 0.28, ease: [0.33, 1, 0.68, 1] }}
             className="max-w-[760px] w-full text-center mx-auto"
           >
-            {currentQuestion.blockText.label && (
-              <p className="huts-p text-[#664A42]/80 mb-3">{currentQuestion.blockText.label}</p>
+            {displayLabel && (
+              <p className="huts-p text-[#664A42]/80 mb-3">{displayLabel}</p>
             )}
 
-            {currentQuestion.blockText.headline && (
-              <h1 className="huts-h2 text-[#0C310A] mb-3">
-                {currentQuestion.blockText.headline}
-              </h1>
+            {displayHeadline && (
+              <h1 className="huts-h2 text-[#0C310A] mb-3">{displayHeadline}</h1>
             )}
 
-            {currentQuestion.blockText.description && (
+            {displayDescription && (
               <div className="mb-8 space-y-2">
-                {(currentQuestion.blockText.descriptionBlocks || []).length > 0 ? (
+                {!isVi && (currentQuestion.blockText.descriptionBlocks || []).length > 0 ? (
                   currentQuestion.blockText.descriptionBlocks!.map((block, bIdx) => (
                     <p
                       key={block._key || bIdx}
@@ -648,7 +672,7 @@ export const GetStartedQuizPage: React.FC = () => {
                   ))
                 ) : (
                   <p className="huts-p text-[#664A42] max-w-[560px] mx-auto">
-                    {currentQuestion.blockText.description}
+                    {displayDescription}
                   </p>
                 )}
               </div>
@@ -666,14 +690,17 @@ export const GetStartedQuizPage: React.FC = () => {
                 {currentQuestion.fields.map((field) => {
                   const val = typeof answers[field.fieldId] === 'string' ? (answers[field.fieldId] as string) : '';
                   const isStateField = field.type === 'state';
+                  const viField = viQ?.fields?.[field.fieldId];
+                  const fieldLabel = viField?.label || field.label;
+                  const fieldPlaceholder = viField?.placeholder || field.placeholder;
                   return (
                     <input
                       key={field.fieldId}
                       type={field.inputType || 'text'}
                       name={field.fieldId}
-                      aria-label={field.label}
+                      aria-label={fieldLabel}
                       placeholder={
-                        field.required ? `${field.placeholder} *` : field.placeholder
+                        field.required ? `${fieldPlaceholder} *` : fieldPlaceholder
                       }
                       value={val}
                       list={isStateField ? 'tie-us-states-datalist' : undefined}
@@ -695,6 +722,10 @@ export const GetStartedQuizPage: React.FC = () => {
               <div className="flex flex-wrap justify-center gap-3 max-w-[680px] mx-auto mt-6">
                 {currentQuestion.options.map((opt) => {
                   const isSelected = answers[currentQuestion.questionId] === opt.value;
+                  const optionLabel =
+                    currentQuestion.questionId === 'budget'
+                      ? formatQuizBudgetOptionLabel(opt.value, opt.text, locale, currency)
+                      : viQ?.options?.[opt.value] || opt.text;
                   return (
                     <button
                       key={opt.value}
@@ -715,7 +746,7 @@ export const GetStartedQuizPage: React.FC = () => {
                           className="w-5 h-5 object-contain shrink-0 pointer-events-none select-none"
                         />
                       )}
-                      <span>{opt.text}</span>
+                      <span>{optionLabel}</span>
                     </button>
                   );
                 })}
@@ -730,6 +761,7 @@ export const GetStartedQuizPage: React.FC = () => {
                     ? (answers[currentQuestion.questionId] as string[])
                     : [];
                   const isSelected = selectedList.includes(opt.value);
+                  const optionLabel = viQ?.options?.[opt.value] || opt.text;
                   return (
                     <button
                       key={opt.value}
@@ -763,7 +795,7 @@ export const GetStartedQuizPage: React.FC = () => {
                           />
                         </svg>
                       )}
-                      <span>{opt.text}</span>
+                      <span>{optionLabel}</span>
                     </button>
                   );
                 })}
@@ -775,8 +807,8 @@ export const GetStartedQuizPage: React.FC = () => {
               <div className="mt-6">
                 <textarea
                   rows={4}
-                  aria-label={currentQuestion.blockText.headline || 'Your response'}
-                  placeholder="Share your thoughts here..."
+                  aria-label={displayHeadline || (isVi ? 'Câu trả lời của bạn' : 'Your response')}
+                  placeholder={isVi ? 'Chia sẻ suy nghĩ của bạn tại đây...' : 'Share your thoughts here...'}
                   value={
                     typeof answers[currentQuestion.questionId] === 'string'
                       ? (answers[currentQuestion.questionId] as string)
@@ -806,7 +838,7 @@ export const GetStartedQuizPage: React.FC = () => {
                   min={scaleMin}
                   max={scaleMax}
                   step={1}
-                  aria-label={currentQuestion.blockText.headline || 'Privacy scale'}
+                  aria-label={displayHeadline || 'Privacy scale'}
                   value={currentScaleValue}
                   onChange={(e) =>
                     setAnswers((prev) => ({
@@ -818,10 +850,10 @@ export const GetStartedQuizPage: React.FC = () => {
                 />
                 <div className="flex items-start justify-between gap-4 mt-4 text-left">
                   <span className="text-[13px] text-[#664A42] max-w-[42%] leading-[1.4]">
-                    {currentQuestion.startText}
+                    {displayStartText}
                   </span>
                   <span className="text-[13px] text-[#664A42] max-w-[42%] text-right leading-[1.4]">
-                    {currentQuestion.endText}
+                    {displayEndText}
                   </span>
                 </div>
               </div>
@@ -844,7 +876,7 @@ export const GetStartedQuizPage: React.FC = () => {
               onClick={handlePrev}
               className="rounded-full border border-[#D0D4C8] bg-[#FFFDF6]/70 px-6 py-3 text-[14px] text-[#1E1414] hover:border-[#57772E] transition-colors cursor-pointer"
             >
-              &larr; Previous
+              &larr; {isVi ? 'Quay lại' : 'Previous'}
             </button>
           )}
         </div>

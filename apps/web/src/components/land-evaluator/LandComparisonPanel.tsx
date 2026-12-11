@@ -14,14 +14,17 @@ import type {
   LandComparisonResponseDto,
   LandEvaluationReportDto,
 } from '../../api/types';
-import { printComparisonDossier } from './printableDossier';
 import {
-  ENERGY_PACKAGE_LABELS,
-  formatCurrencyUsd,
-  FOUNDATION_LABELS,
-  GRADE_META,
-  STANDARD_PLAN_LABELS,
-} from './types';
+  formatDualCurrency,
+  formatMoney,
+  getEnergyPackageLabel,
+  getExchangeRateNote,
+  getFoundationLabel,
+  getGradeMetaLocalized,
+  useLocale,
+} from '../../i18n';
+import { printComparisonDossier } from './printableDossier';
+import { STANDARD_PLAN_LABELS } from './types';
 
 export const COMPARE_STORAGE_KEY = 'tie_land_compare_refs';
 export const MAX_COMPARE_REFS = 3;
@@ -78,10 +81,10 @@ export interface LandComparisonPanelProps {
   onSelectSingleReport?: (report: LandEvaluationReportDto) => void;
 }
 
-const BestBadge: React.FC = () => (
+const BestBadge: React.FC<{ label: string }> = ({ label }) => (
   <span className="inline-flex items-center gap-1 rounded-full bg-[#0C310A] text-[#D5E798] px-2.5 py-0.5 text-[12px] font-medium shrink-0">
     <Award className="w-3 h-3" aria-hidden="true" />
-    <span>Best</span>
+    <span>{label}</span>
   </span>
 );
 
@@ -97,6 +100,10 @@ export const LandComparisonPanel: React.FC<LandComparisonPanelProps> = ({
   onCloseCompare,
   onSelectSingleReport,
 }) => {
+  const { locale, currency } = useLocale();
+  const isVi = locale === 'vi';
+  const numLocale = isVi ? 'vi-VN' : 'en-US';
+  const bestLabel = isVi ? 'Tối ưu' : 'Best';
   const [copiedLink, setCopiedLink] = useState(false);
 
   const handleCopyCompareLink = async (refsToShare: string[]) => {
@@ -118,24 +125,27 @@ export const LandComparisonPanel: React.FC<LandComparisonPanelProps> = ({
       {/* Compact Docked Comparison Tray */}
       {pinnedRefs.length > 0 && (
         <div
-          aria-label="Pinned parcels comparison tray"
+          data-tie-locale={locale}
+          aria-label={isVi ? 'Khay ghim so sánh thửa đất' : 'Pinned parcels comparison tray'}
           className="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 w-[calc(100%-1.5rem)] max-w-[920px] rounded-[20px] border border-[#0C310A]/25 bg-[#FFFDF6]/95 backdrop-blur-md shadow-lg px-4 py-3 sm:px-5"
         >
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
             <div className="flex flex-wrap items-center gap-2 min-w-0">
               <span className="inline-flex items-center gap-1.5 text-[12.5px] font-semibold text-[#0C310A] shrink-0">
                 <GitCompareArrows className="w-4 h-4 text-[#57772E]" aria-hidden="true" />
-                <span>Compare Tray ({pinnedRefs.length}/{MAX_COMPARE_REFS}):</span>
+                <span>
+                  {isVi ? 'Khay so sánh' : 'Compare Tray'} ({pinnedRefs.length}/{MAX_COMPARE_REFS}):
+                </span>
               </span>
               {pinnedRefs.map((code) => (
                 <span
                   key={code}
-                  className="inline-flex items-center gap-1.5 rounded-full bg-[#EDF4D4] border border-[#57772E]/35 px-3 py-1 text-[12px] font-medium text-[#0C310A]"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-[#EDF4D4] border border-[#57772E]/35 px-3 py-1 text-[12px] font-medium text-[#0C310A] font-mono"
                 >
                   <span>{code}</span>
                   <button
                     type="button"
-                    aria-label={`Remove ${code} from comparison`}
+                    aria-label={isVi ? `Bỏ ghim ${code}` : `Remove ${code} from comparison`}
                     onClick={() => onRemoveRef(code)}
                     className="rounded-full p-0.5 hover:bg-[#0C310A]/10 text-[#0C310A] cursor-pointer"
                   >
@@ -145,7 +155,9 @@ export const LandComparisonPanel: React.FC<LandComparisonPanelProps> = ({
               ))}
               {pinnedRefs.length < 2 && (
                 <span className="text-[12px] text-[#664A42]">
-                  Pin 1 more report to unlock side-by-side comparison.
+                  {isVi
+                    ? 'Ghim thêm 1 hồ sơ nữa để mở bảng so sánh song song.'
+                    : 'Pin 1 more report to unlock side-by-side comparison.'}
                 </span>
               )}
             </div>
@@ -160,12 +172,12 @@ export const LandComparisonPanel: React.FC<LandComparisonPanelProps> = ({
                   {copiedLink ? (
                     <>
                       <Check className="w-3.5 h-3.5 text-[#57772E]" />
-                      <span>Link Copied</span>
+                      <span>{isVi ? 'Đã sao chép' : 'Link Copied'}</span>
                     </>
                   ) : (
                     <>
                       <Copy className="w-3.5 h-3.5" />
-                      <span>Share Link</span>
+                      <span>{isVi ? 'Chép link' : 'Share Link'}</span>
                     </>
                   )}
                 </button>
@@ -182,12 +194,14 @@ export const LandComparisonPanel: React.FC<LandComparisonPanelProps> = ({
                 ) : (
                   <GitCompareArrows className="w-3.5 h-3.5 text-[#D5E798]" />
                 )}
-                <span>Compare ({pinnedRefs.length})</span>
+                <span>
+                  {isVi ? 'So sánh' : 'Compare'} ({pinnedRefs.length})
+                </span>
               </button>
 
               <button
                 type="button"
-                aria-label="Clear comparison tray"
+                aria-label={isVi ? 'Xóa khay so sánh' : 'Clear comparison tray'}
                 onClick={onClearAll}
                 className="inline-flex items-center justify-center rounded-full border border-[#D0D4C8] bg-[#FAF7ED] hover:bg-[#FDE8E4] p-1.5 text-[#664A42] hover:text-[#9B2C1B] transition-colors cursor-pointer"
               >
@@ -201,9 +215,12 @@ export const LandComparisonPanel: React.FC<LandComparisonPanelProps> = ({
       {/* Side-by-Side Comparison Modal */}
       {isOpen && (
         <div
+          data-tie-locale={locale}
           role="dialog"
           aria-modal="true"
-          aria-label="Multi-parcel AI and GIS comparison"
+          aria-label={
+            isVi ? 'Bảng so sánh AI và GIS đa thửa đất' : 'Multi-parcel AI and GIS comparison'
+          }
           className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-[#0C310A]/50 backdrop-blur-[2px]"
         >
           <div className="w-full max-w-[1160px] max-h-[90vh] flex flex-col rounded-[24px] border border-[#D0D4C8] bg-[#FFFDF6] shadow-2xl overflow-hidden">
@@ -211,10 +228,12 @@ export const LandComparisonPanel: React.FC<LandComparisonPanelProps> = ({
             <div className="px-5 py-4 sm:px-6 border-b border-[#D0D4C8] bg-[#FAF7ED] flex flex-wrap items-center justify-between gap-3">
               <div>
                 <span className="text-[12px] font-semibold uppercase tracking-[0.06em] text-[#57772E]">
-                  Multi-Parcel Decision Matrix
+                  {isVi ? 'Ma trận Quyết định Đa thửa đất' : 'Multi-Parcel Decision Matrix'}
                 </span>
                 <h2 className="font-serif text-[22px] sm:text-[26px] leading-tight text-[#0C310A] mt-0.5">
-                  Side-by-Side Land Feasibility Comparison
+                  {isVi
+                    ? 'So sánh Song song Độ khả thi & Dự toán'
+                    : 'Side-by-Side Land Feasibility Comparison'}
                 </h2>
               </div>
 
@@ -233,30 +252,30 @@ export const LandComparisonPanel: React.FC<LandComparisonPanelProps> = ({
                       {copiedLink ? (
                         <>
                           <Check className="w-3.5 h-3.5 text-[#57772E]" />
-                          <span>Link Copied</span>
+                          <span>{isVi ? 'Đã sao chép' : 'Link Copied'}</span>
                         </>
                       ) : (
                         <>
                           <Copy className="w-3.5 h-3.5" />
-                          <span>Copy Compare URL</span>
+                          <span>{isVi ? 'Chép link so sánh' : 'Copy Compare URL'}</span>
                         </>
                       )}
                     </button>
 
                     <button
                       type="button"
-                      onClick={() => printComparisonDossier(comparison)}
+                      onClick={() => printComparisonDossier(comparison, { locale, currency })}
                       className="inline-flex items-center gap-1.5 rounded-full bg-[#0C310A] hover:bg-[#174814] px-4 py-2 text-[12.5px] font-medium text-[#FAF7ED] transition-colors cursor-pointer"
                     >
                       <FileDown className="w-3.5 h-3.5 text-[#D5E798]" />
-                      <span>Export Comparison PDF</span>
+                      <span>{isVi ? 'Xuất PDF So sánh' : 'Export Comparison PDF'}</span>
                     </button>
                   </>
                 )}
 
                 <button
                   type="button"
-                  aria-label="Close comparison dialog"
+                  aria-label={isVi ? 'Đóng bảng so sánh' : 'Close comparison dialog'}
                   onClick={onCloseCompare}
                   className="inline-flex items-center justify-center rounded-full border border-[#D0D4C8] bg-[#FFFDF6] hover:bg-[#EAE5D7] p-2 text-[#0C310A] cursor-pointer"
                 >
@@ -270,7 +289,11 @@ export const LandComparisonPanel: React.FC<LandComparisonPanelProps> = ({
               {isLoading ? (
                 <div className="py-16 flex flex-col items-center justify-center gap-3 text-[14px] text-[#664A42]">
                   <Loader2 className="w-6 h-6 animate-spin text-[#57772E]" />
-                  <span>Loading comparison metrics from PostGIS &amp; AI reports...</span>
+                  <span>
+                    {isVi
+                      ? 'Đang tải chỉ số so sánh từ PostGIS & báo cáo AI...'
+                      : 'Loading comparison metrics from PostGIS & AI reports...'}
+                  </span>
                 </div>
               ) : error ? (
                 <div
@@ -281,15 +304,17 @@ export const LandComparisonPanel: React.FC<LandComparisonPanelProps> = ({
                 </div>
               ) : !comparison || comparison.items.length < 2 ? (
                 <div className="py-12 text-center text-[14px] text-[#664A42]">
-                  Pin at least 2 evaluated parcels to compare them side-by-side.
+                  {isVi
+                    ? 'Hãy ghim tối thiểu 2 hồ sơ thẩm định để so sánh song song.'
+                    : 'Pin at least 2 evaluated parcels to compare them side-by-side.'}
                 </div>
               ) : (
-                <div className="overflow-x-auto">
+                <div className="overflow-x-auto space-y-3">
                   <table className="w-full min-w-[680px] text-left border-collapse text-[13px]">
                     <thead>
                       <tr className="border-b-2 border-[#0C310A]/20">
                         <th className="py-3 pr-4 w-[210px] align-bottom text-[12px] font-semibold uppercase tracking-[0.06em] text-[#664A42]">
-                          Evaluation Criterion
+                          {isVi ? 'Tiêu chí đánh giá' : 'Evaluation Criterion'}
                         </th>
                         {comparison.items.map((item) => {
                           const isMl = item.engineMode === 'ml-random-forest';
@@ -300,7 +325,7 @@ export const LandComparisonPanel: React.FC<LandComparisonPanelProps> = ({
                             >
                               <div className="flex items-start justify-between gap-2">
                                 <div className="space-y-1 min-w-0">
-                                  <span className="inline-block rounded-full bg-[#FFFDF6] border border-[#D0D4C8] px-2.5 py-0.5 text-[12px] font-semibold text-[#0C310A]">
+                                  <span className="inline-block rounded-full bg-[#FFFDF6] border border-[#D0D4C8] px-2.5 py-0.5 text-[12px] font-semibold text-[#0C310A] font-mono">
                                     {item.referenceCode}
                                   </span>
                                   <div className="font-serif text-[18px] leading-snug text-[#0C310A]">
@@ -316,12 +341,16 @@ export const LandComparisonPanel: React.FC<LandComparisonPanelProps> = ({
                                         : 'bg-[#FEF3C7] text-[#854D0E]'
                                     }`}
                                   >
-                                    {isMl ? 'Random Forest + GBR' : 'Geotech Fallback'}
+                                    {isMl
+                                      ? 'Random Forest + GBR'
+                                      : isVi
+                                        ? 'Dự phòng Địa kỹ thuật'
+                                        : 'Geotech Fallback'}
                                   </span>
                                 </div>
                                 <button
                                   type="button"
-                                  aria-label={`Remove ${item.referenceCode}`}
+                                  aria-label={isVi ? `Xóa ${item.referenceCode}` : `Remove ${item.referenceCode}`}
                                   onClick={() => onRemoveRef(item.referenceCode)}
                                   className="rounded-full p-1 text-[#664A42] hover:bg-[#FDE8E4] hover:text-[#9B2C1B] cursor-pointer shrink-0"
                                 >
@@ -338,16 +367,12 @@ export const LandComparisonPanel: React.FC<LandComparisonPanelProps> = ({
                       {/* Overall Suitability */}
                       <tr className="bg-[#EDF4D4]/30">
                         <td className="py-3.5 pr-4 font-semibold text-[#0C310A]">
-                          Overall Suitability Score
+                          {isVi ? 'Điểm khả thi tổng hợp' : 'Overall Suitability Score'}
                         </td>
                         {comparison.items.map((item) => {
                           const isBest =
                             comparison.highlights.highestOverallScoreRef === item.referenceCode;
-                          const gradeInfo = GRADE_META[item.suitability.grade] || {
-                            short: item.suitability.grade,
-                            label: '',
-                            badgeClass: 'bg-[#FAF7ED] text-[#0C310A] border-[#D0D4C8]',
-                          };
+                          const gradeInfo = getGradeMetaLocalized(item.suitability.grade, locale);
                           return (
                             <td
                               key={item.referenceCode}
@@ -362,7 +387,7 @@ export const LandComparisonPanel: React.FC<LandComparisonPanelProps> = ({
                                 >
                                   {gradeInfo.short}
                                 </span>
-                                {isBest && <BestBadge />}
+                                {isBest && <BestBadge label={bestLabel} />}
                               </div>
                             </td>
                           );
@@ -372,18 +397,20 @@ export const LandComparisonPanel: React.FC<LandComparisonPanelProps> = ({
                       {/* 3 Pillar Sub-scores */}
                       {[
                         {
-                          label: 'Topography (DEM)',
+                          label: isVi ? 'Địa hình (DEM)' : 'Topography (DEM)',
                           val: (it: LandEvaluationReportDto) => it.suitability.subScores.topography,
                           bestRef: comparison.highlights.highestTopographyRef,
                         },
                         {
-                          label: 'Landscape & Ecology (NDVI)',
+                          label: isVi
+                            ? 'Cảnh quan & Sinh thái (NDVI)'
+                            : 'Landscape & Ecology (NDVI)',
                           val: (it: LandEvaluationReportDto) =>
                             it.suitability.subScores.landscapeEcology,
                           bestRef: comparison.highlights.highestEcologyRef,
                         },
                         {
-                          label: 'Infrastructure Access',
+                          label: isVi ? 'Kết nối Hạ tầng' : 'Infrastructure Access',
                           val: (it: LandEvaluationReportDto) =>
                             it.suitability.subScores.infrastructureAccess,
                           bestRef: comparison.highlights.highestInfrastructureRef,
@@ -403,7 +430,9 @@ export const LandComparisonPanel: React.FC<LandComparisonPanelProps> = ({
                                   <span className="font-semibold text-[#0C310A] tabular-nums">
                                     {score.toFixed(1)} / 100
                                   </span>
-                                  {row.bestRef === item.referenceCode && <BestBadge />}
+                                  {row.bestRef === item.referenceCode && (
+                                    <BestBadge label={bestLabel} />
+                                  )}
                                 </div>
                                 <div className="h-2 w-full rounded-full bg-[#EAE5D7] overflow-hidden">
                                   <div
@@ -419,19 +448,23 @@ export const LandComparisonPanel: React.FC<LandComparisonPanelProps> = ({
 
                       {/* GIS & Remote Sensing Metrics */}
                       <tr>
-                        <td className="py-3 pr-4 font-medium text-[#664A42]">Parcel Area</td>
+                        <td className="py-3 pr-4 font-medium text-[#664A42]">
+                          {isVi ? 'Diện tích thửa đất' : 'Parcel Area'}
+                        </td>
                         {comparison.items.map((item) => (
                           <td
                             key={item.referenceCode}
                             className="py-3 px-4 border-l border-[#D0D4C8] font-medium text-[#0C310A] tabular-nums"
                           >
-                            {Math.round(item.parcel.areaM2).toLocaleString('en-US')} m²
+                            {Math.round(item.parcel.areaM2).toLocaleString(numLocale)} m²
                           </td>
                         ))}
                       </tr>
 
                       <tr>
-                        <td className="py-3 pr-4 font-medium text-[#664A42]">DEM Terrain Slope</td>
+                        <td className="py-3 pr-4 font-medium text-[#664A42]">
+                          {isVi ? 'Độ dốc địa hình DEM' : 'DEM Terrain Slope'}
+                        </td>
                         {comparison.items.map((item) => {
                           const slope = item.appliedGisFeatures?.slopeDeg ?? item.parcel.slopeDeg;
                           return (
@@ -444,7 +477,7 @@ export const LandComparisonPanel: React.FC<LandComparisonPanelProps> = ({
                                   {slope.toFixed(1)}°
                                 </span>
                                 {comparison.highlights.lowestSlopeRef === item.referenceCode && (
-                                  <BestBadge />
+                                  <BestBadge label={bestLabel} />
                                 )}
                               </div>
                             </td>
@@ -454,7 +487,7 @@ export const LandComparisonPanel: React.FC<LandComparisonPanelProps> = ({
 
                       <tr>
                         <td className="py-3 pr-4 font-medium text-[#664A42]">
-                          Elevation / NDVI / MNDWI
+                          {isVi ? 'Cao độ / NDVI / MNDWI' : 'Elevation / NDVI / MNDWI'}
                         </td>
                         {comparison.items.map((item) => {
                           const g = item.appliedGisFeatures || item.parcel;
@@ -472,7 +505,7 @@ export const LandComparisonPanel: React.FC<LandComparisonPanelProps> = ({
 
                       <tr>
                         <td className="py-3 pr-4 font-medium text-[#664A42]">
-                          Road / Power / Flood Risk
+                          {isVi ? 'Đường / Điện / Ngập lụt' : 'Road / Power / Flood Risk'}
                         </td>
                         {comparison.items.map((item) => {
                           const g = item.appliedGisFeatures || item.parcel;
@@ -481,15 +514,18 @@ export const LandComparisonPanel: React.FC<LandComparisonPanelProps> = ({
                               key={item.referenceCode}
                               className="py-3 px-4 border-l border-[#D0D4C8] text-[#0C310A] tabular-nums"
                             >
-                              Road {Math.round(g.distRoadM)}m · Power {Math.round(g.distPowerM)}m ·
-                              Flood {g.floodRiskIndex.toFixed(2)}
+                              {isVi ? 'Đường' : 'Road'} {Math.round(g.distRoadM)}m ·{' '}
+                              {isVi ? 'Điện' : 'Power'} {Math.round(g.distPowerM)}m ·{' '}
+                              {isVi ? 'Ngập' : 'Flood'} {g.floodRiskIndex.toFixed(2)}
                             </td>
                           );
                         })}
                       </tr>
 
                       <tr>
-                        <td className="py-3 pr-4 font-medium text-[#664A42]">Risk Advisories</td>
+                        <td className="py-3 pr-4 font-medium text-[#664A42]">
+                          {isVi ? 'Cảnh báo địa kỹ thuật' : 'Risk Advisories'}
+                        </td>
                         {comparison.items.map((item) => {
                           const count = item.suitability.riskFlags.length;
                           return (
@@ -499,12 +535,14 @@ export const LandComparisonPanel: React.FC<LandComparisonPanelProps> = ({
                             >
                               {count === 0 ? (
                                 <span className="inline-flex items-center gap-1 rounded-full bg-[#EDF4D4] px-2.5 py-0.5 text-[12px] font-medium text-[#0C310A]">
-                                  0 Alerts (Clean)
+                                  {isVi ? '0 cảnh báo (An toàn)' : '0 Alerts (Clean)'}
                                 </span>
                               ) : (
                                 <span className="inline-flex items-center gap-1 rounded-full bg-[#FEF3C7] border border-[#D97706]/35 px-2.5 py-0.5 text-[12px] font-medium text-[#854D0E]">
                                   <AlertTriangle className="w-3.5 h-3.5" aria-hidden="true" />
-                                  {count} Advisory Flag{count > 1 ? 's' : ''}
+                                  {isVi
+                                    ? `${count} cờ khuyến nghị`
+                                    : `${count} Advisory Flag${count > 1 ? 's' : ''}`}
                                 </span>
                               )}
                             </td>
@@ -515,7 +553,7 @@ export const LandComparisonPanel: React.FC<LandComparisonPanelProps> = ({
                       {/* Top-1 Standard & Engineering */}
                       <tr>
                         <td className="py-3 pr-4 font-medium text-[#664A42]">
-                          Top-1 TIE Standard
+                          {isVi ? 'Top-1 Mẫu nhà TIE' : 'Top-1 TIE Standard'}
                         </td>
                         {comparison.items.map((item) => {
                           const top = item.recommendations[0];
@@ -532,7 +570,13 @@ export const LandComparisonPanel: React.FC<LandComparisonPanelProps> = ({
                                 {label}
                               </div>
                               <div className="text-[12px] text-[#57772E] font-medium">
-                                {top ? `${Math.round(top.confidence * 100)}% ML confidence` : 'Recommended'}
+                                {top
+                                  ? `${Math.round(top.confidence * 100)}% ${
+                                      isVi ? 'độ tin cậy AI' : 'ML confidence'
+                                    }`
+                                  : isVi
+                                    ? 'Đề xuất'
+                                    : 'Recommended'}
                               </div>
                             </td>
                           );
@@ -541,17 +585,15 @@ export const LandComparisonPanel: React.FC<LandComparisonPanelProps> = ({
 
                       <tr>
                         <td className="py-3 pr-4 font-medium text-[#664A42]">
-                          Foundation &amp; Energy
+                          {isVi ? 'Móng & Gói năng lượng' : 'Foundation & Energy'}
                         </td>
                         {comparison.items.map((item) => {
                           const top = item.recommendations[0];
                           const found = top
-                            ? FOUNDATION_LABELS[top.recommendedFoundation] ||
-                              top.recommendedFoundation
+                            ? getFoundationLabel(top.recommendedFoundation, locale)
                             : '—';
                           const energy = top
-                            ? ENERGY_PACKAGE_LABELS[top.recommendedEnergyPackage] ||
-                              top.recommendedEnergyPackage
+                            ? getEnergyPackageLabel(top.recommendedEnergyPackage, locale)
                             : '—';
                           return (
                             <td
@@ -568,39 +610,71 @@ export const LandComparisonPanel: React.FC<LandComparisonPanelProps> = ({
                       {/* Pro-Forma Cost Rows */}
                       <tr>
                         <td className="py-3 pr-4 font-medium text-[#664A42]">
-                          Base Modular Hard Cost
+                          {isVi ? 'Chi phí xây dựng mô-đun' : 'Base Modular Hard Cost'}
                         </td>
-                        {comparison.items.map((item) => (
-                          <td
-                            key={item.referenceCode}
-                            className="py-3 px-4 border-l border-[#D0D4C8] font-medium text-[#0C310A] tabular-nums"
-                          >
-                            {formatCurrencyUsd(item.costEstimate.baseHardCost)}
-                          </td>
-                        ))}
+                        {comparison.items.map((item) => {
+                          const dual = formatDualCurrency(
+                            item.costEstimate.baseHardCost,
+                            currency,
+                            locale,
+                            { compact: currency === 'VND' }
+                          );
+                          return (
+                            <td
+                              key={item.referenceCode}
+                              className="py-3 px-4 border-l border-[#D0D4C8] font-medium text-[#0C310A] tabular-nums"
+                            >
+                              <div>{dual.primary}</div>
+                              {dual.usdReference && (
+                                <div className="text-[12px] font-normal text-[#664A42]">
+                                  {dual.usdReference}
+                                </div>
+                              )}
+                            </td>
+                          );
+                        })}
                       </tr>
 
                       <tr>
                         <td className="py-3 pr-4 font-medium text-[#664A42]">
-                          ML Site Prep Cost (GBR)
+                          {isVi ? 'Chi phí mặt bằng (AI GBR)' : 'ML Site Prep Cost (GBR)'}
                         </td>
-                        {comparison.items.map((item) => (
-                          <td
-                            key={item.referenceCode}
-                            className="py-3 px-4 border-l border-[#D0D4C8] font-semibold text-[#57772E] tabular-nums"
-                          >
-                            {formatCurrencyUsd(item.costEstimate.sitePrepCost)}
-                          </td>
-                        ))}
+                        {comparison.items.map((item) => {
+                          const dual = formatDualCurrency(
+                            item.costEstimate.sitePrepCost,
+                            currency,
+                            locale,
+                            { compact: currency === 'VND' }
+                          );
+                          return (
+                            <td
+                              key={item.referenceCode}
+                              className="py-3 px-4 border-l border-[#D0D4C8] font-semibold text-[#57772E] tabular-nums"
+                            >
+                              <div>{dual.primary}</div>
+                              {dual.usdReference && (
+                                <div className="text-[12px] font-normal text-[#664A42]">
+                                  {dual.usdReference}
+                                </div>
+                              )}
+                            </td>
+                          );
+                        })}
                       </tr>
 
                       <tr className="bg-[#FAF7ED]">
                         <td className="py-3.5 pr-4 font-semibold text-[#0C310A]">
-                          Estimated All-In Pro-Forma
+                          {isVi ? 'Tổng mức đầu tư Pro-Forma' : 'Estimated All-In Pro-Forma'}
                         </td>
                         {comparison.items.map((item) => {
                           const isBest =
                             comparison.highlights.lowestGrandTotalCostRef === item.referenceCode;
+                          const dual = formatDualCurrency(
+                            item.costEstimate.grandTotalCost,
+                            currency,
+                            locale,
+                            { compact: currency === 'VND' }
+                          );
                           return (
                             <td
                               key={item.referenceCode}
@@ -608,13 +682,20 @@ export const LandComparisonPanel: React.FC<LandComparisonPanelProps> = ({
                             >
                               <div className="flex flex-wrap items-center gap-2">
                                 <span className="font-serif text-[22px] leading-none text-[#0C310A] tabular-nums">
-                                  {formatCurrencyUsd(item.costEstimate.grandTotalCost)}
+                                  {dual.primary}
                                 </span>
-                                {isBest && <BestBadge />}
+                                {isBest && <BestBadge label={bestLabel} />}
                               </div>
+                              {dual.usdReference && (
+                                <div className="text-[12px] font-medium text-[#57772E] mt-1 tabular-nums">
+                                  {dual.usdReference}
+                                </div>
+                              )}
                               <div className="text-[12px] text-[#664A42] mt-1">
-                                {formatCurrencyUsd(item.costEstimate.pricePerSqft)} / sqft · ±
-                                {item.costEstimate.expectedVariancePct.toFixed(1)}%
+                                {formatMoney(item.costEstimate.pricePerSqft, currency, locale, {
+                                  compact: false,
+                                })}{' '}
+                                / sqft · ±{item.costEstimate.expectedVariancePct.toFixed(1)}%
                               </div>
                               {onSelectSingleReport && (
                                 <button
@@ -625,7 +706,7 @@ export const LandComparisonPanel: React.FC<LandComparisonPanelProps> = ({
                                   }}
                                   className="mt-2 inline-flex items-center text-[12px] font-medium text-[#57772E] hover:text-[#0C310A] underline underline-offset-2 cursor-pointer"
                                 >
-                                  Inspect Full Report
+                                  {isVi ? 'Xem báo cáo chi tiết' : 'Inspect Full Report'}
                                 </button>
                               )}
                             </td>
@@ -634,6 +715,11 @@ export const LandComparisonPanel: React.FC<LandComparisonPanelProps> = ({
                       </tr>
                     </tbody>
                   </table>
+                  {currency === 'VND' && (
+                    <p className="text-[12px] text-[#664A42] pt-1">
+                      {getExchangeRateNote(locale)}
+                    </p>
+                  )}
                 </div>
               )}
             </div>

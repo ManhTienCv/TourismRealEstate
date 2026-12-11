@@ -6,11 +6,13 @@ import type { GeoJSONSource, Map as MapLibreMap, MapMouseEvent } from 'maplibre-
 import 'maplibre-gl/dist/maplibre-gl.css';
 import { Crosshair, LocateFixed, Maximize2 } from 'lucide-react';
 import type { LandParcelDto } from '../../api/types';
+import { useLocale } from '../../i18n';
 import {
   applyHutsPastelTheme,
   FALLBACK_MAP_STYLE_URL,
   PRIMARY_MAP_STYLE_URL,
 } from '../portfolio/mapStyle';
+import { escapeHtml } from './printableDossier';
 import { EvaluationInputMode, REGION_OPTIONS } from './types';
 
 const POLYGON_SOURCE_ID = 'tie-land-polygons';
@@ -204,10 +206,15 @@ export const LandGisMap: React.FC<LandGisMapProps> = ({
   onSelectParcel,
   onPickCustomCoords,
 }) => {
+  const { locale } = useLocale();
+  const isVi = locale === 'vi';
   const containerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<MapLibreMap | null>(null);
+  const popupRef = useRef<maplibregl.Popup | null>(null);
   const [isMapReady, setIsMapReady] = useState(false);
 
+  const localeRef = useRef(locale);
+  localeRef.current = locale;
   const parcelsRef = useRef(parcels);
   parcelsRef.current = parcels;
   const inputModeRef = useRef(inputMode);
@@ -436,13 +443,47 @@ export const LandGisMap: React.FC<LandGisMapProps> = ({
       }
     }, 5500);
 
-    const handleEnterParcel = () => {
+    const hoverPopup = new maplibregl.Popup({
+      closeButton: false,
+      closeOnClick: false,
+      offset: 14,
+      maxWidth: '260px',
+    });
+    popupRef.current = hoverPopup;
+
+    const handleEnterParcel = (e: MapMouseEvent) => {
       if (inputModeRef.current === 'catalog') {
         map.getCanvas().style.cursor = 'pointer';
       }
+      const queryable = [LAYER_POINT_DOT, LAYER_POINT_HALO, LAYER_POLY_FILL].filter((id) =>
+        Boolean(map.getLayer(id))
+      );
+      if (queryable.length === 0) return;
+      const hits = map.queryRenderedFeatures(e.point, { layers: queryable });
+      const code = hits[0]?.properties?.parcelCode;
+      if (typeof code !== 'string') return;
+      const matched = parcelsRef.current.find((p) => p.parcelCode === code);
+      if (!matched) return;
+      const vi = localeRef.current === 'vi';
+      const font = vi
+        ? "'Be Vietnam Pro', system-ui, sans-serif"
+        : "system-ui, -apple-system, sans-serif";
+      const html = `
+        <div style="font-family:${font};color:#0C310A;font-size:12px;line-height:1.45;">
+          <div style="font-weight:700;color:#57772E;">${escapeHtml(matched.parcelCode)} · ${escapeHtml(matched.regionCode)}</div>
+          <div style="font-weight:600;margin-top:2px;">${escapeHtml(matched.title)}</div>
+          <div style="color:#664A42;margin-top:3px;">
+            ${escapeHtml(Math.round(matched.areaM2).toLocaleString(vi ? 'vi-VN' : 'en-US'))} m² ·
+            ${vi ? 'Dốc' : 'Slope'} ${escapeHtml(matched.slopeDeg.toFixed(1))}° ·
+            NDVI ${escapeHtml(matched.ndvi.toFixed(2))}
+          </div>
+        </div>
+      `;
+      hoverPopup.setLngLat([matched.longitude, matched.latitude]).setHTML(html).addTo(map);
     };
     const handleLeaveParcel = () => {
       map.getCanvas().style.cursor = inputModeRef.current === 'custom' ? 'crosshair' : '';
+      hoverPopup.remove();
     };
 
     for (const lid of [LAYER_POLY_FILL, LAYER_POINT_HALO, LAYER_POINT_DOT]) {
@@ -485,6 +526,8 @@ export const LandGisMap: React.FC<LandGisMapProps> = ({
     return () => {
       window.clearTimeout(fallbackTimer);
       ro?.disconnect();
+      popupRef.current?.remove();
+      popupRef.current = null;
       mapRef.current = null;
       setIsMapReady(false);
       map.remove();
@@ -589,12 +632,20 @@ export const LandGisMap: React.FC<LandGisMapProps> = ({
           {inputMode === 'custom' ? (
             <>
               <Crosshair className="w-3.5 h-3.5 text-[#B4432C]" aria-hidden="true" />
-              <span>Click anywhere on map to drop evaluation pin</span>
+              <span>
+                {isVi
+                  ? 'Click bất kỳ điểm nào trên bản đồ để chấm tọa độ thẩm định'
+                  : 'Click anywhere on map to drop evaluation pin'}
+              </span>
             </>
           ) : (
             <>
               <span className="w-2.5 h-2.5 rounded-full bg-[#57772E]" aria-hidden="true" />
-              <span>{parcels.length} PostGIS parcels visible · Click a parcel polygon</span>
+              <span>
+                {isVi
+                  ? `${parcels.length} thửa đất PostGIS · Click vào đa giác để chọn`
+                  : `${parcels.length} PostGIS parcels visible · Click a parcel polygon`}
+              </span>
             </>
           )}
         </span>
@@ -605,7 +656,7 @@ export const LandGisMap: React.FC<LandGisMapProps> = ({
           className="inline-flex items-center gap-1.5 rounded-full bg-[#FFFDF6]/95 hover:bg-[#D5E798] border border-[#D0D4C8] px-3 py-1.5 text-[12px] font-medium text-[#0C310A] transition-colors cursor-pointer shadow-sm"
         >
           <LocateFixed className="w-3.5 h-3.5" aria-hidden="true" />
-          <span>Zoom to Parcel</span>
+          <span>{isVi ? 'Phóng tới thửa' : 'Zoom to Parcel'}</span>
         </button>
 
         <button
@@ -614,29 +665,31 @@ export const LandGisMap: React.FC<LandGisMapProps> = ({
           className="inline-flex items-center gap-1.5 rounded-full bg-[#FFFDF6]/95 hover:bg-[#D5E798] border border-[#D0D4C8] px-3 py-1.5 text-[12px] font-medium text-[#0C310A] transition-colors cursor-pointer shadow-sm"
         >
           <Maximize2 className="w-3.5 h-3.5" aria-hidden="true" />
-          <span>Region View</span>
+          <span>{isVi ? 'Toàn vùng' : 'Region View'}</span>
         </button>
       </div>
 
       {/* Bottom-Right Slope & Polygon Legend (offset cleanly above bottom-left map attribution) */}
       <div className="absolute bottom-10 right-3.5 z-10 rounded-[14px] bg-[#FFFDF6]/95 backdrop-blur-sm border border-[#D0D4C8] px-3.5 py-2.5 text-[12px] text-[#1E1414] shadow-sm">
-        <div className="font-medium text-[#0C310A] mb-1.5">DEM Slope Classification</div>
+        <div className="font-medium text-[#0C310A] mb-1.5">
+          {isVi ? 'Phân cấp độ dốc DEM' : 'DEM Slope Classification'}
+        </div>
         <div className="flex flex-wrap items-center gap-x-3.5 gap-y-1">
           <span className="inline-flex items-center gap-1.5">
             <span className="w-3 h-3 rounded-sm bg-[#6E9B3B] border border-[#3E5A20]" />
-            <span>≤ 10° Gentle</span>
+            <span>{isVi ? '≤ 10° Thoai thoải' : '≤ 10° Gentle'}</span>
           </span>
           <span className="inline-flex items-center gap-1.5">
             <span className="w-3 h-3 rounded-sm bg-[#C7922E] border border-[#8A6114]" />
-            <span>10°–18° Sloped</span>
+            <span>{isVi ? '10°–18° Dốc vừa' : '10°–18° Sloped'}</span>
           </span>
           <span className="inline-flex items-center gap-1.5">
             <span className="w-3 h-3 rounded-sm bg-[#BF4A30] border border-[#7F2918]" />
-            <span>&gt; 18° Steep</span>
+            <span>{isVi ? '> 18° Dốc cao' : '> 18° Steep'}</span>
           </span>
           <span className="inline-flex items-center gap-1.5">
             <span className="w-3 h-3 rounded-sm bg-[#0C310A] border border-[#0C310A]" />
-            <span>Selected</span>
+            <span>{isVi ? 'Đang chọn' : 'Selected'}</span>
           </span>
         </div>
       </div>
