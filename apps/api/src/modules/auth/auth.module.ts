@@ -6,6 +6,7 @@ import { AuthService } from './auth.service';
 import { JwtAuthGuard } from './jwt-auth.guard';
 import { JwtStrategy } from './jwt.strategy';
 import { OptionalJwtAuthGuard } from './optional-jwt-auth.guard';
+import { RolesGuard } from './roles.guard';
 
 @Module({
   imports: [
@@ -13,13 +14,14 @@ import { OptionalJwtAuthGuard } from './optional-jwt-auth.guard';
     JwtModule.register({}),
   ],
   controllers: [AuthController],
-  providers: [AuthService, JwtStrategy, JwtAuthGuard, OptionalJwtAuthGuard],
+  providers: [AuthService, JwtStrategy, JwtAuthGuard, OptionalJwtAuthGuard, RolesGuard],
   exports: [
     AuthService,
     JwtModule,
     PassportModule,
     JwtAuthGuard,
     OptionalJwtAuthGuard,
+    RolesGuard,
   ],
 })
 export class AuthModule {}

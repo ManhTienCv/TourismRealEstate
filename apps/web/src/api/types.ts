@@ -317,3 +317,174 @@ export interface LandEvaluationReportDto {
   };
   createdAt: string;
 }
+
+// =========================================================================
+// Phase 6 — Admin Portal & RBAC Types
+// =========================================================================
+export interface AdminOverviewDto {
+  counts: {
+    users: number;
+    clients: number;
+    admins: number;
+    portfolioProjects: number;
+    developmentOpportunities: number;
+    standardPlans: number;
+    catalogLandParcels: number;
+    spacePlans: number;
+    projectEstimates: number;
+    landEvaluations: number;
+    leadsTotal: number;
+  };
+  leadsByType: {
+    QUIZ: number;
+    CONTACT: number;
+    NEWSLETTER: number;
+  };
+  evaluationsByEngine: Record<string, number>;
+  averageSuitabilityByRegion: Array<{
+    regionCode: string;
+    count: number;
+    avgScore: number;
+  }>;
+  recentActivity: {
+    leads: Array<{
+      id: string;
+      type: 'QUIZ' | 'CONTACT' | 'NEWSLETTER';
+      email: string;
+      fullName: string | null;
+      locationText: string | null;
+      partnershipType: string | null;
+      createdAt: string;
+    }>;
+    evaluations: Array<{
+      id: string;
+      referenceCode: string;
+      parcelCode: string;
+      parcelTitle: string;
+      regionCode: string;
+      suitabilityScore: number;
+      grade: string;
+      engineMode: string;
+      recommendedPlanName: string;
+      createdAt: string;
+    }>;
+  };
+  systemHealth: {
+    database: 'ok' | 'degraded';
+    postgisVersion: string | null;
+    mlService: {
+      status: 'online' | 'offline';
+      modelVersion: string | null;
+      latencyMs: number | null;
+    };
+  };
+}
+
+export interface AdminLeadItem {
+  id: string;
+  type: 'QUIZ' | 'CONTACT' | 'NEWSLETTER';
+  referenceCode: string | null;
+  email: string;
+  fullName: string | null;
+  phone: string | null;
+  locationText: string | null;
+  partnershipType: string | null;
+  payload: Record<string, unknown>;
+  userId: string | null;
+  user: {
+    id: string;
+    email: string;
+    fullName: string;
+    role: 'CLIENT' | 'ADMIN';
+  } | null;
+  createdAt: string;
+}
+
+export interface AdminEstimateItem {
+  id: string;
+  referenceCode: string;
+  clientName: string;
+  clientEmail: string;
+  clientPhone: string | null;
+  landStatus: string;
+  standardPlan: {
+    id: string;
+    slug: string;
+    name: string;
+    sqftArea: number;
+  } | null;
+  housingSolution: {
+    id: string;
+    slug: string;
+    name: string;
+  } | null;
+  user: {
+    id: string;
+    email: string;
+    fullName: string;
+  } | null;
+  customConfig: Record<string, unknown>;
+  costBreakdown: Record<string, unknown>;
+  createdAt: string;
+}
+
+export interface AdminEvaluationItem {
+  id: string;
+  referenceCode: string;
+  suitabilityScore: number;
+  grade: string;
+  engineMode: 'ml-random-forest' | 'deterministic-fallback' | string;
+  modelVersion: string;
+  parcel: {
+    id: string;
+    parcelCode: string;
+    title: string | null;
+    regionCode: string;
+    areaM2: number;
+    slopeDeg: number;
+    latitude: number;
+    longitude: number;
+  };
+  recommendedPlan: {
+    id: string;
+    slug: string;
+    name: string;
+    sqftArea: number;
+  } | null;
+  user: {
+    id: string;
+    email: string;
+    fullName: string;
+  } | null;
+  costEstimate: Record<string, unknown>;
+  subScores: Record<string, unknown>;
+  createdAt: string;
+}
+
+export interface AdminParcelItem extends LandParcelDto {
+  evaluationsCount: number;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface CreateAdminParcelInput {
+  parcelCode: string;
+  title: string;
+  regionCode: string;
+  addressText?: string | null;
+  areaM2: number;
+  elevationM: number;
+  slopeDeg: number;
+  aspectDeg?: number;
+  ndvi: number;
+  mndwi: number;
+  distRoadM: number;
+  distPowerM: number;
+  distWaterM?: number;
+  floodRiskIndex: number;
+  latitude: number;
+  longitude: number;
+  boundaryGeoJson?: Record<string, unknown>;
+}
+
+export type UpdateAdminParcelInput = Partial<CreateAdminParcelInput>;

@@ -2,8 +2,8 @@
 
 - **Đề tài Khóa luận Tốt nghiệp:** *"Xây dựng nền tảng PropTech ứng dụng học máy, dữ liệu không gian để đánh giá thửa đất và đề xuất bất động sản nghỉ dưỡng"*
 - **Thương hiệu giao diện:** **TIE** (*Turnkey Country Property & Productized Architecture Platform*)
-- **Cập nhật lần cuối:** `2026-12-11` (sau commit `688fbc7`)
-- **Trạng thái hiện tại:** Đã hoàn thiện trọn vẹn **Kiến trúc 3 tầng chạy thực tế** (`@tie/web` <-> `@tie/api` PostGIS <-> `services/ml` Python FastAPI) với toàn bộ pipeline CI xanh 100%.
+- **Cập nhật lần cuối:** `2026-12-11` (Đợt 6 — Admin Portal & RBAC `ADMIN`)
+- **Trạng thái hiện tại:** Đã hoàn thiện trọn vẹn **Kiến trúc 3 tầng chạy thực tế** (`@tie/web` <-> `@tie/api` PostGIS <-> `services/ml` Python FastAPI) kèm phân hệ quản trị vận hành **TIE Admin Portal (`/admin/*`)** phân quyền RBAC chặt chẽ với toàn bộ pipeline CI xanh 100%.
 
 ---
 
@@ -19,14 +19,14 @@
 | **Pre-Phase 5 Stabilization Patch** | `a99dc6f` | Kiểm toán đối kháng toàn diện và vá dứt điểm 17 lỗi (`4 P0 + 9 P1 + 4 P2`), nâng chất lượng học thuật mô hình ML (thêm `featureContributions` cục bộ theo từng thửa đất) và bổ sung bộ test hồi quy. | **HOÀN THÀNH** |
 | **Đợt 5A — Nối API Thật End-to-End (`@tie/web`)** | `9a0bda6` | Chuyển toàn bộ 13 trang nghiệp vụ/nội dung + Footer Newsletter + Estimator Wizard sang vận hành dữ liệu thật từ PostgreSQL/PostGIS, giữ `0 CLS` và bảo toàn 100% Visual Freeze v1. | **HOÀN THÀNH** |
 | **Đợt 5B — WebGIS & AI Land Evaluator UI** | `688fbc7` | Xây dựng trang công cụ `/tools/land-evaluator` (alias `/land-evaluator`) với MapLibre vẽ đa giác `Polygon` PostGIS, chấm pin tùy chọn, giả lập What-If `gisOverrides`, báo cáo `ml-random-forest` + Top-3 Standards + Pro-Forma GBR, gắn thẻ truy cập từ `/tools`. | **HOÀN THÀNH** |
-| **Đợt 6 — Admin Portal & Quản trị Vận hành (RBAC)** | *Dự kiến* | Xây dựng phân hệ quản trị `/admin` bảo vệ bằng role `ADMIN` để quản lý Leads, Estimates, Land Parcels (thêm/sửa lô đất GIS), Evaluations và theo dõi thống kê hệ thống. | **KẾ HOẠCH** |
+| **Đợt 6 — Admin Portal & Quản trị Vận hành (RBAC)** | *Đang nghiệm thu* | Xây dựng phân hệ quản trị độc lập `/admin/*` (`AdminApp` standalone lazy-load) & Backend RBAC (`RolesGuard`, `@Roles(UserRole.ADMIN)`, `AdminModule`): KPI & Live Health (PostGIS + FastAPI ML), quản lý & xuất CSV formula-safe cho Leads/Estimates, tra cứu AI Evaluations, CRUD Land Parcels đồng bộ PostGIS `Point` + `Polygon` qua MapLibre Picker. | **HOÀN THÀNH** |
 | **Đợt 7 — Tính năng Nâng cao cho Demo Khóa luận** | *Dự kiến* | Lịch sử đánh giá đất theo tài khoản (`/my-evaluations`), so sánh song song 2–3 thửa đất trên bảng tiêu chí AI/GIS, và xuất báo cáo thẩm định đất + Pro-Forma ra file **PDF** chuẩn in ấn. | **KẾ HOẠCH** |
 | **Đợt 8 — Việt hóa Song ngữ (VI / EN) & Bối cảnh Việt Nam** | *Dự kiến* | Hiện thực hóa Giai đoạn 2 trong `GEMINI.md`: lớp đa ngôn ngữ `i18n` (Tiếng Việt / English) có công tắc chuyển mượt mà, chuyển đổi nội dung/đơn vị tiền tệ (`VNĐ` / `USD`) cho thị trường Ba Vì, Sóc Sơn, Lương Sơn, Đà Lạt, Bảo Lộc mà không phá vỡ bố cục Visual Freeze v1. | **KẾ HOẠCH** |
 | **Đợt 9 — Đóng gói Docker, CI/CD Production & Hồ sơ Khóa luận** | *Dự kiến* | Hoàn thiện `docker-compose.yml` chạy 1 lệnh cho cả 4 container (`postgis`, `ml`, `api`, `web`), kiểm thử hiệu năng/bảo mật cuối, xuất bộ biểu đồ thực nghiệm ML & kiến trúc phục vụ quyển báo cáo và slide bảo vệ khóa luận. | **KẾ HOẠCH** |
 
 ---
 
-## 2. Chỉ số Kỹ thuật & Thực nghiệm Đã Đạt Được (Đến mốc `688fbc7`)
+## 2. Chỉ số Kỹ thuật & Thực nghiệm Đã Đạt Được (Đến hết Đợt 6)
 
 ### A. Dữ liệu & Không gian (PostgreSQL 18 + PostGIS 3.6)
 - **17 bảng quan hệ & không gian**, **5 chỉ mục `GiST`** tăng tốc truy vấn `bbox` (`ST_Intersects`) và bán kính (`geom && ST_Expand(...)` + `ST_DWithin(::geography)`).
@@ -40,27 +40,22 @@
 - **Giải thích mô hình cục bộ (Local Explainability):** Tính `featureContributions` động theo từng thửa đất (ví dụ tăng độ dốc `slopeDeg = 28°` đẩy `Terrain Slope (DEM)` lên hạng #1 và tự đổi khuyến nghị móng sang `Pier & Beam`).
 
 ### C. Kiểm thử Tự động & CI/CD
-- **Node/TS (`build-and-lint`):** `build @tie/shared`, `prisma generate`, `lint` cả 3 workspace, `build @tie/api`, `build @tie/web` -> **0 lỗi**.
-- **Backend Tests (`@tie/api`):** `27/27` Jest Unit Tests + `24/24` Supertest PostGIS & Live FastAPI E2E Tests PASS.
-- **Python ML Tests (`ml-test`):** `pytest services/ml/tests -v` PASS 100%.
-- **Live Browser E2E:** Kiểm định thực tế trên Chrome/MapLibre ở `1442×788`, `1200×720`, `390×844` -> `0` lỗi Console, `0` Unhandled Rejection, `0px` tràn ngang.
+- **Node/TS (`build-and-lint`):** `build @tie/shared`, `lint` cả 3 workspace (`tsc --noEmit`), `build @tie/api`, `build @tie/web` -> **0 lỗi**.
+- **Backend Tests (`@tie/api`):** `39/39` Jest Unit Tests (`6/6` suites) + `27/27` Supertest PostGIS & Live FastAPI E2E Tests (`6/6` suites) PASS.
+- **Python ML Tests (`ml-test`):** `4/4` `pytest services/ml/tests -v` PASS 100%.
+- **Live Browser E2E:** Kiểm định thực tế trên Chrome/MapLibre ở `1442×788`, `1200×720`, `390×844` (bao gồm toàn bộ Đợt 5A, 5B và Đợt 6 `/admin/*`) -> `0` lỗi Console, `0` Unhandled Rejection, `0px` tràn ngang.
 
 ---
 
 ## 3. Kế hoạch Chi tiết Các Đợt Tiếp theo
 
-### Đợt 6 — Admin Portal & Quản trị Vận hành (`/admin`, RBAC `ADMIN`)
+### Đợt 6 — Admin Portal & Quản trị Vận hành (`/admin`, RBAC `ADMIN`) — *ĐÃ HOÀN THÀNH*
 - **Mục tiêu:** Cho phép quản trị viên (tài khoản `admin@tie.vn`, role `ADMIN`) theo dõi toàn bộ hoạt động kinh doanh và cập nhật dữ liệu đất GIS trực tiếp trên web thay vì sửa DB tay.
-- **Backend (`apps/api`):**
-  - Bổ sung `RolesGuard` + decorator `@Roles('ADMIN')` dùng chung với `JwtAuthGuard`.
-  - Tạo `AdminModule` (`/api/v1/admin/*`):
-    - `GET /admin/overview`: KPI tổng hợp (số người dùng, leads theo loại `QUIZ`/`CONTACT`/`NEWSLETTER`, số đánh giá đất AI, số bản vẽ Space Plan, điểm khả thi trung bình theo vùng).
-    - `GET /admin/leads` & `GET /admin/estimates`: danh sách có lọc, tìm kiếm, phân trang và xuất CSV.
-    - `GET /admin/evaluations`: lịch sử đánh giá đất toàn hệ thống (`ml-random-forest` vs fallback).
-    - `POST / PATCH / DELETE /admin/parcels`: thêm/sửa/xóa thửa đất chuẩn trong `land_parcels` kèm tự động đồng bộ hình học PostGIS `geom` + `boundary`.
-- **Frontend (`apps/web`):**
-  - Trang quản trị độc lập `/admin` (không ảnh hưởng bất kỳ trang public nào thuộc Visual Freeze v1), giữ bảng màu editorial `#FAF7ED` / `#FFFDF6` / `#0C310A`.
-- **Tiêu chí nghiệm thu:** User thường (`CLIENT`) truy cập `/api/v1/admin/*` bị chặn `403 Forbidden`; `ADMIN` thêm mới 1 lô đất GIS thì lô đất lập tức hiện trên `/tools/land-evaluator`; CI + Jest Unit/E2E PASS 100%.
+- **Đã triển khai (`apps/api` + `apps/web/src/admin/**`):**
+  - `RolesGuard` + `@Roles(UserRole.ADMIN)` + xác thực user/role trực tiếp từ DB trong `JwtStrategy`.
+  - `AdminModule` (`/api/v1/admin/*`): `GET /overview` (KPI + PostGIS/ML live health), `GET /leads` & `/leads/export`, `GET /estimates` & `/estimates/export` (CSV UTF-8 BOM chống Formula Injection), `GET /evaluations`, và CRUD `GET/POST/PATCH/DELETE /parcels` bọc `$transaction` đồng bộ PostGIS `geom` + `boundary` (chặn `TIE-CUSTOM-*`, validate `ST_IsValid` trả `400`, chặn xóa lô đang có đánh giá trả `409`).
+  - Giao diện quản trị độc lập `/admin`, `/admin/leads`, `/admin/estimates`, `/admin/evaluations`, `/admin/parcels` tích hợp `AdminParcelMapPicker` (MapLibre), giữ nguyên 100% Visual Freeze v1 trên toàn bộ các trang public.
+- **Báo cáo thực nghiệm chi tiết:** [docs/reports/PHASE_6_ADMIN_RBAC_REPORT.md](file:///d:/WebsiteAppFullProject/TourismRealEstate/docs/reports/PHASE_6_ADMIN_RBAC_REPORT.md)
 
 ### Đợt 7 — Tính năng Nâng cao Cho Demo & Phản biện Khóa luận
 - **Mục tiêu:** Gia tăng chiều sâu ứng dụng thực tế và giá trị trình diễn trước hội đồng.
@@ -92,4 +87,5 @@
 - Đặc tả kỹ thuật Backend PostGIS & ML (Đợt 1–4): [docs/BE_POSTGIS_ML_PLAN.md](file:///d:/WebsiteAppFullProject/TourismRealEstate/docs/BE_POSTGIS_ML_PLAN.md)
 - Báo cáo kiểm toán & vá 17 lỗi tiền Đợt 5: [docs/BE_ML_FULL_AUDIT_AND_FIX_PLAN.md](file:///d:/WebsiteAppFullProject/TourismRealEstate/docs/BE_ML_FULL_AUDIT_AND_FIX_PLAN.md)
 - Báo cáo kiểm định FE v1: [docs/FE_AUDIT_AND_FIX_PLAN.md](file:///d:/WebsiteAppFullProject/TourismRealEstate/docs/FE_AUDIT_AND_FIX_PLAN.md)
+- Báo cáo kết quả thực nghiệm Đợt 6 (Admin Portal & RBAC): [docs/reports/PHASE_6_ADMIN_RBAC_REPORT.md](file:///d:/WebsiteAppFullProject/TourismRealEstate/docs/reports/PHASE_6_ADMIN_RBAC_REPORT.md)
 - Checklist gốc 7 section Trang chủ: [list-todo/00_PROJECT_ROADMAP_AND_CHECKLIST.md](file:///d:/WebsiteAppFullProject/TourismRealEstate/list-todo/00_PROJECT_ROADMAP_AND_CHECKLIST.md)

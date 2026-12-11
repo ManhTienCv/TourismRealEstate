@@ -1,5 +1,6 @@
 import { Module } from '@nestjs/common';
 import { PrismaCoreModule } from './common/prisma-core.module';
+import { AdminModule } from './modules/admin/admin.module';
 import { AuthModule } from './modules/auth/auth.module';
 import { CatalogModule } from './modules/catalog/catalog.module';
 import { DevelopmentsModule } from './modules/developments/developments.module';
@@ -16,6 +17,7 @@ import { SpacePlansModule } from './modules/space-plans/space-plans.module';
   imports: [
     PrismaCoreModule,
     AuthModule,
+    AdminModule,
     SpacePlansModule,
     CatalogModule,
     EstimatorModule,

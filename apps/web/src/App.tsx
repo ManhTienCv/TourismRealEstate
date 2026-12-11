@@ -93,6 +93,9 @@ const PortfolioDetailPage = lazy(() =>
 const NotFoundPage = lazy(() =>
   import('./pages/NotFoundPage').then((m) => ({ default: m.NotFoundPage }))
 );
+const AdminApp = lazy(() =>
+  import('./admin/AdminApp').then((m) => ({ default: m.AdminApp }))
+);
 
 const APPROACH_ROUTES = ['/the-tie-approach', '/the-huts-approach', '/how-it-works/approach'];
 const SERVICES_ROUTES = ['/our-services', '/how-it-works/services'];
@@ -167,6 +170,8 @@ export const App: React.FC = () => {
   const isSpacePlannerPage = normalizedPath === '/space-planner';
   const isLandEvaluatorPage =
     normalizedPath === '/tools/land-evaluator' || normalizedPath === '/land-evaluator';
+  const isAdminRoute =
+    normalizedPath === '/admin' || normalizedPath.startsWith('/admin/');
   const isStandalonePage =
     isGetStarted ||
     isLandReportPage ||
@@ -217,6 +222,7 @@ export const App: React.FC = () => {
     !isFieldReportPage &&
     !isWhatIsAStandardPage &&
     !isLandEvaluatorPage &&
+    !isAdminRoute &&
     !validStandardSlug &&
     !validSolutionSlug;
   const isPortfolioMapView = React.useMemo(() => {
@@ -281,7 +287,9 @@ export const App: React.FC = () => {
           cleanPath === '/tools' ||
           cleanPath === '/auth/register' ||
           cleanPath === '/auth/login' ||
-          cleanPath === '/space-planner';
+          cleanPath === '/space-planner' ||
+          cleanPath === '/admin' ||
+          cleanPath.startsWith('/admin/');
         useConfiguratorStore.setState({
           selectedSolutionSlug: null,
           selectedStandardSlug: null,
@@ -388,12 +396,29 @@ export const App: React.FC = () => {
     scrollTop();
   }, [routeTransitionKey, scrollTop]);
 
+  const navigateAdmin = useCallback((to: string, replace = false) => {
+    if (typeof window === 'undefined') return;
+    if (replace) {
+      window.history.replaceState({}, '', to);
+    } else {
+      window.history.pushState({}, '', to);
+    }
+  }, []);
+
   // Reset document.title khi quay lại Trang chủ qua điều hướng SPA
   useEffect(() => {
     if (isHomePage && typeof document !== 'undefined') {
       document.title = 'TIE — Modular Architecture & PropTech Platform';
     }
   }, [isHomePage]);
+
+  if (isAdminRoute) {
+    return (
+      <Suspense fallback={<div className="min-h-screen bg-[#FAF7ED]" />}>
+        <AdminApp pathname={normalizedPath} navigate={navigateAdmin} />
+      </Suspense>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-[#FAF7ED] text-tie-ink flex flex-col font-sans selection:bg-tie-pine selection:text-tie-bg">

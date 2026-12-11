@@ -32,6 +32,7 @@ Dự án là một nền tảng PropTech tích hợp 2 phân hệ gắn kết ch
 - **Trạng thái chốt mốc (`2026-12-05`):** Toàn bộ giao diện Frontend `@tie/web` đã hoàn thiện kiểm định toàn diện và **KHÓA CỨNG ở mốc v1 (8.5/10)**.
 - **Mở chế độ Data-Wiring Đợt 5A (`2026-12-10` — Visual/CSS Freeze v1 vẫn KHÓA CỨNG):** Đã cho phép nối tầng state, `useEffect` và event handlers gọi API thật (`@tie/api` / PostgreSQL 18 + PostGIS 3.6) cho các trang nghiệp vụ & nội dung (`AuthPage`, `SpacePlannerPage`, `GetStartedQuizPage`, `QuizSuccessPage`, `ContactPage`, `Footer` newsletter, `GetStartedWizard`, `Portfolio`, `Developments`, `Guides`, `LandReport`, `FieldReport`) trong khi **GIỮ CỨNG 100% Visual/CSS Freeze v1** (không sửa layout, CSS, kích thước khung/thẻ, thang font, animation, 7 section Trang chủ, `MegaMenuNavbar`, `NotFoundPage`, `App.tsx`, `index.css`).
 - **Hoàn thiện Công cụ WebGIS & AI Đợt 5B (`2026-12-10`):** Đã bổ sung trang công cụ `/tools/land-evaluator` (alias `/land-evaluator`) kết nối trực tiếp 3 tầng MapLibre WebGIS <-> PostGIS (`@tie/api`) <-> Python FastAPI ML (`services/ml`), kèm thẻ điều hướng từ `/tools`, đồng thời giữ nguyên 100% Visual/CSS Freeze v1 trên toàn bộ các trang public hiện có.
+- **Hoàn thiện Phân hệ Quản trị Admin Portal & RBAC Đợt 6 (`2026-12-11`):** Đã bổ sung `RolesGuard` (`@Roles(UserRole.ADMIN)`), `AdminModule` (`/api/v1/admin/*` — tổng quan KPI/healthcheck, quản lý & xuất CSV chống formula injection cho Leads/Estimates, lịch sử AI Evaluations, CRUD Land Parcels đồng bộ PostGIS `Point` + `Polygon` trong `$transaction`) và giao diện standalone lazy-load `/admin/*` trong `apps/web/src/admin/**`, bảo toàn 100% Visual/CSS Freeze v1 trên toàn bộ các trang public.
 - **Quy tắc bắt buộc cho các giai đoạn tiếp theo (Backend NestJS, PostgreSQL/PostGIS, Python ML, Admin):**
   1. **Cấm tự ý sửa UI đã khóa:** TUYỆT ĐỐI KHÔNG tự ý thay đổi layout, CSS, kích thước thẻ, thang typography, animation, `MegaMenuNavbar`, `Footer` hay trang `404` của các trang public hiện có.
   2. **Chỉ thay tầng Data/API khi tích hợp:** Khi kết nối dữ liệu động từ Backend/ML, chỉ cập nhật tầng gọi API (`apps/web/src/api/**`, hooks/state lấy dữ liệu) và giữ nguyên 100% cấu trúc DOM/UI đã chốt, trừ khi người dùng có yêu cầu mở khóa nâng cấp giao diện rõ ràng.
@@ -107,7 +108,13 @@ Dự án là một nền tảng PropTech tích hợp 2 phân hệ gắn kết ch
 
 ---
 
-# QUY TRÌNH SELF-REVIEW, KIỂM THỬ & TỰ ĐỘNG COMMIT BẮT BUỘC (LUÔN BẬT)
+# QUY TRÌNH LƯU BÁO CÁO KẾT QUẢ SAU MỖI ĐỢT (BẮT BUỘC TỪ ĐỢT 6)
 
-- Sau mỗi lần thêm/sửa code, **TUYỆT ĐỐI KHÔNG** báo hoàn thành hoặc `git commit` trước khi hoàn tất 4 bước kiểm tra (Đối chiếu diff & callers → Static Self-Review → Runtime Verification Gate gồm Typecheck/Build + Test/Script → Vòng lặp tự sửa tối đa 3 vòng đạt `🔴 Critical` = 0) được quy định chi tiết tại `.agent/rules/self-review.md` và `.gemini/rules/self-review.md`.
-- **Luôn tự động Commit mỗi khi hoàn thiện task/dự án:** Ngay sau khi mọi bước kiểm tra của task đã Pass (`🔴 Critical` = 0, Typecheck/Build/Script Pass) và đã dọn sạch file tạm dư thừa, **BẮT BUỘC luôn tự động `git add` (đúng phạm vi file task) và `git commit` bằng Conventional Commits 100% tiếng Việt** rồi mới báo cáo đúng 4 mục kèm mã commit hash. Quy tắc này luôn bật mặc định cho mọi task hoàn thiện (kể cả khi mẫu checklist cũ trong prompt có ghi chú tạm bỏ qua commit; chỉ dừng commit nếu kiểm thử chưa Pass hoặc người dùng nhắn lệnh dừng commit riêng).
+- Sau khi hoàn tất kiểm thử và dọn dẹp dữ liệu của mỗi đợt trong lộ trình (`Đợt X`), **bắt buộc tạo 1 file báo cáo Markdown chuẩn tại `docs/reports/PHASE_<X>_<TEN_NGAN>_REPORT.md`** sử dụng số liệu thực nghiệm trung thực từ lượt chạy (gồm đủ 6 mục: Thông tin chung & Mục tiêu, Phạm vi file Scope Lock, Hợp đồng API & Tính năng, Verification Matrix thực tế, Xác nhận vệ sinh DB & hạ tầng, và Lưu ý bàn giao đợt sau), sau đó **cập nhật liên kết báo cáo vào [docs/PROJECT_ROADMAP.md](file:///d:/WebsiteAppFullProject/TourismRealEstate/docs/PROJECT_ROADMAP.md)**.
+
+---
+
+# QUY TRÌNH SELF-REVIEW, KIỂM THỬ & DUYỆT COMMIT BẮT BUỘC (LUÔN BẬT)
+
+- Sau mỗi lần thêm/sửa code, **TUYỆT ĐỐI KHÔNG** báo hoàn thành trước khi hoàn tất 4 bước kiểm tra (Đối chiếu diff & callers → Static Self-Review → Runtime Verification Gate gồm Typecheck/Build + Test/Script → Vòng lặp tự sửa tối đa 3 vòng đạt `🔴 Critical` = 0) được quy định chi tiết tại `.agent/rules/self-review.md` và `.gemini/rules/self-review.md`.
+- **KHÔNG tự động `git commit` / `git push`:** Sau khi Pass toàn bộ kiểm thử, dọn sạch DB/tiến trình/file tạm và xuất file báo cáo `docs/reports/PHASE_<X>_*_REPORT.md`, bắt buộc chạy `git status --short`, xuất bảng Verification Matrix + câu lệnh commit tiếng Việt theo chuẩn Conventional Commits đề xuất, rồi **DỪNG chờ người dùng duyệt** trước khi thực hiện `git commit`.

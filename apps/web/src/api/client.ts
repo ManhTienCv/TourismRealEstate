@@ -21,8 +21,14 @@ import {
 } from './authToken';
 import { normalizeEstimatorAddonKey } from './normalizers';
 import type {
+  AdminEstimateItem,
+  AdminEvaluationItem,
+  AdminLeadItem,
+  AdminOverviewDto,
+  AdminParcelItem,
   AuthMeResponse,
   AuthSessionResponse,
+  CreateAdminParcelInput,
   CreateSpacePlanInput,
   DevelopmentDetailItem,
   DevelopmentParcelItem,
@@ -38,6 +44,7 @@ import type {
   PortfolioQueryParams,
   SpacePlanItem,
   SpatialFilterParams,
+  UpdateAdminParcelInput,
   UpdateSpacePlanInput,
 } from './types';
 
@@ -198,6 +205,22 @@ function buildQueryString(paramsObj?: Record<string, unknown>): string {
   }
   const serialized = search.toString();
   return serialized ? `?${serialized}` : '';
+}
+
+async function downloadCsvWithAuth(
+  url: string,
+  fallbackFilename: string,
+  fallbackErrorMsg: string
+): Promise<{ blob: Blob; filename: string }> {
+  const res = await fetchWithAuth(url, { method: 'GET' });
+  if (!res.ok) {
+    throw new ApiHttpError(res.status, await extractErrorMessage(res, fallbackErrorMsg));
+  }
+  const disposition = res.headers.get('content-disposition') || '';
+  const filenameMatch = disposition.match(/filename="?([^"]+)"?/i);
+  const filename = filenameMatch?.[1]?.trim() || fallbackFilename;
+  const blob = await res.blob();
+  return { blob, filename };
 }
 
 export const apiClient = {
@@ -1070,5 +1093,174 @@ export const apiClient = {
       );
     }
     return (await res.json()) as LandEvaluationReportDto;
+  },
+
+  // =========================================================================
+  // 12. Admin Portal (Protected by JwtAuthGuard + RolesGuard [ADMIN])
+  // =========================================================================
+  async getAdminOverview(): Promise<AdminOverviewDto> {
+    const res = await fetchWithAuth(`${API_BASE}/v1/admin/overview`, {
+      method: 'GET',
+    });
+    if (!res.ok) {
+      throw new ApiHttpError(
+        res.status,
+        await extractErrorMessage(res, 'Failed to load admin overview')
+      );
+    }
+    return (await res.json()) as AdminOverviewDto;
+  },
+
+  async getAdminLeads(filters?: {
+    type?: 'QUIZ' | 'CONTACT' | 'NEWSLETTER';
+    q?: string;
+    page?: number;
+    limit?: number;
+  }): Promise<PaginatedResponse<AdminLeadItem>> {
+    const qs = buildQueryString(filters as Record<string, unknown>);
+    const res = await fetchWithAuth(`${API_BASE}/v1/admin/leads${qs}`, {
+      method: 'GET',
+    });
+    if (!res.ok) {
+      throw new ApiHttpError(
+        res.status,
+        await extractErrorMessage(res, 'Failed to load leads')
+      );
+    }
+    return (await res.json()) as PaginatedResponse<AdminLeadItem>;
+  },
+
+  async downloadAdminLeadsCsv(filters?: {
+    type?: 'QUIZ' | 'CONTACT' | 'NEWSLETTER';
+    q?: string;
+  }): Promise<{ blob: Blob; filename: string }> {
+    const qs = buildQueryString(filters as Record<string, unknown>);
+    return downloadCsvWithAuth(
+      `${API_BASE}/v1/admin/leads/export${qs}`,
+      'tie-leads.csv',
+      'Failed to export leads CSV'
+    );
+  },
+
+  async getAdminEstimates(filters?: {
+    q?: string;
+    standardPlanSlug?: string;
+    page?: number;
+    limit?: number;
+  }): Promise<PaginatedResponse<AdminEstimateItem>> {
+    const qs = buildQueryString(filters as Record<string, unknown>);
+    const res = await fetchWithAuth(`${API_BASE}/v1/admin/estimates${qs}`, {
+      method: 'GET',
+    });
+    if (!res.ok) {
+      throw new ApiHttpError(
+        res.status,
+        await extractErrorMessage(res, 'Failed to load project estimates')
+      );
+    }
+    return (await res.json()) as PaginatedResponse<AdminEstimateItem>;
+  },
+
+  async downloadAdminEstimatesCsv(filters?: {
+    q?: string;
+    standardPlanSlug?: string;
+  }): Promise<{ blob: Blob; filename: string }> {
+    const qs = buildQueryString(filters as Record<string, unknown>);
+    return downloadCsvWithAuth(
+      `${API_BASE}/v1/admin/estimates/export${qs}`,
+      'tie-estimates.csv',
+      'Failed to export estimates CSV'
+    );
+  },
+
+  async getAdminEvaluations(filters?: {
+    regionCode?: string;
+    engineMode?: 'ml-random-forest' | 'deterministic-fallback';
+    grade?: string;
+    q?: string;
+    page?: number;
+    limit?: number;
+  }): Promise<PaginatedResponse<AdminEvaluationItem>> {
+    const qs = buildQueryString(filters as Record<string, unknown>);
+    const res = await fetchWithAuth(`${API_BASE}/v1/admin/evaluations${qs}`, {
+      method: 'GET',
+    });
+    if (!res.ok) {
+      throw new ApiHttpError(
+        res.status,
+        await extractErrorMessage(res, 'Failed to load land evaluations')
+      );
+    }
+    return (await res.json()) as PaginatedResponse<AdminEvaluationItem>;
+  },
+
+  async getAdminParcels(filters?: {
+    regionCode?: string;
+    q?: string;
+    includeCustom?: boolean;
+    page?: number;
+    limit?: number;
+  }): Promise<PaginatedResponse<AdminParcelItem>> {
+    const qs = buildQueryString(filters as Record<string, unknown>);
+    const res = await fetchWithAuth(`${API_BASE}/v1/admin/parcels${qs}`, {
+      method: 'GET',
+    });
+    if (!res.ok) {
+      throw new ApiHttpError(
+        res.status,
+        await extractErrorMessage(res, 'Failed to load GIS land parcels')
+      );
+    }
+    return (await res.json()) as PaginatedResponse<AdminParcelItem>;
+  },
+
+  async createAdminParcel(dto: CreateAdminParcelInput): Promise<AdminParcelItem> {
+    const res = await fetchWithAuth(`${API_BASE}/v1/admin/parcels`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(dto),
+    });
+    if (!res.ok) {
+      throw new ApiHttpError(
+        res.status,
+        await extractErrorMessage(res, 'Failed to create land parcel')
+      );
+    }
+    return (await res.json()) as AdminParcelItem;
+  },
+
+  async updateAdminParcel(
+    id: string,
+    dto: UpdateAdminParcelInput
+  ): Promise<AdminParcelItem> {
+    const res = await fetchWithAuth(
+      `${API_BASE}/v1/admin/parcels/${encodeURIComponent(id)}`,
+      {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(dto),
+      }
+    );
+    if (!res.ok) {
+      throw new ApiHttpError(
+        res.status,
+        await extractErrorMessage(res, 'Failed to update land parcel')
+      );
+    }
+    return (await res.json()) as AdminParcelItem;
+  },
+
+  async deleteAdminParcel(id: string): Promise<{ deleted: boolean; id: string }> {
+    const res = await fetchWithAuth(
+      `${API_BASE}/v1/admin/parcels/${encodeURIComponent(id)}`,
+      { method: 'DELETE' }
+    );
+    if (!res.ok) {
+      throw new ApiHttpError(
+        res.status,
+        await extractErrorMessage(res, 'Failed to delete land parcel')
+      );
+    }
+    return (await res.json()) as { deleted: boolean; id: string };
   },
 };
