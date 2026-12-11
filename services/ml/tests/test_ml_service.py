@@ -30,7 +30,7 @@ def test_dataset_and_model_metrics_meet_thesis_targets() -> None:
         assert health.status_code == 200
         body = health.json()
         assert body["status"] == "ok"
-        assert len(body["loadedModels"]) == 3
+        assert len(body["loadedModels"]) >= 3
 
     assert DATA_PATH.exists(), "Dataset CSV must be generated"
     df = pd.read_csv(DATA_PATH)

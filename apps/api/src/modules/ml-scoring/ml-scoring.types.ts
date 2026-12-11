@@ -15,11 +15,15 @@ export interface MlEvaluateParcelInput {
     distPowerM: number;
     distWaterM: number;
     floodRiskIndex: number;
+    distTourismM?: number;
+    amenityCount1km?: number;
+    amenityCount3km?: number;
   };
   clientPreferences: {
     intendedUseSlug: string;
     targetBedrooms: number;
     finishTier: string;
+    budgetUsd?: number;
   };
 }
 
@@ -27,6 +31,26 @@ export interface MlRiskFlag {
   code: string;
   severity: string;
   message: string;
+}
+
+export interface MlShapExplanation {
+  feature: string;
+  labelVi: string;
+  labelEn: string;
+  value: number;
+  unit: string;
+  shapValue: number;
+  direction: 'positive' | 'negative';
+  impactPct: number;
+  explanationVi: string;
+  explanationEn: string;
+}
+
+export interface MlHousingSolutionRecommendation {
+  housingSolutionSlug: string;
+  confidence: number;
+  rationaleVi: string;
+  rationaleEn: string;
 }
 
 export interface MlPlanRecommendation {
@@ -40,6 +64,7 @@ export interface MlPlanRecommendation {
 export interface MlEvaluateParcelOutput {
   engineMode: 'ml-random-forest' | 'deterministic-fallback';
   modelVersion: string;
+  selectedSuitabilityAlgorithm?: string;
   suitability: {
     overallScore: number;
     grade: string;
@@ -51,11 +76,22 @@ export interface MlEvaluateParcelOutput {
     };
     riskFlags: MlRiskFlag[];
     featureContributions: Array<{ feature: string; impact: number }>;
+    predictedGradeProba?: Record<string, number>;
+    shapBaseValue?: number;
+    shapExplanations?: MlShapExplanation[];
   };
+  recommendedHousingSolutionSlug?: string;
+  housingSolutionRecommendations?: MlHousingSolutionRecommendation[];
   recommendations: MlPlanRecommendation[];
   costPrediction: {
     predictedSitePrepCostUsd: number;
     regionalHardCostMultiplier: number;
     expectedVariancePct: number;
   };
+}
+
+export interface MlModelBenchmarkResponse {
+  source: 'live-ml-service' | 'artifact-cache';
+  modelVersion: string;
+  metrics: Record<string, unknown>;
 }

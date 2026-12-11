@@ -88,6 +88,30 @@ export class GisOverridesDto {
   @Min(0)
   @Max(1)
   floodRiskIndex?: number;
+
+  @ApiPropertyOptional({ example: 950 })
+  @TransformStrictNumberBody()
+  @ValidateIf((_, v) => v !== undefined)
+  @IsNumber()
+  @Min(0)
+  @Max(50000)
+  distTourismM?: number;
+
+  @ApiPropertyOptional({ example: 3 })
+  @TransformStrictNumberBody()
+  @ValidateIf((_, v) => v !== undefined)
+  @IsInt()
+  @Min(0)
+  @Max(500)
+  amenityCount1km?: number;
+
+  @ApiPropertyOptional({ example: 8 })
+  @TransformStrictNumberBody()
+  @ValidateIf((_, v) => v !== undefined)
+  @IsInt()
+  @Min(0)
+  @Max(2000)
+  amenityCount3km?: number;
 }
 
 export class EvaluateLandDto {
@@ -174,6 +198,24 @@ export class EvaluateLandDto {
   @IsOptional()
   @IsIn(['essential', 'signature', 'bespoke'])
   finishTier?: string;
+
+  @ApiPropertyOptional({
+    description: 'Optional GeoJSON Polygon boundary drawn directly on the WebGIS map (WGS84)',
+  })
+  @IsOptional()
+  @IsObject()
+  boundaryGeoJson?: Record<string, unknown>;
+
+  @ApiPropertyOptional({
+    description: 'Optional target build budget in USD (50,000..10,000,000) for tailored recommendations',
+    example: 580000,
+  })
+  @TransformStrictNumberBody()
+  @ValidateIf((_, v) => v !== undefined)
+  @IsNumber()
+  @Min(50000)
+  @Max(10000000)
+  budgetUsd?: number;
 
   @ApiPropertyOptional({
     description: 'Optional GIS/DEM feature overrides measured on site',

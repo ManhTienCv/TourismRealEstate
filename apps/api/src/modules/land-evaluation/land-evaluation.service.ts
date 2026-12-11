@@ -10,6 +10,7 @@ import { parseBboxParam, parseRadiusParams } from '../../common/spatial-query.ut
 import { PrismaService } from '../../prisma/prisma.service';
 import { MlScoringService } from '../ml-scoring/ml-scoring.service';
 import { EvaluateLandDto } from './dto/evaluate-land.dto';
+import { ExtractSpatialFeaturesDto } from './dto/extract-spatial-features.dto';
 import { MyEvaluationsQueryDto } from './dto/compare-evaluations.dto';
 import { LandParcelsFilterDto } from './dto/land-parcels-filter.dto';
 
@@ -108,6 +109,487 @@ export class LandEvaluationService {
     const minLat = (lat - dLat).toFixed(7);
     const maxLat = (lat + dLat).toFixed(7);
     return `POLYGON((${minLng} ${minLat}, ${maxLng} ${minLat}, ${maxLng} ${maxLat}, ${minLng} ${maxLat}, ${minLng} ${minLat}))`;
+  }
+
+  public validateGeoJsonPolygon(raw: unknown): Record<string, unknown> {
+    if (!raw || typeof raw !== 'object' || Array.isArray(raw)) {
+      throw new BadRequestException('boundaryGeoJson must be a valid GeoJSON Polygon object.');
+    }
+    const obj = raw as Record<string, unknown>;
+    if (obj.type !== 'Polygon') {
+      throw new BadRequestException('boundaryGeoJson.type must be "Polygon".');
+    }
+    if (!Array.isArray(obj.coordinates) || obj.coordinates.length === 0) {
+      throw new BadRequestException(
+        'boundaryGeoJson.coordinates must be a non-empty array of linear rings.'
+      );
+    }
+
+    for (const ring of obj.coordinates) {
+      if (!Array.isArray(ring) || ring.length < 4) {
+        throw new BadRequestException(
+          'Each Polygon linear ring must contain at least 4 coordinate positions.'
+        );
+      }
+      for (const pos of ring) {
+        if (
+          !Array.isArray(pos) ||
+          pos.length < 2 ||
+          typeof pos[0] !== 'number' ||
+          typeof pos[1] !== 'number' ||
+          !Number.isFinite(pos[0]) ||
+          !Number.isFinite(pos[1]) ||
+          pos[0] < -180 ||
+          pos[0] > 180 ||
+          pos[1] < -90 ||
+          pos[1] > 90
+        ) {
+          throw new BadRequestException(
+            'Every Polygon vertex must be a valid [longitude, latitude] pair in WGS84 bounds.'
+          );
+        }
+      }
+      const first = ring[0] as [number, number];
+      const last = ring[ring.length - 1] as [number, number];
+      if (first[0] !== last[0] || first[1] !== last[1]) {
+        throw new BadRequestException(
+          'Polygon linear ring must be closed (first and last coordinate must match exactly).'
+        );
+      }
+    }
+
+    return {
+      type: 'Polygon',
+      coordinates: obj.coordinates,
+    };
+  }
+
+  async getModelBenchmark() {
+    return this.mlScoringService.getModelMetrics();
+  }
+
+  async extractSpatialFeatures(dto: ExtractSpatialFeaturesDto) {
+    const hasBoundary = dto.boundaryGeoJson !== undefined && dto.boundaryGeoJson !== null;
+    const hasLat = dto.latitude !== undefined && dto.latitude !== null;
+    const hasLng = dto.longitude !== undefined && dto.longitude !== null;
+
+    if (hasLat !== hasLng) {
+      throw new BadRequestException(
+        'Both latitude and longitude must be provided together when extracting spatial features.'
+      );
+    }
+    if (!hasBoundary && !hasLat) {
+      throw new BadRequestException(
+        'Either boundaryGeoJson (Polygon) or a valid (latitude, longitude) coordinate pair is required.'
+      );
+    }
+
+    const validatedPoly = hasBoundary
+      ? this.validateGeoJsonPolygon(dto.boundaryGeoJson)
+      : null;
+
+    const t0 = performance.now();
+
+    if (this.prisma.isConnected) {
+      let centroidLat = hasLat ? Number(dto.latitude) : 21.0835;
+      let centroidLng = hasLng ? Number(dto.longitude) : 105.3672;
+      let areaM2 = dto.areaM2 ?? 1800;
+      let perimeterM = Number((4 * Math.sqrt(areaM2)).toFixed(1));
+      let normalizedBoundary: Record<string, unknown> | null = validatedPoly;
+      let geoJsonText: string | null = null;
+
+      if (validatedPoly) {
+        geoJsonText = JSON.stringify(validatedPoly);
+        let morphRows: Array<{
+          isValid: boolean;
+          validReason: string;
+          areaM2: number;
+          perimeterM: number;
+          centroidLat: number;
+          centroidLng: number;
+          geoJson: string | null;
+        }>;
+        try {
+          morphRows = await this.prisma.$queryRaw(Prisma.sql`
+            WITH poly AS (
+              SELECT ST_SetSRID(ST_GeomFromGeoJSON(${geoJsonText}), 4326) AS g
+            )
+            SELECT
+              ST_IsValid(g) AS "isValid",
+              ST_IsValidReason(g) AS "validReason",
+              ST_Area(g::geography)::double precision AS "areaM2",
+              ST_Perimeter(g::geography)::double precision AS "perimeterM",
+              ST_Y(ST_Centroid(g))::double precision AS "centroidLat",
+              ST_X(ST_Centroid(g))::double precision AS "centroidLng",
+              ST_AsGeoJSON(g)::text AS "geoJson"
+            FROM poly
+          `);
+        } catch (err: any) {
+          throw new BadRequestException(
+            `Malformed GeoJSON polygon geometry: ${err?.message || 'unable to parse GeoJSON'}`
+          );
+        }
+
+        const morph = morphRows[0];
+        if (!morph || !morph.isValid) {
+          throw new BadRequestException(
+            `Invalid GeoJSON polygon geometry (ST_IsValid=false): ${
+              morph?.validReason || 'self-intersecting or degenerate ring'
+            }`
+          );
+        }
+
+        areaM2 = Number(morph.areaM2.toFixed(1));
+        perimeterM = Number(morph.perimeterM.toFixed(1));
+        centroidLat = Number(morph.centroidLat.toFixed(6));
+        centroidLng = Number(morph.centroidLng.toFixed(6));
+
+        if (!Number.isFinite(areaM2) || areaM2 < 50 || areaM2 > 500000) {
+          throw new BadRequestException(
+            `Polygon area (${areaM2} m2) must be within valid parcel bounds [50, 500000] m2.`
+          );
+        }
+        if (morph.geoJson) {
+          try {
+            normalizedBoundary = JSON.parse(morph.geoJson) as Record<string, unknown>;
+          } catch {
+            normalizedBoundary = validatedPoly;
+          }
+        }
+      } else {
+        const wkt = this.buildPolygonWkt(centroidLat, centroidLng, areaM2);
+        const pointMorph = await this.prisma.$queryRaw<
+          Array<{ areaM2: number; perimeterM: number; geoJson: string | null }>
+        >(Prisma.sql`
+          WITH poly AS (
+            SELECT ST_SetSRID(ST_GeomFromText(${wkt}), 4326) AS g
+          )
+          SELECT
+            ST_Area(g::geography)::double precision AS "areaM2",
+            ST_Perimeter(g::geography)::double precision AS "perimeterM",
+            ST_AsGeoJSON(g)::text AS "geoJson"
+          FROM poly
+        `);
+        if (pointMorph[0]) {
+          areaM2 = Number(pointMorph[0].areaM2.toFixed(1));
+          perimeterM = Number(pointMorph[0].perimeterM.toFixed(1));
+          if (pointMorph[0].geoJson) {
+            try {
+              normalizedBoundary = JSON.parse(pointMorph[0].geoJson) as Record<string, unknown>;
+            } catch {
+              normalizedBoundary = null;
+            }
+          }
+        }
+      }
+
+      const targetGeomSql = geoJsonText
+        ? Prisma.sql`ST_SetSRID(ST_GeomFromGeoJSON(${geoJsonText}), 4326)`
+        : Prisma.sql`ST_SetSRID(ST_MakePoint(${centroidLng}, ${centroidLat}), 4326)`;
+
+      const spatialRows = await this.prisma.$queryRaw<
+        Array<{
+          nearestRoad: {
+            feature_code: string;
+            name: string;
+            category: string | null;
+            distance_m: number;
+          } | null;
+          nearestWater: {
+            feature_code: string;
+            name: string;
+            category: string | null;
+            distance_m: number;
+          } | null;
+          nearestTourism: {
+            feature_code: string;
+            name: string;
+            category: string | null;
+            distance_m: number;
+          } | null;
+          bufferStats: {
+            amenity_count_1km: number;
+            amenity_count_3km: number;
+            tourism_count_3km: number;
+          } | null;
+          terrainMatch: {
+            feature_code: string;
+            name: string;
+            category: string | null;
+            region_code: string;
+            metadata_json: Record<string, any> | null;
+            matched_intersects: boolean;
+          } | null;
+        }>
+      >(Prisma.sql`
+        WITH target AS (
+          SELECT ${targetGeomSql} AS geom
+        ),
+        nearest_road AS (
+          SELECT
+            f.feature_code,
+            f.name,
+            f.category,
+            ROUND(ST_Distance(f.geom::geography, t.geom::geography)::numeric, 1)::double precision AS distance_m
+          FROM gis_reference_features f, target t
+          WHERE f.layer_type = 'ROAD'
+            AND f.geom IS NOT NULL
+          ORDER BY f.geom <-> t.geom
+          LIMIT 1
+        ),
+        nearest_water AS (
+          SELECT
+            f.feature_code,
+            f.name,
+            f.category,
+            ROUND(ST_Distance(f.geom::geography, t.geom::geography)::numeric, 1)::double precision AS distance_m
+          FROM gis_reference_features f, target t
+          WHERE f.layer_type = 'WATER'
+            AND f.geom IS NOT NULL
+          ORDER BY f.geom <-> t.geom
+          LIMIT 1
+        ),
+        nearest_tourism AS (
+          SELECT
+            f.feature_code,
+            f.name,
+            f.category,
+            ROUND(ST_Distance(f.geom::geography, t.geom::geography)::numeric, 1)::double precision AS distance_m
+          FROM gis_reference_features f, target t
+          WHERE f.layer_type = 'TOURISM'
+            AND f.geom IS NOT NULL
+          ORDER BY f.geom <-> t.geom
+          LIMIT 1
+        ),
+        buffer_stats AS (
+          SELECT
+            COUNT(*) FILTER (
+              WHERE f.layer_type = 'AMENITY'
+                AND ST_DWithin(f.geom::geography, t.geom::geography, 1000.0)
+            )::int AS amenity_count_1km,
+            COUNT(*) FILTER (
+              WHERE f.layer_type = 'AMENITY'
+                AND ST_DWithin(f.geom::geography, t.geom::geography, 3000.0)
+            )::int AS amenity_count_3km,
+            COUNT(*) FILTER (
+              WHERE f.layer_type = 'TOURISM'
+                AND ST_DWithin(f.geom::geography, t.geom::geography, 3000.0)
+            )::int AS tourism_count_3km
+          FROM gis_reference_features f, target t
+          WHERE f.geom IS NOT NULL
+            AND f.layer_type IN ('AMENITY', 'TOURISM')
+            AND f.geom && ST_Expand(
+              t.geom,
+              (3000.0 / 109000.0) / GREATEST(0.15, COS(RADIANS(${centroidLat})))
+            )
+        ),
+        terrain_match AS (
+          SELECT
+            f.feature_code,
+            f.name,
+            f.category,
+            f.region_code,
+            f.metadata_json,
+            ST_Intersects(f.geom, t.geom) AS matched_intersects
+          FROM gis_reference_features f, target t
+          WHERE f.layer_type = 'TERRAIN_ZONE'
+            AND f.geom IS NOT NULL
+          ORDER BY
+            CASE WHEN ST_Intersects(f.geom, t.geom) THEN 0 ELSE 1 END ASC,
+            f.geom <-> t.geom ASC
+          LIMIT 1
+        )
+        SELECT
+          (SELECT row_to_json(nearest_road) FROM nearest_road) AS "nearestRoad",
+          (SELECT row_to_json(nearest_water) FROM nearest_water) AS "nearestWater",
+          (SELECT row_to_json(nearest_tourism) FROM nearest_tourism) AS "nearestTourism",
+          (SELECT row_to_json(buffer_stats) FROM buffer_stats) AS "bufferStats",
+          (SELECT row_to_json(terrain_match) FROM terrain_match) AS "terrainMatch"
+      `);
+
+      const postgisQueryMs = Number((performance.now() - t0).toFixed(2));
+      const row = spatialRows[0];
+      const terrMeta = (row?.terrainMatch?.metadata_json || {}) as Record<string, any>;
+
+      const rawDistRoadM = row?.nearestRoad ? Number(row.nearestRoad.distance_m) : 120;
+      const rawDistWaterM = row?.nearestWater ? Number(row.nearestWater.distance_m) : 320;
+      const rawDistTourismM = row?.nearestTourism ? Number(row.nearestTourism.distance_m) : 1400;
+
+      const distRoadM = Number(Math.min(20000, Math.max(5, rawDistRoadM)).toFixed(1));
+      const distWaterM = Number(Math.min(50000, Math.max(10, rawDistWaterM)).toFixed(1));
+      const distTourismM = Number(Math.min(50000, Math.max(20, rawDistTourismM)).toFixed(1));
+      const powerBaseline = Number(terrMeta.distPowerBaselineM ?? 95);
+      const distPowerM = Number(
+        Math.min(20000, Math.max(15, Math.round(powerBaseline * 0.55 + distRoadM * 0.65))).toFixed(1)
+      );
+
+      const amenityCount1km = Number(row?.bufferStats?.amenity_count_1km ?? 0);
+      const amenityCount3km = Number(row?.bufferStats?.amenity_count_3km ?? 0);
+      const tourismCount3km = Number(row?.bufferStats?.tourism_count_3km ?? 0);
+
+      const compactnessIndex =
+        perimeterM > 0
+          ? Number(Math.min(1, (4 * Math.PI * areaM2) / (perimeterM * perimeterM)).toFixed(4))
+          : 0;
+
+      const regionCode =
+        row?.terrainMatch?.region_code ||
+        (centroidLat >= 8 && centroidLat <= 24 && centroidLng >= 102 && centroidLng <= 110
+          ? 'VN-BAVI'
+          : 'US-CATSKILLS');
+
+      return {
+        regionCode,
+        centroid: {
+          lat: centroidLat,
+          lng: centroidLng,
+        },
+        parcelMorphology: {
+          areaM2,
+          perimeterM,
+          compactnessIndex,
+          isPolygonInput: hasBoundary,
+        },
+        gisFeatures: {
+          elevationM: Number(terrMeta.elevationM ?? 205.0),
+          slopeDeg: Number(terrMeta.slopeDeg ?? 9.2),
+          aspectDeg: Number(terrMeta.aspectDeg ?? 160),
+          ndvi: Number(terrMeta.ndvi ?? 0.7),
+          mndwi: Number(terrMeta.mndwi ?? -0.22),
+          distRoadM,
+          distPowerM,
+          distWaterM,
+          distTourismM,
+          amenityCount1km,
+          amenityCount3km,
+          floodRiskIndex: Number(terrMeta.floodRiskIndex ?? 0.06),
+        },
+        nearestRoad: row?.nearestRoad
+          ? {
+              featureCode: row.nearestRoad.feature_code,
+              name: row.nearestRoad.name,
+              category: row.nearestRoad.category,
+              distanceM: Number(row.nearestRoad.distance_m),
+            }
+          : null,
+        nearestWater: row?.nearestWater
+          ? {
+              featureCode: row.nearestWater.feature_code,
+              name: row.nearestWater.name,
+              category: row.nearestWater.category,
+              distanceM: Number(row.nearestWater.distance_m),
+            }
+          : null,
+        nearestTourism: row?.nearestTourism
+          ? {
+              featureCode: row.nearestTourism.feature_code,
+              name: row.nearestTourism.name,
+              category: row.nearestTourism.category,
+              distanceM: Number(row.nearestTourism.distance_m),
+            }
+          : null,
+        terrainZone: row?.terrainMatch
+          ? {
+              featureCode: row.terrainMatch.feature_code,
+              name: row.terrainMatch.name,
+              category: row.terrainMatch.category,
+              regionCode: row.terrainMatch.region_code,
+              matchedBy: row.terrainMatch.matched_intersects ? 'ST_Intersects' : 'KNN_FALLBACK',
+            }
+          : null,
+        bufferMetrics: {
+          amenityCount1km,
+          amenityCount3km,
+          tourismCount3km,
+        },
+        boundaryGeoJson: normalizedBoundary,
+        postgisQueryMs,
+      };
+    }
+
+    // Offline unit-test fallback (computes centroid & approximate area from polygon ring)
+    let fallbackLat = hasLat ? Number(dto.latitude) : 21.0835;
+    let fallbackLng = hasLng ? Number(dto.longitude) : 105.3672;
+    let fallbackArea = dto.areaM2 ?? 1850;
+    if (validatedPoly) {
+      const ring = (validatedPoly.coordinates as number[][][])[0];
+      const pts = ring.slice(0, -1);
+      fallbackLng = Number(
+        (pts.reduce((acc, p) => acc + p[0], 0) / Math.max(1, pts.length)).toFixed(6)
+      );
+      fallbackLat = Number(
+        (pts.reduce((acc, p) => acc + p[1], 0) / Math.max(1, pts.length)).toFixed(6)
+      );
+      let shoelace = 0;
+      for (let i = 0; i < ring.length - 1; i++) {
+        const x1 = ring[i][0] * 111320 * Math.cos((fallbackLat * Math.PI) / 180);
+        const y1 = ring[i][1] * 111320;
+        const x2 = ring[i + 1][0] * 111320 * Math.cos((fallbackLat * Math.PI) / 180);
+        const y2 = ring[i + 1][1] * 111320;
+        shoelace += x1 * y2 - x2 * y1;
+      }
+      fallbackArea = Math.max(50, Number((Math.abs(shoelace) / 2).toFixed(1)));
+    }
+    const fallbackPerimeter = Number((4 * Math.sqrt(fallbackArea)).toFixed(1));
+    return {
+      regionCode:
+        fallbackLat >= 8 && fallbackLat <= 24 && fallbackLng >= 102 && fallbackLng <= 110
+          ? 'VN-BAVI'
+          : 'US-CATSKILLS',
+      centroid: { lat: fallbackLat, lng: fallbackLng },
+      parcelMorphology: {
+        areaM2: fallbackArea,
+        perimeterM: fallbackPerimeter,
+        compactnessIndex: 0.7854,
+        isPolygonInput: hasBoundary,
+      },
+      gisFeatures: {
+        elevationM: 215.4,
+        slopeDeg: 8.6,
+        aspectDeg: 162,
+        ndvi: 0.71,
+        mndwi: -0.26,
+        distRoadM: 55,
+        distPowerM: 75,
+        distWaterM: 280,
+        distTourismM: 920,
+        amenityCount1km: 3,
+        amenityCount3km: 6,
+        floodRiskIndex: 0.06,
+      },
+      nearestRoad: {
+        featureCode: 'GIS-VN-BAVI-ROAD-01',
+        name: 'Tỉnh lộ 414 (Offline Fallback)',
+        category: 'provincial_road',
+        distanceM: 55,
+      },
+      nearestWater: {
+        featureCode: 'GIS-VN-BAVI-WATER-02',
+        name: 'Suối Yên Bài (Offline Fallback)',
+        category: 'stream',
+        distanceM: 280,
+      },
+      nearestTourism: {
+        featureCode: 'GIS-VN-BAVI-TOUR-01',
+        name: 'Vườn Quốc gia Ba Vì (Offline Fallback)',
+        category: 'national_park',
+        distanceM: 920,
+      },
+      terrainZone: {
+        featureCode: 'GIS-VN-BAVI-TERR-01',
+        name: 'Vùng đồi thoải Yên Bài (Offline Fallback)',
+        category: 'upland_bench',
+        regionCode: 'VN-BAVI',
+        matchedBy: 'ST_Intersects',
+      },
+      bufferMetrics: {
+        amenityCount1km: 3,
+        amenityCount3km: 6,
+        tourismCount3km: 2,
+      },
+      boundaryGeoJson: validatedPoly,
+      postgisQueryMs: Number((performance.now() - t0).toFixed(2)),
+    };
   }
 
   private computeDynamicProForma(
@@ -373,15 +855,16 @@ export class LandEvaluationService {
     const hasParcelCode = Boolean(dto.parcelCode?.trim());
     const hasLat = dto.latitude !== undefined && dto.latitude !== null;
     const hasLng = dto.longitude !== undefined && dto.longitude !== null;
+    const hasBoundary = dto.boundaryGeoJson !== undefined && dto.boundaryGeoJson !== null;
 
     if (hasLat !== hasLng) {
       throw new BadRequestException(
         'Both latitude and longitude must be provided together when evaluating coordinates.'
       );
     }
-    if (!hasParcelCode && !hasLat) {
+    if (!hasParcelCode && !hasLat && !hasBoundary) {
       throw new BadRequestException(
-        'Either parcelCode or a valid (latitude, longitude) pair must be provided.'
+        'Either parcelCode, boundaryGeoJson (Polygon), or a valid (latitude, longitude) pair must be provided.'
       );
     }
 
@@ -392,11 +875,14 @@ export class LandEvaluationService {
 
     let resolvedParcel: any = null;
     let boundaryGeoJson: Record<string, unknown> | null = null;
+    let spatialExtraction: Awaited<ReturnType<LandEvaluationService['extractSpatialFeatures']>> | null =
+      null;
     let pendingCustomParcel: {
       data: Prisma.LandParcelCreateInput;
       lat: number;
       lng: number;
-      polyWkt: string;
+      polyWkt?: string;
+      boundaryGeoJsonText?: string;
     } | null = null;
     let safeUserId: string | null = userId || null;
 
@@ -421,9 +907,67 @@ export class LandEvaluationService {
           );
         }
         resolvedParcel = found;
+        spatialExtraction = await this.extractSpatialFeatures({
+          latitude: Number(found.latitude),
+          longitude: Number(found.longitude),
+          areaM2: Number(dto.areaM2 ?? found.areaM2),
+        });
+      } else if (hasBoundary) {
+        spatialExtraction = await this.extractSpatialFeatures({
+          boundaryGeoJson: dto.boundaryGeoJson,
+        });
+        const lat = hasLat ? Number(dto.latitude) : spatialExtraction.centroid.lat;
+        const lng = hasLng ? Number(dto.longitude) : spatialExtraction.centroid.lng;
+        const areaM2 = dto.areaM2 ?? spatialExtraction.parcelMorphology.areaM2;
+        const regionCode = (
+          dto.regionCode?.trim() || spatialExtraction.regionCode
+        ).toUpperCase();
+        const customCode = `TIE-CUSTOM-${crypto.randomBytes(3).toString('hex').toUpperCase()}`;
+        const extracted = spatialExtraction.gisFeatures;
+
+        const customData: Prisma.LandParcelCreateInput = {
+          parcelCode: customCode,
+          title: `Drawn GIS Parcel (${lat.toFixed(4)}, ${lng.toFixed(4)})`,
+          regionCode,
+          addressText: spatialExtraction.terrainZone?.name || null,
+          areaM2,
+          elevationM: overrides.elevationM ?? extracted.elevationM,
+          slopeDeg: overrides.slopeDeg ?? extracted.slopeDeg,
+          aspectDeg: overrides.aspectDeg ?? extracted.aspectDeg,
+          ndvi: overrides.ndvi ?? extracted.ndvi,
+          mndwi: overrides.mndwi ?? extracted.mndwi,
+          distRoadM: overrides.distRoadM ?? extracted.distRoadM,
+          distPowerM: overrides.distPowerM ?? extracted.distPowerM,
+          distWaterM: overrides.distWaterM ?? extracted.distWaterM,
+          floodRiskIndex: overrides.floodRiskIndex ?? extracted.floodRiskIndex,
+          latitude: lat,
+          longitude: lng,
+          sourceMetaJson: {
+            extractedBy: 'postgis-gis-reference-features',
+            terrainZone: spatialExtraction.terrainZone?.featureCode || null,
+            nearestRoad: spatialExtraction.nearestRoad?.featureCode || null,
+            userOverridesApplied: Object.keys(overrides).length > 0,
+          } as Prisma.InputJsonValue,
+        };
+
+        pendingCustomParcel = {
+          data: customData,
+          lat,
+          lng,
+          boundaryGeoJsonText: JSON.stringify(
+            spatialExtraction.boundaryGeoJson || dto.boundaryGeoJson
+          ),
+        };
+        resolvedParcel = { id: '', ...customData };
       } else {
         const lat = Number(dto.latitude);
         const lng = Number(dto.longitude);
+
+        spatialExtraction = await this.extractSpatialFeatures({
+          latitude: lat,
+          longitude: lng,
+          areaM2: dto.areaM2,
+        });
 
         // Always interpolate from curated benchmark parcels (exclude ad-hoc TIE-CUSTOM-* pins)
         const nearestRows = await this.prisma.$queryRaw<
@@ -459,8 +1003,10 @@ export class LandEvaluationService {
         } else {
           const customCode = `TIE-CUSTOM-${crypto.randomBytes(3).toString('hex').toUpperCase()}`;
           const areaM2 = dto.areaM2 ?? nearestParcel?.areaM2 ?? 1800;
+          const extracted = spatialExtraction.gisFeatures;
           const regionCode = (
             dto.regionCode?.trim() ||
+            spatialExtraction.regionCode ||
             nearestParcel?.regionCode ||
             (lat >= 8 && lat <= 24 && lng >= 102 && lng <= 110 ? 'VN-BAVI' : 'US-CATSKILLS')
           ).toUpperCase();
@@ -469,22 +1015,28 @@ export class LandEvaluationService {
             parcelCode: customCode,
             title: `Custom Map Parcel (${lat.toFixed(4)}, ${lng.toFixed(4)})`,
             regionCode,
-            addressText: nearestParcel?.addressText || null,
+            addressText:
+              nearestParcel?.addressText || spatialExtraction.terrainZone?.name || null,
             areaM2,
-            elevationM: overrides.elevationM ?? nearestParcel?.elevationM ?? 195.0,
-            slopeDeg: overrides.slopeDeg ?? nearestParcel?.slopeDeg ?? 9.2,
-            aspectDeg: overrides.aspectDeg ?? nearestParcel?.aspectDeg ?? 160.0,
-            ndvi: overrides.ndvi ?? nearestParcel?.ndvi ?? 0.68,
-            mndwi: overrides.mndwi ?? nearestParcel?.mndwi ?? -0.22,
-            distRoadM: overrides.distRoadM ?? nearestParcel?.distRoadM ?? 85.0,
-            distPowerM: overrides.distPowerM ?? nearestParcel?.distPowerM ?? 110.0,
-            distWaterM: overrides.distWaterM ?? nearestParcel?.distWaterM ?? 280.0,
+            elevationM: overrides.elevationM ?? extracted.elevationM ?? nearestParcel?.elevationM ?? 195.0,
+            slopeDeg: overrides.slopeDeg ?? extracted.slopeDeg ?? nearestParcel?.slopeDeg ?? 9.2,
+            aspectDeg: overrides.aspectDeg ?? extracted.aspectDeg ?? nearestParcel?.aspectDeg ?? 160.0,
+            ndvi: overrides.ndvi ?? extracted.ndvi ?? nearestParcel?.ndvi ?? 0.68,
+            mndwi: overrides.mndwi ?? extracted.mndwi ?? nearestParcel?.mndwi ?? -0.22,
+            distRoadM: overrides.distRoadM ?? extracted.distRoadM ?? nearestParcel?.distRoadM ?? 85.0,
+            distPowerM: overrides.distPowerM ?? extracted.distPowerM ?? nearestParcel?.distPowerM ?? 110.0,
+            distWaterM: overrides.distWaterM ?? extracted.distWaterM ?? nearestParcel?.distWaterM ?? 280.0,
             floodRiskIndex:
-              overrides.floodRiskIndex ?? nearestParcel?.floodRiskIndex ?? 0.06,
+              overrides.floodRiskIndex ??
+              extracted.floodRiskIndex ??
+              nearestParcel?.floodRiskIndex ??
+              0.06,
             latitude: lat,
             longitude: lng,
             sourceMetaJson: {
               interpolatedFrom: nearestParcel?.parcelCode || null,
+              extractedBy: 'postgis-gis-reference-features',
+              terrainZone: spatialExtraction.terrainZone?.featureCode || null,
               userOverridesApplied: Object.keys(overrides).length > 0,
             } as Prisma.InputJsonValue,
           };
@@ -526,25 +1078,37 @@ export class LandEvaluationService {
             `Land Parcel with code "${dto.parcelCode}" was not found.`
           );
         }
+        spatialExtraction = await this.extractSpatialFeatures({
+          latitude: resolvedParcel.latitude,
+          longitude: resolvedParcel.longitude,
+          areaM2: dto.areaM2 ?? resolvedParcel.areaM2,
+        });
       } else {
+        spatialExtraction = await this.extractSpatialFeatures({
+          ...(hasBoundary ? { boundaryGeoJson: dto.boundaryGeoJson } : {}),
+          ...(hasLat ? { latitude: Number(dto.latitude), longitude: Number(dto.longitude) } : {}),
+          ...(dto.areaM2 !== undefined ? { areaM2: dto.areaM2 } : {}),
+        });
+        boundaryGeoJson = spatialExtraction.boundaryGeoJson;
         resolvedParcel = {
           id: crypto.randomUUID(),
           parcelCode: `TIE-CUSTOM-${crypto.randomBytes(3).toString('hex').toUpperCase()}`,
-          title: 'Offline Custom Parcel',
-          regionCode: (dto.regionCode || 'VN-BAVI').toUpperCase(),
+          title: hasBoundary ? 'Offline Drawn Parcel' : 'Offline Custom Parcel',
+          regionCode: (dto.regionCode || spatialExtraction.regionCode || 'VN-BAVI').toUpperCase(),
           addressText: null,
-          areaM2: dto.areaM2 ?? 1800,
-          elevationM: overrides.elevationM ?? 205.0,
-          slopeDeg: overrides.slopeDeg ?? 8.8,
-          aspectDeg: overrides.aspectDeg ?? 162.0,
-          ndvi: overrides.ndvi ?? 0.69,
-          mndwi: overrides.mndwi ?? -0.23,
-          distRoadM: overrides.distRoadM ?? 75.0,
-          distPowerM: overrides.distPowerM ?? 95.0,
-          distWaterM: overrides.distWaterM ?? 260.0,
-          floodRiskIndex: overrides.floodRiskIndex ?? 0.06,
-          latitude: Number(dto.latitude),
-          longitude: Number(dto.longitude),
+          areaM2: dto.areaM2 ?? spatialExtraction.parcelMorphology.areaM2,
+          elevationM: overrides.elevationM ?? spatialExtraction.gisFeatures.elevationM,
+          slopeDeg: overrides.slopeDeg ?? spatialExtraction.gisFeatures.slopeDeg,
+          aspectDeg: overrides.aspectDeg ?? spatialExtraction.gisFeatures.aspectDeg,
+          ndvi: overrides.ndvi ?? spatialExtraction.gisFeatures.ndvi,
+          mndwi: overrides.mndwi ?? spatialExtraction.gisFeatures.mndwi,
+          distRoadM: overrides.distRoadM ?? spatialExtraction.gisFeatures.distRoadM,
+          distPowerM: overrides.distPowerM ?? spatialExtraction.gisFeatures.distPowerM,
+          distWaterM: overrides.distWaterM ?? spatialExtraction.gisFeatures.distWaterM,
+          floodRiskIndex:
+            overrides.floodRiskIndex ?? spatialExtraction.gisFeatures.floodRiskIndex,
+          latitude: spatialExtraction.centroid.lat,
+          longitude: spatialExtraction.centroid.lng,
         };
       }
     }
@@ -560,6 +1124,15 @@ export class LandEvaluationService {
       distRoadM: Number(overrides.distRoadM ?? resolvedParcel.distRoadM),
       distPowerM: Number(overrides.distPowerM ?? resolvedParcel.distPowerM),
       distWaterM: Number(overrides.distWaterM ?? resolvedParcel.distWaterM ?? 300),
+      distTourismM: Number(
+        overrides.distTourismM ?? spatialExtraction?.gisFeatures.distTourismM ?? 1500
+      ),
+      amenityCount1km: Number(
+        overrides.amenityCount1km ?? spatialExtraction?.gisFeatures.amenityCount1km ?? 2
+      ),
+      amenityCount3km: Number(
+        overrides.amenityCount3km ?? spatialExtraction?.gisFeatures.amenityCount3km ?? 6
+      ),
       floodRiskIndex: Number(
         overrides.floodRiskIndex ?? resolvedParcel.floodRiskIndex ?? 0.05
       ),
@@ -577,6 +1150,7 @@ export class LandEvaluationService {
         intendedUseSlug,
         targetBedrooms,
         finishTier,
+        ...(dto.budgetUsd !== undefined ? { budgetUsd: dto.budgetUsd } : {}),
       },
     });
 
@@ -590,6 +1164,18 @@ export class LandEvaluationService {
       mlResult.costPrediction
     );
 
+    const spatialSummary = spatialExtraction
+      ? {
+          nearestRoad: spatialExtraction.nearestRoad,
+          nearestWater: spatialExtraction.nearestWater,
+          nearestTourism: spatialExtraction.nearestTourism,
+          terrainZone: spatialExtraction.terrainZone,
+          bufferMetrics: spatialExtraction.bufferMetrics,
+          parcelMorphology: spatialExtraction.parcelMorphology,
+          postgisQueryMs: spatialExtraction.postgisQueryMs,
+        }
+      : null;
+
     const referenceCode = `TIE-LSE-${crypto.randomBytes(3).toString('hex').toUpperCase()}`;
 
     if (this.prisma.isConnected) {
@@ -601,13 +1187,23 @@ export class LandEvaluationService {
           const createdParcel = await tx.landParcel.create({
             data: pendingCustomParcel.data,
           });
-          await tx.$executeRaw(Prisma.sql`
-            UPDATE land_parcels
-            SET
-              geom = ST_SetSRID(ST_MakePoint(${pendingCustomParcel.lng}, ${pendingCustomParcel.lat}), 4326),
-              boundary = ST_SetSRID(ST_GeomFromText(${pendingCustomParcel.polyWkt}), 4326)
-            WHERE id = ${createdParcel.id}
-          `);
+          if (pendingCustomParcel.boundaryGeoJsonText) {
+            await tx.$executeRaw(Prisma.sql`
+              UPDATE land_parcels
+              SET
+                geom = ST_SetSRID(ST_MakePoint(${pendingCustomParcel.lng}, ${pendingCustomParcel.lat}), 4326),
+                boundary = ST_SetSRID(ST_GeomFromGeoJSON(${pendingCustomParcel.boundaryGeoJsonText}), 4326)
+              WHERE id = ${createdParcel.id}
+            `);
+          } else if (pendingCustomParcel.polyWkt) {
+            await tx.$executeRaw(Prisma.sql`
+              UPDATE land_parcels
+              SET
+                geom = ST_SetSRID(ST_MakePoint(${pendingCustomParcel.lng}, ${pendingCustomParcel.lat}), 4326),
+                boundary = ST_SetSRID(ST_GeomFromText(${pendingCustomParcel.polyWkt}), 4326)
+              WHERE id = ${createdParcel.id}
+            `);
+          }
           const geoRows = await tx.$queryRaw<Array<{ geojson: string | null }>>(
             Prisma.sql`
               SELECT ST_AsGeoJSON(boundary)::text AS "geojson"
@@ -639,6 +1235,13 @@ export class LandEvaluationService {
               buildable: mlResult.suitability.buildable,
               riskFlags: mlResult.suitability.riskFlags,
               featureContributions: mlResult.suitability.featureContributions,
+              predictedGradeProba: mlResult.suitability.predictedGradeProba || {},
+              shapBaseValue: mlResult.suitability.shapBaseValue ?? 0,
+              shapExplanations: mlResult.suitability.shapExplanations || [],
+              selectedSuitabilityAlgorithm: mlResult.selectedSuitabilityAlgorithm || null,
+              recommendedHousingSolutionSlug: mlResult.recommendedHousingSolutionSlug || intendedUseSlug,
+              housingSolutionRecommendations: mlResult.housingSolutionRecommendations || [],
+              spatialExtraction: spatialSummary,
               appliedGisFeatures: gisFeatures,
               appliedAreaM2: effectiveAreaM2,
               appliedRegionCode: effectiveRegion,
@@ -665,10 +1268,15 @@ export class LandEvaluationService {
         referenceCode: txResult.savedEval.referenceCode,
         engineMode: txResult.savedEval.engineMode,
         modelVersion: txResult.savedEval.modelVersion,
+        selectedSuitabilityAlgorithm: mlResult.selectedSuitabilityAlgorithm || null,
         userId: txResult.savedEval.userId,
         parcel: this.serializeParcel(effectiveParcelView, txResult.finalBoundary),
         appliedGisFeatures: gisFeatures,
+        spatialExtraction: spatialSummary,
         suitability: mlResult.suitability,
+        recommendedHousingSolutionSlug:
+          mlResult.recommendedHousingSolutionSlug || intendedUseSlug,
+        housingSolutionRecommendations: mlResult.housingSolutionRecommendations || [],
         recommendedPlan,
         recommendations: mlResult.recommendations,
         costEstimate,
@@ -688,10 +1296,15 @@ export class LandEvaluationService {
       referenceCode,
       engineMode: mlResult.engineMode,
       modelVersion: mlResult.modelVersion,
+      selectedSuitabilityAlgorithm: mlResult.selectedSuitabilityAlgorithm || null,
       userId: safeUserId,
-      parcel: this.serializeParcel(effectiveOfflineParcel, null),
+      parcel: this.serializeParcel(effectiveOfflineParcel, boundaryGeoJson),
       appliedGisFeatures: gisFeatures,
+      spatialExtraction: spatialSummary,
       suitability: mlResult.suitability,
+      recommendedHousingSolutionSlug:
+        mlResult.recommendedHousingSolutionSlug || intendedUseSlug,
+      housingSolutionRecommendations: mlResult.housingSolutionRecommendations || [],
       recommendedPlan,
       recommendations: mlResult.recommendations,
       costEstimate,
@@ -763,9 +1376,11 @@ export class LandEvaluationService {
       referenceCode: found.referenceCode,
       engineMode: found.engineMode,
       modelVersion: found.modelVersion,
+      selectedSuitabilityAlgorithm: subObj.selectedSuitabilityAlgorithm ?? null,
       userId: found.userId,
       parcel: this.serializeParcel(effectiveParcelView, boundaryGeoJson),
       appliedGisFeatures: storedAppliedGis,
+      spatialExtraction: subObj.spatialExtraction ?? null,
       suitability: {
         overallScore: Number(found.suitabilityScore),
         grade: found.grade,
@@ -779,7 +1394,17 @@ export class LandEvaluationService {
         featureContributions: Array.isArray(subObj.featureContributions)
           ? subObj.featureContributions
           : [],
+        predictedGradeProba:
+          subObj.predictedGradeProba && typeof subObj.predictedGradeProba === 'object'
+            ? subObj.predictedGradeProba
+            : {},
+        shapBaseValue: Number(subObj.shapBaseValue ?? 0),
+        shapExplanations: Array.isArray(subObj.shapExplanations) ? subObj.shapExplanations : [],
       },
+      recommendedHousingSolutionSlug: subObj.recommendedHousingSolutionSlug ?? null,
+      housingSolutionRecommendations: Array.isArray(subObj.housingSolutionRecommendations)
+        ? subObj.housingSolutionRecommendations
+        : [],
       recommendedPlan: {
         id: found.recommendedPlan.id,
         slug: found.recommendedPlan.slug,

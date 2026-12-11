@@ -31,6 +31,14 @@ enum LandReportKind {
   TOWN_GUIDE
 }
 
+enum GisLayerType {
+  ROAD
+  WATER
+  TOURISM
+  AMENITY
+  TERRAIN_ZONE
+}
+
 model HousingSolution {
   id           String   @id @default(uuid())
   name         String
@@ -401,4 +409,21 @@ model FieldReport {
   updatedAt          DateTime @updatedAt @map("updated_at")
 
   @@map("field_reports")
+}
+
+model GisReferenceFeature {
+  id           String                                 @id @default(uuid())
+  featureCode  String                                 @unique @map("feature_code")
+  layerType    GisLayerType                           @map("layer_type")
+  regionCode   String                                 @map("region_code")
+  name         String
+  category     String?
+  metadataJson Json                                   @default("{}") @map("metadata_json")
+  geom         Unsupported("geometry(Geometry, 4326)")?
+  createdAt    DateTime                               @default(now()) @map("created_at")
+  updatedAt    DateTime                               @updatedAt @map("updated_at")
+
+  @@index([geom], type: Gist, map: "idx_gis_ref_geom_gist")
+  @@index([layerType, regionCode], map: "idx_gis_ref_layer_region")
+  @@map("gis_reference_features")
 }

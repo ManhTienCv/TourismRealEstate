@@ -213,7 +213,7 @@ describe('TIE Backend Phase 4 E2E Suite (PostGIS Land Parcels + Live FastAPI ML 
     createdEvalIds.push(evalRes.body.id);
 
     expect(evalRes.body.engineMode).toBe('ml-random-forest');
-    expect(evalRes.body.modelVersion).toBe('tie-ml-v1.0.0');
+    expect(evalRes.body.modelVersion).toMatch(/^tie-ml-v2\./);
     expect(evalRes.body.suitability.overallScore).toBeGreaterThanOrEqual(75);
     expect(evalRes.body.recommendations).toHaveLength(3);
     expect(evalRes.body.costEstimate.expectedVariancePct).toBeLessThan(5.0);

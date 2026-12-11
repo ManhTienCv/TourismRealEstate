@@ -18,11 +18,12 @@ import {
 } from '@nestjs/swagger';
 import { JwtUserPayload } from '../auth/auth.constants';
 import { CurrentUser } from '../auth/current-user.decorator';
-import { OptionalJwtAuthGuard } from '../auth/optional-jwt-auth.guard';
-import { EvaluateLandDto } from './dto/evaluate-land.dto';
-import { CompareEvaluationsDto, MyEvaluationsQueryDto } from './dto/compare-evaluations.dto';
-import { LandParcelsFilterDto } from './dto/land-parcels-filter.dto';
 import { JwtAuthGuard } from '../auth/jwt-auth.guard';
+import { OptionalJwtAuthGuard } from '../auth/optional-jwt-auth.guard';
+import { CompareEvaluationsDto, MyEvaluationsQueryDto } from './dto/compare-evaluations.dto';
+import { EvaluateLandDto } from './dto/evaluate-land.dto';
+import { ExtractSpatialFeaturesDto } from './dto/extract-spatial-features.dto';
+import { LandParcelsFilterDto } from './dto/land-parcels-filter.dto';
 import { LandEvaluationService } from './land-evaluation.service';
 
 @ApiTags('Land Evaluations (PostGIS GIS Picker & Machine Learning Engine)')
@@ -41,6 +42,18 @@ export class LandEvaluationController {
   @ApiResponse({ status: 400, description: 'Invalid spatial bbox or radius query parameters' })
   async getParcels(@Query() filterDto: LandParcelsFilterDto) {
     return this.landEvaluationService.getParcels(filterDto);
+  }
+
+  // Declared BEFORE :referenceCode so "/land-evaluations/model-benchmark" is never swallowed
+  @Get('model-benchmark')
+  @ApiOperation({
+    summary: 'Retrieve 4-algorithm Spatial GroupKFold ML benchmark, GIS ablation & Top-3 scenario validation metrics',
+    description:
+      'Proxies GET /internal/v1/ml/metrics from FastAPI tie-ml-v2.0.0 with local artifact-cache fallback.',
+  })
+  @ApiResponse({ status: 200, description: 'Empirical ML benchmark metrics payload' })
+  async getModelBenchmark() {
+    return this.landEvaluationService.getModelBenchmark();
   }
 
   // Declared BEFORE :referenceCode so "/land-evaluations/mine" is never swallowed
@@ -73,17 +86,30 @@ export class LandEvaluationController {
     return this.landEvaluationService.compareEvaluations(query.refs);
   }
 
+  @Post('extract-spatial-features')
+  @HttpCode(HttpStatus.OK)
+  @ApiOperation({
+    summary: 'Extract GIS & spatial features directly via PostGIS (ST_IsValid, ST_Area, KNN <->, ST_DWithin Buffer, ST_Intersects)',
+    description:
+      'Accepts a GeoJSON Polygon boundary or a Point (latitude, longitude) and executes PostGIS spatial queries against gis_reference_features (GiST indexed) returning morphology, nearest road/water/tourism, 1km/3km amenity buffers, terrain zone interpolation, and postgisQueryMs.',
+  })
+  @ApiResponse({ status: 200, description: 'Extracted PostGIS spatial feature vector and neighbor details' })
+  @ApiResponse({ status: 400, description: 'Invalid or self-intersecting GeoJSON polygon or missing coordinates' })
+  async extractSpatialFeatures(@Body() dto: ExtractSpatialFeaturesDto) {
+    return this.landEvaluationService.extractSpatialFeatures(dto);
+  }
+
   @Post('evaluate')
   @HttpCode(HttpStatus.CREATED)
   @UseGuards(OptionalJwtAuthGuard)
   @ApiBearerAuth()
   @ApiOperation({
-    summary: 'Evaluate a rural parcel via PostGIS + Random Forest / GBR ML Engine',
+    summary: 'Evaluate a rural parcel via PostGIS + tie-ml-v2.0.0 (LightGBM/XGBoost/RF + SHAP TreeExplainer)',
     description:
-      'Extracts DEM/Sentinel-2/OSM spatial features via PostGIS, scores suitability (0-100), ranks Top-3 StandardPlans, computes <5% variance Pro-Forma build cost, and saves a shareable TIE-LSE-XXXXXX report.',
+      'Accepts parcelCode, custom (latitude, longitude), or drawn boundaryGeoJson Polygon; runs PostGIS spatial extraction, scores suitability (0-100), computes signed Vietnamese SHAP explanations, recommends optimal Housing Solution + Top-3 StandardPlans, computes <5% variance Pro-Forma cost, and persists a shareable TIE-LSE-XXXXXX report.',
   })
-  @ApiResponse({ status: 201, description: 'Saved ML land suitability evaluation & cost pro-forma' })
-  @ApiResponse({ status: 400, description: 'Missing both parcelCode and valid (latitude, longitude)' })
+  @ApiResponse({ status: 201, description: 'Saved ML land suitability evaluation, SHAP explanations & cost pro-forma' })
+  @ApiResponse({ status: 400, description: 'Missing parcelCode/coordinates/boundaryGeoJson or invalid polygon geometry' })
   @ApiResponse({ status: 404, description: 'Specified parcelCode not found' })
   async evaluateLand(
     @Body() dto: EvaluateLandDto,
@@ -101,7 +127,7 @@ export class LandEvaluationController {
     description: 'Evaluation reference code (e.g. TIE-LSE-A1B2C3)',
     example: 'TIE-LSE-A1B2C3',
   })
-  @ApiResponse({ status: 200, description: 'Full land evaluation report with GeoJSON parcel boundary' })
+  @ApiResponse({ status: 200, description: 'Full land evaluation report with GeoJSON parcel boundary and SHAP explanations' })
   @ApiResponse({ status: 404, description: 'Evaluation referenceCode not found' })
   async getByReferenceCode(@Param('referenceCode') referenceCode: string) {
     return this.landEvaluationService.getEvaluationByReferenceCode(referenceCode);

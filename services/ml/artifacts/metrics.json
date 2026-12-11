@@ -1,79 +1,175 @@
 {
-  "modelVersion": "tie-ml-v1.0.0",
+  "modelVersion": "tie-ml-v2.0.0",
+  "selectedSuitabilityAlgorithm": "LightGBM",
   "datasetRows": 5200,
   "trainRows": 4160,
   "testRows": 1040,
-  "cvFolds": 5,
-  "suitabilityR2": 0.9279,
-  "suitabilityCvR2Mean": 0.9224,
-  "suitabilityMae": 1.9668,
-  "standardTop1Accuracy": 0.9154,
-  "standardTop3Accuracy": 0.9865,
-  "standardMacroF1": 0.9001,
-  "costMapePct": 2.7332,
-  "costMaeUsd": 1595.3,
-  "costR2": 0.9808,
-  "regionMultipliers": {
-    "VN-BAVI": 0.92,
-    "VN-SOCSON": 0.9,
-    "VN-LUONGSON": 0.89,
-    "VN-DALAT": 1.04,
-    "VN-BAOLOC": 0.95,
-    "US-CATSKILLS": 1.08,
-    "US-HUDSON": 1.12
+  "regions": [
+    "VN-BAVI",
+    "VN-SOCSON",
+    "VN-LUONGSON",
+    "VN-DALAT",
+    "VN-BAOLOC",
+    "US-CATSKILLS",
+    "US-HUDSON"
+  ],
+  "suitabilityR2": 0.9387,
+  "suitabilityCvR2": 0.9387,
+  "suitabilityMae": 1.678,
+  "suitabilityAccuracy": 0.8617,
+  "suitabilityMacroF1": 0.797,
+  "suitabilityRocAucOvrMacro": 0.9659,
+  "standardTop1Accuracy": 0.9,
+  "standardTop3Accuracy": 0.9827,
+  "standardMacroF1": 0.8319,
+  "solutionTop1Accuracy": 0.9346,
+  "solutionTop3Accuracy": 0.9894,
+  "costMapePct": 2.6529,
+  "costMaeUsd": 1491.56,
+  "costR2": 0.9844,
+  "spatialGroupKFoldBenchmark": [
+    {
+      "algorithm": "LinearBaseline",
+      "displayName": "LogisticRegression / Ridge (Baseline)",
+      "cvStrategy": "GroupKFold(n_splits=5, group=region_code)",
+      "accuracy": 0.8467,
+      "macroF1": 0.8098,
+      "rocAucOvrMacro": 0.9676,
+      "r2": 0.8015,
+      "mae": 2.92,
+      "accuracyStd": 0.0091,
+      "r2Std": 0.0159,
+      "treeExplainerCompatible": false
+    },
+    {
+      "algorithm": "RandomForest",
+      "displayName": "RandomForest",
+      "cvStrategy": "GroupKFold(n_splits=5, group=region_code)",
+      "accuracy": 0.8448,
+      "macroF1": 0.755,
+      "rocAucOvrMacro": 0.9655,
+      "r2": 0.9105,
+      "mae": 2.017,
+      "accuracyStd": 0.0051,
+      "r2Std": 0.008,
+      "treeExplainerCompatible": true
+    },
+    {
+      "algorithm": "XGBoost",
+      "displayName": "XGBoost",
+      "cvStrategy": "GroupKFold(n_splits=5, group=region_code)",
+      "accuracy": 0.8631,
+      "macroF1": 0.7759,
+      "rocAucOvrMacro": 0.9658,
+      "r2": 0.9378,
+      "mae": 1.683,
+      "accuracyStd": 0.0013,
+      "r2Std": 0.0062,
+      "treeExplainerCompatible": true
+    },
+    {
+      "algorithm": "LightGBM",
+      "displayName": "LightGBM",
+      "cvStrategy": "GroupKFold(n_splits=5, group=region_code)",
+      "accuracy": 0.8617,
+      "macroF1": 0.797,
+      "rocAucOvrMacro": 0.9659,
+      "r2": 0.9387,
+      "mae": 1.678,
+      "accuracyStd": 0.0061,
+      "r2Std": 0.0051,
+      "treeExplainerCompatible": true
+    }
+  ],
+  "gisAblation": {
+    "evaluatedAlgorithm": "LightGBM",
+    "cvStrategy": "GroupKFold(n_splits=5, group=region_code)",
+    "withGisFeatures": {
+      "featureCount": 13,
+      "accuracy": 0.8617,
+      "macroF1": 0.797,
+      "rocAucOvrMacro": 0.9659,
+      "r2": 0.9387,
+      "mae": 1.678
+    },
+    "withoutGisFeatures": {
+      "featureCount": 4,
+      "accuracy": 0.3321,
+      "macroF1": 0.2372,
+      "rocAucOvrMacro": 0.5086,
+      "r2": -0.0493,
+      "mae": 7.074
+    },
+    "gisLift": {
+      "deltaAccuracy": 0.5296,
+      "deltaMacroF1": 0.5598,
+      "deltaRocAuc": 0.4573,
+      "deltaR2": 0.988,
+      "deltaMae": 5.396
+    }
+  },
+  "recommendationScenarioValidation": {
+    "scenarioCount": 240,
+    "targetTop3Accuracy": 0.85,
+    "passedTarget": true,
+    "standardTop1Accuracy": 0.925,
+    "standardTop3Accuracy": 0.9875,
+    "standardMacroF1": 0.9158,
+    "housingSolutionTop1Accuracy": 0.9208,
+    "housingSolutionTop3Accuracy": 0.9708
   },
   "featureImportances": [
     {
-      "feature": "dist_road_m",
-      "importance": 0.5991
-    },
-    {
       "feature": "slope_deg",
-      "importance": 0.1938
-    },
-    {
-      "feature": "dist_power_m",
-      "importance": 0.1037
-    },
-    {
-      "feature": "ndvi",
-      "importance": 0.0375
+      "importance": 0.1518
     },
     {
       "feature": "aspect_deg",
-      "importance": 0.0222
+      "importance": 0.149
+    },
+    {
+      "feature": "ndvi",
+      "importance": 0.1298
     },
     {
       "feature": "flood_risk_index",
-      "importance": 0.0156
+      "importance": 0.1072
     },
     {
       "feature": "dist_water_m",
-      "importance": 0.0093
+      "importance": 0.0929
+    },
+    {
+      "feature": "dist_road_m",
+      "importance": 0.0753
+    },
+    {
+      "feature": "dist_power_m",
+      "importance": 0.0718
+    },
+    {
+      "feature": "dist_tourism_m",
+      "importance": 0.0564
     },
     {
       "feature": "mndwi",
-      "importance": 0.0083
+      "importance": 0.0517
+    },
+    {
+      "feature": "amenity_count_1km",
+      "importance": 0.0327
+    },
+    {
+      "feature": "amenity_count_3km",
+      "importance": 0.0316
     },
     {
       "feature": "elevation_m",
-      "importance": 0.0037
+      "importance": 0.0253
     },
     {
       "feature": "parcel_area_m2",
-      "importance": 0.0036
-    },
-    {
-      "feature": "region_code",
-      "importance": 0.0013
-    },
-    {
-      "feature": "intended_use",
-      "importance": 0.0013
-    },
-    {
-      "feature": "target_bedrooms",
-      "importance": 0.0006
+      "importance": 0.0245
     }
   ]
 }

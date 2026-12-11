@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from typing import Dict, List, Optional
+from typing import Any, Dict, List, Optional
 from pydantic import BaseModel, Field
 
 
@@ -19,12 +19,16 @@ class GisFeaturesDto(BaseModel):
     distPowerM: float = Field(..., ge=0.0, le=20000.0)
     distWaterM: float = Field(300.0, ge=0.0, le=50000.0)
     floodRiskIndex: float = Field(0.05, ge=0.0, le=1.0)
+    distTourismM: float = Field(1500.0, ge=0.0, le=50000.0)
+    amenityCount1km: int = Field(2, ge=0, le=500)
+    amenityCount3km: int = Field(6, ge=0, le=2000)
 
 
 class ClientPreferencesDto(BaseModel):
     intendedUseSlug: str = Field("second-home", min_length=2, max_length=64)
     targetBedrooms: int = Field(2, ge=0, le=8)
     finishTier: str = Field("signature", min_length=2, max_length=40)
+    budgetUsd: Optional[float] = Field(None, ge=50000.0, le=10000000.0)
 
 
 class EvaluateParcelRequest(BaseModel):
@@ -52,6 +56,19 @@ class FeatureContributionDto(BaseModel):
     impact: float
 
 
+class ShapExplanationDto(BaseModel):
+    feature: str
+    labelVi: str
+    labelEn: str
+    value: float
+    unit: str
+    shapValue: float
+    direction: str
+    impactPct: float
+    explanationVi: str
+    explanationEn: str
+
+
 class SuitabilityResultDto(BaseModel):
     overallScore: float
     grade: str
@@ -59,6 +76,9 @@ class SuitabilityResultDto(BaseModel):
     subScores: SubScoresDto
     riskFlags: List[RiskFlagDto]
     featureContributions: List[FeatureContributionDto]
+    predictedGradeProba: Dict[str, float] = Field(default_factory=dict)
+    shapBaseValue: float = 0.0
+    shapExplanations: List[ShapExplanationDto] = Field(default_factory=list)
 
 
 class PlanRecommendationDto(BaseModel):
@@ -69,6 +89,13 @@ class PlanRecommendationDto(BaseModel):
     rationale: str
 
 
+class HousingSolutionRecommendationDto(BaseModel):
+    housingSolutionSlug: str
+    confidence: float
+    rationaleVi: str
+    rationaleEn: str
+
+
 class CostPredictionDto(BaseModel):
     predictedSitePrepCostUsd: float
     regionalHardCostMultiplier: float
@@ -77,7 +104,12 @@ class CostPredictionDto(BaseModel):
 
 class EvaluateParcelResponse(BaseModel):
     modelVersion: str
+    selectedSuitabilityAlgorithm: str
     suitability: SuitabilityResultDto
+    recommendedHousingSolutionSlug: str
+    housingSolutionRecommendations: List[HousingSolutionRecommendationDto] = Field(
+        default_factory=list
+    )
     recommendations: List[PlanRecommendationDto]
     costPrediction: CostPredictionDto
 
@@ -86,4 +118,11 @@ class HealthResponse(BaseModel):
     status: str
     modelVersion: str
     loadedModels: List[str]
+    selectedAlgorithm: Optional[str] = None
+    shapExplainerReady: bool = False
     metricsSummary: Optional[Dict[str, float]] = None
+
+
+class ModelMetricsResponse(BaseModel):
+    modelVersion: str
+    metrics: Dict[str, Any]
