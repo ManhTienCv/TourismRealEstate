@@ -1,0 +1,95 @@
+# LỘ TRÌNH TỔNG HỢP DỰ ÁN — NỀN TẢNG PROPTECH TIE
+
+- **Đề tài Khóa luận Tốt nghiệp:** *"Xây dựng nền tảng PropTech ứng dụng học máy, dữ liệu không gian để đánh giá thửa đất và đề xuất bất động sản nghỉ dưỡng"*
+- **Thương hiệu giao diện:** **TIE** (*Turnkey Country Property & Productized Architecture Platform*)
+- **Cập nhật lần cuối:** `2026-12-11` (sau commit `688fbc7`)
+- **Trạng thái hiện tại:** Đã hoàn thiện trọn vẹn **Kiến trúc 3 tầng chạy thực tế** (`@tie/web` <-> `@tie/api` PostGIS <-> `services/ml` Python FastAPI) với toàn bộ pipeline CI xanh 100%.
+
+---
+
+## 1. Bảng Tổng quan Tiến độ Theo Chặng
+
+| Giai đoạn / Đợt | Commit mốc | Nội dung cốt lõi | Trạng thái |
+|---|---|---|---|
+| **Giai đoạn FE v1 (Showroom)** | `e5b8285` | Hoàn thiện toàn bộ Digital Showroom phong cách HUTS (7 section Trang chủ, MegaMenu, Footer, 112 Portfolio Map/Grid, 14 Developments, 100 Guides, 12 Land Reports, Space Planner, Quiz 21 bước), chuẩn hóa CI và **Khóa cứng Visual Freeze v1 (8.5/10)**. | **HOÀN THÀNH** |
+| **Đợt 1 — PostGIS Schema & Core API** | `aadc311` | Kích hoạt PostGIS 3.6 trên PostgreSQL 18, thiết kế 17 bảng Prisma + 5 chỉ mục `GiST`, viết `seed.ts` idempotent, chuẩn hóa `Catalog` / `Estimator` / `FieldReport` API hỗ trợ lọc không gian `bbox` & `ST_DWithin`. | **HOÀN THÀNH** |
+| **Đợt 2 — Content, Developments & Leads API** | `267ec9d` | Xây dựng 4 module NestJS: `DevelopmentsModule` (PostGIS), `GuidesModule` (phân trang + tìm kiếm), `LandReportModule` (bài viết + notes), `LeadsModule` (`quiz`, `contact`, `newsletter`). | **HOÀN THÀNH** |
+| **Đợt 3 — Auth JWT Rotation & SpacePlanner CRUD** | `9157d51` | Xây dựng `AuthModule` (`scrypt`, JWT access/refresh rotation, `JwtAuthGuard`, `OptionalJwtAuthGuard`), `SpacePlansModule` CRUD tính diện tích/chi phí phía server và đồng bộ tọa độ PostGIS `geom`. | **HOÀN THÀNH** |
+| **Đợt 4 — Python ML Engine & Land GIS API** | `be0fb74` | Xây dựng microservice `services/ml` (`5,200` mẫu đất, 3 mô hình `RandomForest` + `GBR` đạt `MAPE < 5%`), bổ sung seed 24 lô đất PostGIS (`Point` + `Polygon`), `MlScoringModule` (có Deterministic Fallback), `LandEvaluationModule`, mở rộng `apps/web/src/api/**` và job CI `ml-test`. | **HOÀN THÀNH** |
+| **Pre-Phase 5 Stabilization Patch** | `a99dc6f` | Kiểm toán đối kháng toàn diện và vá dứt điểm 17 lỗi (`4 P0 + 9 P1 + 4 P2`), nâng chất lượng học thuật mô hình ML (thêm `featureContributions` cục bộ theo từng thửa đất) và bổ sung bộ test hồi quy. | **HOÀN THÀNH** |
+| **Đợt 5A — Nối API Thật End-to-End (`@tie/web`)** | `9a0bda6` | Chuyển toàn bộ 13 trang nghiệp vụ/nội dung + Footer Newsletter + Estimator Wizard sang vận hành dữ liệu thật từ PostgreSQL/PostGIS, giữ `0 CLS` và bảo toàn 100% Visual Freeze v1. | **HOÀN THÀNH** |
+| **Đợt 5B — WebGIS & AI Land Evaluator UI** | `688fbc7` | Xây dựng trang công cụ `/tools/land-evaluator` (alias `/land-evaluator`) với MapLibre vẽ đa giác `Polygon` PostGIS, chấm pin tùy chọn, giả lập What-If `gisOverrides`, báo cáo `ml-random-forest` + Top-3 Standards + Pro-Forma GBR, gắn thẻ truy cập từ `/tools`. | **HOÀN THÀNH** |
+| **Đợt 6 — Admin Portal & Quản trị Vận hành (RBAC)** | *Dự kiến* | Xây dựng phân hệ quản trị `/admin` bảo vệ bằng role `ADMIN` để quản lý Leads, Estimates, Land Parcels (thêm/sửa lô đất GIS), Evaluations và theo dõi thống kê hệ thống. | **KẾ HOẠCH** |
+| **Đợt 7 — Tính năng Nâng cao cho Demo Khóa luận** | *Dự kiến* | Lịch sử đánh giá đất theo tài khoản (`/my-evaluations`), so sánh song song 2–3 thửa đất trên bảng tiêu chí AI/GIS, và xuất báo cáo thẩm định đất + Pro-Forma ra file **PDF** chuẩn in ấn. | **KẾ HOẠCH** |
+| **Đợt 8 — Việt hóa Song ngữ (VI / EN) & Bối cảnh Việt Nam** | *Dự kiến* | Hiện thực hóa Giai đoạn 2 trong `GEMINI.md`: lớp đa ngôn ngữ `i18n` (Tiếng Việt / English) có công tắc chuyển mượt mà, chuyển đổi nội dung/đơn vị tiền tệ (`VNĐ` / `USD`) cho thị trường Ba Vì, Sóc Sơn, Lương Sơn, Đà Lạt, Bảo Lộc mà không phá vỡ bố cục Visual Freeze v1. | **KẾ HOẠCH** |
+| **Đợt 9 — Đóng gói Docker, CI/CD Production & Hồ sơ Khóa luận** | *Dự kiến* | Hoàn thiện `docker-compose.yml` chạy 1 lệnh cho cả 4 container (`postgis`, `ml`, `api`, `web`), kiểm thử hiệu năng/bảo mật cuối, xuất bộ biểu đồ thực nghiệm ML & kiến trúc phục vụ quyển báo cáo và slide bảo vệ khóa luận. | **KẾ HOẠCH** |
+
+---
+
+## 2. Chỉ số Kỹ thuật & Thực nghiệm Đã Đạt Được (Đến mốc `688fbc7`)
+
+### A. Dữ liệu & Không gian (PostgreSQL 18 + PostGIS 3.6)
+- **17 bảng quan hệ & không gian**, **5 chỉ mục `GiST`** tăng tốc truy vấn `bbox` (`ST_Intersects`) và bán kính (`geom && ST_Expand(...)` + `ST_DWithin(::geography)`).
+- **Dữ liệu seed idempotent chuẩn hóa:** `112` dự án Portfolio (`111` có tọa độ PostGIS), `14` khu đất Developments, `5` danh mục & `100` bài TIE Guides, `12` bài Land Report & `5` ghi chú thực địa, `24` lô đất GIS (`Point` + `Polygon` WGS84 hợp lệ tại Việt Nam & Mỹ), `8` Housing Solutions, `8` TIE Standards, `2` tài khoản seed (`demo@tie.vn`, `admin@tie.vn`).
+
+### B. Mô hình Học máy (`services/ml` — `tie-ml-v1.0.0`)
+- **Tập dữ liệu huấn luyện:** `5,200` thửa đất vùng ven (`4,160` train / `1,040` test, 5-Fold Cross Validation, `random_state=42`).
+- **Đánh giá độ khả thi (`RandomForestRegressor`):** `R² = 0.9279` (`CV R² mean = 0.9224`), `MAE = 1.97 / 100`.
+- **Đề xuất mẫu nhà mô-đun (`RandomForestClassifier` — 8 lớp Standard):** `Top-1 Accuracy = 91.54%`, `Top-3 Accuracy = 98.65%`, `Macro-F1 = 0.9001`.
+- **Dự toán chi phí chuẩn bị mặt bằng (`GradientBoostingRegressor`):** **`MAPE = 2.73%`** (đạt vượt mục tiêu khóa luận `< 5.0%`), `R² = 0.9808`, `MAE = $1,595.3`.
+- **Giải thích mô hình cục bộ (Local Explainability):** Tính `featureContributions` động theo từng thửa đất (ví dụ tăng độ dốc `slopeDeg = 28°` đẩy `Terrain Slope (DEM)` lên hạng #1 và tự đổi khuyến nghị móng sang `Pier & Beam`).
+
+### C. Kiểm thử Tự động & CI/CD
+- **Node/TS (`build-and-lint`):** `build @tie/shared`, `prisma generate`, `lint` cả 3 workspace, `build @tie/api`, `build @tie/web` -> **0 lỗi**.
+- **Backend Tests (`@tie/api`):** `27/27` Jest Unit Tests + `24/24` Supertest PostGIS & Live FastAPI E2E Tests PASS.
+- **Python ML Tests (`ml-test`):** `pytest services/ml/tests -v` PASS 100%.
+- **Live Browser E2E:** Kiểm định thực tế trên Chrome/MapLibre ở `1442×788`, `1200×720`, `390×844` -> `0` lỗi Console, `0` Unhandled Rejection, `0px` tràn ngang.
+
+---
+
+## 3. Kế hoạch Chi tiết Các Đợt Tiếp theo
+
+### Đợt 6 — Admin Portal & Quản trị Vận hành (`/admin`, RBAC `ADMIN`)
+- **Mục tiêu:** Cho phép quản trị viên (tài khoản `admin@tie.vn`, role `ADMIN`) theo dõi toàn bộ hoạt động kinh doanh và cập nhật dữ liệu đất GIS trực tiếp trên web thay vì sửa DB tay.
+- **Backend (`apps/api`):**
+  - Bổ sung `RolesGuard` + decorator `@Roles('ADMIN')` dùng chung với `JwtAuthGuard`.
+  - Tạo `AdminModule` (`/api/v1/admin/*`):
+    - `GET /admin/overview`: KPI tổng hợp (số người dùng, leads theo loại `QUIZ`/`CONTACT`/`NEWSLETTER`, số đánh giá đất AI, số bản vẽ Space Plan, điểm khả thi trung bình theo vùng).
+    - `GET /admin/leads` & `GET /admin/estimates`: danh sách có lọc, tìm kiếm, phân trang và xuất CSV.
+    - `GET /admin/evaluations`: lịch sử đánh giá đất toàn hệ thống (`ml-random-forest` vs fallback).
+    - `POST / PATCH / DELETE /admin/parcels`: thêm/sửa/xóa thửa đất chuẩn trong `land_parcels` kèm tự động đồng bộ hình học PostGIS `geom` + `boundary`.
+- **Frontend (`apps/web`):**
+  - Trang quản trị độc lập `/admin` (không ảnh hưởng bất kỳ trang public nào thuộc Visual Freeze v1), giữ bảng màu editorial `#FAF7ED` / `#FFFDF6` / `#0C310A`.
+- **Tiêu chí nghiệm thu:** User thường (`CLIENT`) truy cập `/api/v1/admin/*` bị chặn `403 Forbidden`; `ADMIN` thêm mới 1 lô đất GIS thì lô đất lập tức hiện trên `/tools/land-evaluator`; CI + Jest Unit/E2E PASS 100%.
+
+### Đợt 7 — Tính năng Nâng cao Cho Demo & Phản biện Khóa luận
+- **Mục tiêu:** Gia tăng chiều sâu ứng dụng thực tế và giá trị trình diễn trước hội đồng.
+- **Hạng mục triển khai:**
+  1. **So sánh đa thửa đất (Parcel Comparison):** Cho phép ghim 2–3 kết quả đánh giá `TIE-LSE-*` đặt cạnh nhau để đối chiếu điểm 3 trụ cột, độ dốc, NDVI, mẫu nhà đề xuất và tổng mức đầu tư Pro-Forma.
+  2. **Xuất Báo cáo PDF (Printable Feasibility & Pro-Forma Brief):** Nút *Export PDF Report* tại `LandEvaluationReport` xuất báo cáo thẩm định thửa đất kèm thông số DEM/Sentinel-2, biểu đồ `featureContributions`, Top-3 Standards và bảng dự toán chi phí.
+  3. **Tủ hồ sơ cá nhân (User Dashboard / Saved History):** Hiển thị lịch sử các bản đánh giá đất (`land_suitability_evaluations`), các bản vẽ `SpacePlan` và dự toán `ProjectEstimate` đã gắn với tài khoản đang đăng nhập.
+
+### Đợt 8 — Việt hóa Song ngữ (VI / EN) & Bối cảnh Việt Nam
+- **Mục tiêu:** Hoàn thiện Giai đoạn 2 trong [GEMINI.md](file:///d:/WebsiteAppFullProject/TourismRealEstate/GEMINI.md#L28) với kiểm soát chặt để giữ nguyên thẩm mỹ Visual Freeze v1.
+- **Hạng mục triển khai:**
+  - Thiết lập bộ từ điển `i18n` gọn nhẹ (`vi` / `en`), hỗ trợ chuyển đổi ngôn ngữ mượt mà mà không vỡ độ dài dòng hay tràn khung thẻ.
+  - Ưu tiên Việt hóa đầy đủ công cụ cốt lõi (`/tools/land-evaluator`, `/space-planner`, `/get-started`, `/auth/*`, `/contact`), đồng thời hỗ trợ hiển thị quy đổi ước tính `VNĐ` bên cạnh `USD` trên bảng Pro-Forma.
+  - Bổ sung mô tả chi tiết cho các cụm đất nghỉ dưỡng trọng điểm Việt Nam (`Ba Vì`, `Sóc Sơn`, `Lương Sơn`, `Đà Lạt`, `Bảo Lộc`).
+
+### Đợt 9 — Đóng gói Triển khai (Docker) & Tài liệu Khóa luận
+- **Mục tiêu:** Sẵn sàng bàn giao, cài đặt nhanh trên máy mới và trình bày học thuật.
+- **Hạng mục triển khai:**
+  - Viết `Dockerfile` tối ưu cho `apps/api`, `apps/web`, `services/ml` và file `docker-compose.yml` tích hợp sẵn `postgis/postgis:18-3.6` (tự chạy migrate + seed khi khởi động).
+  - Rà soát bảo mật cuối (rate limiting cho `/auth/*` và `/leads/*`, helmet headers, cấu hình CORS production).
+  - Tổng hợp bộ tư liệu báo cáo khóa luận: sơ đồ kiến trúc 3 tầng, sơ đồ ERD 17 bảng PostGIS, bảng kết quả thực nghiệm ML (Confusion Matrix / Residual Plot / Feature Importance) và kịch bản demo 10 phút trước hội đồng.
+
+---
+
+## 4. Danh mục Tài liệu Tham chiếu Liên quan
+
+- Quy chuẩn kiến trúc & FE Freeze: [GEMINI.md](file:///d:/WebsiteAppFullProject/TourismRealEstate/GEMINI.md)
+- Hướng dẫn cài đặt & chạy nhanh 3 tầng: [README.md](file:///d:/WebsiteAppFullProject/TourismRealEstate/README.md)
+- Đặc tả kỹ thuật Backend PostGIS & ML (Đợt 1–4): [docs/BE_POSTGIS_ML_PLAN.md](file:///d:/WebsiteAppFullProject/TourismRealEstate/docs/BE_POSTGIS_ML_PLAN.md)
+- Báo cáo kiểm toán & vá 17 lỗi tiền Đợt 5: [docs/BE_ML_FULL_AUDIT_AND_FIX_PLAN.md](file:///d:/WebsiteAppFullProject/TourismRealEstate/docs/BE_ML_FULL_AUDIT_AND_FIX_PLAN.md)
+- Báo cáo kiểm định FE v1: [docs/FE_AUDIT_AND_FIX_PLAN.md](file:///d:/WebsiteAppFullProject/TourismRealEstate/docs/FE_AUDIT_AND_FIX_PLAN.md)
+- Checklist gốc 7 section Trang chủ: [list-todo/00_PROJECT_ROADMAP_AND_CHECKLIST.md](file:///d:/WebsiteAppFullProject/TourismRealEstate/list-todo/00_PROJECT_ROADMAP_AND_CHECKLIST.md)
