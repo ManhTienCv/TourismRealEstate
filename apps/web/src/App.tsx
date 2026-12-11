@@ -63,6 +63,9 @@ const AuthPage = lazy(() =>
 const SpacePlannerPage = lazy(() =>
   import('./pages/SpacePlannerPage').then((m) => ({ default: m.SpacePlannerPage }))
 );
+const LandEvaluatorPage = lazy(() =>
+  import('./pages/LandEvaluatorPage').then((m) => ({ default: m.LandEvaluatorPage }))
+);
 const PortfolioGalleryModal = lazy(() =>
   import('./components/portfolio/PortfolioGalleryModal').then((m) => ({ default: m.PortfolioGalleryModal }))
 );
@@ -162,6 +165,8 @@ export const App: React.FC = () => {
   const isAuthRegisterPage = normalizedPath === '/auth/register';
   const isAuthLoginPage = normalizedPath === '/auth/login';
   const isSpacePlannerPage = normalizedPath === '/space-planner';
+  const isLandEvaluatorPage =
+    normalizedPath === '/tools/land-evaluator' || normalizedPath === '/land-evaluator';
   const isStandalonePage =
     isGetStarted ||
     isLandReportPage ||
@@ -211,6 +216,7 @@ export const App: React.FC = () => {
     !isServicesPage &&
     !isFieldReportPage &&
     !isWhatIsAStandardPage &&
+    !isLandEvaluatorPage &&
     !validStandardSlug &&
     !validSolutionSlug;
   const isPortfolioMapView = React.useMemo(() => {
@@ -427,6 +433,10 @@ export const App: React.FC = () => {
             ) : isSpacePlannerPage ? (
               <Suspense fallback={<div className="min-h-screen bg-[#FAF7ED]" />}>
                 <SpacePlannerPage />
+              </Suspense>
+            ) : isLandEvaluatorPage ? (
+              <Suspense fallback={<div className="min-h-screen bg-[#FAF7ED]" />}>
+                <LandEvaluatorPage />
               </Suspense>
             ) : isQuizSuccess ? (
               <Suspense fallback={<div className="min-h-screen bg-[#FAF7ED]" />}>

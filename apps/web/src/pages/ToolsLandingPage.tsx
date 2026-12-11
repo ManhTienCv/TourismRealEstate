@@ -17,6 +17,17 @@ const TOOLS_HERO_IMAGE =
 
 const CORE_TOOLS = [
   {
+    id: 'land-evaluator',
+    badge: 'WebGIS & AI',
+    title: 'AI & GIS Land Evaluator',
+    description:
+      'Inspect digitized PostGIS parcels or drop a custom map pin to run live DEM topography, Sentinel-2 ecology, Random Forest buildability scores, Standard recommendations, and GBR cost forecasts.',
+    cta: 'Open Land Evaluator',
+    href: '/tools/land-evaluator',
+    iconUrl:
+      'https://cdn.sanity.io/images/xi1ruvdt/production/997745ca8c10354d1cb553c5b8c2d1b5892e0b7a-103x106.svg',
+  },
+  {
     id: 'space-planner',
     badge: 'Interactive Layout',
     title: 'Space Planner',
@@ -267,18 +278,20 @@ export const ToolsLandingPage: React.FC = () => {
           <div className="max-w-[680px] mb-12">
             <span className="text-[14px] text-[#57772E] font-medium">The tools</span>
             <h2 className="huts-h3 text-[#0C310A] mt-2">
-              Three core workflows for confident rural builds.
+              Four core workflows for confident rural builds.
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {CORE_TOOLS.map((tool) => {
               const targetHref =
-                tool.id === 'space-planner'
-                  ? authUser
-                    ? '/space-planner'
-                    : '/auth/register?return_to=%2Fspace-planner'
-                  : primaryCtaHref;
+                tool.id === 'land-evaluator'
+                  ? '/tools/land-evaluator'
+                  : tool.id === 'space-planner'
+                    ? authUser
+                      ? '/space-planner'
+                      : '/auth/register?return_to=%2Fspace-planner'
+                    : primaryCtaHref;
 
               return (
                 <a
