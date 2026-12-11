@@ -1,15 +1,17 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { ExternalLink, Loader2, Search } from 'lucide-react';
-import { apiClient } from '../api/client';
-import type { AdminEvaluationItem, PaginationMeta } from '../api/types';
+import { adminApi, getWebAppUrl } from '../api/client';
 import {
   ADMIN_REGION_OPTIONS,
+  AdminEvaluationItem,
   formatDateTime,
   formatUsd,
-  GRADE_BADGE_STYLES,
-} from './types';
+  GRADE_BADGES,
+  PaginationMeta,
+} from '../api/types';
+import { AdminPagination } from '../components/AdminPagination';
 
-export const AdminEvaluationsTab: React.FC = () => {
+export const EvaluationsPage: React.FC = () => {
   const [regionCode, setRegionCode] = useState('');
   const [engineMode, setEngineMode] = useState<
     '' | 'ml-random-forest' | 'deterministic-fallback'
@@ -18,28 +20,31 @@ export const AdminEvaluationsTab: React.FC = () => {
   const [searchInput, setSearchInput] = useState('');
   const [appliedQuery, setAppliedQuery] = useState('');
   const [page, setPage] = useState(1);
+  const [limit, setLimit] = useState(10);
 
   const [items, setItems] = useState<AdminEvaluationItem[]>([]);
   const [meta, setMeta] = useState<PaginationMeta>({
     total: 0,
     page: 1,
-    limit: 20,
+    limit: 10,
     totalPages: 1,
   });
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
+  const webUrl = getWebAppUrl();
+
   const loadEvaluations = useCallback(async () => {
     setLoading(true);
     setError(null);
     try {
-      const res = await apiClient.getAdminEvaluations({
+      const res = await adminApi.getEvaluations({
         regionCode: regionCode || undefined,
         engineMode: engineMode || undefined,
         grade: grade || undefined,
         q: appliedQuery || undefined,
         page,
-        limit: 20,
+        limit,
       });
       setItems(res.items);
       setMeta(res.meta);
@@ -50,7 +55,7 @@ export const AdminEvaluationsTab: React.FC = () => {
     } finally {
       setLoading(false);
     }
-  }, [regionCode, engineMode, grade, appliedQuery, page]);
+  }, [regionCode, engineMode, grade, appliedQuery, page, limit]);
 
   useEffect(() => {
     void loadEvaluations();
@@ -64,8 +69,8 @@ export const AdminEvaluationsTab: React.FC = () => {
 
   return (
     <div className="space-y-5">
-      {/* Filters */}
-      <div className="rounded-[17.5px] border border-[#DFDCD0] bg-[#FFFDF6] p-4 flex flex-col xl:flex-row xl:items-center xl:justify-between gap-3">
+      {/* Toolbar */}
+      <div className="rounded-2xl border border-[#E5E0D5] bg-white p-4 flex flex-col xl:flex-row xl:items-center xl:justify-between gap-3">
         <div className="flex flex-wrap items-center gap-2">
           <select
             aria-label="Filter by region"
@@ -74,7 +79,7 @@ export const AdminEvaluationsTab: React.FC = () => {
               setRegionCode(e.target.value);
               setPage(1);
             }}
-            className="rounded-[104px] border border-[#DFDCD0] bg-[#FAF7ED] px-3.5 py-1.5 text-xs text-[#0C310A] focus:border-[#0C310A] focus:outline-none"
+            className="rounded-xl border border-[#E5E0D5] bg-[#FAF8F1] px-3 py-2 text-xs font-medium text-[#182218] focus:border-[#0C310A] focus:bg-white focus:outline-none cursor-pointer"
           >
             <option value="">All Regions</option>
             {ADMIN_REGION_OPTIONS.map((r) => (
@@ -93,7 +98,7 @@ export const AdminEvaluationsTab: React.FC = () => {
               );
               setPage(1);
             }}
-            className="rounded-[104px] border border-[#DFDCD0] bg-[#FAF7ED] px-3.5 py-1.5 text-xs text-[#0C310A] focus:border-[#0C310A] focus:outline-none"
+            className="rounded-xl border border-[#E5E0D5] bg-[#FAF8F1] px-3 py-2 text-xs font-medium text-[#182218] focus:border-[#0C310A] focus:bg-white focus:outline-none cursor-pointer"
           >
             <option value="">All Engines</option>
             <option value="ml-random-forest">ML Random Forest + GBR</option>
@@ -101,13 +106,13 @@ export const AdminEvaluationsTab: React.FC = () => {
           </select>
 
           <select
-            aria-label="Filter by suitability grade"
+            aria-label="Filter by grade"
             value={grade}
             onChange={(e) => {
               setGrade(e.target.value);
               setPage(1);
             }}
-            className="rounded-[104px] border border-[#DFDCD0] bg-[#FAF7ED] px-3.5 py-1.5 text-xs text-[#0C310A] focus:border-[#0C310A] focus:outline-none"
+            className="rounded-xl border border-[#E5E0D5] bg-[#FAF8F1] px-3 py-2 text-xs font-medium text-[#182218] focus:border-[#0C310A] focus:bg-white focus:outline-none cursor-pointer"
           >
             <option value="">All Grades</option>
             <option value="A_EXCELLENT">Grade A — Excellent</option>
@@ -119,18 +124,18 @@ export const AdminEvaluationsTab: React.FC = () => {
 
         <form onSubmit={handleSearchSubmit} className="flex items-center gap-2">
           <div className="relative flex-1 sm:w-64">
-            <Search className="h-3.5 w-3.5 text-[#664A42] absolute left-3 top-1/2 -translate-y-1/2" />
+            <Search className="h-4 w-4 text-[#5C655B] absolute left-3 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               value={searchInput}
               onChange={(e) => setSearchInput(e.target.value)}
               placeholder="Search ref code or parcel..."
-              className="w-full rounded-[104px] border border-[#DFDCD0] bg-[#FAF7ED] pl-8 pr-3.5 py-1.5 text-xs text-[#0C310A] placeholder:text-[#664A42]/60 focus:border-[#0C310A] focus:outline-none"
+              className="w-full rounded-xl border border-[#E5E0D5] bg-[#FAF8F1] pl-9 pr-3.5 py-2 text-xs text-[#182218] placeholder:text-[#5C655B]/70 focus:border-[#0C310A] focus:bg-white focus:outline-none"
             />
           </div>
           <button
             type="submit"
-            className="rounded-[104px] border border-[#DFDCD0] bg-[#FAF7ED] px-3.5 py-1.5 text-xs font-medium text-[#0C310A] hover:bg-[#EDF4D4]"
+            className="rounded-xl border border-[#E5E0D5] bg-[#FAF8F1] hover:bg-[#EEF6DA] px-3.5 py-2 text-xs font-semibold text-[#182218] cursor-pointer"
           >
             Filter
           </button>
@@ -140,100 +145,102 @@ export const AdminEvaluationsTab: React.FC = () => {
       {error && (
         <div
           role="alert"
-          className="rounded-[14px] border border-[#B4432C]/35 bg-[#FDE8E4] px-4 py-3 text-xs text-[#9B2C1B]"
+          className="rounded-xl border border-[#B4432C]/30 bg-[#FDE8E4] px-4 py-3 text-xs font-medium text-[#9B2C1B]"
         >
           {error}
         </div>
       )}
 
-      {/* Evaluations Table */}
-      <div className="rounded-[17.5px] border border-[#DFDCD0] bg-[#FFFDF6] overflow-hidden">
+      {/* Table */}
+      <div className="rounded-2xl border border-[#E5E0D5] bg-white overflow-hidden">
         <div className="overflow-x-auto">
-          <table className="w-full text-left border-collapse min-w-[820px]">
+          <table className="w-full text-left border-collapse min-w-[840px]">
             <thead>
-              <tr className="border-b border-[#DFDCD0] bg-[#FAF7ED] text-xs text-[#664A42]">
-                <th className="px-4 py-3 font-medium">Ref Code</th>
-                <th className="px-4 py-3 font-medium">Parcel &amp; Region</th>
-                <th className="px-4 py-3 font-medium">Suitability</th>
-                <th className="px-4 py-3 font-medium">Engine</th>
-                <th className="px-4 py-3 font-medium">Top Standard &amp; Est.</th>
-                <th className="px-4 py-3 font-medium">Evaluated</th>
-                <th className="px-4 py-3 font-medium text-right">Shareable Link</th>
+              <tr className="border-b border-[#E5E0D5] bg-[#FAF8F1] text-xs uppercase tracking-wider font-semibold text-[#5C655B]">
+                <th className="px-4 py-3">Ref Code</th>
+                <th className="px-4 py-3">Parcel &amp; Region</th>
+                <th className="px-4 py-3">Suitability</th>
+                <th className="px-4 py-3">Engine</th>
+                <th className="px-4 py-3">Top Standard &amp; Est.</th>
+                <th className="px-4 py-3">Evaluated</th>
+                <th className="px-4 py-3 text-right">WebGIS Report</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#DFDCD0]/70 text-xs">
+            <tbody className="divide-y divide-[#E5E0D5]/70 text-[13.5px]">
               {loading ? (
                 <tr>
-                  <td colSpan={7} className="px-4 py-10 text-center text-[#664A42]">
-                    <Loader2 className="h-5 w-5 animate-spin mx-auto mb-2 text-[#4A772F]" />
+                  <td colSpan={7} className="px-4 py-12 text-center text-xs text-[#5C655B]">
+                    <Loader2 className="h-5 w-5 animate-spin mx-auto mb-2 text-[#2F5D28]" />
                     Loading AI evaluation history...
                   </td>
                 </tr>
               ) : items.length === 0 ? (
                 <tr>
-                  <td colSpan={7} className="px-4 py-10 text-center text-[#664A42]">
+                  <td colSpan={7} className="px-4 py-12 text-center text-xs text-[#5C655B]">
                     No AI land evaluations match the current filter.
                   </td>
                 </tr>
               ) : (
                 items.map((item) => {
-                  const gradeInfo = GRADE_BADGE_STYLES[item.grade] || {
+                  const gradeInfo = GRADE_BADGES[item.grade] || {
                     label: item.grade,
-                    className: 'bg-[#FAF7ED] text-[#0C310A] border-[#DFDCD0]',
+                    className: 'bg-[#FAF8F1] text-[#182218] border-[#E5E0D5]',
                   };
                   const isMl = item.engineMode === 'ml-random-forest';
                   return (
-                    <tr key={item.id} className="hover:bg-[#FAF7ED]/60 transition-colors">
-                      <td className="px-4 py-3 font-medium text-[#0C310A] whitespace-nowrap">
+                    <tr key={item.id} className="hover:bg-[#FAF8F1]/80 transition-colors">
+                      <td className="px-4 py-3 font-mono text-xs font-semibold text-[#0C310A] whitespace-nowrap">
                         {item.referenceCode}
                       </td>
                       <td className="px-4 py-3">
-                        <p className="font-medium text-[#0C310A]">
+                        <p className="font-mono text-xs font-semibold text-[#182218]">
                           {item.parcel.parcelCode}
                         </p>
-                        <p className="text-[#664A42]">
+                        <p className="text-xs text-[#5C655B]">
                           {item.parcel.regionCode} · {Math.round(item.parcel.areaM2)} m² ·{' '}
                           {item.parcel.slopeDeg.toFixed(1)}°
                         </p>
                       </td>
                       <td className="px-4 py-3 whitespace-nowrap">
                         <span
-                          className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-xs font-medium ${gradeInfo.className}`}
+                          className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-xs font-semibold tabular-nums ${gradeInfo.className}`}
                         >
                           {item.suitabilityScore.toFixed(1)} · {gradeInfo.label}
                         </span>
                       </td>
                       <td className="px-4 py-3 whitespace-nowrap">
                         <span
-                          className={`inline-flex rounded-full border px-2.5 py-0.5 text-xs font-medium ${
+                          className={`inline-flex rounded-full border px-2.5 py-0.5 text-xs font-semibold ${
                             isMl
-                              ? 'bg-[#D5E798] text-[#0C310A] border-[#57772E]/35'
-                              : 'bg-[#FAF7ED] text-[#664A42] border-[#DFDCD0]'
+                              ? 'bg-[#E5F2C6] text-[#0C310A] border-[#2F5D28]/30'
+                              : 'bg-[#FAF8F1] text-[#5C655B] border-[#E5E0D5]'
                           }`}
                         >
                           {isMl ? 'ML Random Forest' : 'Fallback'}
                         </span>
                       </td>
                       <td className="px-4 py-3 whitespace-nowrap">
-                        <p className="font-medium text-[#0C310A]">
+                        <p className="font-medium text-[#182218]">
                           {item.recommendedPlan?.name || '—'}
                         </p>
-                        <p className="text-[#664A42]">
+                        <p className="font-mono text-xs tabular-nums text-[#5C655B]">
                           {formatUsd(item.costEstimate?.grandTotalCost)}
                         </p>
                       </td>
-                      <td className="px-4 py-3 text-[#664A42] whitespace-nowrap">
+                      <td className="px-4 py-3 text-xs text-[#5C655B] whitespace-nowrap">
                         {formatDateTime(item.createdAt)}
                       </td>
                       <td className="px-4 py-3 text-right whitespace-nowrap">
                         <a
-                          href={`/tools/land-evaluator?ref=${encodeURIComponent(item.referenceCode)}`}
+                          href={`${webUrl}/tools/land-evaluator?ref=${encodeURIComponent(
+                            item.referenceCode
+                          )}`}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 rounded-[104px] border border-[#DFDCD0] bg-[#FAF7ED] px-3 py-1 text-xs font-medium text-[#0C310A] hover:bg-[#EDF4D4]"
+                          className="inline-flex items-center gap-1.5 rounded-lg border border-[#E5E0D5] bg-[#FAF8F1] hover:bg-[#EEF6DA] px-3 py-1.5 text-xs font-semibold text-[#182218] no-underline"
                         >
-                          Open Report
-                          <ExternalLink className="h-3.5 w-3.5" />
+                          <span>Open Report</span>
+                          <ExternalLink className="h-3.5 w-3.5 text-[#2F5D28]" />
                         </a>
                       </td>
                     </tr>
@@ -244,30 +251,16 @@ export const AdminEvaluationsTab: React.FC = () => {
           </table>
         </div>
 
-        <div className="px-4 py-3 border-t border-[#DFDCD0] bg-[#FAF7ED] flex flex-wrap items-center justify-between gap-2 text-xs text-[#664A42]">
-          <span>
-            Total: <strong className="text-[#0C310A]">{meta.total}</strong> evaluation(s) · Page{' '}
-            {meta.page} of {meta.totalPages}
-          </span>
-          <div className="flex items-center gap-2">
-            <button
-              type="button"
-              disabled={page <= 1 || loading}
-              onClick={() => setPage((p) => Math.max(1, p - 1))}
-              className="rounded-[104px] border border-[#DFDCD0] bg-[#FFFDF6] px-3 py-1 text-xs font-medium text-[#0C310A] disabled:opacity-40"
-            >
-              Previous
-            </button>
-            <button
-              type="button"
-              disabled={page >= meta.totalPages || loading}
-              onClick={() => setPage((p) => p + 1)}
-              className="rounded-[104px] border border-[#DFDCD0] bg-[#FFFDF6] px-3 py-1 text-xs font-medium text-[#0C310A] disabled:opacity-40"
-            >
-              Next
-            </button>
-          </div>
-        </div>
+        <AdminPagination
+          meta={meta}
+          loading={loading}
+          itemLabel="evaluations"
+          onPageChange={setPage}
+          onPageSizeChange={(nextLimit) => {
+            setLimit(nextLimit);
+            setPage(1);
+          }}
+        />
       </div>
     </div>
   );

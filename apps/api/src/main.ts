@@ -16,9 +16,27 @@ async function bootstrap() {
   // Global Prisma exception mapping (P2002->409, P2025->404, P2003->400)
   app.useGlobalFilters(new PrismaExceptionFilter());
 
-  // Enable Cross-Origin Resource Sharing (CORS) for Frontend
+  // Enable Cross-Origin Resource Sharing (CORS) for Web (:3000) & Standalone Admin (:3002)
+  const defaultOrigins = [
+    'http://localhost:3000',
+    'http://127.0.0.1:3000',
+    'http://localhost:3002',
+    'http://127.0.0.1:3002',
+  ];
+  const extraOrigins = (process.env.CORS_ORIGINS || '')
+    .split(',')
+    .map((origin) => origin.trim())
+    .filter(Boolean);
+  const allowedOrigins = Array.from(new Set([...defaultOrigins, ...extraOrigins]));
+
   app.enableCors({
-    origin: '*',
+    origin: (origin, callback) => {
+      if (!origin || allowedOrigins.includes(origin)) {
+        callback(null, true);
+        return;
+      }
+      callback(null, false);
+    },
     methods: 'GET,HEAD,PUT,PATCH,POST,DELETE,OPTIONS',
     credentials: true,
   });

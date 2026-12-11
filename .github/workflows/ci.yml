@@ -39,6 +39,9 @@ jobs:
       - name: Build Web frontend
         run: npm run build --workspace=@tie/web
 
+      - name: Build Admin frontend
+        run: npm run build --workspace=@tie/admin
+
       - name: Run API unit test suite
         run: npm run test --workspace=@tie/api
 

@@ -5,18 +5,18 @@ import maplibreWorkerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url';
 import type { GeoJSONSource, Map as MapLibreMap, MapMouseEvent } from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import { Crosshair } from 'lucide-react';
+import { ADMIN_REGION_OPTIONS } from '../api/types';
 import {
-  applyHutsPastelTheme,
+  applyTieAdminMapTheme,
   FALLBACK_MAP_STYLE_URL,
   PRIMARY_MAP_STYLE_URL,
-} from '../components/portfolio/mapStyle';
-import { ADMIN_REGION_OPTIONS } from './types';
+} from './mapStyle';
 
-const PREVIEW_POLY_SOURCE = 'admin-picker-poly-src';
-const PREVIEW_PIN_SOURCE = 'admin-picker-pin-src';
-const PREVIEW_POLY_FILL = 'admin-picker-poly-fill';
-const PREVIEW_POLY_LINE = 'admin-picker-poly-line';
-const PREVIEW_PIN_LAYER = 'admin-picker-pin-circle';
+const PREVIEW_POLY_SOURCE = 'tie-admin-picker-poly-src';
+const PREVIEW_PIN_SOURCE = 'tie-admin-picker-pin-src';
+const PREVIEW_POLY_FILL = 'tie-admin-picker-poly-fill';
+const PREVIEW_POLY_LINE = 'tie-admin-picker-poly-line';
+const PREVIEW_PIN_LAYER = 'tie-admin-picker-pin-circle';
 
 export interface AdminParcelMapPickerProps {
   latitude: number;
@@ -24,6 +24,7 @@ export interface AdminParcelMapPickerProps {
   areaM2: number;
   regionCode: string;
   onPickCoords: (coords: { latitude: number; longitude: number }) => void;
+  onQuickRegion?: (regionCode: string) => void;
 }
 
 function buildPreviewPolygon(
@@ -86,6 +87,7 @@ export const AdminParcelMapPicker: React.FC<AdminParcelMapPickerProps> = ({
   areaM2,
   regionCode,
   onPickCoords,
+  onQuickRegion,
 }) => {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<MapLibreMap | null>(null);
@@ -134,7 +136,7 @@ export const AdminParcelMapPicker: React.FC<AdminParcelMapPickerProps> = ({
     mapRef.current = map;
 
     const mountLayers = () => {
-      applyHutsPastelTheme(map);
+      applyTieAdminMapTheme(map);
 
       if (!map.getSource(PREVIEW_POLY_SOURCE)) {
         map.addSource(PREVIEW_POLY_SOURCE, {
@@ -155,8 +157,8 @@ export const AdminParcelMapPicker: React.FC<AdminParcelMapPickerProps> = ({
           type: 'fill',
           source: PREVIEW_POLY_SOURCE,
           paint: {
-            'fill-color': '#57772E',
-            'fill-opacity': 0.28,
+            'fill-color': '#2F5D28',
+            'fill-opacity': 0.25,
           },
         });
       }
@@ -204,16 +206,15 @@ export const AdminParcelMapPicker: React.FC<AdminParcelMapPickerProps> = ({
       onPickRef.current({ latitude: nextLat, longitude: nextLng });
     });
 
-    const resizeTimer = setTimeout(() => {
+    const resizeTimer = window.setTimeout(() => {
       map.resize();
     }, 150);
 
     return () => {
-      clearTimeout(resizeTimer);
+      window.clearTimeout(resizeTimer);
       map.remove();
       mapRef.current = null;
     };
-    // Mount once per modal lifecycle; coordinates synced via sources below
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -229,10 +230,8 @@ export const AdminParcelMapPicker: React.FC<AdminParcelMapPickerProps> = ({
   const handleFlyRegion = (code: string) => {
     const opt = ADMIN_REGION_OPTIONS.find((r) => r.code === code);
     if (!opt) return;
-    const map = mapRef.current;
-    if (map) {
-      map.flyTo({ center: opt.center, zoom: opt.zoom, duration: 700 });
-    }
+    mapRef.current?.flyTo({ center: opt.center, zoom: opt.zoom, duration: 650 });
+    onQuickRegion?.(code);
     onPickCoords({
       latitude: Number(opt.center[1].toFixed(6)),
       longitude: Number(opt.center[0].toFixed(6)),
@@ -242,11 +241,11 @@ export const AdminParcelMapPicker: React.FC<AdminParcelMapPickerProps> = ({
   return (
     <div className="space-y-2.5">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#0C310A]">
-          <Crosshair className="h-3.5 w-3.5 text-[#4A772F]" />
-          Click map to pick WGS84 coordinates (PostGIS Point &amp; Polygon preview)
+        <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#182218]">
+          <Crosshair className="h-3.5 w-3.5 text-[#2F5D28]" aria-hidden="true" />
+          Click map to place WGS84 Point &amp; Polygon preview
         </span>
-        <span className="text-xs text-[#664A42]">
+        <span className="font-mono text-xs tabular-nums text-[#5C655B]">
           {safeLat.toFixed(5)}, {safeLng.toFixed(5)}
         </span>
       </div>
@@ -257,10 +256,10 @@ export const AdminParcelMapPicker: React.FC<AdminParcelMapPickerProps> = ({
             key={r.code}
             type="button"
             onClick={() => handleFlyRegion(r.code)}
-            className={`rounded-[104px] px-2.5 py-1 text-xs font-medium transition-colors ${
+            className={`rounded-full px-2.5 py-1 text-xs font-medium transition-colors cursor-pointer ${
               regionCode === r.code
-                ? 'bg-[#0C310A] text-[#FAF7ED]'
-                : 'border border-[#DFDCD0] bg-[#FAF7ED] text-[#0C310A] hover:bg-[#EDF4D4]'
+                ? 'bg-[#0C310A] text-[#CBE282]'
+                : 'border border-[#E5E0D5] bg-[#FAF8F1] text-[#182218] hover:bg-[#EEF6DA]'
             }`}
           >
             {r.code}
@@ -270,7 +269,7 @@ export const AdminParcelMapPicker: React.FC<AdminParcelMapPickerProps> = ({
 
       <div
         ref={containerRef}
-        className="w-full h-56 sm:h-64 rounded-[14px] border border-[#DFDCD0] overflow-hidden cursor-crosshair bg-[#FAF9F5]"
+        className="w-full h-56 rounded-xl border border-[#E5E0D5] overflow-hidden cursor-crosshair bg-[#FAF8F1]"
       />
     </div>
   );

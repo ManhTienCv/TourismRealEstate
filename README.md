@@ -1,46 +1,61 @@
-# TIE — Modular Architecture, Spatial GIS & PropTech Platform
+# TIE — Nền tảng PropTech Kiến trúc Mô-đun, Dữ liệu Không gian GIS & Học máy
 
-**TIE** is a full-stack PropTech platform combining a Warm Editorial Digital Showroom with a PostGIS Spatial Engine and Python Machine Learning scoring pipeline for rural land suitability evaluation, modular home pairing, and `< 5%` variance construction Pro-Forma estimation.
+**TIE** (*Turnkey Country Property & Productized Architecture Platform*) là nền tảng PropTech toàn diện cho đề tài Khóa luận Tốt nghiệp: **"Xây dựng nền tảng PropTech ứng dụng học máy, dữ liệu không gian để đánh giá thửa đất và đề xuất bất động sản nghỉ dưỡng"**.
 
-## Architecture Overview (3-Tier Monorepo + ML Microservice)
+Hệ thống kết hợp **Digital Showroom** tối giản chuẩn editorial với **Hệ quản trị dữ liệu không gian PostGIS**, **Dịch vụ Học máy Python (Random Forest & Gradient Boosting)** và **Cổng Quản trị Vận hành độc lập (`@tie/admin`)** nhằm đánh giá độ khả thi thửa đất vùng ven, đề xuất mẫu nhà mô-đun tối ưu và dự toán chi phí xây dựng Pro-Forma với sai số thực nghiệm `< 5%`.
 
-- **Frontend (`apps/web` — React 18, Vite, Tailwind CSS, Framer Motion, MapLibre GL, Zustand):** Digital showroom, 8 Housing Solutions, 8 TIE Standards, 112-project Spatial Portfolio, Developments Map, TIE Guides, Land Report, Space Planner, and Onboarding Quiz.
-- **Backend API (`apps/api` — NestJS 10, Prisma 5, Swagger/OpenAPI, JWT Rotation):** 33+ REST endpoints under `/api/v1` with PostGIS spatial queries (`bbox` & `ST_DWithin` GiST-accelerated), JWT refresh rotation, Space Planner CRUD, Leads, Pro-Forma Estimator, and Land Evaluation orchestration.
-- **Database (PostgreSQL 18 + PostGIS 3.6):** 17 relational/spatial tables with 5 GiST spatial indexes (`Point` & `Polygon` WGS84 SRID 4326) and idempotent 5-phase seed.
-- **Spatial ML Engine (`services/ml` — Python FastAPI + scikit-learn):** 5,200-parcel rural benchmark dataset powering 3 models (`RandomForestRegressor`, `RandomForestClassifier`, `GradientBoostingRegressor` with `< 5%` MAPE) plus automatic deterministic geotechnical fallback in `@tie/api`.
-- **Shared Package (`packages/shared`):** Domain interfaces, canonical seed structures, and stateless Pro-Forma cost calculations.
+---
 
-## Monorepo Structure
+## 1. Kiến trúc Tổng thể (4 Dịch vụ + PostgreSQL/PostGIS)
 
-```
-TIE/
+| Dịch vụ / Workspace | Công nghệ cốt lõi | Cổng mặc định | Chức năng chính |
+|---|---|---:|---|
+| **Public Showroom & WebGIS** (`apps/web`, `@tie/web`) | React 18, Vite, Tailwind CSS, Framer Motion, MapLibre GL, Zustand | `3000` | Showroom 8 Giải pháp nhà ở, 8 Mẫu TIE Standards, 112 dự án Portfolio bản đồ/lưới, 14 khu đất Developments, 100 bài Guides, 12 bài Land Report, Space Planner, Quiz 21 bước, công cụ **AI & GIS Land Evaluator** (`/tools/land-evaluator`), so sánh 2–3 thửa đất (`?compare=`), xuất PDF A4 và Tủ hồ sơ cá nhân (`/my-evaluations`). |
+| **Operations Admin Console** (`apps/admin`, `@tie/admin`) | React 18, Vite, Tailwind CSS, MapLibre GL (`Be Vietnam Pro` + `JetBrains Mono`) | `3002` | Cổng quản trị tách riêng bảo vệ bằng RBAC `ADMIN`: Tổng quan KPI & sức khỏe PostGIS/ML thời gian thực, quản lý & xuất CSV chống Formula Injection cho Leads/Estimates, tra cứu lịch sử AI Evaluations và CRUD thửa đất quy hoạch GIS đồng bộ PostGIS `Point` + `Polygon`. |
+| **Backend API** (`apps/api`, `@tie/api`) | NestJS 10, Prisma 5, Swagger/OpenAPI, JWT Refresh Rotation | `3001` | 46+ endpoint REST tại `/api/v1` (Swagger tại `/api/docs`), truy vấn không gian PostGIS `bbox` & `ST_DWithin` có chỉ mục `GiST`, phân quyền `JwtAuthGuard` + `RolesGuard`, điều phối gọi ML kèm cơ chế Deterministic Geotech Fallback tự động. |
+| **Spatial ML Engine** (`services/ml`) | Python 3.11+, FastAPI, scikit-learn, pandas, joblib | `8000` | Tập dữ liệu `5,200` thửa đất vùng ven (Ba Vì, Sóc Sơn, Lương Sơn, Đà Lạt, Bảo Lộc, Catskills, Hudson) huấn luyện 3 mô hình: `RandomForestRegressor` (`R² = 0.9279`), `RandomForestClassifier` (`Top-3 = 98.65%`), `GradientBoostingRegressor` (`MAPE = 2.73% < 5%`) kèm giải thích đặc trưng cục bộ (`featureContributions`). |
+| **Cơ sở dữ liệu Không gian** | PostgreSQL `18` + PostGIS `3.6` | `5432` | 17 bảng quan hệ & không gian, 5 chỉ mục `GiST` (WGS84 `SRID 4326`) và bộ seed idempotent 5 pha. |
+| **Gói dùng chung** (`packages/shared`, `@tie/shared`) | TypeScript | — | Định nghĩa kiểu miền dữ liệu, cấu trúc seed chuẩn và công thức dự toán Pro-Forma dùng chung. |
+
+---
+
+## 2. Cấu trúc Thư mục Monorepo
+
+```text
+TourismRealEstate/
 ├── apps/
-│   ├── web/              # React + Vite frontend (port 3000, proxies /api -> 3001)
-│   └── api/              # NestJS + Prisma + PostGIS backend (port 3001, Swagger /api/docs)
+│   ├── web/                 # Giao diện công khai & WebGIS (@tie/web — cổng 3000, proxy /api -> 3001)
+│   ├── admin/               # Cổng quản trị độc lập (@tie/admin — cổng 3002, proxy /api -> 3001)
+│   └── api/                 # Backend NestJS + Prisma + PostGIS (@tie/api — cổng 3001, Swagger /api/docs)
 ├── packages/
-│   └── shared/           # Shared TypeScript types & Pro-Forma helpers
+│   └── shared/              # Thư viện TypeScript dùng chung (@tie/shared)
 ├── services/
-│   └── ml/               # Python FastAPI + scikit-learn ML microservice (port 8000)
-├── docs/                 # Architecture, PostGIS/ML Plan & Audit reports
-└── .github/workflows/    # CI: build-and-lint (Node 20) + ml-test (Python 3.11)
+│   └── ml/                  # Microservice Học máy Python FastAPI + scikit-learn (cổng 8000)
+├── docs/
+│   ├── PROJECT_ROADMAP.md   # Lộ trình tổng hợp tiến độ theo từng đợt
+│   └── reports/             # Báo cáo thực nghiệm & kiểm định từng đợt (Đợt 6, Đợt 6.5, Đợt 7...)
+└── .github/workflows/
+    └── ci.yml               # CI tự động: build-and-lint (Node 20 — 4 workspace) + ml-test (Python 3.11)
 ```
 
-## Quick Start (All 3 Tiers)
+---
 
-### 1. Prerequisites
-- Node.js `>= 20` & npm workspaces
-- PostgreSQL `18` with **PostGIS `3.6`** extension enabled
-- Python `3.11+` (recommended venv inside `services/ml/.venv`)
+## 3. Hướng dẫn Cài đặt Ban đầu (Làm 1 lần)
 
-### 2. Configure Environment
-```bash
-cp .env.example .env
-cp .env.example apps/api/.env
-# Update DATABASE_URL, JWT_SECRET, JWT_REFRESH_SECRET as needed
+### Bước 1: Yêu cầu Môi trường
+- **Node.js `>= 20`** (hỗ trợ npm workspaces)
+- **PostgreSQL `18`** đã bật tiện ích **PostGIS `3.6`** (`CREATE EXTENSION IF NOT EXISTS postgis;`)
+- **Python `3.11+`** (khuyến nghị tạo môi trường ảo trong `services/ml/.venv`)
+
+### Bước 2: Cấu hình Biến Môi trường
+```powershell
+Copy-Item .env.example .env
+Copy-Item .env.example apps/api/.env
+# Mở .env và apps/api/.env để cập nhật DATABASE_URL, JWT_SECRET, JWT_REFRESH_SECRET phù hợp máy bạn
 ```
 
-### 3. Install & Prepare Database
-```bash
+### Bước 3: Cài thư viện Node & Khởi tạo Cơ sở dữ liệu PostGIS
+```powershell
 npm install
 npm run build --workspace=@tie/shared
 npm run db:generate
@@ -48,8 +63,8 @@ npx prisma migrate deploy --schema=apps/api/prisma/schema.prisma
 npm run db:seed
 ```
 
-### 4. Setup Python ML Microservice (`services/ml`)
-```bash
+### Bước 4: Thiết lập Python ML Microservice & Huấn luyện Mô hình
+```powershell
 python -m venv services/ml/.venv
 # Windows PowerShell:
 .\services\ml\.venv\Scripts\Activate.ps1
@@ -60,36 +75,77 @@ pip install -r services/ml/requirements.txt
 npm run ml:train
 ```
 
-### 5. Run All 3 Services Simultaneously
-- **Terminal 1 — Python ML Engine (Port `8000`):**
-  ```bash
-  # With services/ml/.venv activated:
-  npm run dev:ml
-  ```
-- **Terminal 2 — NestJS Backend API (Port `3001`):**
-  ```bash
-  npm run dev:api
-  # Swagger UI: http://localhost:3001/api/docs
-  ```
-- **Terminal 3 — React Frontend (Port `3000`):**
-  ```bash
-  npm run dev:web
-  # Web App: http://localhost:3000
-  ```
+---
 
-## Verification & Testing Commands
+## 4. Thứ tự Khởi chạy Hệ thống Cục bộ (4 Terminal Song song)
 
-```bash
-# Typecheck & build all JS/TS workspaces
+Đảm bảo dịch vụ **PostgreSQL 18** đã chạy sẵn trên máy, sau đó mở **4 cửa sổ Terminal** tại thư mục gốc dự án theo đúng thứ tự sau:
+
+1. **Terminal 1 — Python ML Engine (Cổng `8000`):**
+   ```powershell
+   .\services\ml\.venv\Scripts\Activate.ps1
+   npm run dev:ml
+   # Kiểm tra sức khỏe: http://127.0.0.1:8000/health
+   ```
+2. **Terminal 2 — Backend API NestJS + PostGIS (Cổng `3001`):**
+   ```powershell
+   npm run dev:api
+   # REST API:   http://localhost:3001/api/v1
+   # Swagger UI: http://localhost:3001/api/docs
+   ```
+3. **Terminal 3 — Frontend Public Showroom & WebGIS (Cổng `3000`):**
+   ```powershell
+   npm run dev:web
+   # Trang chủ:      http://localhost:3000
+   # AI & GIS Tool:  http://localhost:3000/tools/land-evaluator
+   # Tủ hồ sơ:       http://localhost:3000/my-evaluations
+   ```
+4. **Terminal 4 — Operations Admin Console Độc lập (Cổng `3002`):**
+   ```powershell
+   npm run dev:admin
+   # Admin Console:  http://localhost:3002
+   ```
+
+> **Lưu ý trên Windows:** Không để 2 cửa sổ terminal cùng chạy `npm run dev:api` cùng lúc (sẽ báo lỗi `EADDRINUSE :::3001`). Khi cần chạy lại `npm run db:generate` hoặc `npm run build`, hãy tạm dừng cửa sổ `dev:api` để giải phóng file khóa `query_engine-windows.dll.node`.
+
+---
+
+## 5. Tài khoản Demo Mặc định (Sau khi chạy `npm run db:seed`)
+
+| Vai trò | Email | Mật khẩu | Phạm vi truy cập |
+|---|---|---|---|
+| **Quản trị viên (`ADMIN`)** | `admin@tie.vn` | `TieAdmin@2026!` | Đăng nhập cổng Quản trị `http://localhost:3002` và toàn bộ tính năng trên `http://localhost:3000`. |
+| **Khách hàng (`CLIENT`)** | `demo@tie.vn` | `TieDemo@2026!` | Sử dụng WebGIS `/tools/land-evaluator`, lưu Space Plans `/space-planner`, xem Tủ hồ sơ `/my-evaluations` (bị chặn `403` trên cổng Admin `:3002`). |
+
+---
+
+## 6. Câu lệnh Kiểm định & Kiểm thử Tự động
+
+```powershell
+# Kiểm tra kiểu TypeScript trên cả 4 workspace (@tie/shared, @tie/api, @tie/web, @tie/admin)
 npm run lint
+
+# Build trọn bộ 4 workspace (dừng dev:api trước nếu chạy trên Windows để tránh khóa Prisma DLL)
 npm run build
 
-# NestJS offline unit suite (CI-safe)
+# Chạy bộ Jest Unit Tests không cần DB (44 tests / 7 suites — tương thích CI)
 npm run test:api
 
-# NestJS PostGIS + Live FastAPI E2E suite (requires local PostgreSQL + PostGIS)
+# Chạy bộ Supertest E2E trên PostgreSQL 18 + PostGIS 3.6 (29 tests / 7 suites)
 npm run test:api:e2e
 
-# Python ML dataset, model accuracy (< 5% MAPE) & FastAPI test suite
-PYTHONPATH=services/ml pytest services/ml/tests -v
+# Chạy bộ kiểm thử Python ML (4 tests — kiểm tra tập 5,200 mẫu, MAPE < 5%, FastAPI)
+$env:PYTHONPATH="services/ml"; .\services\ml\.venv\Scripts\python.exe -m pytest services/ml/tests -v
 ```
+
+---
+
+## 7. Tài liệu Kiến trúc & Báo cáo Thực nghiệm
+
+- **Lộ trình dự án tổng thể:** [docs/PROJECT_ROADMAP.md](docs/PROJECT_ROADMAP.md)
+- **Quy chuẩn kiến trúc & FE Freeze Policy:** [GEMINI.md](GEMINI.md)
+- **Đặc tả kỹ thuật Backend PostGIS & ML:** [docs/BE_POSTGIS_ML_PLAN.md](docs/BE_POSTGIS_ML_PLAN.md)
+- **Báo cáo Kiểm toán & Vá 17 lỗi tiền Đợt 5:** [docs/BE_ML_FULL_AUDIT_AND_FIX_PLAN.md](docs/BE_ML_FULL_AUDIT_AND_FIX_PLAN.md)
+- **Báo cáo Nghiệm thu Đợt 6 (Admin RBAC):** [docs/reports/PHASE_6_ADMIN_RBAC_REPORT.md](docs/reports/PHASE_6_ADMIN_RBAC_REPORT.md)
+- **Báo cáo Nghiệm thu Đợt 7 (So sánh Thửa đất, PDF A4 & Tủ Hồ sơ):** [docs/reports/PHASE_7_DEMO_ENHANCEMENTS_REPORT.md](docs/reports/PHASE_7_DEMO_ENHANCEMENTS_REPORT.md)
+- **Báo cáo Nghiệm thu Đợt 6.5 (Tách Workspace `@tie/admin :3002` & Redesign):** [docs/reports/PHASE_6_5_ADMIN_APP_REDESIGN_REPORT.md](docs/reports/PHASE_6_5_ADMIN_APP_REDESIGN_REPORT.md)

@@ -1,22 +1,28 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { Loader2 } from 'lucide-react';
-import { apiClient, ApiHttpError, getAccessToken } from '../api/client';
-import type { AdminOverviewDto, AuthUserDto } from '../api/types';
-import { AdminEstimatesTab } from './AdminEstimatesTab';
-import { AdminEvaluationsTab } from './AdminEvaluationsTab';
-import { AdminLayout } from './AdminLayout';
-import { AdminLeadsTab } from './AdminLeadsTab';
-import { AdminLoginGate } from './AdminLoginGate';
-import { AdminOverviewTab } from './AdminOverviewTab';
-import { AdminParcelsTab } from './AdminParcelsTab';
-import { ADMIN_TABS, resolveAdminTab } from './types';
+import { hasAuthTokens } from './api/authToken';
+import { adminApi, ApiHttpError } from './api/client';
+import {
+  ADMIN_TABS,
+  AdminOverviewDto,
+  AuthUserDto,
+  resolveAdminTab,
+} from './api/types';
+import { AdminLayout } from './components/AdminLayout';
+import { AdminLoginGate } from './components/AdminLoginGate';
+import { EstimatesPage } from './pages/EstimatesPage';
+import { EvaluationsPage } from './pages/EvaluationsPage';
+import { LeadsPage } from './pages/LeadsPage';
+import { OverviewPage } from './pages/OverviewPage';
+import { ParcelsPage } from './pages/ParcelsPage';
 
-export interface AdminAppProps {
-  pathname: string;
-  navigate: (to: string, replace?: boolean) => void;
+function readPathname(): string {
+  if (typeof window === 'undefined') return '/';
+  return window.location.pathname || '/';
 }
 
-export const AdminApp: React.FC<AdminAppProps> = ({ pathname, navigate }) => {
+export const App: React.FC = () => {
+  const [pathname, setPathname] = useState<string>(readPathname);
   const [checkingAuth, setCheckingAuth] = useState(true);
   const [authUser, setAuthUser] = useState<AuthUserDto | null>(null);
 
@@ -24,46 +30,64 @@ export const AdminApp: React.FC<AdminAppProps> = ({ pathname, navigate }) => {
   const [overviewLoading, setOverviewLoading] = useState(false);
   const [overviewError, setOverviewError] = useState<string | null>(null);
 
+  // Single source of truth for navigation & active tab highlight
+  const navigate = useCallback((to: string, replace = false) => {
+    if (typeof window === 'undefined') return;
+    if (replace) {
+      window.history.replaceState({}, '', to);
+    } else {
+      window.history.pushState({}, '', to);
+    }
+    setPathname(window.location.pathname || '/');
+  }, []);
+
+  useEffect(() => {
+    const onPopState = () => {
+      setPathname(readPathname());
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
+
   const resolvedTab = resolveAdminTab(pathname);
   const activeTab = resolvedTab ?? 'overview';
 
-  // Fallback unknown /admin/* sub-routes (e.g. /admin/khong-ton-tai) cleanly to /admin
+  // Fallback unknown routes cleanly to "/" (Overview)
   useEffect(() => {
     if (resolvedTab === null) {
-      navigate('/admin', true);
+      navigate('/', true);
     }
   }, [resolvedTab, navigate]);
 
-  // Verify live JWT session via /api/v1/auth/me (never fires /api/v1/admin/* unless role === ADMIN)
+  // Verify live JWT session via /api/v1/auth/me (0 /api/v1/admin/* calls unless role === ADMIN)
   useEffect(() => {
-    let active = true;
-    const verifySession = async () => {
-      const token = getAccessToken();
-      if (!token) {
-        if (active) {
+    let mounted = true;
+    const verify = async () => {
+      if (!hasAuthTokens()) {
+        if (mounted) {
           setAuthUser(null);
           setCheckingAuth(false);
         }
         return;
       }
       try {
-        const me = await apiClient.getMe();
-        if (active) {
+        const me = await adminApi.getMe();
+        if (mounted) {
           setAuthUser(me.user);
         }
       } catch {
-        if (active) {
+        if (mounted) {
           setAuthUser(null);
         }
       } finally {
-        if (active) {
+        if (mounted) {
           setCheckingAuth(false);
         }
       }
     };
-    void verifySession();
+    void verify();
     return () => {
-      active = false;
+      mounted = false;
     };
   }, []);
 
@@ -71,7 +95,7 @@ export const AdminApp: React.FC<AdminAppProps> = ({ pathname, navigate }) => {
     setOverviewLoading(true);
     setOverviewError(null);
     try {
-      const data = await apiClient.getAdminOverview();
+      const data = await adminApi.getOverview();
       setOverview(data);
     } catch (err) {
       if (err instanceof ApiHttpError && (err.status === 401 || err.status === 403)) {
@@ -89,7 +113,6 @@ export const AdminApp: React.FC<AdminAppProps> = ({ pathname, navigate }) => {
     }
   }, []);
 
-  // Only fetch admin telemetry when verified as ADMIN
   useEffect(() => {
     if (authUser?.role === 'ADMIN') {
       void loadOverview();
@@ -99,7 +122,7 @@ export const AdminApp: React.FC<AdminAppProps> = ({ pathname, navigate }) => {
     }
   }, [authUser, loadOverview]);
 
-  // Dynamic document.title per admin state & active tab
+  // Dynamic document.title
   useEffect(() => {
     if (typeof document === 'undefined') return;
     if (checkingAuth) {
@@ -119,17 +142,18 @@ export const AdminApp: React.FC<AdminAppProps> = ({ pathname, navigate }) => {
   }, [checkingAuth, authUser, activeTab]);
 
   const handleSignOut = async () => {
-    await apiClient.logout();
+    await adminApi.logout();
     setAuthUser(null);
     setOverview(null);
     setOverviewError(null);
+    navigate('/', true);
   };
 
   if (checkingAuth) {
     return (
-      <div className="min-h-screen bg-[#FAF7ED] text-[#0C310A] flex items-center justify-center p-6">
-        <div className="flex items-center gap-3 rounded-[17.5px] border border-[#DFDCD0] bg-[#FFFDF6] px-6 py-4 text-sm">
-          <Loader2 className="h-4 w-4 animate-spin text-[#4A772F]" />
+      <div className="h-screen w-screen bg-[#F6F4EC] text-[#182218] flex items-center justify-center p-6">
+        <div className="inline-flex items-center gap-3 rounded-2xl border border-[#E5E0D5] bg-white px-6 py-4 text-sm font-medium shadow-sm">
+          <Loader2 className="h-4 w-4 animate-spin text-[#2F5D28]" />
           <span>Verifying TIE administrator session...</span>
         </div>
       </div>
@@ -148,7 +172,6 @@ export const AdminApp: React.FC<AdminAppProps> = ({ pathname, navigate }) => {
           setOverview(null);
           setOverviewError(null);
         }}
-        onNavigatePublic={(to) => navigate(to)}
       />
     );
   }
@@ -158,26 +181,24 @@ export const AdminApp: React.FC<AdminAppProps> = ({ pathname, navigate }) => {
       activeTab={activeTab}
       user={authUser}
       systemHealth={overview?.systemHealth ?? null}
-      onSelectTab={(path) => navigate(path)}
+      onSelectPath={(path) => navigate(path)}
       onSignOut={handleSignOut}
     >
       {activeTab === 'overview' && (
-        <AdminOverviewTab
+        <OverviewPage
           overview={overview}
           loading={overviewLoading}
           error={overviewError}
           onRefresh={() => void loadOverview()}
-          onNavigateTab={(path) => navigate(path)}
+          onNavigate={(path) => navigate(path)}
         />
       )}
-      {activeTab === 'leads' && <AdminLeadsTab />}
-      {activeTab === 'estimates' && <AdminEstimatesTab />}
-      {activeTab === 'evaluations' && <AdminEvaluationsTab />}
-      {activeTab === 'parcels' && (
-        <AdminParcelsTab onMutated={() => void loadOverview()} />
-      )}
+      {activeTab === 'leads' && <LeadsPage />}
+      {activeTab === 'estimates' && <EstimatesPage />}
+      {activeTab === 'evaluations' && <EvaluationsPage />}
+      {activeTab === 'parcels' && <ParcelsPage onMutated={() => void loadOverview()} />}
     </AdminLayout>
   );
 };
 
-export default AdminApp;
+export default App;

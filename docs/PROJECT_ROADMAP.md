@@ -2,8 +2,8 @@
 
 - **Đề tài Khóa luận Tốt nghiệp:** *"Xây dựng nền tảng PropTech ứng dụng học máy, dữ liệu không gian để đánh giá thửa đất và đề xuất bất động sản nghỉ dưỡng"*
 - **Thương hiệu giao diện:** **TIE** (*Turnkey Country Property & Productized Architecture Platform*)
-- **Cập nhật lần cuối:** `2026-12-11` (Đợt 7 — So sánh Đa thửa đất, Xuất PDF A4 & Tủ Hồ sơ Cá nhân `/my-evaluations`)
-- **Trạng thái hiện tại:** Đã hoàn thiện trọn vẹn **Kiến trúc 3 tầng chạy thực tế** (`@tie/web` <-> `@tie/api` PostGIS <-> `services/ml` Python FastAPI), phân hệ **TIE Admin Portal (`/admin/*`)** và trọn bộ **Tính năng Demo & Phản biện Khóa luận** (So sánh 2–3 thửa đất, Xuất PDF A4 vector, Tủ hồ sơ cá nhân `/my-evaluations`) với toàn bộ pipeline CI & test xanh 100%.
+- **Cập nhật lần cuối:** `2026-12-11` (Đợt 6.5 — Tách Workspace `@tie/admin` Cổng `3002` & Tái thiết kế Chuẩn Dashboard)
+- **Trạng thái hiện tại:** Đã hoàn thiện trọn vẹn **Kiến trúc 4 dịch vụ chạy thực tế** (`@tie/web` `:3000` + `@tie/admin` `:3002` <-> `@tie/api` `:3001` PostGIS <-> `services/ml` `:8000` Python FastAPI) cùng trọn bộ **Tính năng Demo & Phản biện Khóa luận** (So sánh 2–3 thửa đất, Xuất PDF A4 vector, Tủ hồ sơ cá nhân `/my-evaluations`, Operations Console độc lập `@tie/admin`) với toàn bộ pipeline CI & test xanh 100%.
 
 ---
 
@@ -20,13 +20,14 @@
 | **Đợt 5A — Nối API Thật End-to-End (`@tie/web`)** | `9a0bda6` | Chuyển toàn bộ 13 trang nghiệp vụ/nội dung + Footer Newsletter + Estimator Wizard sang vận hành dữ liệu thật từ PostgreSQL/PostGIS, giữ `0 CLS` và bảo toàn 100% Visual Freeze v1. | **HOÀN THÀNH** |
 | **Đợt 5B — WebGIS & AI Land Evaluator UI** | `688fbc7` | Xây dựng trang công cụ `/tools/land-evaluator` (alias `/land-evaluator`) với MapLibre vẽ đa giác `Polygon` PostGIS, chấm pin tùy chọn, giả lập What-If `gisOverrides`, báo cáo `ml-random-forest` + Top-3 Standards + Pro-Forma GBR, gắn thẻ truy cập từ `/tools`. | **HOÀN THÀNH** |
 | **Đợt 6 — Admin Portal & Quản trị Vận hành (RBAC)** | `9b9da7b` | Xây dựng phân hệ quản trị độc lập `/admin/*` (`AdminApp` standalone lazy-load) & Backend RBAC (`RolesGuard`, `@Roles(UserRole.ADMIN)`, `AdminModule`): KPI & Live Health (PostGIS + FastAPI ML), quản lý & xuất CSV formula-safe cho Leads/Estimates, tra cứu AI Evaluations, CRUD Land Parcels đồng bộ PostGIS `Point` + `Polygon` qua MapLibre Picker. | **HOÀN THÀNH** |
-| **Đợt 7 — Tính năng Nâng cao cho Demo Khóa luận** | *Đang nghiệm thu* | Bổ sung API `/land-evaluations/mine`, `/land-evaluations/compare`, `/estimator/mine`; ma trận so sánh song song 2–3 thửa đất (`?compare=` + 6 huy hiệu `Best`); xuất báo cáo PDF A4 chuẩn in ấn HTML/SVG chống XSS (`printableDossier.ts`); và Tủ hồ sơ cá nhân `/my-evaluations` (`/account`) 3 tab. | **HOÀN THÀNH** |
+| **Đợt 7 — Tính năng Nâng cao cho Demo Khóa luận** | `7459e07` | Bổ sung API `/land-evaluations/mine`, `/land-evaluations/compare`, `/estimator/mine`; ma trận so sánh song song 2–3 thửa đất (`?compare=` + 6 huy hiệu `Best`); xuất báo cáo PDF A4 chuẩn in ấn HTML/SVG chống XSS (`printableDossier.ts`); và Tủ hồ sơ cá nhân `/my-evaluations` (`/account`) 3 tab. | **HOÀN THÀNH** |
+| **Đợt 6.5 — Tách Workspace `@tie/admin` (`:3002`) & Redesign UI/UX** | *Đang nghiệm thu* | Tách toàn bộ Admin Portal ra workspace độc lập `apps/admin` (`@tie/admin`, cổng `3002`, proxy `/api -> :3001`), khôi phục `404 NotFoundPage` chuẩn HUTS trên `@tie/web/admin` (`0` chunk Admin trong `@tie/web`), lột xác App Shell khóa cố định, font `Be Vietnam Pro` + `JetBrains Mono`, phân trang số (`8/10/20`) và Modal sticky Header/Footer; cập nhật CORS `:3002`, CI & Việt hóa `README.md`. | **HOÀN THÀNH** |
 | **Đợt 8 — Việt hóa Song ngữ (VI / EN) & Bối cảnh Việt Nam** | *Dự kiến* | Hiện thực hóa Giai đoạn 2 trong `GEMINI.md`: lớp đa ngôn ngữ `i18n` (Tiếng Việt / English) có công tắc chuyển mượt mà, chuyển đổi nội dung/đơn vị tiền tệ (`VNĐ` / `USD`) cho thị trường Ba Vì, Sóc Sơn, Lương Sơn, Đà Lạt, Bảo Lộc mà không phá vỡ bố cục Visual Freeze v1. | **KẾ HOẠCH** |
 | **Đợt 9 — Đóng gói Docker, CI/CD Production & Hồ sơ Khóa luận** | *Dự kiến* | Hoàn thiện `docker-compose.yml` chạy 1 lệnh cho cả 4 container (`postgis`, `ml`, `api`, `web`), kiểm thử hiệu năng/bảo mật cuối, xuất bộ biểu đồ thực nghiệm ML & kiến trúc phục vụ quyển báo cáo và slide bảo vệ khóa luận. | **KẾ HOẠCH** |
 
 ---
 
-## 2. Chỉ số Kỹ thuật & Thực nghiệm Đã Đạt Được (Đến hết Đợt 7)
+## 2. Chỉ số Kỹ thuật & Thực nghiệm Đã Đạt Được (Đến hết Đợt 6.5)
 
 ### A. Dữ liệu & Không gian (PostgreSQL 18 + PostGIS 3.6)
 - **17 bảng quan hệ & không gian**, **5 chỉ mục `GiST`** tăng tốc truy vấn `bbox` (`ST_Intersects`) và bán kính (`geom && ST_Expand(...)` + `ST_DWithin(::geography)`).
@@ -40,10 +41,10 @@
 - **Giải thích mô hình cục bộ (Local Explainability):** Tính `featureContributions` động theo từng thửa đất (ví dụ tăng độ dốc `slopeDeg = 28°` đẩy `Terrain Slope (DEM)` lên hạng #1 và tự đổi khuyến nghị móng sang `Pier & Beam`).
 
 ### C. Kiểm thử Tự động & CI/CD
-- **Node/TS (`build-and-lint`):** `build @tie/shared`, `lint` cả 3 workspace (`tsc --noEmit`), `build @tie/api`, `build @tie/web` -> **0 lỗi**.
+- **Node/TS (`build-and-lint`):** `build @tie/shared`, `lint` cả 4 workspace (`@tie/shared`, `@tie/api`, `@tie/web`, `@tie/admin`), `build @tie/api`, `build @tie/web` (`0` chunk Admin), `build @tie/admin` -> **0 lỗi**.
 - **Backend Tests (`@tie/api`):** `44/44` Jest Unit Tests (`7/7` suites) + `29/29` Supertest PostGIS & Live FastAPI E2E Tests (`7/7` suites) PASS.
 - **Python ML Tests (`ml-test`):** `4/4` `pytest services/ml/tests -v` PASS 100%.
-- **Live Browser E2E:** Kiểm định thực tế trên Chrome/MapLibre ở `1442×788`, `1200×720`, `390×844` (bao gồm toàn bộ Đợt 5A, 5B, Đợt 6 `/admin/*` và Đợt 7 `/my-evaluations` + `?compare=`) -> `0` lỗi Console, `0` Unhandled Rejection, `0px` tràn ngang.
+- **Live Browser E2E:** Kiểm định thực tế 4 tầng trên Chrome/MapLibre ở `1442×788`, `1200×720`, `390×844` (bao gồm Đợt 5A, 5B, Đợt 6, Đợt 7 và Đợt 6.5 `@tie/admin :3002` + `404` tại `@tie/web :3000/admin`) -> `0` lỗi Console, `0` Unhandled Rejection, `0px` tràn ngang.
 
 ---
 
@@ -65,6 +66,14 @@
   3. **Tủ hồ sơ cá nhân (`/my-evaluations`, alias `/account`):** API `GET /api/v1/land-evaluations/mine` & `GET /api/v1/estimator/mine` (`JwtAuthGuard`) kết nối `MyEvaluationsPage.tsx` 3 tab (`Land Evaluations` có `Compare Selected`, `Space Plans`, `Project Estimates`), gắn điều hướng nhanh từ `/tools`, `/tools/land-evaluator`, `/space-planner`.
 - **Báo cáo thực nghiệm chi tiết:** [docs/reports/PHASE_7_DEMO_ENHANCEMENTS_REPORT.md](file:///d:/WebsiteAppFullProject/TourismRealEstate/docs/reports/PHASE_7_DEMO_ENHANCEMENTS_REPORT.md)
 
+### Đợt 6.5 — Tách Workspace `@tie/admin` (`:3002`) & Tái thiết kế Chuẩn Dashboard — *ĐÃ HOÀN THÀNH*
+- **Mục tiêu:** Tách biệt hoàn toàn giao diện Quản trị vận hành khỏi Showroom public để giữ `@tie/web` tinh khiết ở mốc Visual Freeze v1 và xử lý triệt để 5 lỗi UI/UX Dashboard.
+- **Đã triển khai (`apps/admin/**`, `apps/web`, `apps/api/src/main.ts`, `.github/workflows/ci.yml`):**
+  - Tạo mới workspace `apps/admin` (`@tie/admin`, Vite + React 18 + TS + Tailwind CSS + MapLibre GL, cổng `3002`, proxy `/api -> http://127.0.0.1:3001`) với bộ font `Be Vietnam Pro` + `JetBrains Mono`, App Shell khóa cố định (`h-screen overflow-hidden`, Profile ghim đáy Sidebar `#0C310A`, Topbar `64px` live PostGIS/ML), Active tab đồng bộ 1 nguồn duy nhất từ `pathname`, phân trang đánh số (`AdminPagination.tsx`: `8/10/20`) và Modal Thêm/Sửa thửa đất có Header/Footer cố định.
+  - Gỡ sạch `apps/web/src/admin/**`, nhánh `/admin` trong `apps/web/src/App.tsx` và các hàm/kiểu admin-only trong `apps/web/src/api/{client,types}.ts`, khôi phục trang `404 NotFoundPage` trên `http://localhost:3000/admin`.
+  - Bổ sung CORS mặc định cho `:3002` trong `apps/api/src/main.ts`, cập nhật script `dev:admin` / `build:admin`, nối `build @tie/admin` vào CI và Việt hóa đầy đủ [README.md](file:///d:/WebsiteAppFullProject/TourismRealEstate/README.md).
+- **Báo cáo thực nghiệm chi tiết:** [docs/reports/PHASE_6_5_ADMIN_APP_REDESIGN_REPORT.md](file:///d:/WebsiteAppFullProject/TourismRealEstate/docs/reports/PHASE_6_5_ADMIN_APP_REDESIGN_REPORT.md)
+
 ### Đợt 8 — Việt hóa Song ngữ (VI / EN) & Bối cảnh Việt Nam
 - **Mục tiêu:** Hoàn thiện Giai đoạn 2 trong [GEMINI.md](file:///d:/WebsiteAppFullProject/TourismRealEstate/GEMINI.md#L28) với kiểm soát chặt để giữ nguyên thẩm mỹ Visual Freeze v1.
 - **Hạng mục triển khai:**
@@ -84,10 +93,11 @@
 ## 4. Danh mục Tài liệu Tham chiếu Liên quan
 
 - Quy chuẩn kiến trúc & FE Freeze: [GEMINI.md](file:///d:/WebsiteAppFullProject/TourismRealEstate/GEMINI.md)
-- Hướng dẫn cài đặt & chạy nhanh 3 tầng: [README.md](file:///d:/WebsiteAppFullProject/TourismRealEstate/README.md)
+- Hướng dẫn cài đặt & chạy nhanh 4 dịch vụ (Tiếng Việt): [README.md](file:///d:/WebsiteAppFullProject/TourismRealEstate/README.md)
 - Đặc tả kỹ thuật Backend PostGIS & ML (Đợt 1–4): [docs/BE_POSTGIS_ML_PLAN.md](file:///d:/WebsiteAppFullProject/TourismRealEstate/docs/BE_POSTGIS_ML_PLAN.md)
 - Báo cáo kiểm toán & vá 17 lỗi tiền Đợt 5: [docs/BE_ML_FULL_AUDIT_AND_FIX_PLAN.md](file:///d:/WebsiteAppFullProject/TourismRealEstate/docs/BE_ML_FULL_AUDIT_AND_FIX_PLAN.md)
 - Báo cáo kiểm định FE v1: [docs/FE_AUDIT_AND_FIX_PLAN.md](file:///d:/WebsiteAppFullProject/TourismRealEstate/docs/FE_AUDIT_AND_FIX_PLAN.md)
 - Báo cáo kết quả thực nghiệm Đợt 6 (Admin Portal & RBAC): [docs/reports/PHASE_6_ADMIN_RBAC_REPORT.md](file:///d:/WebsiteAppFullProject/TourismRealEstate/docs/reports/PHASE_6_ADMIN_RBAC_REPORT.md)
 - Báo cáo kết quả thực nghiệm Đợt 7 (So sánh Đa thửa đất, Xuất PDF A4 & Tủ Hồ sơ Cá nhân): [docs/reports/PHASE_7_DEMO_ENHANCEMENTS_REPORT.md](file:///d:/WebsiteAppFullProject/TourismRealEstate/docs/reports/PHASE_7_DEMO_ENHANCEMENTS_REPORT.md)
+- Báo cáo kết quả thực nghiệm Đợt 6.5 (Tách Workspace `@tie/admin` Cổng `3002` & Tái thiết kế Dashboard): [docs/reports/PHASE_6_5_ADMIN_APP_REDESIGN_REPORT.md](file:///d:/WebsiteAppFullProject/TourismRealEstate/docs/reports/PHASE_6_5_ADMIN_APP_REDESIGN_REPORT.md)
 - Checklist gốc 7 section Trang chủ: [list-todo/00_PROJECT_ROADMAP_AND_CHECKLIST.md](file:///d:/WebsiteAppFullProject/TourismRealEstate/list-todo/00_PROJECT_ROADMAP_AND_CHECKLIST.md)
