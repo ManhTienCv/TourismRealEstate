@@ -10,6 +10,8 @@
   "scripts": {
     "postinstall": "npm run db:generate --if-present",
     "dev": "npm run dev --workspaces --if-present",
+    "dev:all": "node scripts/dev-all.mjs",
+    "dev:all:clean": "node scripts/dev-all.mjs --clean",
     "dev:web": "npm run dev --workspace=@tie/web",
     "dev:admin": "npm run dev --workspace=@tie/admin",
     "dev:api": "npm run dev --workspace=@tie/api",

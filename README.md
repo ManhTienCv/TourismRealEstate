@@ -13,8 +13,8 @@ Hệ thống kết hợp **Digital Showroom** tối giản chuẩn editorial v�
 | **Public Showroom & WebGIS** (`apps/web`, `@tie/web`) | React 18, Vite, Tailwind CSS, Framer Motion, MapLibre GL, Zustand | `3000` | Showroom 8 Giải pháp nhà ở, 8 Mẫu TIE Standards, 112 dự án Portfolio bản đồ/lưới, 14 khu đất Developments, 100 bài Guides, 12 bài Land Report, Space Planner, Quiz 21 bước, công cụ **AI & GIS Land Evaluator** (`/tools/land-evaluator`), so sánh 2–3 thửa đất (`?compare=`), xuất PDF A4 và Tủ hồ sơ cá nhân (`/my-evaluations`). |
 | **Operations Admin Console** (`apps/admin`, `@tie/admin`) | React 18, Vite, Tailwind CSS, MapLibre GL (`Be Vietnam Pro` + `JetBrains Mono`) | `3002` | Cổng quản trị tách riêng bảo vệ bằng RBAC `ADMIN`: Tổng quan KPI & sức khỏe PostGIS/ML thời gian thực, quản lý & xuất CSV chống Formula Injection cho Leads/Estimates, tra cứu lịch sử AI Evaluations và CRUD thửa đất quy hoạch GIS đồng bộ PostGIS `Point` + `Polygon`. |
 | **Backend API** (`apps/api`, `@tie/api`) | NestJS 10, Prisma 5, Swagger/OpenAPI, JWT Refresh Rotation | `3001` | 46+ endpoint REST tại `/api/v1` (Swagger tại `/api/docs`), truy vấn không gian PostGIS `bbox` & `ST_DWithin` có chỉ mục `GiST`, phân quyền `JwtAuthGuard` + `RolesGuard`, điều phối gọi ML kèm cơ chế Deterministic Geotech Fallback tự động. |
-| **Spatial ML Engine** (`services/ml`) | Python 3.11+, FastAPI, scikit-learn, pandas, joblib | `8000` | Tập dữ liệu `5,200` thửa đất vùng ven (Ba Vì, Sóc Sơn, Lương Sơn, Đà Lạt, Bảo Lộc, Catskills, Hudson) huấn luyện 3 mô hình: `RandomForestRegressor` (`R² = 0.9279`), `RandomForestClassifier` (`Top-3 = 98.65%`), `GradientBoostingRegressor` (`MAPE = 2.73% < 5%`) kèm giải thích đặc trưng cục bộ (`featureContributions`). |
-| **Cơ sở dữ liệu Không gian** | PostgreSQL `18` + PostGIS `3.6` | `5432` | 17 bảng quan hệ & không gian, 5 chỉ mục `GiST` (WGS84 `SRID 4326`) và bộ seed idempotent 5 pha. |
+| **Spatial ML Engine** (`services/ml`) | Python 3.11+, FastAPI, scikit-learn, XGBoost, LightGBM, SHAP, joblib | `8000` | Tập dữ liệu `5,200` thửa đất vùng ven đối chứng 4 thuật toán theo `GroupKFold(5)` (`LightGBM`: `Acc = 86.17%`, `R² = 0.9387`, `ROC-AUC = 0.9659`), đề xuất `240` kịch bản (`Top-3 = 98.75%`), `GradientBoostingRegressor` (`MAPE = 2.65% < 5%`) và giải thích cục bộ `shap.TreeExplainer` tiếng Việt. |
+| **Cơ sở dữ liệu Không gian** | PostgreSQL `18` + PostGIS `3.6` | `5432` | 18 bảng quan hệ & không gian (gồm `gis_reference_features` 105 đối tượng 5 lớp), 6 chỉ mục `GiST` (WGS84 `SRID 4326`) và bộ seed idempotent 6 pha. |
 | **Gói dùng chung** (`packages/shared`, `@tie/shared`) | TypeScript | — | Định nghĩa kiểu miền dữ liệu, cấu trúc seed chuẩn và công thức dự toán Pro-Forma dùng chung. |
 
 ---
@@ -77,9 +77,27 @@ npm run ml:train
 
 ---
 
-## 4. Thứ tự Khởi chạy Hệ thống Cục bộ (4 Terminal Song song)
+## 4. Khởi chạy Hệ thống Cục bộ (Khuyên dùng: 1 Lệnh Duy nhất)
 
-Đảm bảo dịch vụ **PostgreSQL 18** đã chạy sẵn trên máy, sau đó mở **4 cửa sổ Terminal** tại thư mục gốc dự án theo đúng thứ tự sau:
+Đảm bảo dịch vụ **PostgreSQL 18** đã chạy sẵn trên máy.
+
+### Cách 1 (Khuyên dùng) — Chạy trọn bộ 4 dịch vụ bằng 1 lệnh duy nhất trên CMD / PowerShell
+
+Mở **1 cửa sổ CMD** (hoặc PowerShell) tại thư mục gốc dự án rồi chạy:
+
+```cmd
+start-tie
+```
+
+*(Hoặc click đúp trực tiếp file `start-tie.bat`, hoặc chạy `npm run dev:all`)*
+
+- **Tùy chọn mở rộng hữu ích:**
+  - `start-tie --clean` (hoặc `npm run dev:all:clean`): tự động tắt các tiến trình cũ đang chiếm cổng `8000 / 3001 / 3000 / 3002` trước khi khởi động lại.
+  - `start-tie --open`: tự động mở trình duyệt vào công cụ WebGIS `/tools/land-evaluator` sau khi cả 4 dịch vụ sẵn sàng.
+  - `start-tie --ml-reload`: bật chế độ hot-reload (`uvicorn --reload`) cho Python ML khi đang chỉnh sửa code ML.
+- **Tắt toàn bộ hệ thống:** chỉ cần nhấn **`Ctrl + C`** ngay trong cửa sổ CMD đó — script tự động dọn sạch cả 4 cây tiến trình (`ML:8000`, `API:3001`, `WEB:3000`, `ADMIN:3002`) để tránh lỗi `EADDRINUSE :::3001` hay khóa DLL Prisma.
+
+### Cách 2 — Chạy rời từng Terminal (Khi cần debug riêng từng dịch vụ)
 
 1. **Terminal 1 — Python ML Engine (Cổng `8000`):**
    ```powershell
@@ -128,13 +146,13 @@ npm run lint
 # Build trọn bộ 4 workspace (dừng dev:api trước nếu chạy trên Windows để tránh khóa Prisma DLL)
 npm run build
 
-# Chạy bộ Jest Unit Tests không cần DB (44 tests / 7 suites — tương thích CI)
+# Chạy bộ Jest Unit Tests không cần DB (47 tests / 8 suites — tương thích CI)
 npm run test:api
 
-# Chạy bộ Supertest E2E trên PostgreSQL 18 + PostGIS 3.6 (29 tests / 7 suites)
+# Chạy bộ Supertest E2E trên PostgreSQL 18 + PostGIS 3.6 (34 tests / 8 suites)
 npm run test:api:e2e
 
-# Chạy bộ kiểm thử Python ML (4 tests — kiểm tra tập 5,200 mẫu, MAPE < 5%, FastAPI)
+# Chạy bộ kiểm thử Python ML (8 tests — đối chứng 4 mô hình, SHAP TreeExplainer, MAPE < 5%)
 $env:PYTHONPATH="services/ml"; .\services\ml\.venv\Scripts\python.exe -m pytest services/ml/tests -v
 ```
 
@@ -149,3 +167,6 @@ $env:PYTHONPATH="services/ml"; .\services\ml\.venv\Scripts\python.exe -m pytest 
 - **Báo cáo Nghiệm thu Đợt 6 (Admin RBAC):** [docs/reports/PHASE_6_ADMIN_RBAC_REPORT.md](docs/reports/PHASE_6_ADMIN_RBAC_REPORT.md)
 - **Báo cáo Nghiệm thu Đợt 7 (So sánh Thửa đất, PDF A4 & Tủ Hồ sơ):** [docs/reports/PHASE_7_DEMO_ENHANCEMENTS_REPORT.md](docs/reports/PHASE_7_DEMO_ENHANCEMENTS_REPORT.md)
 - **Báo cáo Nghiệm thu Đợt 6.5 (Tách Workspace `@tie/admin :3002` & Redesign):** [docs/reports/PHASE_6_5_ADMIN_APP_REDESIGN_REPORT.md](docs/reports/PHASE_6_5_ADMIN_APP_REDESIGN_REPORT.md)
+- **Báo cáo Nghiệm thu Đợt 8 (Song ngữ `EN | VI`, Quy đổi `USD | VNĐ` & Bối cảnh Việt Nam):** [docs/reports/PHASE_8_BILINGUAL_VN_CONTEXT_REPORT.md](docs/reports/PHASE_8_BILINGUAL_VN_CONTEXT_REPORT.md)
+- **Báo cáo Nghiệm thu Đợt 9.1 (PostGIS Spatial Extraction, 4 Thuật toán ML & `shap.TreeExplainer`):** [docs/reports/PHASE_9_1_POSTGIS_ML_SHAP_REPORT.md](docs/reports/PHASE_9_1_POSTGIS_ML_SHAP_REPORT.md)
+- **Báo cáo Nghiệm thu Đợt 9.2 (UI Vẽ Đa giác WebGIS, Biểu đồ SHAP Hai Chiều & Vá QA 8.5):** [docs/reports/PHASE_9_2_WEBGIS_POLYGON_SHAP_UI_REPORT.md](docs/reports/PHASE_9_2_WEBGIS_POLYGON_SHAP_UI_REPORT.md)
