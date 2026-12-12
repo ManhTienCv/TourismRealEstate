@@ -432,16 +432,28 @@ export const SpacePlannerPage: React.FC = () => {
     if (!latStr || !lngStr) {
       return {
         valid: false,
-        error: 'Please enter both latitude and longitude, or leave both blank.',
+        error: isVi
+          ? 'Vui lòng nhập đầy đủ cả vĩ độ và kinh độ, hoặc để trống cả hai ô.'
+          : 'Please enter both latitude and longitude, or leave both blank.',
       };
     }
     const lat = Number(latStr);
     const lng = Number(lngStr);
     if (!Number.isFinite(lat) || lat < -90 || lat > 90) {
-      return { valid: false, error: 'Latitude must be a number between -90 and 90.' };
+      return {
+        valid: false,
+        error: isVi
+          ? 'Vĩ độ (Latitude) phải là số hợp lệ trong khoảng từ -90 đến 90.'
+          : 'Latitude must be a number between -90 and 90.',
+      };
     }
     if (!Number.isFinite(lng) || lng < -180 || lng > 180) {
-      return { valid: false, error: 'Longitude must be a number between -180 and 180.' };
+      return {
+        valid: false,
+        error: isVi
+          ? 'Kinh độ (Longitude) phải là số hợp lệ trong khoảng từ -180 đến 180.'
+          : 'Longitude must be a number between -180 and 180.',
+      };
     }
     return { valid: true, latitude: lat, longitude: lng };
   };
@@ -451,7 +463,9 @@ export const SpacePlannerPage: React.FC = () => {
     const trimmedName = planName.trim() || `${activeStandard.title} Concept`;
     const coordCheck = parseCoordinateInputs();
     if (!coordCheck.valid) {
-      setErrorMessage(coordCheck.error || 'Invalid coordinates.');
+      setErrorMessage(
+        coordCheck.error || (isVi ? 'Tọa độ không hợp lệ.' : 'Invalid coordinates.')
+      );
       return;
     }
 
@@ -476,7 +490,11 @@ export const SpacePlannerPage: React.FC = () => {
           ...prev.filter((item) => item.id !== updated.id),
         ]);
         hydrateFromPlan(updated);
-        setStatusMessage(`Updated "${updated.name}" (${updated.computedSqft.toLocaleString()} sqft).`);
+        setStatusMessage(
+          isVi
+            ? `Đã cập nhật bản vẽ "${updated.name}" (${updated.computedSqft.toLocaleString('vi-VN')} sqft · ${Math.round(updated.computedSqft * 0.092903).toLocaleString('vi-VN')} m²).`
+            : `Updated "${updated.name}" (${updated.computedSqft.toLocaleString()} sqft).`
+        );
       } else {
         const created = await apiClient.createSpacePlan({
           name: trimmedName,
@@ -491,7 +509,11 @@ export const SpacePlannerPage: React.FC = () => {
         });
         setSavedPlans((prev) => [created, ...prev.filter((item) => item.id !== created.id)]);
         hydrateFromPlan(created);
-        setStatusMessage(`Saved "${created.name}" to your TIE account.`);
+        setStatusMessage(
+          isVi
+            ? `Đã lưu bản vẽ "${created.name}" vào tài khoản TIE của bạn.`
+            : `Saved "${created.name}" to your TIE account.`
+        );
       }
     } catch (err) {
       if (err instanceof ApiHttpError && err.status === 401) {
@@ -500,7 +522,11 @@ export const SpacePlannerPage: React.FC = () => {
         return;
       }
       setErrorMessage(
-        err instanceof Error ? err.message : 'Unable to save Space Plan right now.'
+        err instanceof Error
+          ? err.message
+          : isVi
+            ? 'Không thể lưu bản vẽ Space Plan vào lúc này.'
+            : 'Unable to save Space Plan right now.'
       );
     } finally {
       setIsSaving(false);
@@ -529,7 +555,7 @@ export const SpacePlannerPage: React.FC = () => {
         }
         return next;
       });
-      setStatusMessage('Saved plan deleted.');
+      setStatusMessage(isVi ? 'Đã xóa bản vẽ đã lưu.' : 'Saved plan deleted.');
     } catch (err) {
       if (err instanceof ApiHttpError && err.status === 401) {
         clearAuthTokens();
@@ -537,7 +563,11 @@ export const SpacePlannerPage: React.FC = () => {
         return;
       }
       setErrorMessage(
-        err instanceof Error ? err.message : 'Unable to delete Space Plan right now.'
+        err instanceof Error
+          ? err.message
+          : isVi
+            ? 'Không thể xóa bản vẽ Space Plan vào lúc này.'
+            : 'Unable to delete Space Plan right now.'
       );
     } finally {
       setIsDeletingId(null);

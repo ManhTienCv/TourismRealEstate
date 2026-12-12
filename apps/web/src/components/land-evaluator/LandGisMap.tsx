@@ -4,8 +4,8 @@ import * as maplibregl from 'maplibre-gl';
 import maplibreWorkerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url';
 import type { GeoJSONSource, Map as MapLibreMap, MapMouseEvent } from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
-import { Crosshair, LocateFixed, Maximize2 } from 'lucide-react';
-import type { LandParcelDto } from '../../api/types';
+import { Check, Crosshair, LocateFixed, Maximize2, Pentagon, Trash2, Undo2 } from 'lucide-react';
+import type { GeoJsonPolygon, LandParcelDto } from '../../api/types';
 import { useLocale } from '../../i18n';
 import {
   applyHutsPastelTheme,
@@ -19,6 +19,8 @@ const POLYGON_SOURCE_ID = 'tie-land-polygons';
 const POINT_SOURCE_ID = 'tie-land-points';
 const CUSTOM_PIN_SOURCE_ID = 'tie-land-custom-pin';
 const RADIUS_SOURCE_ID = 'tie-land-radius';
+const DRAWN_POLY_SOURCE_ID = 'tie-drawn-polygon';
+const DRAWN_VERTICES_SOURCE_ID = 'tie-drawn-vertices';
 
 const LAYER_POLY_FILL = 'tie-land-poly-fill';
 const LAYER_POLY_LINE = 'tie-land-poly-line';
@@ -27,6 +29,9 @@ const LAYER_POINT_DOT = 'tie-land-point-dot';
 const LAYER_CUSTOM_PIN = 'tie-land-custom-pin-dot';
 const LAYER_RADIUS_FILL = 'tie-land-radius-fill';
 const LAYER_RADIUS_LINE = 'tie-land-radius-line';
+const LAYER_DRAWN_FILL = 'tie-drawn-poly-fill';
+const LAYER_DRAWN_LINE = 'tie-drawn-poly-line';
+const LAYER_DRAWN_VERTICES = 'tie-drawn-poly-vertices';
 
 export interface LandGisMapProps {
   parcels: LandParcelDto[];
@@ -37,8 +42,17 @@ export interface LandGisMapProps {
   evaluatedParcel?: LandParcelDto | null;
   radiusCenter?: { lat: number; lng: number } | null;
   radiusKm?: number | null;
+  isDrawingPolygon?: boolean;
+  drawnVertices?: [number, number][];
+  drawnPolygonGeoJson?: GeoJsonPolygon | null;
+  isExtractingSpatial?: boolean;
   onSelectParcel: (parcel: LandParcelDto) => void;
   onPickCustomCoords: (coords: { lat: number; lng: number }) => void;
+  onToggleDrawPolygon?: () => void;
+  onAddPolygonVertex?: (vertex: [number, number]) => void;
+  onUndoPolygonVertex?: () => void;
+  onClearDrawnPolygon?: () => void;
+  onFinishDrawPolygon?: () => void;
 }
 
 function buildFallbackPolygon(lat: number, lng: number, areaM2: number): GeoJSON.Polygon {
@@ -194,6 +208,82 @@ function customPinToGeoJson(
   };
 }
 
+function drawnShapeToGeoJson(
+  vertices: [number, number][],
+  completedPolygon: GeoJsonPolygon | null
+): GeoJSON.FeatureCollection<GeoJSON.Geometry> {
+  if (completedPolygon) {
+    return {
+      type: 'FeatureCollection',
+      features: [
+        {
+          type: 'Feature',
+          geometry: completedPolygon as unknown as GeoJSON.Polygon,
+          properties: { completed: true },
+        },
+      ],
+    };
+  }
+  if (vertices.length >= 3) {
+    const ring = [...vertices, vertices[0]];
+    return {
+      type: 'FeatureCollection',
+      features: [
+        {
+          type: 'Feature',
+          geometry: {
+            type: 'Polygon',
+            coordinates: [ring],
+          },
+          properties: { completed: false },
+        },
+      ],
+    };
+  }
+  if (vertices.length === 2) {
+    return {
+      type: 'FeatureCollection',
+      features: [
+        {
+          type: 'Feature',
+          geometry: {
+            type: 'LineString',
+            coordinates: vertices,
+          },
+          properties: { completed: false },
+        },
+      ],
+    };
+  }
+  return { type: 'FeatureCollection', features: [] };
+}
+
+function drawnVerticesToGeoJson(
+  vertices: [number, number][],
+  completedPolygon: GeoJsonPolygon | null
+): GeoJSON.FeatureCollection<GeoJSON.Point> {
+  const sourcePoints: [number, number][] =
+    vertices.length > 0
+      ? vertices
+      : completedPolygon?.coordinates?.[0]
+        ? (completedPolygon.coordinates[0].slice(0, -1) as [number, number][])
+        : [];
+  return {
+    type: 'FeatureCollection',
+    features: sourcePoints.map((coord, idx) => ({
+      type: 'Feature',
+      geometry: {
+        type: 'Point',
+        coordinates: coord,
+      },
+      properties: {
+        vertexIndex: idx,
+        isFirst: idx === 0,
+      },
+    })),
+  };
+}
+
 export const LandGisMap: React.FC<LandGisMapProps> = ({
   parcels,
   selectedParcelCode,
@@ -203,14 +293,24 @@ export const LandGisMap: React.FC<LandGisMapProps> = ({
   evaluatedParcel,
   radiusCenter,
   radiusKm,
+  isDrawingPolygon = false,
+  drawnVertices = [],
+  drawnPolygonGeoJson = null,
+  isExtractingSpatial = false,
   onSelectParcel,
   onPickCustomCoords,
+  onToggleDrawPolygon,
+  onAddPolygonVertex,
+  onUndoPolygonVertex,
+  onClearDrawnPolygon,
+  onFinishDrawPolygon,
 }) => {
   const { locale } = useLocale();
   const isVi = locale === 'vi';
   const containerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<MapLibreMap | null>(null);
   const popupRef = useRef<maplibregl.Popup | null>(null);
+  const lastVertexClickRef = useRef<{ lng: number; lat: number; ts: number } | null>(null);
   const [isMapReady, setIsMapReady] = useState(false);
 
   const localeRef = useRef(locale);
@@ -219,10 +319,14 @@ export const LandGisMap: React.FC<LandGisMapProps> = ({
   parcelsRef.current = parcels;
   const inputModeRef = useRef(inputMode);
   inputModeRef.current = inputMode;
+  const isDrawingPolygonRef = useRef(isDrawingPolygon);
+  isDrawingPolygonRef.current = isDrawingPolygon;
   const onSelectParcelRef = useRef(onSelectParcel);
   onSelectParcelRef.current = onSelectParcel;
   const onPickCustomCoordsRef = useRef(onPickCustomCoords);
   onPickCustomCoordsRef.current = onPickCustomCoords;
+  const onAddPolygonVertexRef = useRef(onAddPolygonVertex);
+  onAddPolygonVertexRef.current = onAddPolygonVertex;
 
   const polygonGeoJson = useMemo(
     () => parcelsToPolygonGeoJson(parcels, selectedParcelCode, evaluatedParcel),
@@ -239,6 +343,14 @@ export const LandGisMap: React.FC<LandGisMapProps> = ({
     }
     return { type: 'FeatureCollection' as const, features: [] };
   }, [radiusCenter, radiusKm]);
+  const drawnShapeGeoJson = useMemo(
+    () => drawnShapeToGeoJson(drawnVertices, drawnPolygonGeoJson),
+    [drawnVertices, drawnPolygonGeoJson]
+  );
+  const drawnVerticesGeoJson = useMemo(
+    () => drawnVerticesToGeoJson(drawnVertices, drawnPolygonGeoJson),
+    [drawnVertices, drawnPolygonGeoJson]
+  );
 
   const polygonGeoRef = useRef(polygonGeoJson);
   polygonGeoRef.current = polygonGeoJson;
@@ -248,6 +360,10 @@ export const LandGisMap: React.FC<LandGisMapProps> = ({
   customPinRef.current = customPinGeoJson;
   const radiusGeoRef = useRef(radiusGeoJson);
   radiusGeoRef.current = radiusGeoJson;
+  const drawnShapeRef = useRef(drawnShapeGeoJson);
+  drawnShapeRef.current = drawnShapeGeoJson;
+  const drawnVerticesRef = useRef(drawnVerticesGeoJson);
+  drawnVerticesRef.current = drawnVerticesGeoJson;
 
   // Mount MapLibre GL instance once
   useEffect(() => {
@@ -302,6 +418,18 @@ export const LandGisMap: React.FC<LandGisMapProps> = ({
         map.addSource(CUSTOM_PIN_SOURCE_ID, {
           type: 'geojson',
           data: customPinRef.current,
+        });
+      }
+      if (!map.getSource(DRAWN_POLY_SOURCE_ID)) {
+        map.addSource(DRAWN_POLY_SOURCE_ID, {
+          type: 'geojson',
+          data: drawnShapeRef.current,
+        });
+      }
+      if (!map.getSource(DRAWN_VERTICES_SOURCE_ID)) {
+        map.addSource(DRAWN_VERTICES_SOURCE_ID, {
+          type: 'geojson',
+          data: drawnVerticesRef.current,
         });
       }
 
@@ -416,6 +544,45 @@ export const LandGisMap: React.FC<LandGisMapProps> = ({
           },
         });
       }
+
+      if (!map.getLayer(LAYER_DRAWN_FILL)) {
+        map.addLayer({
+          id: LAYER_DRAWN_FILL,
+          type: 'fill',
+          source: DRAWN_POLY_SOURCE_ID,
+          paint: {
+            'fill-color': '#4A772F',
+            'fill-opacity': ['case', ['==', ['get', 'completed'], true], 0.34, 0.2],
+          },
+        });
+      }
+
+      if (!map.getLayer(LAYER_DRAWN_LINE)) {
+        map.addLayer({
+          id: LAYER_DRAWN_LINE,
+          type: 'line',
+          source: DRAWN_POLY_SOURCE_ID,
+          paint: {
+            'line-color': '#0C310A',
+            'line-width': 2.6,
+            'line-dasharray': [3, 2],
+          },
+        });
+      }
+
+      if (!map.getLayer(LAYER_DRAWN_VERTICES)) {
+        map.addLayer({
+          id: LAYER_DRAWN_VERTICES,
+          type: 'circle',
+          source: DRAWN_VERTICES_SOURCE_ID,
+          paint: {
+            'circle-radius': ['case', ['==', ['get', 'isFirst'], true], 7, 5.5],
+            'circle-color': ['case', ['==', ['get', 'isFirst'], true], '#4A772F', '#B4432C'],
+            'circle-stroke-width': 2.5,
+            'circle-stroke-color': '#FFFDF6',
+          },
+        });
+      }
     };
 
     map.on('style.load', () => {
@@ -452,6 +619,10 @@ export const LandGisMap: React.FC<LandGisMapProps> = ({
     popupRef.current = hoverPopup;
 
     const handleEnterParcel = (e: MapMouseEvent) => {
+      if (isDrawingPolygonRef.current) {
+        map.getCanvas().style.cursor = 'crosshair';
+        return;
+      }
       if (inputModeRef.current === 'catalog') {
         map.getCanvas().style.cursor = 'pointer';
       }
@@ -482,7 +653,8 @@ export const LandGisMap: React.FC<LandGisMapProps> = ({
       hoverPopup.setLngLat([matched.longitude, matched.latitude]).setHTML(html).addTo(map);
     };
     const handleLeaveParcel = () => {
-      map.getCanvas().style.cursor = inputModeRef.current === 'custom' ? 'crosshair' : '';
+      map.getCanvas().style.cursor =
+        isDrawingPolygonRef.current || inputModeRef.current === 'custom' ? 'crosshair' : '';
       hoverPopup.remove();
     };
 
@@ -492,6 +664,38 @@ export const LandGisMap: React.FC<LandGisMapProps> = ({
     }
 
     map.on('click', (e: MapMouseEvent) => {
+      if (isDrawingPolygonRef.current) {
+        const rawLng = e.lngLat?.lng;
+        const rawLat = e.lngLat?.lat;
+        if (
+          typeof rawLng !== 'number' ||
+          typeof rawLat !== 'number' ||
+          !Number.isFinite(rawLng) ||
+          !Number.isFinite(rawLat) ||
+          rawLng < -180 ||
+          rawLng > 180 ||
+          rawLat < -90 ||
+          rawLat > 90
+        ) {
+          return;
+        }
+        const lng = Number(rawLng.toFixed(6));
+        const lat = Number(rawLat.toFixed(6));
+        const now = Date.now();
+        const prev = lastVertexClickRef.current;
+        if (
+          prev &&
+          now - prev.ts < 280 &&
+          Math.abs(lng - prev.lng) < 1e-5 &&
+          Math.abs(lat - prev.lat) < 1e-5
+        ) {
+          return;
+        }
+        lastVertexClickRef.current = { lng, lat, ts: now };
+        onAddPolygonVertexRef.current?.([lng, lat]);
+        return;
+      }
+
       if (inputModeRef.current === 'custom') {
         onPickCustomCoordsRef.current({
           lat: Number(e.lngLat.lat.toFixed(6)),
@@ -534,12 +738,18 @@ export const LandGisMap: React.FC<LandGisMapProps> = ({
     };
   }, []);
 
-  // Sync cursor style when switching inputMode
+  // Sync cursor & doubleClickZoom when switching inputMode / Draw Polygon mode
   useEffect(() => {
     const map = mapRef.current;
     if (!map || !isMapReady) return;
-    map.getCanvas().style.cursor = inputMode === 'custom' ? 'crosshair' : '';
-  }, [inputMode, isMapReady]);
+    map.getCanvas().style.cursor = isDrawingPolygon || inputMode === 'custom' ? 'crosshair' : '';
+    if (isDrawingPolygon) {
+      popupRef.current?.remove();
+      map.doubleClickZoom.disable();
+    } else {
+      map.doubleClickZoom.enable();
+    }
+  }, [inputMode, isDrawingPolygon, isMapReady]);
 
   // Sync GeoJSON sources reactively
   useEffect(() => {
@@ -549,7 +759,19 @@ export const LandGisMap: React.FC<LandGisMapProps> = ({
     (map.getSource(POINT_SOURCE_ID) as GeoJSONSource | undefined)?.setData(pointGeoJson);
     (map.getSource(CUSTOM_PIN_SOURCE_ID) as GeoJSONSource | undefined)?.setData(customPinGeoJson);
     (map.getSource(RADIUS_SOURCE_ID) as GeoJSONSource | undefined)?.setData(radiusGeoJson);
-  }, [polygonGeoJson, pointGeoJson, customPinGeoJson, radiusGeoJson, isMapReady]);
+    (map.getSource(DRAWN_POLY_SOURCE_ID) as GeoJSONSource | undefined)?.setData(drawnShapeGeoJson);
+    (map.getSource(DRAWN_VERTICES_SOURCE_ID) as GeoJSONSource | undefined)?.setData(
+      drawnVerticesGeoJson
+    );
+  }, [
+    polygonGeoJson,
+    pointGeoJson,
+    customPinGeoJson,
+    radiusGeoJson,
+    drawnShapeGeoJson,
+    drawnVerticesGeoJson,
+    isMapReady,
+  ]);
 
   // Fly/fit bounds when region changes
   useEffect(() => {
@@ -602,6 +824,14 @@ export const LandGisMap: React.FC<LandGisMapProps> = ({
   const handleFocusSelected = () => {
     const map = mapRef.current;
     if (!map) return;
+    if (drawnPolygonGeoJson?.coordinates?.[0]?.length) {
+      const bounds = new maplibregl.LngLatBounds();
+      for (const pt of drawnPolygonGeoJson.coordinates[0]) {
+        bounds.extend([pt[0], pt[1]]);
+      }
+      map.fitBounds(bounds, { padding: 72, maxZoom: 16.2, duration: 600 });
+      return;
+    }
     if (inputMode === 'custom' && customCoords) {
       map.flyTo({ center: [customCoords.lng, customCoords.lat], zoom: 15.5, duration: 600 });
       return;
@@ -619,54 +849,151 @@ export const LandGisMap: React.FC<LandGisMapProps> = ({
     map.flyTo({ center: regionCfg.center, zoom: regionCfg.zoom, duration: 650 });
   };
 
+  const showPolygonActions = isDrawingPolygon || drawnVertices.length > 0 || Boolean(drawnPolygonGeoJson);
+
   return (
     <div
+      data-testid="land-gis-map"
       data-lenis-prevent
       className="relative w-full h-[420px] sm:h-[480px] lg:h-[560px] rounded-[20px] [overflow:clip] border border-[#D0D4C8] bg-[#FAF9F5]"
     >
       <div ref={containerRef} className="absolute inset-0 w-full h-full" />
 
-      {/* Top-Left Mode Indicator & Camera Controls */}
-      <div className="absolute top-3.5 left-3.5 z-10 flex flex-wrap items-center gap-2 max-w-[calc(100%-56px)]">
-        <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FFFDF6]/95 backdrop-blur-sm border border-[#D0D4C8] px-3.5 py-1.5 text-[12px] font-medium text-[#0C310A] shadow-sm">
-          {inputMode === 'custom' ? (
-            <>
-              <Crosshair className="w-3.5 h-3.5 text-[#B4432C]" aria-hidden="true" />
+      {/* Top-Left Mode Indicator, Draw Polygon & Camera Controls */}
+      <div className="absolute top-3.5 left-3.5 z-10 flex flex-col items-start gap-2 max-w-[calc(100%-56px)]">
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FFFDF6]/95 backdrop-blur-sm border border-[#D0D4C8] px-3.5 py-1.5 text-[12px] font-medium text-[#0C310A] shadow-sm">
+            {isDrawingPolygon ? (
+              <>
+                <Pentagon className="w-3.5 h-3.5 text-[#4A772F]" aria-hidden="true" />
+                <span>
+                  {isVi
+                    ? `Đang vẽ ranh giới (${drawnVertices.length} đỉnh) · Click thêm góc thửa đất`
+                    : `Drawing parcel (${drawnVertices.length} vertices) · Click map corners`}
+                </span>
+              </>
+            ) : inputMode === 'custom' ? (
+              <>
+                <Crosshair className="w-3.5 h-3.5 text-[#B4432C]" aria-hidden="true" />
+                <span>
+                  {isVi
+                    ? 'Click bất kỳ điểm nào trên bản đồ để chấm tọa độ thẩm định'
+                    : 'Click anywhere on map to drop evaluation pin'}
+                </span>
+              </>
+            ) : (
+              <>
+                <span className="w-2.5 h-2.5 rounded-full bg-[#57772E]" aria-hidden="true" />
+                <span>
+                  {isVi
+                    ? `${parcels.length} thửa đất PostGIS · Click vào đa giác để chọn`
+                    : `${parcels.length} PostGIS parcels visible · Click a parcel polygon`}
+                </span>
+              </>
+            )}
+          </span>
+
+          {onToggleDrawPolygon && (
+            <button
+              type="button"
+              data-testid="toggle-draw-polygon-btn"
+              onClick={onToggleDrawPolygon}
+              className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-[12px] font-medium transition-colors cursor-pointer shadow-sm ${
+                isDrawingPolygon
+                  ? 'bg-[#0C310A] text-[#D5E798] border-[#0C310A]'
+                  : 'bg-[#FFFDF6]/95 hover:bg-[#D5E798] text-[#0C310A] border-[#D0D4C8]'
+              }`}
+            >
+              <Pentagon className="w-3.5 h-3.5" aria-hidden="true" />
               <span>
-                {isVi
-                  ? 'Click bất kỳ điểm nào trên bản đồ để chấm tọa độ thẩm định'
-                  : 'Click anywhere on map to drop evaluation pin'}
+                {isDrawingPolygon
+                  ? isVi
+                    ? 'Đang vẽ đa giác'
+                    : 'Drawing Polygon'
+                  : isVi
+                    ? 'Vẽ đa giác'
+                    : 'Draw Polygon'}
               </span>
-            </>
-          ) : (
-            <>
-              <span className="w-2.5 h-2.5 rounded-full bg-[#57772E]" aria-hidden="true" />
-              <span>
-                {isVi
-                  ? `${parcels.length} thửa đất PostGIS · Click vào đa giác để chọn`
-                  : `${parcels.length} PostGIS parcels visible · Click a parcel polygon`}
-              </span>
-            </>
+            </button>
           )}
-        </span>
 
-        <button
-          type="button"
-          onClick={handleFocusSelected}
-          className="inline-flex items-center gap-1.5 rounded-full bg-[#FFFDF6]/95 hover:bg-[#D5E798] border border-[#D0D4C8] px-3 py-1.5 text-[12px] font-medium text-[#0C310A] transition-colors cursor-pointer shadow-sm"
-        >
-          <LocateFixed className="w-3.5 h-3.5" aria-hidden="true" />
-          <span>{isVi ? 'Phóng tới thửa' : 'Zoom to Parcel'}</span>
-        </button>
+          <button
+            type="button"
+            onClick={handleFocusSelected}
+            className="inline-flex items-center gap-1.5 rounded-full bg-[#FFFDF6]/95 hover:bg-[#D5E798] border border-[#D0D4C8] px-3 py-1.5 text-[12px] font-medium text-[#0C310A] transition-colors cursor-pointer shadow-sm"
+          >
+            <LocateFixed className="w-3.5 h-3.5" aria-hidden="true" />
+            <span>{isVi ? 'Phóng tới thửa' : 'Zoom to Parcel'}</span>
+          </button>
 
-        <button
-          type="button"
-          onClick={handleResetView}
-          className="inline-flex items-center gap-1.5 rounded-full bg-[#FFFDF6]/95 hover:bg-[#D5E798] border border-[#D0D4C8] px-3 py-1.5 text-[12px] font-medium text-[#0C310A] transition-colors cursor-pointer shadow-sm"
-        >
-          <Maximize2 className="w-3.5 h-3.5" aria-hidden="true" />
-          <span>{isVi ? 'Toàn vùng' : 'Region View'}</span>
-        </button>
+          <button
+            type="button"
+            onClick={handleResetView}
+            className="inline-flex items-center gap-1.5 rounded-full bg-[#FFFDF6]/95 hover:bg-[#D5E798] border border-[#D0D4C8] px-3 py-1.5 text-[12px] font-medium text-[#0C310A] transition-colors cursor-pointer shadow-sm"
+          >
+            <Maximize2 className="w-3.5 h-3.5" aria-hidden="true" />
+            <span>{isVi ? 'Toàn vùng' : 'Region View'}</span>
+          </button>
+        </div>
+
+        {showPolygonActions && (
+          <div className="flex flex-wrap items-center gap-1.5 rounded-[14px] bg-[#FFFDF6]/95 backdrop-blur-sm border border-[#57772E]/40 px-2.5 py-1.5 shadow-sm">
+            <span className="text-[11.5px] font-medium text-[#0C310A] px-1 tabular-nums">
+              {drawnPolygonGeoJson
+                ? isVi
+                  ? 'Đã khép đa giác'
+                  : 'Polygon closed'
+                : isVi
+                  ? `${drawnVertices.length} đỉnh (cần ≥ 3)`
+                  : `${drawnVertices.length} pts (need ≥ 3)`}
+            </span>
+
+            {drawnVertices.length > 0 && onUndoPolygonVertex && (
+              <button
+                type="button"
+                data-testid="polygon-undo-btn"
+                onClick={onUndoPolygonVertex}
+                className="inline-flex items-center gap-1 rounded-full bg-[#FAF7ED] hover:bg-[#EDF4D4] border border-[#D0D4C8] px-2.5 py-1 text-[11.5px] font-medium text-[#0C310A] transition-colors cursor-pointer"
+              >
+                <Undo2 className="w-3 h-3" aria-hidden="true" />
+                <span>{isVi ? 'Hoàn tác' : 'Undo'}</span>
+              </button>
+            )}
+
+            {onClearDrawnPolygon && (
+              <button
+                type="button"
+                data-testid="polygon-clear-btn"
+                onClick={onClearDrawnPolygon}
+                className="inline-flex items-center gap-1 rounded-full bg-[#FAF7ED] hover:bg-[#FDE8E4] border border-[#D0D4C8] px-2.5 py-1 text-[11.5px] font-medium text-[#8A2616] transition-colors cursor-pointer"
+              >
+                <Trash2 className="w-3 h-3" aria-hidden="true" />
+                <span>{isVi ? 'Xóa đa giác' : 'Clear'}</span>
+              </button>
+            )}
+
+            {isDrawingPolygon && onFinishDrawPolygon && (
+              <button
+                type="button"
+                data-testid="polygon-finish-btn"
+                disabled={drawnVertices.length < 3 || isExtractingSpatial}
+                onClick={onFinishDrawPolygon}
+                className="inline-flex items-center gap-1 rounded-full bg-[#4A772F] hover:bg-[#0C310A] disabled:opacity-45 disabled:cursor-not-allowed px-3 py-1 text-[11.5px] font-semibold text-[#FAF7ED] transition-colors cursor-pointer"
+              >
+                <Check className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>
+                  {isExtractingSpatial
+                    ? isVi
+                      ? 'Đang trích xuất PostGIS...'
+                      : 'Extracting PostGIS...'
+                    : isVi
+                      ? 'Hoàn tất & Trích xuất PostGIS'
+                      : 'Finish & Extract PostGIS'}
+                </span>
+              </button>
+            )}
+          </div>
+        )}
       </div>
 
       {/* Bottom-Right Slope & Polygon Legend (offset cleanly above bottom-left map attribution) */}

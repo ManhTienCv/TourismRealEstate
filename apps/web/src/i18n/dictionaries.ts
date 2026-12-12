@@ -100,9 +100,27 @@ export const FEATURE_LABELS_I18N: Record<string, Record<Locale, string>> = {
   mndwi: { en: 'Surface Water (MNDWI)', vi: 'Chỉ số mặt nước (MNDWI)' },
   elevation_m: { en: 'Elevation (DEM)', vi: 'Cao độ địa hình (DEM)' },
   parcel_area_m2: { en: 'Parcel Area (m²)', vi: 'Diện tích thửa đất (m²)' },
-  dist_water_m: { en: 'Water Source Distance', vi: 'Khoảng cách tới nguồn nước' },
+  dist_water_m: { en: 'Water Source Distance', vi: 'Khoảng cách tới mặt nước' },
+  dist_tourism_m: { en: 'Tourism Anchor Distance', vi: 'Khoảng cách tới điểm du lịch' },
+  amenity_count_1km: { en: 'Amenities within 1 km', vi: 'Tiện ích trong bán kính 1 km' },
+  amenity_count_3km: { en: 'Amenities within 3 km', vi: 'Tiện ích trong bán kính 3 km' },
   aspect_deg: { en: 'Solar Aspect Orientation', vi: 'Hướng sườn đón nắng (Aspect)' },
 };
+
+export const HOUSING_SOLUTION_LABELS_I18N: Record<string, Record<Locale, string>> = {
+  adu: { en: 'ADU / Guest Cabin', vi: 'Nhà phụ / Cabin khách (ADU)' },
+  'starter-home': { en: 'The Starter Home', vi: 'Nhà khởi đầu (Starter Home)' },
+  'second-home': { en: 'Second Home', vi: 'Nhà nghỉ cuối tuần (Second Home)' },
+  'hybrid-home': { en: 'Hybrid Home', vi: 'Nhà ở kết hợp khai thác (Hybrid Home)' },
+  'investment-property': { en: 'Investment Property', vi: 'BĐS đầu tư khai thác lưu trú' },
+  'forever-home': { en: 'Forever Home', vi: 'Nhà ở lâu dài (Forever Home)' },
+  'micro-hospitality': { en: 'Micro-Hospitality', vi: 'Tổ hợp lưu trú sinh thái (Micro-Hospitality)' },
+  'multi-gen-compound': { en: 'Multi-Gen Compound', vi: 'Tổ hợp đa thế hệ (Compound)' },
+};
+
+export function getHousingSolutionLabelLocalized(slug: string, locale: Locale): string {
+  return HOUSING_SOLUTION_LABELS_I18N[slug]?.[locale] || INTENDED_USE_LABELS_I18N[slug]?.[locale] || slug;
+}
 
 export const PLAN_RATIONALES_VI: Record<string, string> = {
   adu: 'Diện tích mô-đun đơn gọn nhẹ giúp giảm tối đa san gạt nền, lý tưởng cho thửa đất nhỏ hoặc giai đoạn 1 nghỉ dưỡng.',
@@ -399,19 +417,25 @@ export const QUIZ_TRANSLATIONS_VI: Record<string, QuizQuestionTranslation> = {
   budget: {
     label: 'Dự trù ngân sách',
     headline: 'Ngân sách dự kiến cho dự án của bạn là bao nhiêu?',
+    description:
+      'Các khoảng ngân sách dưới đây phản ánh tổng mức đầu tư thực tế (xây dựng + hoàn thiện + hạ tầng) từ các dự án tương đồng. Khoảng ngân sách nào gần nhất với kế hoạch của bạn?',
     options: {
-      under_300k: 'Dưới 7,6 tỷ ₫ (< $300k)',
-      '300k_500k': '7,6 – 12,7 tỷ ₫ ($300k – $500k)',
-      '500k_750k': '12,7 – 19,0 tỷ ₫ ($500k – $750k)',
-      '750k_1mm': '19,0 – 25,4 tỷ ₫ ($750k – $1M)',
-      '1mm_1.5mm': '25,4 – 38,1 tỷ ₫ ($1M – $1.5M)',
-      '1.5mm+': 'Trên 38,1 tỷ ₫ ($1.5M+)',
+      under_300k: 'Dưới 7,62 tỷ ₫ (< $300k)',
+      '300k_400k': '7,62 – 10,16 tỷ ₫ ($300k – $400k)',
+      '400k_500k': '10,16 – 12,70 tỷ ₫ ($400k – $500k)',
+      '300k_500k': '7,62 – 12,70 tỷ ₫ ($300k – $500k)',
+      '500k_750k': '12,70 – 19,05 tỷ ₫ ($500k – $750k)',
+      '750k_1mm': '19,05 – 25,40 tỷ ₫ ($750k – $1M)',
+      '1mm_1.5mm': '25,40 – 38,10 tỷ ₫ ($1M – $1.5M)',
+      '1.5mm+': 'Từ 38,10 tỷ ₫ trở lên ($1.5M+)',
+      doesnt_fit_my_budget: 'Các lựa chọn này chưa phù hợp ngân sách của tôi',
       im_really_not_sure: 'Tôi chưa chắc chắn — cần tư vấn thêm',
     },
   },
   timing: {
     label: 'Tiến độ mong muốn',
     headline: 'Kế hoạch thời gian triển khai dự án của bạn?',
+    description: 'Hãy chia sẻ khung thời gian dự kiến để TIE xây dựng lộ trình thiết kế và thi công phù hợp.',
     options: {
       i_wish_it_was_already_done: 'Muốn triển khai càng sớm càng tốt',
       next_couple_months: 'Bắt đầu thiết kế trong 1–2 tháng tới',
@@ -422,6 +446,8 @@ export const QUIZ_TRANSLATIONS_VI: Record<string, QuizQuestionTranslation> = {
   bedroom: {
     label: 'Bố cục công năng',
     headline: 'Bạn cần bao nhiêu phòng ngủ?',
+    description:
+      'TIE theo đuổi kiến trúc tinh gọn và đầy cảm xúc cho từng không gian sống. Hãy chia sẻ quy mô phòng ngủ bạn đang hình dung.',
     options: {
       studio: 'Studio',
       one_bedroom: '1 Phòng ngủ',
@@ -446,6 +472,7 @@ export const QUIZ_TRANSLATIONS_VI: Record<string, QuizQuestionTranslation> = {
   standard_base: {
     label: 'Chọn mẫu nhà nền tảng',
     headline: 'Mẫu TIE Standard nào phù hợp để làm điểm khởi đầu?',
+    description: 'Bạn có thể tham khảo lại danh mục 8 mẫu nhà mô-đun TIE Standards để dễ hình dung kích thước và bố cục.',
     options: {
       adu: 'ADU',
       small_l: 'Small L',
@@ -493,6 +520,8 @@ export const QUIZ_TRANSLATIONS_VI: Record<string, QuizQuestionTranslation> = {
   'rental-goals': {
     label: 'Khai thác lưu trú',
     headline: 'Bạn có dự định cho thuê khai thác nghỉ dưỡng không?',
+    description:
+      'Nếu dự định khai thác cho thuê lưu trú, mục tiêu của bạn là tối đa hóa lợi nhuận, kết hợp nghỉ dưỡng gia đình hay chỉ cho thuê định kỳ để bù chi phí vận hành?',
     options: {
       make_as_much_profit_as_possible: 'Tối đa hóa doanh thu & lợi nhuận cho thuê',
       blend_profit_with_some_personal_use: 'Kết hợp nghỉ dưỡng gia đình và cho thuê',
@@ -515,12 +544,14 @@ export const QUIZ_TRANSLATIONS_VI: Record<string, QuizQuestionTranslation> = {
   neighbors: {
     label: 'Mức độ riêng tư',
     headline: 'Bạn mong muốn mức độ gần gũi với hàng xóm như thế nào?',
+    description: 'Kéo thanh trượt tới vị trí mô tả đúng mức độ riêng tư mà bạn mong muốn cho ngôi nhà.',
     startText: 'Gần gũi, giao lưu hàng ngày',
     endText: 'Riêng tư tuyệt đối giữa thiên nhiên',
   },
   'nature-relationship': {
     label: 'Gắn kết thiên nhiên',
     headline: 'Bạn kết nối với thiên nhiên theo cách nào?',
+    description: 'Làm vườn, trekking dạo rừng hay ngắm sao đêm giữa đồi núi?',
     options: {
       id_sleep_outside_everyday_if_i_could: 'Muốn hòa mình hoàn toàn ngoài trời mỗi ngày',
       if_the_weather_permits_im_outside: 'Thời tiết đẹp là ưu tiên sinh hoạt ngoài trời',
@@ -546,12 +577,32 @@ export const QUIZ_TRANSLATIONS_VI: Record<string, QuizQuestionTranslation> = {
   deciding: {
     label: 'Mức độ sẵn sàng',
     headline: 'Bạn đang ở giai đoạn ra quyết định nào?',
+    description: 'Bạn đang cân nhắc lựa chọn đơn vị đồng hành thiết kế và phát triển ngôi nhà như thế nào?',
     options: {
       with_huts_or_not_at_all: 'Tôi muốn triển khai trọn gói cùng TIE',
       weighing_options_but_happening: 'Đang cân nhắc phương án nhưng chắc chắn sẽ xây dựng',
       just_researching: 'Hiện tại mới đang tìm hiểu tham khảo',
     },
   },
+};
+
+export const QUIZ_BUDGET_VARIANT_DESC_VI: Record<string, string> = {
+  'The Starter Home':
+    'Khách hàng chọn Nhà khởi đầu (Starter Home) thường giữ diện tích gọn gàng và hoàn thiện tinh giản để tối ưu hiệu quả vốn. Các mức dưới đây phản ánh chi phí thực tế gần đây — mức nào phù hợp nhất với bạn?',
+  'Hybrid Home':
+    'Khách hàng chọn Nhà ở kết hợp khai thác (Hybrid Home) cân bằng không gian sinh hoạt gia đình với khu vực linh hoạt có thể tạo dòng tiền. Mức ngân sách nào gần nhất với kế hoạch của bạn?',
+  Microhospitality:
+    'Các dự án Lưu trú sinh thái (Micro-Hospitality) thường gồm từ 4 căn trở lên cùng tiện ích dùng chung bền bỉ. Mức ngân sách nào gần nhất với quy mô bạn dự kiến?',
+  'Forever Home':
+    'Khách hàng xây Nhà ở lâu dài (Forever Home) ưu tiên diện tích rộng rãi cho sinh hoạt toàn thời gian và gói hoàn thiện cao cấp. Khoảng ngân sách nào gần nhất với dự định của bạn?',
+  ADU:
+    'Với mô hình Nhà phụ / Cabin khách (ADU), hạ tầng đường vào và đấu nối điện nước ảnh hưởng chi phí đáng kể bên cạnh diện tích xây dựng. Khoảng ngân sách nào gần nhất với kế hoạch của bạn?',
+  'Second Home':
+    'Với Nhà nghỉ cuối tuần (Second Home), tổng vốn phụ thuộc vào tần suất sử dụng và độ biệt lập của thửa đất vùng ven. Khoảng ngân sách nào gần nhất với kế hoạch của bạn?',
+  'Multigenerational Compound':
+    'Mô hình Tổ hợp đa thế hệ (Compound) quy hoạch nhiều khối nhà độc lập cho nhiều gia đình trên cùng khu đất. Khoảng ngân sách nào gần nhất với dự định của bạn?',
+  'Investment Property':
+    'Với BĐS đầu tư khai thác lưu trú, ngân sách cần khớp với bài toán dòng tiền và tỷ suất cho thuê hàng tháng. Khoảng ngân sách nào gần nhất với mục tiêu của bạn?',
 };
 
 /**
@@ -563,26 +614,68 @@ export function formatQuizBudgetOptionLabel(
   locale: Locale,
   currency: Currency
 ): string {
-  if (locale === 'vi' && QUIZ_TRANSLATIONS_VI.budget.options?.[optionValue]) {
-    if (currency === 'USD') {
-      // Keep concise Vietnamese text with USD focus when user selects VI + USD
-      return originalText
-        .replace(/^Under /i, 'Dưới ')
-        .replace(/ or above$/i, ' trở lên')
-        .replace(/^I’m really not sure$/i, 'Tôi chưa chắc chắn — cần tư vấn thêm');
-    }
-    return QUIZ_TRANSLATIONS_VI.budget.options[optionValue];
+  const numericBounds: Record<string, { min?: number; max?: number }> = {
+    under_300k: { max: 300_000 },
+    '300k_400k': { min: 300_000, max: 400_000 },
+    '400k_500k': { min: 400_000, max: 500_000 },
+    '300k_500k': { min: 300_000, max: 500_000 },
+    '500k_750k': { min: 500_000, max: 750_000 },
+    '750k_1mm': { min: 750_000, max: 1_000_000 },
+    '1mm_1.5mm': { min: 1_000_000, max: 1_500_000 },
+    '1.5mm+': { min: 1_500_000 },
+  };
+
+  if (optionValue === 'doesnt_fit_my_budget') {
+    return locale === 'vi'
+      ? 'Các lựa chọn này chưa phù hợp ngân sách của tôi'
+      : originalText;
   }
-  if (currency === 'VND' && locale === 'en') {
-    const usdMap: Record<string, string> = {
-      under_300k: `Under ${formatMoney(300_000, 'VND', 'en', { compact: true })} ($300K)`,
-      '300k_500k': `${formatMoney(300_000, 'VND', 'en', { compact: true })} – ${formatMoney(500_000, 'VND', 'en', { compact: true })}`,
-      '500k_750k': `${formatMoney(500_000, 'VND', 'en', { compact: true })} – ${formatMoney(750_000, 'VND', 'en', { compact: true })}`,
-      '750k_1mm': `${formatMoney(750_000, 'VND', 'en', { compact: true })} – ${formatMoney(1_000_000, 'VND', 'en', { compact: true })}`,
-      '1mm_1.5mm': `${formatMoney(1_000_000, 'VND', 'en', { compact: true })} – ${formatMoney(1_500_000, 'VND', 'en', { compact: true })}`,
-      '1.5mm+': `${formatMoney(1_500_000, 'VND', 'en', { compact: true })}+`,
-    };
-    if (usdMap[optionValue]) return usdMap[optionValue];
+  if (optionValue === 'im_really_not_sure') {
+    return locale === 'vi'
+      ? 'Tôi chưa chắc chắn — cần tư vấn thêm'
+      : originalText;
+  }
+
+  const bounds = numericBounds[optionValue];
+  if (bounds) {
+    if (currency === 'VND') {
+      if (bounds.min !== undefined && bounds.max !== undefined) {
+        const minVnd = formatMoney(bounds.min, 'VND', locale, { compact: true });
+        const maxVnd = formatMoney(bounds.max, 'VND', locale, { compact: true });
+        const usdHint = `${formatMoney(bounds.min, 'USD', locale, { compact: true })} – ${formatMoney(bounds.max, 'USD', locale, { compact: true })}`;
+        return `${minVnd} – ${maxVnd} (${usdHint})`;
+      }
+      if (bounds.max !== undefined) {
+        const maxVnd = formatMoney(bounds.max, 'VND', locale, { compact: true });
+        const usdHint = formatMoney(bounds.max, 'USD', locale, { compact: true });
+        return locale === 'vi'
+          ? `Dưới ${maxVnd} (< ${usdHint})`
+          : `Under ${maxVnd} (< ${usdHint})`;
+      }
+      if (bounds.min !== undefined) {
+        const minVnd = formatMoney(bounds.min, 'VND', locale, { compact: true });
+        const usdHint = formatMoney(bounds.min, 'USD', locale, { compact: true });
+        return locale === 'vi'
+          ? `Từ ${minVnd} trở lên (${usdHint}+)`
+          : `${minVnd}+ (${usdHint}+)`;
+      }
+    }
+
+    if (locale === 'vi' && currency === 'USD') {
+      if (bounds.min !== undefined && bounds.max !== undefined) {
+        return `${formatMoney(bounds.min, 'USD', 'vi', { compact: true })} – ${formatMoney(bounds.max, 'USD', 'vi', { compact: true })}`;
+      }
+      if (bounds.max !== undefined) {
+        return `Dưới ${formatMoney(bounds.max, 'USD', 'vi', { compact: true })}`;
+      }
+      if (bounds.min !== undefined) {
+        return `Từ ${formatMoney(bounds.min, 'USD', 'vi', { compact: true })} trở lên`;
+      }
+    }
+  }
+
+  if (locale === 'vi' && QUIZ_TRANSLATIONS_VI.budget.options?.[optionValue]) {
+    return QUIZ_TRANSLATIONS_VI.budget.options[optionValue];
   }
   return originalText;
 }
@@ -764,7 +857,7 @@ export const TOOLS_LANDING_I18N = {
       {
         question: 'Độ chính xác của mô hình dự toán Pro-Forma đạt mức nào?',
         answer:
-          'Mô hình Gradient Boosting kết hợp dữ liệu thực địa đạt sai số thực nghiệm MAPE = 2,73% (dưới mục tiêu 5%), giúp chi phí thi công thực tế bám sát bảng dự toán tiền thiết kế.',
+          'Mô hình Gradient Boosting kết hợp dữ liệu không gian PostGIS đạt sai số thực nghiệm MAPE = 2,65% (dưới mục tiêu 5%), giúp chi phí thi công thực tế bám sát bảng dự toán tiền thiết kế.',
       },
       {
         question: 'Tôi có thể chuyển bản vẽ Space Planner sang hồ sơ thiết kế chính thức không?',

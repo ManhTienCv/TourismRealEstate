@@ -6,6 +6,7 @@ import { HutsButton } from '../components/common/HutsButton';
 import {
   formatQuizBudgetOptionLabel,
   LocaleCurrencySwitcher,
+  QUIZ_BUDGET_VARIANT_DESC_VI,
   QUIZ_TRANSLATIONS_VI,
   useLocale,
   VN_LOCATION_SUGGESTIONS,
@@ -190,10 +191,19 @@ function readAuthUser(): AuthUser | null {
   }
 }
 
-function splitFullName(fullName?: string): { firstName: string; lastName: string } {
+function splitFullName(fullName?: string, isVi = false): { firstName: string; lastName: string } {
   const cleaned = (fullName || '').trim();
   if (!cleaned) return { firstName: '', lastName: '' };
   const parts = cleaned.split(/\s+/);
+  if (parts.length === 1) {
+    return { firstName: parts[0], lastName: '' };
+  }
+  if (isVi) {
+    return {
+      firstName: parts[parts.length - 1] || '',
+      lastName: parts.slice(0, -1).join(' '),
+    };
+  }
   return {
     firstName: parts[0] || '',
     lastName: parts.slice(1).join(' '),
@@ -295,7 +305,7 @@ export const GetStartedQuizPage: React.FC = () => {
     }
     const existingUser = readAuthUser();
     if (existingUser) {
-      const { firstName, lastName } = splitFullName(existingUser.fullName);
+      const { firstName, lastName } = splitFullName(existingUser.fullName, isVi);
       if (firstName) initial.first_name = firstName;
       if (lastName) initial.last_name = lastName;
       if (existingUser.email) initial.user_email = existingUser.email;
@@ -314,23 +324,32 @@ export const GetStartedQuizPage: React.FC = () => {
       const nextUser = readAuthUser();
       setAuthUser(nextUser);
       if (nextUser) {
-        const { firstName, lastName } = splitFullName(nextUser.fullName);
+        const { firstName, lastName } = splitFullName(nextUser.fullName, isVi);
+        const oppositeSplit = splitFullName(nextUser.fullName, !isVi);
         setAnswers((prev) => {
           const next: QuizAnswers = { ...prev };
-          if (!prev.first_name && firstName) next.first_name = firstName;
-          if (!prev.last_name && lastName) next.last_name = lastName;
+          const matchesOppositeLocaleSplit =
+            prev.first_name === oppositeSplit.firstName &&
+            prev.last_name === oppositeSplit.lastName;
+          if ((!prev.first_name && firstName) || matchesOppositeLocaleSplit) {
+            next.first_name = firstName;
+          }
+          if ((!prev.last_name && lastName) || matchesOppositeLocaleSplit) {
+            next.last_name = lastName;
+          }
           if (!prev.user_email && nextUser.email) next.user_email = nextUser.email;
           return next;
         });
       }
     };
+    syncAuth();
     window.addEventListener(AUTH_EVENT, syncAuth);
     window.addEventListener('storage', syncAuth);
     return () => {
       window.removeEventListener(AUTH_EVENT, syncAuth);
       window.removeEventListener('storage', syncAuth);
     };
-  }, []);
+  }, [isVi]);
 
   const baseQuestions = quizData.baseQuestions || [];
   const totalSteps = baseQuestions.length;
@@ -421,7 +440,7 @@ export const GetStartedQuizPage: React.FC = () => {
     const firstName = typeof answers.first_name === 'string' ? answers.first_name.trim() : '';
     const lastName = typeof answers.last_name === 'string' ? answers.last_name.trim() : '';
     const fullName =
-      [firstName, lastName].filter(Boolean).join(' ') ||
+      (isVi ? [lastName, firstName] : [firstName, lastName]).filter(Boolean).join(' ') ||
       authUser?.fullName?.trim() ||
       'TIE Prospective Client';
     const email =
@@ -454,7 +473,10 @@ export const GetStartedQuizPage: React.FC = () => {
     } catch (err) {
       if (err instanceof ApiHttpError && err.status >= 400 && err.status < 500) {
         setSubmitError(
-          err.message || 'Please review your contact details before submitting.'
+          err.message ||
+            (isVi
+              ? 'Vui lòng kiểm tra lại thông tin liên hệ trước khi gửi.'
+              : 'Please review your contact details before submitting.')
         );
         setIsSubmitting(false);
         return;
@@ -479,7 +501,7 @@ export const GetStartedQuizPage: React.FC = () => {
     }
     setIsSubmitting(false);
     navigateSpa('/results/success');
-  }, [answers, authUser, initialSolution, isSubmitting]);
+  }, [answers, authUser, initialSolution, isSubmitting, isVi]);
 
   const handleNext = useCallback(() => {
     if (!isCurrentValid || isSubmitting) return;
@@ -547,9 +569,14 @@ export const GetStartedQuizPage: React.FC = () => {
 
   const activeQuestionKey = `${step}-${currentQuestion.variantLabel || currentQuestion.questionId}`;
   const viQ = isVi ? QUIZ_TRANSLATIONS_VI[currentQuestion.questionId] : undefined;
+  const budgetVariantViDesc =
+    isVi && currentQuestion.questionId === 'budget' && currentQuestion.variantLabel
+      ? QUIZ_BUDGET_VARIANT_DESC_VI[currentQuestion.variantLabel]
+      : undefined;
   const displayLabel = viQ?.label ?? currentQuestion.blockText.label;
   const displayHeadline = viQ?.headline ?? currentQuestion.blockText.headline;
-  const displayDescription = viQ?.description ?? currentQuestion.blockText.description;
+  const displayDescription =
+    budgetVariantViDesc ?? viQ?.description ?? currentQuestion.blockText.description;
   const displayStartText = viQ?.startText ?? currentQuestion.startText;
   const displayEndText = viQ?.endText ?? currentQuestion.endText;
   const stateSuggestions = isVi ? VN_LOCATION_SUGGESTIONS : US_STATES;
@@ -641,7 +668,7 @@ export const GetStartedQuizPage: React.FC = () => {
       </header>
 
       {/* 2. Thân câu hỏi căn giữa */}
-      <main className="flex-1 flex items-center justify-center px-6 py-8">
+      <div className="flex-1 flex items-center justify-center px-6 py-8">
         <AnimatePresence mode="wait" initial={false}>
           <motion.div
             key={activeQuestionKey}
@@ -865,7 +892,7 @@ export const GetStartedQuizPage: React.FC = () => {
             )}
           </motion.div>
         </AnimatePresence>
-      </main>
+      </div>
 
       {/* 3. Thanh điều hướng đáy cố định */}
       <footer className="px-[clamp(1.5rem,3.75587vw+0.619718rem,4rem)] py-6 flex items-center justify-between gap-4">

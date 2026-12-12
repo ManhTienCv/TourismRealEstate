@@ -27,6 +27,7 @@ import type {
   DevelopmentDetailItem,
   DevelopmentParcelItem,
   EvaluateLandInput,
+  ExtractSpatialFeaturesInput,
   GuideArticleDetail,
   GuideArticleSummary,
   GuideCategoryItem,
@@ -35,10 +36,12 @@ import type {
   LandParcelDto,
   LandReportArticleDto,
   LandReportNoteDto,
+  ModelBenchmarkResponseDto,
   MyEstimateItemDto,
   PaginatedResponse,
   PortfolioQueryParams,
   SpacePlanItem,
+  SpatialExtractionResponseDto,
   SpatialFilterParams,
   UpdateSpacePlanInput,
 } from './types';
@@ -1040,6 +1043,34 @@ export const apiClient = {
       );
     }
     return await res.json();
+  },
+
+  async extractSpatialFeatures(
+    dto: ExtractSpatialFeaturesInput
+  ): Promise<SpatialExtractionResponseDto> {
+    const res = await fetch(`${API_BASE}/v1/land-evaluations/extract-spatial-features`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(dto),
+    });
+    if (!res.ok) {
+      throw new ApiHttpError(
+        res.status,
+        await extractErrorMessage(res, 'Failed to extract PostGIS spatial features')
+      );
+    }
+    return (await res.json()) as SpatialExtractionResponseDto;
+  },
+
+  async getModelBenchmark(): Promise<ModelBenchmarkResponseDto> {
+    const res = await fetch(`${API_BASE}/v1/land-evaluations/model-benchmark`);
+    if (!res.ok) {
+      throw new ApiHttpError(
+        res.status,
+        await extractErrorMessage(res, 'Failed to load ML model benchmark metrics')
+      );
+    }
+    return (await res.json()) as ModelBenchmarkResponseDto;
   },
 
   async evaluateLandParcel(

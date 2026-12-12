@@ -1,6 +1,7 @@
 import type {
   LandComparisonResponseDto,
   LandEvaluationReportDto,
+  ShapExplanationDto,
 } from '../../api/types';
 import {
   formatDualCurrency,
@@ -11,6 +12,7 @@ import {
   getFoundationLabel,
   getFinishTierLabel,
   getGradeMetaLocalized,
+  getHousingSolutionLabelLocalized,
   getPlanRationaleLocalized,
   getRiskFlagMessageLocalized,
   getRiskSeverityLocalized,
@@ -334,6 +336,111 @@ function renderMoneyCellHtml(
     : mainHtml;
 }
 
+function renderShapExplanationsSvg(
+  shapExplanations: ShapExplanationDto[],
+  shapBaseValue: number | undefined,
+  overallScore: number,
+  locale: Locale
+): string {
+  const isVi = locale === 'vi';
+  const numLocale = isVi ? 'vi-VN' : 'en-US';
+  const topItems = [...(shapExplanations || [])]
+    .sort((a, b) => Math.abs(b.shapValue) - Math.abs(a.shapValue))
+    .slice(0, 6);
+
+  if (topItems.length === 0) return '';
+
+  const maxAbs = Math.max(0.25, ...topItems.map((item) => Math.abs(item.shapValue)));
+  const rowHeight = 28;
+  const svgHeight = topItems.length * rowHeight + 14;
+  const centerX = 322;
+  const halfMaxWidth = 112;
+
+  const rowsSvg = topItems
+    .map((item, idx) => {
+      const y = idx * rowHeight + 8;
+      const isPos = item.shapValue >= 0;
+      const barW = Math.max(10, Math.round((Math.abs(item.shapValue) / maxAbs) * halfMaxWidth));
+      const rectX = isPos ? centerX + 1 : centerX - 1 - barW;
+      const fill = isPos ? '#4A772F' : '#B4432C';
+      const signed = `${isPos ? '+' : ''}${item.shapValue.toFixed(2)}`;
+      const valStr = Number.isInteger(item.value)
+        ? item.value.toLocaleString(numLocale)
+        : item.value.toLocaleString(numLocale, {
+            minimumFractionDigits: 1,
+            maximumFractionDigits: 2,
+          });
+      const rawLabel = `${idx + 1}. ${isVi ? item.labelVi : item.labelEn}`;
+      const shortLabel = rawLabel.length > 26 ? `${rawLabel.slice(0, 25)}…` : rawLabel;
+      const valDisplay = `${valStr}${item.unit ? ` ${item.unit}` : ''}`;
+
+      return `
+        <g transform="translate(0, ${y})">
+          <text x="0" y="13" font-size="10.2" fill="#0C310A" font-weight="600">${escapeHtml(shortLabel)}</text>
+          <text x="196" y="13" font-size="9.5" fill="#664A42" text-anchor="end">${escapeHtml(valDisplay)}</text>
+          <rect x="${centerX - halfMaxWidth - 2}" y="3" width="${halfMaxWidth * 2 + 4}" height="12" rx="6" fill="#FAF7ED" stroke="#DFDCD0" stroke-width="0.8" />
+          <rect x="${rectX}" y="3.5" width="${barW}" height="11" rx="4" fill="${fill}" />
+          <text x="446" y="13" font-size="10.5" fill="${fill}" font-weight="700">${escapeHtml(signed)}</text>
+        </g>
+      `;
+    })
+    .join('');
+
+  const baseSummary =
+    typeof shapBaseValue === 'number' && Number.isFinite(shapBaseValue) && shapBaseValue > 0
+      ? isVi
+        ? `Điểm cơ sở (SHAP Base): ${shapBaseValue.toFixed(1)} → Dự báo: ${overallScore.toFixed(1)}`
+        : `SHAP Base Value: ${shapBaseValue.toFixed(1)} → Predicted: ${overallScore.toFixed(1)}`
+      : isVi
+        ? `Điểm dự báo: ${overallScore.toFixed(1)}`
+        : `Predicted Score: ${overallScore.toFixed(1)}`;
+
+  const legendPos = isVi ? '+ Tăng độ phù hợp' : '+ Positive lift';
+  const legendNeg = isVi ? '− Giảm độ phù hợp' : '− Negative penalty';
+  const aria = isVi
+    ? 'Biểu đồ SHAP có dấu theo shap.TreeExplainer'
+    : 'Signed SHAP feature impact chart';
+
+  const explanationRows = topItems
+    .slice(0, 5)
+    .map((item) => {
+      const signed = `${item.shapValue >= 0 ? '+' : ''}${item.shapValue.toFixed(2)}`;
+      const color = item.shapValue >= 0 ? '#4A772F' : '#B4432C';
+      const title = isVi ? item.labelVi : item.labelEn;
+      const detail = isVi ? item.explanationVi : item.explanationEn;
+      return `<li style="margin-bottom:4px;font-size:11px;color:#664A42;"><strong style="color:#0C310A;">${escapeHtml(
+        title
+      )}</strong> (<span style="color:${color};font-weight:700;">${escapeHtml(
+        signed
+      )}</span>): ${escapeHtml(detail)}</li>`;
+    })
+    .join('');
+
+  return `
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;font-size:11px;background:#FAF7ED;border:1px solid #DFDCD0;border-radius:8px;padding:6px 10px;">
+      <strong style="color:#0C310A;">${escapeHtml(baseSummary)}</strong>
+      <span>
+        <span style="display:inline-block;width:9px;height:9px;background:#4A772F;border-radius:2px;vertical-align:middle;margin-right:4px;"></span>
+        <span style="color:#0C310A;margin-right:10px;">${escapeHtml(legendPos)}</span>
+        <span style="display:inline-block;width:9px;height:9px;background:#B4432C;border-radius:2px;vertical-align:middle;margin-right:4px;"></span>
+        <span style="color:#8A2616;">${escapeHtml(legendNeg)}</span>
+      </span>
+    </div>
+    <svg viewBox="0 0 510 ${svgHeight}" width="100%" height="${svgHeight}" role="img" aria-label="${escapeHtml(aria)}">
+      <line x1="${centerX}" y1="4" x2="${centerX}" y2="${svgHeight - 4}" stroke="#0C310A" stroke-opacity="0.45" stroke-width="1.2" />
+      ${rowsSvg}
+    </svg>
+    <p style="margin:6px 0 4px 0;font-size:10.5px;color:#664A42;">${escapeHtml(
+      isVi
+        ? 'Diễn giải trực tiếp từ shap.TreeExplainer (tác động dương + cải thiện độ khả thi, tác động âm − phản ánh yếu tố kỹ thuật cần lưu ý):'
+        : 'Direct shap.TreeExplainer rationale (+ improves buildability, − indicates engineering penalties):'
+    )}</p>
+    <ul style="margin:0;padding-left:16px;">
+      ${explanationRows}
+    </ul>
+  `;
+}
+
 function renderFeatureContributionsSvg(
   contributions: Array<{ feature: string; impact: number }>,
   locale: Locale
@@ -488,13 +595,20 @@ export function buildSingleDossierHtml(
     })
     .join('');
 
+  const hasShap =
+    Array.isArray(report.suitability.shapExplanations) &&
+    report.suitability.shapExplanations.length > 0;
+  const algoName = report.selectedSuitabilityAlgorithm || 'Random Forest';
   const engineLabel = isLiveMl
     ? isVi
-      ? 'AI Học máy: Random Forest + GBR'
-      : 'AI Engine: Random Forest + GBR'
+      ? `AI Học máy: ${algoName}${hasShap ? ' + SHAP' : ''} + GBR`
+      : `AI Engine: ${algoName}${hasShap ? ' + SHAP' : ''} + GBR`
     : isVi
       ? 'Dự phòng Địa kỹ thuật Tất định'
       : 'Geotech Deterministic Fallback';
+  const primaryHousingRec = report.housingSolutionRecommendations?.[0] || null;
+  const recommendedSolutionSlug =
+    report.recommendedHousingSolutionSlug || primaryHousingRec?.housingSolutionSlug || null;
 
   const pricePerSqftDisplay = formatMoney(report.costEstimate.pricePerSqft, currency, locale, {
     compact: false,
@@ -588,6 +702,59 @@ export function buildSingleDossierHtml(
       </div>
     </section>
 
+    ${
+      hasShap
+        ? `
+    <section class="card-white">
+      <h2 class="section-title">${escapeHtml(
+        isVi ? 'Thông số DEM & Viễn thám Sentinel-2 Hiệu lực' : 'Applied DEM & Sentinel-2 GIS Features'
+      )}</h2>
+      <div class="grid-3">
+        <div class="metric-cell"><span class="metric-label">${escapeHtml(
+          isVi ? 'Độ dốc (DEM)' : 'Slope (DEM)'
+        )}</span><span class="metric-val">${escapeHtml(applied.slopeDeg.toFixed(1))}°</span></div>
+        <div class="metric-cell"><span class="metric-label">${escapeHtml(
+          isVi ? 'Cao độ' : 'Elevation'
+        )}</span><span class="metric-val">${escapeHtml(Math.round(applied.elevationM))} m</span></div>
+        <div class="metric-cell"><span class="metric-label">${escapeHtml(
+          isVi ? 'Hướng sườn' : 'Solar Aspect'
+        )}</span><span class="metric-val">${escapeHtml(Math.round(applied.aspectDeg))}°</span></div>
+        <div class="metric-cell"><span class="metric-label">NDVI</span><span class="metric-val">${escapeHtml(
+          applied.ndvi.toFixed(2)
+        )}</span></div>
+        <div class="metric-cell"><span class="metric-label">MNDWI</span><span class="metric-val">${escapeHtml(
+          applied.mndwi.toFixed(2)
+        )}</span></div>
+        <div class="metric-cell"><span class="metric-label">${escapeHtml(
+          isVi ? 'Rủi ro ngập' : 'Flood Risk'
+        )}</span><span class="metric-val">${escapeHtml(applied.floodRiskIndex.toFixed(2))}</span></div>
+        <div class="metric-cell"><span class="metric-label">${escapeHtml(
+          isVi ? 'Cách đường bộ' : 'Road Distance'
+        )}</span><span class="metric-val">${escapeHtml(Math.round(applied.distRoadM))} m</span></div>
+        <div class="metric-cell"><span class="metric-label">${escapeHtml(
+          isVi ? 'Cách lưới điện' : 'Power Distance'
+        )}</span><span class="metric-val">${escapeHtml(Math.round(applied.distPowerM))} m</span></div>
+        <div class="metric-cell"><span class="metric-label">${escapeHtml(
+          isVi ? 'Cách mặt nước' : 'Water Distance'
+        )}</span><span class="metric-val">${escapeHtml(Math.round(applied.distWaterM))} m</span></div>
+      </div>
+    </section>
+
+    <section class="card-white">
+      <h2 class="section-title">${escapeHtml(
+        isVi
+          ? 'Giải thích Cục bộ SHAP có dấu (+ / -) — shap.TreeExplainer'
+          : 'Signed Local SHAP Explainability (+ / -) — shap.TreeExplainer'
+      )}</h2>
+      ${renderShapExplanationsSvg(
+        report.suitability.shapExplanations || [],
+        report.suitability.shapBaseValue,
+        report.suitability.overallScore,
+        locale
+      )}
+    </section>
+    `
+        : `
     <div class="grid-2">
       <section class="card-white">
         <h2 class="section-title">${escapeHtml(
@@ -631,6 +798,29 @@ export function buildSingleDossierHtml(
         ${renderFeatureContributionsSvg(report.suitability.featureContributions, locale)}
       </section>
     </div>
+    `
+    }
+
+    ${
+      recommendedSolutionSlug
+        ? `
+    <section class="card-white">
+      <h2 class="section-title">${escapeHtml(
+        isVi
+          ? `Mô hình BĐS Nghỉ dưỡng Đề xuất: ${getHousingSolutionLabelLocalized(recommendedSolutionSlug, locale)}`
+          : `Recommended Housing Solution: ${getHousingSolutionLabelLocalized(recommendedSolutionSlug, locale)}`
+      )}</h2>
+      ${
+        primaryHousingRec
+          ? `<p style="margin:0;font-size:11.5px;color:#664A42;">${escapeHtml(
+              isVi ? primaryHousingRec.rationaleVi : primaryHousingRec.rationaleEn
+            )} (${Math.round(primaryHousingRec.confidence * 100)}%)</p>`
+          : ''
+      }
+    </section>
+    `
+        : ''
+    }
 
     <section class="card-white">
       <h2 class="section-title">${escapeHtml(

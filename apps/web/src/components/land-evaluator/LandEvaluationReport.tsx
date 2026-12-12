@@ -21,6 +21,7 @@ import {
   getFinishTierLabel,
   getFoundationLabel,
   getGradeMetaLocalized,
+  getHousingSolutionLabelLocalized,
   getPlanRationaleLocalized,
   getRiskFlagMessageLocalized,
   getRiskSeverityLocalized,
@@ -102,8 +103,23 @@ export const LandEvaluationReport: React.FC<LandEvaluationReportProps> = ({
   }
 
   const isLiveMl = report.engineMode === 'ml-random-forest';
+  const algorithmName = report.selectedSuitabilityAlgorithm || 'Random Forest';
   const gradeInfo = getGradeMetaLocalized(report.suitability.grade, locale);
   const applied = report.appliedGisFeatures || report.parcel;
+  const shapItems = [...(report.suitability.shapExplanations || [])]
+    .sort((a, b) => Math.abs(b.shapValue) - Math.abs(a.shapValue))
+    .slice(0, 6);
+  const hasShap = shapItems.length > 0;
+  const maxAbsShap = Math.max(0.25, ...shapItems.map((s) => Math.abs(s.shapValue)));
+  const shapBaseValue =
+    typeof report.suitability.shapBaseValue === 'number' &&
+    Number.isFinite(report.suitability.shapBaseValue) &&
+    report.suitability.shapBaseValue > 0
+      ? report.suitability.shapBaseValue
+      : null;
+  const primaryHousingRec = report.housingSolutionRecommendations?.[0] || null;
+  const recommendedSolutionSlug =
+    report.recommendedHousingSolutionSlug || primaryHousingRec?.housingSolutionSlug || null;
   const contributions = [...(report.suitability.featureContributions || [])]
     .sort((a, b) => b.impact - a.impact)
     .slice(0, 5);
@@ -241,8 +257,8 @@ export const LandEvaluationReport: React.FC<LandEvaluationReportProps> = ({
               <span>
                 {isLiveMl
                   ? isVi
-                    ? 'AI Học máy: Random Forest + GBR'
-                    : 'AI Engine: Random Forest + GBR'
+                    ? `AI Học máy: ${algorithmName}${hasShap ? ' + SHAP' : ''} + GBR`
+                    : `AI Engine: ${algorithmName}${hasShap ? ' + SHAP' : ''} + GBR`
                   : isVi
                     ? 'Dự phòng Địa kỹ thuật Tất định'
                     : 'Geotech Deterministic Fallback'}
@@ -331,48 +347,182 @@ export const LandEvaluationReport: React.FC<LandEvaluationReportProps> = ({
         </div>
       </section>
 
-      {/* 2. Local AI Explainability: Top-5 Feature Contributions + Risk Flags + Applied GIS */}
+      {/* 2. Local AI Explainability: Signed Diverging SHAP Chart (+ / -) or Legacy Contributions + Risk Flags + Applied GIS */}
       <section className="bg-[#FFFDF6] border border-[#D0D4C8] rounded-[24px] p-6 sm:p-7 space-y-6">
-        <div>
-          <span className="text-[12px] uppercase tracking-[0.08em] font-medium text-[#57772E]">
-            {isVi ? 'Giải thích Mô hình AI Cục bộ' : 'Local AI Explainability'}
-          </span>
-          <h3 className="font-serif text-[22px] text-[#0C310A] mt-1">
-            {isVi
-              ? 'Top-5 Đặc trưng Tác động đến Điểm Thửa đất'
-              : 'Top-5 Parcel Feature Contributions'}
-          </h3>
-          <p className="text-[13.5px] text-[#664A42] mt-1">
-            {isVi
-              ? 'Tỷ trọng tương đối của từng biến vật lý địa hình và viễn thám quyết định điểm số của riêng thửa đất này.'
-              : "Relative weight of each physical & remote-sensing variable driving this parcel's score."}
-          </p>
+        {hasShap ? (
+          <div data-testid="shap-diverging-chart" className="space-y-4">
+            <div className="space-y-1.5">
+              <span className="text-[12px] uppercase tracking-[0.08em] font-medium text-[#57772E]">
+                {isVi
+                  ? 'Giải thích Mô hình AI Cục bộ · SHAP TreeExplainer'
+                  : 'Local AI Explainability · SHAP TreeExplainer'}
+              </span>
+              <h3 className="font-serif text-[22px] text-[#0C310A]">
+                {isVi
+                  ? 'Biểu đồ Tác động SHAP có dấu (+ / -) từng Yếu tố GIS'
+                  : 'Signed SHAP Feature Impact (+ / -) Breakdown'}
+              </h3>
+              <p className="text-[13px] text-[#664A42] leading-[1.5]">
+                {isVi
+                  ? 'Giá trị SHAP (shap.TreeExplainer) đo trực tiếp mức tăng (+) hoặc giảm (-) của từng đặc trưng địa hình, sinh thái và hạ tầng so với điểm mặt bằng cơ sở.'
+                  : 'SHAP values (shap.TreeExplainer) quantify how each terrain, ecology, and infrastructure variable shifts this parcel score up (+) or down (-) from the model baseline.'}
+              </p>
+            </div>
 
-          <div className="mt-4 space-y-3">
-            {contributions.map((item, idx) => {
-              const pctDisplay = (item.impact * 100).toFixed(1);
-              const barWidth = Math.max(8, Math.round((item.impact / maxContribution) * 100));
-              return (
-                <div key={`${item.feature}-${idx}`} className="space-y-1">
-                  <div className="flex items-center justify-between gap-2 text-[13px]">
-                    <span className="font-medium text-[#0C310A]">
-                      {idx + 1}. {getFeatureLabelLocalized(item.feature, locale)}
-                    </span>
-                    <span className="font-semibold text-[#0C310A] tabular-nums">{pctDisplay}%</span>
-                  </div>
-                  <div className="h-2.5 w-full rounded-full bg-[#FAF7ED] border border-[#D0D4C8]/80 overflow-hidden">
-                    <div
-                      className={`h-full rounded-full transition-all duration-500 ${
-                        idx === 0 ? 'bg-[#0C310A]' : 'bg-[#57772E]'
-                      }`}
-                      style={{ width: `${barWidth}%` }}
-                    />
-                  </div>
+            {/* Base Value & Positive / Negative Legend */}
+            <div className="flex flex-wrap items-center justify-between gap-2 rounded-[14px] bg-[#FAF7ED] border border-[#D0D4C8]/85 px-3.5 py-2.5 text-[12px]">
+              {shapBaseValue !== null && (
+                <div
+                  data-testid="shap-base-value"
+                  className="inline-flex flex-wrap items-center gap-1.5 font-medium text-[#0C310A] tabular-nums"
+                >
+                  <span className="text-[#664A42]">
+                    {isVi ? 'Điểm cơ sở (Base):' : 'SHAP Base Value:'}
+                  </span>
+                  <span className="font-mono font-semibold">{shapBaseValue.toFixed(1)}</span>
+                  <span aria-hidden="true" className="text-[#664A42]">
+                    →
+                  </span>
+                  <span className="font-mono font-semibold text-[#4A772F]">
+                    {report.suitability.overallScore.toFixed(1)}
+                  </span>
                 </div>
-              );
-            })}
+              )}
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                <span className="inline-flex items-center gap-1.5 text-[#0C310A]">
+                  <span className="w-2.5 h-2.5 rounded-sm bg-[#4A772F] shrink-0" />
+                  <span>{isVi ? '+ Tăng độ phù hợp' : '+ Positive lift'}</span>
+                </span>
+                <span className="inline-flex items-center gap-1.5 text-[#8A2616]">
+                  <span className="w-2.5 h-2.5 rounded-sm bg-[#B4432C] shrink-0" />
+                  <span>{isVi ? '− Giảm độ phù hợp' : '− Negative penalty'}</span>
+                </span>
+              </div>
+            </div>
+
+            {/* Diverging Horizontal Bars (Responsive stack on mobile 390px — zero overlap) */}
+            <div className="space-y-3.5">
+              {shapItems.map((item, idx) => {
+                const isPositive = item.shapValue >= 0;
+                const halfBarPct = Math.max(
+                  8,
+                  Math.min(100, Math.round((Math.abs(item.shapValue) / maxAbsShap) * 100))
+                );
+                const signedStr = `${isPositive ? '+' : ''}${item.shapValue.toFixed(2)}`;
+                const formattedVal = Number.isInteger(item.value)
+                  ? item.value.toLocaleString(numLocale)
+                  : item.value.toLocaleString(numLocale, {
+                      minimumFractionDigits: 1,
+                      maximumFractionDigits: 2,
+                    });
+                const featureTitle = isVi ? item.labelVi : item.labelEn;
+                const explanationText = isVi ? item.explanationVi : item.explanationEn;
+
+                return (
+                  <div
+                    key={`${item.feature}-${idx}`}
+                    data-testid="shap-bar-row"
+                    className="rounded-[14px] border border-[#E2DDD5] bg-[#FAF7ED]/65 px-3.5 py-3 space-y-2"
+                  >
+                    <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+                      <div className="min-w-0 flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+                        <span className="text-[13px] font-semibold text-[#0C310A]">
+                          {idx + 1}. {featureTitle}
+                        </span>
+                        <span className="text-[12px] font-mono text-[#664A42] tabular-nums">
+                          ({formattedVal}
+                          {item.unit ? ` ${item.unit}` : ''})
+                        </span>
+                      </div>
+                      <span
+                        className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-[12px] font-mono font-semibold tabular-nums shrink-0 ${
+                          isPositive
+                            ? 'bg-[#EDF4D4] text-[#0C310A] border border-[#4A772F]/35'
+                            : 'bg-[#FDE8E4] text-[#8A2616] border border-[#B4432C]/35'
+                        }`}
+                      >
+                        {signedStr} {isVi ? 'điểm' : 'pts'}
+                      </span>
+                    </div>
+
+                    {/* Two-way diverging track with center 0 axis */}
+                    <div
+                      className="relative grid grid-cols-2 h-3 w-full rounded-full bg-[#FFFDF6] border border-[#D0D4C8] overflow-hidden"
+                      aria-hidden="true"
+                    >
+                      <div className="flex justify-end items-center pr-[1px]">
+                        {!isPositive && (
+                          <div
+                            className="h-full rounded-l-full bg-[#B4432C] transition-all duration-500"
+                            style={{ width: `${halfBarPct}%` }}
+                          />
+                        )}
+                      </div>
+                      <div className="flex justify-start items-center pl-[1px]">
+                        {isPositive && (
+                          <div
+                            className="h-full rounded-r-full bg-[#4A772F] transition-all duration-500"
+                            style={{ width: `${halfBarPct}%` }}
+                          />
+                        )}
+                      </div>
+                      <span className="pointer-events-none absolute left-1/2 top-0 bottom-0 w-[1.5px] -translate-x-1/2 bg-[#0C310A]/45" />
+                    </div>
+
+                    {explanationText && (
+                      <p className="text-[12.5px] text-[#664A42] leading-[1.45]">
+                        {explanationText}
+                      </p>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
           </div>
-        </div>
+        ) : (
+          <div>
+            <span className="text-[12px] uppercase tracking-[0.08em] font-medium text-[#57772E]">
+              {isVi ? 'Giải thích Mô hình AI Cục bộ' : 'Local AI Explainability'}
+            </span>
+            <h3 className="font-serif text-[22px] text-[#0C310A] mt-1">
+              {isVi
+                ? 'Top-5 Đặc trưng Tác động đến Điểm Thửa đất'
+                : 'Top-5 Parcel Feature Contributions'}
+            </h3>
+            <p className="text-[13.5px] text-[#664A42] mt-1">
+              {isVi
+                ? 'Tỷ trọng tương đối của từng biến vật lý địa hình và viễn thám quyết định điểm số của riêng thửa đất này.'
+                : "Relative weight of each physical & remote-sensing variable driving this parcel's score."}
+            </p>
+
+            <div className="mt-4 space-y-3">
+              {contributions.map((item, idx) => {
+                const pctDisplay = (item.impact * 100).toFixed(1);
+                const barWidth = Math.max(8, Math.round((item.impact / maxContribution) * 100));
+                return (
+                  <div key={`${item.feature}-${idx}`} className="space-y-1">
+                    <div className="flex items-center justify-between gap-2 text-[13px]">
+                      <span className="font-medium text-[#0C310A]">
+                        {idx + 1}. {getFeatureLabelLocalized(item.feature, locale)}
+                      </span>
+                      <span className="font-semibold text-[#0C310A] tabular-nums">
+                        {pctDisplay}%
+                      </span>
+                    </div>
+                    <div className="h-2.5 w-full rounded-full bg-[#FAF7ED] border border-[#D0D4C8]/80 overflow-hidden">
+                      <div
+                        className={`h-full rounded-full transition-all duration-500 ${
+                          idx === 0 ? 'bg-[#0C310A]' : 'bg-[#57772E]'
+                        }`}
+                        style={{ width: `${barWidth}%` }}
+                      />
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        )}
 
         {/* Geotechnical Risk Flags */}
         <div className="pt-5 border-t border-[#D0D4C8] space-y-3">
@@ -465,20 +615,75 @@ export const LandEvaluationReport: React.FC<LandEvaluationReportProps> = ({
                 {applied.floodRiskIndex.toFixed(2)}
               </span>
             </div>
+            {typeof report.appliedGisFeatures?.distTourismM === 'number' && (
+              <div className="rounded-[12px] bg-[#FAF7ED] border border-[#D0D4C8]/80 px-3.5 py-2.5">
+                <span className="block text-[12px] text-[#664A42]">
+                  {isVi ? 'Cách điểm du lịch' : 'Tourism Distance'}
+                </span>
+                <span className="font-semibold text-[#0C310A]">
+                  {Math.round(report.appliedGisFeatures.distTourismM).toLocaleString(numLocale)} m
+                </span>
+              </div>
+            )}
+            {typeof report.appliedGisFeatures?.amenityCount1km === 'number' && (
+              <div className="rounded-[12px] bg-[#FAF7ED] border border-[#D0D4C8]/80 px-3.5 py-2.5">
+                <span className="block text-[12px] text-[#664A42]">
+                  {isVi ? 'Tiện ích 1 km / 3 km' : 'Amenities 1km / 3km'}
+                </span>
+                <span className="font-semibold text-[#0C310A]">
+                  {report.appliedGisFeatures.amenityCount1km} /{' '}
+                  {report.appliedGisFeatures.amenityCount3km ??
+                    report.appliedGisFeatures.amenityCount1km}
+                </span>
+              </div>
+            )}
+            <div className="rounded-[12px] bg-[#FAF7ED] border border-[#D0D4C8]/80 px-3.5 py-2.5">
+              <span className="block text-[12px] text-[#664A42]">
+                {isVi ? 'Cách mặt nước' : 'Water Distance'}
+              </span>
+              <span className="font-semibold text-[#0C310A]">
+                {Math.round(applied.distWaterM).toLocaleString(numLocale)} m
+              </span>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* 3. Top-3 Recommended TIE Modular Standards */}
+      {/* 3. Top-3 Recommended TIE Modular Standards + Recommended Housing Solution */}
       <section className="bg-[#FFFDF6] border border-[#D0D4C8] rounded-[24px] p-6 sm:p-7 space-y-4">
         <div>
           <span className="text-[12px] uppercase tracking-[0.08em] font-medium text-[#57772E]">
-            {isVi ? 'Kết quả Phân loại Random Forest' : 'Random Forest Classifier Output'}
+            {isVi ? 'Kết quả Tư vấn Học máy Đa mục tiêu' : 'Multi-Output ML Advisory'}
           </span>
           <h3 className="font-serif text-[22px] text-[#0C310A] mt-1">
             {isVi ? 'Top-3 Mẫu nhà Mô-đun TIE Đề xuất' : 'Top-3 Recommended TIE Standards'}
           </h3>
         </div>
+
+        {recommendedSolutionSlug && (
+          <div className="rounded-[16px] border border-[#57772E]/35 bg-[#FAF7ED] px-4 py-3.5 space-y-1">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="text-[12px] font-semibold uppercase tracking-[0.05em] text-[#57772E]">
+                {isVi
+                  ? 'Mô hình BĐS nghỉ dưỡng phù hợp nhất'
+                  : 'Recommended Housing Solution Model'}
+              </span>
+              {primaryHousingRec && (
+                <span className="text-[12px] font-semibold text-[#0C310A] tabular-nums">
+                  {Math.round(primaryHousingRec.confidence * 100)}% {isVi ? 'phù hợp' : 'fit'}
+                </span>
+              )}
+            </div>
+            <div className="font-serif text-[19px] text-[#0C310A]">
+              {getHousingSolutionLabelLocalized(recommendedSolutionSlug, locale)}
+            </div>
+            {primaryHousingRec && (
+              <p className="text-[13px] text-[#664A42] leading-snug">
+                {isVi ? primaryHousingRec.rationaleVi : primaryHousingRec.rationaleEn}
+              </p>
+            )}
+          </div>
+        )}
 
         <div className="space-y-3.5">
           {report.recommendations.slice(0, 3).map((rec, idx) => {

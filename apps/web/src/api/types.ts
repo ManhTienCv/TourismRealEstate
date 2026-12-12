@@ -227,15 +227,22 @@ export interface LandParcelDto {
   distanceKm?: number;
 }
 
+export interface GeoJsonPolygon {
+  type: 'Polygon';
+  coordinates: number[][][];
+}
+
 export interface EvaluateLandInput {
   parcelCode?: string;
   latitude?: number;
   longitude?: number;
   regionCode?: string;
   areaM2?: number;
+  boundaryGeoJson?: GeoJsonPolygon | Record<string, unknown>;
   intendedUseSlug?: string;
   targetBedrooms?: number;
   finishTier?: 'essential' | 'signature' | 'bespoke';
+  budgetUsd?: number;
   gisOverrides?: Partial<{
     elevationM: number;
     slopeDeg: number;
@@ -245,6 +252,9 @@ export interface EvaluateLandInput {
     distRoadM: number;
     distPowerM: number;
     distWaterM: number;
+    distTourismM: number;
+    amenityCount1km: number;
+    amenityCount3km: number;
     floodRiskIndex: number;
   }>;
 }
@@ -258,7 +268,157 @@ export interface AppliedGisFeaturesDto {
   distRoadM: number;
   distPowerM: number;
   distWaterM: number;
+  distTourismM?: number;
+  amenityCount1km?: number;
+  amenityCount3km?: number;
   floodRiskIndex: number;
+}
+
+export interface ShapExplanationDto {
+  feature: string;
+  labelVi: string;
+  labelEn: string;
+  value: number;
+  unit: string;
+  shapValue: number;
+  direction: 'positive' | 'negative';
+  impactPct: number;
+  explanationVi: string;
+  explanationEn: string;
+}
+
+export interface HousingSolutionRecommendationDto {
+  housingSolutionSlug: string;
+  confidence: number;
+  rationaleVi: string;
+  rationaleEn: string;
+}
+
+export interface SpatialNeighborDto {
+  featureCode: string;
+  name: string;
+  category: string | null;
+  distanceM: number;
+}
+
+export interface SpatialTerrainZoneDto {
+  featureCode: string;
+  name: string;
+  category: string | null;
+  regionCode: string;
+  matchedBy: 'ST_Intersects' | 'KNN_FALLBACK';
+}
+
+export interface SpatialBufferMetricsDto {
+  amenityCount1km: number;
+  amenityCount3km: number;
+  tourismCount3km: number;
+}
+
+export interface SpatialParcelMorphologyDto {
+  areaM2: number;
+  perimeterM: number;
+  compactnessIndex: number;
+  isPolygonInput: boolean;
+}
+
+export interface SpatialExtractionSummaryDto {
+  nearestRoad: SpatialNeighborDto | null;
+  nearestWater: SpatialNeighborDto | null;
+  nearestTourism: SpatialNeighborDto | null;
+  terrainZone: SpatialTerrainZoneDto | null;
+  bufferMetrics: SpatialBufferMetricsDto;
+  parcelMorphology: SpatialParcelMorphologyDto;
+  postgisQueryMs: number;
+}
+
+export interface ExtractSpatialFeaturesInput {
+  boundaryGeoJson?: GeoJsonPolygon | Record<string, unknown>;
+  latitude?: number;
+  longitude?: number;
+  areaM2?: number;
+}
+
+export interface SpatialExtractionResponseDto extends SpatialExtractionSummaryDto {
+  regionCode: string;
+  centroid: { lat: number; lng: number };
+  gisFeatures: Required<AppliedGisFeaturesDto>;
+  boundaryGeoJson: Record<string, unknown> | null;
+}
+
+export interface ModelBenchmarkRowDto {
+  algorithm: string;
+  displayName: string;
+  cvStrategy: string;
+  accuracy: number;
+  macroF1: number;
+  rocAucOvrMacro: number;
+  r2: number;
+  mae: number;
+  accuracyStd: number;
+  r2Std: number;
+  treeExplainerCompatible: boolean;
+}
+
+export interface GisAblationMetricsDto {
+  featureCount: number;
+  accuracy: number;
+  macroF1: number;
+  rocAucOvrMacro: number;
+  r2: number;
+  mae: number;
+}
+
+export interface ModelBenchmarkResponseDto {
+  source: 'live-ml-service' | 'artifact-cache';
+  modelVersion: string;
+  metrics: {
+    modelVersion: string;
+    selectedSuitabilityAlgorithm: string;
+    datasetRows: number;
+    trainRows: number;
+    testRows: number;
+    regions?: string[];
+    suitabilityR2: number;
+    suitabilityCvR2?: number;
+    suitabilityMae: number;
+    suitabilityAccuracy: number;
+    suitabilityMacroF1: number;
+    suitabilityRocAucOvrMacro: number;
+    standardTop1Accuracy?: number;
+    standardTop3Accuracy?: number;
+    standardMacroF1?: number;
+    solutionTop1Accuracy?: number;
+    solutionTop3Accuracy?: number;
+    costMapePct: number;
+    costMaeUsd: number;
+    costR2: number;
+    spatialGroupKFoldBenchmark: ModelBenchmarkRowDto[];
+    gisAblation: {
+      evaluatedAlgorithm: string;
+      cvStrategy: string;
+      withGisFeatures: GisAblationMetricsDto;
+      withoutGisFeatures: GisAblationMetricsDto;
+      gisLift: {
+        deltaAccuracy: number;
+        deltaMacroF1: number;
+        deltaRocAuc: number;
+        deltaR2: number;
+        deltaMae: number;
+      };
+    };
+    recommendationScenarioValidation: {
+      scenarioCount: number;
+      targetTop3Accuracy: number;
+      passedTarget: boolean;
+      standardTop1Accuracy: number;
+      standardTop3Accuracy: number;
+      standardMacroF1: number;
+      housingSolutionTop1Accuracy: number;
+      housingSolutionTop3Accuracy: number;
+    };
+    featureImportances?: Array<{ feature: string; importance: number }>;
+  };
 }
 
 export interface LandEvaluationReportDto {
@@ -266,9 +426,11 @@ export interface LandEvaluationReportDto {
   referenceCode: string;
   engineMode: 'ml-random-forest' | 'deterministic-fallback';
   modelVersion: string;
+  selectedSuitabilityAlgorithm?: string | null;
   userId: string | null;
   parcel: LandParcelDto;
   appliedGisFeatures?: AppliedGisFeaturesDto;
+  spatialExtraction?: SpatialExtractionSummaryDto | null;
   suitability: {
     overallScore: number;
     grade: string;
@@ -280,7 +442,12 @@ export interface LandEvaluationReportDto {
     };
     riskFlags: Array<{ code: string; severity: string; message: string }>;
     featureContributions: Array<{ feature: string; impact: number }>;
+    predictedGradeProba?: Record<string, number>;
+    shapBaseValue?: number;
+    shapExplanations?: ShapExplanationDto[];
   };
+  recommendedHousingSolutionSlug?: string | null;
+  housingSolutionRecommendations?: HousingSolutionRecommendationDto[];
   recommendedPlan: {
     id: string;
     slug: string;
