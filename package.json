@@ -18,6 +18,7 @@
     "dev:ml": "python -m uvicorn app.main:app --app-dir services/ml --host 127.0.0.1 --port 8000 --reload",
     "build": "npm run build --workspace=@tie/shared && npm run db:generate && npm run build --workspace=@tie/api && npm run build --workspace=@tie/web && npm run build --workspace=@tie/admin",
     "build:admin": "npm run build --workspace=@tie/admin",
+    "clean": "node -e \"const fs=require('fs');['packages/shared/dist','apps/api/dist','apps/web/dist','apps/admin/dist','.pytest_cache'].forEach(p=>fs.rmSync(p,{recursive:true,force:true}));\"",
     "lint": "npm run lint --workspaces --if-present",
     "test:api": "npm run test --workspace=@tie/api",
     "test:api:e2e": "npm run test:e2e --workspace=@tie/api",

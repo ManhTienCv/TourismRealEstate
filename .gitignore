@@ -33,12 +33,19 @@ dist/
 build/
 .cache/
 
-# Environment files
+# Environment files & secrets (keep only .env.example public)
 .env
-.env.local
-.env.development.local
-.env.test.local
-.env.production.local
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.secret
+*.bak
+*.dump
+*.sql.gz
 
 # IDE
 .idea/
@@ -80,9 +87,24 @@ PROMPTS_*.md
 PROMPTS_PHASE2_BANGHI1.md
 PROMPTS_UI_UX_HUTS.md
 
-# Large SingleFile HTML references (local reference only, do not commit 50MB dumps)
+# Large SingleFile HTML references & raw scrape dumps (local reference only)
 *Huts*.html
 huts-reference.html
+huts-resources-full.json
+scripts/huts-portfolio-full.json
+scripts/build-core-pages-data.mjs
+scripts/build-portfolio-data.mjs
+scripts/build-resources-data.mjs
+scripts/test-tie-platform.js
+scripts/test-v1-api.ts
+
+# Internal AI agent configuration & internal audit comparison docs (local only)
+.agent/
+.gemini/
+GEMINI.md
+docs/HUTS_VS_TIE_COMPARISON.md
+docs/FE_AUDIT_AND_FIX_PLAN.md
+docs/BE_ML_FULL_AUDIT_AND_FIX_PLAN.md
 
 # Python & ML Microservice local environments/caches
 services/ml/.venv/

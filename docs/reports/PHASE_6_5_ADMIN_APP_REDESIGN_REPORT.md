@@ -116,7 +116,7 @@
 
 ## 6. Lưu ý & Bàn giao sang Đợt 8
 
-1. **Quy trình chạy cục bộ 4 dịch vụ song song:** Từ Đợt 6.5 trở đi, dự án vận hành đầy đủ theo 4 terminal độc lập: `npm run dev:ml` (`:8000`) -> `npm run dev:api` (`:3001`) -> `npm run dev:web` (`:3000`) -> `npm run dev:admin` (`:3002`) như đã cập nhật đầy đủ bằng tiếng Việt trong [README.md](file:///d:/WebsiteAppFullProject/TourismRealEstate/README.md).
+1. **Quy trình chạy cục bộ 4 dịch vụ song song:** Từ Đợt 6.5 trở đi, dự án vận hành đầy đủ theo 4 terminal độc lập: `npm run dev:ml` (`:8000`) -> `npm run dev:api` (`:3001`) -> `npm run dev:web` (`:3000`) -> `npm run dev:admin` (`:3002`) như đã cập nhật đầy đủ bằng tiếng Việt trong [README.md](../../README.md).
 2. **Định hướng bàn giao sang Đợt 8 (Việt hóa Song ngữ VI/EN & Bối cảnh Việt Nam):**
    - Triển khai lớp đa ngôn ngữ `i18n` gọn nhẹ (`vi` / `en`) ưu tiên cho các công cụ cốt lõi trên `@tie/web` (`/tools/land-evaluator`, `/my-evaluations`, `/space-planner`, `/get-started`, `/auth/*`, `/contact`) và quy đổi `VNĐ` song hành `USD` trên bảng Pro-Forma & PDF Dossier, giữ nguyên 100% Visual Freeze v1.
    - Đợt 9 (`Docker Compose`) sẽ đóng gói đủ cả 5 dịch vụ: `postgis`, `ml`, `api`, `web`, và `admin`.

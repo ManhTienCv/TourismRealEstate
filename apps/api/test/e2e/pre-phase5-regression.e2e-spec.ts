@@ -3,7 +3,6 @@ import * as fs from 'fs';
 import * as path from 'path';
 import { INestApplication, ValidationPipe } from '@nestjs/common';
 import { Test, TestingModule } from '@nestjs/testing';
-import { Prisma } from '@prisma/client';
 import * as request from 'supertest';
 import { AppModule } from '../../src/app.module';
 import { loadBackendEnv } from '../../src/common/env-loader.util';

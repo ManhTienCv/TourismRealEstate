@@ -2,7 +2,7 @@
 
 - **Đề tài Khóa luận Tốt nghiệp:** *"Xây dựng nền tảng PropTech ứng dụng học máy, dữ liệu không gian để đánh giá thửa đất và đề xuất bất động sản nghỉ dưỡng"*
 - **Thương hiệu giao diện:** **TIE** (*Turnkey Country Property & Productized Architecture Platform*)
-- **Cập nhật lần cuối:** `2026-12-12` (Đợt 9.2 — Giao diện WebGIS Vẽ Đa giác PostGIS, Biểu đồ SHAP Hai Chiều Tiếng Việt, Bảng Đối chứng 4 Mô hình & Vá QA 8.5)
+- **Cập nhật lần cuối:** `2026-12-12` (Lượt A — Kiểm kê Toàn dự án, Bảo mật GitHub & Codeclear Kỹ thuật An toàn)
 - **Trạng thái hiện tại:** Đã hoàn thiện trọn vẹn **Kiến trúc 4 dịch vụ chạy thực tế** (`@tie/web` `:3000` + `@tie/admin` `:3002` <-> `@tie/api` `:3001` PostGIS <-> `services/ml` `:8000` Python FastAPI), đầy đủ **Tính năng Demo Khóa luận** (So sánh 2–3 thửa đất, Xuất PDF A4 song ngữ, Tủ hồ sơ cá nhân `/my-evaluations`, Operations Console `@tie/admin`) và lớp **Song ngữ `EN | VI` + Quy đổi `USD | VNĐ` + Bối cảnh 5 Cụm đất Việt Nam** với toàn bộ pipeline CI & test xanh 100%.
 
 ---
@@ -24,7 +24,10 @@
 | **Đợt 6.5 — Tách Workspace `@tie/admin` (`:3002`) & Redesign UI/UX** | `dea5899` | Tách toàn bộ Admin Portal ra workspace độc lập `apps/admin` (`@tie/admin`, cổng `3002`, proxy `/api -> :3001`), khôi phục `404 NotFoundPage` chuẩn HUTS trên `@tie/web/admin` (`0` chunk Admin trong `@tie/web`), lột xác App Shell khóa cố định, font `Be Vietnam Pro` + `JetBrains Mono`, phân trang số (`8/10/20`) và Modal sticky Header/Footer; cập nhật CORS `:3002`, CI & Việt hóa `README.md`. | **HOÀN THÀNH** |
 | **Đợt 8 — Việt hóa Song ngữ (EN \| VI), Quy đổi USD \| VNĐ & Bối cảnh Việt Nam** | `bbcb54e` | Xây dựng tầng `apps/web/src/i18n/**` thuần TypeScript không thư viện ngoài (`tie_locale`, `tie_currency` độc lập), cô lập font `Be Vietnam Pro` trong `[data-tie-locale="vi"]`, bổ sung Hồ sơ Bối cảnh Thực địa 5 cụm đất Việt Nam (`Ba Vì`, `Sóc Sơn`, `Lương Sơn`, `Đà Lạt`, `Bảo Lộc`), nâng cấp bản in PDF A4 song ngữ + `VNĐ` đối chiếu `USD` và Việt hóa trọn vẹn 8 trang công cụ/phễu cốt lõi mà bảo toàn 100% Visual Freeze v1 trên `/`. | **HOÀN THÀNH** |
 | **Đợt 9.1 — Lõi PostGIS Spatial Extraction, Đối chứng 4 Thuật toán ML & `shap.TreeExplainer`** | `491b63b` | Thêm bảng `gis_reference_features` (`105` đối tượng 5 lớp + chỉ mục `GiST`), API `POST /extract-spatial-features`, `GET /model-benchmark`, hỗ trợ `boundaryGeoJson`/`budgetUsd`; nâng cấp `services/ml` lên `tie-ml-v2.0.0` (4 thuật toán `GroupKFold(5)`, `LightGBM` `R²=0.9387`, GIS Ablation `+0.5296 Acc`, kiểm định `240` kịch bản `Top-3=98.75%`, `shap.TreeExplainer` tiếng Việt, `extract p95=5.47 ms`, `evaluate p95=117.47 ms`). | **HOÀN THÀNH** |
-| **Đợt 9.2 — UI Vẽ Đa giác WebGIS, Biểu đồ SHAP Hai Chiều, Bảng 4 Mô hình & Vá QA 8.5** | *Đang nghiệm thu* | Tích hợp chế độ vẽ đa giác MapLibre GL gọi trực tiếp PostGIS `extract-spatial-features` & chấm điểm từ `boundaryGeoJson`, biểu đồ SHAP hai chiều `+ / −` tiếng Việt trên Web & PDF A4 SVG, khối đối chứng 4 thuật toán `GroupKFold(5)` + GIS Ablation, và vá dứt điểm `QA-01`, `QA-02`, `QA-03`, `QA-04`, `QA-06` (`0` lỗi Console, `0px` tràn ngang `390px` & `1442px`). | **HOÀN THÀNH** |
+| **Đợt 9.2 — UI Vẽ Đa giác WebGIS, Biểu đồ SHAP Hai Chiều, Bảng 4 Mô hình & Vá QA 8.5** | `870ca17` | Tích hợp chế độ vẽ đa giác MapLibre GL gọi trực tiếp PostGIS `extract-spatial-features` & chấm điểm từ `boundaryGeoJson`, biểu đồ SHAP hai chiều `+ / −` tiếng Việt trên Web & PDF A4 SVG, khối đối chứng 4 thuật toán `GroupKFold(5)` + GIS Ablation, và vá dứt điểm `QA-01`, `QA-02`, `QA-03`, `QA-04`, `QA-06` (`0` lỗi Console, `0px` tràn ngang `390px` & `1442px`). | **HOÀN THÀNH** |
+| **Đóng gói Launcher 1 lệnh CMD (`start-tie.bat`)** | `dae0d0d` | Đóng gói trình khởi chạy đồng bộ 4 dịch vụ (`ML:8000`, `API:3001`, `WEB:3000`, `ADMIN:3002`) trong 1 cửa sổ CMD duy nhất (`scripts/dev-all.mjs`, `start-tie.bat`, `npm run dev:all`, chống chạy trùng cổng & tự dọn cây tiến trình khi nhấn `Ctrl + C`). | **HOÀN THÀNH** |
+| **Lượt A — Bao quát Dự án, Bảo mật GitHub & Codeclear An toàn** | *Đang nghiệm thu* | Chụp X-quang toàn bộ 4 workspace + `services/ml`, phân loại tuyến trang lõi KLTN vs. showroom Mỹ dư thừa, dọn mã chết (`PlusCrossIcon.tsx`, `FieldReportPortal.tsx`, thư mục rỗng, import thừa), siết `.gitignore` & gỡ file scrape/nội bộ khỏi GitHub, chuẩn hóa link tương đối chuẩn GitHub và xuất báo cáo chuẩn bị cho Lượt B. | **HOÀN THÀNH** |
+| **Lượt B — Nạp Dự án Thật Việt Nam, Ảnh Cục bộ & Ưu tiên Bản đồ VN** | *Kế hoạch* | Nạp dữ liệu các dự án kiến trúc/nghỉ dưỡng thật tại Việt Nam (không dùng dự án giả, có trích nguồn đầy đủ), lưu ảnh cục bộ, bổ sung ưu tiên hiển thị trên Trang chủ & xoay bản đồ Portfolio về Việt Nam. | **KẾ HOẠCH** |
 
 ---
 
@@ -57,7 +60,7 @@
   - `RolesGuard` + `@Roles(UserRole.ADMIN)` + xác thực user/role trực tiếp từ DB trong `JwtStrategy`.
   - `AdminModule` (`/api/v1/admin/*`): `GET /overview` (KPI + PostGIS/ML live health), `GET /leads` & `/leads/export`, `GET /estimates` & `/estimates/export` (CSV UTF-8 BOM chống Formula Injection), `GET /evaluations`, và CRUD `GET/POST/PATCH/DELETE /parcels` bọc `$transaction` đồng bộ PostGIS `geom` + `boundary` (chặn `TIE-CUSTOM-*`, validate `ST_IsValid` trả `400`, chặn xóa lô đang có đánh giá trả `409`).
   - Giao diện quản trị độc lập `/admin`, `/admin/leads`, `/admin/estimates`, `/admin/evaluations`, `/admin/parcels` tích hợp `AdminParcelMapPicker` (MapLibre), giữ nguyên 100% Visual Freeze v1 trên toàn bộ các trang public.
-- **Báo cáo thực nghiệm chi tiết:** [docs/reports/PHASE_6_ADMIN_RBAC_REPORT.md](file:///d:/WebsiteAppFullProject/TourismRealEstate/docs/reports/PHASE_6_ADMIN_RBAC_REPORT.md)
+- **Báo cáo thực nghiệm chi tiết:** [docs/reports/PHASE_6_ADMIN_RBAC_REPORT.md](./reports/PHASE_6_ADMIN_RBAC_REPORT.md)
 
 ### Đợt 7 — Tính năng Nâng cao Cho Demo & Phản biện Khóa luận — *ĐÃ HOÀN THÀNH*
 - **Mục tiêu:** Gia tăng chiều sâu ứng dụng thực tế và giá trị trình diễn trước hội đồng.
@@ -65,30 +68,30 @@
   1. **So sánh đa thửa đất (Parcel Comparison):** API `GET /api/v1/land-evaluations/compare?refs=...` (`2..3` mã, trả `items` giữ thứ tự + 6 `highlights` `Best`) và `LandComparisonPanel.tsx` tích hợp khay ghim `sessionStorage` + URL chia sẻ `?compare=REF1,REF2`.
   2. **Xuất Báo cáo PDF (Printable Feasibility & Pro-Forma Dossier):** `printableDossier.ts` xuất bản in chuẩn A4 HTML/SVG (cho cả hồ sơ đơn lẫn bảng so sánh 2–3 thửa đất) qua iframe tái sử dụng `#tie-print-dossier-frame` và escape HTML chống XSS.
   3. **Tủ hồ sơ cá nhân (`/my-evaluations`, alias `/account`):** API `GET /api/v1/land-evaluations/mine` & `GET /api/v1/estimator/mine` (`JwtAuthGuard`) kết nối `MyEvaluationsPage.tsx` 3 tab (`Land Evaluations` có `Compare Selected`, `Space Plans`, `Project Estimates`), gắn điều hướng nhanh từ `/tools`, `/tools/land-evaluator`, `/space-planner`.
-- **Báo cáo thực nghiệm chi tiết:** [docs/reports/PHASE_7_DEMO_ENHANCEMENTS_REPORT.md](file:///d:/WebsiteAppFullProject/TourismRealEstate/docs/reports/PHASE_7_DEMO_ENHANCEMENTS_REPORT.md)
+- **Báo cáo thực nghiệm chi tiết:** [docs/reports/PHASE_7_DEMO_ENHANCEMENTS_REPORT.md](./reports/PHASE_7_DEMO_ENHANCEMENTS_REPORT.md)
 
 ### Đợt 6.5 — Tách Workspace `@tie/admin` (`:3002`) & Tái thiết kế Chuẩn Dashboard — *ĐÃ HOÀN THÀNH*
 - **Mục tiêu:** Tách biệt hoàn toàn giao diện Quản trị vận hành khỏi Showroom public để giữ `@tie/web` tinh khiết ở mốc Visual Freeze v1 và xử lý triệt để 5 lỗi UI/UX Dashboard.
 - **Đã triển khai (`apps/admin/**`, `apps/web`, `apps/api/src/main.ts`, `.github/workflows/ci.yml`):**
   - Tạo mới workspace `apps/admin` (`@tie/admin`, Vite + React 18 + TS + Tailwind CSS + MapLibre GL, cổng `3002`, proxy `/api -> http://127.0.0.1:3001`) với bộ font `Be Vietnam Pro` + `JetBrains Mono`, App Shell khóa cố định (`h-screen overflow-hidden`, Profile ghim đáy Sidebar `#0C310A`, Topbar `64px` live PostGIS/ML), Active tab đồng bộ 1 nguồn duy nhất từ `pathname`, phân trang đánh số (`AdminPagination.tsx`: `8/10/20`) và Modal Thêm/Sửa thửa đất có Header/Footer cố định.
   - Gỡ sạch `apps/web/src/admin/**`, nhánh `/admin` trong `apps/web/src/App.tsx` và các hàm/kiểu admin-only trong `apps/web/src/api/{client,types}.ts`, khôi phục trang `404 NotFoundPage` trên `http://localhost:3000/admin`.
-  - Bổ sung CORS mặc định cho `:3002` trong `apps/api/src/main.ts`, cập nhật script `dev:admin` / `build:admin`, nối `build @tie/admin` vào CI và Việt hóa đầy đủ [README.md](file:///d:/WebsiteAppFullProject/TourismRealEstate/README.md).
-- **Báo cáo thực nghiệm chi tiết:** [docs/reports/PHASE_6_5_ADMIN_APP_REDESIGN_REPORT.md](file:///d:/WebsiteAppFullProject/TourismRealEstate/docs/reports/PHASE_6_5_ADMIN_APP_REDESIGN_REPORT.md)
+  - Bổ sung CORS mặc định cho `:3002` trong `apps/api/src/main.ts`, cập nhật script `dev:admin` / `build:admin`, nối `build @tie/admin` vào CI và Việt hóa đầy đủ [README.md](../README.md).
+- **Báo cáo thực nghiệm chi tiết:** [docs/reports/PHASE_6_5_ADMIN_APP_REDESIGN_REPORT.md](./reports/PHASE_6_5_ADMIN_APP_REDESIGN_REPORT.md)
 
 ### Đợt 8 — Việt hóa Song ngữ (`EN | VI`), Quy đổi `USD | VNĐ` & Bối cảnh Việt Nam — *ĐÃ HOÀN THÀNH*
-- **Mục tiêu:** Hoàn thiện Giai đoạn 2 trong [GEMINI.md](file:///d:/WebsiteAppFullProject/TourismRealEstate/GEMINI.md#L28) theo Phương án A: Việt hóa trọn vẹn cụm công cụ & phễu cốt lõi đồng thời bảo toàn 100% Visual Freeze v1 trên Trang chủ `/`, `MegaMenuNavbar`, `PreFooterBanner` và `Footer`.
+- **Mục tiêu:** Hoàn thiện Giai đoạn 2 theo Phương án A: Việt hóa trọn vẹn cụm công cụ & phễu cốt lõi đồng thời bảo toàn 100% Visual Freeze v1 trên Trang chủ `/`, `MegaMenuNavbar`, `PreFooterBanner` và `Footer`.
 - **Đã triển khai (`apps/web/src/i18n/**` + 15 file `@tie/web`):**
   - Tầng `i18n` & tiền tệ thuần TypeScript (`LocaleProvider`, `useLocale`, `LocaleCurrencySwitcher`, `currency.ts` tỷ giá tham chiếu `1 USD ≈ 25.400 VNĐ`, `locale.css` cô lập `Be Vietnam Pro` strictly trong `[data-tie-locale="vi"]`).
   - Hồ sơ Bối cảnh Thực địa song ngữ (`vietnamRegions.ts`) cho 5 cụm nghỉ dưỡng Việt Nam (`VN-BAVI`, `VN-SOCSON`, `VN-LUONGSON`, `VN-DALAT`, `VN-BAOLOC`) hiển thị trực tiếp trong `/tools/land-evaluator`.
   - Song ngữ trọn vẹn `/tools/land-evaluator`, `LandGisMap`, `LandComparisonPanel`, `printableDossier.ts` (PDF A4 `<html lang="vi">` + `Be Vietnam Pro` + `VNĐ`/`USD` + `escapeHtml()`), `/my-evaluations`, `/space-planner`, `/get-started` (21 bước), `/results/success`, `/auth/*`, `/contact` và `/tools`.
-- **Báo cáo thực nghiệm chi tiết:** [docs/reports/PHASE_8_BILINGUAL_VN_CONTEXT_REPORT.md](file:///d:/WebsiteAppFullProject/TourismRealEstate/docs/reports/PHASE_8_BILINGUAL_VN_CONTEXT_REPORT.md)
+- **Báo cáo thực nghiệm chi tiết:** [docs/reports/PHASE_8_BILINGUAL_VN_CONTEXT_REPORT.md](./reports/PHASE_8_BILINGUAL_VN_CONTEXT_REPORT.md)
 
 ### Đợt 9.1 — Lõi Trích xuất Không gian PostGIS, Đối chứng 4 Thuật toán ML & `shap.TreeExplainer` — *ĐÃ HOÀN THÀNH*
 - **Mục tiêu:** Đáp ứng trọn vẹn chỉ tiêu học thuật trong đề cương KLTN về trích xuất đặc trưng không gian PostGIS, đối chứng 4 thuật toán theo `GroupKFold`, GIS Ablation, kiểm định tư vấn `>= 200` kịch bản, giải thích `shap.TreeExplainer` tiếng Việt và độ trễ `p95`.
 - **Đã triển khai (`apps/api` + `services/ml` — `0` thay đổi Frontend):**
   - PostGIS: bảng `gis_reference_features` (`105` đối tượng 5 lớp phủ 7 vùng, chỉ mục `idx_gis_ref_geom_gist`), `POST /api/v1/land-evaluations/extract-spatial-features` (`p95 = 5.47 ms`), `GET /api/v1/land-evaluations/model-benchmark`, nâng cấp `POST /evaluate` nhận `boundaryGeoJson` & `budgetUsd` (`p95 = 117.47 ms`).
   - ML `tie-ml-v2.0.0`: 4 thuật toán (`LinearBaseline`, `RandomForest`, `XGBoost`, `LightGBM`) theo `GroupKFold(5)` (`LightGBM`: `Acc = 0.8617`, `MacroF1 = 0.7970`, `ROC-AUC = 0.9659`, `R² = 0.9387`, `MAE = 1.678`), GIS Ablation (`+0.5296 Acc`, `+0.9880 R²`), kiểm định `240` kịch bản (`Top-3 = 98.75%`), `cost_gbr` `MAPE = 2.65%`, và `shap.TreeExplainer` tiếng Việt khởi tạo 1 lần.
-- **Báo cáo thực nghiệm chi tiết:** [docs/reports/PHASE_9_1_POSTGIS_ML_SHAP_REPORT.md](file:///d:/WebsiteAppFullProject/TourismRealEstate/docs/reports/PHASE_9_1_POSTGIS_ML_SHAP_REPORT.md)
+- **Báo cáo thực nghiệm chi tiết:** [docs/reports/PHASE_9_1_POSTGIS_ML_SHAP_REPORT.md](./reports/PHASE_9_1_POSTGIS_ML_SHAP_REPORT.md)
 
 ### Đợt 9.2 — Giao diện WebGIS Vẽ Đa giác, Biểu đồ SHAP Hai Chiều, Đối chứng 4 Mô hình & Vá QA 8.5 — *ĐÃ HOÀN THÀNH*
 - **Mục tiêu:** Đưa trọn vẹn lõi PostGIS Spatial Extraction, `shap.TreeExplainer` và đối chứng 4 thuật toán của Đợt 9.1 lên giao diện WebGIS `/tools/land-evaluator` & bản in PDF A4, đồng thời vá dứt điểm 5 lỗi nhỏ từ báo cáo QA 8.5.
@@ -96,22 +99,23 @@
   - Chế độ vẽ ranh giới đa giác MapLibre GL (`LandGisMap.tsx` + `LandEvaluatorPage.tsx`) tự động đóng vòng GeoJSON `Polygon`, gọi `POST /extract-spatial-features` (bắt gọn `400` nếu đa giác tự cắt), hiển thị `ST_Area`, KNN, Buffer 1km/3km, `postgisQueryMs`, và nút chấm điểm AI trực tiếp từ `boundaryGeoJson`.
   - Biểu đồ SHAP hai chiều có dấu `+ / −` tiếng Việt/Anh kèm `shapBaseValue` & chú thích `shap.TreeExplainer` trên cả `LandEvaluationReport.tsx` (`0` đè chữ ở `390×844`) lẫn PDF A4 vector SVG (`printableDossier.ts`), cùng bảng thu gọn/mở rộng đối chứng 4 mô hình (`model-benchmark`).
   - Vá dứt điểm `QA-01` (quy đổi VNĐ đủ 8 `budgetVariants`), `QA-02` (đủ mô tả VI mọi bước Quiz), `QA-03` (Việt hóa trạng thái & lỗi `SpacePlannerPage`), `QA-04` (tách/ghép đúng họ tên tiếng Việt), và `QA-06` (gỡ `<main>` lồng).
-- **Báo cáo thực nghiệm chi tiết:** [docs/reports/PHASE_9_2_WEBGIS_POLYGON_SHAP_UI_REPORT.md](file:///d:/WebsiteAppFullProject/TourismRealEstate/docs/reports/PHASE_9_2_WEBGIS_POLYGON_SHAP_UI_REPORT.md)
+- **Báo cáo thực nghiệm chi tiết:** [docs/reports/PHASE_9_2_WEBGIS_POLYGON_SHAP_UI_REPORT.md](./reports/PHASE_9_2_WEBGIS_POLYGON_SHAP_UI_REPORT.md)
+
+### Lượt A — Bao quát Dự án, Bảo mật GitHub & Codeclear Kỹ thuật An toàn — *ĐÃ HOÀN THÀNH*
+- **Mục tiêu:** Kiểm kê toàn bộ mã nguồn 4 workspace + `services/ml`, phân loại tuyến trang lõi KLTN vs. showroom Mỹ dư thừa, dọn sạch mã chết & rác kỹ thuật, siết bảo mật `.gitignore` và gỡ file không cần thiết công khai khỏi GitHub làm nền chuẩn cho Lượt B.
+- **Báo cáo tổng quan & kiểm kê chi tiết:** [docs/reports/PROJECT_AUDIT_AND_CODECLEAR_REPORT.md](./reports/PROJECT_AUDIT_AND_CODECLEAR_REPORT.md)
 
 ---
 
 ## 4. Danh mục Tài liệu Tham chiếu Liên quan
 
-- Quy chuẩn kiến trúc & FE Freeze: [GEMINI.md](file:///d:/WebsiteAppFullProject/TourismRealEstate/GEMINI.md)
-- Hướng dẫn cài đặt & chạy nhanh 4 dịch vụ (Tiếng Việt): [README.md](file:///d:/WebsiteAppFullProject/TourismRealEstate/README.md)
-- Đặc tả kỹ thuật Backend PostGIS & ML (Đợt 1–4): [docs/BE_POSTGIS_ML_PLAN.md](file:///d:/WebsiteAppFullProject/TourismRealEstate/docs/BE_POSTGIS_ML_PLAN.md)
-- Báo cáo kiểm toán & vá 17 lỗi tiền Đợt 5: [docs/BE_ML_FULL_AUDIT_AND_FIX_PLAN.md](file:///d:/WebsiteAppFullProject/TourismRealEstate/docs/BE_ML_FULL_AUDIT_AND_FIX_PLAN.md)
-- Báo cáo kiểm định FE v1: [docs/FE_AUDIT_AND_FIX_PLAN.md](file:///d:/WebsiteAppFullProject/TourismRealEstate/docs/FE_AUDIT_AND_FIX_PLAN.md)
-- Báo cáo kết quả thực nghiệm Đợt 6 (Admin Portal & RBAC): [docs/reports/PHASE_6_ADMIN_RBAC_REPORT.md](file:///d:/WebsiteAppFullProject/TourismRealEstate/docs/reports/PHASE_6_ADMIN_RBAC_REPORT.md)
-- Báo cáo kết quả thực nghiệm Đợt 7 (So sánh Đa thửa đất, Xuất PDF A4 & Tủ Hồ sơ Cá nhân): [docs/reports/PHASE_7_DEMO_ENHANCEMENTS_REPORT.md](file:///d:/WebsiteAppFullProject/TourismRealEstate/docs/reports/PHASE_7_DEMO_ENHANCEMENTS_REPORT.md)
-- Báo cáo kết quả thực nghiệm Đợt 6.5 (Tách Workspace `@tie/admin` Cổng `3002` & Tái thiết kế Dashboard): [docs/reports/PHASE_6_5_ADMIN_APP_REDESIGN_REPORT.md](file:///d:/WebsiteAppFullProject/TourismRealEstate/docs/reports/PHASE_6_5_ADMIN_APP_REDESIGN_REPORT.md)
-- Báo cáo kết quả thực nghiệm Đợt 8 (Song ngữ `EN | VI`, Quy đổi `USD | VNĐ` & Bối cảnh 5 Cụm đất Việt Nam): [docs/reports/PHASE_8_BILINGUAL_VN_CONTEXT_REPORT.md](file:///d:/WebsiteAppFullProject/TourismRealEstate/docs/reports/PHASE_8_BILINGUAL_VN_CONTEXT_REPORT.md)
-- Báo cáo kiểm thử toàn trang Đợt 8.5 (35 tuyến trang & tài khoản thật 4 tầng): [docs/reports/PRE_PHASE_9_FULL_SITE_QA_REPORT.md](file:///d:/WebsiteAppFullProject/TourismRealEstate/docs/reports/PRE_PHASE_9_FULL_SITE_QA_REPORT.md)
-- Báo cáo nghiệm thu Đợt 9.1 (PostGIS Spatial Extraction, 4 Thuật toán ML `GroupKFold` & `shap.TreeExplainer`): [docs/reports/PHASE_9_1_POSTGIS_ML_SHAP_REPORT.md](file:///d:/WebsiteAppFullProject/TourismRealEstate/docs/reports/PHASE_9_1_POSTGIS_ML_SHAP_REPORT.md)
-- Báo cáo nghiệm thu Đợt 9.2 (UI WebGIS Vẽ Đa giác, Biểu đồ SHAP Hai Chiều, Đối chứng 4 Mô hình & Vá QA 8.5): [docs/reports/PHASE_9_2_WEBGIS_POLYGON_SHAP_UI_REPORT.md](file:///d:/WebsiteAppFullProject/TourismRealEstate/docs/reports/PHASE_9_2_WEBGIS_POLYGON_SHAP_UI_REPORT.md)
-- Checklist gốc 7 section Trang chủ: [list-todo/00_PROJECT_ROADMAP_AND_CHECKLIST.md](file:///d:/WebsiteAppFullProject/TourismRealEstate/list-todo/00_PROJECT_ROADMAP_AND_CHECKLIST.md)
+- Hướng dẫn cài đặt & chạy nhanh 4 dịch vụ (Tiếng Việt): [README.md](../README.md)
+- Đặc tả kỹ thuật Backend PostGIS & ML (Đợt 1–4): [docs/BE_POSTGIS_ML_PLAN.md](./BE_POSTGIS_ML_PLAN.md)
+- Báo cáo kết quả thực nghiệm Đợt 6 (Admin Portal & RBAC): [docs/reports/PHASE_6_ADMIN_RBAC_REPORT.md](./reports/PHASE_6_ADMIN_RBAC_REPORT.md)
+- Báo cáo kết quả thực nghiệm Đợt 7 (So sánh Đa thửa đất, Xuất PDF A4 & Tủ Hồ sơ Cá nhân): [docs/reports/PHASE_7_DEMO_ENHANCEMENTS_REPORT.md](./reports/PHASE_7_DEMO_ENHANCEMENTS_REPORT.md)
+- Báo cáo kết quả thực nghiệm Đợt 6.5 (Tách Workspace `@tie/admin` Cổng `3002` & Tái thiết kế Dashboard): [docs/reports/PHASE_6_5_ADMIN_APP_REDESIGN_REPORT.md](./reports/PHASE_6_5_ADMIN_APP_REDESIGN_REPORT.md)
+- Báo cáo kết quả thực nghiệm Đợt 8 (Song ngữ `EN | VI`, Quy đổi `USD | VNĐ` & Bối cảnh 5 Cụm đất Việt Nam): [docs/reports/PHASE_8_BILINGUAL_VN_CONTEXT_REPORT.md](./reports/PHASE_8_BILINGUAL_VN_CONTEXT_REPORT.md)
+- Báo cáo kiểm thử toàn trang Đợt 8.5 (35 tuyến trang & tài khoản thật 4 tầng): [docs/reports/PRE_PHASE_9_FULL_SITE_QA_REPORT.md](./reports/PRE_PHASE_9_FULL_SITE_QA_REPORT.md)
+- Báo cáo nghiệm thu Đợt 9.1 (PostGIS Spatial Extraction, 4 Thuật toán ML `GroupKFold` & `shap.TreeExplainer`): [docs/reports/PHASE_9_1_POSTGIS_ML_SHAP_REPORT.md](./reports/PHASE_9_1_POSTGIS_ML_SHAP_REPORT.md)
+- Báo cáo nghiệm thu Đợt 9.2 (UI WebGIS Vẽ Đa giác, Biểu đồ SHAP Hai Chiều, Đối chứng 4 Mô hình & Vá QA 8.5): [docs/reports/PHASE_9_2_WEBGIS_POLYGON_SHAP_UI_REPORT.md](./reports/PHASE_9_2_WEBGIS_POLYGON_SHAP_UI_REPORT.md)
+- Báo cáo Tổng quan, Bảo mật GitHub & Codeclear (Lượt A): [docs/reports/PROJECT_AUDIT_AND_CODECLEAR_REPORT.md](./reports/PROJECT_AUDIT_AND_CODECLEAR_REPORT.md)

@@ -161,12 +161,11 @@ $env:PYTHONPATH="services/ml"; .\services\ml\.venv\Scripts\python.exe -m pytest 
 ## 7. Tài liệu Kiến trúc & Báo cáo Thực nghiệm
 
 - **Lộ trình dự án tổng thể:** [docs/PROJECT_ROADMAP.md](docs/PROJECT_ROADMAP.md)
-- **Quy chuẩn kiến trúc & FE Freeze Policy:** [GEMINI.md](GEMINI.md)
 - **Đặc tả kỹ thuật Backend PostGIS & ML:** [docs/BE_POSTGIS_ML_PLAN.md](docs/BE_POSTGIS_ML_PLAN.md)
-- **Báo cáo Kiểm toán & Vá 17 lỗi tiền Đợt 5:** [docs/BE_ML_FULL_AUDIT_AND_FIX_PLAN.md](docs/BE_ML_FULL_AUDIT_AND_FIX_PLAN.md)
 - **Báo cáo Nghiệm thu Đợt 6 (Admin RBAC):** [docs/reports/PHASE_6_ADMIN_RBAC_REPORT.md](docs/reports/PHASE_6_ADMIN_RBAC_REPORT.md)
 - **Báo cáo Nghiệm thu Đợt 7 (So sánh Thửa đất, PDF A4 & Tủ Hồ sơ):** [docs/reports/PHASE_7_DEMO_ENHANCEMENTS_REPORT.md](docs/reports/PHASE_7_DEMO_ENHANCEMENTS_REPORT.md)
 - **Báo cáo Nghiệm thu Đợt 6.5 (Tách Workspace `@tie/admin :3002` & Redesign):** [docs/reports/PHASE_6_5_ADMIN_APP_REDESIGN_REPORT.md](docs/reports/PHASE_6_5_ADMIN_APP_REDESIGN_REPORT.md)
 - **Báo cáo Nghiệm thu Đợt 8 (Song ngữ `EN | VI`, Quy đổi `USD | VNĐ` & Bối cảnh Việt Nam):** [docs/reports/PHASE_8_BILINGUAL_VN_CONTEXT_REPORT.md](docs/reports/PHASE_8_BILINGUAL_VN_CONTEXT_REPORT.md)
 - **Báo cáo Nghiệm thu Đợt 9.1 (PostGIS Spatial Extraction, 4 Thuật toán ML & `shap.TreeExplainer`):** [docs/reports/PHASE_9_1_POSTGIS_ML_SHAP_REPORT.md](docs/reports/PHASE_9_1_POSTGIS_ML_SHAP_REPORT.md)
 - **Báo cáo Nghiệm thu Đợt 9.2 (UI Vẽ Đa giác WebGIS, Biểu đồ SHAP Hai Chiều & Vá QA 8.5):** [docs/reports/PHASE_9_2_WEBGIS_POLYGON_SHAP_UI_REPORT.md](docs/reports/PHASE_9_2_WEBGIS_POLYGON_SHAP_UI_REPORT.md)
+- **Báo cáo Tổng quan, Bảo mật GitHub & Codeclear (Lượt A):** [docs/reports/PROJECT_AUDIT_AND_CODECLEAR_REPORT.md](docs/reports/PROJECT_AUDIT_AND_CODECLEAR_REPORT.md)
