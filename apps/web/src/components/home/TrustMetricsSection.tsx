@@ -1,14 +1,35 @@
 import React from 'react';
-import { TestimonialsCarousel } from '../common/TestimonialsCarousel';
-import { SERVICES_DATA } from '../how-it-works/howItWorksData';
+import {
+  TestimonialsCarousel,
+  TestimonialCarouselItem,
+} from '../common/TestimonialsCarousel';
 
-// Sắp thứ tự đúng bản HUTS cho Trang chủ: [Lauren W., Steven D., Dan S.]
-const [danTestimonial, laurenTestimonial, stevenTestimonial] =
-  SERVICES_DATA.testimonials;
-const HOME_TESTIMONIALS = [
-  laurenTestimonial,
-  stevenTestimonial,
-  danTestimonial,
+// Vietnamese resort & second-home client voices aligned with TIE's spatial intelligence focus
+const HOME_TESTIMONIALS: TestimonialCarouselItem[] = [
+  {
+    quote:
+      'Before committing to our Ba Vi hillside parcel, TIE evaluated the slope, canopy cover, and access road in minutes. Their pre-design cost model kept our build within 4% of budget from foundation to handover.',
+    author: 'Minh Tuan N.',
+    location: 'Ba Vi, Hanoi',
+    tag: 'Quin Pavilion Reference',
+    image: '/vn-portfolio/vn-quin-pavilion-ba-vi/interior.jpg',
+  },
+  {
+    quote:
+      'We wanted a low-impact retreat among the pine hills of Da Lat without guesswork on site prep or drainage. Pairing GIS terrain data with a modular floorplan saved months of back-and-forth.',
+    author: 'Lan Anh T.',
+    location: 'Da Lat, Lam Dong',
+    tag: 'Komorebi Homestay Reference',
+    image: '/vn-portfolio/vn-komorebi-homestay-da-lat/interior.jpg',
+  },
+  {
+    quote:
+      'Evaluating three highland plots around Bao Loc side by side made our decision crystal clear. We picked the parcel with the strongest microclimate and road access, and launched our boutique stay right on schedule.',
+    author: 'Hoang Nam P.',
+    location: 'Bao Loc, Lam Dong',
+    tag: 'Bao Loc House Reference',
+    image: '/vn-portfolio/vn-bao-loc-house-lam-dong/interior.jpg',
+  },
 ];
 
 export const TrustMetricsSection: React.FC = () => {
@@ -48,7 +69,7 @@ export const TrustMetricsSection: React.FC = () => {
             <div className="space-y-4">
               <div className="relative inline-flex items-baseline">
                 <span className="font-serif text-[clamp(4.5rem,10.26vw,9.25rem)] font-normal tracking-[-0.015em] text-[#0C310A] leading-none select-none">
-                  18
+                  8+
                 </span>
 
                 {/* Hand-drawn Green Sparkle Stars SVG */}
@@ -74,7 +95,7 @@ export const TrustMetricsSection: React.FC = () => {
               </div>
 
               <p className="text-[15px] md:text-[16px] font-sans text-[#664A42] leading-[1.5]">
-                States with active home design &amp; development projects
+                Vietnamese highland, rural &amp; coastal regions mapped with international benchmarks
               </p>
             </div>
           </div>

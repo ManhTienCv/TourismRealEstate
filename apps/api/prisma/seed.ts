@@ -435,6 +435,10 @@ export async function runSeed() {
     id: string;
     title: string;
     slug: string;
+    country?: string;
+    regionCode?: string;
+    isFeatured?: boolean;
+    sortOrder?: number;
     readableLocation?: string;
     hidePage?: boolean;
     orderRank?: string;
@@ -454,7 +458,12 @@ export async function runSeed() {
     throw new Error('Không đọc được apps/web/src/data/portfolioIndex.json');
   }
 
-  for (const item of portfolioIndex.projects) {
+  const usPortfolioItems = portfolioIndex.projects.filter(
+    (item) => !item.slug.startsWith('vn-') && (item.country || 'US').toUpperCase() !== 'VN'
+  );
+
+  for (let usIdx = 0; usIdx < usPortfolioItems.length; usIdx += 1) {
+    const item = usPortfolioItems[usIdx];
     const detail = readJsonSafe<Record<string, unknown>>(
       resolveWebPath('public/data/portfolio', `${item.slug}.json`)
     );
@@ -507,6 +516,10 @@ export async function runSeed() {
     const payload: Prisma.PortfolioProjectUncheckedUpdateInput = {
       title: item.title,
       location: readableLocation,
+      country: 'US',
+      regionCode: 'US-OTHER',
+      isFeatured: false,
+      sortOrder: 100 + usIdx,
       status: item.status || null,
       actualSqft: typeof item.sqft === 'number' ? item.sqft : 0,
       bedrooms,
@@ -536,6 +549,10 @@ export async function runSeed() {
       slug: item.slug,
       title: item.title,
       location: readableLocation,
+      country: 'US',
+      regionCode: 'US-OTHER',
+      isFeatured: false,
+      sortOrder: 100 + usIdx,
       status: item.status || null,
       actualSqft: typeof item.sqft === 'number' ? item.sqft : 0,
       bedrooms,
@@ -565,6 +582,717 @@ export async function runSeed() {
       where: { slug: item.slug },
       update: payload,
       create: createPayload,
+    });
+  }
+
+  // 1B. 13 Công trình Nghỉ dưỡng / Nhà ở Thật tại Việt Nam (Trích nguồn ArchDaily minh bạch, ảnh cục bộ /vn-portfolio/)
+  interface SeedVnPortfolioProject {
+    slug: string;
+    title: string;
+    location: string;
+    regionCode: string;
+    isFeatured: boolean;
+    sortOrder: number;
+    standardSlug: string;
+    standardLabel: string;
+    standardCatId: string;
+    solutionSlug: string;
+    solutionLabel: string;
+    solutionCatId: string;
+    bedrooms: number;
+    bedroomsCatId: string;
+    bedroomsLabel: string;
+    bathrooms: number;
+    bathroomsCatId: string;
+    bathroomsLabel: string;
+    areaM2: number;
+    areaDisplay: string;
+    areaCatId: string;
+    areaCatLabel: string;
+    completedYear: number;
+    architect: string;
+    photographer: string;
+    sourceUrl: string;
+    latitude: number;
+    longitude: number;
+    hasGallery2?: boolean;
+    overviewParagraphs: [string, string];
+    terrainContext: string;
+  }
+
+  const VN_REAL_PORTFOLIO_PROJECTS: SeedVnPortfolioProject[] = [
+    {
+      slug: 'vn-quin-pavilion-ba-vi',
+      title: 'Quin Pavilion',
+      location: 'Ba Vì, Hà Nội',
+      regionCode: 'VN-BAVI',
+      isFeatured: true,
+      sortOrder: 1,
+      standardSlug: 'dogtrot',
+      standardLabel: 'Dogtrot',
+      standardCatId: 'abd6fe98-e64e-4d4c-a89c-8da4db454842',
+      solutionSlug: 'micro-hospitality',
+      solutionLabel: 'Micro Hospitality',
+      solutionCatId: '24fae7fa-6717-4943-83b1-f76259b7fd14',
+      bedrooms: 2,
+      bedroomsCatId: 'd2575890-203d-4d49-8b7a-b25ff076c212',
+      bedroomsLabel: '2 Bed',
+      bathrooms: 2,
+      bathroomsCatId: 'aaf5ba09-27aa-4205-8df9-4228441d176b',
+      bathroomsLabel: '2 Bath',
+      areaM2: 300,
+      areaDisplay: '300 m²',
+      areaCatId: '5da61c56-3f1c-434d-89a1-8356bd8f90ba',
+      areaCatLabel: '3,000+ Sqft',
+      completedYear: 2023,
+      architect: 'Idee architects',
+      photographer: 'Triệu Chiến',
+      sourceUrl: 'https://www.archdaily.com/1016762/quin-pavilion-idee-architects',
+      latitude: 21.0842,
+      longitude: 105.3745,
+      hasGallery2: true,
+      terrainContext: 'Rừng cây xen sườn đồi hướng dãy núi Ba Vì (VN-BAVI)',
+      overviewParagraphs: [
+        'Quin Pavilion (Idee architects, 2023) là tổ hợp pavilion nghỉ dưỡng sinh thái rộng 300 m² nằm ẩn mình giữa khoảng rừng nhỏ hướng thẳng ra dãy núi Ba Vì, Hà Nội. Công trình tổ chức mái hiên vươn rộng và khoảng thông gió tự nhiên xuyên tâm tương đồng cấu trúc Dogtrot.',
+        'Sử dụng hệ kết cấu thép nhẹ kết hợp gỗ tự nhiên và vách kính lớn, dự án bảo tồn tối đa tán cây bản địa trên địa hình đồi thoai thoải — là hình mẫu tham chiếu tiêu biểu cho bài toán đánh giá thửa đất nghỉ dưỡng cụm Ba Vì trên nền tảng TIE.',
+      ],
+    },
+    {
+      slug: 'vn-up-house-soc-son',
+      title: 'Up House',
+      location: 'Sóc Sơn, Hà Nội',
+      regionCode: 'VN-SOCSON',
+      isFeatured: true,
+      sortOrder: 2,
+      standardSlug: 'big-l',
+      standardLabel: 'Big L',
+      standardCatId: 'f91ae3c3-a007-42f9-8841-ba28af9d85f5',
+      solutionSlug: 'hybrid-home',
+      solutionLabel: 'Hybrid Home',
+      solutionCatId: 'ee11aca6-a411-4456-9d23-4f04c9893408',
+      bedrooms: 4,
+      bedroomsCatId: '3381386d-05ed-4ea0-98a6-c25c49da4af2',
+      bedroomsLabel: '4 Bed',
+      bathrooms: 3,
+      bathroomsCatId: '4116dfb0-6ada-44fb-904c-10761dba7c43',
+      bathroomsLabel: '3 Bath',
+      areaM2: 343,
+      areaDisplay: '343 m²',
+      areaCatId: '5da61c56-3f1c-434d-89a1-8356bd8f90ba',
+      areaCatLabel: '3,000+ Sqft',
+      completedYear: 2022,
+      architect: 'MAS Architects',
+      photographer: 'Hoàng Lê Photography',
+      sourceUrl: 'https://www.archdaily.com/1020630/up-house-mas-architecture',
+      latitude: 21.2886,
+      longitude: 105.8142,
+      hasGallery2: true,
+      terrainContext: 'Vùng đồi nông nghiệp và rừng thông ven đô Sóc Sơn (VN-SOCSON)',
+      overviewParagraphs: [
+        'Up House (MAS Architects, 2022) tọa lạc tại huyện Sóc Sơn, ngoại thành Hà Nội, với diện tích sàn 343 m² trên quỹ đất vùng ven đang chuyển dịch mạnh sang mô hình nghỉ dưỡng cuối tuần và ở kết hợp làm việc từ xa (Hybrid Home).',
+        'Hình khối chữ L mở rộng đón gió Đông Nam và che nắng Tây Bắc, tích hợp sân hiên đa tầng giúp giảm tải nhiệt mùa hè đồng bằng Bắc Bộ. Đây là tham chiếu trực tiếp cho cụm dữ liệu GIS Sóc Sơn và cấu hình Big L của TIE.',
+      ],
+    },
+    {
+      slug: 'vn-bao-loc-house-lam-dong',
+      title: 'Bao Loc House',
+      location: 'Bảo Lộc, Lâm Đồng',
+      regionCode: 'VN-BAOLOC',
+      isFeatured: true,
+      sortOrder: 3,
+      standardSlug: 'adu',
+      standardLabel: 'ADU',
+      standardCatId: '3ed52592-1a8e-4837-8860-4ce30cf794e9',
+      solutionSlug: 'starter-home',
+      solutionLabel: 'Starter Home',
+      solutionCatId: '7e80fb78-0d01-44a3-a6ef-dd1d476c3174',
+      bedrooms: 2,
+      bedroomsCatId: 'd2575890-203d-4d49-8b7a-b25ff076c212',
+      bedroomsLabel: '2 Bed',
+      bathrooms: 1,
+      bathroomsCatId: '9ad9de0f-6963-4fb8-929e-5a4aabec97d0',
+      bathroomsLabel: '1 Bath',
+      areaM2: 96,
+      areaDisplay: '96 m²',
+      areaCatId: 'd268b8f2-e5f4-4c6f-83ec-8af1b22f0f04',
+      areaCatLabel: '1,000-1,500 Sqft',
+      completedYear: 2024,
+      architect: 'Tad.atelier',
+      photographer: 'Tad.atelier / ArchDaily',
+      sourceUrl: 'https://www.archdaily.com/1037673/bao-loc-house-tatelier',
+      latitude: 11.5562,
+      longitude: 107.8086,
+      hasGallery2: true,
+      terrainContext: 'Cao nguyên đất đỏ bazan và đồi chè ngoại ô Bảo Lộc (VN-BAOLOC)',
+      overviewParagraphs: [
+        'Bao Loc House (Tad.atelier, 2024) là ngôi nhà nghỉ dưỡng quy mô gọn gàng 96 m² nằm giữa cảnh quan nông nghiệp cao nguyên vùng ven thành phố Bảo Lộc, tỉnh Lâm Đồng — nơi có khí hậu mát mẻ quanh năm và mật độ mưa cao.',
+        'Thiết kế mái dốc thoát nước nhanh, mặt bằng tối giản hạn chế đào đắp trên nền đất đỏ bazan và kết nối mượt mà với vườn cây bản địa, minh họa rõ nhóm nhà khởi đầu / cabin nhỏ gọn ứng dụng trên các lô đất cụm Bảo Lộc.',
+      ],
+    },
+    {
+      slug: 'vn-mian-farm-cottage-ba-vi',
+      title: 'Mian Farm Cottage',
+      location: 'Sơn Tây – Ba Vì, Hà Nội',
+      regionCode: 'VN-BAVI',
+      isFeatured: true,
+      sortOrder: 4,
+      standardSlug: 'medium-bar',
+      standardLabel: 'Medium Bar',
+      standardCatId: '902012a3-1db6-4a55-b153-366229e92025',
+      solutionSlug: 'second-home',
+      solutionLabel: 'Second Home',
+      solutionCatId: '91e6a2be-56da-4d78-b1a3-8dfc42db4ec3',
+      bedrooms: 2,
+      bedroomsCatId: 'd2575890-203d-4d49-8b7a-b25ff076c212',
+      bedroomsLabel: '2 Bed',
+      bathrooms: 2,
+      bathroomsCatId: 'aaf5ba09-27aa-4205-8df9-4228441d176b',
+      bathroomsLabel: '2 Bath',
+      areaM2: 140,
+      areaDisplay: '140 m²',
+      areaCatId: '2b2a4cb2-d286-4064-a278-b8b4db9c919f',
+      areaCatLabel: '1,500-2,000 Sqft',
+      completedYear: 2016,
+      architect: 'Idee architects',
+      photographer: 'Triệu Chiến',
+      sourceUrl: 'https://www.archdaily.com/804680/mian-farm-cottage-idee-architects',
+      latitude: 21.1325,
+      longitude: 105.4892,
+      terrainContext: 'Vườn bưởi nông trại hướng dãy núi Ba Vì (VN-BAVI)',
+      overviewParagraphs: [
+        'Mian Farm Cottage (Idee architects, 2016) rộng 140 m² nằm giữa vườn bưởi lâu năm tại thị xã Sơn Tây, mở trọn tầm nhìn hướng về dãy núi Ba Vì. Công trình được xây dựng làm nhà nghỉ cuối tuần cho gia đình theo mô hình farmstay sinh thái.',
+        'Bố cục khối thanh ngang (Medium Bar) cùng hiên dài che mưa nắng và vật liệu gạch mộc – gỗ bản địa mang lại hiệu suất cách nhiệt tự nhiên cao và chi phí bảo trì tối ưu trong điều kiện nhiệt đới ẩm.',
+      ],
+    },
+    {
+      slug: 'vn-folded-roof-house-ba-vi',
+      title: 'Folded Roof House',
+      location: 'Yên Bài, Ba Vì, Hà Nội',
+      regionCode: 'VN-BAVI',
+      isFeatured: false,
+      sortOrder: 5,
+      standardSlug: 'small-bar',
+      standardLabel: 'Small Bar',
+      standardCatId: '91f68832-4281-4cd0-ae29-87f524ede2f9',
+      solutionSlug: 'second-home',
+      solutionLabel: 'Second Home',
+      solutionCatId: '91e6a2be-56da-4d78-b1a3-8dfc42db4ec3',
+      bedrooms: 2,
+      bedroomsCatId: 'd2575890-203d-4d49-8b7a-b25ff076c212',
+      bedroomsLabel: '2 Bed',
+      bathrooms: 2,
+      bathroomsCatId: 'aaf5ba09-27aa-4205-8df9-4228441d176b',
+      bathroomsLabel: '2 Bath',
+      areaM2: 120,
+      areaDisplay: '120 m²',
+      areaCatId: 'd268b8f2-e5f4-4c6f-83ec-8af1b22f0f04',
+      areaCatLabel: '1,000-1,500 Sqft',
+      completedYear: 2015,
+      architect: 'TOOB STUDIO',
+      photographer: 'Lê Anh Đức',
+      sourceUrl: 'https://www.archdaily.com/782558/foldel-roof-house-toob-studio',
+      latitude: 21.0558,
+      longitude: 105.448,
+      terrainContext: 'Vùng đồi bán sơn địa xã Yên Bài, Ba Vì (VN-BAVI)',
+      overviewParagraphs: [
+        'Folded Roof House (TOOB STUDIO, 2015) có diện tích xây dựng 120 m² tại xã Yên Bài, huyện Ba Vì — cửa ngõ du lịch nghỉ dưỡng phía Tây Hà Nội. Thiết kế mái gấp đa hướng giải quyết trực tiếp biên độ nhiệt mùa hè khắc nghiệt trên 38°C của miền Bắc.',
+        'Cấu trúc tuyến tính gọn gàng tương đồng mẫu Small Bar giúp công trình bám sát đường đồng mức sườn đồi, giữ trọn khoảng xanh tự nhiên và giảm thiểu khối lượng san nền.',
+      ],
+    },
+    {
+      slug: 'vn-hillside-house-hoa-binh',
+      title: 'Hillside House',
+      location: 'Kỳ Sơn – Lương Sơn, Hòa Bình',
+      regionCode: 'VN-LUONGSON',
+      isFeatured: true,
+      sortOrder: 6,
+      standardSlug: 'small-l',
+      standardLabel: 'Small L',
+      standardCatId: '003594a7-2d2b-49cb-a4ce-9ad0a37b405b',
+      solutionSlug: 'second-home',
+      solutionLabel: 'Second Home',
+      solutionCatId: '91e6a2be-56da-4d78-b1a3-8dfc42db4ec3',
+      bedrooms: 2,
+      bedroomsCatId: 'd2575890-203d-4d49-8b7a-b25ff076c212',
+      bedroomsLabel: '2 Bed',
+      bathrooms: 2,
+      bathroomsCatId: 'aaf5ba09-27aa-4205-8df9-4228441d176b',
+      bathroomsLabel: '2 Bath',
+      areaM2: 120,
+      areaDisplay: '120 m² (khuôn viên 1.000 m²)',
+      areaCatId: 'd268b8f2-e5f4-4c6f-83ec-8af1b22f0f04',
+      areaCatLabel: '1,000-1,500 Sqft',
+      completedYear: 2014,
+      architect: 'TOOB STUDIO',
+      photographer: 'Lê Anh Đức – Vũ Ngọc Hà',
+      sourceUrl: 'https://www.archdaily.com/599848/hillside-house-toob-studio',
+      latitude: 20.8965,
+      longitude: 105.4328,
+      terrainContext: 'Sườn đồi ven suối Bùi, trục Quốc lộ 6 Hòa Bình (VN-LUONGSON)',
+      overviewParagraphs: [
+        'Hillside House (TOOB STUDIO, 2014) là ngôi nhà nghỉ dưỡng 120 m² nằm trên khu đất sườn đồi rộng 1.000 m² cạnh suối Bùi, khu vực Kỳ Sơn – Lương Sơn, Hòa Bình (cách trung tâm Hà Nội khoảng 55 km theo trục Quốc lộ 6).',
+        'Mặt bằng chữ L bám theo độ dốc tự nhiên, tận dụng nền móng nâng cục bộ và tường đá chẻ địa phương — ví dụ điển hình cho bài toán đề xuất móng Pier & Beam / Crawl Space trên địa hình trung du Hòa Bình.',
+      ],
+    },
+    {
+      slug: 'vn-komorebi-homestay-da-lat',
+      title: 'Komorebi Homestay',
+      location: 'Đà Lạt, Lâm Đồng',
+      regionCode: 'VN-DALAT',
+      isFeatured: true,
+      sortOrder: 7,
+      standardSlug: 'medium-bar',
+      standardLabel: 'Medium Bar',
+      standardCatId: '902012a3-1db6-4a55-b153-366229e92025',
+      solutionSlug: 'micro-hospitality',
+      solutionLabel: 'Micro Hospitality',
+      solutionCatId: '24fae7fa-6717-4943-83b1-f76259b7fd14',
+      bedrooms: 4,
+      bedroomsCatId: '3381386d-05ed-4ea0-98a6-c25c49da4af2',
+      bedroomsLabel: '4 Bed',
+      bathrooms: 4,
+      bathroomsCatId: '6560ded0-8a5b-432d-a16c-09ab93a6efed',
+      bathroomsLabel: '4 Bath',
+      areaM2: 150,
+      areaDisplay: '150 m²',
+      areaCatId: '2b2a4cb2-d286-4064-a278-b8b4db9c919f',
+      areaCatLabel: '1,500-2,000 Sqft',
+      completedYear: 2019,
+      architect: 'AD9 Architects',
+      photographer: 'Quang Trần',
+      sourceUrl: 'https://www.archdaily.com/936588/komorebi-homestay-ad9-architects',
+      latitude: 11.9384,
+      longitude: 108.4548,
+      terrainContext: 'Sườn đồi thông và khí hậu ôn đới cao nguyên Đà Lạt (VN-DALAT)',
+      overviewParagraphs: [
+        'Komorebi Homestay (AD9 Architects, 2019) rộng 150 m² tại Đà Lạt lấy cảm hứng từ ánh nắng xuyên qua tán lá rừng thông. Dự án khai thác hiệu quả mô hình lưu trú quy mô nhỏ (Micro-Hospitality) với kết cấu khung thép – gỗ ấm áp.',
+        'Tỷ lệ khối nhà thanh mảnh giúp công trình thích nghi tốt với lô đất hẹp có độ dốc đặc trưng của Đà Lạt, đồng thời tối ưu tỷ suất khai thác phòng lưu trú quanh năm.',
+      ],
+    },
+    {
+      slug: 'vn-the-note-dalat-homestay',
+      title: 'The Note Dalat Homestay',
+      location: 'Đà Lạt, Lâm Đồng',
+      regionCode: 'VN-DALAT',
+      isFeatured: false,
+      sortOrder: 8,
+      standardSlug: 'small-bar',
+      standardLabel: 'Small Bar',
+      standardCatId: '91f68832-4281-4cd0-ae29-87f524ede2f9',
+      solutionSlug: 'micro-hospitality',
+      solutionLabel: 'Micro Hospitality',
+      solutionCatId: '24fae7fa-6717-4943-83b1-f76259b7fd14',
+      bedrooms: 3,
+      bedroomsCatId: '4de89742-b9ca-4bba-ace3-a8583edb8125',
+      bedroomsLabel: '3 Bed',
+      bathrooms: 3,
+      bathroomsCatId: '4116dfb0-6ada-44fb-904c-10761dba7c43',
+      bathroomsLabel: '3 Bath',
+      areaM2: 106,
+      areaDisplay: '106 m²',
+      areaCatId: 'd268b8f2-e5f4-4c6f-83ec-8af1b22f0f04',
+      areaCatLabel: '1,000-1,500 Sqft',
+      completedYear: 2020,
+      architect: 'H.a',
+      photographer: 'Quang Đàm',
+      sourceUrl: 'https://www.archdaily.com/977224/the-note-dalat-homestay-ha',
+      latitude: 11.9512,
+      longitude: 108.4316,
+      terrainContext: 'Khu dân cư ven đồi rừng thông nội đô Đà Lạt (VN-DALAT)',
+      overviewParagraphs: [
+        'The Note Dalat Homestay (H.a, 2020) có diện tích 106 m² tại thành phố Đà Lạt, tỉnh Lâm Đồng. Công trình kết hợp tinh tế giữa vật liệu gỗ, kính lớn và giếng trời để đưa ánh sáng tự nhiên cùng cảnh quan sương mù vào mọi phòng nghỉ.',
+        'Quy mô sàn nhỏ gọn trên nền đất đồi dốc khiến dự án trở thành minh chứng thực tiễn cho khả năng thi công nhà nghỉ dưỡng tiền chế/bán tiền chế hiệu quả tại cao nguyên Lang Biang.',
+      ],
+    },
+    {
+      slug: 'vn-nap-am-homestay-da-lat',
+      title: 'Nap Am Homestay',
+      location: 'Đà Lạt, Lâm Đồng',
+      regionCode: 'VN-DALAT',
+      isFeatured: false,
+      sortOrder: 9,
+      standardSlug: 'village',
+      standardLabel: 'Village',
+      standardCatId: '2b2cce19-5cd4-4df1-9043-e0009ceb838b',
+      solutionSlug: 'micro-hospitality',
+      solutionLabel: 'Micro Hospitality',
+      solutionCatId: '24fae7fa-6717-4943-83b1-f76259b7fd14',
+      bedrooms: 6,
+      bedroomsCatId: 'a0455486-b1d9-4748-8a98-854025f0436c',
+      bedroomsLabel: '6+ Bed',
+      bathrooms: 4,
+      bathroomsCatId: '848a889d-89ce-47eb-9a03-aac336235db3',
+      bathroomsLabel: '4+ Bath',
+      areaM2: 790,
+      areaDisplay: '790 m²',
+      areaCatId: '5da61c56-3f1c-434d-89a1-8356bd8f90ba',
+      areaCatLabel: '3,000+ Sqft',
+      completedYear: 2020,
+      architect: 'Le House',
+      photographer: 'Triệu Chiến',
+      sourceUrl: 'https://www.archdaily.com/951463/nap-am-homestay-le-house',
+      latitude: 11.9265,
+      longitude: 108.4262,
+      terrainContext: 'Thung lũng và sườn đồi lưu trú du lịch Đà Lạt (VN-DALAT)',
+      overviewParagraphs: [
+        'Nap Am Homestay (Le House, 2020) có tổng diện tích 790 m² tại thành phố Đà Lạt, được phát triển như một tổ hợp lưu trú boutique ấm cúng kết hợp không gian sinh hoạt chung, sân vườn và nhiều cụm phòng nghỉ riêng tư.',
+        'Cách phân tách khối chức năng thành nhiều mô-đun liên hoàn tương đồng dòng Village của TIE giúp cân bằng giữa mật độ khai thác phòng và trải nghiệm cảnh quan thư thái.',
+      ],
+    },
+    {
+      slug: 'vn-tam-dao-retreat-house',
+      title: 'Tam Dao Retreat House',
+      location: 'Tam Đảo, Vĩnh Phúc',
+      regionCode: 'VN-OTHER',
+      isFeatured: true,
+      sortOrder: 10,
+      standardSlug: 'big-bar',
+      standardLabel: 'Big Bar',
+      standardCatId: 'c2388cd4-93e6-4cc4-bd0e-202020ad162d',
+      solutionSlug: 'second-home',
+      solutionLabel: 'Second Home',
+      solutionCatId: '91e6a2be-56da-4d78-b1a3-8dfc42db4ec3',
+      bedrooms: 3,
+      bedroomsCatId: '4de89742-b9ca-4bba-ace3-a8583edb8125',
+      bedroomsLabel: '3 Bed',
+      bathrooms: 3,
+      bathroomsCatId: '4116dfb0-6ada-44fb-904c-10761dba7c43',
+      bathroomsLabel: '3 Bath',
+      areaM2: 280,
+      areaDisplay: 'Khuôn viên 2.000 m²',
+      areaCatId: 'bc4c1e10-aee4-42cb-a4cd-1aac04982768',
+      areaCatLabel: '2,000-3,000 Sqft',
+      completedYear: 2023,
+      architect: 'Idee architects',
+      photographer: 'Triệu Chiến',
+      sourceUrl: 'https://www.archdaily.com/1036322/tam-dao-retreat-house-idee-architects',
+      latitude: 21.4548,
+      longitude: 105.6435,
+      terrainContext: 'Sườn núi rừng thông trưởng thành vi khí hậu mát Tam Đảo',
+      overviewParagraphs: [
+        'Tam Dao Retreat House (Idee architects, 2023) được xây dựng trên khu đất sườn đồi rộng 2.000 m² giữa rừng thông trưởng thành tại Tam Đảo, Vĩnh Phúc — khu nghỉ dưỡng núi cách Hà Nội khoảng 80 km.',
+        'Bố cục trải dài theo đường đồng mức với hàng hiên kính mở trọn tầm nhìn xuống thung lũng sương mù, minh họa điển hình cho dòng nhà Big Bar trên địa hình núi cao miền Bắc.',
+      ],
+    },
+    {
+      slug: 'vn-tam-dao-villa-vinh-phuc',
+      title: 'Tam Đảo Villa',
+      location: 'Tam Đảo, Vĩnh Phúc',
+      regionCode: 'VN-OTHER',
+      isFeatured: false,
+      sortOrder: 11,
+      standardSlug: 'big-l',
+      standardLabel: 'Big L',
+      standardCatId: 'f91ae3c3-a007-42f9-8841-ba28af9d85f5',
+      solutionSlug: 'forever-home',
+      solutionLabel: 'Forever Home',
+      solutionCatId: '07a4e30f-7e47-4c1c-8c19-f1e0b08c53d3',
+      bedrooms: 4,
+      bedroomsCatId: '3381386d-05ed-4ea0-98a6-c25c49da4af2',
+      bedroomsLabel: '4 Bed',
+      bathrooms: 4,
+      bathroomsCatId: '6560ded0-8a5b-432d-a16c-09ab93a6efed',
+      bathroomsLabel: '4 Bath',
+      areaM2: 484,
+      areaDisplay: '484 m²',
+      areaCatId: '5da61c56-3f1c-434d-89a1-8356bd8f90ba',
+      areaCatLabel: '3,000+ Sqft',
+      completedYear: 2020,
+      architect: 'Tropical Space',
+      photographer: 'Triệu Chiến',
+      sourceUrl: 'https://www.archdaily.com/956098/tam-dao-villa-tropical-space',
+      latitude: 21.4412,
+      longitude: 105.6524,
+      terrainContext: 'Thung lũng chân dãy núi Tam Đảo, tỉnh Vĩnh Phúc',
+      overviewParagraphs: [
+        'Tam Đảo Villa (Tropical Space, 2020) có diện tích 484 m² nằm trong thung lũng yên tĩnh dưới chân núi Tam Đảo. Công trình nổi bật với hệ tường gạch nung truyền thống tạo bóng đổ sinh khí hậu và điều hòa độ ẩm tự nhiên.',
+        'Mặt bằng sân trong đa thế hệ ôm trọn cảnh quan thung lũng là tham chiếu giàu giá trị bản địa cho phân khúc biệt thự nghỉ dưỡng cao cấp tại vùng trung du Bắc Bộ.',
+      ],
+    },
+    {
+      slug: 'vn-mang-diang-hotel-mang-den',
+      title: 'Măng Diang Hotel',
+      location: 'Măng Đen, Kon Tum',
+      regionCode: 'VN-OTHER',
+      isFeatured: false,
+      sortOrder: 12,
+      standardSlug: 'village',
+      standardLabel: 'Village',
+      standardCatId: '2b2cce19-5cd4-4df1-9043-e0009ceb838b',
+      solutionSlug: 'investment-property',
+      solutionLabel: 'Investment Property',
+      solutionCatId: 'da65750e-5902-4353-af41-1b4660511a76',
+      bedrooms: 6,
+      bedroomsCatId: 'a0455486-b1d9-4748-8a98-854025f0436c',
+      bedroomsLabel: '6+ Bed',
+      bathrooms: 4,
+      bathroomsCatId: '848a889d-89ce-47eb-9a03-aac336235db3',
+      bathroomsLabel: '4+ Bath',
+      areaM2: 450,
+      areaDisplay: 'Khách sạn boutique (ArchDaily không công bố m² sàn)',
+      areaCatId: '5da61c56-3f1c-434d-89a1-8356bd8f90ba',
+      areaCatLabel: '3,000+ Sqft',
+      completedYear: 2023,
+      architect: 'Tad.atelier',
+      photographer: 'Tad.atelier / ArchDaily',
+      sourceUrl: 'https://www.archdaily.com/1013979/mang-diang-hotel-tatelier',
+      latitude: 14.5968,
+      longitude: 108.2935,
+      terrainContext: 'Cao nguyên Măng Đen, dãy Trường Sơn, huyện Kon Plông, Kon Tum',
+      overviewParagraphs: [
+        'Măng Diang Hotel (Tad.atelier, 2023) nằm giữa thị trấn Măng Đen trên dãy Trường Sơn (Kon Plông, Kon Tum) — điểm đến nghỉ dưỡng sinh thái mới nổi có rừng thông nguyên sinh và khí hậu ôn hòa quanh năm.',
+        'Công trình áp dụng ngôn ngữ kiến trúc gỗ – mái dốc hài hòa với văn hóa Tây Nguyên, thể hiện hướng tiếp cận đầu tư bất động sản lưu trú bền vững trên vùng đất cao nguyên miền Trung.',
+      ],
+    },
+    {
+      slug: 'vn-wyndham-garden-phu-quoc',
+      title: 'Wyndham Garden Phú Quốc Villa',
+      location: 'Phú Quốc, Kiên Giang',
+      regionCode: 'VN-OTHER',
+      isFeatured: false,
+      sortOrder: 13,
+      standardSlug: 'village',
+      standardLabel: 'Village',
+      standardCatId: '2b2cce19-5cd4-4df1-9043-e0009ceb838b',
+      solutionSlug: 'multi-gen-compound',
+      solutionLabel: 'Multi-Generational Compound',
+      solutionCatId: 'b5cd187e-149d-4cc4-aa42-5d3bc195e7d5',
+      bedrooms: 3,
+      bedroomsCatId: '4de89742-b9ca-4bba-ace3-a8583edb8125',
+      bedroomsLabel: '3 Bed',
+      bathrooms: 3,
+      bathroomsCatId: '4116dfb0-6ada-44fb-904c-10761dba7c43',
+      bathroomsLabel: '3 Bath',
+      areaM2: 220,
+      areaDisplay: 'Tổng khu 70.000 m² (villa đơn vị ~180–252 m²)',
+      areaCatId: 'bc4c1e10-aee4-42cb-a4cd-1aac04982768',
+      areaCatLabel: '2,000-3,000 Sqft',
+      completedYear: 2018,
+      architect: 'MIA Design Studio',
+      photographer: 'Triệu Chiến, Hiroyuki OKI',
+      sourceUrl: 'https://www.archdaily.com/1001554/wyndham-garden-phu-quoc-villa-mia-design-studio',
+      latitude: 10.1255,
+      longitude: 103.9885,
+      terrainContext: 'Khu nghỉ dưỡng vườn nhiệt đới Bãi Trường, đảo Phú Quốc',
+      overviewParagraphs: [
+        'Wyndham Garden Phú Quốc Villa (MIA Design Studio, 2018) là quần thể biệt thự vườn nghỉ dưỡng trên tổng diện tích 70.000 m² tại Bãi Trường, Phú Quốc. Vì quỹ đất không giáp biển trực tiếp, kiến trúc sư biến nhược điểm thành hệ sân vườn riêng tư nhiều lớp xanh mát.',
+        'Giải pháp tổ chức cụm biệt thự xanh khép kín, thông gió tự nhiên và che nắng nhiệt đới là hình mẫu tiêu biểu cho mô hình tổ hợp nghỉ dưỡng đa thế hệ (Compound / Village) khu vực phía Nam.',
+      ],
+    },
+  ];
+
+  for (const vn of VN_REAL_PORTFOLIO_PROJECTS) {
+    const baseImg = `/vn-portfolio/${vn.slug}`;
+    const heroUrl = `${baseImg}/hero.jpg`;
+    const interiorUrl = `${baseImg}/interior.jpg`;
+    const gallery1Url = `${baseImg}/gallery-1.jpg`;
+    const gallery2Url = vn.hasGallery2 ? `${baseImg}/gallery-2.jpg` : null;
+    const galleryList = gallery2Url
+      ? [heroUrl, interiorUrl, gallery1Url, gallery2Url]
+      : [heroUrl, interiorUrl, gallery1Url];
+    const actualSqft = Math.round(vn.areaM2 * 10.7639);
+
+    const categories = [
+      { id: vn.standardCatId, title: vn.standardLabel },
+      { id: vn.bedroomsCatId, title: vn.bedroomsLabel },
+      { id: vn.bathroomsCatId, title: vn.bathroomsLabel },
+      { id: vn.solutionCatId, title: vn.solutionLabel },
+      { id: vn.areaCatId, title: vn.areaCatLabel },
+    ];
+
+    const gridItems = gallery2Url
+      ? [
+          {
+            _type: 'imageGridItem',
+            caption: `${vn.title} — Không gian ngoại thất & cảnh quan`,
+            image: { _type: 'image', asset: { url: gallery1Url, _type: 'reference' } },
+          },
+          {
+            _type: 'imageGridItem',
+            caption: `${vn.title} — Chi tiết kiến trúc & vật liệu`,
+            image: { _type: 'image', asset: { url: gallery2Url, _type: 'reference' } },
+          },
+        ]
+      : [
+          {
+            _type: 'imageGridItem',
+            caption: `${vn.title} — Phối cảnh tổng thể`,
+            image: { _type: 'image', asset: { url: heroUrl, _type: 'reference' } },
+          },
+          {
+            _type: 'imageGridItem',
+            caption: `${vn.title} — Góc nhìn cảnh quan & vật liệu`,
+            image: { _type: 'image', asset: { url: gallery1Url, _type: 'reference' } },
+          },
+        ];
+
+    const pageModules = [
+      {
+        _type: 'textBlock',
+        isHeadline: false,
+        blockText: [
+          {
+            _type: 'block',
+            style: 'label',
+            markDefs: [],
+            children: [{ _type: 'span', marks: [], text: 'Tổng quan công trình thực tế (Việt Nam)' }],
+          },
+          {
+            _type: 'block',
+            style: 'h5',
+            markDefs: [],
+            children: [{ _type: 'span', marks: [], text: vn.overviewParagraphs[0] }],
+          },
+          {
+            _type: 'block',
+            style: 'h5',
+            markDefs: [],
+            children: [{ _type: 'span', marks: [], text: vn.overviewParagraphs[1] }],
+          },
+          {
+            _type: 'dataTable',
+            rows: [
+              { _type: 'row', label: 'Đơn vị thiết kế', text: vn.architect },
+              { _type: 'row', label: 'Địa điểm', text: vn.location },
+              { _type: 'row', label: 'Năm hoàn thành', text: String(vn.completedYear) },
+              { _type: 'row', label: 'Quy mô diện tích', text: vn.areaDisplay },
+              { _type: 'row', label: 'Bối cảnh địa hình', text: vn.terrainContext },
+              { _type: 'row', label: 'Ánh xạ mẫu TIE', text: `${vn.standardLabel} · ${vn.solutionLabel}` },
+              { _type: 'row', label: 'Nguồn học thuật', text: `ArchDaily (${vn.photographer})` },
+            ],
+          },
+        ],
+      },
+      {
+        _type: 'fullWidthMedia',
+        parallax: false,
+        media: {
+          _type: 'media',
+          mediaType: 'image',
+          caption: `${vn.title} (${vn.architect}, ${vn.completedYear}) — Không gian kiến trúc & kết nối tự nhiên`,
+          image: {
+            _type: 'image',
+            asset: {
+              url: interiorUrl,
+              _type: 'reference',
+            },
+          },
+        },
+      },
+      {
+        _type: 'imageGrid',
+        items: gridItems,
+      },
+      {
+        _type: 'textBlock',
+        isHeadline: false,
+        blockText: [
+          {
+            _type: 'block',
+            style: 'label',
+            markDefs: [],
+            children: [{ _type: 'span', marks: [], text: 'Trích nguồn & Đánh giá thửa đất tương tự' }],
+          },
+          {
+            _type: 'block',
+            style: 'normal',
+            markDefs: [],
+            children: [
+              {
+                _type: 'span',
+                marks: [],
+                text: `Công trình thực tế được trích dẫn phục vụ nghiên cứu kiến trúc nghỉ dưỡng bản địa tại Việt Nam từ ArchDaily (${vn.sourceUrl}). Nhiếp ảnh: ${vn.photographer}. Bản quyền thiết kế thuộc về ${vn.architect}.`,
+              },
+            ],
+          },
+          {
+            _type: 'button',
+            text: 'Đánh giá thửa đất cùng khu vực bằng WebGIS & AI',
+            url: '/tools/land-evaluator',
+            textLink: false,
+          },
+        ],
+      },
+    ];
+
+    const standardPlanId = planIdBySlug.get(vn.standardSlug) || null;
+    const housingSolutionId = solutionIdBySlug.get(vn.solutionSlug) || null;
+
+    const vnMetadata = {
+      architect: vn.architect,
+      photographer: vn.photographer,
+      completedYear: vn.completedYear,
+      areaM2: vn.areaM2,
+      areaDisplay: vn.areaDisplay,
+      terrainContext: vn.terrainContext,
+      sourceName: 'ArchDaily',
+      sourceUrl: vn.sourceUrl,
+      seo: {
+        _type: 'seo',
+        noindex: false,
+        title: `${vn.title} — ${vn.location}`,
+      },
+    };
+
+    const vnUpdatePayload: Prisma.PortfolioProjectUncheckedUpdateInput = {
+      title: vn.title,
+      location: vn.location,
+      country: 'VN',
+      regionCode: vn.regionCode,
+      isFeatured: vn.isFeatured,
+      sortOrder: vn.sortOrder,
+      status: 'Completed',
+      actualSqft,
+      bedrooms: vn.bedrooms,
+      bathrooms: vn.bathrooms,
+      standardPlanId,
+      housingSolutionId,
+      clientName: vn.architect,
+      clientQuote: vn.overviewParagraphs[0],
+      heroImageUrl: heroUrl,
+      mobileImageUrl: heroUrl,
+      hidePage: false,
+      orderRank: `0|0000${String(vn.sortOrder).padStart(2, '0')}:`,
+      galleryUrls: galleryList as unknown as Prisma.InputJsonValue,
+      categoriesJson: categories as unknown as Prisma.InputJsonValue,
+      pageModulesJson: pageModules as unknown as Prisma.InputJsonValue,
+      metadataJson: vnMetadata as unknown as Prisma.InputJsonValue,
+      latitude: vn.latitude,
+      longitude: vn.longitude,
+    };
+
+    const vnCreatePayload: Prisma.PortfolioProjectUncheckedCreateInput = {
+      slug: vn.slug,
+      title: vn.title,
+      location: vn.location,
+      country: 'VN',
+      regionCode: vn.regionCode,
+      isFeatured: vn.isFeatured,
+      sortOrder: vn.sortOrder,
+      status: 'Completed',
+      actualSqft,
+      bedrooms: vn.bedrooms,
+      bathrooms: vn.bathrooms,
+      standardPlanId,
+      housingSolutionId,
+      clientName: vn.architect,
+      clientQuote: vn.overviewParagraphs[0],
+      heroImageUrl: heroUrl,
+      mobileImageUrl: heroUrl,
+      hidePage: false,
+      orderRank: `0|0000${String(vn.sortOrder).padStart(2, '0')}:`,
+      galleryUrls: galleryList as unknown as Prisma.InputJsonValue,
+      categoriesJson: categories as unknown as Prisma.InputJsonValue,
+      pageModulesJson: pageModules as unknown as Prisma.InputJsonValue,
+      metadataJson: vnMetadata as unknown as Prisma.InputJsonValue,
+      latitude: vn.latitude,
+      longitude: vn.longitude,
+    };
+
+    await prisma.portfolioProject.upsert({
+      where: { slug: vn.slug },
+      update: vnUpdatePayload,
+      create: vnCreatePayload,
     });
   }
 
@@ -832,7 +1560,7 @@ export async function runSeed() {
   }
 
   console.log(
-    `✓ Pha B hoàn tất: ${portfolioIndex.projects.length} Portfolio, ${devIndex.developments.length} Developments, ${guidesIndex.categories.length} GuideCategories, ${guidesIndex.guides.length} Guides, ${lrArticles.length} LandReportArticles, ${lrNotes.length} LandReportNotes`
+    `✓ Pha B hoàn tất: ${usPortfolioItems.length} US + ${VN_REAL_PORTFOLIO_PROJECTS.length} VN Portfolio (${usPortfolioItems.length + VN_REAL_PORTFOLIO_PROJECTS.length} tổng), ${devIndex.developments.length} Developments, ${guidesIndex.categories.length} GuideCategories, ${guidesIndex.guides.length} Guides, ${lrArticles.length} LandReportArticles, ${lrNotes.length} LandReportNotes`
   );
 
   // =========================================================================

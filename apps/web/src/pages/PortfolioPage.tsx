@@ -1,5 +1,6 @@
 import React, { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { apiClient, normalizePortfolioProjectItem } from '../api/client';
+import { PORTFOLIO_COUNTRY_LABELS_I18N, useLocale } from '../i18n';
 import { getLenis } from '../utils/smoothScroll';
 import portfolioIndexRaw from '../data/portfolioIndex.json';
 import { HutsButton } from '../components/common/HutsButton';
@@ -7,6 +8,7 @@ import { PortfolioProjectCard } from '../components/portfolio/PortfolioProjectCa
 import { PortfolioFilterDrawer } from '../components/portfolio/PortfolioFilterDrawer';
 import { PortfolioViewToggle } from '../components/portfolio/PortfolioViewToggle';
 import {
+  PortfolioCountryFilter,
   PortfolioIndexData,
   PortfolioProjectItem,
   PortfolioViewMode,
@@ -60,12 +62,22 @@ function getAreaTierRank(project: PortfolioProjectItem): number {
   return 999;
 }
 
-const SORT_OPTIONS: { key: SortOption; label: string; direction: 'up' | 'down' }[] = [
-  { key: 'sqft-asc', label: 'Square Footage', direction: 'up' },
-  { key: 'sqft-desc', label: 'Square Footage', direction: 'down' },
-  { key: 'bed-asc', label: 'Bedrooms', direction: 'up' },
-  { key: 'bed-desc', label: 'Bedrooms', direction: 'down' },
+const SORT_OPTIONS: { key: SortOption; label: string; labelVi: string; direction: 'up' | 'down' }[] = [
+  { key: 'featured', label: 'Featured (VN First)', labelVi: 'Nổi bật (Ưu tiên VN)', direction: 'up' },
+  { key: 'sqft-asc', label: 'Square Footage', labelVi: 'Diện tích tăng dần', direction: 'up' },
+  { key: 'sqft-desc', label: 'Square Footage', labelVi: 'Diện tích giảm dần', direction: 'down' },
+  { key: 'bed-asc', label: 'Bedrooms', labelVi: 'Phòng ngủ tăng dần', direction: 'up' },
+  { key: 'bed-desc', label: 'Bedrooms', labelVi: 'Phòng ngủ giảm dần', direction: 'down' },
 ];
+
+const COUNTRY_SCOPE_ORDER: PortfolioCountryFilter[] = ['VN', 'ALL', 'US'];
+
+function resolveProjectCountry(project: PortfolioProjectItem): 'VN' | 'US' {
+  if (typeof project.country === 'string' && project.country.trim().toUpperCase() === 'VN') {
+    return 'VN';
+  }
+  return project.slug.startsWith('vn-') ? 'VN' : 'US';
+}
 
 function readSearchState(): {
   view: PortfolioViewMode;
@@ -121,17 +133,29 @@ function scrollPortfolioTop(): void {
 }
 
 export const PortfolioPage: React.FC = () => {
+  const { locale } = useLocale();
   const initialState = useMemo(() => readSearchState(), []);
 
   const [allProjects, setAllProjects] = useState<PortfolioProjectItem[]>(
     () => portfolioIndex.projects
   );
+  const [countryScope, setCountryScope] = useState<PortfolioCountryFilter>(() => {
+    if (initialState.projectTitle) {
+      const deepLinked = portfolioIndex.projects.find((p) =>
+        projectMatchesTitleOrSlug(p, initialState.projectTitle!)
+      );
+      if (deepLinked && resolveProjectCountry(deepLinked) === 'US') {
+        return 'ALL';
+      }
+    }
+    return 'VN';
+  });
   const [view, setView] = useState<PortfolioViewMode>(initialState.view);
   const [hasMountedMap, setHasMountedMap] = useState<boolean>(initialState.view === 'map');
   const [activeProjectTitle, setActiveProjectTitle] = useState<string | null>(
     initialState.projectTitle
   );
-  const [sortBy, setSortBy] = useState<SortOption>('sqft-asc');
+  const [sortBy, setSortBy] = useState<SortOption>('featured');
   const [isSortOpen, setIsSortOpen] = useState(false);
   const [isFilterOpen, setIsFilterOpen] = useState(false);
   const [selectedByGroup, setSelectedByGroup] = useState<Record<string, string[]>>({});
@@ -167,17 +191,32 @@ export const PortfolioPage: React.FC = () => {
     };
   }, []);
 
-  // Multi-facet filter dùng chung: OR trong cùng nhóm, AND giữa các nhóm (tính trên toàn bộ 112 dự án)
+  const countryCounts = useMemo(() => {
+    let vn = 0;
+    let us = 0;
+    for (const p of allProjects) {
+      if (resolveProjectCountry(p) === 'VN') vn += 1;
+      else us += 1;
+    }
+    return { VN: vn, ALL: allProjects.length, US: us };
+  }, [allProjects]);
+
+  const countryFilteredProjects = useMemo(() => {
+    if (countryScope === 'ALL') return allProjects;
+    return allProjects.filter((p) => resolveProjectCountry(p) === countryScope);
+  }, [allProjects, countryScope]);
+
+  // Multi-facet filter dùng chung: OR trong cùng nhóm, AND giữa các nhóm
   const mapFilteredProjects = useMemo(() => {
     const activeEntries = Object.entries(selectedByGroup).filter(
       ([, values]) => values.length > 0
     );
 
     if (activeEntries.length === 0) {
-      return allProjects;
+      return countryFilteredProjects;
     }
 
-    return allProjects.filter((project) =>
+    return countryFilteredProjects.filter((project) =>
       activeEntries.every(([groupKey, selectedValues]) => {
         if (groupKey === 'status') {
           return selectedValues.includes(project.status);
@@ -185,7 +224,7 @@ export const PortfolioPage: React.FC = () => {
         return project.categories.some((cat) => selectedValues.includes(cat.id));
       })
     );
-  }, [allProjects, selectedByGroup]);
+  }, [countryFilteredProjects, selectedByGroup]);
 
   // Grid lọc trên 93 dự án có trang chi tiết
   const gridFilteredProjects = useMemo(
@@ -304,11 +343,49 @@ export const PortfolioPage: React.FC = () => {
     [selectedByGroup]
   );
 
-  // Sắp xếp Grid: mặc định "sqft-asc" xếp theo bậc nhãn Area và giữ nguyên thứ tự gốc trong từng bậc
+  const handleCountryScopeChange = useCallback(
+    (nextScope: PortfolioCountryFilter) => {
+      setCountryScope(nextScope);
+      setVisibleCount(BATCH_SIZE);
+      if (activeProjectTitle) {
+        const stillMatches = allProjects.some(
+          (p) =>
+            (nextScope === 'ALL' || resolveProjectCountry(p) === nextScope) &&
+            projectMatchesTitleOrSlug(p, activeProjectTitle)
+        );
+        if (!stillMatches) {
+          setActiveProjectTitle(null);
+          if (viewRef.current === 'map') {
+            syncPortfolioUrl('map', null);
+          }
+        }
+      }
+    },
+    [activeProjectTitle, allProjects]
+  );
+
+  // Sắp xếp Grid: mặc định "featured" ưu tiên dự án thật Việt Nam lên đầu (sortOrder ASC)
   const sortedProjects = useMemo(() => {
     const indexed = gridFilteredProjects.map((project, origIdx) => ({ project, origIdx }));
 
     indexed.sort((a, b) => {
+      if (sortBy === 'featured') {
+        const orderA =
+          typeof a.project.sortOrder === 'number'
+            ? a.project.sortOrder
+            : resolveProjectCountry(a.project) === 'VN'
+              ? 50
+              : 999;
+        const orderB =
+          typeof b.project.sortOrder === 'number'
+            ? b.project.sortOrder
+            : resolveProjectCountry(b.project) === 'VN'
+              ? 50
+              : 999;
+        if (orderA !== orderB) return orderA - orderB;
+        return a.origIdx - b.origIdx;
+      }
+
       if (sortBy === 'sqft-asc') {
         const rankA = getAreaTierRank(a.project);
         const rankB = getAreaTierRank(b.project);
@@ -356,6 +433,39 @@ export const PortfolioPage: React.FC = () => {
   const drawerFilteredCount =
     view === 'map' ? mapFilteredProjects.length : gridFilteredProjects.length;
 
+  const renderCountrySwitcher = (floating = false) => (
+    <div
+      role="group"
+      aria-label={locale === 'vi' ? 'Chuyển vùng bản đồ dự án' : 'Filter portfolio region'}
+      className={`inline-flex items-center gap-1 rounded-[104px] border border-[#D0D4C8] bg-[#FFFDF6]/95 backdrop-blur-md p-1 ${
+        floating ? 'shadow-[0_0.5rem_1.5rem_rgba(30,20,20,0.12)]' : ''
+      }`}
+    >
+      {COUNTRY_SCOPE_ORDER.map((scope) => {
+        const isActive = countryScope === scope;
+        const label = PORTFOLIO_COUNTRY_LABELS_I18N[scope][locale];
+        return (
+          <button
+            key={scope}
+            type="button"
+            aria-pressed={isActive}
+            onClick={() => handleCountryScopeChange(scope)}
+            className={`px-3.5 max-[420px]:px-2.5 py-1.5 rounded-[104px] text-[13px] max-[420px]:text-[12px] leading-none font-medium transition-colors cursor-pointer whitespace-nowrap ${
+              isActive
+                ? 'bg-[#0C310A] text-[#FAF7ED]'
+                : 'text-[#0C310A] hover:bg-[#EDF4D4]'
+            }`}
+          >
+            <span>{label}</span>
+            <span className={`ml-1.5 text-[11.5px] ${isActive ? 'text-[#CBE282]' : 'text-[#664A42]'}`}>
+              ({countryCounts[scope]})
+            </span>
+          </button>
+        );
+      })}
+    </div>
+  );
+
   return (
     <div className="w-full bg-[#FAF7ED] text-[#1E1414] font-sans selection:bg-[#CBE282] selection:text-[#0C310A] min-h-screen">
       {view === 'grid' && (
@@ -364,7 +474,8 @@ export const PortfolioPage: React.FC = () => {
           <div className="header relative z-[2] grid grid-cols-1 min-[940px]:grid-cols-2 items-end gap-6">
             <h1 className="huts-h5 max-w-[40rem]">{portfolioIndex.introText}</h1>
 
-            <menu className="flex items-center justify-end min-[940px]:ml-auto gap-x-[clamp(1rem,0.647887rem+1.50235vw,2rem)]">
+            <menu className="flex flex-wrap items-center justify-end min-[940px]:ml-auto gap-y-3 gap-x-[clamp(0.75rem,0.5rem+1vw,1.5rem)]">
+              {renderCountrySwitcher(false)}
               {/* Sort Dropdown */}
               <div ref={sortContainerRef} className="relative">
                 <button
@@ -421,7 +532,7 @@ export const PortfolioPage: React.FC = () => {
                                 : 'text-[#1E1414] hover:text-[#57772E]'
                             }`}
                           >
-                            <span>{opt.label}</span>
+                            <span>{locale === 'vi' ? opt.labelVi : opt.label}</span>
                             <svg
                               viewBox="0 0 12 18"
                               fill="none"
@@ -521,11 +632,19 @@ export const PortfolioPage: React.FC = () => {
               <PortfolioMapView
                 projects={mapFilteredProjects}
                 activeProjectTitle={activeProjectTitle}
+                countryScope={countryScope}
                 isVisible={view === 'map'}
                 onSelectProject={handleSelectProject}
                 onNavigateDetail={handleNavigateDetail}
               />
             </Suspense>
+
+            {/* Quick Region Switcher (Vietnam | All | US) floating clearly below navbar in Map mode */}
+            {view === 'map' && (
+              <div className="fixed top-[96px] left-[clamp(1rem,3.75587vw,4rem)] z-[35] max-w-[calc(100vw-2rem)]">
+                {renderCountrySwitcher(true)}
+              </div>
+            )}
 
             {/* Floating Filter + button at bottom right in Map mode */}
             {view === 'map' && (

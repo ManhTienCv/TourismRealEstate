@@ -129,19 +129,29 @@ describe('TIE Backend E2E Suite (PostgreSQL 18 + PostGIS 3.6)', () => {
     expect(Array.isArray(detailRes.body.realizedProjects)).toBe(true);
   });
 
-  it('GET /api/v1/portfolio & GET /api/v1/portfolio/dalewood-road return seeded 112 items and PostGIS neighbors', async () => {
+  it('GET /api/v1/portfolio & GET /api/v1/portfolio/dalewood-road return seeded 125 items (13 VN + 112 US) and PostGIS neighbors', async () => {
     const allRes = await request(app.getHttpServer())
       .get('/api/v1/portfolio')
       .expect(200);
 
     expect(Array.isArray(allRes.body)).toBe(true);
-    expect(allRes.body).toHaveLength(112);
+    expect(allRes.body).toHaveLength(125);
+
+    const usOnlyRes = await request(app.getHttpServer())
+      .get('/api/v1/portfolio?country=US')
+      .expect(200);
+    expect(usOnlyRes.body).toHaveLength(112);
 
     const visibleOnlyRes = await request(app.getHttpServer())
       .get('/api/v1/portfolio?includeHidden=false')
       .expect(200);
 
-    expect(visibleOnlyRes.body).toHaveLength(93);
+    expect(visibleOnlyRes.body).toHaveLength(106);
+
+    const usVisibleRes = await request(app.getHttpServer())
+      .get('/api/v1/portfolio?country=US&includeHidden=false')
+      .expect(200);
+    expect(usVisibleRes.body).toHaveLength(93);
 
     const pagedRes = await request(app.getHttpServer())
       .get('/api/v1/portfolio?page=1&limit=10')
@@ -149,10 +159,10 @@ describe('TIE Backend E2E Suite (PostgreSQL 18 + PostGIS 3.6)', () => {
 
     expect(pagedRes.body.items).toHaveLength(10);
     expect(pagedRes.body.meta).toEqual({
-      total: 112,
+      total: 125,
       page: 1,
       limit: 10,
-      totalPages: 12,
+      totalPages: 13,
     });
 
     const detailRes = await request(app.getHttpServer())

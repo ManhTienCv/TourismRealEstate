@@ -200,6 +200,370 @@
   ],
   "projects": [
     {
+      "id": "vn-quin-pavilion-ba-vi",
+      "title": "Quin Pavilion",
+      "slug": "vn-quin-pavilion-ba-vi",
+      "country": "VN",
+      "regionCode": "VN-BAVI",
+      "isFeatured": true,
+      "sortOrder": 1,
+      "readableLocation": "Ba Vì, Hà Nội",
+      "hidePage": false,
+      "orderRank": "0|000001:",
+      "location": {
+        "lat": 21.0842,
+        "lng": 105.3745
+      },
+      "image": "/vn-portfolio/vn-quin-pavilion-ba-vi/hero.jpg",
+      "mobileImage": "/vn-portfolio/vn-quin-pavilion-ba-vi/hero.jpg",
+      "categories": [
+        { "id": "abd6fe98-e64e-4d4c-a89c-8da4db454842", "title": "Dogtrot" },
+        { "id": "d2575890-203d-4d49-8b7a-b25ff076c212", "title": "2 Bed" },
+        { "id": "aaf5ba09-27aa-4205-8df9-4228441d176b", "title": "2 Bath" },
+        { "id": "24fae7fa-6717-4943-83b1-f76259b7fd14", "title": "Micro Hospitality" },
+        { "id": "5da61c56-3f1c-434d-89a1-8356bd8f90ba", "title": "3,000+ Sqft" }
+      ],
+      "sqft": 3229,
+      "bedroomsNum": 2,
+      "status": "Completed"
+    },
+    {
+      "id": "vn-up-house-soc-son",
+      "title": "Up House",
+      "slug": "vn-up-house-soc-son",
+      "country": "VN",
+      "regionCode": "VN-SOCSON",
+      "isFeatured": true,
+      "sortOrder": 2,
+      "readableLocation": "Sóc Sơn, Hà Nội",
+      "hidePage": false,
+      "orderRank": "0|000002:",
+      "location": {
+        "lat": 21.2886,
+        "lng": 105.8142
+      },
+      "image": "/vn-portfolio/vn-up-house-soc-son/hero.jpg",
+      "mobileImage": "/vn-portfolio/vn-up-house-soc-son/hero.jpg",
+      "categories": [
+        { "id": "f91ae3c3-a007-42f9-8841-ba28af9d85f5", "title": "Big L" },
+        { "id": "3381386d-05ed-4ea0-98a6-c25c49da4af2", "title": "4 Bed" },
+        { "id": "4116dfb0-6ada-44fb-904c-10761dba7c43", "title": "3 Bath" },
+        { "id": "ee11aca6-a411-4456-9d23-4f04c9893408", "title": "Hybrid Home" },
+        { "id": "5da61c56-3f1c-434d-89a1-8356bd8f90ba", "title": "3,000+ Sqft" }
+      ],
+      "sqft": 3692,
+      "bedroomsNum": 4,
+      "status": "Completed"
+    },
+    {
+      "id": "vn-bao-loc-house-lam-dong",
+      "title": "Bao Loc House",
+      "slug": "vn-bao-loc-house-lam-dong",
+      "country": "VN",
+      "regionCode": "VN-BAOLOC",
+      "isFeatured": true,
+      "sortOrder": 3,
+      "readableLocation": "Bảo Lộc, Lâm Đồng",
+      "hidePage": false,
+      "orderRank": "0|000003:",
+      "location": {
+        "lat": 11.5562,
+        "lng": 107.8086
+      },
+      "image": "/vn-portfolio/vn-bao-loc-house-lam-dong/hero.jpg",
+      "mobileImage": "/vn-portfolio/vn-bao-loc-house-lam-dong/hero.jpg",
+      "categories": [
+        { "id": "3ed52592-1a8e-4837-8860-4ce30cf794e9", "title": "ADU" },
+        { "id": "d2575890-203d-4d49-8b7a-b25ff076c212", "title": "2 Bed" },
+        { "id": "9ad9de0f-6963-4fb8-929e-5a4aabec97d0", "title": "1 Bath" },
+        { "id": "7e80fb78-0d01-44a3-a6ef-dd1d476c3174", "title": "Starter Home" },
+        { "id": "d268b8f2-e5f4-4c6f-83ec-8af1b22f0f04", "title": "1,000-1,500 Sqft" }
+      ],
+      "sqft": 1033,
+      "bedroomsNum": 2,
+      "status": "Completed"
+    },
+    {
+      "id": "vn-mian-farm-cottage-ba-vi",
+      "title": "Mian Farm Cottage",
+      "slug": "vn-mian-farm-cottage-ba-vi",
+      "country": "VN",
+      "regionCode": "VN-BAVI",
+      "isFeatured": true,
+      "sortOrder": 4,
+      "readableLocation": "Sơn Tây – Ba Vì, Hà Nội",
+      "hidePage": false,
+      "orderRank": "0|000004:",
+      "location": {
+        "lat": 21.1325,
+        "lng": 105.4892
+      },
+      "image": "/vn-portfolio/vn-mian-farm-cottage-ba-vi/hero.jpg",
+      "mobileImage": "/vn-portfolio/vn-mian-farm-cottage-ba-vi/hero.jpg",
+      "categories": [
+        { "id": "902012a3-1db6-4a55-b153-366229e92025", "title": "Medium Bar" },
+        { "id": "d2575890-203d-4d49-8b7a-b25ff076c212", "title": "2 Bed" },
+        { "id": "aaf5ba09-27aa-4205-8df9-4228441d176b", "title": "2 Bath" },
+        { "id": "91e6a2be-56da-4d78-b1a3-8dfc42db4ec3", "title": "Second Home" },
+        { "id": "2b2a4cb2-d286-4064-a278-b8b4db9c919f", "title": "1,500-2,000 Sqft" }
+      ],
+      "sqft": 1507,
+      "bedroomsNum": 2,
+      "status": "Completed"
+    },
+    {
+      "id": "vn-folded-roof-house-ba-vi",
+      "title": "Folded Roof House",
+      "slug": "vn-folded-roof-house-ba-vi",
+      "country": "VN",
+      "regionCode": "VN-BAVI",
+      "isFeatured": false,
+      "sortOrder": 5,
+      "readableLocation": "Yên Bài, Ba Vì, Hà Nội",
+      "hidePage": false,
+      "orderRank": "0|000005:",
+      "location": {
+        "lat": 21.0558,
+        "lng": 105.448
+      },
+      "image": "/vn-portfolio/vn-folded-roof-house-ba-vi/hero.jpg",
+      "mobileImage": "/vn-portfolio/vn-folded-roof-house-ba-vi/hero.jpg",
+      "categories": [
+        { "id": "91f68832-4281-4cd0-ae29-87f524ede2f9", "title": "Small Bar" },
+        { "id": "d2575890-203d-4d49-8b7a-b25ff076c212", "title": "2 Bed" },
+        { "id": "aaf5ba09-27aa-4205-8df9-4228441d176b", "title": "2 Bath" },
+        { "id": "91e6a2be-56da-4d78-b1a3-8dfc42db4ec3", "title": "Second Home" },
+        { "id": "d268b8f2-e5f4-4c6f-83ec-8af1b22f0f04", "title": "1,000-1,500 Sqft" }
+      ],
+      "sqft": 1292,
+      "bedroomsNum": 2,
+      "status": "Completed"
+    },
+    {
+      "id": "vn-hillside-house-hoa-binh",
+      "title": "Hillside House",
+      "slug": "vn-hillside-house-hoa-binh",
+      "country": "VN",
+      "regionCode": "VN-LUONGSON",
+      "isFeatured": true,
+      "sortOrder": 6,
+      "readableLocation": "Kỳ Sơn – Lương Sơn, Hòa Bình",
+      "hidePage": false,
+      "orderRank": "0|000006:",
+      "location": {
+        "lat": 20.8965,
+        "lng": 105.4328
+      },
+      "image": "/vn-portfolio/vn-hillside-house-hoa-binh/hero.jpg",
+      "mobileImage": "/vn-portfolio/vn-hillside-house-hoa-binh/hero.jpg",
+      "categories": [
+        { "id": "003594a7-2d2b-49cb-a4ce-9ad0a37b405b", "title": "Small L" },
+        { "id": "d2575890-203d-4d49-8b7a-b25ff076c212", "title": "2 Bed" },
+        { "id": "aaf5ba09-27aa-4205-8df9-4228441d176b", "title": "2 Bath" },
+        { "id": "91e6a2be-56da-4d78-b1a3-8dfc42db4ec3", "title": "Second Home" },
+        { "id": "d268b8f2-e5f4-4c6f-83ec-8af1b22f0f04", "title": "1,000-1,500 Sqft" }
+      ],
+      "sqft": 1292,
+      "bedroomsNum": 2,
+      "status": "Completed"
+    },
+    {
+      "id": "vn-komorebi-homestay-da-lat",
+      "title": "Komorebi Homestay",
+      "slug": "vn-komorebi-homestay-da-lat",
+      "country": "VN",
+      "regionCode": "VN-DALAT",
+      "isFeatured": true,
+      "sortOrder": 7,
+      "readableLocation": "Đà Lạt, Lâm Đồng",
+      "hidePage": false,
+      "orderRank": "0|000007:",
+      "location": {
+        "lat": 11.9384,
+        "lng": 108.4548
+      },
+      "image": "/vn-portfolio/vn-komorebi-homestay-da-lat/hero.jpg",
+      "mobileImage": "/vn-portfolio/vn-komorebi-homestay-da-lat/hero.jpg",
+      "categories": [
+        { "id": "902012a3-1db6-4a55-b153-366229e92025", "title": "Medium Bar" },
+        { "id": "3381386d-05ed-4ea0-98a6-c25c49da4af2", "title": "4 Bed" },
+        { "id": "6560ded0-8a5b-432d-a16c-09ab93a6efed", "title": "4 Bath" },
+        { "id": "24fae7fa-6717-4943-83b1-f76259b7fd14", "title": "Micro Hospitality" },
+        { "id": "2b2a4cb2-d286-4064-a278-b8b4db9c919f", "title": "1,500-2,000 Sqft" }
+      ],
+      "sqft": 1615,
+      "bedroomsNum": 4,
+      "status": "Completed"
+    },
+    {
+      "id": "vn-the-note-dalat-homestay",
+      "title": "The Note Dalat Homestay",
+      "slug": "vn-the-note-dalat-homestay",
+      "country": "VN",
+      "regionCode": "VN-DALAT",
+      "isFeatured": false,
+      "sortOrder": 8,
+      "readableLocation": "Đà Lạt, Lâm Đồng",
+      "hidePage": false,
+      "orderRank": "0|000008:",
+      "location": {
+        "lat": 11.9512,
+        "lng": 108.4316
+      },
+      "image": "/vn-portfolio/vn-the-note-dalat-homestay/hero.jpg",
+      "mobileImage": "/vn-portfolio/vn-the-note-dalat-homestay/hero.jpg",
+      "categories": [
+        { "id": "91f68832-4281-4cd0-ae29-87f524ede2f9", "title": "Small Bar" },
+        { "id": "4de89742-b9ca-4bba-ace3-a8583edb8125", "title": "3 Bed" },
+        { "id": "4116dfb0-6ada-44fb-904c-10761dba7c43", "title": "3 Bath" },
+        { "id": "24fae7fa-6717-4943-83b1-f76259b7fd14", "title": "Micro Hospitality" },
+        { "id": "d268b8f2-e5f4-4c6f-83ec-8af1b22f0f04", "title": "1,000-1,500 Sqft" }
+      ],
+      "sqft": 1141,
+      "bedroomsNum": 3,
+      "status": "Completed"
+    },
+    {
+      "id": "vn-nap-am-homestay-da-lat",
+      "title": "Nap Am Homestay",
+      "slug": "vn-nap-am-homestay-da-lat",
+      "country": "VN",
+      "regionCode": "VN-DALAT",
+      "isFeatured": false,
+      "sortOrder": 9,
+      "readableLocation": "Đà Lạt, Lâm Đồng",
+      "hidePage": false,
+      "orderRank": "0|000009:",
+      "location": {
+        "lat": 11.9265,
+        "lng": 108.4262
+      },
+      "image": "/vn-portfolio/vn-nap-am-homestay-da-lat/hero.jpg",
+      "mobileImage": "/vn-portfolio/vn-nap-am-homestay-da-lat/hero.jpg",
+      "categories": [
+        { "id": "2b2cce19-5cd4-4df1-9043-e0009ceb838b", "title": "Village" },
+        { "id": "a0455486-b1d9-4748-8a98-854025f0436c", "title": "6+ Bed" },
+        { "id": "848a889d-89ce-47eb-9a03-aac336235db3", "title": "4+ Bath" },
+        { "id": "24fae7fa-6717-4943-83b1-f76259b7fd14", "title": "Micro Hospitality" },
+        { "id": "5da61c56-3f1c-434d-89a1-8356bd8f90ba", "title": "3,000+ Sqft" }
+      ],
+      "sqft": 8503,
+      "bedroomsNum": 6,
+      "status": "Completed"
+    },
+    {
+      "id": "vn-tam-dao-retreat-house",
+      "title": "Tam Dao Retreat House",
+      "slug": "vn-tam-dao-retreat-house",
+      "country": "VN",
+      "regionCode": "VN-OTHER",
+      "isFeatured": true,
+      "sortOrder": 10,
+      "readableLocation": "Tam Đảo, Vĩnh Phúc",
+      "hidePage": false,
+      "orderRank": "0|000010:",
+      "location": {
+        "lat": 21.4548,
+        "lng": 105.6435
+      },
+      "image": "/vn-portfolio/vn-tam-dao-retreat-house/hero.jpg",
+      "mobileImage": "/vn-portfolio/vn-tam-dao-retreat-house/hero.jpg",
+      "categories": [
+        { "id": "c2388cd4-93e6-4cc4-bd0e-202020ad162d", "title": "Big Bar" },
+        { "id": "4de89742-b9ca-4bba-ace3-a8583edb8125", "title": "3 Bed" },
+        { "id": "4116dfb0-6ada-44fb-904c-10761dba7c43", "title": "3 Bath" },
+        { "id": "91e6a2be-56da-4d78-b1a3-8dfc42db4ec3", "title": "Second Home" },
+        { "id": "bc4c1e10-aee4-42cb-a4cd-1aac04982768", "title": "2,000-3,000 Sqft" }
+      ],
+      "sqft": 3014,
+      "bedroomsNum": 3,
+      "status": "Completed"
+    },
+    {
+      "id": "vn-tam-dao-villa-vinh-phuc",
+      "title": "Tam Đảo Villa",
+      "slug": "vn-tam-dao-villa-vinh-phuc",
+      "country": "VN",
+      "regionCode": "VN-OTHER",
+      "isFeatured": false,
+      "sortOrder": 11,
+      "readableLocation": "Tam Đảo, Vĩnh Phúc",
+      "hidePage": false,
+      "orderRank": "0|000011:",
+      "location": {
+        "lat": 21.4412,
+        "lng": 105.6524
+      },
+      "image": "/vn-portfolio/vn-tam-dao-villa-vinh-phuc/hero.jpg",
+      "mobileImage": "/vn-portfolio/vn-tam-dao-villa-vinh-phuc/hero.jpg",
+      "categories": [
+        { "id": "f91ae3c3-a007-42f9-8841-ba28af9d85f5", "title": "Big L" },
+        { "id": "3381386d-05ed-4ea0-98a6-c25c49da4af2", "title": "4 Bed" },
+        { "id": "6560ded0-8a5b-432d-a16c-09ab93a6efed", "title": "4 Bath" },
+        { "id": "07a4e30f-7e47-4c1c-8c19-f1e0b08c53d3", "title": "Forever Home" },
+        { "id": "5da61c56-3f1c-434d-89a1-8356bd8f90ba", "title": "3,000+ Sqft" }
+      ],
+      "sqft": 5210,
+      "bedroomsNum": 4,
+      "status": "Completed"
+    },
+    {
+      "id": "vn-mang-diang-hotel-mang-den",
+      "title": "Măng Diang Hotel",
+      "slug": "vn-mang-diang-hotel-mang-den",
+      "country": "VN",
+      "regionCode": "VN-OTHER",
+      "isFeatured": false,
+      "sortOrder": 12,
+      "readableLocation": "Măng Đen, Kon Tum",
+      "hidePage": false,
+      "orderRank": "0|000012:",
+      "location": {
+        "lat": 14.5968,
+        "lng": 108.2935
+      },
+      "image": "/vn-portfolio/vn-mang-diang-hotel-mang-den/hero.jpg",
+      "mobileImage": "/vn-portfolio/vn-mang-diang-hotel-mang-den/hero.jpg",
+      "categories": [
+        { "id": "2b2cce19-5cd4-4df1-9043-e0009ceb838b", "title": "Village" },
+        { "id": "a0455486-b1d9-4748-8a98-854025f0436c", "title": "6+ Bed" },
+        { "id": "848a889d-89ce-47eb-9a03-aac336235db3", "title": "4+ Bath" },
+        { "id": "da65750e-5902-4353-af41-1b4660511a76", "title": "Investment Property" },
+        { "id": "5da61c56-3f1c-434d-89a1-8356bd8f90ba", "title": "3,000+ Sqft" }
+      ],
+      "sqft": 4844,
+      "bedroomsNum": 6,
+      "status": "Completed"
+    },
+    {
+      "id": "vn-wyndham-garden-phu-quoc",
+      "title": "Wyndham Garden Phú Quốc Villa",
+      "slug": "vn-wyndham-garden-phu-quoc",
+      "country": "VN",
+      "regionCode": "VN-OTHER",
+      "isFeatured": false,
+      "sortOrder": 13,
+      "readableLocation": "Phú Quốc, Kiên Giang",
+      "hidePage": false,
+      "orderRank": "0|000013:",
+      "location": {
+        "lat": 10.1255,
+        "lng": 103.9885
+      },
+      "image": "/vn-portfolio/vn-wyndham-garden-phu-quoc/hero.jpg",
+      "mobileImage": "/vn-portfolio/vn-wyndham-garden-phu-quoc/hero.jpg",
+      "categories": [
+        { "id": "2b2cce19-5cd4-4df1-9043-e0009ceb838b", "title": "Village" },
+        { "id": "4de89742-b9ca-4bba-ace3-a8583edb8125", "title": "3 Bed" },
+        { "id": "4116dfb0-6ada-44fb-904c-10761dba7c43", "title": "3 Bath" },
+        { "id": "b5cd187e-149d-4cc4-aa42-5d3bc195e7d5", "title": "Multi-Generational Compound" },
+        { "id": "bc4c1e10-aee4-42cb-a4cd-1aac04982768", "title": "2,000-3,000 Sqft" }
+      ],
+      "sqft": 2368,
+      "bedroomsNum": 3,
+      "status": "Completed"
+    },
+    {
       "id": "0147dfe4-46ee-4feb-a552-3cb94165806d",
       "title": "Jamaica Compound",
       "slug": "jamaica-compound",

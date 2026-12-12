@@ -3,37 +3,31 @@ import { PillArrowButton } from '../common/PillArrowButton';
 import { DoubleLoopArrow } from './narrative/DoubleLoopArrow';
 import { navigateSpa } from '../portfolio/PortfolioDetailModules';
 
-// Featured Realized Projects matching exact Huts.com portfolio specification (3 curated projects)
+// Top 3 curated real Vietnamese resort / architectural projects (local optimized assets under /vn-portfolio/)
 const FEATURED_REALIZED_PROJECTS = [
   {
-    id: 'blueberry-hill-adu',
-    slug: 'blueberry-hill-adu',
-    title: 'Blueberry Hill ADU',
-    exteriorImage:
-      'https://cdn.sanity.io/images/xi1ruvdt/production/6015a1a13a97d8b2cf7e19d320b7fc3292d6e5b9-2160x1440.jpg?w=2400&q=85&auto=format',
-    interiorImage:
-      'https://cdn.sanity.io/images/xi1ruvdt/production/38a00606d403aa28338874a10fd89ea8e7fbe533-3200x2133.jpg?w=1400&q=85&auto=format',
-    pills: ['ADU', 'Studio', '1 Bath', '<500 Sqft'],
+    id: 'vn-quin-pavilion-ba-vi',
+    slug: 'vn-quin-pavilion-ba-vi',
+    title: 'Quin\nPavilion',
+    exteriorImage: '/vn-portfolio/vn-quin-pavilion-ba-vi/hero.jpg',
+    interiorImage: '/vn-portfolio/vn-quin-pavilion-ba-vi/interior.jpg',
+    pills: ['Dogtrot', 'Ba Vi, Hanoi', '300 m²', 'Micro-Hospitality'],
   },
   {
-    id: 'break-house',
-    slug: 'break-house',
-    title: 'Break House',
-    exteriorImage:
-      'https://cdn.sanity.io/images/xi1ruvdt/production/dacfea2a387f782e7dfe3b00f40ed7276da964a5-3070x2047.jpg?w=2400&q=85&auto=format',
-    interiorImage:
-      'https://cdn.sanity.io/images/xi1ruvdt/production/c45e208f072aacfdde60517b84638f6805f62aec-3200x2133.png?w=1400&q=85&auto=format',
-    pills: ['Big Bar', '3 Bed', '2 Bath', '1,000–1,500 Sqft', 'Hybrid Home'],
+    id: 'vn-up-house-soc-son',
+    slug: 'vn-up-house-soc-son',
+    title: 'Up House',
+    exteriorImage: '/vn-portfolio/vn-up-house-soc-son/hero.jpg',
+    interiorImage: '/vn-portfolio/vn-up-house-soc-son/interior.jpg',
+    pills: ['Big L', 'Soc Son, Hanoi', '343 m²', 'Hybrid Home'],
   },
   {
-    id: 'mountain-view-meadow',
-    slug: 'mountain-view-meadow',
-    title: 'Mountain\nView Meadow',
-    exteriorImage:
-      'https://cdn.sanity.io/images/xi1ruvdt/production/5c3cc3da09c516a2ba6f0339d635553934dcf2aa-2048x1365.jpg?w=2400&q=85&auto=format',
-    interiorImage:
-      'https://cdn.sanity.io/images/xi1ruvdt/production/4788e850b34ff622c9c47d57a7f5dc4f3a8d8947-2048x1365.png?w=1400&q=85&auto=format',
-    pills: ['Big L', '2 Bed', '2.5 Bath', '1,500–2,000 Sqft', 'Investment Property'],
+    id: 'vn-bao-loc-house-lam-dong',
+    slug: 'vn-bao-loc-house-lam-dong',
+    title: 'Bao Loc\nHouse',
+    exteriorImage: '/vn-portfolio/vn-bao-loc-house-lam-dong/hero.jpg',
+    interiorImage: '/vn-portfolio/vn-bao-loc-house-lam-dong/interior.jpg',
+    pills: ['ADU', 'Bao Loc, Lam Dong', '96 m²', 'Starter Home'],
   },
 ];
 
@@ -169,8 +163,8 @@ export const RealizedPortfolioSection: React.FC = () => {
                 className="absolute inset-0 w-full h-full object-cover"
                 loading="lazy"
               />
-              <div className="absolute inset-0 bg-black/20" />
-              <div className="absolute inset-0 bg-gradient-to-r from-black/60 via-black/20 to-transparent" />
+              <div className="absolute inset-0 bg-black/25" />
+              <div className="absolute inset-0 bg-gradient-to-r from-black/65 via-black/25 to-transparent" />
 
               {/* Content Layer: Switches seamlessly between fixed (curtain wipe) and absolute (clean float-up with card) */}
               <div

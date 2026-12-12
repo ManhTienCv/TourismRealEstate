@@ -380,8 +380,13 @@ describe('Pre-Phase 5 Stabilization Adversarial Regression E2E Suite (AUDIT-01..
     const hiddenFalse = await request(app.getHttpServer())
       .get('/api/v1/portfolio?includeHidden=false')
       .expect(200);
-    expect(hiddenFalse.body).toHaveLength(93);
+    expect(hiddenFalse.body).toHaveLength(106);
     expect(hiddenFalse.body.some((p: any) => p.hidePage === true)).toBe(false);
+
+    const hiddenFalseUs = await request(app.getHttpServer())
+      .get('/api/v1/portfolio?country=US&includeHidden=false')
+      .expect(200);
+    expect(hiddenFalseUs.body).toHaveLength(93);
 
     await request(app.getHttpServer())
       .get('/api/v1/portfolio?includeHidden=notabool')

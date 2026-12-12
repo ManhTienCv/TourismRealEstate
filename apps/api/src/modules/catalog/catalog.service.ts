@@ -179,9 +179,16 @@ export class CatalogService {
       subtitle: `${standardName} — ${dbProj.location}`,
       location: dbProj.location,
       readableLocation: dbProj.location,
+      country: typeof dbProj.country === 'string' && dbProj.country ? dbProj.country : 'US',
+      regionCode: typeof dbProj.regionCode === 'string' ? dbProj.regionCode : null,
+      isFeatured: Boolean(dbProj.isFeatured),
+      sortOrder: typeof dbProj.sortOrder === 'number' ? dbProj.sortOrder : 999,
       stateOrRegion,
       status: dbProj.status || 'Completed',
-      completedYear: 2026,
+      completedYear:
+        typeof meta.completedYear === 'number' && Number.isFinite(meta.completedYear)
+          ? meta.completedYear
+          : 2026,
       durationMonths: 6,
       standardPlanSlug: standardSlug,
       standardPlanName: standardName,
@@ -190,6 +197,14 @@ export class CatalogService {
       totalCost: sqft > 0 ? Math.round(sqft * 310) : 450000,
       sqft,
       actualSqft: sqft,
+      areaM2:
+        typeof meta.areaM2 === 'number' && Number.isFinite(meta.areaM2)
+          ? meta.areaM2
+          : sqft > 0
+          ? Math.round(sqft / 10.7639)
+          : null,
+      architect: typeof meta.architect === 'string' ? meta.architect : null,
+      sourceUrl: typeof meta.sourceUrl === 'string' ? meta.sourceUrl : null,
       bedrooms: dbProj.bedrooms !== null && dbProj.bedrooms !== undefined ? Number(dbProj.bedrooms) : 2,
       bathrooms: dbProj.bathrooms !== null && dbProj.bathrooms !== undefined ? Number(dbProj.bathrooms) : 2,
       heroImage: dbProj.heroImageUrl,
@@ -303,6 +318,22 @@ export class CatalogService {
   private matchesAttributeFilters(item: Record<string, any>, filter: PortfolioFilterDto): boolean {
     if (filter.includeHidden === false && item.hidePage) {
       return false;
+    }
+
+    if (filter.country && filter.country !== 'ALL') {
+      const targetCountry = filter.country.trim().toUpperCase();
+      const itemCountry = String(item.country || 'US').trim().toUpperCase();
+      if (itemCountry !== targetCountry) {
+        return false;
+      }
+    }
+
+    if (filter.regionCode) {
+      const targetRegion = filter.regionCode.trim().toUpperCase();
+      const itemRegion = String(item.regionCode || '').trim().toUpperCase();
+      if (itemRegion !== targetRegion) {
+        return false;
+      }
     }
 
     const categories: Array<{ id?: string; title?: string }> = Array.isArray(item.categories)
@@ -688,6 +719,12 @@ export class CatalogService {
       if (filter.includeHidden === false) {
         whereClause.hidePage = false;
       }
+      if (filter.country && filter.country !== 'ALL') {
+        whereClause.country = filter.country.trim().toUpperCase();
+      }
+      if (filter.regionCode) {
+        whereClause.regionCode = filter.regionCode.trim().toUpperCase();
+      }
 
       const dbProjects = await this.prisma.portfolioProject.findMany({
         where: whereClause,
@@ -695,7 +732,7 @@ export class CatalogService {
           standardPlan: true,
           housingSolution: true,
         },
-        orderBy: [{ orderRank: 'asc' }, { createdAt: 'asc' }],
+        orderBy: [{ sortOrder: 'asc' }, { orderRank: 'asc' }, { createdAt: 'desc' }],
       });
 
       let serialized = dbProjects

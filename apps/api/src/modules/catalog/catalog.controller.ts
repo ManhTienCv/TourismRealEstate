@@ -69,7 +69,7 @@ export class CatalogController {
   @ApiOperation({
     summary: 'Filterable & Geo-Spatial list of Portfolio Projects (PostGIS)',
     description:
-      'Supports attribute filters (solution, standard, bedrooms, bathrooms, area, status, includeHidden), optional pagination (page, limit -> { items, meta }), and PostGIS spatial queries via bbox=minLng,minLat,maxLng,maxLat (ST_MakeEnvelope + ST_Intersects) or lat,lng,radiusKm (ST_DWithin geography with distanceKm). When page and limit are omitted, returns a flat array compatible with @tie/web apiClient.',
+      'Supports attribute filters (country=VN|US|ALL, regionCode, solution, standard, bedrooms, bathrooms, area, status, includeHidden), default priority ordering (sortOrder ASC, createdAt DESC so Vietnam projects appear first), optional pagination (page, limit -> { items, meta }), and PostGIS spatial queries via bbox=minLng,minLat,maxLng,maxLat (ST_MakeEnvelope + ST_Intersects) or lat,lng,radiusKm (ST_DWithin geography with distanceKm). When page and limit are omitted, returns a flat array compatible with @tie/web apiClient.',
   })
   @ApiResponse({ status: 200, description: 'List or paginated payload of portfolio projects' })
   @ApiResponse({ status: 400, description: 'Invalid spatial bbox or radius query parameters' })

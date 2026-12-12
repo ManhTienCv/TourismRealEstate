@@ -45,10 +45,31 @@ export function normalizePortfolioProjectItem(
   const sqftRaw = raw.sqft ?? raw.actualSqft ?? fallback?.sqft ?? 0;
   const bedroomsRaw = raw.bedroomsNum ?? raw.bedrooms ?? fallback?.bedroomsNum ?? 0;
 
+  const resolvedCountry =
+    typeof raw.country === 'string' && raw.country.trim()
+      ? raw.country.trim().toUpperCase()
+      : fallback?.country || (slug.startsWith('vn-') ? 'VN' : 'US');
+  const resolvedRegionCode =
+    typeof raw.regionCode === 'string' && raw.regionCode.trim()
+      ? raw.regionCode.trim().toUpperCase()
+      : fallback?.regionCode ?? null;
+  const resolvedSortOrder =
+    typeof raw.sortOrder === 'number' && Number.isFinite(raw.sortOrder)
+      ? raw.sortOrder
+      : typeof fallback?.sortOrder === 'number'
+        ? fallback.sortOrder
+        : resolvedCountry === 'VN'
+          ? 50
+          : 999;
+
   return {
     id: String(raw.id || fallback?.id || slug),
     title: String(raw.title || fallback?.title || ''),
     slug,
+    country: resolvedCountry,
+    regionCode: resolvedRegionCode,
+    isFeatured: Boolean(raw.isFeatured ?? fallback?.isFeatured ?? false),
+    sortOrder: resolvedSortOrder,
     readableLocation,
     hidePage: Boolean(raw.hidePage),
     orderRank: String(raw.orderRank || fallback?.orderRank || ''),

@@ -2,7 +2,7 @@
 
 - **Đề tài Khóa luận Tốt nghiệp:** *"Xây dựng nền tảng PropTech ứng dụng học máy, dữ liệu không gian để đánh giá thửa đất và đề xuất bất động sản nghỉ dưỡng"*
 - **Thương hiệu giao diện:** **TIE** (*Turnkey Country Property & Productized Architecture Platform*)
-- **Cập nhật lần cuối:** `2026-12-12` (Lượt A — Kiểm kê Toàn dự án, Bảo mật GitHub & Codeclear Kỹ thuật An toàn)
+- **Cập nhật lần cuối:** `2026-12-12` (Lượt B — Bản địa hóa 13 Công trình Thật Việt Nam, Ảnh Cục bộ, Bản đồ VN & Vi phẫu Trang chủ)
 - **Trạng thái hiện tại:** Đã hoàn thiện trọn vẹn **Kiến trúc 4 dịch vụ chạy thực tế** (`@tie/web` `:3000` + `@tie/admin` `:3002` <-> `@tie/api` `:3001` PostGIS <-> `services/ml` `:8000` Python FastAPI), đầy đủ **Tính năng Demo Khóa luận** (So sánh 2–3 thửa đất, Xuất PDF A4 song ngữ, Tủ hồ sơ cá nhân `/my-evaluations`, Operations Console `@tie/admin`) và lớp **Song ngữ `EN | VI` + Quy đổi `USD | VNĐ` + Bối cảnh 5 Cụm đất Việt Nam** với toàn bộ pipeline CI & test xanh 100%.
 
 ---
@@ -26,8 +26,9 @@
 | **Đợt 9.1 — Lõi PostGIS Spatial Extraction, Đối chứng 4 Thuật toán ML & `shap.TreeExplainer`** | `491b63b` | Thêm bảng `gis_reference_features` (`105` đối tượng 5 lớp + chỉ mục `GiST`), API `POST /extract-spatial-features`, `GET /model-benchmark`, hỗ trợ `boundaryGeoJson`/`budgetUsd`; nâng cấp `services/ml` lên `tie-ml-v2.0.0` (4 thuật toán `GroupKFold(5)`, `LightGBM` `R²=0.9387`, GIS Ablation `+0.5296 Acc`, kiểm định `240` kịch bản `Top-3=98.75%`, `shap.TreeExplainer` tiếng Việt, `extract p95=5.47 ms`, `evaluate p95=117.47 ms`). | **HOÀN THÀNH** |
 | **Đợt 9.2 — UI Vẽ Đa giác WebGIS, Biểu đồ SHAP Hai Chiều, Bảng 4 Mô hình & Vá QA 8.5** | `870ca17` | Tích hợp chế độ vẽ đa giác MapLibre GL gọi trực tiếp PostGIS `extract-spatial-features` & chấm điểm từ `boundaryGeoJson`, biểu đồ SHAP hai chiều `+ / −` tiếng Việt trên Web & PDF A4 SVG, khối đối chứng 4 thuật toán `GroupKFold(5)` + GIS Ablation, và vá dứt điểm `QA-01`, `QA-02`, `QA-03`, `QA-04`, `QA-06` (`0` lỗi Console, `0px` tràn ngang `390px` & `1442px`). | **HOÀN THÀNH** |
 | **Đóng gói Launcher 1 lệnh CMD (`start-tie.bat`)** | `dae0d0d` | Đóng gói trình khởi chạy đồng bộ 4 dịch vụ (`ML:8000`, `API:3001`, `WEB:3000`, `ADMIN:3002`) trong 1 cửa sổ CMD duy nhất (`scripts/dev-all.mjs`, `start-tie.bat`, `npm run dev:all`, chống chạy trùng cổng & tự dọn cây tiến trình khi nhấn `Ctrl + C`). | **HOÀN THÀNH** |
-| **Lượt A — Bao quát Dự án, Bảo mật GitHub & Codeclear An toàn** | *Đang nghiệm thu* | Chụp X-quang toàn bộ 4 workspace + `services/ml`, phân loại tuyến trang lõi KLTN vs. showroom Mỹ dư thừa, dọn mã chết (`PlusCrossIcon.tsx`, `FieldReportPortal.tsx`, thư mục rỗng, import thừa), siết `.gitignore` & gỡ file scrape/nội bộ khỏi GitHub, chuẩn hóa link tương đối chuẩn GitHub và xuất báo cáo chuẩn bị cho Lượt B. | **HOÀN THÀNH** |
-| **Lượt B — Nạp Dự án Thật Việt Nam, Ảnh Cục bộ & Ưu tiên Bản đồ VN** | *Kế hoạch* | Nạp dữ liệu các dự án kiến trúc/nghỉ dưỡng thật tại Việt Nam (không dùng dự án giả, có trích nguồn đầy đủ), lưu ảnh cục bộ, bổ sung ưu tiên hiển thị trên Trang chủ & xoay bản đồ Portfolio về Việt Nam. | **KẾ HOẠCH** |
+| **Lượt A — Bao quát Dự án, Bảo mật GitHub & Codeclear An toàn** | `839053e` | Chụp X-quang toàn bộ 4 workspace + `services/ml`, phân loại tuyến trang lõi KLTN vs. showroom Mỹ dư thừa, dọn mã chết (`PlusCrossIcon.tsx`, `FieldReportPortal.tsx`, thư mục rỗng, import thừa), siết `.gitignore` & gỡ file scrape/nội bộ khỏi GitHub, chuẩn hóa link tương đối chuẩn GitHub và xuất báo cáo chuẩn bị cho Lượt B. | **HOÀN THÀNH** |
+| **Lượt B — Nạp 13 Dự án Thật Việt Nam, Ảnh Cục bộ & Ưu tiên Bản đồ VN** | *Đang nghiệm thu* | Thêm 4 cột phân vùng/ưu tiên cho `PortfolioProject`, migration + seed idempotent 13 công trình nghỉ dưỡng thật tại Việt Nam (giữ nguyên 112 dự án Mỹ đối chứng), tối ưu 42 ảnh cục bộ `< 300 KB` tại `apps/web/public/vn-portfolio/`, chuyển camera bản đồ `/portfolio` về Việt Nam kèm bộ lọc `Vietnam \| All \| US`, và vi phẫu Top 3 Trang chủ (`Quin Pavilion`, `Up House`, `Bao Loc House`) giữ nguyên Visual Freeze v1. | **HOÀN THÀNH** |
+| **Lượt C — Nút `VI \| EN` Toàn cục (Navbar/Homepage) & Song ngữ `@tie/admin`** | *Kế hoạch* | Bổ sung nút chuyển ngôn ngữ `VI \| EN` trên góc phải `MegaMenuNavbar` (kèm Việt hóa đồng bộ Trang chủ/Navbar/Footer) và trên header Login + Topbar `64px` của `@tie/admin`. | **KẾ HOẠCH** |
 
 ---
 
@@ -105,6 +106,10 @@
 - **Mục tiêu:** Kiểm kê toàn bộ mã nguồn 4 workspace + `services/ml`, phân loại tuyến trang lõi KLTN vs. showroom Mỹ dư thừa, dọn sạch mã chết & rác kỹ thuật, siết bảo mật `.gitignore` và gỡ file không cần thiết công khai khỏi GitHub làm nền chuẩn cho Lượt B.
 - **Báo cáo tổng quan & kiểm kê chi tiết:** [docs/reports/PROJECT_AUDIT_AND_CODECLEAR_REPORT.md](./reports/PROJECT_AUDIT_AND_CODECLEAR_REPORT.md)
 
+### Lượt B — Bản địa hóa 13 Công trình Thật Việt Nam, Ảnh Cục bộ & Ưu tiên Bản đồ VN — *ĐÃ HOÀN THÀNH*
+- **Mục tiêu:** Đưa 13 công trình nghỉ dưỡng / homestay / biệt thự có thật tại Việt Nam (kèm trích nguồn ArchDaily minh bạch, ảnh cục bộ `< 300 KB`) lên ưu tiên trên Trang chủ, bản đồ `/portfolio` và API PostGIS, giữ nguyên 112 dự án Mỹ làm đối chứng và bảo toàn 100% Visual Freeze v1.
+- **Báo cáo thực nghiệm chi tiết:** [docs/reports/PHASE_B_VN_PORTFOLIO_AND_HOMEPAGE_REPORT.md](./reports/PHASE_B_VN_PORTFOLIO_AND_HOMEPAGE_REPORT.md)
+
 ---
 
 ## 4. Danh mục Tài liệu Tham chiếu Liên quan
@@ -119,3 +124,4 @@
 - Báo cáo nghiệm thu Đợt 9.1 (PostGIS Spatial Extraction, 4 Thuật toán ML `GroupKFold` & `shap.TreeExplainer`): [docs/reports/PHASE_9_1_POSTGIS_ML_SHAP_REPORT.md](./reports/PHASE_9_1_POSTGIS_ML_SHAP_REPORT.md)
 - Báo cáo nghiệm thu Đợt 9.2 (UI WebGIS Vẽ Đa giác, Biểu đồ SHAP Hai Chiều, Đối chứng 4 Mô hình & Vá QA 8.5): [docs/reports/PHASE_9_2_WEBGIS_POLYGON_SHAP_UI_REPORT.md](./reports/PHASE_9_2_WEBGIS_POLYGON_SHAP_UI_REPORT.md)
 - Báo cáo Tổng quan, Bảo mật GitHub & Codeclear (Lượt A): [docs/reports/PROJECT_AUDIT_AND_CODECLEAR_REPORT.md](./reports/PROJECT_AUDIT_AND_CODECLEAR_REPORT.md)
+- Báo cáo nghiệm thu Lượt B (13 Công trình Thật Việt Nam, Ảnh Cục bộ & Bản đồ VN): [docs/reports/PHASE_B_VN_PORTFOLIO_AND_HOMEPAGE_REPORT.md](./reports/PHASE_B_VN_PORTFOLIO_AND_HOMEPAGE_REPORT.md)

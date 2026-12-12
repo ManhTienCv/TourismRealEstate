@@ -10,10 +10,16 @@ export interface PortfolioLocation {
 
 export type ProjectStatusType = 'Design & Permitting' | 'In Construction' | 'Completed';
 
+export type PortfolioCountryFilter = 'VN' | 'ALL' | 'US';
+
 export interface PortfolioProjectItem {
   id: string;
   title: string;
   slug: string;
+  country?: 'VN' | 'US' | string;
+  regionCode?: string | null;
+  isFeatured?: boolean;
+  sortOrder?: number;
   readableLocation: string;
   hidePage: boolean;
   orderRank: string;
@@ -51,5 +57,5 @@ export interface PortfolioIndexData {
   projects: PortfolioProjectItem[];
 }
 
-export type SortOption = 'sqft-asc' | 'sqft-desc' | 'bed-asc' | 'bed-desc';
+export type SortOption = 'featured' | 'sqft-asc' | 'sqft-desc' | 'bed-asc' | 'bed-desc';
 export type PortfolioViewMode = 'grid' | 'map';

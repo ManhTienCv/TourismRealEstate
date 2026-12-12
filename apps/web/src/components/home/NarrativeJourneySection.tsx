@@ -4,22 +4,22 @@ import { DividerArrow } from './narrative/DoubleLoopArrow';
 import { HutsButton } from '../common/HutsButton';
 import { navigateSpa } from '../portfolio/PortfolioDetailModules';
 
-// 3 ảnh gốc của HUTS cho bộ xếp chồng
+// 3 ảnh cục bộ công trình nghỉ dưỡng thật tại Việt Nam cho bộ xếp chồng
 const INITIAL_CARDS = [
   {
     id: 'card-1',
-    image: 'https://cdn.sanity.io/images/xi1ruvdt/production/adec57220fd43008ea6d5e08e95bf76e0b84c0d2-3200x2133.jpg?w=1024&q=85&auto=format',
-    alt: 'TIE Country Property Aerial View',
+    image: '/vn-portfolio/vn-tam-dao-retreat-house/hero.jpg',
+    alt: 'Tam Dao Retreat House nestled in northern pine hills',
   },
   {
     id: 'card-2',
-    image: 'https://cdn.sanity.io/images/xi1ruvdt/production/429ae55dedd3fdcda99c1bb5ad5dcadf0937262f-1440x800.png?w=1024&q=85&auto=format',
-    alt: 'TIE Architectural Elevation Drawing',
+    image: '/vn-portfolio/vn-komorebi-homestay-da-lat/interior.jpg',
+    alt: 'Komorebi Homestay warm timber hospitality interior in Da Lat',
   },
   {
     id: 'card-3',
-    image: 'https://cdn.sanity.io/images/xi1ruvdt/production/b42fd76f6418c50eb7b7d84590c774a8915ae824-1440x810.jpg?w=1024&q=85&auto=format',
-    alt: 'TIE Realized Country Residence',
+    image: '/vn-portfolio/vn-mian-farm-cottage-ba-vi/hero.jpg',
+    alt: 'Mian Farm Cottage overlooking the Ba Vi mountain range',
   },
 ];
 
@@ -157,7 +157,7 @@ export const NarrativeJourneySection: React.FC = () => {
             </h3>
 
             <p className="large text-[clamp(1.05rem,1.525vw,1.375rem)] leading-[1.4] text-[#664A42] mb-7">
-              We focused exclusively on delivering in rural locations. Coast-to-coast, TIE crafts beautiful properties through guidance, intent, and care. Have a specific area or state in mind? We've either built there, or will soon.
+              We focus exclusively on delivering in rural and highland destinations. From Ba Vi and Soc Son to Da Lat, Bao Loc, and coastal islands, TIE crafts enduring retreats through spatial intelligence, intent, and care. Have a specific province or hillside in mind? We&apos;ve mapped it, or will soon.
             </p>
 
             {/* Nút bấm See Our Projects: Nút HUTS Scribble Fill Hover */}

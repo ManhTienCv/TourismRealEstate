@@ -1,6 +1,23 @@
 import type { Currency, Locale } from './types';
 import { formatMoney } from './currency';
 
+export const PORTFOLIO_COUNTRY_LABELS_I18N: Record<'VN' | 'ALL' | 'US', Record<Locale, string>> = {
+  VN: { en: 'Vietnam', vi: 'Việt Nam' },
+  ALL: { en: 'All', vi: 'Tất cả' },
+  US: { en: 'US', vi: 'Hoa Kỳ' },
+};
+
+export const STANDARDS_VN_REFERENCE_M2: Record<string, { labelVi: string; areaRangeM2: string }> = {
+  adu: { labelVi: 'Cabin / ADU đơn lập', areaRangeM2: '28–45 m²' },
+  'small-bar': { labelVi: 'Small Bar (Nhà thanh gọn)', areaRangeM2: '55–85 m²' },
+  'medium-bar': { labelVi: 'Medium Bar (Nhà thanh tiêu chuẩn)', areaRangeM2: '95–135 m²' },
+  'big-bar': { labelVi: 'Big Bar (Biệt thự thanh lớn)', areaRangeM2: '140–185 m²' },
+  'small-l': { labelVi: 'Small L (Nhà chữ L gọn)', areaRangeM2: '115–155 m²' },
+  'big-l': { labelVi: 'Big L (Biệt thự chữ L)', areaRangeM2: '175–230 m²' },
+  dogtrot: { labelVi: 'Dogtrot (Hành lang gió trung tâm)', areaRangeM2: '160–220 m²' },
+  village: { labelVi: 'Village (Tổ hợp Pavilion)', areaRangeM2: '220–360+ m²' },
+};
+
 export const REGION_LABELS_I18N: Record<string, Record<Locale, string>> = {
   ALL: { en: 'All Regions', vi: 'Tất cả khu vực' },
   'VN-BAVI': { en: 'Ba Vì (VN-BAVI)', vi: 'Ba Vì — Hà Nội' },

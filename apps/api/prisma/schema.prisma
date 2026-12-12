@@ -109,6 +109,10 @@ model PortfolioProject {
   title             String
   slug              String                               @unique
   location          String
+  country           String                               @default("US")
+  regionCode        String?                              @map("region_code")
+  isFeatured        Boolean                              @default(false) @map("is_featured")
+  sortOrder         Int                                  @default(999) @map("sort_order")
   status            String?
   actualSqft        Int                                  @default(0) @map("actual_sqft")
   bedrooms          Float?
@@ -136,6 +140,8 @@ model PortfolioProject {
 
   @@index([geom], type: Gist, map: "idx_portfolio_projects_geom_gist")
   @@index([status])
+  @@index([country, sortOrder])
+  @@index([regionCode])
   @@map("portfolio_projects")
 }
 

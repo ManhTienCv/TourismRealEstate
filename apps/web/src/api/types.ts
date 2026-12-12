@@ -18,6 +18,8 @@ export interface SpatialFilterParams {
 }
 
 export interface PortfolioQueryParams extends SpatialFilterParams {
+  country?: 'VN' | 'US' | 'ALL';
+  regionCode?: string;
   solution?: string;
   standard?: string;
   bedrooms?: string;

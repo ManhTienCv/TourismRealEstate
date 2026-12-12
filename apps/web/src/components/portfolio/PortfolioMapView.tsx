@@ -10,7 +10,11 @@ import type {
 } from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import { AnimatePresence, motion } from 'framer-motion';
-import { PortfolioCategory, PortfolioProjectItem } from './types';
+import {
+  PortfolioCategory,
+  PortfolioCountryFilter,
+  PortfolioProjectItem,
+} from './types';
 import {
   applyHutsPastelTheme,
   CLUSTER_TEXT_OFFSET,
@@ -36,10 +40,54 @@ function getUniqueCategories(categories: PortfolioCategory[]): PortfolioCategory
 export interface PortfolioMapViewProps {
   projects: PortfolioProjectItem[];
   activeProjectTitle: string | null;
+  countryScope?: PortfolioCountryFilter;
   isVisible?: boolean;
   embedded?: boolean;
   onSelectProject: (project: PortfolioProjectItem | null) => void;
   onNavigateDetail: (slug: string) => void;
+}
+
+function getCameraPresetForScope(
+  scope: PortfolioCountryFilter,
+  viewportWidth: number,
+  embedded: boolean
+): { center: [number, number]; zoom: number } {
+  const isMobile = viewportWidth < 768;
+  if (scope === 'US') {
+    const zoom = embedded
+      ? !isMobile
+        ? 3.5
+        : 2.6
+      : viewportWidth >= 1100
+        ? 4.0
+        : isMobile
+          ? 2.6
+          : 3.5;
+    return { center: [-96.2, 39.2], zoom };
+  }
+  if (scope === 'ALL') {
+    const zoom = embedded
+      ? !isMobile
+        ? 4.6
+        : 3.9
+      : viewportWidth >= 1100
+        ? 5.0
+        : isMobile
+          ? 4.2
+          : 4.6;
+    return { center: [106.5, 16.0], zoom };
+  }
+  // Mặc định VN: bao quát toàn bộ cụm Bắc Bộ (Ba Vì, Sóc Sơn, Hòa Bình, Tam Đảo) đến Tây Nguyên & Phú Quốc
+  const zoom = embedded
+    ? !isMobile
+      ? 4.9
+      : 4.2
+    : viewportWidth >= 1100
+      ? 5.45
+      : isMobile
+        ? 4.6
+        : 5.0;
+  return { center: [106.5, 16.0], zoom };
 }
 
 const SOURCE_ID = 'tie-projects';
@@ -96,6 +144,7 @@ function toGeoJSON(
 export const PortfolioMapView: React.FC<PortfolioMapViewProps> = ({
   projects,
   activeProjectTitle,
+  countryScope = 'VN',
   isVisible = true,
   embedded = false,
   onSelectProject,
@@ -117,6 +166,9 @@ export const PortfolioMapView: React.FC<PortfolioMapViewProps> = ({
   const ctrlScrollTimerRef = useRef<number | null>(null);
   const embeddedRef = useRef(embedded);
   embeddedRef.current = embedded;
+  const countryScopeRef = useRef<PortfolioCountryFilter>(countryScope);
+  countryScopeRef.current = countryScope;
+  const prevCountryScopeRef = useRef<PortfolioCountryFilter>(countryScope);
   const [isDesktop, setIsDesktop] = useState<boolean>(() =>
     typeof window !== 'undefined' ? window.innerWidth >= 768 : true
   );
@@ -194,23 +246,15 @@ export const PortfolioMapView: React.FC<PortfolioMapViewProps> = ({
     maplibregl.setWorkerUrl(maplibreWorkerUrl);
 
     const width = window.innerWidth;
-    const isMobileInit = width < 768;
-    const initialZoom = embedded
-      ? !isMobileInit
-        ? 3.5
-        : 2.6
-      : width >= 1100
-        ? 4.0
-        : isMobileInit
-          ? 2.6
-          : 3.5;
-    const minZoomLimit = isMobileInit ? 2.4 : 3.0;
+    const initialCamera = getCameraPresetForScope(countryScopeRef.current, width, embedded);
+    const initialZoom = initialCamera.zoom;
+    const minZoomLimit = 1.8;
     const maxZoomLimit = 16;
 
     const map = new maplibregl.Map({
       container: containerEl,
       style: PRIMARY_MAP_STYLE_URL,
-      center: [-96.2, 39.2],
+      center: initialCamera.center,
       zoom: initialZoom,
       minZoom: minZoomLimit,
       maxZoom: maxZoomLimit,
@@ -620,6 +664,23 @@ export const PortfolioMapView: React.FC<PortfolioMapViewProps> = ({
     }
   }, [mappableProjects, activeId, isMapReady]);
 
+  // Chuyển mượt camera khi người dùng đổi bộ lọc vùng (Vietnam | All | US)
+  useEffect(() => {
+    const prevScope = prevCountryScopeRef.current;
+    prevCountryScopeRef.current = countryScope;
+    if (prevScope === countryScope) return;
+    const map = mapRef.current;
+    if (!map || !isMapReady) return;
+    const width = typeof window !== 'undefined' ? window.innerWidth : 1280;
+    const targetCamera = getCameraPresetForScope(countryScope, width, embeddedRef.current);
+    map.flyTo({
+      center: targetCamera.center,
+      zoom: targetCamera.zoom,
+      duration: 900,
+      essential: true,
+    });
+  }, [countryScope, isMapReady]);
+
   // Đồng bộ highlight ghim đang chọn ngay lập tức không cần tạo lại source
   useEffect(() => {
     const map = mapRef.current;
@@ -680,9 +741,9 @@ export const PortfolioMapView: React.FC<PortfolioMapViewProps> = ({
   }, [activeProject]);
 
   const activeImageSrc = activeProject?.image
-    ? activeProject.image.includes('?')
-      ? activeProject.image
-      : `${activeProject.image}?w=700&q=80&auto=format`
+    ? activeProject.image.startsWith('http') && !activeProject.image.includes('?')
+      ? `${activeProject.image}?w=700&q=80&auto=format`
+      : activeProject.image
     : '';
 
   const renderPopupBody = (project: PortfolioProjectItem) => {

@@ -1,6 +1,8 @@
 import { ApiPropertyOptional } from '@nestjs/swagger';
+import { Transform } from 'class-transformer';
 import {
   IsBoolean,
+  IsIn,
   IsInt,
   IsNumber,
   IsOptional,
@@ -15,6 +17,33 @@ import {
 } from '../../../common/dto-transforms.util';
 
 export class PortfolioFilterDto {
+  @ApiPropertyOptional({
+    description: 'Filter by country code: VN, US, or ALL (defaults to ALL with Vietnam prioritized first)',
+    example: 'VN',
+    enum: ['VN', 'US', 'ALL'],
+  })
+  @IsOptional()
+  @Transform(({ value }) => {
+    if (typeof value !== 'string') return value;
+    const trimmed = value.trim().toUpperCase();
+    return trimmed === '' ? undefined : trimmed;
+  })
+  @IsIn(['VN', 'US', 'ALL'])
+  country?: 'VN' | 'US' | 'ALL';
+
+  @ApiPropertyOptional({
+    description: 'Filter by region code (e.g. VN-BAVI, VN-SOCSON, VN-LUONGSON, VN-DALAT, VN-BAOLOC, VN-OTHER, US-OTHER)',
+    example: 'VN-BAVI',
+  })
+  @IsOptional()
+  @Transform(({ value }) => {
+    if (typeof value !== 'string') return value;
+    const trimmed = value.trim().toUpperCase();
+    return trimmed === '' ? undefined : trimmed;
+  })
+  @IsString()
+  regionCode?: string;
+
   @ApiPropertyOptional({
     description: 'Filter by housing solution slug or label (e.g. second-home, hybrid-home, adu)',
     example: 'second-home',
