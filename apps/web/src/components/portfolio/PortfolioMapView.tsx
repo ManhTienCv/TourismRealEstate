@@ -10,6 +10,7 @@ import type {
 } from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import { AnimatePresence, motion } from 'framer-motion';
+import { getLocalizedVnPortfolioMeta } from '../../data/vnPortfolioDetails';
 import { PORTFOLIO_UI_I18N, useLocale } from '../../i18n';
 import {
   PortfolioCategory,
@@ -750,6 +751,9 @@ export const PortfolioMapView: React.FC<PortfolioMapViewProps> = ({
     : '';
 
   const renderPopupBody = (project: PortfolioProjectItem) => {
+    const localizedMeta = getLocalizedVnPortfolioMeta(project.slug, locale);
+    const displayTitle = localizedMeta?.title || project.title;
+    const displayLocation = localizedMeta?.readableLocation || project.readableLocation;
     const uniqueCategories = getUniqueCategories(project.categories || []);
 
     return (
@@ -758,7 +762,7 @@ export const PortfolioMapView: React.FC<PortfolioMapViewProps> = ({
           {activeImageSrc ? (
             <img
               src={activeImageSrc}
-              alt={project.title}
+              alt={displayTitle}
               draggable={false}
               className="w-full h-full object-cover block select-none pointer-events-none"
             />
@@ -787,11 +791,11 @@ export const PortfolioMapView: React.FC<PortfolioMapViewProps> = ({
 
         <div className="flex flex-col gap-y-2">
           <p className="font-sans text-[18px] leading-[1.3] font-normal text-[#1E1414]">
-            {project.title}
+            {displayTitle}
           </p>
-          {project.readableLocation && (
+          {displayLocation && (
             <p className="font-sans text-[13.5px] leading-[1.35] text-[#664A42]">
-              {project.readableLocation}
+              {displayLocation}
             </p>
           )}
           {uniqueCategories.length > 0 && (

@@ -1,4 +1,6 @@
 import React, { useMemo } from 'react';
+import { getLocalizedVnPortfolioMeta } from '../../data/vnPortfolioDetails';
+import { PORTFOLIO_UI_I18N, useLocale } from '../../i18n';
 import { PortfolioCategory, PortfolioProjectItem } from './types';
 
 function getUniqueCategories(categories: PortfolioCategory[]): PortfolioCategory[] {
@@ -28,6 +30,15 @@ export interface PortfolioProjectCardProps {
 }
 
 export const PortfolioProjectCard: React.FC<PortfolioProjectCardProps> = ({ project }) => {
+  const { locale } = useLocale();
+  const copy = PORTFOLIO_UI_I18N[locale];
+  const localizedMeta = useMemo(
+    () => getLocalizedVnPortfolioMeta(project.slug, locale),
+    [project.slug, locale]
+  );
+  const displayTitle = localizedMeta?.title || project.title;
+  const displayLocation = localizedMeta?.readableLocation || project.readableLocation;
+
   const imageSrc = project.image
     ? project.image.includes('?')
       ? project.image
@@ -73,7 +84,7 @@ export const PortfolioProjectCard: React.FC<PortfolioProjectCardProps> = ({ proj
         {imageSrc ? (
           <img
             src={imageSrc}
-            alt={project.title}
+            alt={displayTitle}
             loading="lazy"
             decoding="async"
             className="w-full aspect-[5/3.5] object-cover block"
@@ -85,10 +96,10 @@ export const PortfolioProjectCard: React.FC<PortfolioProjectCardProps> = ({ proj
 
       <div>
         <h5 className="huts-h5 line-clamp-1 transition-colors duration-200 group-hover:text-[#57772E]">
-          {project.title}
+          {displayTitle}
         </h5>
         <p className="huts-p mt-0.5 line-clamp-1">
-          {project.readableLocation?.trim() ? project.readableLocation : '\u00A0'}
+          {displayLocation?.trim() ? displayLocation : '\u00A0'}
         </p>
       </div>
 
@@ -98,7 +109,7 @@ export const PortfolioProjectCard: React.FC<PortfolioProjectCardProps> = ({ proj
             key={cat.id}
             className="text-[12px] leading-[1.35] tracking-[-0.0075rem] text-[#1E1414] bg-[#FFFDF6]/40 backdrop-blur-[8px] border border-[#D0D4C8] rounded-full px-3 py-1 whitespace-nowrap shrink-0"
           >
-            {cat.title}
+            {copy.optionLabels[cat.title] || cat.title}
           </span>
         ))}
         {extraCategoryCount > 0 && (

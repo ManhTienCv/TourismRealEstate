@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion, useMotionValue, useScroll, useSpring, useTransform } from 'framer-motion';
 import portfolioIndexRaw from '../../data/portfolioIndex.json';
+import { useLocale, type Locale } from '../../i18n';
 import { HutsButton } from '../common/HutsButton';
 import { PortfolioProjectCard } from './PortfolioProjectCard';
 import { PortfolioCategory, PortfolioIndexData, PortfolioLocation, PortfolioProjectItem } from './types';
@@ -459,9 +460,61 @@ function getBlockClassName(style: string | undefined): string {
   }
 }
 
+const STRUCTURAL_LABEL_VI: Record<string, string> = {
+  overview: 'Tổng quan',
+  'project overview': 'Tổng quan dự án',
+  'floor plans': 'Mặt bằng thiết kế',
+  'floor plan': 'Mặt bằng thiết kế',
+  'project details': 'Thông số dự án',
+  details: 'Thông số chi tiết',
+  'related projects': 'Dự án liên quan',
+  'more projects': 'Khám phá thêm dự án',
+  'similar projects': 'Dự án tương tự',
+  'all projects': 'Tất cả dự án',
+  'learn more': 'Tìm hiểu thêm',
+  'get started': 'Bắt đầu dự án',
+  explore: 'Khám phá',
+  size: 'Diện tích sàn',
+  'lot size': 'Diện tích khu đất',
+  location: 'Địa điểm',
+  bedrooms: 'Số phòng ngủ',
+  bathrooms: 'Số phòng tắm',
+  standard: 'Mẫu tiêu chuẩn TIE',
+  standards: 'Mẫu tiêu chuẩn TIE',
+  'housing solution': 'Giải pháp nhà ở',
+  environment: 'Môi trường cảnh quan',
+  status: 'Trạng thái',
+  year: 'Năm hoàn thiện',
+  completed: 'Đã hoàn thiện',
+  'in construction': 'Đang thi công',
+  'design & permitting': 'Thiết kế & Pháp lý',
+  forest: 'Rừng cây',
+  wooded: 'Rừng cây',
+  meadow: 'Đồng cỏ',
+  mountain: 'Đồi núi',
+  waterfront: 'Ven nước',
+  custom: 'Thiết kế riêng',
+  'second home': 'Nhà nghỉ cuối tuần',
+  'starter home': 'Nhà khởi đầu',
+  'forever home': 'Nhà ở lâu dài',
+  'hybrid home': 'Nhà ở kết hợp',
+  'investment property': 'BĐS đầu tư',
+  'micro hospitality': 'Lưu trú sinh thái',
+  'multi-generational compound': 'Tổ hợp đa thế hệ',
+};
+
+function translateStructuralText(raw: string | undefined, locale: Locale | undefined): string {
+  if (!raw) return '';
+  if (locale !== 'vi') return raw;
+  const trimmed = raw.trim();
+  const key = trimmed.toLowerCase();
+  return STRUCTURAL_LABEL_VI[key] || raw;
+}
+
 export interface RenderBlockTextOptions {
   skipDataTable?: boolean;
   paragraphClassName?: string;
+  locale?: Locale;
 }
 
 export function renderBlockText(
@@ -519,8 +572,10 @@ export function renderBlockText(
               key={row._key || rowIdx}
               className="grid grid-cols-2 gap-x-[clamp(1rem,0.751174vw+0.823944rem,1.5rem)] py-4 min-[940px]:py-6 border-t border-[#D0D4C8] last:border-b"
             >
-              <span className="huts-p opacity-50">{row.label}</span>
-              <span className="huts-p">{row.text}</span>
+              <span className="huts-p opacity-50">
+                {translateStructuralText(row.label, options.locale)}
+              </span>
+              <span className="huts-p">{translateStructuralText(row.text, options.locale)}</span>
             </div>
           ))}
         </div>
@@ -555,7 +610,9 @@ export function renderBlockText(
               }
               className="group inline-flex items-center gap-2 font-sans text-[14px] leading-[1.4] text-[#0C310A] hover:text-[#57772E] transition-colors cursor-pointer no-underline"
             >
-              <span>{item.text || 'Learn More'}</span>
+              <span>
+                {translateStructuralText(item.text || 'Learn More', options.locale)}
+              </span>
               <svg
                 width="13"
                 height="12"
@@ -593,7 +650,7 @@ export function renderBlockText(
                 : undefined
             }
           >
-            {item.text || 'Learn More'}
+            {translateStructuralText(item.text || 'Learn More', options.locale)}
           </HutsButton>
         </div>
       );
@@ -616,7 +673,16 @@ export function renderBlockText(
         ? `${options.paragraphClassName} ${BLOCK_MARGIN_BOTTOM}`
         : getBlockClassName(item.style);
     const key = item._key || `block-${index}`;
-    const content = renderSpanMarks(item);
+    const hasNoCustomMarks =
+      (item.children || []).length === 1 &&
+      ((item.children?.[0]?.marks || []).length === 0) &&
+      (item.markDefs || []).length === 0;
+    const isStructuralHeading =
+      hasNoCustomMarks &&
+      (item.style === 'label' || item.style === 'h3' || item.style === 'h4');
+    const content = isStructuralHeading
+      ? translateStructuralText(rawText, options.locale)
+      : renderSpanMarks(item);
 
     switch (item.style) {
       case 'h3':
@@ -680,7 +746,8 @@ const TextBlockSection: React.FC<{
   module: TextBlockModule;
   spacing: AdjacentSpacingMode;
   sectionId?: string;
-}> = ({ module, spacing, sectionId }) => {
+  locale: Locale;
+}> = ({ module, spacing, sectionId, locale }) => {
   const blocks = module.blockText || [];
   const dataTableItem = blocks.find(
     (b): b is PortableTextDataTable =>
@@ -706,15 +773,19 @@ const TextBlockSection: React.FC<{
         className={`text-block w-data-table py-12 min-[940px]:py-[4.5rem] ${SECTION_PADDING_X}`}
       >
         <div className="grid grid-cols-1 min-[940px]:grid-cols-[minmax(0,7fr)_minmax(0,4fr)] gap-y-10 min-[940px]:gap-x-[clamp(4rem,9vw,8rem)] items-start">
-          <div className="min-w-0">{renderBlockText(leftBlocks, { skipDataTable: true })}</div>
+          <div className="min-w-0">
+            {renderBlockText(leftBlocks, { skipDataTable: true, locale })}
+          </div>
           <div className={`data-table ${startsWithLabel ? 'min-[940px]:mt-12' : ''}`}>
             {dataTableItem.rows.map((row, idx) => (
               <div
                 key={row._key || idx}
                 className="row grid grid-cols-2 gap-x-[clamp(1rem,0.751174vw+0.823944rem,1.5rem)] py-4 min-[940px]:py-6 border-t border-[#D0D4C8] last:border-b"
               >
-                <span className="huts-p opacity-50">{row.label}</span>
-                <span className="huts-p">{row.text}</span>
+                <span className="huts-p opacity-50">
+                  {translateStructuralText(row.label, locale)}
+                </span>
+                <span className="huts-p">{translateStructuralText(row.text, locale)}</span>
               </div>
             ))}
           </div>
@@ -731,7 +802,7 @@ const TextBlockSection: React.FC<{
         className={`text-block pt-12 min-[940px]:pt-[4.5rem] pb-0 ${SECTION_PADDING_X}`}
       >
         <div className="grid grid-cols-1 min-[940px]:grid-cols-2">
-          <div>{renderBlockText(leftBlocks)}</div>
+          <div>{renderBlockText(leftBlocks, { locale })}</div>
         </div>
       </section>
     );
@@ -748,7 +819,9 @@ const TextBlockSection: React.FC<{
       id={sectionId}
       className={`text-block ${topPad} pb-12 min-[940px]:pb-[4.5rem] ${SECTION_PADDING_X}`}
     >
-      <div className="min-[940px]:ml-[8.33%] max-w-[780px]">{renderBlockText(leftBlocks)}</div>
+      <div className="min-[940px]:ml-[8.33%] max-w-[780px]">
+        {renderBlockText(leftBlocks, { locale })}
+      </div>
     </section>
   );
 };
@@ -929,7 +1002,8 @@ function buildImageSliderUrl(url: string, height = 960, quality = 85): string {
 const ImageSliderSection: React.FC<{
   module: ImageSliderModule;
   spacing: AdjacentSpacingMode;
-}> = ({ module, spacing }) => {
+  locale: Locale;
+}> = ({ module, spacing, locale }) => {
   const items = useMemo(
     () => (module.items || []).filter((item) => Boolean(item.image?.asset?.url)),
     [module.items]
@@ -1090,7 +1164,7 @@ const ImageSliderSection: React.FC<{
         <div
           className={`${SECTION_PADDING_X} mb-[clamp(1.5rem,0.971831rem+2.25352vw,3rem)]`}
         >
-          {renderBlockText(module.blockText)}
+          {renderBlockText(module.blockText, { locale })}
         </div>
       )}
 
@@ -1278,7 +1352,8 @@ const BackAndForthMultimediaDeck: React.FC<{ elements: SanityMedia[] }> = ({ ele
 const BackAndForthSection: React.FC<{
   module: BackAndForthModule;
   spacing: AdjacentSpacingMode;
-}> = ({ module, spacing }) => {
+  locale: Locale;
+}> = ({ module, spacing, locale }) => {
   const isMediaRight = module.mediaSide === 'right';
   const multimediaElements = (module.elements || []).filter(resolveMediaHasContent);
   const singleElement = resolveMediaHasContent(module.element)
@@ -1309,7 +1384,7 @@ const BackAndForthSection: React.FC<{
             isMediaRight ? 'min-[940px]:order-1 min-[940px]:ml-[8.33%]' : 'min-[940px]:order-2'
           } max-w-[33.75rem]`}
         >
-          {renderBlockText(module.blockText)}
+          {renderBlockText(module.blockText, { locale })}
         </div>
       </div>
     </section>
@@ -1323,7 +1398,8 @@ const BackAndForthSection: React.FC<{
 const AccordionSection: React.FC<{
   module: AccordionModule;
   spacing: AdjacentSpacingMode;
-}> = ({ module, spacing }) => {
+  locale: Locale;
+}> = ({ module, spacing, locale }) => {
   const rows = module.rows || [];
   const hasMedia = module.wMedia !== false;
   const [activeIndex, setActiveIndex] = useState<number>(() => (hasMedia ? 0 : -1));
@@ -1494,7 +1570,7 @@ const AccordionSection: React.FC<{
                         />
                       </div>
                     )}
-                    {renderBlockText(row.blockText)}
+                    {renderBlockText(row.blockText, { locale })}
                   </div>
                 </motion.div>
               )}
@@ -1513,7 +1589,8 @@ const AccordionSection: React.FC<{
       >
         <div className="min-[940px]:flex justify-between items-start gap-12">
           <div className="header w-full min-[940px]:w-[34%] shrink-0 mb-8 min-[940px]:mb-0">
-            {hasNonEmptyBlockText(module.blockText) && renderBlockText(module.blockText)}
+            {hasNonEmptyBlockText(module.blockText) &&
+              renderBlockText(module.blockText, { locale })}
           </div>
           <div className="w-full min-[940px]:w-[58%]">{accordionRowsList}</div>
         </div>
@@ -1526,7 +1603,9 @@ const AccordionSection: React.FC<{
       className={`accordion w-media ${isMultiMedia ? 'w-multi-media' : ''} ${SECTION_TOP_PADDING[spacing]} ${SECTION_PADDING_BOTTOM} ${SECTION_PADDING_X}`}
     >
       {hasNonEmptyBlockText(module.blockText) && (
-        <div className="mb-12 md:mb-16 max-w-[460px]">{renderBlockText(module.blockText)}</div>
+        <div className="mb-12 md:mb-16 max-w-[460px]">
+          {renderBlockText(module.blockText, { locale })}
+        </div>
       )}
 
       <div className="grid grid-cols-1 min-[940px]:grid-cols-[minmax(0,7fr)_minmax(0,4fr)] gap-y-10 min-[940px]:gap-x-[clamp(3rem,7.5vw,6rem)] items-start">
@@ -1544,18 +1623,20 @@ const AccordionSection: React.FC<{
 const StatsSection: React.FC<{
   module: StatsModule;
   spacing: AdjacentSpacingMode;
-}> = ({ module, spacing }) => {
+  locale: Locale;
+}> = ({ module, spacing, locale }) => {
   const stats = module.stats || [];
   if (stats.length === 0) return null;
 
   const isOffset = module.layout === 'offset';
+  const translatedLabel = translateStructuralText(module.label, locale);
 
   return (
     <section className={`stats ${SECTION_TOP_PADDING[spacing]} ${SECTION_PADDING_BOTTOM} ${SECTION_PADDING_X}`}>
       {isOffset ? (
         <div className="grid grid-cols-1 md:grid-cols-[minmax(0,3fr)_minmax(0,9fr)] gap-y-6 gap-x-12 items-start">
           <div>
-            {module.label && <p className="label huts-p !text-[#57772E]">{module.label}</p>}
+            {translatedLabel && <p className="label huts-p !text-[#57772E]">{translatedLabel}</p>}
           </div>
           <div className="stats-wrapper relative grid grid-cols-1 md:grid-cols-2 gap-x-12 pt-6">
             <span
@@ -1577,9 +1658,9 @@ const StatsSection: React.FC<{
         </div>
       ) : (
         <>
-          {module.label && (
+          {translatedLabel && (
             <p className="label huts-p !text-[#57772E] border-b border-[#D0D4C8] pb-8">
-              {module.label}
+              {translatedLabel}
             </p>
           )}
           <div className="stats-wrapper relative grid grid-cols-1 md:grid-cols-2 gap-x-12 pt-6">
@@ -1625,7 +1706,8 @@ function resolveCardProject(card: CardsAcrossItem): PortfolioProjectItem | undef
 const CardsAcrossSection: React.FC<{
   module: CardsAcrossModule;
   spacing: AdjacentSpacingMode;
-}> = ({ module, spacing }) => {
+  locale: Locale;
+}> = ({ module, spacing, locale }) => {
   const matchedProjects = useMemo(() => {
     const seenIds = new Set<string>();
     const results: PortfolioProjectItem[] = [];
@@ -1644,7 +1726,7 @@ const CardsAcrossSection: React.FC<{
   const ctaUrl = normalizeInternalPath(
     module.cta?.url || module.cta?.entry?.resolved?.slug || '/portfolio'
   );
-  const ctaLabel = module.cta?.text || 'All Projects';
+  const ctaLabel = translateStructuralText(module.cta?.text || 'All Projects', locale);
 
   return (
     <section
@@ -1652,7 +1734,7 @@ const CardsAcrossSection: React.FC<{
     >
       <div className="flex flex-col gap-y-[clamp(2.5rem,2rem+2vw,3.5rem)]">
         {hasNonEmptyBlockText(module.blockText) && (
-          <div>{renderBlockText(module.blockText)}</div>
+          <div>{renderBlockText(module.blockText, { locale })}</div>
         )}
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-[clamp(1rem,0.751174vw+0.823944rem,1.5rem)]">
@@ -1695,6 +1777,8 @@ export const PortfolioDetailModules: React.FC<PortfolioDetailModulesProps> = ({
   modules = [],
   moduleIds,
 }) => {
+  const { locale } = useLocale();
+
   return (
     <>
       {modules.map((mod, idx) => {
@@ -1714,6 +1798,7 @@ export const PortfolioDetailModules: React.FC<PortfolioDetailModulesProps> = ({
                 module={mod}
                 spacing={spacing}
                 sectionId={moduleIds?.[idx]}
+                locale={locale}
               />
             );
           case 'fullWidthMedia':
@@ -1721,15 +1806,15 @@ export const PortfolioDetailModules: React.FC<PortfolioDetailModulesProps> = ({
           case 'imageGrid':
             return <ImageGridSection key={key} module={mod} spacing={spacing} />;
           case 'imageSlider':
-            return <ImageSliderSection key={key} module={mod} spacing={spacing} />;
+            return <ImageSliderSection key={key} module={mod} spacing={spacing} locale={locale} />;
           case 'backAndForth':
-            return <BackAndForthSection key={key} module={mod} spacing={spacing} />;
+            return <BackAndForthSection key={key} module={mod} spacing={spacing} locale={locale} />;
           case 'accordion':
-            return <AccordionSection key={key} module={mod} spacing={spacing} />;
+            return <AccordionSection key={key} module={mod} spacing={spacing} locale={locale} />;
           case 'stats':
-            return <StatsSection key={key} module={mod} spacing={spacing} />;
+            return <StatsSection key={key} module={mod} spacing={spacing} locale={locale} />;
           case 'cardsAcross':
-            return <CardsAcrossSection key={key} module={mod} spacing={spacing} />;
+            return <CardsAcrossSection key={key} module={mod} spacing={spacing} locale={locale} />;
           default:
             return null;
         }

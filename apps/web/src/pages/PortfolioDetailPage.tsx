@@ -9,6 +9,8 @@ import {
   PortfolioDetailModules,
 } from '../components/portfolio/PortfolioDetailModules';
 import { PortfolioCategory } from '../components/portfolio/types';
+import { getLocalizedVnPortfolioDetail } from '../data/vnPortfolioDetails';
+import { PORTFOLIO_UI_I18N, useLocale } from '../i18n';
 import { getLenis } from '../utils/smoothScroll';
 import { NotFoundPage } from './NotFoundPage';
 
@@ -69,6 +71,8 @@ export async function fetchPortfolioDetail(slug: string): Promise<HydratedPortfo
 }
 
 export const PortfolioDetailPage: React.FC<PortfolioDetailPageProps> = ({ slug }) => {
+  const { locale } = useLocale();
+  const copy = PORTFOLIO_UI_I18N[locale];
   const cleanSlug = useMemo(() => slug.replace(/^\/+|\/+$/g, '').trim(), [slug]);
 
   const {
@@ -88,6 +92,14 @@ export const PortfolioDetailPage: React.FC<PortfolioDetailPageProps> = ({ slug }
 
   const isHiddenOrMissing = !cleanSlug || Boolean(project?.hidePage);
 
+  const localizedVnDetail = useMemo(
+    () => (project?.slug ? getLocalizedVnPortfolioDetail(project.slug, locale) : null),
+    [project?.slug, locale]
+  );
+
+  const displayTitle = localizedVnDetail?.title || project?.title || '';
+  const displayModules = localizedVnDetail?.pageModules || project?.pageModules || [];
+
   const categories = useMemo(
     () => getUniqueCategories(project?.categories || []),
     [project?.categories]
@@ -103,19 +115,19 @@ export const PortfolioDetailPage: React.FC<PortfolioDetailPageProps> = ({ slug }
     }
   }, [cleanSlug]);
 
-  // Đồng bộ document.title theo tên dự án (nhường title cho NotFoundPage khi 404)
+  // Đồng bộ document.title theo tên dự án & ngôn ngữ (nhường title cho NotFoundPage khi 404)
   useEffect(() => {
-    if (project?.title && !project.hidePage) {
-      document.title = `${project.title} — TIE`;
+    if (displayTitle && !project?.hidePage) {
+      document.title = `${displayTitle} — TIE`;
     } else if (cleanSlug && isLoading) {
-      document.title = 'Portfolio — TIE';
+      document.title = copy.pageTitle;
     }
-  }, [project?.title, project?.hidePage, cleanSlug, isLoading]);
+  }, [displayTitle, project?.hidePage, cleanSlug, isLoading, copy.pageTitle]);
 
   // Skeleton toàn màn hình sạch sẽ tránh nhấp nháy layout trong lúc tải API
   if (isLoading && Boolean(cleanSlug)) {
     return (
-      <div className="bg-[#FAF7ED]">
+      <div data-tie-locale={locale} className="bg-[#FAF7ED]">
         <section className="relative w-full h-[100dvh] [overflow:clip] bg-[#484631]">
           <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/0 to-black/40" />
           <div className="absolute bottom-0 left-0 right-0 z-10 px-[clamp(1.5rem,3.75587vw+0.619718rem,4rem)] py-[clamp(3rem,4.35211rem-1.50235vw,4rem)] max-w-[1060px] space-y-5 animate-pulse">
@@ -148,7 +160,7 @@ export const PortfolioDetailPage: React.FC<PortfolioDetailPageProps> = ({ slug }
     : desktopHeroUrl;
 
   return (
-    <article className="bg-[#FAF7ED]">
+    <article data-tie-locale={locale} className="bg-[#FAF7ED]">
       {/* Section 1: Hero detail-page-header 100dvh */}
       <section className="detail-page-header relative w-full h-[100dvh] [overflow:clip] bg-[#484631]">
         <picture className="block w-full h-full">
@@ -157,7 +169,7 @@ export const PortfolioDetailPage: React.FC<PortfolioDetailPageProps> = ({ slug }
           )}
           <img
             src={desktopHeroUrl}
-            alt={project.title}
+            alt={displayTitle}
             loading="eager"
             decoding="async"
             className="w-full h-full object-cover block"
@@ -167,7 +179,7 @@ export const PortfolioDetailPage: React.FC<PortfolioDetailPageProps> = ({ slug }
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/0 to-black/40" />
 
         <div className="content-wrapper absolute bottom-0 left-0 right-0 z-10 px-[clamp(1.5rem,3.75587vw+0.619718rem,4rem)] py-[clamp(3rem,4.35211rem-1.50235vw,4rem)] max-w-[1060px]">
-          <h1 className="huts-h1 !text-[#FFFDF6]">{project.title}</h1>
+          <h1 className="huts-h1 !text-[#FFFDF6]">{displayTitle}</h1>
 
           {categories.length > 0 && (
             <div className="tags mt-4 flex flex-wrap items-start gap-2">
@@ -176,7 +188,7 @@ export const PortfolioDetailPage: React.FC<PortfolioDetailPageProps> = ({ slug }
                   key={cat.id || cat.title}
                   className="tag dark px-3.5 py-1.5 rounded-full !bg-[#1E1414]/35 backdrop-blur-[8px] !border-[#534E4A] !text-[#FFFDF6] !text-[12px] leading-[1.35] tracking-[-0.0075rem] whitespace-nowrap"
                 >
-                  {cat.title}
+                  {copy.optionLabels[cat.title] || cat.title}
                 </span>
               ))}
             </div>
@@ -186,7 +198,7 @@ export const PortfolioDetailPage: React.FC<PortfolioDetailPageProps> = ({ slug }
 
       {/* Thân trang: Render động theo pageModules + PreFooterBanner & Footer */}
       <div className="bg-[#FAF7ED]">
-        <PortfolioDetailModules modules={project.pageModules || []} />
+        <PortfolioDetailModules modules={displayModules} />
       </div>
 
       <PreFooterBanner />

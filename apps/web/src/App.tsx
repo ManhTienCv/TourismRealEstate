@@ -4,6 +4,7 @@ import Lenis from 'lenis';
 import 'lenis/dist/lenis.css';
 import { getLenis, setLenis } from './utils/smoothScroll';
 import { useConfiguratorStore } from './store/useConfiguratorStore';
+import { useLocale } from './i18n';
 import { MegaMenuNavbar } from './components/common/MegaMenuNavbar';
 import { Footer } from './components/common/Footer';
 import { HeroSection } from './components/home/HeroSection';
@@ -162,6 +163,7 @@ export const App: React.FC = () => {
 
   const normalizedPath = normalizePathname(pathname);
   const isHomePage = normalizedPath === '/';
+  const { locale } = useLocale();
   const isGetStarted = normalizedPath === '/get-started';
   const isLandReportPage = normalizedPath === '/land-report';
   const isToolsPage = normalizedPath === '/tools';
@@ -178,7 +180,8 @@ export const App: React.FC = () => {
     isToolsPage ||
     isAuthRegisterPage ||
     isAuthLoginPage ||
-    isSpacePlannerPage;
+    isSpacePlannerPage ||
+    isMyEvaluationsPage;
   const isQuizSuccess = normalizedPath === '/results/success';
   const isAboutPage = normalizedPath === '/about' || normalizedPath === '/company';
   const isContactPage = normalizedPath === '/contact';
@@ -287,7 +290,9 @@ export const App: React.FC = () => {
           cleanPath === '/tools' ||
           cleanPath === '/auth/register' ||
           cleanPath === '/auth/login' ||
-          cleanPath === '/space-planner';
+          cleanPath === '/space-planner' ||
+          cleanPath === '/my-evaluations' ||
+          cleanPath === '/account';
         useConfiguratorStore.setState({
           selectedSolutionSlug: null,
           selectedStandardSlug: null,
@@ -397,13 +402,19 @@ export const App: React.FC = () => {
   // Reset document.title khi quay lại Trang chủ qua điều hướng SPA
   useEffect(() => {
     if (isHomePage && typeof document !== 'undefined') {
-      document.title = 'TIE — Modular Architecture & PropTech Platform';
+      document.title =
+        locale === 'vi'
+          ? 'TIE — Kiến trúc Mô-đun & Nền tảng PropTech'
+          : 'TIE — Modular Architecture & PropTech Platform';
     }
-  }, [isHomePage]);
+  }, [isHomePage, locale]);
 
   return (
-    <div className="min-h-screen bg-[#FAF7ED] text-tie-ink flex flex-col font-sans selection:bg-tie-pine selection:text-tie-bg">
-      {/* 1. Global MegaMenu Sticky Navigation Bar (hidden on standalone layouts: Quiz, Land Report, Tools, Auth, Space Planner) */}
+    <div
+      data-tie-locale={locale}
+      className="min-h-screen bg-[#FAF7ED] text-tie-ink flex flex-col font-sans selection:bg-tie-pine selection:text-tie-bg"
+    >
+      {/* 1. Global MegaMenu Sticky Navigation Bar (hidden on standalone layouts: Quiz, Land Report, Tools, Auth, Space Planner, My Dossier) */}
       {!isStandalonePage && <MegaMenuNavbar />}
 
       {/* 2. Main Page Content (chuyển cảnh mượt theo routeTransitionKey, bảo toàn Map/Grid state trên /portfolio) */}

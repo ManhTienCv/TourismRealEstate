@@ -231,6 +231,121 @@ export const MyEvaluationsPage: React.FC = () => {
     setSelectedCompareRefs([]);
   };
 
+  const renderStandaloneHeader = (showSignedInControls: boolean) => (
+    <header className="border-b border-[#D0D4C8] bg-[#FAF7ED]/95 backdrop-blur-sm sticky top-0 z-30">
+      <div className="max-w-[1320px] mx-auto px-[clamp(1.25rem,3vw,3.5rem)] py-4 flex flex-wrap items-center justify-between gap-3 sm:gap-4">
+        <div className="flex items-center gap-5 md:gap-6 min-w-0">
+          <a
+            href="/"
+            onClick={(e) => handleLinkClick(e, '/')}
+            className="inline-flex items-baseline no-underline shrink-0"
+          >
+            <span className="font-sans font-black text-[20px] tracking-tight text-[#1E1414]">
+              TIE
+            </span>
+            <span className="font-serif font-normal text-[21px] text-[#0C310A] ml-1.5">
+              {isVi ? 'Tủ Hồ sơ' : 'My Dossier'}
+            </span>
+          </a>
+
+          <nav
+            aria-label={isVi ? 'Điều hướng nhanh Tủ Hồ sơ' : 'Personal Dossier Navigation'}
+            className="hidden md:flex items-center gap-5 text-[13.5px]"
+          >
+            <a
+              href="/tools/land-evaluator"
+              onClick={(e) => handleLinkClick(e, '/tools/land-evaluator')}
+              className="text-[#664A42] hover:text-[#0C310A] transition-colors no-underline"
+            >
+              {isVi ? 'Đánh giá đất AI' : 'AI Land Evaluator'}
+            </a>
+            <a
+              href="/space-planner"
+              onClick={(e) => handleLinkClick(e, '/space-planner')}
+              className="text-[#664A42] hover:text-[#0C310A] transition-colors no-underline"
+            >
+              Space Planner
+            </a>
+            <a
+              href="/tools"
+              onClick={(e) => handleLinkClick(e, '/tools')}
+              className="text-[#664A42] hover:text-[#0C310A] transition-colors no-underline"
+            >
+              TIE Tools
+            </a>
+            <a
+              href="/"
+              onClick={(e) => handleLinkClick(e, '/')}
+              className="text-[#664A42] hover:text-[#0C310A] transition-colors no-underline"
+            >
+              TIE.com
+            </a>
+          </nav>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 text-[13.5px]">
+          <LocaleCurrencySwitcher compact />
+          {showSignedInControls && me ? (
+            <>
+              <span className="hidden sm:inline-block px-3.5 py-1.5 rounded-full bg-[#FFFDF6] border border-[#D0D4C8] text-[#0C310A] max-w-[200px] truncate">
+                {me.user.email}
+              </span>
+              <button
+                type="button"
+                onClick={handleSignOut}
+                className="inline-flex items-center gap-1.5 text-[#664A42] hover:text-[#8A2616] underline underline-offset-4 cursor-pointer"
+              >
+                <LogOut className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>{isVi ? 'Đăng xuất' : 'Sign out'}</span>
+              </button>
+            </>
+          ) : (
+            <a
+              href="/auth/login?return_to=%2Fmy-evaluations"
+              onClick={(e) =>
+                handleLinkClick(e, '/auth/login?return_to=%2Fmy-evaluations')
+              }
+              className="text-[#0C310A] hover:text-[#57772E] font-medium underline underline-offset-4 no-underline"
+            >
+              {isVi ? 'Đăng nhập' : 'Sign in'}
+            </a>
+          )}
+        </div>
+      </div>
+
+      <div className="md:hidden border-t border-[#D0D4C8]/60 px-[clamp(1.25rem,3vw,3.5rem)] py-2 flex items-center gap-4 overflow-x-auto text-[12.5px] whitespace-nowrap">
+        <a
+          href="/tools/land-evaluator"
+          onClick={(e) => handleLinkClick(e, '/tools/land-evaluator')}
+          className="text-[#664A42] hover:text-[#0C310A] no-underline shrink-0"
+        >
+          {isVi ? 'Đánh giá đất AI' : 'AI Land Evaluator'}
+        </a>
+        <a
+          href="/space-planner"
+          onClick={(e) => handleLinkClick(e, '/space-planner')}
+          className="text-[#664A42] hover:text-[#0C310A] no-underline shrink-0"
+        >
+          Space Planner
+        </a>
+        <a
+          href="/tools"
+          onClick={(e) => handleLinkClick(e, '/tools')}
+          className="text-[#664A42] hover:text-[#0C310A] no-underline shrink-0"
+        >
+          TIE Tools
+        </a>
+        <a
+          href="/"
+          onClick={(e) => handleLinkClick(e, '/')}
+          className="text-[#664A42] hover:text-[#0C310A] no-underline shrink-0"
+        >
+          TIE.com
+        </a>
+      </div>
+    </header>
+  );
+
   // 1. Loading session verification
   if (checkingAuth) {
     return (
@@ -238,7 +353,8 @@ export const MyEvaluationsPage: React.FC = () => {
         data-tie-locale={locale}
         className="min-h-screen bg-[#FAF7ED] text-[#0C310A] font-sans [overflow-x:clip]"
       >
-        <div className="max-w-[1280px] mx-auto px-[clamp(1.25rem,3vw,3.5rem)] pt-[118px] pb-20 flex items-center justify-center">
+        {renderStandaloneHeader(false)}
+        <div className="max-w-[1280px] mx-auto px-[clamp(1.25rem,3vw,3.5rem)] py-16 md:py-24 flex items-center justify-center">
           <div className="inline-flex items-center gap-3 rounded-[20px] border border-[#D0D4C8] bg-[#FFFDF6] px-6 py-4 text-[14px] text-[#664A42]">
             <Loader2 className="w-4 h-4 animate-spin text-[#57772E]" aria-hidden="true" />
             <span>
@@ -261,14 +377,14 @@ export const MyEvaluationsPage: React.FC = () => {
         data-tie-locale={locale}
         className="min-h-screen bg-[#FAF7ED] text-[#0C310A] font-sans [overflow-x:clip] selection:bg-[#CBE282] selection:text-[#0C310A]"
       >
-        <div className="max-w-[1280px] mx-auto px-[clamp(1.25rem,3vw,3.5rem)] pt-[114px] md:pt-[128px] pb-20">
+        {renderStandaloneHeader(false)}
+        <div className="max-w-[1280px] mx-auto px-[clamp(1.25rem,3vw,3.5rem)] py-10 md:py-16">
           <div className="max-w-[640px] mx-auto rounded-[24px] border border-[#D0D4C8] bg-[#FFFDF6] p-7 sm:p-10 shadow-sm space-y-5">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="inline-flex items-center gap-2 rounded-full bg-[#EDF4D4] border border-[#57772E]/30 px-3.5 py-1 text-[12px] font-medium text-[#0C310A]">
                 <Lock className="w-3.5 h-3.5 text-[#57772E]" aria-hidden="true" />
                 <span>{isVi ? 'Tủ Hồ sơ Cá nhân' : 'Personal Account Dossier'}</span>
               </div>
-              <LocaleCurrencySwitcher compact />
             </div>
 
             <h1 className="font-serif text-[30px] sm:text-[36px] leading-[1.15] text-[#0C310A]">
@@ -350,11 +466,12 @@ export const MyEvaluationsPage: React.FC = () => {
       data-tie-locale={locale}
       className="min-h-screen bg-[#FAF7ED] text-[#1E1414] font-sans [overflow-x:clip] selection:bg-[#CBE282] selection:text-[#0C310A]"
     >
-      {/* Safe top padding below fixed 86px MegaMenuNavbar (>= 22px clearance) */}
-      <div className="max-w-[1320px] mx-auto px-[clamp(1.25rem,3vw,3.5rem)] pt-[108px] md:pt-[118px] pb-20 space-y-7">
-        {/* Account Header */}
-        <header className="rounded-[24px] border border-[#D0D4C8] bg-[#FFFDF6] p-6 sm:p-8 space-y-6">
-          <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-5">
+      {renderStandaloneHeader(true)}
+
+      <div className="max-w-[1320px] mx-auto px-[clamp(1.25rem,3vw,3.5rem)] py-8 md:py-12 space-y-7">
+        {/* Account Overview Card */}
+        <section className="rounded-[24px] border border-[#D0D4C8] bg-[#FFFDF6] p-6 sm:p-8 space-y-6">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
             <div className="space-y-2 min-w-0">
               <div className="flex flex-wrap items-center gap-2 text-[12.5px] font-medium text-[#57772E]">
                 <FolderKanban className="w-4 h-4" aria-hidden="true" />
@@ -370,34 +487,23 @@ export const MyEvaluationsPage: React.FC = () => {
               <p className="text-[14px] text-[#664A42] break-all">{me.user.email}</p>
             </div>
 
-            <div className="flex flex-col items-start lg:items-end gap-3 shrink-0">
-              <LocaleCurrencySwitcher compact />
-              <div className="flex flex-wrap items-center gap-2.5">
-                <a
-                  href="/tools/land-evaluator"
-                  onClick={(e) => handleLinkClick(e, '/tools/land-evaluator')}
-                  className="inline-flex items-center gap-1.5 rounded-[104px] bg-[#0C310A] hover:bg-[#174814] px-4 py-2.5 text-[13px] font-medium text-[#FAF7ED] transition-colors no-underline"
-                >
-                  <Compass className="w-3.5 h-3.5 text-[#D5E798]" aria-hidden="true" />
-                  <span>{isVi ? 'Thẩm định thửa mới' : 'New Land Evaluation'}</span>
-                </a>
-                <a
-                  href="/space-planner"
-                  onClick={(e) => handleLinkClick(e, '/space-planner')}
-                  className="inline-flex items-center gap-1.5 rounded-[104px] border border-[#D0D4C8] bg-[#FAF7ED] hover:bg-[#EDF4D4] px-4 py-2.5 text-[13px] font-medium text-[#0C310A] transition-colors no-underline"
-                >
-                  <LayoutGrid className="w-3.5 h-3.5 text-[#57772E]" aria-hidden="true" />
-                  <span>Space Planner</span>
-                </a>
-                <button
-                  type="button"
-                  onClick={handleSignOut}
-                  className="inline-flex items-center gap-1.5 rounded-[104px] border border-[#D0D4C8] bg-[#FFFDF6] hover:bg-[#FDE8E4] hover:border-[#B4432C]/35 hover:text-[#8A2616] px-4 py-2.5 text-[13px] font-medium text-[#664A42] transition-colors cursor-pointer"
-                >
-                  <LogOut className="w-3.5 h-3.5" aria-hidden="true" />
-                  <span>{isVi ? 'Đăng xuất' : 'Sign Out'}</span>
-                </button>
-              </div>
+            <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+              <a
+                href="/tools/land-evaluator"
+                onClick={(e) => handleLinkClick(e, '/tools/land-evaluator')}
+                className="inline-flex items-center gap-1.5 rounded-[104px] bg-[#0C310A] hover:bg-[#174814] px-4 py-2.5 text-[13px] font-medium text-[#FAF7ED] transition-colors no-underline"
+              >
+                <Compass className="w-3.5 h-3.5 text-[#D5E798]" aria-hidden="true" />
+                <span>{isVi ? 'Thẩm định thửa mới' : 'New Land Evaluation'}</span>
+              </a>
+              <a
+                href="/space-planner"
+                onClick={(e) => handleLinkClick(e, '/space-planner')}
+                className="inline-flex items-center gap-1.5 rounded-[104px] border border-[#D0D4C8] bg-[#FAF7ED] hover:bg-[#EDF4D4] px-4 py-2.5 text-[13px] font-medium text-[#0C310A] transition-colors no-underline"
+              >
+                <LayoutGrid className="w-3.5 h-3.5 text-[#57772E]" aria-hidden="true" />
+                <span>Space Planner</span>
+              </a>
             </div>
           </div>
 
@@ -428,7 +534,7 @@ export const MyEvaluationsPage: React.FC = () => {
               </span>
             </div>
           </div>
-        </header>
+        </section>
 
         {/* Notifications */}
         {noticeMessage && (
