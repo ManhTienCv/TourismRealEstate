@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo } from 'react';
-import { useQuery } from '@tanstack/react-query';
+import { keepPreviousData, useQuery } from '@tanstack/react-query';
 import { ApiHttpError, apiClient } from '../api/client';
 import { Footer } from '../components/common/Footer';
 import { PreFooterBanner } from '../components/home/PreFooterBanner';
@@ -9,8 +9,8 @@ import {
   PortfolioDetailModules,
 } from '../components/portfolio/PortfolioDetailModules';
 import { PortfolioCategory } from '../components/portfolio/types';
-import { getLocalizedVnPortfolioDetail } from '../data/vnPortfolioDetails';
-import { PORTFOLIO_UI_I18N, useLocale } from '../i18n';
+import { getLocalizedVnPortfolioMeta } from '../data/vnPortfolioMeta';
+import { PORTFOLIO_UI_I18N, useLocale, type Locale } from '../i18n';
 import { getLenis } from '../utils/smoothScroll';
 import { NotFoundPage } from './NotFoundPage';
 
@@ -34,8 +34,11 @@ type HydratedPortfolioDetailData = PortfolioDetailData & {
   hidePage?: boolean;
 };
 
-export async function fetchPortfolioDetail(slug: string): Promise<HydratedPortfolioDetailData> {
-  const raw = await apiClient.getPortfolioProject(slug);
+export async function fetchPortfolioDetail(
+  slug: string,
+  locale?: Locale
+): Promise<HydratedPortfolioDetailData> {
+  const raw = await apiClient.getPortfolioProject(slug, locale);
   if (!raw || !raw.slug) {
     throw new Error(`Project detail "${slug}" not found`);
   }
@@ -80,9 +83,10 @@ export const PortfolioDetailPage: React.FC<PortfolioDetailPageProps> = ({ slug }
     isLoading,
     isError,
   } = useQuery<HydratedPortfolioDetailData>({
-    queryKey: ['portfolio-detail', cleanSlug],
-    queryFn: () => fetchPortfolioDetail(cleanSlug),
+    queryKey: ['portfolio-detail', cleanSlug, locale],
+    queryFn: () => fetchPortfolioDetail(cleanSlug, locale),
     enabled: Boolean(cleanSlug),
+    placeholderData: keepPreviousData,
     staleTime: 30 * 60 * 1000,
     retry: (failureCount, err) => {
       if (err instanceof ApiHttpError && err.status === 404) return false;
@@ -92,13 +96,13 @@ export const PortfolioDetailPage: React.FC<PortfolioDetailPageProps> = ({ slug }
 
   const isHiddenOrMissing = !cleanSlug || Boolean(project?.hidePage);
 
-  const localizedVnDetail = useMemo(
-    () => (project?.slug ? getLocalizedVnPortfolioDetail(project.slug, locale) : null),
+  const localizedVnMeta = useMemo(
+    () => (project?.slug ? getLocalizedVnPortfolioMeta(project.slug, locale) : null),
     [project?.slug, locale]
   );
 
-  const displayTitle = localizedVnDetail?.title || project?.title || '';
-  const displayModules = localizedVnDetail?.pageModules || project?.pageModules || [];
+  const displayTitle = project?.title || localizedVnMeta?.title || '';
+  const displayModules = project?.pageModules || [];
 
   const categories = useMemo(
     () => getUniqueCategories(project?.categories || []),

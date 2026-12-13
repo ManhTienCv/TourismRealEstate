@@ -433,3 +433,23 @@ model GisReferenceFeature {
   @@index([layerType, regionCode], map: "idx_gis_ref_layer_region")
   @@map("gis_reference_features")
 }
+
+model ContentTranslation {
+  id           String   @id @default(uuid())
+  entityType   String   @map("entity_type")
+  entitySlug   String   @map("entity_slug")
+  locale       String
+  sourceLocale String   @map("source_locale")
+  sourceHash   String   @map("source_hash")
+  provider     String   @default("manual")
+  modelName    String?  @map("model_name")
+  isVerified   Boolean  @default(false) @map("is_verified")
+  payloadJson  Json     @map("payload_json")
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  @@unique([entityType, entitySlug, locale], map: "uq_content_translations_entity_locale")
+  @@index([entityType, locale], map: "idx_content_translations_type_locale")
+  @@index([isVerified], map: "idx_content_translations_verified")
+  @@map("content_translations")
+}

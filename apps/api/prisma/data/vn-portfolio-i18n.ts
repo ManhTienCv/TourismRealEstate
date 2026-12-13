@@ -1,5 +1,8 @@
-import type { PortfolioPageModule, PortableTextItem } from '../components/portfolio/PortfolioDetailModules';
-import type { Locale } from '../i18n';
+import type { PortfolioModuleLike, PortableTextBlockLike } from '../../src/modules/translation/portable-text-translator.util';
+
+type Locale = 'vi' | 'en';
+type PortfolioPageModule = PortfolioModuleLike;
+type PortableTextItem = PortableTextBlockLike;
 
 interface LocalizedPair<T = string> {
   vi: T;
@@ -1727,36 +1730,28 @@ function buildVnPageModules(spec: VnPortfolioSpec, locale: Locale): PortfolioPag
   ];
 }
 
-export interface LocalizedVnPortfolioMeta {
+export interface SeedVnTranslationEntry {
+  slug: string;
+  locale: Locale;
+  sourceLocale: 'vi';
   title: string;
   readableLocation: string;
-}
-
-export interface LocalizedVnPortfolioDetail extends LocalizedVnPortfolioMeta {
   pageModules: PortfolioPageModule[];
 }
 
-export function getLocalizedVnPortfolioMeta(
-  slug: string,
-  locale: Locale
-): LocalizedVnPortfolioMeta | null {
-  const spec = VN_SPEC_BY_SLUG.get(slug);
-  if (!spec) return null;
-  return {
-    title: spec.title[locale],
-    readableLocation: spec.location[locale],
-  };
-}
-
-export function getLocalizedVnPortfolioDetail(
-  slug: string,
-  locale: Locale
-): LocalizedVnPortfolioDetail | null {
-  const spec = VN_SPEC_BY_SLUG.get(slug);
-  if (!spec) return null;
-  return {
-    title: spec.title[locale],
-    readableLocation: spec.location[locale],
-    pageModules: buildVnPageModules(spec, locale),
-  };
+export function buildAllVnPortfolioTranslationRecords(): SeedVnTranslationEntry[] {
+  const records: SeedVnTranslationEntry[] = [];
+  for (const spec of VN_PORTFOLIO_SPECS) {
+    for (const locale of ['vi', 'en'] as const) {
+      records.push({
+        slug: spec.slug,
+        locale,
+        sourceLocale: 'vi',
+        title: spec.title[locale],
+        readableLocation: spec.location[locale],
+        pageModules: buildVnPageModules(spec, locale),
+      });
+    }
+  }
+  return records;
 }

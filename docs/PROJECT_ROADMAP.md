@@ -2,7 +2,7 @@
 
 - **Đề tài Khóa luận Tốt nghiệp:** *"Xây dựng nền tảng PropTech ứng dụng học máy, dữ liệu không gian để đánh giá thửa đất và đề xuất bất động sản nghỉ dưỡng"*
 - **Thương hiệu giao diện:** **TIE** (*Turnkey Country Property & Productized Architecture Platform*)
-- **Cập nhật lần cuối:** `2026-12-12` (Lượt B — Bản địa hóa 13 Công trình Thật Việt Nam, Ảnh Cục bộ, Bản đồ VN & Vi phẫu Trang chủ)
+- **Cập nhật lần cuối:** `2026-12-13` (Đợt 10A — Lõi Dịch 2 Chiều CSDL `TranslationModule` + `content_translations` & Codeclear Portfolio)
 - **Trạng thái hiện tại:** Đã hoàn thiện trọn vẹn **Kiến trúc 4 dịch vụ chạy thực tế** (`@tie/web` `:3000` + `@tie/admin` `:3002` <-> `@tie/api` `:3001` PostGIS <-> `services/ml` `:8000` Python FastAPI), đầy đủ **Tính năng Demo Khóa luận** (So sánh 2–3 thửa đất, Xuất PDF A4 song ngữ, Tủ hồ sơ cá nhân `/my-evaluations`, Operations Console `@tie/admin`) và lớp **Song ngữ `EN | VI` + Quy đổi `USD | VNĐ` + Bối cảnh 5 Cụm đất Việt Nam** với toàn bộ pipeline CI & test xanh 100%.
 
 ---
@@ -27,8 +27,10 @@
 | **Đợt 9.2 — UI Vẽ Đa giác WebGIS, Biểu đồ SHAP Hai Chiều, Bảng 4 Mô hình & Vá QA 8.5** | `870ca17` | Tích hợp chế độ vẽ đa giác MapLibre GL gọi trực tiếp PostGIS `extract-spatial-features` & chấm điểm từ `boundaryGeoJson`, biểu đồ SHAP hai chiều `+ / −` tiếng Việt trên Web & PDF A4 SVG, khối đối chứng 4 thuật toán `GroupKFold(5)` + GIS Ablation, và vá dứt điểm `QA-01`, `QA-02`, `QA-03`, `QA-04`, `QA-06` (`0` lỗi Console, `0px` tràn ngang `390px` & `1442px`). | **HOÀN THÀNH** |
 | **Đóng gói Launcher 1 lệnh CMD (`start-tie.bat`)** | `dae0d0d` | Đóng gói trình khởi chạy đồng bộ 4 dịch vụ (`ML:8000`, `API:3001`, `WEB:3000`, `ADMIN:3002`) trong 1 cửa sổ CMD duy nhất (`scripts/dev-all.mjs`, `start-tie.bat`, `npm run dev:all`, chống chạy trùng cổng & tự dọn cây tiến trình khi nhấn `Ctrl + C`). | **HOÀN THÀNH** |
 | **Lượt A — Bao quát Dự án, Bảo mật GitHub & Codeclear An toàn** | `839053e` | Chụp X-quang toàn bộ 4 workspace + `services/ml`, phân loại tuyến trang lõi KLTN vs. showroom Mỹ dư thừa, dọn mã chết (`PlusCrossIcon.tsx`, `FieldReportPortal.tsx`, thư mục rỗng, import thừa), siết `.gitignore` & gỡ file scrape/nội bộ khỏi GitHub, chuẩn hóa link tương đối chuẩn GitHub và xuất báo cáo chuẩn bị cho Lượt B. | **HOÀN THÀNH** |
-| **Lượt B — Nạp 13 Dự án Thật Việt Nam, Ảnh Cục bộ & Ưu tiên Bản đồ VN** | *Đang nghiệm thu* | Thêm 4 cột phân vùng/ưu tiên cho `PortfolioProject`, migration + seed idempotent 13 công trình nghỉ dưỡng thật tại Việt Nam (giữ nguyên 112 dự án Mỹ đối chứng), tối ưu 42 ảnh cục bộ `< 300 KB` tại `apps/web/public/vn-portfolio/`, chuyển camera bản đồ `/portfolio` về Việt Nam kèm bộ lọc `Vietnam \| All \| US`, và vi phẫu Top 3 Trang chủ (`Quin Pavilion`, `Up House`, `Bao Loc House`) giữ nguyên Visual Freeze v1. | **HOÀN THÀNH** |
-| **Lượt C — Nút `VI \| EN` Toàn cục (Navbar/Homepage) & Song ngữ `@tie/admin`** | *Kế hoạch* | Bổ sung nút chuyển ngôn ngữ `VI \| EN` trên góc phải `MegaMenuNavbar` (kèm Việt hóa đồng bộ Trang chủ/Navbar/Footer) và trên header Login + Topbar `64px` của `@tie/admin`. | **KẾ HOẠCH** |
+| **Lượt B — Nạp 13 Dự án Thật Việt Nam, Ảnh Cục bộ & Ưu tiên Bản đồ VN** | `a8821ba` | Thêm 4 cột phân vùng/ưu tiên cho `PortfolioProject`, migration + seed idempotent 13 công trình nghỉ dưỡng thật tại Việt Nam (giữ nguyên 112 dự án Mỹ đối chứng), tối ưu 42 ảnh cục bộ `< 300 KB` tại `apps/web/public/vn-portfolio/`, chuyển camera bản đồ `/portfolio` về Việt Nam kèm bộ lọc `Vietnam \| All \| US`, và vi phẫu Top 3 Trang chủ (`Quin Pavilion`, `Up House`, `Bao Loc House`) giữ nguyên Visual Freeze v1. | **HOÀN THÀNH** |
+| **Lượt C — Song ngữ Toàn cục `VI \| EN`, Editorial Serif & Header Tủ Hồ sơ** | `fcad4c8` | Mặc định `VI / VNĐ`, cụm chữ trần `VI / EN · Đăng nhập / Hồ sơ` trên Navbar/Drawer/Footer, font `Cormorant Garamond` toàn cục tiếng Việt (giữ 100% Visual Freeze `EN`), song ngữ `@tie/admin`, tách header tối giản cho `/my-evaluations` & `/account`, và làm giàu 8 khối mô-đun kiến trúc cho 13 công trình Việt Nam. | **HOÀN THÀNH** |
+| **Đợt 10A — Lõi Dịch 2 Chiều CSDL (`TranslationModule`) & Codeclear Portfolio** | *Đang nghiệm thu* | Thêm bảng PostgreSQL `content_translations` (`26` bản ghi VN đã duyệt + cache động `gemini-flash-lite-latest` `< 5 ms` khi cache hit, chạy offline hoàn toàn với `TRANSLATION_PROVIDER=none`), API `GET /portfolio/:slug?locale=vi\|en`, xóa `vnPortfolioDetails.ts` (`1.762` dòng), tách gọn `PortfolioDetailModules.tsx` (`1.826` → `84` dòng + 7 mô-đun `< 340` dòng), giảm `-103.8 kB` bundle chính `@tie/web`. | **HOÀN THÀNH** |
+| **Đợt 10B — Quản trị Bản dịch 2 Chiều trên `@tie/admin` & CLI `i18n:warm`** | *Kế hoạch* | Bổ sung 4 API `/api/v1/admin/translations/*`, tab **Bản dịch / Translations** trên `@tie/admin` (`:3002`) hỗ trợ dịch tự động `VI ↔ EN`, sửa tay khóa `is_verified = true`, và script CLI làm nóng cache trước bảo vệ. | **KẾ HOẠCH** |
 
 ---
 
@@ -114,6 +116,11 @@
 - **Mục tiêu:** Đặt mặc định `VI / VNĐ`, bổ sung cụm chữ trần `VI / EN · Đăng nhập / Hồ sơ` trên Navbar (`MobileMenuDrawer` & `Footer`), nạp font Editorial Serif `Cormorant Garamond` cô lập trong `locale.css` (giữ nguyên 100% `HW Cigars` / `ABC Walter Neue` ở `EN`), Việt hóa trọn vẹn 7 section Trang chủ, `Portfolio` và 100% phân hệ `@tie/admin` (`:3002`).
 - **Báo cáo thực nghiệm chi tiết:** [docs/reports/PHASE_C_GLOBAL_BILINGUAL_AUTH_ENTRY_REPORT.md](./reports/PHASE_C_GLOBAL_BILINGUAL_AUTH_ENTRY_REPORT.md)
 
+### Đợt 10A — Lõi Dịch 2 Chiều CSDL (`TranslationModule`) & Codeclear Portfolio — *ĐÃ HOÀN THÀNH*
+- **Mục tiêu:** Chuyển toàn bộ bản dịch nội dung động sang bảng PostgreSQL `content_translations` (Strategy Pattern `none | gemini` với Glossary kiến trúc, văn phong tiếng Việt tự nhiên, SHA-256 `source_hash` chống lệch `jsonb`, single-flight lock, đọc cache `< 5 ms` kể cả offline) và Codeclear cụm Portfolio (`PortfolioDetailModules.tsx` `1.826` → `84` dòng + 7 mô-đun `< 340` dòng, xóa `vnPortfolioDetails.ts` `1.762` dòng, `0` file JSON dịch mới).
+- **Kế hoạch kiến trúc Đợt 10:** [docs/PHASE_10_TRANSLATION_AND_CODECLEAR_PLAN.md](./PHASE_10_TRANSLATION_AND_CODECLEAR_PLAN.md)
+- **Báo cáo thực nghiệm chi tiết:** [docs/reports/PHASE_10A_TRANSLATION_ENGINE_CODECLEAR_REPORT.md](./reports/PHASE_10A_TRANSLATION_ENGINE_CODECLEAR_REPORT.md)
+
 ---
 
 ## 4. Danh mục Tài liệu Tham chiếu Liên quan
@@ -130,3 +137,5 @@
 - Báo cáo Tổng quan, Bảo mật GitHub & Codeclear (Lượt A): [docs/reports/PROJECT_AUDIT_AND_CODECLEAR_REPORT.md](./reports/PROJECT_AUDIT_AND_CODECLEAR_REPORT.md)
 - Báo cáo nghiệm thu Lượt B (13 Công trình Thật Việt Nam, Ảnh Cục bộ & Bản đồ VN): [docs/reports/PHASE_B_VN_PORTFOLIO_AND_HOMEPAGE_REPORT.md](./reports/PHASE_B_VN_PORTFOLIO_AND_HOMEPAGE_REPORT.md)
 - Báo cáo nghiệm thu Lượt C (Song ngữ Toàn cục `VI | EN`, Font Editorial Serif & Lối vào Tài khoản): [docs/reports/PHASE_C_GLOBAL_BILINGUAL_AUTH_ENTRY_REPORT.md](./reports/PHASE_C_GLOBAL_BILINGUAL_AUTH_ENTRY_REPORT.md)
+- Kế hoạch Kiến trúc Đợt 10 (`TranslationModule` & Codeclear Portfolio): [docs/PHASE_10_TRANSLATION_AND_CODECLEAR_PLAN.md](./PHASE_10_TRANSLATION_AND_CODECLEAR_PLAN.md)
+- Báo cáo nghiệm thu Đợt 10A (Lõi Dịch 2 Chiều CSDL & Codeclear Portfolio): [docs/reports/PHASE_10A_TRANSLATION_ENGINE_CODECLEAR_REPORT.md](./reports/PHASE_10A_TRANSLATION_ENGINE_CODECLEAR_REPORT.md)

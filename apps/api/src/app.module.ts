@@ -12,6 +12,7 @@ import { LandReportModule } from './modules/land-report/land-report.module';
 import { LeadsModule } from './modules/leads/leads.module';
 import { MlScoringModule } from './modules/ml-scoring/ml-scoring.module';
 import { SpacePlansModule } from './modules/space-plans/space-plans.module';
+import { TranslationModule } from './modules/translation/translation.module';
 
 @Module({
   imports: [
@@ -28,6 +29,7 @@ import { SpacePlansModule } from './modules/space-plans/space-plans.module';
     LeadsModule,
     MlScoringModule,
     LandEvaluationModule,
+    TranslationModule,
   ],
 })
 export class AppModule {}

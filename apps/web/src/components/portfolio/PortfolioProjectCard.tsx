@@ -1,5 +1,5 @@
 import React, { useMemo } from 'react';
-import { getLocalizedVnPortfolioMeta } from '../../data/vnPortfolioDetails';
+import { getLocalizedVnPortfolioMeta } from '../../data/vnPortfolioMeta';
 import { PORTFOLIO_UI_I18N, useLocale } from '../../i18n';
 import { PortfolioCategory, PortfolioProjectItem } from './types';
 

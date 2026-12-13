@@ -16,6 +16,8 @@ import {
   SEED_HOUSING_SOLUTIONS as SHARED_SOLUTIONS,
   SEED_STANDARD_PLANS as SHARED_PLANS,
 } from '@tie/shared';
+import { computeContentSourceHash } from '../src/modules/translation/portable-text-translator.util';
+import { buildAllVnPortfolioTranslationRecords } from './data/vn-portfolio-i18n';
 
 const prisma = new PrismaClient();
 
@@ -2775,7 +2777,57 @@ export async function runSeed() {
   console.log(
     `✓ Pha F (PostGIS Reference Layers) hoàn tất: ${SEED_GIS_REFERENCE_FEATURES.length} đối tượng không gian 5 lớp (ROAD, WATER, TOURISM, AMENITY, TERRAIN_ZONE) đồng bộ geom SRID 4326`
   );
-  console.log('🎉 Seed Idempotent 6 pha hoàn tất thành công!');
+
+  // ============================================================================
+  // PHA G: CONTENT TRANSLATIONS (26 bản ghi song ngữ VI/EN đã duyệt cho 13 dự án VN)
+  // ============================================================================
+  const vnTranslationRecords = buildAllVnPortfolioTranslationRecords();
+  for (const rec of vnTranslationRecords) {
+    const sourceHash = computeContentSourceHash({
+      title: rec.title,
+      readableLocation: rec.readableLocation,
+      pageModules: rec.pageModules,
+    });
+    const payloadJson = {
+      title: rec.title,
+      readableLocation: rec.readableLocation,
+      pageModules: rec.pageModules,
+    } as unknown as Prisma.InputJsonValue;
+
+    await prisma.contentTranslation.upsert({
+      where: {
+        entityType_entitySlug_locale: {
+          entityType: 'portfolio',
+          entitySlug: rec.slug,
+          locale: rec.locale,
+        },
+      },
+      update: {
+        sourceLocale: rec.sourceLocale,
+        sourceHash,
+        provider: 'manual',
+        modelName: null,
+        isVerified: true,
+        payloadJson,
+      },
+      create: {
+        entityType: 'portfolio',
+        entitySlug: rec.slug,
+        locale: rec.locale,
+        sourceLocale: rec.sourceLocale,
+        sourceHash,
+        provider: 'manual',
+        modelName: null,
+        isVerified: true,
+        payloadJson,
+      },
+    });
+  }
+
+  console.log(
+    `✓ Pha G (Content Translations) hoàn tất: ${vnTranslationRecords.length} bản ghi song ngữ VI/EN đã duyệt (is_verified=true) cho 13 công trình Việt Nam`
+  );
+  console.log('🎉 Seed Idempotent 7 pha hoàn tất thành công!');
 }
 
 if (require.main === module) {

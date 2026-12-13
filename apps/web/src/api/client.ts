@@ -419,9 +419,13 @@ export const apiClient = {
     return SEED_PORTFOLIO_PROJECTS;
   },
 
-  async getPortfolioProject(slug: string): Promise<PortfolioProject & Record<string, any>> {
+  async getPortfolioProject(
+    slug: string,
+    locale?: 'vi' | 'en'
+  ): Promise<PortfolioProject & Record<string, any>> {
     try {
-      const res = await fetch(`${API_BASE}/v1/portfolio/${encodeURIComponent(slug)}`);
+      const qs = locale ? `?locale=${encodeURIComponent(locale)}` : '';
+      const res = await fetch(`${API_BASE}/v1/portfolio/${encodeURIComponent(slug)}${qs}`);
       if (await assertOkOrThrowIfNotGatewayError(res, 'Portfolio project not found')) {
         return await res.json();
       }

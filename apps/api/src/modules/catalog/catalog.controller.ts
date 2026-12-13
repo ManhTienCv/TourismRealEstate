@@ -1,6 +1,7 @@
 import { Controller, Get, Param, Query } from '@nestjs/common';
 import { ApiOperation, ApiParam, ApiResponse, ApiTags } from '@nestjs/swagger';
 import { CatalogService } from './catalog.service';
+import { PortfolioDetailQueryDto } from './dto/portfolio-detail-query.dto';
 import { PortfolioFilterDto } from './dto/portfolio-filter.dto';
 import { StandardsFilterDto } from './dto/standards-filter.dto';
 
@@ -79,9 +80,9 @@ export class CatalogController {
 
   @Get('portfolio/:slug')
   @ApiOperation({
-    summary: 'Detailed view of a Portfolio Project by slug with PostGIS nearest neighbors',
+    summary: 'Detailed view of a Portfolio Project by slug with PostGIS nearest neighbors & optional locale',
     description:
-      'Returns full project metadata, Sanity/TIE pageModules content blocks, coordinates, and up to 3 nearest portfolio builds computed via PostGIS ST_Distance.',
+      'Returns full project metadata, Sanity/TIE pageModules content blocks (optionally localized via ?locale=vi|en through PostgreSQL content_translations cache and TranslationModule), coordinates, and up to 3 nearest portfolio builds computed via PostGIS ST_Distance.',
   })
   @ApiParam({
     name: 'slug',
@@ -89,8 +90,12 @@ export class CatalogController {
     example: 'dalewood-road',
   })
   @ApiResponse({ status: 200, description: 'Portfolio project detail with nearbyProjects' })
+  @ApiResponse({ status: 400, description: 'Invalid locale query parameter' })
   @ApiResponse({ status: 404, description: 'Portfolio project not found' })
-  async getPortfolioBySlug(@Param('slug') slug: string) {
-    return this.catalogService.getPortfolioBySlug(slug);
+  async getPortfolioBySlug(
+    @Param('slug') slug: string,
+    @Query() query?: PortfolioDetailQueryDto
+  ) {
+    return this.catalogService.getPortfolioBySlug(slug, query?.locale);
   }
 }

@@ -2,6 +2,7 @@ import {
   BadRequestException,
   Injectable,
   NotFoundException,
+  Optional,
 } from '@nestjs/common';
 import { Prisma } from '@prisma/client';
 import {
@@ -15,6 +16,8 @@ import {
   StandardPlanSlug,
 } from '@tie/shared';
 import { PrismaService } from '../../prisma/prisma.service';
+import { TranslationService } from '../translation/translation.service';
+import type { SupportedLocale } from '../translation/translation.types';
 import { PortfolioFilterDto } from './dto/portfolio-filter.dto';
 import { StandardSortOption, StandardsFilterDto } from './dto/standards-filter.dto';
 
@@ -33,7 +36,10 @@ interface ParsedRadius {
 
 @Injectable()
 export class CatalogService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    @Optional() private readonly translationService?: TranslationService
+  ) {}
 
   private serializeSolution(dbSol: any, linkedDbPlans?: any[]): SharedHousingSolution & Record<string, any> {
     const sharedFallback = SEED_HOUSING_SOLUTIONS.find((s) => s.slug === dbSol.slug);
@@ -786,9 +792,9 @@ export class CatalogService {
   }
 
   /**
-   * 6. GET /api/v1/portfolio/:slug (Full pageModules + PostGIS 3 nearest neighbors)
+   * 6. GET /api/v1/portfolio/:slug (Full pageModules + PostGIS 3 nearest neighbors + optional ?locale=vi|en)
    */
-  async getPortfolioBySlug(slug: string) {
+  async getPortfolioBySlug(slug: string, locale?: SupportedLocale) {
     if (this.prisma.isConnected) {
       const found = await this.prisma.portfolioProject.findUnique({
         where: { slug },
@@ -835,10 +841,32 @@ export class CatalogService {
         }
       }
 
-      return this.serializePortfolioProject(found, {
+      const serialized = this.serializePortfolioProject(found, {
         includeDetail: true,
         nearbyProjects,
       });
+
+      if (locale && this.translationService) {
+        const localized = await this.translationService.resolvePortfolioLocalization({
+          slug: found.slug,
+          title: serialized.title,
+          readableLocation: serialized.readableLocation,
+          country: serialized.country,
+          pageModules: Array.isArray(serialized.pageModules) ? serialized.pageModules : [],
+          targetLocale: locale,
+        });
+
+        return {
+          ...serialized,
+          title: localized.title,
+          readableLocation: localized.readableLocation,
+          location: localized.readableLocation,
+          pageModules: localized.pageModules,
+          translationMeta: localized.translationMeta,
+        };
+      }
+
+      return serialized;
     }
 
     const fallback = SEED_PORTFOLIO_PROJECTS.find((p) => p.slug === slug);
