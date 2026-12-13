@@ -8,10 +8,13 @@ import {
   triggerBlobDownload,
 } from '../api/types';
 import { AdminPagination } from '../components/AdminPagination';
+import { ADMIN_I18N, useAdminLocale } from '../i18n';
 
 type LeadFilterType = 'ALL' | 'QUIZ' | 'CONTACT' | 'NEWSLETTER';
 
 export const LeadsPage: React.FC = () => {
+  const { locale } = useAdminLocale();
+  const copy = ADMIN_I18N[locale].leads;
   const [typeFilter, setTypeFilter] = useState<LeadFilterType>('ALL');
   const [searchInput, setSearchInput] = useState('');
   const [appliedQuery, setAppliedQuery] = useState('');
@@ -43,11 +46,11 @@ export const LeadsPage: React.FC = () => {
       setItems(res.items);
       setMeta(res.meta);
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Failed to load leads.');
+      setError(err instanceof Error ? err.message : copy.loadError);
     } finally {
       setLoading(false);
     }
-  }, [typeFilter, appliedQuery, page, limit]);
+  }, [typeFilter, appliedQuery, page, limit, copy.loadError]);
 
   useEffect(() => {
     void loadLeads();
@@ -69,7 +72,7 @@ export const LeadsPage: React.FC = () => {
       });
       triggerBlobDownload(blob, filename);
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Failed to export leads CSV.');
+      setError(err instanceof Error ? err.message : copy.exportError);
     } finally {
       setExporting(false);
     }
@@ -96,7 +99,7 @@ export const LeadsPage: React.FC = () => {
                     : 'border border-[#E5E0D5] bg-[#FAF8F1] text-[#182218] hover:bg-[#EEF6DA]'
                 }`}
               >
-                {t}
+                {copy.filters[t]}
               </button>
             );
           })}
@@ -110,7 +113,7 @@ export const LeadsPage: React.FC = () => {
                 type="text"
                 value={searchInput}
                 onChange={(e) => setSearchInput(e.target.value)}
-                placeholder="Search email, name, location..."
+                placeholder={copy.searchPlaceholder}
                 className="w-full rounded-xl border border-[#E5E0D5] bg-[#FAF8F1] pl-9 pr-3.5 py-2 text-xs text-[#182218] placeholder:text-[#5C655B]/70 focus:border-[#0C310A] focus:bg-white focus:outline-none"
               />
             </div>
@@ -118,7 +121,7 @@ export const LeadsPage: React.FC = () => {
               type="submit"
               className="rounded-xl border border-[#E5E0D5] bg-[#FAF8F1] hover:bg-[#EEF6DA] px-3.5 py-2 text-xs font-semibold text-[#182218] cursor-pointer"
             >
-              Filter
+              {copy.filterBtn}
             </button>
           </form>
 
@@ -133,7 +136,7 @@ export const LeadsPage: React.FC = () => {
             ) : (
               <Download className="h-3.5 w-3.5 text-[#CBE282]" />
             )}
-            <span>Export CSV</span>
+            <span>{copy.exportCsv}</span>
           </button>
         </div>
       </div>
@@ -153,12 +156,12 @@ export const LeadsPage: React.FC = () => {
           <table className="w-full text-left border-collapse min-w-[700px]">
             <thead>
               <tr className="border-b border-[#E5E0D5] bg-[#FAF8F1] text-xs uppercase tracking-wider font-semibold text-[#5C655B]">
-                <th className="px-4 py-3">Type</th>
-                <th className="px-4 py-3">Contact</th>
-                <th className="px-4 py-3">Location / Partner</th>
-                <th className="px-4 py-3">Ref / Account</th>
-                <th className="px-4 py-3">Submitted</th>
-                <th className="px-4 py-3 text-right">Inspect</th>
+                <th className="px-4 py-3">{copy.colType}</th>
+                <th className="px-4 py-3">{copy.colContact}</th>
+                <th className="px-4 py-3">{copy.colLocationPartner}</th>
+                <th className="px-4 py-3">{copy.colRefAccount}</th>
+                <th className="px-4 py-3">{copy.colSubmitted}</th>
+                <th className="px-4 py-3 text-right">{copy.colInspect}</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-[#E5E0D5]/70 text-[13.5px]">
@@ -166,13 +169,13 @@ export const LeadsPage: React.FC = () => {
                 <tr>
                   <td colSpan={6} className="px-4 py-12 text-center text-xs text-[#5C655B]">
                     <Loader2 className="h-5 w-5 animate-spin mx-auto mb-2 text-[#2F5D28]" />
-                    Loading lead submissions...
+                    {copy.loading}
                   </td>
                 </tr>
               ) : items.length === 0 ? (
                 <tr>
                   <td colSpan={6} className="px-4 py-12 text-center text-xs text-[#5C655B]">
-                    No lead submissions match the current filter.
+                    {copy.empty}
                   </td>
                 </tr>
               ) : (
@@ -180,7 +183,7 @@ export const LeadsPage: React.FC = () => {
                   <tr key={item.id} className="hover:bg-[#FAF8F1]/80 transition-colors">
                     <td className="px-4 py-3 whitespace-nowrap">
                       <span className="inline-flex rounded-full border border-[#E5E0D5] bg-[#FAF8F1] px-2.5 py-0.5 text-xs font-semibold text-[#182218]">
-                        {item.type}
+                        {copy.filters[item.type as 'QUIZ' | 'CONTACT' | 'NEWSLETTER'] || item.type}
                       </span>
                     </td>
                     <td className="px-4 py-3">
@@ -195,7 +198,9 @@ export const LeadsPage: React.FC = () => {
                         {item.referenceCode || '—'}
                       </p>
                       {item.user && (
-                        <p className="text-xs text-[#2F5D28]">Linked: {item.user.fullName}</p>
+                        <p className="text-xs text-[#2F5D28]">
+                          {copy.linkedPrefix} {item.user.fullName}
+                        </p>
                       )}
                     </td>
                     <td className="px-4 py-3 text-xs text-[#5C655B] whitespace-nowrap">
@@ -208,7 +213,7 @@ export const LeadsPage: React.FC = () => {
                         className="inline-flex items-center gap-1.5 rounded-lg border border-[#E5E0D5] bg-[#FAF8F1] hover:bg-[#EEF6DA] px-3 py-1.5 text-xs font-semibold text-[#182218] cursor-pointer"
                       >
                         <Eye className="h-3.5 w-3.5 text-[#2F5D28]" />
-                        <span>Payload</span>
+                        <span>{copy.payloadBtn}</span>
                       </button>
                     </td>
                   </tr>
@@ -240,16 +245,16 @@ export const LeadsPage: React.FC = () => {
           <div className="w-full max-w-2xl max-h-[85vh] flex flex-col rounded-2xl border border-[#E5E0D5] bg-white overflow-hidden shadow-2xl">
             <div className="shrink-0 px-6 py-4 border-b border-[#E5E0D5] flex items-center justify-between gap-3">
               <div>
-                <h3 className="text-base font-semibold text-[#182218]">
-                  Lead Submission Detail
-                </h3>
+                <h3 className="text-base font-semibold text-[#182218]">{copy.modalTitle}</h3>
                 <p className="text-xs text-[#5C655B] mt-0.5">
-                  {selectedLead.type} · {selectedLead.email}
+                  {copy.filters[selectedLead.type as 'QUIZ' | 'CONTACT' | 'NEWSLETTER'] ||
+                    selectedLead.type}{' '}
+                  · {selectedLead.email}
                 </p>
               </div>
               <button
                 type="button"
-                aria-label="Close detail dialog"
+                aria-label={copy.closeModalAria}
                 onClick={() => setSelectedLead(null)}
                 className="p-2 rounded-lg hover:bg-[#FAF8F1] text-[#182218] cursor-pointer"
               >
@@ -259,13 +264,13 @@ export const LeadsPage: React.FC = () => {
             <div className="flex-1 overflow-y-auto p-6 space-y-4 text-xs">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div className="rounded-xl border border-[#E5E0D5] bg-[#FAF8F1] p-3">
-                  <p className="text-[#5C655B]">Full Name</p>
+                  <p className="text-[#5C655B]">{copy.fullName}</p>
                   <p className="font-semibold text-[#182218] mt-0.5 text-sm">
                     {selectedLead.fullName || '—'}
                   </p>
                 </div>
                 <div className="rounded-xl border border-[#E5E0D5] bg-[#FAF8F1] p-3">
-                  <p className="text-[#5C655B]">Phone / Reference</p>
+                  <p className="text-[#5C655B]">{copy.phoneRef}</p>
                   <p className="font-mono font-semibold text-[#182218] mt-0.5 text-sm">
                     {selectedLead.phone || selectedLead.referenceCode || '—'}
                   </p>
@@ -273,7 +278,7 @@ export const LeadsPage: React.FC = () => {
               </div>
               <div>
                 <p className="text-xs font-semibold uppercase tracking-wider text-[#5C655B] mb-2">
-                  Captured JSON Payload
+                  {copy.capturedPayload}
                 </p>
                 <pre className="rounded-xl border border-[#E5E0D5] bg-[#FAF8F1] p-4 font-mono text-xs text-[#182218] overflow-x-auto whitespace-pre-wrap break-words">
                   {JSON.stringify(selectedLead.payload, null, 2)}
@@ -286,7 +291,7 @@ export const LeadsPage: React.FC = () => {
                 onClick={() => setSelectedLead(null)}
                 className="rounded-xl bg-[#0C310A] px-4 py-2 text-xs font-semibold text-white cursor-pointer"
               >
-                Close
+                {copy.closeBtn}
               </button>
             </div>
           </div>

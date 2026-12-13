@@ -1,6 +1,10 @@
 import React, { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { apiClient, normalizePortfolioProjectItem } from '../api/client';
-import { PORTFOLIO_COUNTRY_LABELS_I18N, useLocale } from '../i18n';
+import {
+  PORTFOLIO_COUNTRY_LABELS_I18N,
+  PORTFOLIO_UI_I18N,
+  useLocale,
+} from '../i18n';
 import { getLenis } from '../utils/smoothScroll';
 import portfolioIndexRaw from '../data/portfolioIndex.json';
 import { HutsButton } from '../components/common/HutsButton';
@@ -134,6 +138,7 @@ function scrollPortfolioTop(): void {
 
 export const PortfolioPage: React.FC = () => {
   const { locale } = useLocale();
+  const copy = PORTFOLIO_UI_I18N[locale];
   const initialState = useMemo(() => readSearchState(), []);
 
   const [allProjects, setAllProjects] = useState<PortfolioProjectItem[]>(
@@ -167,9 +172,9 @@ export const PortfolioPage: React.FC = () => {
 
   useEffect(() => {
     if (typeof document !== 'undefined') {
-      document.title = 'Portfolio — TIE';
+      document.title = copy.pageTitle;
     }
-  }, []);
+  }, [copy.pageTitle]);
 
   // Hydrate toàn bộ dự án từ PostgreSQL/PostGIS API (giữ portfolioIndex làm initial state 0 CLS)
   useEffect(() => {
@@ -467,12 +472,18 @@ export const PortfolioPage: React.FC = () => {
   );
 
   return (
-    <div className="w-full bg-[#FAF7ED] text-[#1E1414] font-sans selection:bg-[#CBE282] selection:text-[#0C310A] min-h-screen">
+    <div
+      data-tie-locale={locale}
+      data-tie-editorial="true"
+      className="w-full bg-[#FAF7ED] text-[#1E1414] font-sans selection:bg-[#CBE282] selection:text-[#0C310A] min-h-screen"
+    >
       {view === 'grid' && (
         <section className="bg-[#FAF7ED] px-[clamp(1.5rem,3.75587vw+0.619718rem,4rem)] pt-[clamp(9.5rem,8.4rem+3.2vw,12rem)] pb-28">
           {/* Header 2 Columns */}
           <div className="header relative z-[2] grid grid-cols-1 min-[940px]:grid-cols-2 items-end gap-6">
-            <h1 className="huts-h5 max-w-[40rem]">{portfolioIndex.introText}</h1>
+            <h1 className="huts-h5 max-w-[40rem]">
+              {locale === 'vi' ? copy.introText : portfolioIndex.introText}
+            </h1>
 
             <menu className="flex flex-wrap items-center justify-end min-[940px]:ml-auto gap-y-3 gap-x-[clamp(0.75rem,0.5rem+1vw,1.5rem)]">
               {renderCountrySwitcher(false)}
@@ -485,7 +496,7 @@ export const PortfolioPage: React.FC = () => {
                   aria-haspopup="listbox"
                   className="py-[clamp(0.5rem,0.323944rem+0.751174vw,1rem)] inline-flex items-center gap-1.5 text-[14px] text-[#0C310A] hover:text-[#57772E] transition-colors cursor-pointer"
                 >
-                  <span>Sort</span>
+                  <span>{copy.sortButton}</span>
                   <svg
                     viewBox="0 0 12 12"
                     fill="none"
@@ -506,7 +517,7 @@ export const PortfolioPage: React.FC = () => {
 
                 <div
                   role="listbox"
-                  aria-label="Sort portfolio projects"
+                  aria-label={copy.sortAria}
                   className={`dropdown absolute top-full -left-5 z-[20] bg-[#FFFDF6] border border-[#D0D4C8] rounded-[16px] p-5 w-max overflow-hidden transition-[clip-path] duration-200 ease-[cubic-bezier(0.33,1,0.68,1)] ${
                     isSortOpen
                       ? '[clip-path:inset(0_0_0%_0)] pointer-events-auto'
@@ -575,7 +586,7 @@ export const PortfolioPage: React.FC = () => {
                 onClick={() => setIsFilterOpen(true)}
                 className="h-[46px] px-8 rounded-[104px] bg-[#FFFDF6] text-[#0C310A] text-[14px] leading-none shadow-[inset_0_0_0_1px_#0C310A] hover:bg-[#D5E798] transition-colors inline-flex items-center gap-1.5 cursor-pointer"
               >
-                <span>Filter</span>
+                <span>{copy.filterButton}</span>
                 {activeFilterCount > 0 && (
                   <span className="text-[#57772E] font-medium">({activeFilterCount})</span>
                 )}
@@ -587,16 +598,16 @@ export const PortfolioPage: React.FC = () => {
           {/* Card Grid or Empty State */}
           {sortedProjects.length === 0 ? (
             <div className="my-24 py-16 px-6 text-center rounded-[24px] border border-[#D0D4C8] bg-[#FFFDF6]">
-              <h5 className="huts-h5 mb-3">No matching projects found</h5>
+              <h5 className="huts-h5 mb-3">{copy.emptyTitle}</h5>
               <p className="huts-p mb-8 max-w-[440px] mx-auto">
-                Try clearing or adjusting one or more filters to explore more realized TIE homes.
+                {copy.emptyDesc}
               </p>
               <button
                 type="button"
                 onClick={handleClearFilters}
                 className="h-[46px] px-8 rounded-[104px] bg-[#FFFDF6] text-[#0C310A] text-[14px] leading-none shadow-[inset_0_0_0_1px_#0C310A] hover:bg-[#D5E798] transition-colors inline-flex items-center justify-center cursor-pointer"
               >
-                Clear Filters
+                {copy.clearFilters}
               </button>
             </div>
           ) : (
@@ -615,7 +626,7 @@ export const PortfolioPage: React.FC = () => {
                     onClick={() => setVisibleCount((prev) => prev + BATCH_SIZE)}
                     className="mx-auto"
                   >
-                    Load More
+                    {copy.loadMore}
                   </HutsButton>
                 </div>
               )}
@@ -653,7 +664,7 @@ export const PortfolioPage: React.FC = () => {
                 onClick={() => setIsFilterOpen(true)}
                 className="fixed bottom-[5.25rem] min-[640px]:bottom-8 right-[clamp(1.5rem,3.75587vw+0.619718rem,4rem)] z-[35] h-[46px] px-8 rounded-[104px] bg-[#FFFDF6] text-[#0C310A] text-[14px] leading-none shadow-[inset_0_0_0_1px_#0C310A,0_0.5rem_1.5rem_rgba(30,20,20,0.12)] hover:bg-[#D5E798] transition-colors inline-flex items-center gap-1.5 cursor-pointer"
               >
-                <span>Filter</span>
+                <span>{copy.filterButton}</span>
                 {activeFilterCount > 0 && (
                   <span className="text-[#57772E] font-medium">({activeFilterCount})</span>
                 )}

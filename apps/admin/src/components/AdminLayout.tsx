@@ -20,6 +20,7 @@ import {
   AdminTabId,
   AuthUserDto,
 } from '../api/types';
+import { ADMIN_I18N, AdminLocaleSwitcher, useAdminLocale } from '../i18n';
 
 export interface AdminLayoutProps {
   activeTab: AdminTabId;
@@ -55,11 +56,12 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({
   onSignOut,
   children,
 }) => {
+  const { locale } = useAdminLocale();
+  const t = ADMIN_I18N[locale];
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const mainScrollRef = useRef<HTMLElement | null>(null);
 
-  const currentTabDef =
-    ADMIN_TABS.find((t) => t.id === activeTab) || ADMIN_TABS[0];
+  const currentTabCopy = t.tabs[activeTab];
 
   const dbHealthy = systemHealth?.database === 'ok';
   const mlOnline = systemHealth?.mlService?.status === 'online';
@@ -95,7 +97,7 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({
               TIE
             </p>
             <p className="text-xs font-medium tracking-wider uppercase text-[#CBE282] mt-1">
-              Operations Console
+              {t.layout.consoleSubtitle}
             </p>
           </div>
         </button>
@@ -103,7 +105,7 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({
         {showCloseButton && (
           <button
             type="button"
-            aria-label="Close navigation menu"
+            aria-label={t.layout.closeMenuAria}
             onClick={() => setMobileMenuOpen(false)}
             className="p-2 rounded-lg text-[#D7E2D4] hover:bg-white/10 hover:text-white cursor-pointer"
           >
@@ -114,12 +116,13 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({
 
       {/* Middle Scrollable Navigation */}
       <nav
-        aria-label="Admin workspace navigation"
+        aria-label={t.layout.navAria}
         className="flex-1 overflow-y-auto px-3 py-4 space-y-1"
       >
         {ADMIN_TABS.map((tab) => {
           const Icon = TAB_ICONS[tab.id];
           const isActive = tab.id === activeTab;
+          const tabCopy = t.tabs[tab.id];
           return (
             <button
               key={tab.id}
@@ -139,7 +142,7 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({
                   isActive ? 'text-[#0C310A]' : 'text-[#CBE282]'
                 }`}
               />
-              <span className="truncate">{tab.label}</span>
+              <span className="truncate">{tabCopy.label}</span>
             </button>
           );
         })}
@@ -176,7 +179,7 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({
           className="w-full inline-flex items-center justify-center gap-2 rounded-xl border border-white/20 bg-white/10 px-3 py-2 text-xs font-semibold text-white hover:bg-[#9B2C1B] hover:border-[#9B2C1B] transition-colors cursor-pointer"
         >
           <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
-          <span>Sign Out</span>
+          <span>{t.layout.signOut}</span>
         </button>
       </div>
     </div>
@@ -214,7 +217,7 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({
           <div className="flex items-center gap-3 min-w-0">
             <button
               type="button"
-              aria-label="Open navigation menu"
+              aria-label={t.layout.openMenuAria}
               onClick={() => setMobileMenuOpen(true)}
               className="lg:hidden inline-flex items-center justify-center h-9 w-9 rounded-lg border border-[#E5E0D5] bg-[#FAF8F1] text-[#182218] shrink-0 cursor-pointer"
             >
@@ -222,10 +225,10 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({
             </button>
             <div className="min-w-0">
               <h1 className="text-lg sm:text-xl font-semibold tracking-tight text-[#182218] truncate leading-tight">
-                {currentTabDef.title}
+                {currentTabCopy.title}
               </h1>
               <p className="text-xs text-[#5C655B] truncate hidden xl:block mt-0.5">
-                {currentTabDef.subtitle}
+                {currentTabCopy.subtitle}
               </p>
             </div>
           </div>
@@ -257,7 +260,7 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({
               }`}
             >
               <Cpu className="h-3.5 w-3.5 text-[#2F5D28]" aria-hidden="true" />
-              <span>ML {mlOnline ? 'Online' : 'Offline'}</span>
+              <span>{mlOnline ? t.layout.mlOnline : t.layout.mlOffline}</span>
             </span>
 
             <a
@@ -267,9 +270,11 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({
               className="hidden md:inline-flex items-center gap-1.5 rounded-xl border border-[#E5E0D5] bg-[#FAF8F1] hover:bg-[#EEF6DA] px-3 py-1.5 text-xs font-semibold text-[#0C310A] transition-colors no-underline"
             >
               <Compass className="h-3.5 w-3.5 text-[#2F5D28]" aria-hidden="true" />
-              <span>Open WebGIS</span>
+              <span>{t.layout.openWebGis}</span>
               <ExternalLink className="h-3 w-3 text-[#5C655B]" aria-hidden="true" />
             </a>
+
+            <AdminLocaleSwitcher variant="light" />
           </div>
         </header>
 

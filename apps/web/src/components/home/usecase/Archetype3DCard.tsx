@@ -1,5 +1,6 @@
 import React from 'react';
 import { HousingSolution } from '@tie/shared';
+import { HOME_I18N, useLocale } from '../../../i18n';
 import { AVAILABLE_ILLUSTRATIONS } from './CharacterIllustrations';
 import { navigateSpa } from '../../portfolio/PortfolioDetailModules';
 
@@ -55,10 +56,17 @@ export const Archetype3DCard: React.FC<ArchetypeCardProps> = ({
   onMouseMove,
   onMouseLeave,
 }) => {
+  const { locale } = useLocale();
   const illustrationSrc = AVAILABLE_ILLUSTRATIONS[sol.slug] || '/illustrations/starter-home.svg';
-  const editorial = TIE_EDITORIAL_DATA[sol.slug] || {
+  const localizedCard = HOME_I18N[locale].useCase.cards[sol.slug];
+  const fallbackEditorial = TIE_EDITORIAL_DATA[sol.slug] || {
     desc: sol.description,
     buttonText: `Learn about the ${sol.title}`,
+  };
+  const cardTitle = localizedCard?.title || sol.title;
+  const editorial = {
+    desc: localizedCard?.desc || fallbackEditorial.desc,
+    buttonText: localizedCard?.buttonText || fallbackEditorial.buttonText,
   };
 
   const targetHref = `/housing-solutions/${sol.slug}`;
@@ -95,14 +103,14 @@ export const Archetype3DCard: React.FC<ArchetypeCardProps> = ({
               <figure className="w-full h-full flex items-center justify-center">
                 <img
                   src={illustrationSrc}
-                  alt={sol.title}
+                  alt={cardTitle}
                   className="w-[200px] h-[200px] md:w-[240px] md:h-[240px] object-contain select-none pointer-events-none"
                   draggable={false}
                 />
               </figure>
             </div>
             <div className="text-wrapper">
-              <h5>{sol.title}</h5>
+              <h5>{cardTitle}</h5>
             </div>
           </div>
 
@@ -111,14 +119,14 @@ export const Archetype3DCard: React.FC<ArchetypeCardProps> = ({
             <figure className="w-full h-[40%] flex items-center justify-center">
               <img
                 src={illustrationSrc}
-                alt={sol.title}
+                alt={cardTitle}
                 className="w-full h-full object-contain select-none pointer-events-none"
                 draggable={false}
               />
             </figure>
 
             <div className="text-wrapper px-2">
-              <h5>{sol.title}</h5>
+              <h5>{cardTitle}</h5>
               <p>{editorial.desc}</p>
             </div>
 

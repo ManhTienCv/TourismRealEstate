@@ -110,6 +110,10 @@
 - **Mục tiêu:** Đưa 13 công trình nghỉ dưỡng / homestay / biệt thự có thật tại Việt Nam (kèm trích nguồn ArchDaily minh bạch, ảnh cục bộ `< 300 KB`) lên ưu tiên trên Trang chủ, bản đồ `/portfolio` và API PostGIS, giữ nguyên 112 dự án Mỹ làm đối chứng và bảo toàn 100% Visual Freeze v1.
 - **Báo cáo thực nghiệm chi tiết:** [docs/reports/PHASE_B_VN_PORTFOLIO_AND_HOMEPAGE_REPORT.md](./reports/PHASE_B_VN_PORTFOLIO_AND_HOMEPAGE_REPORT.md)
 
+### Lượt C — Song ngữ Toàn cục `VI | EN`, Font Editorial Serif Tiếng Việt & Lối vào Tài khoản — *ĐÃ HOÀN THÀNH*
+- **Mục tiêu:** Đặt mặc định `VI / VNĐ`, bổ sung cụm chữ trần `VI / EN · Đăng nhập / Hồ sơ` trên Navbar (`MobileMenuDrawer` & `Footer`), nạp font Editorial Serif `Cormorant Garamond` cô lập trong `locale.css` (giữ nguyên 100% `HW Cigars` / `ABC Walter Neue` ở `EN`), Việt hóa trọn vẹn 7 section Trang chủ, `Portfolio` và 100% phân hệ `@tie/admin` (`:3002`).
+- **Báo cáo thực nghiệm chi tiết:** [docs/reports/PHASE_C_GLOBAL_BILINGUAL_AUTH_ENTRY_REPORT.md](./reports/PHASE_C_GLOBAL_BILINGUAL_AUTH_ENTRY_REPORT.md)
+
 ---
 
 ## 4. Danh mục Tài liệu Tham chiếu Liên quan
@@ -125,3 +129,4 @@
 - Báo cáo nghiệm thu Đợt 9.2 (UI WebGIS Vẽ Đa giác, Biểu đồ SHAP Hai Chiều, Đối chứng 4 Mô hình & Vá QA 8.5): [docs/reports/PHASE_9_2_WEBGIS_POLYGON_SHAP_UI_REPORT.md](./reports/PHASE_9_2_WEBGIS_POLYGON_SHAP_UI_REPORT.md)
 - Báo cáo Tổng quan, Bảo mật GitHub & Codeclear (Lượt A): [docs/reports/PROJECT_AUDIT_AND_CODECLEAR_REPORT.md](./reports/PROJECT_AUDIT_AND_CODECLEAR_REPORT.md)
 - Báo cáo nghiệm thu Lượt B (13 Công trình Thật Việt Nam, Ảnh Cục bộ & Bản đồ VN): [docs/reports/PHASE_B_VN_PORTFOLIO_AND_HOMEPAGE_REPORT.md](./reports/PHASE_B_VN_PORTFOLIO_AND_HOMEPAGE_REPORT.md)
+- Báo cáo nghiệm thu Lượt C (Song ngữ Toàn cục `VI | EN`, Font Editorial Serif & Lối vào Tài khoản): [docs/reports/PHASE_C_GLOBAL_BILINGUAL_AUTH_ENTRY_REPORT.md](./reports/PHASE_C_GLOBAL_BILINGUAL_AUTH_ENTRY_REPORT.md)

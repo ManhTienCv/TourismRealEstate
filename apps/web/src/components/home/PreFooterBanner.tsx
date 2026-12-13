@@ -1,9 +1,12 @@
 import React, { useRef } from 'react';
 import { motion, useScroll, useTransform, useSpring } from 'framer-motion';
 import { HutsButton } from '../common/HutsButton';
+import { HOME_I18N, useLocale } from '../../i18n';
 import { navigateSpa } from '../portfolio/PortfolioDetailModules';
 
 export const PreFooterBanner: React.FC = () => {
+  const { locale } = useLocale();
+  const copy = HOME_I18N[locale].preFooter;
   const containerRef = useRef<HTMLDivElement>(null);
 
   const { scrollYProgress } = useScroll({
@@ -25,7 +28,12 @@ export const PreFooterBanner: React.FC = () => {
   const innerY = useTransform(smoothProgress, [0, 1], [18, 0]);
 
   return (
-    <div ref={containerRef} className="relative z-10 w-full [overflow-x:clip]">
+    <div
+      ref={containerRef}
+      data-tie-locale={locale}
+      data-tie-editorial="true"
+      className="relative z-10 w-full [overflow-x:clip]"
+    >
       <motion.div
         style={{ y: cardY, scale: cardScale }}
         className="relative w-full bg-[#D5E798] rounded-t-[24px] px-6 md:px-16 pt-8 md:pt-11 pb-[76px] md:pb-[88px] -mb-[44px] origin-bottom will-change-transform"
@@ -38,7 +46,7 @@ export const PreFooterBanner: React.FC = () => {
           <figure className="illo w-[140px] md:w-[175px] aspect-square shrink-0 object-contain flex items-center justify-center m-0">
             <img
               src="https://cdn.sanity.io/images/xi1ruvdt/production/5950b2b3cc53f79646218dad8be5132223257be8-164x164.svg"
-              alt="Dreaming of a country home"
+              alt={copy.illustrationAlt}
               className="w-full h-full object-contain pointer-events-none select-none"
               draggable={false}
             />
@@ -46,7 +54,7 @@ export const PreFooterBanner: React.FC = () => {
 
           {/* Tiêu đề h3 */}
           <h3 className="font-serif font-normal text-[#0C310A] text-[clamp(1.75rem,2.63vw+1.13rem,3.5rem)] leading-[1.1] tracking-[-0.03em] text-center lg:text-left max-w-[600px]">
-            Let’s find that place you’ve been dreaming about
+            {copy.headline}
           </h3>
 
           {/* Nút CTA bên phải */}
@@ -63,7 +71,7 @@ export const PreFooterBanner: React.FC = () => {
             }}
             className="lg:ml-auto shrink-0"
           >
-            Get Started
+            {copy.cta}
           </HutsButton>
         </motion.div>
       </motion.div>

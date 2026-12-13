@@ -1,6 +1,7 @@
 import React, { useRef, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { HutsButton } from '../common/HutsButton';
+import { HOME_I18N, useLocale } from '../../i18n';
 import { navigateSpa } from '../portfolio/PortfolioDetailModules';
 
 // Authentic high-res ambient background video from HUTS Sanity CDN with static image fallback
@@ -10,6 +11,8 @@ const HERO_FALLBACK_IMAGE =
   'https://cdn.sanity.io/images/xi1ruvdt/production/adec57220fd43008ea6d5e08e95bf76e0b84c0d2-3200x2133.jpg?w=1920&q=85&auto=format';
 
 export const HeroSection: React.FC = () => {
+  const { locale } = useLocale();
+  const copy = HOME_I18N[locale].hero;
   const sectionRef = useRef<HTMLElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
 
@@ -63,6 +66,8 @@ export const HeroSection: React.FC = () => {
   return (
     <section
       ref={sectionRef}
+      data-tie-locale={locale}
+      data-tie-editorial="true"
       className="relative w-full min-h-[100dvh] flex items-center justify-center overflow-hidden"
     >
       
@@ -84,7 +89,7 @@ export const HeroSection: React.FC = () => {
           <source src={HERO_VIDEO_URL} type="video/mp4" />
           <img
             src={HERO_FALLBACK_IMAGE}
-            alt="Modern timber country home in scenic rural landscape"
+            alt={copy.fallbackAlt}
             className="w-full h-full object-cover object-center pointer-events-none select-none"
           />
         </video>
@@ -103,10 +108,10 @@ export const HeroSection: React.FC = () => {
           transition={{ duration: 0.8 }}
           className="font-serif text-[clamp(2.35rem,4.6vw+0.5rem,5.5rem)] font-normal tracking-[-0.03em] text-[#FAF7ED] leading-[1.06] drop-shadow-md max-w-[min(92vw,980px)]"
         >
-          The{' '}
+          {copy.prefix}{' '}
           <span className="relative inline-block">
-            best way
-            {/* Hand-drawn Green Underline SVGs beneath "best way" */}
+            {copy.highlight}
+            {/* Hand-drawn Green Underline SVGs beneath highlighted phrase */}
             <svg
               aria-hidden="true"
               className="absolute -bottom-1.5 sm:-bottom-2 left-0 w-full h-3 sm:h-4 text-[#A8C86D] overflow-visible pointer-events-none"
@@ -129,11 +134,11 @@ export const HeroSection: React.FC = () => {
               />
             </svg>
           </span>{' '}
-          to design
+          {copy.line1End}
           <br className="hidden md:inline" />{' '}
-          and develop a property in
+          {copy.line2}
           <br className="hidden md:inline" />{' '}
-          the country
+          {copy.line3}
         </motion.h1>
 
         {/* Clean, Confident Olive Green Pill CTA (Exact Match to Banghi.mp4: [ Get Started (→) ]) */}
@@ -155,7 +160,7 @@ export const HeroSection: React.FC = () => {
               navigateSpa('/get-started');
             }}
           >
-            Get Started
+            {copy.cta}
           </HutsButton>
         </motion.div>
 

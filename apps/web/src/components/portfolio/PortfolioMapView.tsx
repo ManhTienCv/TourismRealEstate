@@ -10,6 +10,7 @@ import type {
 } from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import { AnimatePresence, motion } from 'framer-motion';
+import { PORTFOLIO_UI_I18N, useLocale } from '../../i18n';
 import {
   PortfolioCategory,
   PortfolioCountryFilter,
@@ -150,6 +151,8 @@ export const PortfolioMapView: React.FC<PortfolioMapViewProps> = ({
   onSelectProject,
   onNavigateDetail,
 }) => {
+  const { locale } = useLocale();
+  const copy = PORTFOLIO_UI_I18N[locale];
   const containerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<MapLibreMap | null>(null);
   const popupMarkerRef = useRef<maplibregl.Marker | null>(null);
@@ -733,7 +736,7 @@ export const PortfolioMapView: React.FC<PortfolioMapViewProps> = ({
     if (!activeProject) return;
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key !== 'Escape') return;
-      if (document.querySelector('[aria-label="Filter Portfolio Projects"]')) return;
+      if (document.querySelector('[data-tie-filter-drawer="true"]')) return;
       onSelectProjectRef.current(null);
     };
     window.addEventListener('keydown', handleKeyDown);
@@ -767,7 +770,7 @@ export const PortfolioMapView: React.FC<PortfolioMapViewProps> = ({
             <button
               type="button"
               onClick={() => onSelectProject(null)}
-              aria-label="Close project preview"
+              aria-label={copy.closePreviewAria}
               className="absolute top-3 right-3 w-8 h-8 rounded-full bg-[#FFFDF6]/90 text-[#1E1414] flex items-center justify-center shadow-sm cursor-pointer hover:bg-[#FFFDF6]"
             >
               <svg viewBox="0 0 18 18" className="w-4 h-4" fill="none" aria-hidden="true">
@@ -798,7 +801,7 @@ export const PortfolioMapView: React.FC<PortfolioMapViewProps> = ({
                   key={cat.id}
                   className="text-[11.5px] text-[#1E1414] border border-[#D0D4C8] bg-[#FFFDF6]/40 rounded-full px-3 py-1 whitespace-nowrap"
                 >
-                  {cat.title}
+                  {copy.optionLabels[cat.title] || cat.title}
                 </span>
               ))}
             </div>
@@ -820,7 +823,7 @@ export const PortfolioMapView: React.FC<PortfolioMapViewProps> = ({
               }}
               className="inline-flex items-center gap-2 text-[14px] text-[#0C310A] hover:text-[#57772E] transition-colors cursor-pointer no-underline"
             >
-              <span>Explore</span>
+              <span>{copy.explore}</span>
               <span aria-hidden="true">→</span>
             </a>
           </div>
@@ -831,6 +834,7 @@ export const PortfolioMapView: React.FC<PortfolioMapViewProps> = ({
 
   return (
     <section
+      data-tie-locale={locale}
       {...(!embedded ? { 'data-lenis-prevent': true } : {})}
       className={`relative z-0 isolate [overflow:clip] bg-[#FAF9F5] ${
         embedded ? 'h-full w-full' : 'w-full h-[100dvh]'
@@ -848,7 +852,7 @@ export const PortfolioMapView: React.FC<PortfolioMapViewProps> = ({
           }`}
         >
           <p className="text-[#FFFDF6] text-[16px] md:text-[18px] font-sans px-6 text-center">
-            Use Ctrl + scroll to zoom the map
+            {copy.ctrlScrollHint}
           </p>
         </div>
       )}
@@ -860,6 +864,7 @@ export const PortfolioMapView: React.FC<PortfolioMapViewProps> = ({
         createPortal(
           <motion.div
             key={activeProject.id}
+            data-tie-locale={locale}
             initial={{ opacity: 0, scale: 0.97 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.18, ease: [0.33, 1, 0.68, 1] }}
@@ -879,6 +884,7 @@ export const PortfolioMapView: React.FC<PortfolioMapViewProps> = ({
             {isVisible && !isDesktop && activeProject && (
               <motion.div
                 key={`mobile-popup-${activeProject.id}`}
+                data-tie-locale={locale}
                 data-lenis-prevent
                 initial={{ y: '125%' }}
                 animate={{ y: '0%' }}

@@ -1,11 +1,12 @@
 import React from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import type { PaginationMeta } from '../api/types';
+import { ADMIN_I18N, useAdminLocale } from '../i18n';
 
 export interface AdminPaginationProps {
   meta: PaginationMeta;
   loading?: boolean;
-  itemLabel?: string;
+  itemLabel?: 'leads' | 'estimates' | 'evaluations' | 'parcels' | 'items';
   pageSizeOptions?: number[];
   onPageChange: (nextPage: number) => void;
   onPageSizeChange: (nextLimit: number) => void;
@@ -35,6 +36,9 @@ export const AdminPagination: React.FC<AdminPaginationProps> = ({
   onPageChange,
   onPageSizeChange,
 }) => {
+  const { locale } = useAdminLocale();
+  const copy = ADMIN_I18N[locale].pagination;
+
   const safeTotal = Math.max(0, meta.total);
   const safePage = Math.max(1, meta.page);
   const safeLimit = Math.max(1, meta.limit);
@@ -43,25 +47,25 @@ export const AdminPagination: React.FC<AdminPaginationProps> = ({
   const rangeStart = safeTotal === 0 ? 0 : (safePage - 1) * safeLimit + 1;
   const rangeEnd = safeTotal === 0 ? 0 : Math.min(safeTotal, safePage * safeLimit);
   const pageButtons = buildPageList(safePage, safeTotalPages);
+  const localizedItemLabel = copy.items[itemLabel] || copy.items.items;
 
   return (
     <div className="px-4 py-3 border-t border-[#E5E0D5] bg-[#FAF8F1] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-xs text-[#5C655B]">
       <div className="flex flex-wrap items-center gap-3">
         <span className="tabular-nums">
-          Showing{' '}
+          {copy.showing}{' '}
           <strong className="font-semibold text-[#182218]">
             {rangeStart}–{rangeEnd}
           </strong>{' '}
-          of <strong className="font-semibold text-[#182218]">{safeTotal}</strong> {itemLabel}{' '}
-          <span className="text-[#5C655B]">
-            (Page {safePage} of {safeTotalPages})
-          </span>
+          {copy.of} <strong className="font-semibold text-[#182218]">{safeTotal}</strong>{' '}
+          {localizedItemLabel}{' '}
+          <span className="text-[#5C655B]">{copy.pageOf(safePage, safeTotalPages)}</span>
         </span>
 
         <label className="inline-flex items-center gap-1.5">
-          <span>Rows per page:</span>
+          <span>{copy.rowsPerPage}</span>
           <select
-            aria-label="Rows per page"
+            aria-label={copy.rowsPerPage}
             value={safeLimit}
             disabled={loading}
             onChange={(e) => onPageSizeChange(Number(e.target.value))}
@@ -76,7 +80,7 @@ export const AdminPagination: React.FC<AdminPaginationProps> = ({
         </label>
       </div>
 
-      <nav aria-label="Table pagination" className="flex flex-wrap items-center gap-1.5">
+      <nav aria-label={copy.navAria} className="flex flex-wrap items-center gap-1.5">
         <button
           type="button"
           disabled={safePage <= 1 || loading}
@@ -84,7 +88,7 @@ export const AdminPagination: React.FC<AdminPaginationProps> = ({
           className="inline-flex items-center gap-1 rounded-lg border border-[#E5E0D5] bg-white px-2.5 py-1.5 text-xs font-medium text-[#182218] hover:bg-[#EEF6DA] disabled:opacity-40 disabled:pointer-events-none transition-colors cursor-pointer"
         >
           <ChevronLeft className="h-3.5 w-3.5" aria-hidden="true" />
-          <span>Previous</span>
+          <span>{copy.previous}</span>
         </button>
 
         {pageButtons.map((entry, idx) =>
@@ -116,7 +120,7 @@ export const AdminPagination: React.FC<AdminPaginationProps> = ({
           onClick={() => onPageChange(safePage + 1)}
           className="inline-flex items-center gap-1 rounded-lg border border-[#E5E0D5] bg-white px-2.5 py-1.5 text-xs font-medium text-[#182218] hover:bg-[#EEF6DA] disabled:opacity-40 disabled:pointer-events-none transition-colors cursor-pointer"
         >
-          <span>Next</span>
+          <span>{copy.next}</span>
           <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
         </button>
       </nav>

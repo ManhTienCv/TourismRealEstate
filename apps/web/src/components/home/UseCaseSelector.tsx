@@ -1,10 +1,13 @@
 import React, { useRef, useState, useEffect } from 'react';
 import { motion, useScroll, useTransform, useSpring } from 'framer-motion';
 import { SEED_HOUSING_SOLUTIONS, HousingSolution } from '@tie/shared';
+import { HOME_I18N, useLocale } from '../../i18n';
 import { Archetype3DCard } from './usecase/Archetype3DCard';
 import { navigateSpa } from '../portfolio/PortfolioDetailModules';
 
 export const UseCaseSelector: React.FC = () => {
+  const { locale } = useLocale();
+  const copy = HOME_I18N[locale].useCase;
   const containerRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const [maxTranslateX, setMaxTranslateX] = useState(0);
@@ -135,6 +138,8 @@ export const UseCaseSelector: React.FC = () => {
     <section
       ref={containerRef}
       id="solutions-section"
+      data-tie-locale={locale}
+      data-tie-editorial="true"
       className="card-slider relative h-[320vh] bg-[#FAF7ED]"
     >
       {/* Scoped CSS chuẩn HUTS: 3 thẻ lớn ~422x461px tại 1442x788, thang chữ h3=56px & h5=32px đồng bộ */}
@@ -361,7 +366,8 @@ export const UseCaseSelector: React.FC = () => {
         {/* Section Header */}
         <div className="heading-wrapper max-w-[min(92vw,870px)] mx-auto px-6 mb-5 md:mb-6 shrink-0 text-center">
           <h3 className="text-[clamp(2.25rem,3.88vw,3.5rem)] leading-[1.1] tracking-[-0.02em] font-serif font-normal text-[#0C310A] text-center max-w-[870px] mx-auto text-balance">
-            Whatever type of place you have <br className="hidden md:inline" />in mind
+            {copy.headingLine1} <br className="hidden md:inline" />
+            {copy.headingLine2}
           </h3>
         </div>
 

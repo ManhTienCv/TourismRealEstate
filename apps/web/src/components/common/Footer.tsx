@@ -1,5 +1,7 @@
-import React, { useCallback, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
+import { getStoredAuthUser, type StoredAuthUser } from '../../api/authToken';
 import { ApiHttpError, apiClient } from '../../api/client';
+import { FOOTER_I18N, MEGA_SOLUTIONS_I18N, useLocale } from '../../i18n';
 import { FOOTER_SOLUTIONS, FOOTER_STANDARDS } from './footer/footerData';
 import { FooterSocialLinks } from './footer/FooterSocialLinks';
 
@@ -27,11 +29,25 @@ function resolveStandardPath(rawSlug?: string): string {
 }
 
 export const Footer: React.FC<FooterProps> = ({ hasPreFooter = true }) => {
+  const { locale, setLocale } = useLocale();
+  const copy = FOOTER_I18N[locale];
+  const [authUser, setAuthUser] = useState<StoredAuthUser | null>(() => getStoredAuthUser());
   const [newsletterEmail, setNewsletterEmail] = useState('');
   const [newsletterStatus, setNewsletterStatus] = useState<
     'idle' | 'submitting' | 'error' | 'subscribed' | 'already'
   >('idle');
   const [newsletterMessage, setNewsletterMessage] = useState('');
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const syncAuth = () => setAuthUser(getStoredAuthUser());
+    window.addEventListener('tie-auth-change', syncAuth);
+    window.addEventListener('storage', syncAuth);
+    return () => {
+      window.removeEventListener('tie-auth-change', syncAuth);
+      window.removeEventListener('storage', syncAuth);
+    };
+  }, []);
 
   const handleSpaNav = useCallback(
     (e: React.MouseEvent<HTMLAnchorElement>, targetPath: string) => {
@@ -58,7 +74,7 @@ export const Footer: React.FC<FooterProps> = ({ hasPreFooter = true }) => {
       const trimmed = newsletterEmail.trim().toLowerCase();
       if (!NEWSLETTER_EMAIL_REGEX.test(trimmed)) {
         setNewsletterStatus('error');
-        setNewsletterMessage('Please enter a valid email address.');
+        setNewsletterMessage(copy.invalidEmail);
         return;
       }
       setNewsletterStatus('submitting');
@@ -71,29 +87,33 @@ export const Footer: React.FC<FooterProps> = ({ hasPreFooter = true }) => {
         });
         if (res.alreadySubscribed) {
           setNewsletterStatus('already');
-          setNewsletterMessage("You're already subscribed to the TIE dispatch list.");
+          setNewsletterMessage(copy.alreadySubscribed);
         } else {
           setNewsletterStatus('subscribed');
-          setNewsletterMessage("Thanks for subscribing! You're on the TIE dispatch list.");
+          setNewsletterMessage(copy.subscribedSuccess);
         }
         setNewsletterEmail('');
       } catch (err) {
         setNewsletterStatus('error');
         if (err instanceof ApiHttpError) {
-          setNewsletterMessage(err.message || 'Please enter a valid email address.');
+          setNewsletterMessage(err.message || copy.invalidEmail);
         } else {
-          setNewsletterMessage('Unable to subscribe right now. Please try again shortly.');
+          setNewsletterMessage(copy.subscribeError);
         }
       }
     },
-    [newsletterEmail, newsletterStatus]
+    [copy, newsletterEmail, newsletterStatus]
   );
 
   const footerLinkClass =
     'font-sans text-[13px] md:text-[14px] font-normal text-[#FAF7ED]/90 hover:text-[#CFE87B] transition-colors block py-1 text-left no-underline';
+  const accountHref = authUser ? '/account' : '/auth/login?return_to=%2Faccount';
 
   return (
-    <footer className={`relative z-20 w-full ${hasPreFooter ? 'bg-transparent w-sock' : 'bg-[#FAF7ED]'}`}>
+    <footer
+      data-tie-locale={locale}
+      className={`relative z-20 w-full ${hasPreFooter ? 'bg-transparent w-sock' : 'bg-[#FAF7ED]'}`}
+    >
       <div className="footer-wrapper w-full bg-[#0C310A] text-[#FAF7ED] rounded-t-[24px] pt-16 md:pt-20 pb-8 px-[clamp(1.5rem,3.75587vw+0.619718rem,4rem)] overflow-hidden">
         <div className="max-w-[1300px] mx-auto">
           {/* Main Footer Grid: Brand + CTA + Contact + Newsletter Left (Col-5) + 4 Menu Columns Right (Col-7) */}
@@ -109,7 +129,7 @@ export const Footer: React.FC<FooterProps> = ({ hasPreFooter = true }) => {
                   TIE
                 </a>
                 <p className="font-sans text-[14px] md:text-[15px] leading-[1.6] text-[#FAF7ED]/80 max-w-[360px]">
-                  Productized modular architecture and spatial intelligence to evaluate rural land and build lasting country homes.
+                  {copy.tagline}
                 </p>
               </div>
 
@@ -118,7 +138,7 @@ export const Footer: React.FC<FooterProps> = ({ hasPreFooter = true }) => {
                 onClick={(e) => handleSpaNav(e, '/get-started')}
                 className="inline-flex items-center gap-2 rounded-full bg-[#D5E798] hover:bg-[#CBE282] text-[#0C310A] font-sans text-[14px] font-medium px-6 py-2.5 transition-colors no-underline"
               >
-                <span>Get Started</span>
+                <span>{copy.cta}</span>
                 <span aria-hidden="true">→</span>
               </a>
 
@@ -134,7 +154,7 @@ export const Footer: React.FC<FooterProps> = ({ hasPreFooter = true }) => {
                   onClick={(e) => handleSpaNav(e, '/contact')}
                   className="text-[#FAF7ED]/90 hover:text-[#CFE87B] transition-colors no-underline py-0.5"
                 >
-                  For Partners
+                  {copy.forPartners}
                 </a>
               </div>
 
@@ -144,7 +164,7 @@ export const Footer: React.FC<FooterProps> = ({ hasPreFooter = true }) => {
                   htmlFor="footer-newsletter-email"
                   className="block font-sans text-[12px] font-medium text-[#CFE87B]/90 tracking-wide mb-2.5"
                 >
-                  Sign up for the newsletter
+                  {copy.newsletterLabel}
                 </label>
                 <form
                   onSubmit={handleNewsletterSubmit}
@@ -164,7 +184,7 @@ export const Footer: React.FC<FooterProps> = ({ hasPreFooter = true }) => {
                         setNewsletterMessage('');
                       }
                     }}
-                    placeholder="you@example.com"
+                    placeholder={copy.newsletterPlaceholder}
                     className="flex-1 min-w-0 rounded-full bg-[#FAF7ED]/10 border border-[#FAF7ED]/20 focus:border-[#D5E798] px-4 py-2.5 text-[14px] text-[#FAF7ED] placeholder:text-[#FAF7ED]/50 outline-none transition-colors select-text"
                   />
                   <button
@@ -172,18 +192,17 @@ export const Footer: React.FC<FooterProps> = ({ hasPreFooter = true }) => {
                     disabled={newsletterStatus === 'submitting'}
                     className="rounded-full bg-[#D5E798] hover:bg-[#CBE282] disabled:opacity-65 text-[#0C310A] font-sans text-[14px] font-medium px-5 py-2.5 transition-colors cursor-pointer shrink-0"
                   >
-                    {newsletterStatus === 'submitting' ? 'Saving...' : 'Subscribe'}
+                    {newsletterStatus === 'submitting' ? copy.saving : copy.subscribe}
                   </button>
                 </form>
                 {newsletterStatus === 'error' && (
                   <p role="alert" className="mt-2 font-sans text-[12px] text-[#F5C2A3]">
-                    {newsletterMessage || 'Please enter a valid email address.'}
+                    {newsletterMessage || copy.invalidEmail}
                   </p>
                 )}
                 {(newsletterStatus === 'subscribed' || newsletterStatus === 'already') && (
                   <p role="status" className="mt-2 font-sans text-[12px] text-[#CFE87B]">
-                    {newsletterMessage ||
-                      "Thanks for subscribing! You're on the TIE dispatch list."}
+                    {newsletterMessage || copy.subscribedSuccess}
                   </p>
                 )}
               </div>
@@ -194,11 +213,16 @@ export const Footer: React.FC<FooterProps> = ({ hasPreFooter = true }) => {
               {/* COLUMN 1: Housing Solutions (8 items) */}
               <div className="space-y-1">
                 <h4 className="font-sans text-[12px] font-medium text-[#CFE87B]/85 tracking-wide mb-3">
-                  Housing Solutions
+                  {copy.columns.housingSolutions}
                 </h4>
                 <ul className="space-y-0.5">
                   {FOOTER_SOLUTIONS.map((item) => {
                     const href = resolveSolutionPath(item.slug);
+                    const canonicalSlug = SOLUTION_SLUG_ALIAS[item.slug] || item.slug;
+                    const localizedTitle =
+                      locale === 'vi'
+                        ? MEGA_SOLUTIONS_I18N[canonicalSlug]?.title.vi || item.label
+                        : item.label;
                     return (
                       <li key={item.slug}>
                         <a
@@ -206,7 +230,7 @@ export const Footer: React.FC<FooterProps> = ({ hasPreFooter = true }) => {
                           onClick={(e) => handleSpaNav(e, href)}
                           className={footerLinkClass}
                         >
-                          {item.label}
+                          {localizedTitle}
                         </a>
                       </li>
                     );
@@ -217,11 +241,15 @@ export const Footer: React.FC<FooterProps> = ({ hasPreFooter = true }) => {
               {/* COLUMN 2: Standards (9 items) */}
               <div className="space-y-1">
                 <h4 className="font-sans text-[12px] font-medium text-[#CFE87B]/85 tracking-wide mb-3">
-                  Standards
+                  {copy.columns.standards}
                 </h4>
                 <ul className="space-y-0.5">
                   {FOOTER_STANDARDS.map((item) => {
                     const href = resolveStandardPath(item.slug);
+                    const localizedLabel =
+                      locale === 'vi' && item.slug === 'what-is-a-standard'
+                        ? 'Mẫu tiêu chuẩn là gì?'
+                        : item.label;
                     return (
                       <li key={item.label}>
                         <a
@@ -229,7 +257,7 @@ export const Footer: React.FC<FooterProps> = ({ hasPreFooter = true }) => {
                           onClick={(e) => handleSpaNav(e, href)}
                           className={footerLinkClass}
                         >
-                          {item.label}
+                          {localizedLabel}
                         </a>
                       </li>
                     );
@@ -240,7 +268,7 @@ export const Footer: React.FC<FooterProps> = ({ hasPreFooter = true }) => {
               {/* COLUMN 3: Company */}
               <div className="space-y-1">
                 <h4 className="font-sans text-[12px] font-medium text-[#CFE87B]/85 tracking-wide mb-3">
-                  Company
+                  {copy.columns.company}
                 </h4>
                 <ul className="space-y-0.5">
                   <li>
@@ -249,7 +277,7 @@ export const Footer: React.FC<FooterProps> = ({ hasPreFooter = true }) => {
                       onClick={(e) => handleSpaNav(e, '/the-tie-approach')}
                       className={footerLinkClass}
                     >
-                      The TIE Approach
+                      {copy.companyLinks.approach}
                     </a>
                   </li>
                   <li>
@@ -258,7 +286,7 @@ export const Footer: React.FC<FooterProps> = ({ hasPreFooter = true }) => {
                       onClick={(e) => handleSpaNav(e, '/our-services')}
                       className={footerLinkClass}
                     >
-                      Services
+                      {copy.companyLinks.services}
                     </a>
                   </li>
                   <li>
@@ -267,7 +295,7 @@ export const Footer: React.FC<FooterProps> = ({ hasPreFooter = true }) => {
                       onClick={(e) => handleSpaNav(e, '/portfolio')}
                       className={footerLinkClass}
                     >
-                      Portfolio
+                      {copy.companyLinks.portfolio}
                     </a>
                   </li>
                   <li>
@@ -276,7 +304,7 @@ export const Footer: React.FC<FooterProps> = ({ hasPreFooter = true }) => {
                       onClick={(e) => handleSpaNav(e, '/about')}
                       className={footerLinkClass}
                     >
-                      About
+                      {copy.companyLinks.about}
                     </a>
                   </li>
                   <li>
@@ -285,7 +313,7 @@ export const Footer: React.FC<FooterProps> = ({ hasPreFooter = true }) => {
                       onClick={(e) => handleSpaNav(e, '/get-started')}
                       className={footerLinkClass}
                     >
-                      Get Started
+                      {copy.companyLinks.getStarted}
                     </a>
                   </li>
                 </ul>
@@ -294,7 +322,7 @@ export const Footer: React.FC<FooterProps> = ({ hasPreFooter = true }) => {
               {/* COLUMN 4: Resources (5 full SPA items) */}
               <div className="space-y-1">
                 <h4 className="font-sans text-[12px] font-medium text-[#CFE87B]/85 tracking-wide mb-3">
-                  Resources
+                  {copy.columns.resources}
                 </h4>
                 <ul className="space-y-0.5">
                   <li>
@@ -303,7 +331,7 @@ export const Footer: React.FC<FooterProps> = ({ hasPreFooter = true }) => {
                       onClick={(e) => handleSpaNav(e, '/the-field-report')}
                       className="font-sans text-[13px] md:text-[14px] font-normal text-[#FAF7ED]/90 hover:text-[#CFE87B] transition-colors py-1 text-left inline-flex items-center space-x-1.5 no-underline"
                     >
-                      <span>The Field Report</span>
+                      <span>{copy.resourceLinks.fieldReport}</span>
                       <span className="w-1.5 h-1.5 rounded-full bg-[#CFE87B] animate-pulse" />
                     </a>
                   </li>
@@ -313,7 +341,7 @@ export const Footer: React.FC<FooterProps> = ({ hasPreFooter = true }) => {
                       onClick={(e) => handleSpaNav(e, '/guides')}
                       className={footerLinkClass}
                     >
-                      TIE Guides
+                      {copy.resourceLinks.guides}
                     </a>
                   </li>
                   <li>
@@ -322,7 +350,7 @@ export const Footer: React.FC<FooterProps> = ({ hasPreFooter = true }) => {
                       onClick={(e) => handleSpaNav(e, '/developments')}
                       className={footerLinkClass}
                     >
-                      Development Opportunities
+                      {copy.resourceLinks.developments}
                     </a>
                   </li>
                   <li>
@@ -331,7 +359,7 @@ export const Footer: React.FC<FooterProps> = ({ hasPreFooter = true }) => {
                       onClick={(e) => handleSpaNav(e, '/tools')}
                       className={footerLinkClass}
                     >
-                      TIE Tools
+                      {copy.resourceLinks.tools}
                     </a>
                   </li>
                   <li>
@@ -340,7 +368,7 @@ export const Footer: React.FC<FooterProps> = ({ hasPreFooter = true }) => {
                       onClick={(e) => handleSpaNav(e, '/land-report')}
                       className={footerLinkClass}
                     >
-                      The Land Report
+                      {copy.resourceLinks.landReport}
                     </a>
                   </li>
                 </ul>
@@ -348,9 +376,9 @@ export const Footer: React.FC<FooterProps> = ({ hasPreFooter = true }) => {
             </div>
           </div>
 
-          {/* Bottom Bar: Copyright & Terms Left + Social Pills Right */}
+          {/* Bottom Bar: Copyright, Legal, Account & Language Switcher Left + Social Pills Right */}
           <div className="pt-8 border-t border-[#FAF7ED]/10 grid grid-cols-1 md:grid-cols-12 items-center gap-6 text-[12px] text-[#FAF7ED]/75">
-            <div className="md:col-span-5 flex flex-wrap items-center gap-6">
+            <div className="md:col-span-8 flex flex-wrap items-center gap-x-5 gap-y-2">
               <span className="font-sans">©2026 TIE</span>
               <div className="flex items-center gap-2 font-sans">
                 <a
@@ -358,7 +386,7 @@ export const Footer: React.FC<FooterProps> = ({ hasPreFooter = true }) => {
                   onClick={(e) => handleSpaNav(e, '/legal/privacy-policy')}
                   className="hover:text-[#CFE87B] transition-colors text-left no-underline text-[#FAF7ED]/75"
                 >
-                  Privacy Policy
+                  {copy.privacyPolicy}
                 </a>
                 <span className="text-[#FAF7ED]/30">/</span>
                 <a
@@ -366,12 +394,52 @@ export const Footer: React.FC<FooterProps> = ({ hasPreFooter = true }) => {
                   onClick={(e) => handleSpaNav(e, '/legal/terms-of-use')}
                   className="hover:text-[#CFE87B] transition-colors text-left no-underline text-[#FAF7ED]/75"
                 >
-                  Terms of Use
+                  {copy.termsOfUse}
                 </a>
+              </div>
+              <span aria-hidden="true" className="text-[#FAF7ED]/25">
+                ·
+              </span>
+              <a
+                href={accountHref}
+                onClick={(e) => handleSpaNav(e, accountHref)}
+                className="font-sans hover:text-[#CFE87B] transition-colors text-left no-underline text-[#FAF7ED]/80"
+              >
+                {copy.personalAccount}
+              </a>
+              <span aria-hidden="true" className="text-[#FAF7ED]/25">
+                ·
+              </span>
+              <div className="inline-flex items-center gap-1.5 font-sans">
+                <button
+                  type="button"
+                  aria-pressed={locale === 'vi'}
+                  onClick={() => setLocale('vi')}
+                  className={`bg-transparent border-0 p-0 cursor-pointer transition-colors ${
+                    locale === 'vi'
+                      ? 'text-[#CFE87B] font-medium'
+                      : 'text-[#FAF7ED]/70 hover:text-[#CFE87B]'
+                  }`}
+                >
+                  Tiếng Việt
+                </button>
+                <span className="text-[#FAF7ED]/30">/</span>
+                <button
+                  type="button"
+                  aria-pressed={locale === 'en'}
+                  onClick={() => setLocale('en')}
+                  className={`bg-transparent border-0 p-0 cursor-pointer transition-colors ${
+                    locale === 'en'
+                      ? 'text-[#CFE87B] font-medium'
+                      : 'text-[#FAF7ED]/70 hover:text-[#CFE87B]'
+                  }`}
+                >
+                  English
+                </button>
               </div>
             </div>
 
-            <div className="md:col-span-7 flex items-center gap-3 md:justify-end">
+            <div className="md:col-span-4 flex items-center gap-3 md:justify-end">
               <FooterSocialLinks />
             </div>
           </div>

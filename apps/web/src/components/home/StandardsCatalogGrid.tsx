@@ -1,5 +1,6 @@
 import React, { useRef, useState, useEffect } from 'react';
 import { motion, useScroll, useTransform, useSpring } from 'framer-motion';
+import { HOME_I18N, useLocale } from '../../i18n';
 import { navigateSpa } from '../portfolio/PortfolioDetailModules';
 
 // Authentic Standards slider items matching exact HUTS DOM & assets
@@ -63,6 +64,8 @@ const STANDARDS_SLIDER_ITEMS = [
 ];
 
 export const StandardsCatalogGrid: React.FC = () => {
+  const { locale } = useLocale();
+  const copy = HOME_I18N[locale].standards;
   const containerRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const [maxTranslateX, setMaxTranslateX] = useState(0);
@@ -207,6 +210,8 @@ export const StandardsCatalogGrid: React.FC = () => {
     <section
       ref={containerRef}
       id="standards-section"
+      data-tie-locale={locale}
+      data-tie-editorial="true"
       className="card-slider relative w-full h-[350vh] bg-[#FAF7ED]"
     >
       {/* Scoped CSS chuẩn HUTS: 3 thẻ chữ nhật ngang ~422x361px tại 1442x788, h3=56px, h5=32px, rounded-24px */}
@@ -317,10 +322,10 @@ export const StandardsCatalogGrid: React.FC = () => {
           <div className="block-text">
             <div className="block-text-col">
               <h3 className="text-[clamp(2.25rem,3.88vw,3.5rem)] leading-[1.1] tracking-[-0.02em] font-serif font-normal text-[#0C310A] text-center mb-3">
-                It all starts with our Standards...
+                {copy.heading}
               </h3>
               <p className="max-w-[750px] mx-auto text-center text-[15px] md:text-[16px] leading-[1.5] text-[#664A42] font-sans">
-                They’re more than home plans, they’re home products—designed for real land, real budgets, and real life. TIE Standards combine timeless design with construction-ready details, making it faster and easier to build a home that feels anything but standard.
+                {copy.subtitle}
               </p>
             </div>
           </div>
@@ -391,7 +396,7 @@ export const StandardsCatalogGrid: React.FC = () => {
                               key={tIdx}
                               className="tag !text-[12px] leading-[1.4] text-[#1E1414] bg-[#FFFDF6]/65 border border-[#D0D4C8] rounded-full px-[14px] py-[5px] font-sans select-none"
                             >
-                              <span>{tag}</span>
+                              <span>{copy.tagLabels[tag] || tag}</span>
                             </div>
                           ))}
                         </div>

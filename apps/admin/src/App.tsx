@@ -3,11 +3,11 @@ import { Loader2 } from 'lucide-react';
 import { hasAuthTokens } from './api/authToken';
 import { adminApi, ApiHttpError } from './api/client';
 import {
-  ADMIN_TABS,
   AdminOverviewDto,
   AuthUserDto,
   resolveAdminTab,
 } from './api/types';
+import { ADMIN_I18N, useAdminLocale } from './i18n';
 import { AdminLayout } from './components/AdminLayout';
 import { AdminLoginGate } from './components/AdminLoginGate';
 import { EstimatesPage } from './pages/EstimatesPage';
@@ -22,6 +22,8 @@ function readPathname(): string {
 }
 
 export const App: React.FC = () => {
+  const { locale } = useAdminLocale();
+  const t = ADMIN_I18N[locale];
   const [pathname, setPathname] = useState<string>(readPathname);
   const [checkingAuth, setCheckingAuth] = useState(true);
   const [authUser, setAuthUser] = useState<AuthUserDto | null>(null);
@@ -105,13 +107,13 @@ export const App: React.FC = () => {
         }
       } else {
         setOverviewError(
-          err instanceof Error ? err.message : 'Failed to load admin overview.'
+          err instanceof Error ? err.message : t.app.overviewLoadError
         );
       }
     } finally {
       setOverviewLoading(false);
     }
-  }, []);
+  }, [t.app.overviewLoadError]);
 
   useEffect(() => {
     if (authUser?.role === 'ADMIN') {
@@ -126,20 +128,20 @@ export const App: React.FC = () => {
   useEffect(() => {
     if (typeof document === 'undefined') return;
     if (checkingAuth) {
-      document.title = 'TIE Admin — Verifying Session';
+      document.title = t.app.verifyingTitle;
       return;
     }
     if (!authUser) {
-      document.title = 'TIE Admin — Sign In';
+      document.title = t.app.signInTitle;
       return;
     }
     if (authUser.role !== 'ADMIN') {
-      document.title = 'TIE Admin — Access Restricted (403)';
+      document.title = t.app.forbiddenTitle;
       return;
     }
-    const tabDef = ADMIN_TABS.find((t) => t.id === activeTab);
-    document.title = `TIE Admin — ${tabDef ? tabDef.title : 'Operations Overview'}`;
-  }, [checkingAuth, authUser, activeTab]);
+    const tabCopy = t.tabs[activeTab];
+    document.title = `${t.app.titlePrefix}${tabCopy.title}`;
+  }, [checkingAuth, authUser, activeTab, t]);
 
   const handleSignOut = async () => {
     await adminApi.logout();
@@ -154,7 +156,7 @@ export const App: React.FC = () => {
       <div className="h-screen w-screen bg-[#F6F4EC] text-[#182218] flex items-center justify-center p-6">
         <div className="inline-flex items-center gap-3 rounded-2xl border border-[#E5E0D5] bg-white px-6 py-4 text-sm font-medium shadow-sm">
           <Loader2 className="h-4 w-4 animate-spin text-[#2F5D28]" />
-          <span>Verifying TIE administrator session...</span>
+          <span>{t.app.verifyingMessage}</span>
         </div>
       </div>
     );

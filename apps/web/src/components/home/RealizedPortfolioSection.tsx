@@ -1,5 +1,6 @@
 import React, { useRef, useEffect, useState } from 'react';
 import { PillArrowButton } from '../common/PillArrowButton';
+import { HOME_I18N, useLocale } from '../../i18n';
 import { DoubleLoopArrow } from './narrative/DoubleLoopArrow';
 import { navigateSpa } from '../portfolio/PortfolioDetailModules';
 
@@ -32,6 +33,8 @@ const FEATURED_REALIZED_PROJECTS = [
 ];
 
 export const RealizedPortfolioSection: React.FC = () => {
+  const { locale } = useLocale();
+  const copy = HOME_I18N[locale].realized;
   const firstProjectRef = useRef<HTMLAnchorElement>(null);
   const lastProjectRef = useRef<HTMLAnchorElement>(null);
   const firstContentRef = useRef<HTMLDivElement>(null);
@@ -108,7 +111,12 @@ export const RealizedPortfolioSection: React.FC = () => {
   }, []);
 
   return (
-    <section id="portfolio-section" className="relative w-full bg-[#FAF7ED]">
+    <section
+      id="portfolio-section"
+      data-tie-locale={locale}
+      data-tie-editorial="true"
+      className="relative w-full bg-[#FAF7ED]"
+    >
       
       {/* 1. Intro Editorial Header on Cream Background */}
       <div className="pt-0 pb-16 md:pb-20 max-w-[1584px] mx-auto px-4 sm:px-6 lg:px-8 text-center">
@@ -118,7 +126,8 @@ export const RealizedPortfolioSection: React.FC = () => {
         </div>
 
         <h2 className="font-serif text-[clamp(1.85rem,2.85vw+1.15rem,4rem)] font-normal tracking-[-0.025em] text-[#0C310A] leading-[1.08] max-w-[870px] mx-auto text-center">
-          ...and we work with you to make <br className="hidden sm:inline" />it yours.
+          {copy.headingLine1} <br className="hidden sm:inline" />
+          {copy.headingLine2}
         </h2>
       </div>
 
@@ -177,7 +186,7 @@ export const RealizedPortfolioSection: React.FC = () => {
                     {project.title}
                   </h3>
                   <div className="flex items-center flex-wrap md:flex-nowrap gap-2 whitespace-nowrap overflow-hidden">
-                    {project.pills.map((pill, pIdx) => (
+                    {(copy.projects[project.id]?.pills || project.pills).map((pill, pIdx) => (
                       <span
                         key={pIdx}
                         className="px-3 py-1 text-[12px] rounded-full bg-black/35 backdrop-blur-md border border-white/20 text-white font-medium shrink-0 shadow-sm"
@@ -209,7 +218,7 @@ export const RealizedPortfolioSection: React.FC = () => {
       {/* 3. Outro CTA: Reusable Unified Pill Arrow Button (Relative z-20) */}
       <div className="relative z-20 pt-16 pb-12 bg-[#FAF7ED] flex items-center justify-center">
         <PillArrowButton
-          label="See More Projects"
+          label={copy.cta}
           href="/portfolio"
           onClick={(e) => {
             if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {

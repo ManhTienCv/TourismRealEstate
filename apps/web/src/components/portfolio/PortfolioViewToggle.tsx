@@ -1,4 +1,5 @@
 import React from 'react';
+import { PORTFOLIO_UI_I18N, useLocale } from '../../i18n';
 import { PortfolioViewMode } from './types';
 
 export interface PortfolioViewToggleProps {
@@ -7,10 +8,14 @@ export interface PortfolioViewToggleProps {
 }
 
 export const PortfolioViewToggle: React.FC<PortfolioViewToggleProps> = ({ view, onChange }) => {
+  const { locale } = useLocale();
+  const copy = PORTFOLIO_UI_I18N[locale];
+
   return (
     <div
+      data-tie-locale={locale}
       role="tablist"
-      aria-label="Portfolio view mode"
+      aria-label={copy.viewToggleAria}
       className="fixed bottom-5 min-[940px]:bottom-8 left-1/2 -translate-x-1/2 z-[35] flex items-center gap-x-1 p-1 rounded-[104px] bg-[#FFFDF6] shadow-[inset_0_0_0_1px_#D0D4C8,0_0.5rem_1.5rem_rgba(30,20,20,0.18)]"
     >
       <button
@@ -37,7 +42,7 @@ export const PortfolioViewToggle: React.FC<PortfolioViewToggleProps> = ({ view, 
           <path d="M20 10c0 5.25-8 12-8 12s-8-6.75-8-12a8 8 0 0 1 16 0Z" />
           <circle cx="12" cy="10" r="3" />
         </svg>
-        <span>Map</span>
+        <span>{copy.mapView}</span>
       </button>
 
       <button
@@ -66,7 +71,7 @@ export const PortfolioViewToggle: React.FC<PortfolioViewToggleProps> = ({ view, 
           <rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5" />
           <rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5" />
         </svg>
-        <span>Grid</span>
+        <span>{copy.gridView}</span>
       </button>
     </div>
   );

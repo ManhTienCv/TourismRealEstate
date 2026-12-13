@@ -1,7 +1,7 @@
 /*
- * Isolated Vietnamese typography rules for TIE Phase 8.
- * Strictly scoped to [data-tie-locale="vi"] so Visual Freeze v1 public pages
- * (HomePage, MegaMenuNavbar, PreFooterBanner, Footer) retain HW Cigars & ABC Walter Neue untouched.
+ * Isolated Vietnamese typography rules for TIE (Phase 8 + Phase C).
+ * Strictly scoped to [data-tie-locale="vi"] so English mode ([data-tie-locale="en"] or unset)
+ * preserves 100% Visual Freeze v1 typography (HW Cigars & ABC Walter Neue) untouched.
  */
 [data-tie-locale="vi"],
 [data-tie-locale="vi"] *:not(.font-mono):not(code):not(pre):not(svg):not(svg *) {
@@ -26,4 +26,34 @@
 [data-tie-locale="vi"] .huts-h5 {
   font-weight: 600;
   letter-spacing: -0.02em;
+}
+
+/*
+ * Editorial Serif Vietnamese headings (Homepage, MegaMenu, PreFooter, Portfolio editorial)
+ * Uses Cormorant Garamond + Playfair Display with full Vietnamese diacritics while keeping
+ * technical tool/dashboard views in crisp Be Vietnam Pro.
+ */
+[data-tie-locale="vi"][data-tie-editorial="true"] .font-serif,
+[data-tie-locale="vi"][data-tie-editorial="true"] .font-serif *:not(svg):not(svg *),
+[data-tie-locale="vi"] [data-tie-editorial="true"] .font-serif,
+[data-tie-locale="vi"] [data-tie-editorial="true"] .font-serif *:not(svg):not(svg *),
+[data-tie-locale="vi"][data-tie-editorial="true"] .huts-h1,
+[data-tie-locale="vi"][data-tie-editorial="true"] .huts-h2,
+[data-tie-locale="vi"][data-tie-editorial="true"] .huts-h3,
+[data-tie-locale="vi"][data-tie-editorial="true"] .huts-h4,
+[data-tie-locale="vi"][data-tie-editorial="true"] .huts-h5,
+#solutions-section[data-tie-locale="vi"] .heading-wrapper h3,
+#solutions-section[data-tie-locale="vi"] .card.illustration .card-front .text-wrapper h5,
+#solutions-section[data-tie-locale="vi"] .card.illustration .card-back .text-wrapper h5,
+#standards-section[data-tie-locale="vi"] .heading-wrapper h3,
+#standards-section[data-tie-locale="vi"] .card-wrapper > h5,
+#standards-section[data-tie-locale="vi"] .card-wrapper > h5 a {
+  font-family: 'Cormorant Garamond', 'Playfair Display', Georgia, serif !important;
+  font-weight: 500 !important;
+  letter-spacing: -0.015em;
+}
+
+/* Subtle line-height breathing room for stacked Vietnamese diacritics on hero display title */
+[data-tie-locale="vi"][data-tie-editorial="true"] h1.font-serif {
+  line-height: 1.14;
 }

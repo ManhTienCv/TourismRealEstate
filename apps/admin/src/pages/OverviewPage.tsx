@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { getWebAppUrl } from '../api/client';
 import { AdminOverviewDto, formatDateTime, GRADE_BADGES } from '../api/types';
+import { ADMIN_I18N, useAdminLocale } from '../i18n';
 
 export interface OverviewPageProps {
   overview: AdminOverviewDto | null;
@@ -28,6 +29,9 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
   onRefresh,
   onNavigate,
 }) => {
+  const { locale } = useAdminLocale();
+  const t = ADMIN_I18N[locale];
+  const copy = t.overview;
   const webUrl = getWebAppUrl();
 
   if (loading && !overview) {
@@ -60,7 +64,7 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
           className="inline-flex items-center gap-2 rounded-xl bg-[#0C310A] px-4 py-2 text-xs font-semibold text-white cursor-pointer"
         >
           <RefreshCw className="h-3.5 w-3.5" />
-          <span>Retry</span>
+          <span>{copy.retry}</span>
         </button>
       </div>
     );
@@ -79,30 +83,33 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
 
   const kpiCards = [
     {
-      label: 'Total Leads',
+      label: copy.kpiLeads,
       value: counts.leadsTotal,
-      sub: `${leadsByType.QUIZ} Quiz · ${leadsByType.CONTACT} Contact · ${leadsByType.NEWSLETTER} News`,
+      sub: copy.kpiLeadsSub(leadsByType.QUIZ, leadsByType.CONTACT, leadsByType.NEWSLETTER),
       icon: Users,
       path: '/leads',
     },
     {
-      label: 'Pro-Forma Estimates',
+      label: copy.kpiEstimates,
       value: counts.projectEstimates,
-      sub: `${counts.spacePlans} Saved Space Plans`,
+      sub: copy.kpiEstimatesSub(counts.spacePlans),
       icon: Calculator,
       path: '/estimates',
     },
     {
-      label: 'AI Land Evaluations',
+      label: copy.kpiEvaluations,
       value: counts.landEvaluations,
-      sub: `${evaluationsByEngine['ml-random-forest'] || 0} ML RF · ${evaluationsByEngine['deterministic-fallback'] || 0} Fallback`,
+      sub: copy.kpiEvaluationsSub(
+        evaluationsByEngine['ml-random-forest'] || 0,
+        evaluationsByEngine['deterministic-fallback'] || 0
+      ),
       icon: Activity,
       path: '/evaluations',
     },
     {
-      label: 'Catalog GIS Parcels',
+      label: copy.kpiParcels,
       value: counts.catalogLandParcels,
-      sub: `${counts.portfolioProjects} Portfolio · ${counts.developmentOpportunities} Developments`,
+      sub: copy.kpiParcelsSub(counts.portfolioProjects, counts.developmentOpportunities),
       icon: MapPin,
       path: '/parcels',
     },
@@ -116,9 +123,9 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
   );
 
   const leadBars = [
-    { label: 'Onboarding Quiz', count: leadsByType.QUIZ, color: '#0C310A' },
-    { label: 'Contact & Partner', count: leadsByType.CONTACT, color: '#2F5D28' },
-    { label: 'Newsletter', count: leadsByType.NEWSLETTER, color: '#89AC46' },
+    { label: copy.channelQuiz, count: leadsByType.QUIZ, color: '#0C310A' },
+    { label: copy.channelContact, count: leadsByType.CONTACT, color: '#2F5D28' },
+    { label: copy.channelNewsletter, count: leadsByType.NEWSLETTER, color: '#89AC46' },
   ];
 
   return (
@@ -129,9 +136,10 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
           <Building2 className="h-4 w-4 text-[#2F5D28]" aria-hidden="true" />
           <span>
             <strong className="font-semibold text-[#182218]">{counts.standardPlans}</strong>{' '}
-            Standards ·{' '}
-            <strong className="font-semibold text-[#182218]">{counts.users}</strong> Users (
-            {counts.admins} Admin, {counts.clients} Client)
+            {copy.standardsLabel} ·{' '}
+            <strong className="font-semibold text-[#182218]">{counts.users}</strong>{' '}
+            {copy.usersLabel} ({counts.admins} {copy.adminsLabel}, {counts.clients}{' '}
+            {copy.clientsLabel})
           </span>
         </div>
 
@@ -142,7 +150,7 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
           className="inline-flex items-center gap-2 rounded-xl border border-[#E5E0D5] bg-white hover:bg-[#EEF6DA] px-4 py-2 text-xs font-semibold text-[#0C310A] disabled:opacity-60 transition-colors cursor-pointer"
         >
           <RefreshCw className={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`} />
-          <span>Refresh Telemetry</span>
+          <span>{copy.refreshTelemetry}</span>
         </button>
       </div>
 
@@ -179,10 +187,8 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
       {/* Analytics + Live 3-Tier Health */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
         <section className="rounded-2xl border border-[#E5E0D5] bg-white p-5">
-          <h2 className="text-[15px] font-semibold text-[#182218]">Leads by Channel</h2>
-          <p className="text-xs text-[#5C655B] mt-0.5 mb-5">
-            Distribution across public conversion funnels
-          </p>
+          <h2 className="text-[15px] font-semibold text-[#182218]">{copy.leadsByChannelTitle}</h2>
+          <p className="text-xs text-[#5C655B] mt-0.5 mb-5">{copy.leadsByChannelDesc}</p>
           <div className="space-y-4">
             {leadBars.map((item) => {
               const pct = Math.round((item.count / maxLeadBucket) * 100);
@@ -210,24 +216,20 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
         </section>
 
         <section className="rounded-2xl border border-[#E5E0D5] bg-white p-5">
-          <h2 className="text-[15px] font-semibold text-[#182218]">
-            Average Suitability by Region
-          </h2>
-          <p className="text-xs text-[#5C655B] mt-0.5 mb-5">
-            Mean AI suitability score (0–100) per corridor
-          </p>
+          <h2 className="text-[15px] font-semibold text-[#182218]">{copy.avgByRegionTitle}</h2>
+          <p className="text-xs text-[#5C655B] mt-0.5 mb-5">{copy.avgByRegionDesc}</p>
           {averageSuitabilityByRegion.length === 0 ? (
             <div className="rounded-xl border border-dashed border-[#E5E0D5] bg-[#FAF8F1] p-5 text-xs text-[#5C655B] text-center leading-relaxed">
-              No land evaluations recorded yet. Run an assessment on{' '}
+              {copy.avgByRegionEmptyBefore}
               <a
                 href={`${webUrl}/tools/land-evaluator`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="font-semibold text-[#0C310A] underline underline-offset-2"
               >
-                TIE WebGIS Evaluator
-              </a>{' '}
-              to populate regional averages.
+                {copy.avgByRegionEmptyLink}
+              </a>
+              {copy.avgByRegionEmptyAfter}
             </div>
           ) : (
             <div className="space-y-3.5">
@@ -258,18 +260,14 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
 
         <section className="rounded-2xl border border-[#E5E0D5] bg-white p-5 flex flex-col justify-between">
           <div>
-            <h2 className="text-[15px] font-semibold text-[#182218]">Live 3-Tier Health</h2>
-            <p className="text-xs text-[#5C655B] mt-0.5 mb-5">
-              PostgreSQL PostGIS spatial DB &amp; FastAPI ML microservice
-            </p>
+            <h2 className="text-[15px] font-semibold text-[#182218]">{copy.healthTitle}</h2>
+            <p className="text-xs text-[#5C655B] mt-0.5 mb-5">{copy.healthDesc}</p>
             <div className="space-y-3">
               <div className="rounded-xl border border-[#E5E0D5] bg-[#FAF8F1] p-3.5 flex items-center justify-between gap-3">
                 <div className="flex items-center gap-2.5 min-w-0">
                   <Database className="h-4 w-4 text-[#2F5D28] shrink-0" aria-hidden="true" />
                   <div className="min-w-0">
-                    <p className="text-xs font-semibold text-[#182218]">
-                      PostgreSQL + PostGIS
-                    </p>
+                    <p className="text-xs font-semibold text-[#182218]">{copy.dbTitle}</p>
                     <p className="font-mono text-xs text-[#5C655B] truncate">
                       v{systemHealth.postgisVersion || 'N/A'}
                     </p>
@@ -282,7 +280,7 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
                       : 'bg-[#FDE8E4] text-[#9B2C1B] border-[#B4432C]/30'
                   }`}
                 >
-                  {systemHealth.database === 'ok' ? 'Connected' : 'Degraded'}
+                  {systemHealth.database === 'ok' ? copy.dbConnected : copy.dbDegraded}
                 </span>
               </div>
 
@@ -290,13 +288,11 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
                 <div className="flex items-center gap-2.5 min-w-0">
                   <Cpu className="h-4 w-4 text-[#2F5D28] shrink-0" aria-hidden="true" />
                   <div className="min-w-0">
-                    <p className="text-xs font-semibold text-[#182218]">
-                      Python FastAPI ML Engine
-                    </p>
+                    <p className="text-xs font-semibold text-[#182218]">{copy.mlTitle}</p>
                     <p className="font-mono text-xs text-[#5C655B] truncate">
                       {systemHealth.mlService.modelVersion
                         ? `${systemHealth.mlService.modelVersion} · ${systemHealth.mlService.latencyMs ?? 0}ms`
-                        : 'Deterministic Fallback active'}
+                        : copy.mlFallbackActive}
                     </p>
                   </div>
                 </div>
@@ -307,15 +303,15 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
                       : 'bg-[#FEF3C7] text-[#92400E] border-[#D97706]/30'
                   }`}
                 >
-                  {systemHealth.mlService.status === 'online' ? 'Online' : 'Offline'}
+                  {systemHealth.mlService.status === 'online' ? copy.mlOnline : copy.mlOffline}
                 </span>
               </div>
             </div>
           </div>
 
           <div className="mt-4 pt-3 border-t border-[#E5E0D5] flex items-center justify-between text-xs text-[#5C655B] tabular-nums">
-            <span>ML RF Runs: {evaluationsByEngine['ml-random-forest'] || 0}</span>
-            <span>Fallback Runs: {evaluationsByEngine['deterministic-fallback'] || 0}</span>
+            <span>{copy.mlRuns(evaluationsByEngine['ml-random-forest'] || 0)}</span>
+            <span>{copy.fallbackRuns(evaluationsByEngine['deterministic-fallback'] || 0)}</span>
           </div>
         </section>
       </div>
@@ -324,28 +320,28 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
       <div className="grid grid-cols-1 xl:grid-cols-2 gap-5">
         <section className="rounded-2xl border border-[#E5E0D5] bg-white p-5">
           <div className="flex items-center justify-between gap-2 mb-4">
-            <h2 className="text-[15px] font-semibold text-[#182218]">Recent Leads</h2>
+            <h2 className="text-[15px] font-semibold text-[#182218]">{copy.recentLeadsTitle}</h2>
             <button
               type="button"
               onClick={() => onNavigate('/leads')}
               className="inline-flex items-center gap-1 text-xs font-semibold text-[#2F5D28] hover:text-[#0C310A] cursor-pointer"
             >
-              <span>View All</span>
+              <span>{copy.viewAll}</span>
               <ArrowUpRight className="h-3.5 w-3.5" />
             </button>
           </div>
           {recentActivity.leads.length === 0 ? (
             <p className="text-xs text-[#5C655B] py-8 text-center rounded-xl bg-[#FAF8F1] border border-dashed border-[#E5E0D5]">
-              No lead submissions recorded yet.
+              {copy.emptyLeads}
             </p>
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse">
                 <thead>
                   <tr className="border-b border-[#E5E0D5] text-xs uppercase tracking-wider font-semibold text-[#5C655B]">
-                    <th className="py-2 pr-3">Type</th>
-                    <th className="py-2 pr-3">Contact</th>
-                    <th className="py-2 text-right">Created</th>
+                    <th className="py-2 pr-3">{copy.colType}</th>
+                    <th className="py-2 pr-3">{copy.colContact}</th>
+                    <th className="py-2 text-right">{copy.colCreated}</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[#E5E0D5]/70 text-[13.5px]">
@@ -353,7 +349,8 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
                     <tr key={lead.id}>
                       <td className="py-2.5 pr-3 whitespace-nowrap">
                         <span className="inline-flex rounded-full border border-[#E5E0D5] bg-[#FAF8F1] px-2.5 py-0.5 text-xs font-semibold text-[#182218]">
-                          {lead.type}
+                          {t.leads.filters[lead.type as 'QUIZ' | 'CONTACT' | 'NEWSLETTER'] ||
+                            lead.type}
                         </span>
                       </td>
                       <td className="py-2.5 pr-3">
@@ -378,30 +375,30 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
         <section className="rounded-2xl border border-[#E5E0D5] bg-white p-5">
           <div className="flex items-center justify-between gap-2 mb-4">
             <h2 className="text-[15px] font-semibold text-[#182218]">
-              Recent AI Evaluations
+              {copy.recentEvaluationsTitle}
             </h2>
             <button
               type="button"
               onClick={() => onNavigate('/evaluations')}
               className="inline-flex items-center gap-1 text-xs font-semibold text-[#2F5D28] hover:text-[#0C310A] cursor-pointer"
             >
-              <span>View All</span>
+              <span>{copy.viewAll}</span>
               <ArrowUpRight className="h-3.5 w-3.5" />
             </button>
           </div>
           {recentActivity.evaluations.length === 0 ? (
             <p className="text-xs text-[#5C655B] py-8 text-center rounded-xl bg-[#FAF8F1] border border-dashed border-[#E5E0D5]">
-              No AI land evaluations recorded yet.
+              {copy.emptyEvaluations}
             </p>
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse">
                 <thead>
                   <tr className="border-b border-[#E5E0D5] text-xs uppercase tracking-wider font-semibold text-[#5C655B]">
-                    <th className="py-2 pr-3">Reference</th>
-                    <th className="py-2 pr-3">Parcel</th>
-                    <th className="py-2 pr-3">Score</th>
-                    <th className="py-2 text-right">Report</th>
+                    <th className="py-2 pr-3">{copy.colReference}</th>
+                    <th className="py-2 pr-3">{copy.colParcel}</th>
+                    <th className="py-2 pr-3">{copy.colScore}</th>
+                    <th className="py-2 text-right">{copy.colReport}</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[#E5E0D5]/70 text-[13.5px]">
@@ -410,6 +407,7 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
                       label: ev.grade,
                       className: 'bg-[#FAF8F1] text-[#182218] border-[#E5E0D5]',
                     };
+                    const gradeLabel = t.grades[ev.grade] || gradeBadge.label;
                     return (
                       <tr key={ev.id}>
                         <td className="py-2.5 pr-3 font-mono text-xs font-semibold text-[#0C310A] whitespace-nowrap">
@@ -425,7 +423,7 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
                           <span
                             className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-xs font-semibold tabular-nums ${gradeBadge.className}`}
                           >
-                            {ev.suitabilityScore.toFixed(1)} · {gradeBadge.label}
+                            {ev.suitabilityScore.toFixed(1)} · {gradeLabel}
                           </span>
                         </td>
                         <td className="py-2.5 text-right whitespace-nowrap">
@@ -437,7 +435,7 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
                             rel="noopener noreferrer"
                             className="inline-flex items-center gap-1 text-xs font-semibold text-[#2F5D28] hover:text-[#0C310A] no-underline"
                           >
-                            <span>Open</span>
+                            <span>{copy.openAction}</span>
                             <ArrowUpRight className="h-3.5 w-3.5" />
                           </a>
                         </td>

@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
+import { PORTFOLIO_UI_I18N, useLocale } from '../../i18n';
 import { getLenis } from '../../utils/smoothScroll';
 import { FilterGroup } from './types';
 
@@ -22,6 +23,8 @@ export const PortfolioFilterDrawer: React.FC<PortfolioFilterDrawerProps> = ({
   onClearFilters,
   totalFilteredCount,
 }) => {
+  const { locale } = useLocale();
+  const copy = PORTFOLIO_UI_I18N[locale];
   const hasActiveFilters = Object.values(selectedByGroup).some((arr) => arr.length > 0);
 
   useEffect(() => {
@@ -51,6 +54,8 @@ export const PortfolioFilterDrawer: React.FC<PortfolioFilterDrawerProps> = ({
       {isOpen && (
         <motion.div
           key="portfolio-filter-backdrop"
+          data-tie-locale={locale}
+          data-tie-filter-drawer="true"
           data-lenis-prevent
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -59,7 +64,7 @@ export const PortfolioFilterDrawer: React.FC<PortfolioFilterDrawerProps> = ({
           onClick={onClose}
           role="dialog"
           aria-modal="true"
-          aria-label="Filter Portfolio Projects"
+          aria-label={copy.drawerAria}
           className="fixed inset-0 z-[110] bg-[#1E1414]/60"
         >
           <motion.div
@@ -80,20 +85,20 @@ export const PortfolioFilterDrawer: React.FC<PortfolioFilterDrawerProps> = ({
                   onClick={onClearFilters}
                   className="justify-self-start text-[15px] text-[#0C310A] underline underline-offset-[0.2em] hover:text-[#57772E] transition-colors cursor-pointer"
                 >
-                  Clear
+                  {copy.drawerClear}
                 </button>
               ) : (
                 <span />
               )}
 
               <p className="text-[15.5px] font-semibold text-[#1E1414] text-center">
-                {totalFilteredCount} Projects
+                {copy.drawerProjectsCount(totalFilteredCount)}
               </p>
 
               <button
                 type="button"
                 onClick={onClose}
-                aria-label="Close filter drawer"
+                aria-label={copy.drawerCloseAria}
                 className="justify-self-end p-2 rounded-full bg-[#FFFDF6] cursor-pointer group"
               >
                 <svg
@@ -116,14 +121,16 @@ export const PortfolioFilterDrawer: React.FC<PortfolioFilterDrawerProps> = ({
             <div>
               {filterGroups.map((group) => {
                 const activeIds = selectedByGroup[group.key] || [];
+                const groupTitle = copy.groupTitles[group.key] || group.title;
                 return (
                   <div key={group.key} className="mb-10 last:mb-0">
                     <p className="text-[15.5px] font-medium text-[#1E1414] mb-4">
-                      {group.title}
+                      {groupTitle}
                     </p>
                     <div className="flex flex-wrap gap-2">
                       {group.options.map((option) => {
                         const isSelected = activeIds.includes(option.id);
+                        const optionLabel = copy.optionLabels[option.label] || option.label;
                         return (
                           <button
                             key={option.id}
@@ -136,7 +143,7 @@ export const PortfolioFilterDrawer: React.FC<PortfolioFilterDrawerProps> = ({
                                 : 'border-[#D0D4C8] bg-[#FFFDF6]/40 text-[#1E1414] hover:bg-[#D5E798] hover:border-[#57772E]'
                             }`}
                           >
-                            {option.label}
+                            {optionLabel}
                           </button>
                         );
                       })}

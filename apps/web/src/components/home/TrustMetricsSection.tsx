@@ -1,44 +1,21 @@
 import React from 'react';
-import {
-  TestimonialsCarousel,
-  TestimonialCarouselItem,
-} from '../common/TestimonialsCarousel';
-
-// Vietnamese resort & second-home client voices aligned with TIE's spatial intelligence focus
-const HOME_TESTIMONIALS: TestimonialCarouselItem[] = [
-  {
-    quote:
-      'Before committing to our Ba Vi hillside parcel, TIE evaluated the slope, canopy cover, and access road in minutes. Their pre-design cost model kept our build within 4% of budget from foundation to handover.',
-    author: 'Minh Tuan N.',
-    location: 'Ba Vi, Hanoi',
-    tag: 'Quin Pavilion Reference',
-    image: '/vn-portfolio/vn-quin-pavilion-ba-vi/interior.jpg',
-  },
-  {
-    quote:
-      'We wanted a low-impact retreat among the pine hills of Da Lat without guesswork on site prep or drainage. Pairing GIS terrain data with a modular floorplan saved months of back-and-forth.',
-    author: 'Lan Anh T.',
-    location: 'Da Lat, Lam Dong',
-    tag: 'Komorebi Homestay Reference',
-    image: '/vn-portfolio/vn-komorebi-homestay-da-lat/interior.jpg',
-  },
-  {
-    quote:
-      'Evaluating three highland plots around Bao Loc side by side made our decision crystal clear. We picked the parcel with the strongest microclimate and road access, and launched our boutique stay right on schedule.',
-    author: 'Hoang Nam P.',
-    location: 'Bao Loc, Lam Dong',
-    tag: 'Bao Loc House Reference',
-    image: '/vn-portfolio/vn-bao-loc-house-lam-dong/interior.jpg',
-  },
-];
+import { HOME_I18N, useLocale } from '../../i18n';
+import { TestimonialsCarousel } from '../common/TestimonialsCarousel';
 
 export const TrustMetricsSection: React.FC = () => {
+  const { locale } = useLocale();
+  const copy = HOME_I18N[locale].trust;
+
   return (
-    <section className="pt-4 pb-16 sm:pb-24 bg-[#FAF7ED] overflow-hidden select-none">
+    <section
+      data-tie-locale={locale}
+      data-tie-editorial="true"
+      className="pt-4 pb-16 sm:pb-24 bg-[#FAF7ED] overflow-hidden select-none"
+    >
       {/* 1 & 2. Shared HUTS Testimonials Carousel with left-aligned header */}
       <TestimonialsCarousel
-        title="But, don’t take it from us..."
-        items={HOME_TESTIMONIALS}
+        title={copy.carouselTitle}
+        items={copy.testimonials}
         className="mb-14 sm:mb-20"
       />
 
@@ -48,7 +25,7 @@ export const TrustMetricsSection: React.FC = () => {
           {/* CELL 1: 200K+ */}
           <div className="min-h-[clamp(260px,38dvh,360px)] py-10 md:py-12 lg:py-14 md:pr-12 lg:pr-16 border-b md:border-r border-[#D0D4C8] flex flex-col justify-between gap-6">
             <span className="text-[15px] md:text-[16px] font-sans font-normal text-[#57772E] leading-[1.5] block">
-              Still don&apos;t believe it?
+              {copy.kicker}
             </span>
 
             <div className="space-y-4">
@@ -57,12 +34,12 @@ export const TrustMetricsSection: React.FC = () => {
               </div>
 
               <p className="text-[15px] md:text-[16px] font-sans text-[#664A42] leading-[1.5]">
-                square feet currently under construction
+                {copy.stat1Label}
               </p>
             </div>
           </div>
 
-          {/* CELL 2: 18 with Two Hand-drawn Sparkle Stars */}
+          {/* CELL 2: 8+ with Two Hand-drawn Sparkle Stars */}
           <div className="min-h-[clamp(260px,38dvh,360px)] py-10 md:py-12 lg:py-14 md:pl-12 lg:pl-16 border-b border-[#D0D4C8] flex flex-col justify-between gap-6">
             <div className="h-6 hidden md:block" aria-hidden="true" />
 
@@ -95,7 +72,7 @@ export const TrustMetricsSection: React.FC = () => {
               </div>
 
               <p className="text-[15px] md:text-[16px] font-sans text-[#664A42] leading-[1.5]">
-                Vietnamese highland, rural &amp; coastal regions mapped with international benchmarks
+                {copy.stat2Label}
               </p>
             </div>
           </div>
@@ -108,7 +85,7 @@ export const TrustMetricsSection: React.FC = () => {
               </div>
 
               <p className="text-[15px] md:text-[16px] font-sans text-[#664A42] leading-[1.5]">
-                Average build costs are within 5% of our pre-design estimates
+                {copy.stat3Label}
               </p>
             </div>
           </div>
@@ -135,7 +112,7 @@ export const TrustMetricsSection: React.FC = () => {
               </div>
 
               <p className="text-[15px] md:text-[16px] font-sans text-[#664A42] leading-[1.5]">
-                Rural land parcels evaluated
+                {copy.stat4Label}
               </p>
             </div>
           </div>

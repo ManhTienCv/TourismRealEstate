@@ -10,8 +10,12 @@ import {
   PaginationMeta,
 } from '../api/types';
 import { AdminPagination } from '../components/AdminPagination';
+import { ADMIN_I18N, useAdminLocale } from '../i18n';
 
 export const EvaluationsPage: React.FC = () => {
+  const { locale } = useAdminLocale();
+  const t = ADMIN_I18N[locale];
+  const copy = t.evaluations;
   const [regionCode, setRegionCode] = useState('');
   const [engineMode, setEngineMode] = useState<
     '' | 'ml-random-forest' | 'deterministic-fallback'
@@ -49,13 +53,11 @@ export const EvaluationsPage: React.FC = () => {
       setItems(res.items);
       setMeta(res.meta);
     } catch (err) {
-      setError(
-        err instanceof Error ? err.message : 'Failed to load AI land evaluations.'
-      );
+      setError(err instanceof Error ? err.message : copy.loadError);
     } finally {
       setLoading(false);
     }
-  }, [regionCode, engineMode, grade, appliedQuery, page, limit]);
+  }, [regionCode, engineMode, grade, appliedQuery, page, limit, copy.loadError]);
 
   useEffect(() => {
     void loadEvaluations();
@@ -73,7 +75,7 @@ export const EvaluationsPage: React.FC = () => {
       <div className="rounded-2xl border border-[#E5E0D5] bg-white p-4 flex flex-col xl:flex-row xl:items-center xl:justify-between gap-3">
         <div className="flex flex-wrap items-center gap-2">
           <select
-            aria-label="Filter by region"
+            aria-label={copy.filterRegionAria}
             value={regionCode}
             onChange={(e) => {
               setRegionCode(e.target.value);
@@ -81,7 +83,7 @@ export const EvaluationsPage: React.FC = () => {
             }}
             className="rounded-xl border border-[#E5E0D5] bg-[#FAF8F1] px-3 py-2 text-xs font-medium text-[#182218] focus:border-[#0C310A] focus:bg-white focus:outline-none cursor-pointer"
           >
-            <option value="">All Regions</option>
+            <option value="">{copy.allRegions}</option>
             {ADMIN_REGION_OPTIONS.map((r) => (
               <option key={r.code} value={r.code}>
                 {r.label}
@@ -90,7 +92,7 @@ export const EvaluationsPage: React.FC = () => {
           </select>
 
           <select
-            aria-label="Filter by engine mode"
+            aria-label={copy.filterEngineAria}
             value={engineMode}
             onChange={(e) => {
               setEngineMode(
@@ -100,13 +102,13 @@ export const EvaluationsPage: React.FC = () => {
             }}
             className="rounded-xl border border-[#E5E0D5] bg-[#FAF8F1] px-3 py-2 text-xs font-medium text-[#182218] focus:border-[#0C310A] focus:bg-white focus:outline-none cursor-pointer"
           >
-            <option value="">All Engines</option>
-            <option value="ml-random-forest">ML Random Forest + GBR</option>
-            <option value="deterministic-fallback">Geotech Fallback</option>
+            <option value="">{copy.allEngines}</option>
+            <option value="ml-random-forest">{copy.engineMl}</option>
+            <option value="deterministic-fallback">{copy.engineFallback}</option>
           </select>
 
           <select
-            aria-label="Filter by grade"
+            aria-label={copy.filterGradeAria}
             value={grade}
             onChange={(e) => {
               setGrade(e.target.value);
@@ -114,11 +116,11 @@ export const EvaluationsPage: React.FC = () => {
             }}
             className="rounded-xl border border-[#E5E0D5] bg-[#FAF8F1] px-3 py-2 text-xs font-medium text-[#182218] focus:border-[#0C310A] focus:bg-white focus:outline-none cursor-pointer"
           >
-            <option value="">All Grades</option>
-            <option value="A_EXCELLENT">Grade A — Excellent</option>
-            <option value="B_GOOD">Grade B — Good</option>
-            <option value="C_MODERATE_PREP">Grade C — Moderate Prep</option>
-            <option value="D_HIGH_RISK">Grade D — High Risk</option>
+            <option value="">{copy.allGrades}</option>
+            <option value="A_EXCELLENT">{copy.gradeOptions.A_EXCELLENT}</option>
+            <option value="B_GOOD">{copy.gradeOptions.B_GOOD}</option>
+            <option value="C_MODERATE_PREP">{copy.gradeOptions.C_MODERATE_PREP}</option>
+            <option value="D_HIGH_RISK">{copy.gradeOptions.D_HIGH_RISK}</option>
           </select>
         </div>
 
@@ -129,7 +131,7 @@ export const EvaluationsPage: React.FC = () => {
               type="text"
               value={searchInput}
               onChange={(e) => setSearchInput(e.target.value)}
-              placeholder="Search ref code or parcel..."
+              placeholder={copy.searchPlaceholder}
               className="w-full rounded-xl border border-[#E5E0D5] bg-[#FAF8F1] pl-9 pr-3.5 py-2 text-xs text-[#182218] placeholder:text-[#5C655B]/70 focus:border-[#0C310A] focus:bg-white focus:outline-none"
             />
           </div>
@@ -137,7 +139,7 @@ export const EvaluationsPage: React.FC = () => {
             type="submit"
             className="rounded-xl border border-[#E5E0D5] bg-[#FAF8F1] hover:bg-[#EEF6DA] px-3.5 py-2 text-xs font-semibold text-[#182218] cursor-pointer"
           >
-            Filter
+            {copy.filterBtn}
           </button>
         </form>
       </div>
@@ -157,13 +159,13 @@ export const EvaluationsPage: React.FC = () => {
           <table className="w-full text-left border-collapse min-w-[840px]">
             <thead>
               <tr className="border-b border-[#E5E0D5] bg-[#FAF8F1] text-xs uppercase tracking-wider font-semibold text-[#5C655B]">
-                <th className="px-4 py-3">Ref Code</th>
-                <th className="px-4 py-3">Parcel &amp; Region</th>
-                <th className="px-4 py-3">Suitability</th>
-                <th className="px-4 py-3">Engine</th>
-                <th className="px-4 py-3">Top Standard &amp; Est.</th>
-                <th className="px-4 py-3">Evaluated</th>
-                <th className="px-4 py-3 text-right">WebGIS Report</th>
+                <th className="px-4 py-3">{copy.colRefCode}</th>
+                <th className="px-4 py-3">{copy.colParcelRegion}</th>
+                <th className="px-4 py-3">{copy.colSuitability}</th>
+                <th className="px-4 py-3">{copy.colEngine}</th>
+                <th className="px-4 py-3">{copy.colTopStandard}</th>
+                <th className="px-4 py-3">{copy.colEvaluated}</th>
+                <th className="px-4 py-3 text-right">{copy.colReport}</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-[#E5E0D5]/70 text-[13.5px]">
@@ -171,13 +173,13 @@ export const EvaluationsPage: React.FC = () => {
                 <tr>
                   <td colSpan={7} className="px-4 py-12 text-center text-xs text-[#5C655B]">
                     <Loader2 className="h-5 w-5 animate-spin mx-auto mb-2 text-[#2F5D28]" />
-                    Loading AI evaluation history...
+                    {copy.loading}
                   </td>
                 </tr>
               ) : items.length === 0 ? (
                 <tr>
                   <td colSpan={7} className="px-4 py-12 text-center text-xs text-[#5C655B]">
-                    No AI land evaluations match the current filter.
+                    {copy.empty}
                   </td>
                 </tr>
               ) : (
@@ -186,6 +188,7 @@ export const EvaluationsPage: React.FC = () => {
                     label: item.grade,
                     className: 'bg-[#FAF8F1] text-[#182218] border-[#E5E0D5]',
                   };
+                  const gradeLabel = t.grades[item.grade] || gradeInfo.label;
                   const isMl = item.engineMode === 'ml-random-forest';
                   return (
                     <tr key={item.id} className="hover:bg-[#FAF8F1]/80 transition-colors">
@@ -205,7 +208,7 @@ export const EvaluationsPage: React.FC = () => {
                         <span
                           className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-xs font-semibold tabular-nums ${gradeInfo.className}`}
                         >
-                          {item.suitabilityScore.toFixed(1)} · {gradeInfo.label}
+                          {item.suitabilityScore.toFixed(1)} · {gradeLabel}
                         </span>
                       </td>
                       <td className="px-4 py-3 whitespace-nowrap">
@@ -216,7 +219,7 @@ export const EvaluationsPage: React.FC = () => {
                               : 'bg-[#FAF8F1] text-[#5C655B] border-[#E5E0D5]'
                           }`}
                         >
-                          {isMl ? 'ML Random Forest' : 'Fallback'}
+                          {isMl ? copy.badgeMl : copy.badgeFallback}
                         </span>
                       </td>
                       <td className="px-4 py-3 whitespace-nowrap">
@@ -239,7 +242,7 @@ export const EvaluationsPage: React.FC = () => {
                           rel="noopener noreferrer"
                           className="inline-flex items-center gap-1.5 rounded-lg border border-[#E5E0D5] bg-[#FAF8F1] hover:bg-[#EEF6DA] px-3 py-1.5 text-xs font-semibold text-[#182218] no-underline"
                         >
-                          <span>Open Report</span>
+                          <span>{copy.openReport}</span>
                           <ExternalLink className="h-3.5 w-3.5 text-[#2F5D28]" />
                         </a>
                       </td>

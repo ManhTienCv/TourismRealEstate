@@ -6,6 +6,7 @@ import type { GeoJSONSource, Map as MapLibreMap, MapMouseEvent } from 'maplibre-
 import 'maplibre-gl/dist/maplibre-gl.css';
 import { Crosshair } from 'lucide-react';
 import { ADMIN_REGION_OPTIONS } from '../api/types';
+import { ADMIN_I18N, useAdminLocale } from '../i18n';
 import {
   applyTieAdminMapTheme,
   FALLBACK_MAP_STYLE_URL,
@@ -89,6 +90,8 @@ export const AdminParcelMapPicker: React.FC<AdminParcelMapPickerProps> = ({
   onPickCoords,
   onQuickRegion,
 }) => {
+  const { locale } = useAdminLocale();
+  const copy = ADMIN_I18N[locale].parcels;
   const containerRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<MapLibreMap | null>(null);
   const onPickRef = useRef(onPickCoords);
@@ -243,7 +246,7 @@ export const AdminParcelMapPicker: React.FC<AdminParcelMapPickerProps> = ({
       <div className="flex flex-wrap items-center justify-between gap-2">
         <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#182218]">
           <Crosshair className="h-3.5 w-3.5 text-[#2F5D28]" aria-hidden="true" />
-          Click map to place WGS84 Point &amp; Polygon preview
+          {copy.mapPickerHint}
         </span>
         <span className="font-mono text-xs tabular-nums text-[#5C655B]">
           {safeLat.toFixed(5)}, {safeLng.toFixed(5)}

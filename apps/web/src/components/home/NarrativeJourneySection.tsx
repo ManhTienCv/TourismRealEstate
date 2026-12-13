@@ -2,6 +2,7 @@ import React, { useState, useRef } from 'react';
 import { motion, PanInfo } from 'framer-motion';
 import { DividerArrow } from './narrative/DoubleLoopArrow';
 import { HutsButton } from '../common/HutsButton';
+import { HOME_I18N, useLocale } from '../../i18n';
 import { navigateSpa } from '../portfolio/PortfolioDetailModules';
 
 // 3 ảnh cục bộ công trình nghỉ dưỡng thật tại Việt Nam cho bộ xếp chồng
@@ -31,6 +32,8 @@ const STACK_POSITIONS = [
 ];
 
 export const NarrativeJourneySection: React.FC = () => {
+  const { locale } = useLocale();
+  const copy = HOME_I18N[locale].narrative;
   const [cards, setCards] = useState(INITIAL_CARDS);
   const isDraggingRef = useRef(false);
 
@@ -79,7 +82,12 @@ export const NarrativeJourneySection: React.FC = () => {
   };
 
   return (
-    <section id="narrative-section" className="relative pt-0 pb-8 sm:pb-12 bg-[#FAF7ED] overflow-visible select-none">
+    <section
+      id="narrative-section"
+      data-tie-locale={locale}
+      data-tie-editorial="true"
+      className="relative pt-0 pb-8 sm:pb-12 bg-[#FAF7ED] overflow-visible select-none"
+    >
       
       {/* ========================================================= */}
       {/* MŨI TÊN SỐ 1 (MẪU A — MŨI TÊN XOẮN) TRƯỚC "WE DO IT ACROSS THE COUNTRY" */}
@@ -153,11 +161,11 @@ export const NarrativeJourneySection: React.FC = () => {
           {/* CỘT PHẢI: BLOCK-TEXT & NÚT BẤM SEE OUR PROJECTS (h4=40px & p.large=22px chuẩn HUTS) */}
           <div className="block-text max-w-[540px]">
             <h3 className="text-[clamp(1.85rem,2.78vw,2.5rem)] leading-[1.1] tracking-[-0.02em] font-serif font-normal text-[#0C310A] mb-5">
-              We do it across the country
+              {copy.block1Title}
             </h3>
 
             <p className="large text-[clamp(1.05rem,1.525vw,1.375rem)] leading-[1.4] text-[#664A42] mb-7">
-              We focus exclusively on delivering in rural and highland destinations. From Ba Vi and Soc Son to Da Lat, Bao Loc, and coastal islands, TIE crafts enduring retreats through spatial intelligence, intent, and care. Have a specific province or hillside in mind? We&apos;ve mapped it, or will soon.
+              {copy.block1Body}
             </p>
 
             {/* Nút bấm See Our Projects: Nút HUTS Scribble Fill Hover */}
@@ -167,7 +175,7 @@ export const NarrativeJourneySection: React.FC = () => {
               href="/portfolio"
               onClick={handleSeeProjects}
             >
-              See Our Projects
+              {copy.block1Cta}
             </HutsButton>
           </div>
 
@@ -192,13 +200,13 @@ export const NarrativeJourneySection: React.FC = () => {
           {/* CỘT TRÁI: BLOCK-TEXT & NÚT BẤM HOW IT WORKS */}
           <div className="block-text max-w-[445px] lg:justify-self-center">
             <h3 className="text-[clamp(1.85rem,2.78vw,2.5rem)] leading-[1.1] tracking-[-0.02em] font-serif font-normal text-[#0C310A] mb-5">
-              Using a process built
+              {copy.block2TitleLine1}
               <br />
-              around you
+              {copy.block2TitleLine2}
             </h3>
 
             <p className="large text-[clamp(1.05rem,1.525vw,1.375rem)] leading-[1.4] text-[#664A42] mb-7">
-              We deliver properties differently think of us as your sherpa on the path to your perfect property. Our people-first process goes far beyond floor plans—we coordinate every player needed to take you from a spark of an idea to raw land to a finished home. It's a start-to-finish approach that's proven, vetted, and simply the best way to build.
+              {copy.block2Body}
             </p>
 
             {/* Nút bấm How It Works: Nút HUTS Scribble Fill Hover */}
@@ -208,7 +216,7 @@ export const NarrativeJourneySection: React.FC = () => {
               href="/the-tie-approach"
               onClick={handleHowItWorksClick}
             >
-              How It Works
+              {copy.block2Cta}
             </HutsButton>
           </div>
 

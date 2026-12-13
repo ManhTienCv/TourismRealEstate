@@ -5,22 +5,22 @@ export const LOCALE_STORAGE_KEY = 'tie_locale';
 export const CURRENCY_STORAGE_KEY = 'tie_currency';
 
 function readStoredLocale(): Locale {
-  if (typeof window === 'undefined') return 'en';
+  if (typeof window === 'undefined') return 'vi';
   try {
     const raw = window.localStorage.getItem(LOCALE_STORAGE_KEY);
-    return raw === 'vi' ? 'vi' : 'en';
+    return raw === 'en' ? 'en' : 'vi';
   } catch {
-    return 'en';
+    return 'vi';
   }
 }
 
 function readStoredCurrency(): Currency {
-  if (typeof window === 'undefined') return 'USD';
+  if (typeof window === 'undefined') return 'VND';
   try {
     const raw = window.localStorage.getItem(CURRENCY_STORAGE_KEY);
-    return raw === 'VND' ? 'VND' : 'USD';
+    return raw === 'USD' ? 'USD' : 'VND';
   } catch {
-    return 'USD';
+    return 'VND';
   }
 }
 
@@ -77,12 +77,18 @@ export const LocaleProvider: React.FC<{ children: React.ReactNode }> = ({ childr
   }, []);
 
   useEffect(() => {
+    if (typeof document !== 'undefined') {
+      document.documentElement.lang = locale;
+    }
+  }, [locale]);
+
+  useEffect(() => {
     if (typeof window === 'undefined') return;
     const handleStorage = (e: StorageEvent) => {
       if (e.key === LOCALE_STORAGE_KEY) {
-        setLocaleState(e.newValue === 'vi' ? 'vi' : 'en');
+        setLocaleState(e.newValue === 'en' ? 'en' : 'vi');
       } else if (e.key === CURRENCY_STORAGE_KEY) {
-        setCurrencyState(e.newValue === 'VND' ? 'VND' : 'USD');
+        setCurrencyState(e.newValue === 'USD' ? 'USD' : 'VND');
       }
     };
     window.addEventListener('storage', handleStorage);

@@ -2,6 +2,15 @@ import React, { useState, useRef, useEffect, useLayoutEffect, useCallback } from
 import { useConfiguratorStore } from '../../store/useConfiguratorStore';
 import { smoothScrollTo } from '../../utils/smoothScroll';
 import { Menu, X } from 'lucide-react';
+import { getStoredAuthUser, type StoredAuthUser } from '../../api/authToken';
+import {
+  MEGA_HOW_IT_WORKS_I18N,
+  MEGA_RESOURCES_I18N,
+  MEGA_SOLUTIONS_I18N,
+  MEGA_STANDARDS_I18N,
+  SITE_NAV_I18N,
+  useLocale,
+} from '../../i18n';
 import { MenuType } from './navbar/navbarData';
 import { MobileMenuDrawer } from './navbar/MobileMenuDrawer';
 import { HutsButton } from './HutsButton';
@@ -262,6 +271,21 @@ const MEGAMENU_PRELOAD_URLS: string[] = Array.from(
 );
 
 export const MegaMenuNavbar: React.FC = () => {
+  const { locale, setLocale } = useLocale();
+  const navCopy = SITE_NAV_I18N[locale];
+  const [authUser, setAuthUser] = useState<StoredAuthUser | null>(() => getStoredAuthUser());
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const syncAuth = () => setAuthUser(getStoredAuthUser());
+    window.addEventListener('tie-auth-change', syncAuth);
+    window.addEventListener('storage', syncAuth);
+    return () => {
+      window.removeEventListener('tie-auth-change', syncAuth);
+      window.removeEventListener('storage', syncAuth);
+    };
+  }, []);
+
   // Dùng selector cụ thể để tránh re-render toàn bộ Navbar khi store thay đổi
   const activeTab = useConfiguratorStore((s) => s.activeTab);
   const setActiveTab = useConfiguratorStore((s) => s.setActiveTab);
@@ -769,6 +793,23 @@ export const MegaMenuNavbar: React.FC = () => {
     }
   }, [closeMegaMenu, closeSolutionDetail, closeStandardDetail, closeWhatIsAStandard]);
 
+  const navigateToAuthOrAccount = useCallback(
+    (targetPath: string) => {
+      closeSolutionDetail();
+      closeStandardDetail();
+      closeWhatIsAStandard();
+      setMobileMenuOpen(false);
+      closeMegaMenu();
+      setIsHeaderHovered(false);
+      if (typeof window !== 'undefined') {
+        window.history.pushState({}, '', targetPath);
+        window.dispatchEvent(new PopStateEvent('popstate'));
+        window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+      }
+    },
+    [closeMegaMenu, closeSolutionDetail, closeStandardDetail, closeWhatIsAStandard]
+  );
+
   const [currentPathname, setCurrentPathname] = useState<string>(() =>
     typeof window !== 'undefined' ? normalizeNavbarPathname(window.location.pathname) : '/'
   );
@@ -831,10 +872,14 @@ export const MegaMenuNavbar: React.FC = () => {
       : 'opacity-60 hover:opacity-100 transition-opacity duration-150';
   };
 
+  const authTargetHref = authUser ? '/account' : '/auth/login';
+
   return (
     <>
       <header
         id="header"
+        data-tie-locale={locale}
+        data-tie-editorial="true"
         data-lenis-prevent
         onMouseEnter={handleHeaderMouseEnter}
         onMouseLeave={handleHeaderMouseLeave}
@@ -858,46 +903,109 @@ export const MegaMenuNavbar: React.FC = () => {
         }`}
       >
         {/* Top Navbar Row (HUTS height: ~86px, padding py-6 px-[clamp(1.5rem,3.75587vw+0.619718rem,4rem)]) */}
-        <div className="w-full py-6 px-[clamp(1.5rem,3.75587vw+0.619718rem,4rem)] flex items-center justify-between">
-          
-          {/* Brand Logo (Bold geometric SVG: "TIE", height 36px) */}
-          <a
-            href="/"
-            aria-label="TIE"
-            onClick={(e) => {
-              if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
-                return;
-              }
-              e.preventDefault();
-              if (typeof window !== 'undefined' && window.location.pathname !== '/') {
-                window.history.pushState({}, '', '/');
-                window.dispatchEvent(new PopStateEvent('popstate'));
-              }
-              scrollToSection('', 'home');
-            }}
-            className={`cursor-pointer inline-flex items-center shrink-0 transition-colors duration-200 ${
-              isDarkText ? 'text-[#1E1414]' : 'text-[#FAF7ED]'
-            }`}
-          >
-            <svg
-              viewBox="0 0 71 36"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-              aria-hidden="true"
-              className="h-[30px] md:h-[36px] w-auto block transition-colors duration-200"
+        <div className="w-full py-6 px-[clamp(1.5rem,3.75587vw+0.619718rem,4rem)] flex items-center justify-between gap-4">
+          {/* Left Group: Brand Logo + Bare Minimalist Locale & Account Entry (Desktop) */}
+          <div className="flex items-center gap-4 xl:gap-5 shrink-0">
+            {/* Brand Logo (Bold geometric SVG: "TIE", height 36px) */}
+            <a
+              href="/"
+              aria-label="TIE"
+              onClick={(e) => {
+                if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
+                  return;
+                }
+                e.preventDefault();
+                if (typeof window !== 'undefined' && window.location.pathname !== '/') {
+                  window.history.pushState({}, '', '/');
+                  window.dispatchEvent(new PopStateEvent('popstate'));
+                }
+                scrollToSection('', 'home');
+              }}
+              className={`cursor-pointer inline-flex items-center shrink-0 transition-colors duration-200 ${
+                isDarkText ? 'text-[#1E1414]' : 'text-[#FAF7ED]'
+              }`}
             >
-              <path d="M0 0H26V8H17.6V36H8.4V8H0V0Z" fill="currentColor" />
-              <path d="M30 0H39.2V36H30V0Z" fill="currentColor" />
-              <path d="M45 0H71V7.8H54.2V14.1H68.5V21.5H54.2V28.2H71V36H45V0Z" fill="currentColor" />
-            </svg>
-          </a>
+              <svg
+                viewBox="0 0 71 36"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+                className="h-[30px] md:h-[36px] w-auto block transition-colors duration-200"
+              >
+                <path d="M0 0H26V8H17.6V36H8.4V8H0V0Z" fill="currentColor" />
+                <path d="M30 0H39.2V36H30V0Z" fill="currentColor" />
+                <path d="M45 0H71V7.8H54.2V14.1H68.5V21.5H54.2V28.2H71V36H45V0Z" fill="currentColor" />
+              </svg>
+            </a>
+
+            {/* Minimalist borderless VI / EN · Sign In / My Dossier cluster on desktop */}
+            <div
+              className={`hidden lg:inline-flex items-center gap-2.5 font-sans text-[13px] leading-none tracking-[0.01em] select-none transition-colors duration-200 ${
+                isDarkText ? 'text-[#1E1414]' : 'text-[#FAF7ED]'
+              }`}
+            >
+              <span aria-hidden="true" className="opacity-35 font-light">
+                |
+              </span>
+              <div
+                role="group"
+                aria-label={navCopy.languageLabel}
+                className="inline-flex items-center gap-1"
+              >
+                <button
+                  type="button"
+                  aria-pressed={locale === 'vi'}
+                  onMouseEnter={handleNonDropdownHover}
+                  onClick={() => setLocale('vi')}
+                  className={`cursor-pointer bg-transparent border-0 p-0.5 text-current transition-opacity duration-150 ${
+                    locale === 'vi'
+                      ? 'opacity-100 font-semibold'
+                      : 'opacity-70 hover:opacity-100 font-normal'
+                  }`}
+                >
+                  VI
+                </button>
+                <span aria-hidden="true" className="opacity-40">
+                  /
+                </span>
+                <button
+                  type="button"
+                  aria-pressed={locale === 'en'}
+                  onMouseEnter={handleNonDropdownHover}
+                  onClick={() => setLocale('en')}
+                  className={`cursor-pointer bg-transparent border-0 p-0.5 text-current transition-opacity duration-150 ${
+                    locale === 'en'
+                      ? 'opacity-100 font-semibold'
+                      : 'opacity-70 hover:opacity-100 font-normal'
+                  }`}
+                >
+                  EN
+                </button>
+              </div>
+              <span aria-hidden="true" className="opacity-45">
+                ·
+              </span>
+              <a
+                href={authTargetHref}
+                onMouseEnter={handleNonDropdownHover}
+                onClick={(e) => {
+                  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
+                    return;
+                  }
+                  e.preventDefault();
+                  navigateToAuthOrAccount(authTargetHref);
+                }}
+                className="opacity-75 hover:opacity-100 font-normal no-underline text-current transition-opacity duration-150 py-0.5 whitespace-nowrap"
+              >
+                {authUser ? navCopy.myDossier : navCopy.signIn}
+              </a>
+            </div>
+          </div>
 
           {/* Right Group: Navigation Links & CTA Button gathered together */}
-          <div className="flex items-center gap-x-[clamp(1.125rem,0.9rem+0.8vw,1.75rem)] ml-auto">
-            
+          <div className="flex items-center gap-x-[clamp(1rem,0.9rem+0.8vw,1.75rem)] ml-auto">
             {/* Desktop Navigation Links (HUTS typography: 14px leading-none font-normal, uniform 24px gap) */}
-            <nav className="hidden lg:flex items-center gap-6 font-sans text-[14px] leading-none font-normal">
-              
+            <nav className="hidden lg:flex items-center gap-4 xl:gap-6 font-sans text-[14px] leading-none font-normal">
               {/* 1. Housing Solutions + (Hover-intent + Click toggle) */}
               <div
                 className="relative"
@@ -907,13 +1015,13 @@ export const MegaMenuNavbar: React.FC = () => {
                   type="button"
                   aria-expanded={activeMenu === 'solutions'}
                   onClick={() => handleToggleMenu('solutions')}
-                  className={`py-2 flex items-center gap-x-2.5 cursor-pointer transition-colors duration-150 ease-[cubic-bezier(0.33,1,0.68,1)] ${
+                  className={`py-2 flex items-center gap-x-2 whitespace-nowrap cursor-pointer transition-colors duration-150 ease-[cubic-bezier(0.33,1,0.68,1)] ${
                     isDarkText
                       ? 'text-[#1E1414] hover:text-[#0C310A]'
                       : 'text-[#FAF7ED] hover:text-white'
                   } ${getItemOpacityClass('solutions')}`}
                 >
-                  <span>Housing Solutions</span>
+                  <span>{navCopy.housingSolutions}</span>
                   <span
                     aria-hidden="true"
                     className={`inline-flex items-center justify-center w-3 h-3 shrink-0 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
@@ -937,13 +1045,13 @@ export const MegaMenuNavbar: React.FC = () => {
                   type="button"
                   aria-expanded={activeMenu === 'standards'}
                   onClick={() => handleToggleMenu('standards')}
-                  className={`py-2 flex items-center gap-x-2.5 cursor-pointer transition-colors duration-150 ease-[cubic-bezier(0.33,1,0.68,1)] ${
+                  className={`py-2 flex items-center gap-x-2 whitespace-nowrap cursor-pointer transition-colors duration-150 ease-[cubic-bezier(0.33,1,0.68,1)] ${
                     isDarkText
                       ? 'text-[#1E1414] hover:text-[#0C310A]'
                       : 'text-[#FAF7ED] hover:text-white'
                   } ${getItemOpacityClass('standards')}`}
                 >
-                  <span>Standards</span>
+                  <span>{navCopy.standards}</span>
                   <span
                     aria-hidden="true"
                     className={`inline-flex items-center justify-center w-3 h-3 shrink-0 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
@@ -967,13 +1075,13 @@ export const MegaMenuNavbar: React.FC = () => {
                   type="button"
                   aria-expanded={activeMenu === 'how-it-works'}
                   onClick={() => handleToggleMenu('how-it-works')}
-                  className={`py-2 flex items-center gap-x-2.5 cursor-pointer transition-colors duration-150 ease-[cubic-bezier(0.33,1,0.68,1)] ${
+                  className={`py-2 flex items-center gap-x-2 whitespace-nowrap cursor-pointer transition-colors duration-150 ease-[cubic-bezier(0.33,1,0.68,1)] ${
                     isDarkText
                       ? 'text-[#1E1414] hover:text-[#0C310A]'
                       : 'text-[#FAF7ED] hover:text-white'
                   } ${getItemOpacityClass('how-it-works')}`}
                 >
-                  <span>How It Works</span>
+                  <span>{navCopy.howItWorks}</span>
                   <span
                     aria-hidden="true"
                     className={`inline-flex items-center justify-center w-3 h-3 shrink-0 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
@@ -994,13 +1102,13 @@ export const MegaMenuNavbar: React.FC = () => {
                   type="button"
                   onMouseEnter={handleNonDropdownHover}
                   onClick={navigateToPortfolio}
-                  className={`py-2 flex items-center cursor-pointer transition-colors duration-150 ease-[cubic-bezier(0.33,1,0.68,1)] ${
+                  className={`py-2 flex items-center whitespace-nowrap cursor-pointer transition-colors duration-150 ease-[cubic-bezier(0.33,1,0.68,1)] ${
                     isDarkText
                       ? 'text-[#1E1414] hover:text-[#0C310A]'
                       : 'text-[#FAF7ED] hover:text-white'
                   } ${getItemOpacityClass('portfolio')}`}
                 >
-                  <span>Portfolio</span>
+                  <span>{navCopy.portfolio}</span>
                 </button>
               </div>
 
@@ -1013,13 +1121,13 @@ export const MegaMenuNavbar: React.FC = () => {
                   type="button"
                   aria-expanded={activeMenu === 'resources'}
                   onClick={() => handleToggleMenu('resources')}
-                  className={`py-2 flex items-center gap-x-2.5 cursor-pointer transition-colors duration-150 ease-[cubic-bezier(0.33,1,0.68,1)] ${
+                  className={`py-2 flex items-center gap-x-2 whitespace-nowrap cursor-pointer transition-colors duration-150 ease-[cubic-bezier(0.33,1,0.68,1)] ${
                     isDarkText
                       ? 'text-[#1E1414] hover:text-[#0C310A]'
                       : 'text-[#FAF7ED] hover:text-white'
                   } ${getItemOpacityClass('resources')}`}
                 >
-                  <span>Resources</span>
+                  <span>{navCopy.resources}</span>
                   <span
                     aria-hidden="true"
                     className={`inline-flex items-center justify-center w-3 h-3 shrink-0 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
@@ -1033,7 +1141,6 @@ export const MegaMenuNavbar: React.FC = () => {
                   </span>
                 </button>
               </div>
-
             </nav>
 
             {/* Right CTA Button: Signature Soft Lime Pill Button with Scribble Fill Hover */}
@@ -1049,15 +1156,15 @@ export const MegaMenuNavbar: React.FC = () => {
                 e.preventDefault();
                 navigateToGetStarted();
               }}
-              className="shrink-0 h-[38px] text-[14px] leading-none font-normal rounded-[104px]"
+              className="shrink-0 h-[38px] text-[14px] leading-none font-normal rounded-[104px] whitespace-nowrap"
             >
-              Get Started
+              {navCopy.getStarted}
             </HutsButton>
 
             {/* Mobile Hamburger Toggle */}
             <button
               type="button"
-              aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              aria-label={mobileMenuOpen ? navCopy.closeMenuAria : navCopy.openMenuAria}
               aria-expanded={mobileMenuOpen}
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               className={`p-2 rounded-lg lg:hidden transition-colors ${
@@ -1068,9 +1175,7 @@ export const MegaMenuNavbar: React.FC = () => {
             >
               {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
             </button>
-
           </div>
-
         </div>
 
         {/* Full-width MegaMenu Dropdown Panels: Chuyển cảnh 2 pha + Co giãn chiều cao mượt chuẩn HUTS */}
@@ -1106,38 +1211,43 @@ export const MegaMenuNavbar: React.FC = () => {
               {/* 1. HOUSING SOLUTIONS: 8 Archetypes */}
               {renderedMenu === 'solutions' && (
                 <div className="grid grid-cols-1 md:grid-cols-2 min-[1100px]:grid-cols-3 gap-x-8 gap-y-7">
-                  {HOUSING_SOLUTIONS_ITEMS.map((item) => (
-                    <a
-                      key={item.slug}
-                      href={`/housing-solutions/${item.slug}`}
-                      onClick={(e) => {
-                        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
-                          return;
-                        }
-                        e.preventDefault();
-                        handleSolutionSelect(item.slug);
-                      }}
-                      className="group grid grid-cols-[100px_1fr] gap-x-6 gap-y-2 items-start text-[#1E1414] no-underline cursor-pointer"
-                    >
-                      <figure className="w-[100px] h-[100px] shrink-0 rounded-[16px] bg-[#FFFDF6] border border-[#D0D4C8] overflow-hidden transition-colors duration-200 ease-[cubic-bezier(0.33,1,0.68,1)] group-hover:bg-[#D5E798] flex items-center justify-center">
-                        <img
-                          src={optimizeMegaMenuSanityUrl(item.image)}
-                          alt={item.title}
-                          className="w-[65%] h-[65%] object-contain select-none pointer-events-none"
-                          loading="eager"
-                          decoding="async"
-                        />
-                      </figure>
-                      <div className="flex flex-col justify-center min-h-[100px] gap-1.5">
-                        <span className="font-serif font-normal text-[20px] leading-[1.2] tracking-[-0.4px] text-[#1E1414] transition-colors duration-200 group-hover:text-[#57772E]">
-                          {item.title}
-                        </span>
-                        <p className="font-sans font-normal text-[clamp(0.875rem,0.830986rem+0.187793vw,1rem)] leading-[clamp(1.225rem,1.12817rem+0.413146vw,1.5rem)] text-[#664A42]">
-                          {item.byline}
-                        </p>
-                      </div>
-                    </a>
-                  ))}
+                  {HOUSING_SOLUTIONS_ITEMS.map((item) => {
+                    const localized = MEGA_SOLUTIONS_I18N[item.slug];
+                    const itemTitle = localized ? localized.title[locale] : item.title;
+                    const itemByline = localized ? localized.byline[locale] : item.byline;
+                    return (
+                      <a
+                        key={item.slug}
+                        href={`/housing-solutions/${item.slug}`}
+                        onClick={(e) => {
+                          if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
+                            return;
+                          }
+                          e.preventDefault();
+                          handleSolutionSelect(item.slug);
+                        }}
+                        className="group grid grid-cols-[100px_1fr] gap-x-6 gap-y-2 items-start text-[#1E1414] no-underline cursor-pointer"
+                      >
+                        <figure className="w-[100px] h-[100px] shrink-0 rounded-[16px] bg-[#FFFDF6] border border-[#D0D4C8] overflow-hidden transition-colors duration-200 ease-[cubic-bezier(0.33,1,0.68,1)] group-hover:bg-[#D5E798] flex items-center justify-center">
+                          <img
+                            src={optimizeMegaMenuSanityUrl(item.image)}
+                            alt={itemTitle}
+                            className="w-[65%] h-[65%] object-contain select-none pointer-events-none"
+                            loading="eager"
+                            decoding="async"
+                          />
+                        </figure>
+                        <div className="flex flex-col justify-center min-h-[100px] gap-1.5">
+                          <span className="font-serif font-normal text-[20px] leading-[1.2] tracking-[-0.4px] text-[#1E1414] transition-colors duration-200 group-hover:text-[#57772E]">
+                            {itemTitle}
+                          </span>
+                          <p className="font-sans font-normal text-[clamp(0.875rem,0.830986rem+0.187793vw,1rem)] leading-[clamp(1.225rem,1.12817rem+0.413146vw,1.5rem)] text-[#664A42]">
+                            {itemByline}
+                          </p>
+                        </div>
+                      </a>
+                    );
+                  })}
                 </div>
               )}
 
@@ -1145,6 +1255,9 @@ export const MegaMenuNavbar: React.FC = () => {
               {renderedMenu === 'standards' && (
                 <div className="grid grid-cols-1 md:grid-cols-2 min-[1100px]:grid-cols-3 gap-x-8 gap-y-7">
                   {STANDARDS_ITEMS.map((item) => {
+                    const localized = MEGA_STANDARDS_I18N[item.slug];
+                    const itemTitle = localized ? localized.title[locale] : item.title;
+                    const itemByline = localized ? localized.byline[locale] : item.byline;
                     const itemHref =
                       item.slug === 'what-is-a-standard'
                         ? '/what-is-a-standard'
@@ -1165,7 +1278,7 @@ export const MegaMenuNavbar: React.FC = () => {
                         <figure className="w-[100px] h-[100px] shrink-0 rounded-[16px] bg-[#FFFDF6] border border-[#D0D4C8] overflow-hidden transition-colors duration-200 ease-[cubic-bezier(0.33,1,0.68,1)] group-hover:bg-[#D5E798]">
                           <img
                             src={optimizeMegaMenuSanityUrl(item.image)}
-                            alt={item.title}
+                            alt={itemTitle}
                             className="w-full h-full object-cover select-none pointer-events-none"
                             loading="eager"
                             decoding="async"
@@ -1173,10 +1286,10 @@ export const MegaMenuNavbar: React.FC = () => {
                         </figure>
                         <div className="flex flex-col justify-center min-h-[100px] gap-1.5">
                           <span className="font-serif font-normal text-[20px] leading-[1.2] tracking-[-0.4px] text-[#1E1414] transition-colors duration-200 group-hover:text-[#57772E]">
-                            {item.title}
+                            {itemTitle}
                           </span>
                           <p className="font-sans font-normal text-[clamp(0.875rem,0.830986rem+0.187793vw,1rem)] leading-[clamp(1.225rem,1.12817rem+0.413146vw,1.5rem)] text-[#664A42]">
-                            {item.byline}
+                            {itemByline}
                           </p>
                         </div>
                       </a>
@@ -1189,6 +1302,9 @@ export const MegaMenuNavbar: React.FC = () => {
               {renderedMenu === 'how-it-works' && (
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-7 max-w-[960px] mx-auto">
                   {HOW_IT_WORKS_ITEMS.map((item) => {
+                    const localized = MEGA_HOW_IT_WORKS_I18N[item.slug];
+                    const itemTitle = localized ? localized.title[locale] : item.title;
+                    const itemByline = localized ? localized.byline[locale] : item.byline;
                     const targetPath =
                       item.slug === 'our-services' ? '/our-services' : '/the-tie-approach';
                     return (
@@ -1214,7 +1330,7 @@ export const MegaMenuNavbar: React.FC = () => {
                         <figure className="w-[100px] h-[100px] shrink-0 rounded-[16px] bg-[#FFFDF6] border border-[#D0D4C8] overflow-hidden transition-colors duration-200 ease-[cubic-bezier(0.33,1,0.68,1)] group-hover:bg-[#D5E798] flex items-center justify-center">
                           <img
                             src={optimizeMegaMenuSanityUrl(item.image)}
-                            alt={item.title}
+                            alt={itemTitle}
                             className="w-[65%] h-[65%] object-contain select-none pointer-events-none"
                             loading="eager"
                             decoding="async"
@@ -1222,10 +1338,10 @@ export const MegaMenuNavbar: React.FC = () => {
                         </figure>
                         <div className="flex flex-col justify-center min-h-[100px] gap-1.5">
                           <span className="font-serif font-normal text-[20px] leading-[1.2] tracking-[-0.4px] text-[#1E1414] transition-colors duration-200 group-hover:text-[#57772E]">
-                            {item.title}
+                            {itemTitle}
                           </span>
                           <p className="font-sans font-normal text-[clamp(0.875rem,0.830986rem+0.187793vw,1rem)] leading-[clamp(1.225rem,1.12817rem+0.413146vw,1.5rem)] text-[#664A42]">
-                            {item.byline}
+                            {itemByline}
                           </p>
                         </div>
                       </a>
@@ -1237,67 +1353,72 @@ export const MegaMenuNavbar: React.FC = () => {
               {/* 4. RESOURCES: 6 items (3x2 horizontal grid matching HUTS) */}
               {renderedMenu === 'resources' && (
                 <div className="grid grid-cols-1 md:grid-cols-2 min-[1100px]:grid-cols-3 gap-x-8 gap-y-7">
-                  {RESOURCES_ITEMS.map((item) => (
-                    <a
-                      key={item.slug}
-                      href={item.href}
-                      onClick={(e) => {
-                        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
-                          return;
-                        }
-                        e.preventDefault();
-                        if (item.slug === 'the-field-report') {
-                          navigateToFieldReport();
-                        } else if (item.slug === 'tie-guides') {
-                          navigateToGuides();
-                        } else if (item.slug === 'development-opportunities') {
-                          navigateToDevelopments();
-                        } else {
-                          let targetPath = item.href;
-                          if (item.slug === 'space-planner' && typeof window !== 'undefined') {
-                            let hasAuth = false;
-                            try {
-                              hasAuth = Boolean(window.localStorage.getItem('tie_auth_user'));
-                            } catch {
-                              hasAuth = false;
+                  {RESOURCES_ITEMS.map((item) => {
+                    const localized = MEGA_RESOURCES_I18N[item.slug];
+                    const itemTitle = localized ? localized.title[locale] : item.title;
+                    const itemByline = localized ? localized.byline[locale] : item.byline;
+                    return (
+                      <a
+                        key={item.slug}
+                        href={item.href}
+                        onClick={(e) => {
+                          if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
+                            return;
+                          }
+                          e.preventDefault();
+                          if (item.slug === 'the-field-report') {
+                            navigateToFieldReport();
+                          } else if (item.slug === 'tie-guides') {
+                            navigateToGuides();
+                          } else if (item.slug === 'development-opportunities') {
+                            navigateToDevelopments();
+                          } else {
+                            let targetPath = item.href;
+                            if (item.slug === 'space-planner' && typeof window !== 'undefined') {
+                              let hasAuth = false;
+                              try {
+                                hasAuth = Boolean(window.localStorage.getItem('tie_auth_user'));
+                              } catch {
+                                hasAuth = false;
+                              }
+                              if (!hasAuth) {
+                                targetPath = '/auth/register?return_to=%2Fspace-planner';
+                              }
                             }
-                            if (!hasAuth) {
-                              targetPath = '/auth/register?return_to=%2Fspace-planner';
+                            closeSolutionDetail();
+                            closeStandardDetail();
+                            closeWhatIsAStandard();
+                            setMobileMenuOpen(false);
+                            closeMegaMenu();
+                            setIsHeaderHovered(false);
+                            if (typeof window !== 'undefined') {
+                              window.history.pushState({}, '', targetPath);
+                              window.dispatchEvent(new PopStateEvent('popstate'));
                             }
                           }
-                          closeSolutionDetail();
-                          closeStandardDetail();
-                          closeWhatIsAStandard();
-                          setMobileMenuOpen(false);
-                          closeMegaMenu();
-                          setIsHeaderHovered(false);
-                          if (typeof window !== 'undefined') {
-                            window.history.pushState({}, '', targetPath);
-                            window.dispatchEvent(new PopStateEvent('popstate'));
-                          }
-                        }
-                      }}
-                      className="group grid grid-cols-[100px_1fr] gap-x-6 gap-y-2 items-start text-[#1E1414] no-underline cursor-pointer"
-                    >
-                      <figure className="w-[100px] h-[100px] shrink-0 rounded-[16px] bg-[#FFFDF6] border border-[#D0D4C8] overflow-hidden transition-colors duration-200 ease-[cubic-bezier(0.33,1,0.68,1)] group-hover:bg-[#D5E798] flex items-center justify-center m-0">
-                        <img
-                          src={optimizeMegaMenuSanityUrl(item.image)}
-                          alt={item.title}
-                          className="w-[65%] h-[65%] object-contain select-none pointer-events-none"
-                          loading="eager"
-                          decoding="async"
-                        />
-                      </figure>
-                      <div className="flex flex-col justify-center min-h-[100px] gap-1.5">
-                        <span className="font-serif font-normal text-[20px] leading-[1.2] tracking-[-0.4px] text-[#1E1414] transition-colors duration-200 group-hover:text-[#57772E]">
-                          {item.title}
-                        </span>
-                        <p className="font-sans font-normal text-[clamp(0.875rem,0.830986rem+0.187793vw,1rem)] leading-[clamp(1.225rem,1.12817rem+0.413146vw,1.5rem)] text-[#664A42]">
-                          {item.byline}
-                        </p>
-                      </div>
-                    </a>
-                  ))}
+                        }}
+                        className="group grid grid-cols-[100px_1fr] gap-x-6 gap-y-2 items-start text-[#1E1414] no-underline cursor-pointer"
+                      >
+                        <figure className="w-[100px] h-[100px] shrink-0 rounded-[16px] bg-[#FFFDF6] border border-[#D0D4C8] overflow-hidden transition-colors duration-200 ease-[cubic-bezier(0.33,1,0.68,1)] group-hover:bg-[#D5E798] flex items-center justify-center m-0">
+                          <img
+                            src={optimizeMegaMenuSanityUrl(item.image)}
+                            alt={itemTitle}
+                            className="w-[65%] h-[65%] object-contain select-none pointer-events-none"
+                            loading="eager"
+                            decoding="async"
+                          />
+                        </figure>
+                        <div className="flex flex-col justify-center min-h-[100px] gap-1.5">
+                          <span className="font-serif font-normal text-[20px] leading-[1.2] tracking-[-0.4px] text-[#1E1414] transition-colors duration-200 group-hover:text-[#57772E]">
+                            {itemTitle}
+                          </span>
+                          <p className="font-sans font-normal text-[clamp(0.875rem,0.830986rem+0.187793vw,1rem)] leading-[clamp(1.225rem,1.12817rem+0.413146vw,1.5rem)] text-[#664A42]">
+                            {itemByline}
+                          </p>
+                        </div>
+                      </a>
+                    );
+                  })}
                 </div>
               )}
             </div>

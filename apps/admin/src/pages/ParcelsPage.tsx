@@ -18,6 +18,7 @@ import {
 } from '../api/types';
 import { AdminPagination } from '../components/AdminPagination';
 import { AdminParcelMapPicker } from '../components/AdminParcelMapPicker';
+import { ADMIN_I18N, useAdminLocale } from '../i18n';
 
 export interface ParcelsPageProps {
   onMutated?: () => void;
@@ -88,6 +89,8 @@ function parcelToFormState(p: AdminParcelItem): ParcelFormState {
 }
 
 export const ParcelsPage: React.FC<ParcelsPageProps> = ({ onMutated }) => {
+  const { locale } = useAdminLocale();
+  const copy = ADMIN_I18N[locale].parcels;
   const [regionCode, setRegionCode] = useState('');
   const [searchInput, setSearchInput] = useState('');
   const [appliedQuery, setAppliedQuery] = useState('');
@@ -135,13 +138,11 @@ export const ParcelsPage: React.FC<ParcelsPageProps> = ({ onMutated }) => {
       setItems(res.items);
       setMeta(res.meta);
     } catch (err) {
-      setError(
-        err instanceof Error ? err.message : 'Failed to load GIS land parcels.'
-      );
+      setError(err instanceof Error ? err.message : copy.loadError);
     } finally {
       setLoading(false);
     }
-  }, [regionCode, appliedQuery, includeCustom, page, limit]);
+  }, [regionCode, appliedQuery, includeCustom, page, limit, copy.loadError]);
 
   useEffect(() => {
     void loadParcels();
@@ -180,12 +181,12 @@ export const ParcelsPage: React.FC<ParcelsPageProps> = ({ onMutated }) => {
       try {
         const parsed = JSON.parse(form.boundaryGeoJsonText.trim());
         if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
-          setFormError('Custom boundaryGeoJson must be a valid GeoJSON Polygon object.');
+          setFormError(copy.invalidGeoJsonObject);
           return;
         }
         parsedBoundary = parsed as Record<string, unknown>;
       } catch {
-        setFormError('Invalid JSON syntax in Custom boundaryGeoJson field.');
+        setFormError(copy.invalidGeoJsonSyntax);
         return;
       }
     }
@@ -214,20 +215,16 @@ export const ParcelsPage: React.FC<ParcelsPageProps> = ({ onMutated }) => {
     try {
       if (editingParcel) {
         await adminApi.updateParcel(editingParcel.id, payload);
-        setNotice(
-          `Updated parcel ${payload.parcelCode} and resynchronized PostGIS geometry.`
-        );
+        setNotice(copy.updatedNotice(payload.parcelCode));
       } else {
         await adminApi.createParcel(payload);
-        setNotice(
-          `Created catalog parcel ${payload.parcelCode} with PostGIS Point & Polygon.`
-        );
+        setNotice(copy.createdNotice(payload.parcelCode));
       }
       setEditorOpen(false);
       await loadParcels();
       onMutated?.();
     } catch (err) {
-      setFormError(err instanceof Error ? err.message : 'Failed to save land parcel.');
+      setFormError(err instanceof Error ? err.message : copy.saveError);
     } finally {
       setSaving(false);
     }
@@ -239,14 +236,12 @@ export const ParcelsPage: React.FC<ParcelsPageProps> = ({ onMutated }) => {
     setDeleteError(null);
     try {
       await adminApi.deleteParcel(deletingTarget.id);
-      setNotice(`Deleted catalog parcel ${deletingTarget.parcelCode}.`);
+      setNotice(copy.deletedNotice(deletingTarget.parcelCode));
       setDeletingTarget(null);
       await loadParcels();
       onMutated?.();
     } catch (err) {
-      setDeleteError(
-        err instanceof Error ? err.message : 'Failed to delete land parcel.'
-      );
+      setDeleteError(err instanceof Error ? err.message : copy.deleteError);
     } finally {
       setDeleting(false);
     }
@@ -261,7 +256,7 @@ export const ParcelsPage: React.FC<ParcelsPageProps> = ({ onMutated }) => {
       <div className="rounded-2xl border border-[#E5E0D5] bg-white p-4 flex flex-col xl:flex-row xl:items-center xl:justify-between gap-3">
         <div className="flex flex-wrap items-center gap-3">
           <select
-            aria-label="Filter parcels by region"
+            aria-label={copy.filterRegionAria}
             value={regionCode}
             onChange={(e) => {
               setRegionCode(e.target.value);
@@ -269,7 +264,7 @@ export const ParcelsPage: React.FC<ParcelsPageProps> = ({ onMutated }) => {
             }}
             className="rounded-xl border border-[#E5E0D5] bg-[#FAF8F1] px-3.5 py-2 text-xs font-medium text-[#182218] focus:border-[#0C310A] focus:bg-white focus:outline-none cursor-pointer"
           >
-            <option value="">All Regions</option>
+            <option value="">{copy.allRegions}</option>
             {ADMIN_REGION_OPTIONS.map((r) => (
               <option key={r.code} value={r.code}>
                 {r.label}
@@ -287,7 +282,7 @@ export const ParcelsPage: React.FC<ParcelsPageProps> = ({ onMutated }) => {
               }}
               className="h-4 w-4 rounded border-[#E5E0D5] accent-[#0C310A]"
             />
-            <span>Include custom ad-hoc pins</span>
+            <span>{copy.includeCustom}</span>
           </label>
         </div>
 
@@ -299,7 +294,7 @@ export const ParcelsPage: React.FC<ParcelsPageProps> = ({ onMutated }) => {
                 type="text"
                 value={searchInput}
                 onChange={(e) => setSearchInput(e.target.value)}
-                placeholder="Search code or Vietnamese title..."
+                placeholder={copy.searchPlaceholder}
                 className="w-full rounded-xl border border-[#E5E0D5] bg-[#FAF8F1] pl-9 pr-3.5 py-2 text-xs text-[#182218] placeholder:text-[#5C655B]/70 focus:border-[#0C310A] focus:bg-white focus:outline-none"
               />
             </div>
@@ -307,7 +302,7 @@ export const ParcelsPage: React.FC<ParcelsPageProps> = ({ onMutated }) => {
               type="submit"
               className="rounded-xl border border-[#E5E0D5] bg-[#FAF8F1] hover:bg-[#EEF6DA] px-3.5 py-2 text-xs font-semibold text-[#182218] cursor-pointer"
             >
-              Filter
+              {copy.filterBtn}
             </button>
           </form>
 
@@ -317,7 +312,7 @@ export const ParcelsPage: React.FC<ParcelsPageProps> = ({ onMutated }) => {
             className="inline-flex items-center gap-1.5 rounded-xl bg-[#0C310A] hover:bg-[#164513] px-4 py-2 text-xs font-semibold text-white transition-colors cursor-pointer"
           >
             <Plus className="h-4 w-4 text-[#CBE282]" />
-            <span>Add Land Parcel</span>
+            <span>{copy.addParcelBtn}</span>
           </button>
         </div>
       </div>
@@ -327,7 +322,7 @@ export const ParcelsPage: React.FC<ParcelsPageProps> = ({ onMutated }) => {
           <span>{notice}</span>
           <button
             type="button"
-            aria-label="Dismiss notification"
+            aria-label={copy.dismissNoticeAria}
             onClick={() => setNotice(null)}
             className="text-[#0C310A] hover:opacity-70 cursor-pointer"
           >
@@ -351,13 +346,13 @@ export const ParcelsPage: React.FC<ParcelsPageProps> = ({ onMutated }) => {
           <table className="w-full text-left border-collapse min-w-[880px]">
             <thead>
               <tr className="border-b border-[#E5E0D5] bg-[#FAF8F1] text-xs uppercase tracking-wider font-semibold text-[#5C655B]">
-                <th className="px-4 py-3">Parcel Code &amp; Name</th>
-                <th className="px-4 py-3">Region</th>
-                <th className="px-4 py-3">Area / Slope</th>
-                <th className="px-4 py-3">NDVI / Road</th>
-                <th className="px-4 py-3">PostGIS WGS84</th>
-                <th className="px-4 py-3">Evals</th>
-                <th className="px-4 py-3 text-right">Actions</th>
+                <th className="px-4 py-3">{copy.colCodeName}</th>
+                <th className="px-4 py-3">{copy.colRegion}</th>
+                <th className="px-4 py-3">{copy.colAreaSlope}</th>
+                <th className="px-4 py-3">{copy.colNdviRoad}</th>
+                <th className="px-4 py-3">{copy.colPostGis}</th>
+                <th className="px-4 py-3">{copy.colEvals}</th>
+                <th className="px-4 py-3 text-right">{copy.colActions}</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-[#E5E0D5]/70 text-[13.5px]">
@@ -365,13 +360,13 @@ export const ParcelsPage: React.FC<ParcelsPageProps> = ({ onMutated }) => {
                 <tr>
                   <td colSpan={7} className="px-4 py-12 text-center text-xs text-[#5C655B]">
                     <Loader2 className="h-5 w-5 animate-spin mx-auto mb-2 text-[#2F5D28]" />
-                    Loading PostGIS land parcels...
+                    {copy.loading}
                   </td>
                 </tr>
               ) : items.length === 0 ? (
                 <tr>
                   <td colSpan={7} className="px-4 py-12 text-center text-xs text-[#5C655B]">
-                    No land parcels match the current filter.
+                    {copy.empty}
                   </td>
                 </tr>
               ) : (
@@ -403,7 +398,7 @@ export const ParcelsPage: React.FC<ParcelsPageProps> = ({ onMutated }) => {
                         NDVI {p.ndvi.toFixed(2)}
                       </p>
                       <p className="font-mono text-xs tabular-nums text-[#5C655B]">
-                        Road {Math.round(p.distRoadM)}m
+                        {copy.roadPrefix} {Math.round(p.distRoadM)}m
                       </p>
                     </td>
                     <td className="px-4 py-3 whitespace-nowrap">
@@ -411,7 +406,7 @@ export const ParcelsPage: React.FC<ParcelsPageProps> = ({ onMutated }) => {
                         {p.latitude.toFixed(4)}, {p.longitude.toFixed(4)}
                       </p>
                       <p className="text-xs font-medium text-[#2F5D28]">
-                        {p.boundaryGeoJson ? 'Polygon 4326' : 'Point Only'}
+                        {p.boundaryGeoJson ? copy.polygon4326 : copy.pointOnly}
                       </p>
                     </td>
                     <td className="px-4 py-3 whitespace-nowrap font-mono text-xs font-semibold tabular-nums text-[#182218]">
@@ -423,7 +418,7 @@ export const ParcelsPage: React.FC<ParcelsPageProps> = ({ onMutated }) => {
                           href={webEvaluatorUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          title="Open in WebGIS Evaluator"
+                          title={copy.openWebGisTitle}
                           className="inline-flex items-center justify-center rounded-lg border border-[#E5E0D5] bg-[#FAF8F1] p-1.5 text-[#182218] hover:bg-[#EEF6DA]"
                         >
                           <ExternalLink className="h-3.5 w-3.5" />
@@ -434,7 +429,7 @@ export const ParcelsPage: React.FC<ParcelsPageProps> = ({ onMutated }) => {
                           className="inline-flex items-center gap-1 rounded-lg border border-[#E5E0D5] bg-[#FAF8F1] hover:bg-[#EEF6DA] px-2.5 py-1.5 text-xs font-semibold text-[#182218] cursor-pointer"
                         >
                           <Edit3 className="h-3.5 w-3.5 text-[#2F5D28]" />
-                          <span>Edit</span>
+                          <span>{copy.editBtn}</span>
                         </button>
                         <button
                           type="button"
@@ -445,7 +440,7 @@ export const ParcelsPage: React.FC<ParcelsPageProps> = ({ onMutated }) => {
                           className="inline-flex items-center gap-1 rounded-lg border border-[#B4432C]/25 bg-white hover:bg-[#FDE8E4] px-2.5 py-1.5 text-xs font-semibold text-[#9B2C1B] cursor-pointer"
                         >
                           <Trash2 className="h-3.5 w-3.5" />
-                          <span>Delete</span>
+                          <span>{copy.deleteBtn}</span>
                         </button>
                       </div>
                     </td>
@@ -473,7 +468,7 @@ export const ParcelsPage: React.FC<ParcelsPageProps> = ({ onMutated }) => {
         <div
           role="dialog"
           aria-modal="true"
-          aria-label={editingParcel ? 'Edit Land Parcel' : 'Create Land Parcel'}
+          aria-label={editingParcel ? copy.modalEditAria : copy.modalCreateAria}
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
         >
           <div
@@ -489,22 +484,20 @@ export const ParcelsPage: React.FC<ParcelsPageProps> = ({ onMutated }) => {
                 <h2 className="text-base font-semibold text-[#182218]">
                   {editingParcel ? (
                     <>
-                      Edit Parcel:{' '}
+                      {copy.modalEditPrefix}{' '}
                       <span className="font-mono text-[#0C310A]">
                         {editingParcel.parcelCode}
                       </span>
                     </>
                   ) : (
-                    'Create Land Parcel'
+                    copy.modalCreateTitle
                   )}
                 </h2>
-                <p className="text-xs text-[#5C655B] mt-0.5">
-                  Atomically updates PostGIS WGS84 Point &amp; Polygon geometry for WebGIS.
-                </p>
+                <p className="text-xs text-[#5C655B] mt-0.5">{copy.modalSubtitle}</p>
               </div>
               <button
                 type="button"
-                aria-label="Close modal"
+                aria-label={copy.closeModalAria}
                 onClick={() => setEditorOpen(false)}
                 className="p-2 rounded-lg hover:bg-[#FAF8F1] text-[#182218] cursor-pointer"
               >
@@ -531,7 +524,7 @@ export const ParcelsPage: React.FC<ParcelsPageProps> = ({ onMutated }) => {
                 {/* Group 1: Parcel Identity & Region */}
                 <section className="space-y-3">
                   <h3 className="text-xs font-semibold uppercase tracking-wider text-[#2F5D28]">
-                    1. Parcel Identity &amp; Region
+                    {copy.group1Title}
                   </h3>
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                     <div>
@@ -539,7 +532,7 @@ export const ParcelsPage: React.FC<ParcelsPageProps> = ({ onMutated }) => {
                         htmlFor="parcel-code"
                         className="block text-xs font-semibold text-[#182218] mb-1.5"
                       >
-                        Parcel Code *
+                        {copy.parcelCodeLabel}
                       </label>
                       <input
                         id="parcel-code"
@@ -557,7 +550,7 @@ export const ParcelsPage: React.FC<ParcelsPageProps> = ({ onMutated }) => {
                         htmlFor="parcel-region"
                         className="block text-xs font-semibold text-[#182218] mb-1.5"
                       >
-                        Region Code *
+                        {copy.regionCodeLabel}
                       </label>
                       <select
                         id="parcel-region"
@@ -578,7 +571,7 @@ export const ParcelsPage: React.FC<ParcelsPageProps> = ({ onMutated }) => {
                         htmlFor="parcel-area"
                         className="block text-xs font-semibold text-[#182218] mb-1.5"
                       >
-                        Area (m²) *
+                        {copy.areaLabel}
                       </label>
                       <input
                         id="parcel-area"
@@ -598,7 +591,7 @@ export const ParcelsPage: React.FC<ParcelsPageProps> = ({ onMutated }) => {
                         htmlFor="parcel-title"
                         className="block text-xs font-semibold text-[#182218] mb-1.5"
                       >
-                        Parcel Title *
+                        {copy.titleLabel}
                       </label>
                       <input
                         id="parcel-title"
@@ -606,7 +599,7 @@ export const ParcelsPage: React.FC<ParcelsPageProps> = ({ onMutated }) => {
                         required
                         value={form.title}
                         onChange={(e) => updateField('title', e.target.value)}
-                        placeholder="Đồi thông Yên Bài — Lô mở rộng 99"
+                        placeholder={copy.titlePlaceholder}
                         className={inputClass}
                       />
                     </div>
@@ -616,14 +609,14 @@ export const ParcelsPage: React.FC<ParcelsPageProps> = ({ onMutated }) => {
                         htmlFor="parcel-address"
                         className="block text-xs font-semibold text-[#182218] mb-1.5"
                       >
-                        Address / Locality
+                        {copy.addressLabel}
                       </label>
                       <input
                         id="parcel-address"
                         type="text"
                         value={form.addressText}
                         onChange={(e) => updateField('addressText', e.target.value)}
-                        placeholder="Yên Bài, Ba Vì, Hà Nội"
+                        placeholder={copy.addressPlaceholder}
                         className={inputClass}
                       />
                     </div>
@@ -633,7 +626,7 @@ export const ParcelsPage: React.FC<ParcelsPageProps> = ({ onMutated }) => {
                 {/* Group 2: Map Coordinates Picker */}
                 <section className="space-y-3 pt-4 border-t border-[#E5E0D5]">
                   <h3 className="text-xs font-semibold uppercase tracking-wider text-[#2F5D28]">
-                    2. Map Coordinates Picker
+                    {copy.group2Title}
                   </h3>
                   <AdminParcelMapPicker
                     latitude={Number(form.latitude)}
@@ -655,7 +648,7 @@ export const ParcelsPage: React.FC<ParcelsPageProps> = ({ onMutated }) => {
                         htmlFor="parcel-lat"
                         className="block text-xs font-semibold text-[#182218] mb-1.5"
                       >
-                        Latitude (WGS84) *
+                        {copy.latLabel}
                       </label>
                       <input
                         id="parcel-lat"
@@ -674,7 +667,7 @@ export const ParcelsPage: React.FC<ParcelsPageProps> = ({ onMutated }) => {
                         htmlFor="parcel-lng"
                         className="block text-xs font-semibold text-[#182218] mb-1.5"
                       >
-                        Longitude (WGS84) *
+                        {copy.lngLabel}
                       </label>
                       <input
                         id="parcel-lng"
@@ -694,7 +687,7 @@ export const ParcelsPage: React.FC<ParcelsPageProps> = ({ onMutated }) => {
                 {/* Group 3: Terrain DEM & Remote Sensing */}
                 <section className="space-y-3 pt-4 border-t border-[#E5E0D5]">
                   <h3 className="text-xs font-semibold uppercase tracking-wider text-[#2F5D28]">
-                    3. Terrain DEM &amp; Remote Sensing
+                    {copy.group3Title}
                   </h3>
                   <div className="grid grid-cols-1 sm:grid-cols-5 gap-4">
                     <div>
@@ -702,7 +695,7 @@ export const ParcelsPage: React.FC<ParcelsPageProps> = ({ onMutated }) => {
                         htmlFor="parcel-elev"
                         className="block text-xs font-semibold text-[#182218] mb-1.5"
                       >
-                        Elevation (m) *
+                        {copy.elevLabel}
                       </label>
                       <input
                         id="parcel-elev"
@@ -720,7 +713,7 @@ export const ParcelsPage: React.FC<ParcelsPageProps> = ({ onMutated }) => {
                         htmlFor="parcel-slope"
                         className="block text-xs font-semibold text-[#182218] mb-1.5"
                       >
-                        Slope (deg) *
+                        {copy.slopeLabel}
                       </label>
                       <input
                         id="parcel-slope"
@@ -740,7 +733,7 @@ export const ParcelsPage: React.FC<ParcelsPageProps> = ({ onMutated }) => {
                         htmlFor="parcel-aspect"
                         className="block text-xs font-semibold text-[#182218] mb-1.5"
                       >
-                        Aspect (deg)
+                        {copy.aspectLabel}
                       </label>
                       <input
                         id="parcel-aspect"
@@ -759,7 +752,7 @@ export const ParcelsPage: React.FC<ParcelsPageProps> = ({ onMutated }) => {
                         htmlFor="parcel-ndvi"
                         className="block text-xs font-semibold text-[#182218] mb-1.5"
                       >
-                        NDVI (-1..1) *
+                        {copy.ndviLabel}
                       </label>
                       <input
                         id="parcel-ndvi"
@@ -779,7 +772,7 @@ export const ParcelsPage: React.FC<ParcelsPageProps> = ({ onMutated }) => {
                         htmlFor="parcel-mndwi"
                         className="block text-xs font-semibold text-[#182218] mb-1.5"
                       >
-                        MNDWI (-1..1) *
+                        {copy.mndwiLabel}
                       </label>
                       <input
                         id="parcel-mndwi"
@@ -799,7 +792,7 @@ export const ParcelsPage: React.FC<ParcelsPageProps> = ({ onMutated }) => {
                 {/* Group 4: Infrastructure & Risk */}
                 <section className="space-y-3 pt-4 border-t border-[#E5E0D5]">
                   <h3 className="text-xs font-semibold uppercase tracking-wider text-[#2F5D28]">
-                    4. Infrastructure &amp; Risk
+                    {copy.group4Title}
                   </h3>
                   <div className="grid grid-cols-1 sm:grid-cols-4 gap-4">
                     <div>
@@ -807,7 +800,7 @@ export const ParcelsPage: React.FC<ParcelsPageProps> = ({ onMutated }) => {
                         htmlFor="parcel-road"
                         className="block text-xs font-semibold text-[#182218] mb-1.5"
                       >
-                        Dist. to Road (m) *
+                        {copy.distRoadLabel}
                       </label>
                       <input
                         id="parcel-road"
@@ -827,7 +820,7 @@ export const ParcelsPage: React.FC<ParcelsPageProps> = ({ onMutated }) => {
                         htmlFor="parcel-power"
                         className="block text-xs font-semibold text-[#182218] mb-1.5"
                       >
-                        Dist. to Power (m) *
+                        {copy.distPowerLabel}
                       </label>
                       <input
                         id="parcel-power"
@@ -847,7 +840,7 @@ export const ParcelsPage: React.FC<ParcelsPageProps> = ({ onMutated }) => {
                         htmlFor="parcel-water"
                         className="block text-xs font-semibold text-[#182218] mb-1.5"
                       >
-                        Dist. to Water (m)
+                        {copy.distWaterLabel}
                       </label>
                       <input
                         id="parcel-water"
@@ -866,7 +859,7 @@ export const ParcelsPage: React.FC<ParcelsPageProps> = ({ onMutated }) => {
                         htmlFor="parcel-flood"
                         className="block text-xs font-semibold text-[#182218] mb-1.5"
                       >
-                        Flood Risk (0..1) *
+                        {copy.floodRiskLabel}
                       </label>
                       <input
                         id="parcel-flood"
@@ -887,7 +880,7 @@ export const ParcelsPage: React.FC<ParcelsPageProps> = ({ onMutated }) => {
                       htmlFor="parcel-boundary"
                       className="block text-xs font-semibold text-[#182218] mb-1.5"
                     >
-                      Optional Custom GeoJSON Polygon (leave blank to auto-generate from area &amp; center)
+                      {copy.customGeoJsonLabel}
                     </label>
                     <textarea
                       id="parcel-boundary"
@@ -913,7 +906,7 @@ export const ParcelsPage: React.FC<ParcelsPageProps> = ({ onMutated }) => {
                 onClick={() => setEditorOpen(false)}
                 className="rounded-xl border border-[#E5E0D5] bg-white hover:bg-[#F6F4EC] px-4 py-2 text-xs font-semibold text-[#182218] cursor-pointer"
               >
-                Cancel
+                {copy.cancelBtn}
               </button>
               <button
                 type="submit"
@@ -922,7 +915,7 @@ export const ParcelsPage: React.FC<ParcelsPageProps> = ({ onMutated }) => {
                 className="inline-flex items-center gap-2 rounded-xl bg-[#0C310A] hover:bg-[#164513] disabled:opacity-60 px-5 py-2 text-xs font-semibold text-white cursor-pointer"
               >
                 {saving && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
-                <span>Save Parcel</span>
+                <span>{copy.saveBtn}</span>
               </button>
             </div>
           </div>
@@ -942,24 +935,21 @@ export const ParcelsPage: React.FC<ParcelsPageProps> = ({ onMutated }) => {
                 <AlertTriangle className="h-5 w-5 text-[#9B2C1B]" aria-hidden="true" />
               </div>
               <div>
-                <h3 className="text-base font-semibold text-[#182218]">
-                  Delete Land Parcel
-                </h3>
+                <h3 className="text-base font-semibold text-[#182218]">{copy.deleteModalTitle}</h3>
                 <p className="text-xs text-[#5C655B] mt-1 leading-relaxed">
-                  Are you sure you want to permanently remove{' '}
+                  {copy.deleteConfirmBefore}{' '}
                   <strong className="font-mono text-[#182218]">
                     {deletingTarget.parcelCode}
                   </strong>{' '}
-                  ({deletingTarget.title})?
+                  ({deletingTarget.title})
+                  {copy.deleteConfirmAfter}
                 </p>
               </div>
             </div>
 
             {deletingTarget.evaluationsCount > 0 && !deleteError && (
               <div className="mb-4 rounded-xl border border-[#D97706]/30 bg-[#FEF3C7] px-3.5 py-2.5 text-xs text-[#92400E]">
-                This parcel currently has {deletingTarget.evaluationsCount} linked AI
-                evaluation report(s). The backend protects referenced parcels with a{' '}
-                <strong>409 Conflict</strong> guard.
+                {copy.deleteLinkedGuard(deletingTarget.evaluationsCount)}
               </div>
             )}
 
@@ -982,7 +972,7 @@ export const ParcelsPage: React.FC<ParcelsPageProps> = ({ onMutated }) => {
                 }}
                 className="rounded-xl border border-[#E5E0D5] bg-[#FAF8F1] px-4 py-2 text-xs font-semibold text-[#182218] cursor-pointer"
               >
-                Cancel
+                {copy.cancelBtn}
               </button>
               <button
                 type="button"
@@ -991,7 +981,7 @@ export const ParcelsPage: React.FC<ParcelsPageProps> = ({ onMutated }) => {
                 className="inline-flex items-center gap-1.5 rounded-xl bg-[#9B2C1B] hover:bg-[#7D2114] disabled:opacity-60 px-4 py-2 text-xs font-semibold text-white cursor-pointer"
               >
                 {deleting && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
-                <span>Confirm Delete</span>
+                <span>{copy.confirmDeleteBtn}</span>
               </button>
             </div>
           </div>
