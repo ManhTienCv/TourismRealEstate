@@ -9,6 +9,8 @@ import {
 import { PreFooterBanner } from '../components/home/PreFooterBanner';
 import { Footer } from '../components/common/Footer';
 import { getLenis } from '../utils/smoothScroll';
+import { useLocale } from '../i18n';
+import { LAND_REPORT_UI_VI } from '../i18n/resourcesVi';
 import {
   LAND_REPORT_ARTICLES,
   LAND_REPORT_NOTES,
@@ -100,6 +102,8 @@ function scrollPageToTopSmooth(): void {
 }
 
 export const LandReportPage: React.FC = () => {
+  const { locale, setLocale } = useLocale();
+  const isVi = locale === 'vi';
   const [articles, setArticles] = useState<HydratedLandReportArticle[]>(
     () => LAND_REPORT_ARTICLES
   );
@@ -111,6 +115,7 @@ export const LandReportPage: React.FC = () => {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedArticle, setSelectedArticle] =
     useState<HydratedLandReportArticle | null>(null);
+  const [isTranslatingArticle, setIsTranslatingArticle] = useState(false);
   const [subscriberEmail, setSubscriberEmail] = useState('');
   const [isSubscribing, setIsSubscribing] = useState(false);
   const [subscribeError, setSubscribeError] = useState('');
@@ -122,7 +127,7 @@ export const LandReportPage: React.FC = () => {
   // Hydrate Land Report articles & Field Notes từ PostgreSQL API (giữ static initial state 0 CLS)
   useEffect(() => {
     let cancelled = false;
-    Promise.all([apiClient.getLandReports(), apiClient.getLandReportNotes()])
+    Promise.all([apiClient.getLandReports({ locale }), apiClient.getLandReportNotes()])
       .then(([apiArticles, apiNotes]) => {
         if (cancelled) return;
         if (Array.isArray(apiArticles) && apiArticles.length > 0) {
@@ -138,14 +143,46 @@ export const LandReportPage: React.FC = () => {
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [locale]);
+
+  // Đồng bộ lại bài đang mở khi người dùng chuyển VI <-> EN ngay trong trình đọc
+  useEffect(() => {
+    const currentSlug = selectedArticle?.slug || selectedArticle?.id;
+    if (!currentSlug) return;
+    let cancelled = false;
+    setIsTranslatingArticle(true);
+    apiClient
+      .getLandReport(currentSlug, { locale })
+      .then((detailDto) => {
+        if (cancelled) return;
+        const hydrated = mapDtoToLandReportArticle(detailDto);
+        setSelectedArticle((current) =>
+          current && (current.id === currentSlug || current.slug === currentSlug)
+            ? hydrated
+            : current
+        );
+      })
+      .catch(() => {
+        // Giữ nội dung hiện có nếu offline
+      })
+      .finally(() => {
+        if (!cancelled) setIsTranslatingArticle(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [locale, selectedArticle?.id, selectedArticle?.slug]);
 
   // Sync document.title and close internal reader on Escape
   useEffect(() => {
     document.title = selectedArticle
-      ? `${selectedArticle.title} — The Land Report — TIE`
-      : 'The Land Report — TIE';
-  }, [selectedArticle]);
+      ? isVi
+        ? `${selectedArticle.title} — ${LAND_REPORT_UI_VI.titleSuffix}`
+        : `${selectedArticle.title} — The Land Report — TIE`
+      : isVi
+        ? LAND_REPORT_UI_VI.pageTitle
+        : 'The Land Report — TIE';
+  }, [selectedArticle, isVi]);
 
   useEffect(() => {
     if (!selectedArticle) return;
@@ -237,24 +274,31 @@ export const LandReportPage: React.FC = () => {
     return groups;
   }, [archiveFilteredArticles]);
 
-  const openArticleReader = useCallback((article: HydratedLandReportArticle) => {
-    setSelectedArticle(article);
-    scrollPageToTopSmooth();
-    const lookupKey = article.slug || article.id;
-    apiClient
-      .getLandReport(lookupKey)
-      .then((detailDto) => {
-        const hydrated = mapDtoToLandReportArticle(detailDto);
-        setSelectedArticle((current) =>
-          current && (current.id === article.id || current.slug === lookupKey)
-            ? hydrated
-            : current
-        );
-      })
-      .catch(() => {
-        // Giữ sections đã có trong state
-      });
-  }, []);
+  const openArticleReader = useCallback(
+    (article: HydratedLandReportArticle) => {
+      setSelectedArticle(article);
+      scrollPageToTopSmooth();
+      const lookupKey = article.slug || article.id;
+      setIsTranslatingArticle(true);
+      apiClient
+        .getLandReport(lookupKey, { locale })
+        .then((detailDto) => {
+          const hydrated = mapDtoToLandReportArticle(detailDto);
+          setSelectedArticle((current) =>
+            current && (current.id === article.id || current.slug === lookupKey)
+              ? hydrated
+              : current
+          );
+        })
+        .catch(() => {
+          // Giữ sections đã có trong state
+        })
+        .finally(() => {
+          setIsTranslatingArticle(false);
+        });
+    },
+    [locale]
+  );
 
   const closeArticleReader = useCallback(() => {
     setSelectedArticle(null);
@@ -293,7 +337,7 @@ export const LandReportPage: React.FC = () => {
     if (isSubscribing) return;
     const cleaned = subscriberEmail.trim().toLowerCase();
     if (!EMAIL_PATTERN.test(cleaned)) {
-      setSubscribeError('Please enter a valid email address.');
+      setSubscribeError(isVi ? LAND_REPORT_UI_VI.invalidEmail : 'Please enter a valid email address.');
       return;
     }
 
@@ -306,18 +350,31 @@ export const LandReportPage: React.FC = () => {
         sourcePage: '/land-report',
       });
       if (res.alreadySubscribed) {
-        setSubscribedMessage(`${cleaned} is already subscribed to The Land Report.`);
+        setSubscribedMessage(
+          isVi
+            ? LAND_REPORT_UI_VI.alreadySubscribed(cleaned)
+            : `${cleaned} is already subscribed to The Land Report.`
+        );
       } else {
         setSubscribedMessage(
-          `You're subscribed with ${cleaned}. Expect our next Land Report dispatch soon.`
+          isVi
+            ? LAND_REPORT_UI_VI.subscribeSuccess(cleaned)
+            : `You're subscribed with ${cleaned}. Expect our next Land Report dispatch soon.`
         );
       }
       setSubscriberEmail('');
     } catch (err) {
       if (err instanceof ApiHttpError) {
-        setSubscribeError(err.message || 'Please enter a valid email address.');
+        setSubscribeError(
+          err.message ||
+            (isVi ? LAND_REPORT_UI_VI.invalidEmail : 'Please enter a valid email address.')
+        );
       } else {
-        setSubscribeError('Unable to subscribe right now. Please try again in a moment.');
+        setSubscribeError(
+          isVi
+            ? LAND_REPORT_UI_VI.subscribeGenericError
+            : 'Unable to subscribe right now. Please try again in a moment.'
+        );
       }
     } finally {
       setIsSubscribing(false);
@@ -328,16 +385,46 @@ export const LandReportPage: React.FC = () => {
     <div className="min-h-screen overflow-x-clip bg-[#FAF7ED] text-[#1E1414] font-sans selection:bg-[#CBE282] selection:text-[#0C310A] flex flex-col">
       {/* Header ấn phẩm TIE Land Report nền sáng #FAF7ED, chữ tối #1E1414 rõ ràng */}
       <header className="border-b border-[#E2DDD5] bg-[#FAF7ED]/95 backdrop-blur-md sticky top-0 z-30">
-        <div className="max-w-[1180px] mx-auto px-5 sm:px-8 py-4 flex items-center justify-between gap-3">
-          {/* Trái: Quay về Trang chủ TIE */}
-          <a
-            href="/"
-            onClick={(e) => handleLinkClick(e, '/')}
-            aria-label="Back to TIE home"
-            className="text-[14px] font-bold tracking-[0.04em] text-[#1E1414] hover:text-[#57772E] transition-colors no-underline shrink-0"
-          >
-            ← TIE
-          </a>
+        <div className="max-w-[1180px] mx-auto px-3.5 sm:px-8 py-3.5 sm:py-4 flex items-center justify-between gap-2 sm:gap-3">
+          {/* Trái: Quay về Trang chủ TIE + nút chuyển VI/EN gọn */}
+          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+            <a
+              href="/"
+              onClick={(e) => handleLinkClick(e, '/')}
+              aria-label={isVi ? LAND_REPORT_UI_VI.backHomeAria : 'Back to TIE home'}
+              className="text-[13px] sm:text-[14px] font-bold tracking-[0.04em] text-[#1E1414] hover:text-[#57772E] transition-colors no-underline"
+            >
+              ← TIE
+            </a>
+            <span aria-hidden="true" className="text-[#1E1414]/25 text-[12px]">
+              |
+            </span>
+            <div className="inline-flex items-center gap-1 text-[12px] sm:text-[12.5px] font-sans">
+              <button
+                type="button"
+                onClick={() => setLocale('vi')}
+                aria-pressed={locale === 'vi'}
+                className={`cursor-pointer transition-opacity ${
+                  locale === 'vi' ? 'font-semibold text-[#0C310A] opacity-100' : 'text-[#664A42] opacity-65 hover:opacity-100'
+                }`}
+              >
+                VI
+              </button>
+              <span aria-hidden="true" className="text-[#664A42]/45">
+                /
+              </span>
+              <button
+                type="button"
+                onClick={() => setLocale('en')}
+                aria-pressed={locale === 'en'}
+                className={`cursor-pointer transition-opacity ${
+                  locale === 'en' ? 'font-semibold text-[#0C310A] opacity-100' : 'text-[#664A42] opacity-65 hover:opacity-100'
+                }`}
+              >
+                EN
+              </button>
+            </div>
+          </div>
 
           {/* Giữa: Tiêu đề ấn phẩm */}
           <button
@@ -348,13 +435,13 @@ export const LandReportPage: React.FC = () => {
               setSearchQuery('');
               scrollPageToTopSmooth();
             }}
-            className="font-serif text-[21px] sm:text-[24px] font-normal tracking-[-0.02em] text-[#1E1414] hover:text-[#0C310A] leading-none cursor-pointer"
+            className="font-serif text-[16px] sm:text-[24px] font-normal tracking-[-0.02em] text-[#1E1414] hover:text-[#0C310A] leading-none cursor-pointer truncate min-w-0"
           >
-            The Land Report
+            {isVi ? LAND_REPORT_UI_VI.publicationName : 'The Land Report'}
           </button>
 
           {/* Phải: Search + Subscribe */}
-          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+          <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
             <button
               type="button"
               onClick={() => {
@@ -368,7 +455,7 @@ export const LandReportPage: React.FC = () => {
                   return next;
                 });
               }}
-              aria-label="Search Land Report articles"
+              aria-label={isVi ? LAND_REPORT_UI_VI.searchAria : 'Search Land Report articles'}
               aria-expanded={searchOpen}
               className="w-9 h-9 rounded-full hover:bg-[#EAE5D7] text-[#1E1414] flex items-center justify-center transition-colors cursor-pointer"
             >
@@ -391,9 +478,16 @@ export const LandReportPage: React.FC = () => {
             <button
               type="button"
               onClick={handleScrollToSubscribe}
-              className="rounded-full bg-[#0C310A] hover:bg-[#57772E] text-[#FAF7ED] text-[13px] font-medium px-4 py-2 transition-colors cursor-pointer"
+              className="rounded-full bg-[#0C310A] hover:bg-[#57772E] text-[#FAF7ED] text-[12px] sm:text-[13px] font-medium px-3 sm:px-4 py-1.5 sm:py-2 transition-colors cursor-pointer whitespace-nowrap"
             >
-              Subscribe
+              {isVi ? (
+                <>
+                  <span className="sm:hidden">Đăng ký</span>
+                  <span className="hidden sm:inline">{LAND_REPORT_UI_VI.subscribeBtn}</span>
+                </>
+              ) : (
+                'Subscribe'
+              )}
             </button>
           </div>
         </div>
@@ -422,7 +516,11 @@ export const LandReportPage: React.FC = () => {
                       setSelectedArticle(null);
                     }
                   }}
-                  placeholder="Search dispatches & town guides by title, region, or month..."
+                  placeholder={
+                    isVi
+                      ? LAND_REPORT_UI_VI.searchPlaceholder
+                      : 'Search dispatches & town guides by title, region, or month...'
+                  }
                   className="w-full rounded-xl bg-white/80 border border-[#D0D4C8] focus:border-[#57772E] px-4 py-2 text-[14px] text-[#1E1414] outline-none"
                 />
                 {searchQuery && (
@@ -431,7 +529,7 @@ export const LandReportPage: React.FC = () => {
                     onClick={() => setSearchQuery('')}
                     className="text-[13px] text-[#664A42] hover:text-[#1E1414] shrink-0 cursor-pointer"
                   >
-                    Clear
+                    {isVi ? LAND_REPORT_UI_VI.clearBtn : 'Clear'}
                   </button>
                 )}
               </div>
@@ -441,7 +539,7 @@ export const LandReportPage: React.FC = () => {
 
         {/* Thanh điều hướng 4 tab: Home | Town Guides | Notes | Archive */}
         <nav
-          aria-label="Land Report sections"
+          aria-label={isVi ? LAND_REPORT_UI_VI.sectionsNavAria : 'Land Report sections'}
           className="max-w-[1180px] mx-auto px-4 flex items-center justify-center gap-6 sm:gap-9 text-[14px] overflow-x-auto"
         >
           {TABS.map((tab) => {
@@ -457,7 +555,7 @@ export const LandReportPage: React.FC = () => {
                     : 'border-transparent text-[#664A42] hover:text-[#1E1414]'
                 }`}
               >
-                {tab}
+                {isVi ? LAND_REPORT_UI_VI.tabs[tab] : tab}
               </button>
             );
           })}
@@ -483,10 +581,15 @@ export const LandReportPage: React.FC = () => {
                   onClick={closeArticleReader}
                   className="inline-flex items-center gap-2 text-[14px] font-medium text-[#1E1414] hover:text-[#57772E] transition-colors cursor-pointer"
                 >
-                  ← Back to Land Report
+                  {isVi ? LAND_REPORT_UI_VI.backToReport : '← Back to Land Report'}
                 </button>
 
                 <div className="flex flex-wrap items-center gap-2 text-[11.5px] uppercase tracking-[0.09em] text-[#664A42]">
+                  {isVi && isTranslatingArticle && (
+                    <span className="normal-case tracking-normal text-[12px] text-[#57772E] bg-[#F5FFD5] border border-[#D0D4C8] rounded-full px-2.5 py-0.5">
+                      {LAND_REPORT_UI_VI.translatingDetailHint}
+                    </span>
+                  )}
                   <span className="font-semibold text-[#57772E]">
                     {selectedArticle.townGuideNumber || selectedArticle.categoryLabel}
                   </span>
@@ -528,7 +631,7 @@ export const LandReportPage: React.FC = () => {
               {/* Khung điểm nhấn Key Takeaways */}
               <section className="mt-9 rounded-2xl bg-[#F2EDE0] border border-[#0C310A]/10 p-6 sm:p-8">
                 <h2 className="text-[12px] uppercase tracking-[0.12em] font-semibold text-[#0C310A] mb-3.5">
-                  Key Takeaways
+                  {isVi ? LAND_REPORT_UI_VI.keyTakeaways : 'Key Takeaways'}
                 </h2>
                 <ul className="space-y-2.5">
                   {selectedArticle.keyTakeaways.map((point, idx) => (
@@ -568,31 +671,34 @@ export const LandReportPage: React.FC = () => {
               <section className="mt-12 rounded-2xl bg-white/75 border border-[#0C310A]/12 p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
                 <div className="max-w-[460px]">
                   <p className="text-[11.5px] uppercase tracking-[0.12em] font-semibold text-[#57772E]">
-                    Next Step With TIE
+                    {isVi ? LAND_REPORT_UI_VI.nextStepEyebrow : 'Next Step With TIE'}
                   </p>
                   <h3 className="font-serif text-[23px] sm:text-[26px] text-[#0C310A] mt-1 leading-[1.18]">
-                    Have a parcel in mind or exploring a layout?
+                    {isVi
+                      ? LAND_REPORT_UI_VI.nextStepTitle
+                      : 'Have a parcel in mind or exploring a layout?'}
                   </h3>
                   <p className="text-[14px] text-[#664A42] mt-1.5 leading-[1.55]">
-                    Run an architectural & site feasibility intake or customize a proven floorplan
-                    for your topography.
+                    {isVi
+                      ? LAND_REPORT_UI_VI.nextStepBody
+                      : 'Run an architectural & site feasibility intake or customize a proven floorplan for your topography.'}
                   </p>
                 </div>
 
                 <div className="flex flex-wrap items-center gap-3 shrink-0">
                   <a
-                    href="/get-started"
-                    onClick={(e) => handleLinkClick(e, '/get-started')}
+                    href="/tools/land-evaluator"
+                    onClick={(e) => handleLinkClick(e, '/tools/land-evaluator')}
                     className="rounded-full bg-[#0C310A] hover:bg-[#57772E] text-[#FAF7ED] text-[13.5px] font-medium px-5 py-2.5 transition-colors no-underline"
                   >
-                    Evaluate a Parcel →
+                    {isVi ? LAND_REPORT_UI_VI.evaluateParcelCta : 'Evaluate a Parcel →'}
                   </a>
                   <a
                     href="/space-planner"
                     onClick={(e) => handleLinkClick(e, '/space-planner')}
                     className="rounded-full border border-[#0C310A]/25 hover:border-[#0C310A] text-[#0C310A] text-[13.5px] font-medium px-5 py-2.5 transition-colors no-underline"
                   >
-                    Space Planner
+                    {isVi ? LAND_REPORT_UI_VI.spacePlannerCta : 'Space Planner'}
                   </a>
                 </div>
               </section>
@@ -621,7 +727,8 @@ export const LandReportPage: React.FC = () => {
 
                     <div className="relative z-10 p-7 sm:p-10 md:p-14 max-w-[640px] text-white">
                       <span className="inline-block text-[12px] uppercase tracking-[0.14em] text-[#D5E798] font-medium mb-3">
-                        Latest Dispatch · {latestDispatch.dateLabel} · {latestDispatch.readTime}
+                        {isVi ? LAND_REPORT_UI_VI.latestDispatchPrefix : 'Latest Dispatch'} ·{' '}
+                        {latestDispatch.dateLabel} · {latestDispatch.readTime}
                       </span>
                       <h1 className="font-serif font-normal text-[clamp(1.95rem,3.3vw+0.8rem,3.15rem)] leading-[1.08] tracking-[-0.02em] text-white">
                         {latestDispatch.title}
@@ -639,7 +746,7 @@ export const LandReportPage: React.FC = () => {
                           →
                         </span>
                         <span className="text-[12.5px] font-semibold tracking-[0.12em] uppercase text-white group-hover:text-[#D5E798] transition-colors">
-                          READ THE LATEST
+                          {isVi ? LAND_REPORT_UI_VI.readLatestCta : 'READ THE LATEST'}
                         </span>
                       </button>
                     </div>
@@ -649,14 +756,14 @@ export const LandReportPage: React.FC = () => {
                   <section className="mt-14">
                     <div className="flex items-center justify-between pb-4 border-b border-[#0C310A]/15 mb-6">
                       <h2 className="font-sans font-semibold text-[16px] text-[#0C310A]">
-                        Most Popular
+                        {isVi ? LAND_REPORT_UI_VI.mostPopular : 'Most Popular'}
                       </h2>
                       <button
                         type="button"
                         onClick={() => handleTabSelect('Archive')}
                         className="text-[12px] font-semibold tracking-[0.08em] uppercase text-[#664A42] hover:text-[#0C310A] transition-colors cursor-pointer"
                       >
-                        VIEW ALL →
+                        {isVi ? LAND_REPORT_UI_VI.viewAllCta : 'VIEW ALL →'}
                       </button>
                     </div>
 
@@ -697,16 +804,18 @@ export const LandReportPage: React.FC = () => {
                     <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
                       <div>
                         <h2 className="font-serif font-normal text-[28px] sm:text-[32px] leading-[1.15] text-[#0C310A]">
-                          Field Dispatches & Analysis
+                          {isVi ? LAND_REPORT_UI_VI.fieldDispatchesTitle : 'Field Dispatches & Analysis'}
                         </h2>
                         <p className="text-[14.5px] text-[#664A42] mt-1">
-                          Deep dives on rural land diligence, zoning corridors, and architecture siting.
+                          {isVi
+                            ? LAND_REPORT_UI_VI.fieldDispatchesSub
+                            : 'Deep dives on rural land diligence, zoning corridors, and architecture siting.'}
                         </p>
                       </div>
 
                       <div
                         role="tablist"
-                        aria-label="Sort articles"
+                        aria-label={isVi ? LAND_REPORT_UI_VI.sortAria : 'Sort articles'}
                         className="inline-flex items-center rounded-full bg-[#EFEAD9] p-1 border border-[#0C310A]/10"
                       >
                         {(['Latest', 'Top'] as HomeSortMode[]).map((mode) => {
@@ -724,7 +833,7 @@ export const LandReportPage: React.FC = () => {
                                   : 'text-[#664A42] hover:text-[#0C310A]'
                               }`}
                             >
-                              {mode}
+                              {isVi ? LAND_REPORT_UI_VI.sortLabels[mode] : mode}
                             </button>
                           );
                         })}
@@ -774,14 +883,15 @@ export const LandReportPage: React.FC = () => {
                   {/* Hero Banner nền tối #162615 */}
                   <div className="rounded-2xl bg-[#162615] p-8 md:p-12 text-[#FAF7ED]">
                     <span className="inline-block text-[11.5px] uppercase tracking-[0.14em] text-[#D5E798] font-medium">
-                      REGIONAL LAND &amp; ZONING GUIDES
+                      {isVi ? LAND_REPORT_UI_VI.townGuidesEyebrow : 'REGIONAL LAND & ZONING GUIDES'}
                     </span>
                     <h1 className="font-serif font-normal text-[36px] sm:text-[46px] leading-[1.08] tracking-[-0.02em] text-[#FAF7ED] mt-2.5">
-                      Town Guides
+                      {isVi ? LAND_REPORT_UI_VI.townGuidesTitle : 'Town Guides'}
                     </h1>
                     <p className="mt-3 max-w-[640px] text-[15.5px] sm:text-[16.5px] leading-[1.6] text-[#FAF7ED]/80">
-                      Field notes on local topography, septic &amp; well depth benchmarks,
-                      municipal zoning pathways, and seasonal climate across resort land corridors.
+                      {isVi
+                        ? LAND_REPORT_UI_VI.townGuidesSub
+                        : 'Field notes on local topography, septic & well depth benchmarks, municipal zoning pathways, and seasonal climate across resort land corridors.'}
                     </p>
 
                     {latestTownGuide && (
@@ -791,7 +901,8 @@ export const LandReportPage: React.FC = () => {
                         className="mt-6 inline-flex items-center gap-2.5 rounded-full bg-[#D5E798] hover:bg-[#CBE282] text-[#0C310A] text-[13px] font-medium px-5 py-2.5 transition-colors cursor-pointer"
                       >
                         <span>
-                          LATEST: {latestTownGuide.townGuideNumber} · {latestTownGuide.areaName}
+                          {isVi ? LAND_REPORT_UI_VI.latestPrefix : 'LATEST:'}{' '}
+                          {latestTownGuide.townGuideNumber} · {latestTownGuide.areaName}
                         </span>
                         <span aria-hidden="true">→</span>
                       </button>
@@ -843,10 +954,12 @@ export const LandReportPage: React.FC = () => {
                 <section className="max-w-[740px] mx-auto mt-10">
                   <div className="pb-6 border-b border-[#0C310A]/15">
                     <h1 className="font-serif font-normal text-[34px] text-[#0C310A]">
-                      Field Notes
+                      {isVi ? LAND_REPORT_UI_VI.notesTitle : 'Field Notes'}
                     </h1>
                     <p className="text-[15px] text-[#664A42] mt-1">
-                      Concise observations from site walks, utility reviews, and rural land diligence.
+                      {isVi
+                        ? LAND_REPORT_UI_VI.notesSub
+                        : 'Concise observations from site walks, utility reviews, and rural land diligence.'}
                     </p>
                   </div>
 
@@ -918,11 +1031,18 @@ export const LandReportPage: React.FC = () => {
                     <div className="flex flex-wrap items-end justify-between gap-4">
                       <div>
                         <h1 className="font-serif font-normal text-[34px] text-[#0C310A]">
-                          Archive
+                          {isVi ? LAND_REPORT_UI_VI.archiveTitle : 'Archive'}
                         </h1>
                         <p className="text-[14.5px] text-[#664A42] mt-1">
-                          {archiveFilteredArticles.length} published dispatches &amp; town guides
-                          {searchQuery.trim() ? ` matching "${searchQuery.trim()}"` : ''}
+                          {archiveFilteredArticles.length}{' '}
+                          {isVi
+                            ? LAND_REPORT_UI_VI.archiveCountSuffix
+                            : 'published dispatches & town guides'}
+                          {searchQuery.trim()
+                            ? isVi
+                              ? `${LAND_REPORT_UI_VI.archiveMatchingPrefix} "${searchQuery.trim()}"`
+                              : ` matching "${searchQuery.trim()}"`
+                            : ''}
                         </p>
                       </div>
                     </div>
@@ -933,8 +1053,16 @@ export const LandReportPage: React.FC = () => {
                         type="search"
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
-                        placeholder="Search by title, region, or town..."
-                        aria-label="Filter archive by title or region"
+                        placeholder={
+                          isVi
+                            ? LAND_REPORT_UI_VI.archiveSearchPlaceholder
+                            : 'Search by title, region, or town...'
+                        }
+                        aria-label={
+                          isVi
+                            ? LAND_REPORT_UI_VI.archiveSearchAria
+                            : 'Filter archive by title or region'
+                        }
                         className="w-full sm:max-w-[340px] rounded-xl bg-white/75 border border-[#0C310A]/15 focus:border-[#57772E] px-4 py-2 text-[14px] text-[#1E1414] outline-none"
                       />
 
@@ -953,7 +1081,7 @@ export const LandReportPage: React.FC = () => {
                                     : 'bg-white/60 border-[#0C310A]/15 text-[#664A42] hover:border-[#0C310A]/40 hover:text-[#0C310A]'
                                 }`}
                               >
-                                {filterKind}
+                                {isVi ? LAND_REPORT_UI_VI.archiveFilters[filterKind] : filterKind}
                               </button>
                             );
                           }
@@ -965,7 +1093,9 @@ export const LandReportPage: React.FC = () => {
                   {archiveGroupedByMonth.length === 0 ? (
                     <div className="py-14 text-center">
                       <p className="text-[15px] text-[#664A42]">
-                        No Land Report articles matched your filter.
+                        {isVi
+                          ? LAND_REPORT_UI_VI.archiveEmpty
+                          : 'No Land Report articles matched your filter.'}
                       </p>
                       <button
                         type="button"
@@ -975,7 +1105,7 @@ export const LandReportPage: React.FC = () => {
                         }}
                         className="mt-3 text-[13.5px] font-medium text-[#57772E] underline underline-offset-4 cursor-pointer"
                       >
-                        Reset filters
+                        {isVi ? LAND_REPORT_UI_VI.resetFilters : 'Reset filters'}
                       </button>
                     </div>
                   ) : (
@@ -996,7 +1126,8 @@ export const LandReportPage: React.FC = () => {
                               >
                                 <div className="flex-1 min-w-0">
                                   <div className="text-[12px] uppercase tracking-[0.08em] text-[#664A42]">
-                                    {article.dateLabel} · {article.kind}
+                                    {article.dateLabel} ·{' '}
+                                    {isVi ? LAND_REPORT_UI_VI.archiveFilters[article.kind] : article.kind}
                                   </div>
                                   <h3 className="mt-1 font-serif font-normal text-[21px] leading-[1.24] text-[#0C310A] group-hover:text-[#57772E] transition-colors line-clamp-1">
                                     {article.title}
@@ -1034,14 +1165,17 @@ export const LandReportPage: React.FC = () => {
         >
           <div className="max-w-[640px] mx-auto rounded-2xl bg-[#F2EDE0] border border-[#0C310A]/10 p-7 sm:p-10 text-center">
             <span className="text-[12px] uppercase tracking-[0.12em] text-[#57772E] font-semibold">
-              WEEKLY DISPATCH
+              {isVi ? LAND_REPORT_UI_VI.weeklyDispatchEyebrow : 'WEEKLY DISPATCH'}
             </span>
             <h2 className="font-serif font-normal text-[28px] sm:text-[32px] text-[#0C310A] mt-2 leading-[1.15]">
-              Get curated land listings delivered to your inbox.
+              {isVi
+                ? LAND_REPORT_UI_VI.weeklyDispatchTitle
+                : 'Get curated land listings delivered to your inbox.'}
             </h2>
             <p className="text-[14.5px] text-[#664A42] mt-2.5 leading-[1.55]">
-              Join readers tracking vetted rural parcels, regional town guides, and practical
-              feasibility insights.
+              {isVi
+                ? LAND_REPORT_UI_VI.weeklyDispatchSub
+                : 'Join readers tracking vetted rural parcels, regional town guides, and practical feasibility insights.'}
             </p>
 
             <form
@@ -1058,8 +1192,8 @@ export const LandReportPage: React.FC = () => {
                   setSubscriberEmail(e.target.value);
                   if (subscribeError) setSubscribeError('');
                 }}
-                placeholder="Type your email..."
-                aria-label="Email address for The Land Report"
+                placeholder={isVi ? LAND_REPORT_UI_VI.emailPlaceholder : 'Type your email...'}
+                aria-label={isVi ? LAND_REPORT_UI_VI.emailAria : 'Email address for The Land Report'}
                 className="flex-1 rounded-full bg-white border border-[#D0D4C8] focus:border-[#57772E] px-5 py-2.5 text-[14.5px] text-[#1E1414] outline-none"
               />
               <button
@@ -1067,7 +1201,13 @@ export const LandReportPage: React.FC = () => {
                 disabled={isSubscribing}
                 className="rounded-full bg-[#57772E] hover:bg-[#0C310A] disabled:opacity-65 text-white text-[14px] font-medium px-6 py-2.5 transition-colors cursor-pointer shrink-0"
               >
-                {isSubscribing ? 'Subscribing...' : 'Subscribe'}
+                {isSubscribing
+                  ? isVi
+                    ? LAND_REPORT_UI_VI.subscribingBtn
+                    : 'Subscribing...'
+                  : isVi
+                    ? LAND_REPORT_UI_VI.subscribeBtn
+                    : 'Subscribe'}
               </button>
             </form>
 

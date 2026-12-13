@@ -1,5 +1,6 @@
 import { Controller, Get, Param, Query } from '@nestjs/common';
 import { ApiOperation, ApiParam, ApiResponse, ApiTags } from '@nestjs/swagger';
+import { LocaleQueryDto } from '../translation/dto/locale-query.dto';
 import { DevelopmentsService } from './developments.service';
 import { DevelopmentsFilterDto } from './dto/developments-filter.dto';
 
@@ -33,7 +34,7 @@ export class DevelopmentsController {
   })
   @ApiResponse({ status: 200, description: 'Development opportunity detail with nearbyDevelopments' })
   @ApiResponse({ status: 404, description: 'Development opportunity not found' })
-  async getDevelopmentBySlug(@Param('slug') slug: string) {
-    return this.developmentsService.getDevelopmentBySlug(slug);
+  async getDevelopmentBySlug(@Param('slug') slug: string, @Query() query: LocaleQueryDto) {
+    return this.developmentsService.getDevelopmentBySlug(slug, query?.locale);
   }
 }

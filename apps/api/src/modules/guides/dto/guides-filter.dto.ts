@@ -1,6 +1,6 @@
 import { ApiPropertyOptional } from '@nestjs/swagger';
-import { Type } from 'class-transformer';
-import { IsInt, IsOptional, IsString, Max, MaxLength, Min } from 'class-validator';
+import { Transform, Type } from 'class-transformer';
+import { IsIn, IsInt, IsOptional, IsString, Max, MaxLength, Min } from 'class-validator';
 
 export class GuidesFilterDto {
   @ApiPropertyOptional({
@@ -43,4 +43,16 @@ export class GuidesFilterDto {
   @Min(1)
   @Max(50)
   limit?: number = 12;
+
+  @ApiPropertyOptional({
+    description: 'Optional locale to overlay cached title/excerpt translations (vi | en)',
+    enum: ['vi', 'en'],
+    example: 'vi',
+  })
+  @IsOptional()
+  @Transform(({ value }) =>
+    typeof value === 'string' && value.trim() ? value.trim().toLowerCase() : undefined
+  )
+  @IsIn(['vi', 'en'])
+  locale?: 'vi' | 'en';
 }

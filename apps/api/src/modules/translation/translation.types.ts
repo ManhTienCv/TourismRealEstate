@@ -4,6 +4,7 @@ export type TranslatableEntityType =
   | 'portfolio'
   | 'guide'
   | 'development'
+  | 'land_report'
   | 'standard'
   | 'solution';
 
@@ -32,6 +33,10 @@ export interface TranslationProvider {
 export interface ContentTranslationPayload {
   title?: string;
   readableLocation?: string;
+  excerpt?: string;
+  subtitle?: string;
+  categoryLabel?: string;
+  summary?: string;
   pageModules?: unknown[];
   strings?: Record<string, string>;
 }

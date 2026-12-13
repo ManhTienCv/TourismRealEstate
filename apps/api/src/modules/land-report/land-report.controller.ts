@@ -1,5 +1,6 @@
 import { Controller, Get, Param, Query } from '@nestjs/common';
 import { ApiOperation, ApiParam, ApiResponse, ApiTags } from '@nestjs/swagger';
+import { LocaleQueryDto } from '../translation/dto/locale-query.dto';
 import { LandReportFilterDto } from './dto/land-report-filter.dto';
 import { LandReportNotesFilterDto } from './dto/land-report-notes-filter.dto';
 import { LandReportService } from './land-report.service';
@@ -45,7 +46,7 @@ export class LandReportController {
   })
   @ApiResponse({ status: 200, description: 'Land Report article detail with sections and notes' })
   @ApiResponse({ status: 404, description: 'Land Report article not found' })
-  async getArticleBySlugOrId(@Param('slugOrId') slugOrId: string) {
-    return this.landReportService.getArticleBySlugOrId(slugOrId);
+  async getArticleBySlugOrId(@Param('slugOrId') slugOrId: string, @Query() query: LocaleQueryDto) {
+    return this.landReportService.getArticleBySlugOrId(slugOrId, query?.locale);
   }
 }

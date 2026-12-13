@@ -6,6 +6,8 @@ import { GuideCard, GuideCategoryRef, GuideSummary } from '../components/resourc
 import { HutsButton } from '../components/common/HutsButton';
 import { PreFooterBanner } from '../components/home/PreFooterBanner';
 import { Footer } from '../components/common/Footer';
+import { useLocale } from '../i18n';
+import { GUIDES_UI_VI, translateGuideCategoryVi } from '../i18n/resourcesVi';
 
 interface GuidesIndexDataset {
   introText: string;
@@ -24,6 +26,8 @@ function getValidCategoryFromUrl(categories: GuideCategoryRef[]): string {
 }
 
 export const GuidesPage: React.FC = () => {
+  const { locale } = useLocale();
+  const isVi = locale === 'vi';
   const [categories, setCategories] = useState<Array<GuideCategoryRef & { articleCount?: number }>>(
     () => guidesIndex.categories
   );
@@ -38,8 +42,8 @@ export const GuidesPage: React.FC = () => {
   const dropdownRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
-    document.title = 'TIE Guides — TIE';
-  }, []);
+    document.title = isVi ? GUIDES_UI_VI.pageTitle : 'TIE Guides — TIE';
+  }, [isVi]);
 
   // Hydrate danh mục Guides từ PostgreSQL API
   useEffect(() => {
@@ -75,6 +79,7 @@ export const GuidesPage: React.FC = () => {
         category: activeCategorySlug === 'all' ? undefined : activeCategorySlug,
         page,
         limit: VISIBLE_STEP,
+        locale,
       })
       .then((res) => {
         if (cancelled || !res || !Array.isArray(res.items)) return;
@@ -105,7 +110,7 @@ export const GuidesPage: React.FC = () => {
     return () => {
       cancelled = true;
     };
-  }, [activeCategorySlug, page]);
+  }, [activeCategorySlug, page, locale]);
 
   // Đồng bộ URL query khi dùng nút Back/Forward hoặc bấm tag danh mục từ trang chi tiết
   useEffect(() => {
@@ -185,12 +190,13 @@ export const GuidesPage: React.FC = () => {
   const totalAvailable = apiGuides !== null ? apiTotal : fallbackFilteredGuides.length;
 
   const activeCategoryLabel = useMemo(() => {
-    if (activeCategorySlug === 'all') return 'All Guides';
-    return (
-      categories.find((c) => c.slug.toLowerCase() === activeCategorySlug)?.title ||
-      'All Guides'
-    );
-  }, [activeCategorySlug, categories]);
+    if (activeCategorySlug === 'all') {
+      return isVi ? GUIDES_UI_VI.allGuidesLabel : 'All Guides';
+    }
+    const found = categories.find((c) => c.slug.toLowerCase() === activeCategorySlug);
+    if (!found) return isVi ? GUIDES_UI_VI.allGuidesLabel : 'All Guides';
+    return isVi ? translateGuideCategoryVi(found.slug, found.title) : found.title;
+  }, [activeCategorySlug, categories, isVi]);
 
   const handleSelectCategory = useCallback((slug: string) => {
     setActiveCategorySlug(slug);
@@ -210,13 +216,19 @@ export const GuidesPage: React.FC = () => {
 
   const dropdownOptions = useMemo(
     () => [
-      { id: 'all', title: 'All Guides', slug: 'all', count: categoryCounts.all || 0 },
+      {
+        id: 'all',
+        title: isVi ? GUIDES_UI_VI.allGuidesLabel : 'All Guides',
+        slug: 'all',
+        count: categoryCounts.all || 0,
+      },
       ...categories.map((cat) => ({
         ...cat,
+        title: isVi ? translateGuideCategoryVi(cat.slug, cat.title) : cat.title,
         count: categoryCounts[cat.slug] || 0,
       })),
     ],
-    [categories, categoryCounts]
+    [categories, categoryCounts, isVi]
   );
 
   return (
@@ -224,7 +236,9 @@ export const GuidesPage: React.FC = () => {
       {/* 1. Header lọc danh mục (guides-index-header) */}
       <section className="guides-index-header mx-[clamp(1.5rem,3.75587vw+0.619718rem,4rem)] pt-[9rem] min-[940px]:pt-[33dvh] pb-10 border-b border-[#D0D4C8]">
         <h1 className="huts-h1 font-serif font-normal text-[#0C310A] leading-[1.15]">
-          <span className="inline-block mr-[0.9rem]">Explore</span>
+          <span className="inline-block mr-[0.9rem]">
+            {isVi ? GUIDES_UI_VI.explorePrefix : 'Explore'}
+          </span>
 
           <div className="relative inline-block" ref={dropdownRef}>
             <button
@@ -273,7 +287,7 @@ export const GuidesPage: React.FC = () => {
               {dropdownOpen && (
                 <motion.ul
                   role="listbox"
-                  aria-label="Guide categories"
+                  aria-label={isVi ? GUIDES_UI_VI.categoriesAria : 'Guide categories'}
                   initial={{ opacity: 0, y: -8 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -8 }}
@@ -313,7 +327,7 @@ export const GuidesPage: React.FC = () => {
       <section className="guides-index-grid min-h-[66dvh] pt-[clamp(1.5rem,1.32394rem+0.751174vw,2rem)] pb-[clamp(6rem,4.59155rem+6.00939vw,10rem)] px-[clamp(1.5rem,3.75587vw+0.619718rem,4rem)] flex flex-col">
         {guidesIndex.introText && (
           <div className="intro-wrapper w-full min-[940px]:w-[42%] huts-p mb-[clamp(2.5rem,2rem+2vw,4rem)]">
-            {guidesIndex.introText}
+            {isVi ? GUIDES_UI_VI.introText : guidesIndex.introText}
           </div>
         )}
 
@@ -335,7 +349,13 @@ export const GuidesPage: React.FC = () => {
                 }
               }}
             >
-              {isLoadingMore ? 'Loading...' : 'Load More'}
+              {isLoadingMore
+                ? isVi
+                  ? GUIDES_UI_VI.loadingMore
+                  : 'Loading...'
+                : isVi
+                  ? GUIDES_UI_VI.loadMore
+                  : 'Load More'}
             </HutsButton>
           </div>
         )}

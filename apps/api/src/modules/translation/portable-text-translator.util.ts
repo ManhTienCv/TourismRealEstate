@@ -259,6 +259,278 @@ function replaceBlockTextPreservingLinks(
 }
 
 /**
+ * Computes a deterministic SHA-256 hash directly from an ordered array of extracted strings.
+ * Immune to PostgreSQL jsonb object key reordering.
+ */
+export function computeStringsSourceHash(strings: string[]): string {
+  return crypto.createHash('sha256').update(JSON.stringify(strings), 'utf8').digest('hex');
+}
+
+export interface GuideImageBlockLike {
+  _type: 'image';
+  _key?: string;
+  asset?: unknown;
+  caption?: string;
+  [key: string]: unknown;
+}
+
+export type GuideContentBlockLike = PortableTextBlockLike | GuideImageBlockLike;
+
+export function extractGuideTranslatableStrings(input: {
+  title?: string | null;
+  excerpt?: string | null;
+  contentBlocks?: unknown;
+}): string[] {
+  const seen = new Set<string>();
+  const ordered: string[] = [];
+
+  const push = (raw: unknown) => {
+    if (!isTranslatableText(raw)) return;
+    const normalized = raw.trim();
+    if (!seen.has(normalized)) {
+      seen.add(normalized);
+      ordered.push(normalized);
+    }
+  };
+
+  push(input.title);
+  push(input.excerpt);
+
+  if (Array.isArray(input.contentBlocks)) {
+    for (const block of input.contentBlocks as GuideContentBlockLike[]) {
+      if (!block || typeof block !== 'object') continue;
+      if (block._type === 'block') {
+        push(getBlockPlainText(block as PortableTextBlockLike));
+      } else if (block._type === 'image') {
+        push((block as GuideImageBlockLike).caption);
+      }
+    }
+  }
+
+  return ordered;
+}
+
+export function applyStringTranslationsToGuideBlocks(
+  blocks: unknown,
+  stringMap: Record<string, string>
+): GuideContentBlockLike[] {
+  if (!Array.isArray(blocks)) return [];
+  if (!stringMap || Object.keys(stringMap).length === 0) {
+    return blocks as GuideContentBlockLike[];
+  }
+
+  return (blocks as GuideContentBlockLike[]).map((block) => {
+    if (!block || typeof block !== 'object') return block;
+    if (block._type === 'block') {
+      const textBlock = block as PortableTextBlockLike;
+      const plain = getBlockPlainText(textBlock).trim();
+      const mapped = plain ? stringMap[plain] : undefined;
+      if (mapped && mapped.trim().length > 0) {
+        return replaceBlockTextPreservingLinks(textBlock, mapped);
+      }
+      return block;
+    }
+    if (block._type === 'image') {
+      const imgBlock = block as GuideImageBlockLike;
+      const cap = typeof imgBlock.caption === 'string' ? imgBlock.caption.trim() : '';
+      const mapped = cap ? stringMap[cap] : undefined;
+      if (mapped && mapped.trim().length > 0) {
+        return { ...imgBlock, caption: mapped };
+      }
+    }
+    return block;
+  });
+}
+
+export interface TabbedNavLike {
+  active?: boolean;
+  tabs?: Array<{
+    title?: string;
+    scrollTarget?: string;
+    [key: string]: unknown;
+  }>;
+  [key: string]: unknown;
+}
+
+/**
+ * Extracts translatable strings from a Development Opportunity while strictly
+ * skipping raw custom HTML/CSS blocks (`claudeDesignBlock`) to preserve styles & DOM integrity.
+ */
+export function extractDevelopmentTranslatableStrings(input: {
+  title?: string | null;
+  readableLocation?: string | null;
+  summary?: string | null;
+  tabbedNav?: unknown;
+  pageModules?: unknown;
+}): string[] {
+  const seen = new Set<string>();
+  const ordered: string[] = [];
+
+  const push = (raw: unknown) => {
+    if (!isTranslatableText(raw)) return;
+    const normalized = raw.trim();
+    if (!seen.has(normalized)) {
+      seen.add(normalized);
+      ordered.push(normalized);
+    }
+  };
+
+  push(input.title);
+  push(input.readableLocation);
+  push(input.summary);
+
+  const nav = input.tabbedNav as TabbedNavLike | null | undefined;
+  if (nav && Array.isArray(nav.tabs)) {
+    for (const tab of nav.tabs) {
+      push(tab?.title);
+    }
+  }
+
+  const safeModules = Array.isArray(input.pageModules)
+    ? (input.pageModules as PortfolioModuleLike[]).filter(
+        (m) => m && typeof m === 'object' && m._type !== 'claudeDesignBlock'
+      )
+    : [];
+
+  for (const str of extractTranslatableStrings(safeModules)) {
+    push(str);
+  }
+
+  return ordered;
+}
+
+export function applyStringTranslationsToDevelopmentModules(
+  modules: unknown,
+  stringMap: Record<string, string>
+): PortfolioModuleLike[] {
+  if (!Array.isArray(modules)) return [];
+  if (!stringMap || Object.keys(stringMap).length === 0) {
+    return modules as PortfolioModuleLike[];
+  }
+
+  return (modules as PortfolioModuleLike[]).map((mod) => {
+    if (!mod || typeof mod !== 'object') return mod;
+    if (mod._type === 'claudeDesignBlock') {
+      return mod;
+    }
+    const [translated] = applyStringTranslationsToModules([mod], stringMap);
+    return translated ?? mod;
+  });
+}
+
+export function applyStringTranslationsToTabbedNav(
+  tabbedNav: unknown,
+  stringMap: Record<string, string>
+): unknown {
+  if (!tabbedNav || typeof tabbedNav !== 'object') return tabbedNav;
+  const nav = tabbedNav as TabbedNavLike;
+  if (!Array.isArray(nav.tabs) || !stringMap || Object.keys(stringMap).length === 0) {
+    return tabbedNav;
+  }
+
+  return {
+    ...nav,
+    tabs: nav.tabs.map((tab) => {
+      if (!tab || typeof tab !== 'object') return tab;
+      const key = typeof tab.title === 'string' ? tab.title.trim() : '';
+      const mapped = key ? stringMap[key] : undefined;
+      return mapped && mapped.trim().length > 0 ? { ...tab, title: mapped } : tab;
+    }),
+  };
+}
+
+export interface LandReportSectionLike {
+  heading?: string;
+  paragraphs?: string[];
+  [key: string]: unknown;
+}
+
+export function extractLandReportTranslatableStrings(input: {
+  title?: string | null;
+  subtitle?: string | null;
+  categoryLabel?: string | null;
+  keyTakeaways?: unknown;
+  sections?: unknown;
+}): string[] {
+  const seen = new Set<string>();
+  const ordered: string[] = [];
+
+  const push = (raw: unknown) => {
+    if (!isTranslatableText(raw)) return;
+    const normalized = raw.trim();
+    if (!seen.has(normalized)) {
+      seen.add(normalized);
+      ordered.push(normalized);
+    }
+  };
+
+  push(input.title);
+  push(input.subtitle);
+  push(input.categoryLabel);
+
+  if (Array.isArray(input.keyTakeaways)) {
+    for (const item of input.keyTakeaways) {
+      push(item);
+    }
+  }
+
+  if (Array.isArray(input.sections)) {
+    for (const section of input.sections as LandReportSectionLike[]) {
+      if (!section || typeof section !== 'object') continue;
+      push(section.heading);
+      if (Array.isArray(section.paragraphs)) {
+        for (const para of section.paragraphs) {
+          push(para);
+        }
+      }
+    }
+  }
+
+  return ordered;
+}
+
+export function applyStringTranslationsToLandReportSections(
+  sections: unknown,
+  stringMap: Record<string, string>
+): LandReportSectionLike[] {
+  if (!Array.isArray(sections)) return [];
+  if (!stringMap || Object.keys(stringMap).length === 0) {
+    return sections as LandReportSectionLike[];
+  }
+
+  const translate = (raw: unknown): string | undefined => {
+    if (typeof raw !== 'string') return undefined;
+    const key = raw.trim();
+    const mapped = key ? stringMap[key] : undefined;
+    return mapped && mapped.trim().length > 0 ? mapped : raw;
+  };
+
+  return (sections as LandReportSectionLike[]).map((section) => {
+    if (!section || typeof section !== 'object') return section;
+    return {
+      ...section,
+      heading: translate(section.heading) ?? section.heading,
+      paragraphs: Array.isArray(section.paragraphs)
+        ? section.paragraphs.map((p) => translate(p) ?? p)
+        : section.paragraphs,
+    };
+  });
+}
+
+export function translateStringList(
+  items: unknown,
+  stringMap: Record<string, string>
+): string[] {
+  if (!Array.isArray(items)) return [];
+  return items.map((item) => {
+    if (typeof item !== 'string') return String(item ?? '');
+    const key = item.trim();
+    const mapped = key ? stringMap[key] : undefined;
+    return mapped && mapped.trim().length > 0 ? mapped : item;
+  });
+}
+
+/**
  * Pure function that applies a string translation map onto cloned pageModules
  * while preserving all media assets, coordinates, layouts, and clickable links.
  */

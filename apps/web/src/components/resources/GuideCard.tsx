@@ -1,4 +1,6 @@
 import React from 'react';
+import { useLocale } from '../../i18n';
+import { translateGuideCategoryVi } from '../../i18n/resourcesVi';
 
 export interface GuideCategoryRef {
   id: string;
@@ -59,6 +61,8 @@ export interface GuideCardProps {
 }
 
 export const GuideCard: React.FC<GuideCardProps> = ({ guide, onNavigate }) => {
+  const { locale } = useLocale();
+  const isVi = locale === 'vi';
   const uniqueCategories = getUniqueGuideCategories(guide.categories);
   const href = `/guides/${guide.slug}`;
   const imageSrc = buildGuideImageUrl(guide.heroImage, 900, 82);
@@ -105,7 +109,7 @@ export const GuideCard: React.FC<GuideCardProps> = ({ guide, onNavigate }) => {
               key={cat.id || cat.slug || cat.title}
               className="tag px-3.5 py-1 rounded-full bg-[#FFFDF6]/40 border border-[#D0D4C8] !text-[12px] leading-[1.35] text-[#1E1414] whitespace-nowrap shrink-0"
             >
-              {cat.title}
+              {isVi ? translateGuideCategoryVi(cat.slug, cat.title) : cat.title}
             </span>
           ))}
         </div>

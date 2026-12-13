@@ -55,16 +55,18 @@ export function buildEditorialTranslationPrompt(params: {
 }): string {
   const { sourceLocale, targetLocale, entityType, entityTitle, strings } = params;
   const protectedList = PROTECTED_GLOSSARY_TERMS.join(', ');
+  const keepEntityTitleUntranslated =
+    Boolean(entityTitle) && (entityType === 'portfolio' || entityType === 'development');
 
   if (targetLocale === 'vi') {
     const termGuide = EN_TO_VI_TERM_MAP.map(([en, vi]) => `"${en}" = "${vi}"`).join('; ');
     return [
       'Bạn là biên tập viên cao cấp chuyên mục Nhà đẹp & Kiến trúc (phong cách Happynest / Kiến Việt / ArchDaily Việt Nam).',
-      `Nhiệm vụ: Chuyển ngữ từng chuỗi trong mảng JSON đầu vào từ tiếng Anh sang tiếng Việt THẬT TỰ NHIÊN, NGẮN GỌN, DỄ HIỂU cho người đọc Việt Nam (loại nội dung: ${entityType}${entityTitle ? `, công trình: ${entityTitle}` : ''}).`,
+      `Nhiệm vụ: Chuyển ngữ từng chuỗi trong mảng JSON đầu vào từ tiếng Anh sang tiếng Việt THẬT TỰ NHIÊN, NGẮN GỌN, DỄ HIỂU cho người đọc Việt Nam (loại nội dung: ${entityType}${entityTitle ? `, tiêu đề gốc: ${entityTitle}` : ''}).`,
       'Quy tắc bắt buộc:',
       '1. Viết lại trôi chảy theo tư duy và trật tự câu tự nhiên của người Việt; TRÁNH tuyệt đối văn phong dịch máy (tránh lạm dụng "được ... bởi", "tạo ra một thách thức độc đáo", "có các không gian giống như", "ngôi nhà này làm cho...").',
       '2. Giữ chính xác 100% thông tin thực tế, số đo diện tích, số phòng, năm hoàn thành, tên kiến trúc sư, tên công trình và địa danh gốc; không tự thêm bớt chi tiết.',
-      `3. TUYỆT ĐỐI KHÔNG DỊCH các thuật ngữ/thương hiệu sau: ${protectedList}${entityTitle ? `, ${entityTitle}` : ''}.`,
+      `3. TUYỆT ĐỐI KHÔNG DỊCH các thuật ngữ/thương hiệu sau: ${protectedList}${keepEntityTitleUntranslated ? `, ${entityTitle}` : ''}.`,
       `4. Áp dụng thống nhất bảng thuật ngữ chuyên ngành: ${termGuide}.`,
       '5. Chỉ trả về DUY NHẤT một JSON array gồm các chuỗi tiếng Việt có ĐÚNG số lượng phần tử và đúng thứ tự như mảng đầu vào (không giải thích thêm, không markdown).',
       '',

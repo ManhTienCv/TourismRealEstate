@@ -1,7 +1,9 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import { Injectable, NotFoundException, Optional } from '@nestjs/common';
 import { Prisma } from '@prisma/client';
 import { parseBboxParam, parseRadiusParams } from '../../common/spatial-query.util';
 import { PrismaService } from '../../prisma/prisma.service';
+import { TranslationService } from '../translation/translation.service';
+import type { SupportedLocale } from '../translation/translation.types';
 import { DevelopmentsFilterDto } from './dto/developments-filter.dto';
 
 const OFFLINE_DEVELOPMENTS_FALLBACK = [
@@ -37,7 +39,10 @@ const OFFLINE_DEVELOPMENTS_FALLBACK = [
 
 @Injectable()
 export class DevelopmentsService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    @Optional() private readonly translationService?: TranslationService
+  ) {}
 
   private matchesCategory(row: any, category?: string): boolean {
     if (!category || !category.trim()) return true;
@@ -197,6 +202,26 @@ export class DevelopmentsService {
         );
       }
 
+      if (filter.locale && this.translationService && filtered.length > 0) {
+        const overrides = await this.translationService.getCachedSummaryOverrides(
+          'development',
+          filtered.map((item) => item.slug),
+          filter.locale
+        );
+        if (overrides.size > 0) {
+          filtered = filtered.map((item) => {
+            const ov = overrides.get(item.slug);
+            if (!ov) return item;
+            return {
+              ...item,
+              title: ov.title || item.title,
+              readableLocation: ov.readableLocation || item.readableLocation,
+              summary: ov.summary || item.summary,
+            };
+          });
+        }
+      }
+
       if (shouldPaginate) {
         const total = filtered.length;
         const totalPages = Math.max(1, Math.ceil(total / limit));
@@ -227,7 +252,7 @@ export class DevelopmentsService {
     return fallbackItems;
   }
 
-  async getDevelopmentBySlug(slug: string) {
+  async getDevelopmentBySlug(slug: string, locale?: SupportedLocale) {
     if (this.prisma.isConnected) {
       const found = await this.prisma.developmentOpportunity.findUnique({
         where: { slug },
@@ -296,10 +321,38 @@ export class DevelopmentsService {
         }
       }
 
+      const baseSummary = this.serializeSummary(found);
+      const rawModules = Array.isArray(found.pageModulesJson) ? found.pageModulesJson : [];
+
+      if (locale && this.translationService) {
+        const localized = await this.translationService.resolveDevelopmentLocalization({
+          slug: found.slug,
+          title: found.title,
+          readableLocation: found.readableLocation,
+          summary: found.summary,
+          tabbedNav: found.tabbedNavJson ?? null,
+          pageModules: rawModules,
+          targetLocale: locale,
+        });
+
+        return {
+          ...baseSummary,
+          title: localized.title,
+          readableLocation: localized.readableLocation,
+          summary: localized.summary ?? baseSummary.summary,
+          tabbedNav: localized.tabbedNav ?? null,
+          pageModules: localized.pageModules,
+          customHtml: found.customHtml ?? null,
+          seo: found.seoJson ?? null,
+          nearbyDevelopments,
+          translationMeta: localized.translationMeta,
+        };
+      }
+
       return {
-        ...this.serializeSummary(found),
+        ...baseSummary,
         tabbedNav: found.tabbedNavJson ?? null,
-        pageModules: found.pageModulesJson ?? [],
+        pageModules: rawModules,
         customHtml: found.customHtml ?? null,
         seo: found.seoJson ?? null,
         nearbyDevelopments,

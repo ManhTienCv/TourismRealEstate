@@ -1,7 +1,7 @@
 import { ApiPropertyOptional } from '@nestjs/swagger';
 import { LandReportKind } from '@prisma/client';
 import { Transform } from 'class-transformer';
-import { IsEnum, IsOptional, IsString, MaxLength } from 'class-validator';
+import { IsEnum, IsIn, IsOptional, IsString, MaxLength } from 'class-validator';
 
 export enum LandReportSortOption {
   LATEST = 'latest',
@@ -53,4 +53,16 @@ export class LandReportFilterDto {
   @IsOptional()
   @IsEnum(LandReportSortOption)
   sort?: LandReportSortOption = LandReportSortOption.LATEST;
+
+  @ApiPropertyOptional({
+    description: 'Optional locale to overlay cached title/subtitle/category translations (vi | en)',
+    enum: ['vi', 'en'],
+    example: 'vi',
+  })
+  @IsOptional()
+  @Transform(({ value }) =>
+    typeof value === 'string' && value.trim() ? value.trim().toLowerCase() : undefined
+  )
+  @IsIn(['vi', 'en'])
+  locale?: 'vi' | 'en';
 }

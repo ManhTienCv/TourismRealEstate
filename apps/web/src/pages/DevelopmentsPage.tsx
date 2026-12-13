@@ -3,6 +3,8 @@ import { apiClient } from '../api/client';
 import developmentsIndexRaw from '../data/developmentsIndex.json';
 import { PreFooterBanner } from '../components/home/PreFooterBanner';
 import { Footer } from '../components/common/Footer';
+import { useLocale } from '../i18n';
+import { DEVELOPMENTS_UI_VI } from '../i18n/resourcesVi';
 
 export interface DevelopmentCategoryRef {
   id: string;
@@ -55,29 +57,32 @@ export function buildDevelopmentImageUrl(
   return url;
 }
 
-function prefetchDevelopmentDetail(slug: string): void {
+function prefetchDevelopmentDetail(slug: string, locale: 'vi' | 'en'): void {
   if (typeof window === 'undefined' || !slug) return;
   const cleanSlug = slug.replace(/^\/+|\/+$/g, '');
-  if (!cleanSlug || prefetchedDevelopmentSlugs.has(cleanSlug)) return;
-  prefetchedDevelopmentSlugs.add(cleanSlug);
-  apiClient.getDevelopment(cleanSlug).catch(() => {
-    prefetchedDevelopmentSlugs.delete(cleanSlug);
+  const key = `${cleanSlug}:${locale}`;
+  if (!cleanSlug || prefetchedDevelopmentSlugs.has(key)) return;
+  prefetchedDevelopmentSlugs.add(key);
+  apiClient.getDevelopment(cleanSlug, { locale }).catch(() => {
+    prefetchedDevelopmentSlugs.delete(key);
   });
 }
 
 export const DevelopmentsPage: React.FC = () => {
+  const { locale } = useLocale();
+  const isVi = locale === 'vi';
   const [developments, setDevelopments] = useState<DevelopmentSummary[]>(
     () => developmentsIndex.developments
   );
 
   useEffect(() => {
-    document.title = 'Development Opportunities — TIE';
-  }, []);
+    document.title = isVi ? DEVELOPMENTS_UI_VI.pageTitle : 'Development Opportunities — TIE';
+  }, [isVi]);
 
   useEffect(() => {
     let cancelled = false;
     apiClient
-      .getDevelopments()
+      .getDevelopments({ locale })
       .then((res) => {
         if (cancelled) return;
         const items = Array.isArray(res) ? res : res?.items || [];
@@ -107,7 +112,7 @@ export const DevelopmentsPage: React.FC = () => {
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [locale]);
 
   const handleNavigateDetail = useCallback((e: React.MouseEvent<HTMLAnchorElement>, slug: string) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
@@ -127,11 +132,13 @@ export const DevelopmentsPage: React.FC = () => {
           <div className="block-text">
             {developmentsIndex.introHeadline && (
               <h1 className="huts-h5 text-[#0C310A] mb-[clamp(1rem,0.823944rem+0.751174vw,1.5rem)]">
-                {developmentsIndex.introHeadline}
+                {isVi ? DEVELOPMENTS_UI_VI.introHeadline : developmentsIndex.introHeadline}
               </h1>
             )}
             {developmentsIndex.introBody && (
-              <p className="huts-p text-[#664A42]">{developmentsIndex.introBody}</p>
+              <p className="huts-p text-[#664A42]">
+                {isVi ? DEVELOPMENTS_UI_VI.introBody : developmentsIndex.introBody}
+              </p>
             )}
           </div>
           <div aria-hidden="true" className="hidden min-[940px]:block" />
@@ -147,7 +154,7 @@ export const DevelopmentsPage: React.FC = () => {
               <a
                 key={dev.id || dev.slug}
                 href={href}
-                onMouseEnter={() => prefetchDevelopmentDetail(dev.slug)}
+                onMouseEnter={() => prefetchDevelopmentDetail(dev.slug, locale)}
                 onClick={(e) => handleNavigateDetail(e, dev.slug)}
                 className="group flex flex-col no-underline text-[#1E1414]"
               >

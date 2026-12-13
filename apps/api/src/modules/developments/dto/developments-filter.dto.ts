@@ -1,5 +1,6 @@
 import { ApiPropertyOptional } from '@nestjs/swagger';
-import { IsInt, IsNumber, IsOptional, IsString, Max, Min } from 'class-validator';
+import { Transform } from 'class-transformer';
+import { IsIn, IsInt, IsNumber, IsOptional, IsString, Max, Min } from 'class-validator';
 import {
   TransformOptionalNumberQuery,
   TransformSpatialNumberQuery,
@@ -75,4 +76,16 @@ export class DevelopmentsFilterDto {
   @Min(0.1)
   @Max(20000)
   radiusKm?: number;
+
+  @ApiPropertyOptional({
+    description: 'Optional locale to overlay cached title/location/summary translations (vi | en)',
+    enum: ['vi', 'en'],
+    example: 'vi',
+  })
+  @IsOptional()
+  @Transform(({ value }) =>
+    typeof value === 'string' && value.trim() ? value.trim().toLowerCase() : undefined
+  )
+  @IsIn(['vi', 'en'])
+  locale?: 'vi' | 'en';
 }

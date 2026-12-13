@@ -75,7 +75,7 @@ export const FieldReportChartsStyles: React.FC = () => (
 );
 
 const CARD_SHELL_CLASS =
-  'flex flex-col h-full bg-[#FFFDF6] border border-[#D0D4C8] rounded-[clamp(16px,13.1831px+0.751174vw,24px)] p-[clamp(1.5rem,1.14789rem+1.50235vw,2.5rem)]';
+  'flex flex-col h-full min-w-0 max-w-full overflow-hidden bg-[#FFFDF6] border border-[#D0D4C8] rounded-[clamp(16px,13.1831px+0.751174vw,24px)] p-[clamp(1.25rem,1.1rem+1.4vw,2.5rem)]';
 
 const StatCard: React.FC<{ card: FieldReportStatCard }> = ({ card }) => {
   const rows = card.rows || [];
@@ -89,7 +89,7 @@ const StatCard: React.FC<{ card: FieldReportStatCard }> = ({ card }) => {
 
       <div className="mt-auto pt-10">
         {card.statValue && (
-          <p className="font-serif font-normal text-[#0C310A] text-[clamp(3.25rem,2.3rem+2.8vw,4.75rem)] leading-[1.05] tracking-[-0.02em]">
+          <p className="font-serif font-normal text-[#0C310A] text-[clamp(2.75rem,2.1rem+2.8vw,4.75rem)] leading-[1.05] tracking-[-0.02em] break-words">
             {card.statValue}
           </p>
         )}
@@ -109,7 +109,7 @@ const StatCard: React.FC<{ card: FieldReportStatCard }> = ({ card }) => {
                 key={`${row.name || 'row'}-${idx}`}
                 className="border-t border-[#D0D4C8] py-2.5 flex items-baseline justify-between gap-2 text-[13.5px] leading-[1.35]"
               >
-                <span className="text-[#664A42]/60 min-w-0">{row.name}</span>
+                <span className="text-[#664A42]/60 min-w-0 break-words">{row.name}</span>
                 <span className="text-[#1E1414] shrink-0 tabular-nums">{row.value}</span>
               </li>
             ))}
@@ -155,7 +155,7 @@ const BarChartCard: React.FC<{ card: FieldReportBarChartCard }> = ({ card }) => 
                     style={{ backgroundColor: color }}
                     className="w-3.5 h-3.5 rounded-[3px] shrink-0 border border-[#1E1414]/10"
                   />
-                  <span className="min-w-0">{displayName}</span>
+                  <span className="min-w-0 break-words">{displayName}</span>
                 </li>
               );
             })}
@@ -164,8 +164,8 @@ const BarChartCard: React.FC<{ card: FieldReportBarChartCard }> = ({ card }) => 
       </div>
 
       {/* Biểu đồ cột phía dưới */}
-      <div className="mt-auto pt-8">
-        <div className="bar-chart flex items-end gap-x-2.5 sm:gap-x-3.5">
+      <div className="mt-auto pt-8 min-w-0">
+        <div className="bar-chart flex items-end gap-x-1.5 sm:gap-x-3.5 min-w-0">
           {data.map((item, idx) => {
             const color = CHART_COLORS[idx % CHART_COLORS.length];
             const heightPct = Math.max(4, Math.min(100, (item.value / maxValue) * 100));
@@ -193,7 +193,7 @@ const BarChartCard: React.FC<{ card: FieldReportBarChartCard }> = ({ card }) => 
                   />
                 </div>
 
-                <div className="label text-[13px] leading-[1.35] text-[#1E1414] text-center tabular-nums">
+                <div className="label text-[12px] sm:text-[13px] leading-[1.35] text-[#1E1414] text-center tabular-nums break-words">
                   {card.labelSuffix ? (
                     <>
                       <span className="block">{valDisplay}</span>
@@ -294,7 +294,7 @@ const DonutChartCard: React.FC<{ card: FieldReportDonutChartCard }> = ({ card })
                   style={{ backgroundColor: seg.color }}
                   className="w-3.5 h-3.5 rounded-[3px] shrink-0 border border-[#1E1414]/10"
                 />
-                <span className="min-w-0">{seg.item.name}</span>
+                <span className="min-w-0 break-words">{seg.item.name}</span>
               </li>
             );
           })}
@@ -307,7 +307,7 @@ const DonutChartCard: React.FC<{ card: FieldReportDonutChartCard }> = ({ card })
           viewBox="0 0 260 260"
           role="img"
           aria-label={card.heading || 'Construction Costs by Category'}
-          className="w-full h-full overflow-visible"
+          className="w-full h-full overflow-hidden"
         >
           <circle
             cx={DONUT_CX}

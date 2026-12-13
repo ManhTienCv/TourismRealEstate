@@ -587,6 +587,7 @@ export const apiClient = {
       category?: string;
       page?: number;
       limit?: number;
+      locale?: 'vi' | 'en';
     }
   ): Promise<DevelopmentParcelItem[] | PaginatedResponse<DevelopmentParcelItem>> {
     try {
@@ -647,9 +648,13 @@ export const apiClient = {
     return fallbackItems;
   },
 
-  async getDevelopment(slug: string): Promise<DevelopmentDetailItem> {
+  async getDevelopment(
+    slug: string,
+    options?: { locale?: 'vi' | 'en' }
+  ): Promise<DevelopmentDetailItem> {
     try {
-      const res = await fetch(`${API_BASE}/v1/developments/${encodeURIComponent(slug)}`);
+      const qs = options?.locale ? `?locale=${encodeURIComponent(options.locale)}` : '';
+      const res = await fetch(`${API_BASE}/v1/developments/${encodeURIComponent(slug)}${qs}`);
       if (await assertOkOrThrowIfNotGatewayError(res, 'Development opportunity not found')) {
         return await res.json();
       }
@@ -691,6 +696,7 @@ export const apiClient = {
     q?: string;
     page?: number;
     limit?: number;
+    locale?: 'vi' | 'en';
   }): Promise<PaginatedResponse<GuideArticleSummary>> {
     try {
       const qs = buildQueryString(filters as Record<string, unknown>);
@@ -729,9 +735,13 @@ export const apiClient = {
     };
   },
 
-  async getGuide(slug: string): Promise<GuideArticleDetail> {
+  async getGuide(
+    slug: string,
+    options?: { locale?: 'vi' | 'en' }
+  ): Promise<GuideArticleDetail> {
     try {
-      const res = await fetch(`${API_BASE}/v1/guides/${encodeURIComponent(slug)}`);
+      const qs = options?.locale ? `?locale=${encodeURIComponent(options.locale)}` : '';
+      const res = await fetch(`${API_BASE}/v1/guides/${encodeURIComponent(slug)}${qs}`);
       if (await assertOkOrThrowIfNotGatewayError(res, 'Guide article not found')) {
         return await res.json();
       }
@@ -766,6 +776,7 @@ export const apiClient = {
     region?: string;
     q?: string;
     sort?: 'latest' | 'top_score';
+    locale?: 'vi' | 'en';
   }): Promise<LandReportArticleDto[]> {
     try {
       const qs = buildQueryString(filters as Record<string, unknown>);
@@ -824,10 +835,14 @@ export const apiClient = {
     }));
   },
 
-  async getLandReport(slugOrId: string): Promise<LandReportArticleDto> {
+  async getLandReport(
+    slugOrId: string,
+    options?: { locale?: 'vi' | 'en' }
+  ): Promise<LandReportArticleDto> {
     try {
+      const qs = options?.locale ? `?locale=${encodeURIComponent(options.locale)}` : '';
       const res = await fetch(
-        `${API_BASE}/v1/land-reports/${encodeURIComponent(slugOrId)}`
+        `${API_BASE}/v1/land-reports/${encodeURIComponent(slugOrId)}${qs}`
       );
       if (await assertOkOrThrowIfNotGatewayError(res, 'Land Report article not found')) {
         return await res.json();

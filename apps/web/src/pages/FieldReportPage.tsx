@@ -16,6 +16,11 @@ import {
 } from '../components/resources/FieldReportCharts';
 import { PreFooterBanner } from '../components/home/PreFooterBanner';
 import { Footer } from '../components/common/Footer';
+import { useLocale } from '../i18n';
+import {
+  FIELD_REPORT_UI_VI,
+  localizeFieldReportData,
+} from '../i18n/resourcesVi';
 
 const PortfolioMapView = lazy(() =>
   import('../components/portfolio/PortfolioMapView').then((m) => ({
@@ -57,6 +62,12 @@ const STATIC_PORTFOLIO_BY_SLUG = new Map(
 );
 
 export const FieldReportPage: React.FC = () => {
+  const { locale } = useLocale();
+  const isVi = locale === 'vi';
+  const localizedFieldReport = useMemo(
+    () => localizeFieldReportData(fieldReportData, locale),
+    [locale]
+  );
   const [mapProjects, setMapProjects] = useState<PortfolioProjectItem[]>(
     () => portfolioIndex.projects
   );
@@ -67,9 +78,9 @@ export const FieldReportPage: React.FC = () => {
 
   useEffect(() => {
     if (typeof document !== 'undefined') {
-      document.title = 'The Field Report — TIE';
+      document.title = isVi ? FIELD_REPORT_UI_VI.pageTitle : 'The Field Report — TIE';
     }
-  }, []);
+  }, [isVi]);
 
   // Hydrate danh sách dự án bản đồ & tra cứu Field Report theo ?code= từ PostgreSQL/PostGIS API
   useEffect(() => {
@@ -131,19 +142,22 @@ export const FieldReportPage: React.FC = () => {
   };
 
   return (
-    <div className="bg-[#FAF7ED] text-[#1E1414] min-h-screen font-sans selection:bg-[#CBE282] selection:text-[#0C310A]">
+    <div className="bg-[#FAF7ED] text-[#1E1414] min-h-screen overflow-x-clip font-sans selection:bg-[#CBE282] selection:text-[#0C310A]">
       <FieldReportChartsStyles />
 
       {/* 1. Simple Centered Page Header */}
       <section className="page-header-simple bg-[#FAF7ED] pt-[clamp(6rem,4.41549rem+6.76056vw,10.5rem)] pb-[clamp(3rem,2.20775rem+3.38028vw,5.25rem)] px-[clamp(1.5rem,3.75587vw+0.619718rem,4rem)] text-center">
-        <h1 className="huts-h1 mx-auto">{fieldReportData.title || 'The Field Report'}</h1>
+        <h1 className="huts-h1 mx-auto">
+          {localizedFieldReport.title || (isVi ? FIELD_REPORT_UI_VI.heading : 'The Field Report')}
+        </h1>
         {reportNotFoundCode && (
           <p
             role="alert"
             className="mt-4 inline-block rounded-full border border-[#D0D4C8] bg-[#FFFDF6] px-5 py-2 text-[13.5px] text-[#664A42]"
           >
-            Project field report &ldquo;{reportNotFoundCode}&rdquo; was not found. Showing the
-            overall TIE Field Report below.
+            {isVi
+              ? FIELD_REPORT_UI_VI.notFoundBanner(reportNotFoundCode)
+              : `Project field report “${reportNotFoundCode}” was not found. Showing the overall TIE Field Report below.`}
           </p>
         )}
       </section>
@@ -180,7 +194,7 @@ export const FieldReportPage: React.FC = () => {
                           : '!bg-[#FFFDF6]/70 !border-[#D0D4C8] !text-[#1E1414] hover:!bg-[#D5E798] hover:!border-[#57772E]'
                       }`}
                     >
-                      {status}
+                      {isVi ? FIELD_REPORT_UI_VI.statusLabels[status] : status}
                     </button>
                   </li>
                 );
@@ -195,7 +209,7 @@ export const FieldReportPage: React.FC = () => {
                 aria-expanded={mobileFilterOpen}
                 className="flex items-center gap-3 rounded-full border border-[#D0D4C8] bg-[#FFFDF6]/90 backdrop-blur-[8px] px-4 py-2 text-[13px] leading-[1.4] text-[#1E1414] cursor-pointer shadow-sm"
               >
-                <span>{activeStatus}</span>
+                <span>{isVi ? FIELD_REPORT_UI_VI.statusLabels[activeStatus] : activeStatus}</span>
                 <svg
                   width="14"
                   height="14"
@@ -238,7 +252,7 @@ export const FieldReportPage: React.FC = () => {
                               : 'text-[#1E1414] hover:bg-[#F5FFD5]'
                           }`}
                         >
-                          {status}
+                          {isVi ? FIELD_REPORT_UI_VI.statusLabels[status] : status}
                         </button>
                       );
                     })}
@@ -251,11 +265,11 @@ export const FieldReportPage: React.FC = () => {
       </section>
 
       {/* 3. Sticky 7-Tab Scrollspy Navigation */}
-      <TabbedNav tabs={fieldReportData.tabs} scrollOffset={150} />
+      <TabbedNav tabs={localizedFieldReport.tabs} scrollOffset={150} />
 
       {/* 4. 7 Field Report Sections (Regions -> Timeline) */}
       <div>
-        {fieldReportData.sections.map((section) => (
+        {localizedFieldReport.sections.map((section) => (
           <section
             key={section.id}
             id={section.id}

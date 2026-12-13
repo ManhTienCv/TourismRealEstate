@@ -8,18 +8,94 @@ import {
 import { Prisma } from '@prisma/client';
 import { PrismaService } from '../../prisma/prisma.service';
 import {
+  applyStringTranslationsToDevelopmentModules,
+  applyStringTranslationsToGuideBlocks,
+  applyStringTranslationsToLandReportSections,
   applyStringTranslationsToModules,
+  applyStringTranslationsToTabbedNav,
   computeContentSourceHash,
+  computeStringsSourceHash,
+  extractDevelopmentTranslatableStrings,
+  extractGuideTranslatableStrings,
+  extractLandReportTranslatableStrings,
   extractTranslatableStrings,
+  translateStringList,
 } from './portable-text-translator.util';
 import { GeminiTranslationProvider } from './providers/gemini-translation.provider';
 import { NoopTranslationProvider } from './providers/noop-translation.provider';
 import type {
   ContentTranslationPayload,
   SupportedLocale,
+  TranslatableEntityType,
   TranslationMeta,
   TranslationProvider,
 } from './translation.types';
+
+const MAX_STRINGS_PER_CHUNK = 35;
+const MAX_CHARS_PER_CHUNK = 7500;
+
+export interface CachedSummaryOverride {
+  title?: string;
+  excerpt?: string;
+  subtitle?: string;
+  readableLocation?: string;
+  summary?: string;
+  categoryLabel?: string;
+  strings?: Record<string, string>;
+}
+
+export interface ResolveGuideLocalizationInput {
+  slug: string;
+  title: string;
+  excerpt?: string | null;
+  contentBlocks: unknown[];
+  targetLocale: SupportedLocale;
+}
+
+export interface ResolveGuideLocalizationResult {
+  title: string;
+  excerpt: string | null;
+  contentBlocks: unknown[];
+  translationMeta: TranslationMeta;
+}
+
+export interface ResolveDevelopmentLocalizationInput {
+  slug: string;
+  title: string;
+  readableLocation?: string | null;
+  summary?: string | null;
+  tabbedNav?: unknown;
+  pageModules: unknown[];
+  targetLocale: SupportedLocale;
+}
+
+export interface ResolveDevelopmentLocalizationResult {
+  title: string;
+  readableLocation: string;
+  summary: string | null;
+  tabbedNav: unknown;
+  pageModules: unknown[];
+  translationMeta: TranslationMeta;
+}
+
+export interface ResolveLandReportLocalizationInput {
+  canonicalSlug: string;
+  title: string;
+  subtitle: string;
+  categoryLabel: string;
+  keyTakeaways: unknown[];
+  sections: unknown[];
+  targetLocale: SupportedLocale;
+}
+
+export interface ResolveLandReportLocalizationResult {
+  title: string;
+  subtitle: string;
+  categoryLabel: string;
+  keyTakeaways: string[];
+  sections: unknown[];
+  translationMeta: TranslationMeta;
+}
 
 export interface ResolvePortfolioLocalizationInput {
   slug: string;
@@ -41,6 +117,10 @@ export interface ResolvePortfolioLocalizationResult {
 export class TranslationService {
   private readonly logger = new Logger(TranslationService.name);
   private readonly inFlight = new Map<string, Promise<ResolvePortfolioLocalizationResult>>();
+  private readonly genericInFlight = new Map<
+    string,
+    Promise<{ stringMap: Record<string, string>; translationMeta: TranslationMeta }>
+  >();
 
   constructor(
     private readonly prisma: PrismaService,
@@ -490,5 +570,490 @@ export class TranslationService {
         },
       };
     }
+  }
+
+  /**
+   * Lightweight DB-only batch lookup for list endpoints (Guides, Developments, Land Reports).
+   * Strictly reads existing rows in content_translations (< 5 ms) and NEVER triggers live AI calls.
+   */
+  async getCachedSummaryOverrides(
+    entityType: TranslatableEntityType,
+    slugs: string[],
+    locale: SupportedLocale
+  ): Promise<Map<string, CachedSummaryOverride>> {
+    const result = new Map<string, CachedSummaryOverride>();
+    if (!this.prisma.isConnected || slugs.length === 0) {
+      return result;
+    }
+
+    const cleanSlugs = Array.from(new Set(slugs.map((s) => s.trim()).filter(Boolean)));
+    if (cleanSlugs.length === 0) {
+      return result;
+    }
+
+    try {
+      const rows = await this.prisma.contentTranslation.findMany({
+        where: {
+          entityType,
+          entitySlug: { in: cleanSlugs },
+          locale,
+        },
+        select: {
+          entitySlug: true,
+          payloadJson: true,
+        },
+      });
+
+      for (const row of rows) {
+        const payload = (row.payloadJson || {}) as ContentTranslationPayload;
+        result.set(row.entitySlug, {
+          title: typeof payload.title === 'string' ? payload.title : undefined,
+          excerpt: typeof payload.excerpt === 'string' ? payload.excerpt : undefined,
+          subtitle: typeof payload.subtitle === 'string' ? payload.subtitle : undefined,
+          readableLocation:
+            typeof payload.readableLocation === 'string' ? payload.readableLocation : undefined,
+          summary: typeof payload.summary === 'string' ? payload.summary : undefined,
+          categoryLabel:
+            typeof payload.categoryLabel === 'string' ? payload.categoryLabel : undefined,
+          strings:
+            payload.strings && typeof payload.strings === 'object' ? payload.strings : undefined,
+        });
+      }
+    } catch (err) {
+      this.logger.warn(
+        `Failed reading cached summary overrides for ${entityType}/${locale}: ${
+          err instanceof Error ? err.message : 'unknown error'
+        }`
+      );
+    }
+
+    return result;
+  }
+
+  /**
+   * Splits large string arrays into bounded chunks (strings count + total character budget)
+   * and strictly validates each batch response length before assembling the full map.
+   */
+  async translateStringsInChunks(params: {
+    provider: TranslationProvider;
+    strings: string[];
+    sourceLocale: SupportedLocale;
+    targetLocale: SupportedLocale;
+    entityType: TranslatableEntityType;
+    entityTitle?: string;
+  }): Promise<{
+    stringMap: Record<string, string>;
+    providerName: string;
+    modelName: string | null;
+  }> {
+    const { provider, strings, sourceLocale, targetLocale, entityType, entityTitle } = params;
+    const chunks: string[][] = [];
+    let currentChunk: string[] = [];
+    let currentChars = 0;
+
+    for (const item of strings) {
+      const itemLen = item.length;
+      if (
+        currentChunk.length > 0 &&
+        (currentChunk.length >= MAX_STRINGS_PER_CHUNK ||
+          currentChars + itemLen > MAX_CHARS_PER_CHUNK)
+      ) {
+        chunks.push(currentChunk);
+        currentChunk = [];
+        currentChars = 0;
+      }
+      currentChunk.push(item);
+      currentChars += itemLen;
+    }
+    if (currentChunk.length > 0) {
+      chunks.push(currentChunk);
+    }
+
+    const stringMap: Record<string, string> = {};
+    let resolvedProvider: string = provider.name;
+    let resolvedModel: string | null = null;
+
+    for (const chunk of chunks) {
+      const batchResult = await provider.translateBatch({
+        strings: chunk,
+        sourceLocale,
+        targetLocale,
+        entityType,
+        entityTitle,
+      });
+
+      if (
+        !Array.isArray(batchResult.translations) ||
+        batchResult.translations.length !== chunk.length
+      ) {
+        throw new Error(
+          `Chunk length mismatch for ${entityType} (${batchResult.translations?.length ?? 0} !== ${chunk.length})`
+        );
+      }
+
+      for (let i = 0; i < chunk.length; i++) {
+        const translated = batchResult.translations[i];
+        if (typeof translated !== 'string' || translated.trim().length === 0) {
+          throw new Error(`Empty translation entry at index ${i} for ${entityType}`);
+        }
+        stringMap[chunk[i]] = translated.trim();
+      }
+
+      resolvedProvider = batchResult.provider;
+      resolvedModel = batchResult.modelName;
+    }
+
+    return { stringMap, providerName: resolvedProvider, modelName: resolvedModel };
+  }
+
+  private lookupMappedText(
+    original: string | null | undefined,
+    stringMap: Record<string, string>,
+    explicitOverride?: string
+  ): string {
+    if (typeof explicitOverride === 'string' && explicitOverride.trim().length > 0) {
+      return explicitOverride.trim();
+    }
+    if (!original) return '';
+    const key = original.trim();
+    const mapped = key ? stringMap[key] : undefined;
+    return typeof mapped === 'string' && mapped.trim().length > 0 ? mapped : original;
+  }
+
+  private async resolveStringMapForEntity(params: {
+    entityType: TranslatableEntityType;
+    entitySlug: string;
+    entityTitle: string;
+    extractedStrings: string[];
+    sourceLocale: SupportedLocale;
+    targetLocale: SupportedLocale;
+    buildSummaryPayload: (stringMap: Record<string, string>) => Partial<ContentTranslationPayload>;
+  }): Promise<{
+    stringMap: Record<string, string>;
+    cachedPayload?: ContentTranslationPayload;
+    translationMeta: TranslationMeta;
+  }> {
+    const startedAt = performance.now();
+    const {
+      entityType,
+      entitySlug,
+      entityTitle,
+      extractedStrings,
+      sourceLocale,
+      targetLocale,
+      buildSummaryPayload,
+    } = params;
+    const sourceHash = computeStringsSourceHash(extractedStrings);
+
+    // 1. Always check PostgreSQL cache first (works offline when TRANSLATION_PROVIDER=none)
+    if (this.prisma.isConnected) {
+      try {
+        const cached = await this.prisma.contentTranslation.findUnique({
+          where: {
+            entityType_entitySlug_locale: {
+              entityType,
+              entitySlug,
+              locale: targetLocale,
+            },
+          },
+        });
+
+        if (cached && (cached.isVerified || cached.sourceHash === sourceHash)) {
+          const payload = (cached.payloadJson || {}) as ContentTranslationPayload;
+          const stringMap =
+            payload.strings && typeof payload.strings === 'object' ? payload.strings : {};
+          return {
+            stringMap,
+            cachedPayload: payload,
+            translationMeta: {
+              locale: targetLocale,
+              sourceLocale,
+              cached: true,
+              provider: cached.provider,
+              modelName: cached.modelName,
+              isVerified: cached.isVerified,
+              fallback: false,
+              queryMs: Number((performance.now() - startedAt).toFixed(2)),
+            },
+          };
+        }
+      } catch (err) {
+        this.logger.warn(
+          `Failed reading content_translations cache for ${entityType}/${entitySlug}/${targetLocale}: ${
+            err instanceof Error ? err.message : 'unknown error'
+          }`
+        );
+      }
+    }
+
+    // 2. Native source locale without DB override -> return original immediately
+    if (targetLocale === sourceLocale) {
+      return {
+        stringMap: {},
+        translationMeta: {
+          locale: targetLocale,
+          sourceLocale,
+          cached: false,
+          provider: 'native',
+          modelName: null,
+          isVerified: true,
+          fallback: false,
+          queryMs: Number((performance.now() - startedAt).toFixed(2)),
+        },
+      };
+    }
+
+    // 3. Offline / unconfigured provider -> fallback cleanly to original
+    const provider = this.getActiveProvider();
+    if (provider.name === 'none' || !provider.isConfigured()) {
+      return {
+        stringMap: {},
+        translationMeta: {
+          locale: targetLocale,
+          sourceLocale,
+          cached: false,
+          provider: 'none',
+          modelName: null,
+          isVerified: false,
+          fallback: true,
+          queryMs: Number((performance.now() - startedAt).toFixed(2)),
+        },
+      };
+    }
+
+    if (extractedStrings.length === 0) {
+      return {
+        stringMap: {},
+        translationMeta: {
+          locale: targetLocale,
+          sourceLocale,
+          cached: false,
+          provider: 'none',
+          modelName: null,
+          isVerified: false,
+          fallback: false,
+          queryMs: Number((performance.now() - startedAt).toFixed(2)),
+        },
+      };
+    }
+
+    // 4. Single-flight deduplication keyed strictly by canonical entityType + entitySlug + locale + hash
+    const flightKey = `${entityType}:${entitySlug}:${targetLocale}:${sourceHash}`;
+    const existingFlight = this.genericInFlight.get(flightKey);
+    if (existingFlight) {
+      return existingFlight;
+    }
+
+    const flightPromise = (async () => {
+      try {
+        const chunked = await this.translateStringsInChunks({
+          provider,
+          strings: extractedStrings,
+          sourceLocale,
+          targetLocale,
+          entityType,
+          entityTitle,
+        });
+
+        const payloadToStore: ContentTranslationPayload = {
+          ...buildSummaryPayload(chunked.stringMap),
+          strings: chunked.stringMap,
+        };
+
+        if (this.prisma.isConnected) {
+          try {
+            await this.prisma.contentTranslation.upsert({
+              where: {
+                entityType_entitySlug_locale: {
+                  entityType,
+                  entitySlug,
+                  locale: targetLocale,
+                },
+              },
+              update: {
+                sourceLocale,
+                sourceHash,
+                provider: chunked.providerName,
+                modelName: chunked.modelName,
+                isVerified: false,
+                payloadJson: payloadToStore as unknown as Prisma.InputJsonValue,
+              },
+              create: {
+                entityType,
+                entitySlug,
+                locale: targetLocale,
+                sourceLocale,
+                sourceHash,
+                provider: chunked.providerName,
+                modelName: chunked.modelName,
+                isVerified: false,
+                payloadJson: payloadToStore as unknown as Prisma.InputJsonValue,
+              },
+            });
+          } catch (dbErr) {
+            this.logger.warn(
+              `Translated ${entityType}/${entitySlug}/${targetLocale} successfully but failed caching to DB: ${
+                dbErr instanceof Error ? dbErr.message : 'unknown error'
+              }`
+            );
+          }
+        }
+
+        return {
+          stringMap: chunked.stringMap,
+          translationMeta: {
+            locale: targetLocale,
+            sourceLocale,
+            cached: false,
+            provider: chunked.providerName,
+            modelName: chunked.modelName,
+            isVerified: false,
+            fallback: false,
+            queryMs: Number((performance.now() - startedAt).toFixed(2)),
+          },
+        };
+      } catch (err) {
+        this.logger.warn(
+          `Fallback to original content for ${entityType}/${entitySlug}/${targetLocale}: ${
+            err instanceof Error ? err.message : 'unknown error'
+          }`
+        );
+        return {
+          stringMap: {},
+          translationMeta: {
+            locale: targetLocale,
+            sourceLocale,
+            cached: false,
+            provider: provider.name,
+            modelName: null,
+            isVerified: false,
+            fallback: true,
+            queryMs: Number((performance.now() - startedAt).toFixed(2)),
+          },
+        };
+      }
+    })().finally(() => {
+      this.genericInFlight.delete(flightKey);
+    });
+
+    this.genericInFlight.set(flightKey, flightPromise);
+    return flightPromise;
+  }
+
+  async resolveGuideLocalization(
+    input: ResolveGuideLocalizationInput
+  ): Promise<ResolveGuideLocalizationResult> {
+    const extractedStrings = extractGuideTranslatableStrings({
+      title: input.title,
+      excerpt: input.excerpt,
+      contentBlocks: input.contentBlocks,
+    });
+
+    const resolved = await this.resolveStringMapForEntity({
+      entityType: 'guide',
+      entitySlug: input.slug,
+      entityTitle: input.title,
+      extractedStrings,
+      sourceLocale: 'en',
+      targetLocale: input.targetLocale,
+      buildSummaryPayload: (stringMap) => ({
+        title: this.lookupMappedText(input.title, stringMap),
+        excerpt: input.excerpt ? this.lookupMappedText(input.excerpt, stringMap) : undefined,
+      }),
+    });
+
+    const { stringMap, cachedPayload, translationMeta } = resolved;
+    return {
+      title: this.lookupMappedText(input.title, stringMap, cachedPayload?.title),
+      excerpt: input.excerpt
+        ? this.lookupMappedText(input.excerpt, stringMap, cachedPayload?.excerpt)
+        : input.excerpt ?? null,
+      contentBlocks: applyStringTranslationsToGuideBlocks(input.contentBlocks, stringMap),
+      translationMeta,
+    };
+  }
+
+  async resolveDevelopmentLocalization(
+    input: ResolveDevelopmentLocalizationInput
+  ): Promise<ResolveDevelopmentLocalizationResult> {
+    const extractedStrings = extractDevelopmentTranslatableStrings({
+      title: input.title,
+      readableLocation: input.readableLocation,
+      summary: input.summary,
+      tabbedNav: input.tabbedNav,
+      pageModules: input.pageModules,
+    });
+
+    const resolved = await this.resolveStringMapForEntity({
+      entityType: 'development',
+      entitySlug: input.slug,
+      entityTitle: input.title,
+      extractedStrings,
+      sourceLocale: 'en',
+      targetLocale: input.targetLocale,
+      buildSummaryPayload: (stringMap) => ({
+        title: this.lookupMappedText(input.title, stringMap),
+        readableLocation: input.readableLocation
+          ? this.lookupMappedText(input.readableLocation, stringMap)
+          : undefined,
+        summary: input.summary ? this.lookupMappedText(input.summary, stringMap) : undefined,
+      }),
+    });
+
+    const { stringMap, cachedPayload, translationMeta } = resolved;
+    return {
+      title: this.lookupMappedText(input.title, stringMap, cachedPayload?.title),
+      readableLocation: this.lookupMappedText(
+        input.readableLocation,
+        stringMap,
+        cachedPayload?.readableLocation
+      ),
+      summary: input.summary
+        ? this.lookupMappedText(input.summary, stringMap, cachedPayload?.summary)
+        : input.summary ?? null,
+      tabbedNav: applyStringTranslationsToTabbedNav(input.tabbedNav, stringMap),
+      pageModules: applyStringTranslationsToDevelopmentModules(input.pageModules, stringMap),
+      translationMeta,
+    };
+  }
+
+  async resolveLandReportLocalization(
+    input: ResolveLandReportLocalizationInput
+  ): Promise<ResolveLandReportLocalizationResult> {
+    const extractedStrings = extractLandReportTranslatableStrings({
+      title: input.title,
+      subtitle: input.subtitle,
+      categoryLabel: input.categoryLabel,
+      keyTakeaways: input.keyTakeaways,
+      sections: input.sections,
+    });
+
+    const resolved = await this.resolveStringMapForEntity({
+      entityType: 'land_report',
+      entitySlug: input.canonicalSlug,
+      entityTitle: input.title,
+      extractedStrings,
+      sourceLocale: 'en',
+      targetLocale: input.targetLocale,
+      buildSummaryPayload: (stringMap) => ({
+        title: this.lookupMappedText(input.title, stringMap),
+        subtitle: this.lookupMappedText(input.subtitle, stringMap),
+        categoryLabel: this.lookupMappedText(input.categoryLabel, stringMap),
+      }),
+    });
+
+    const { stringMap, cachedPayload, translationMeta } = resolved;
+    return {
+      title: this.lookupMappedText(input.title, stringMap, cachedPayload?.title),
+      subtitle: this.lookupMappedText(input.subtitle, stringMap, cachedPayload?.subtitle),
+      categoryLabel: this.lookupMappedText(
+        input.categoryLabel,
+        stringMap,
+        cachedPayload?.categoryLabel
+      ),
+      keyTakeaways: translateStringList(input.keyTakeaways, stringMap),
+      sections: applyStringTranslationsToLandReportSections(input.sections, stringMap),
+      translationMeta,
+    };
   }
 }

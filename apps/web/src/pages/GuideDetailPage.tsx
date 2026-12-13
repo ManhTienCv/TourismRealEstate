@@ -12,6 +12,8 @@ import { HutsButton } from '../components/common/HutsButton';
 import { PreFooterBanner } from '../components/home/PreFooterBanner';
 import { Footer } from '../components/common/Footer';
 import { NotFoundPage } from './NotFoundPage';
+import { useLocale } from '../i18n';
+import { GUIDES_UI_VI, translateGuideCategoryVi } from '../i18n/resourcesVi';
 
 interface GuideSpan {
   _type?: string;
@@ -78,7 +80,7 @@ interface GuidesIndexDataset {
 const guidesIndex = guidesIndexRaw as GuidesIndexDataset;
 const STANDARD_TEXT_MARKS = new Set(['strong', 'em', 'underline', 'strike-through', 'code']);
 
-function formatGuideDate(isoDate?: string): string {
+function formatGuideDate(isoDate?: string, locale: 'en' | 'vi' = 'en'): string {
   if (!isoDate) return '';
   const match = isoDate.trim().match(/^(\d{4})-(\d{2})-(\d{2})/);
   if (!match) return isoDate;
@@ -87,7 +89,7 @@ function formatGuideDate(isoDate?: string): string {
   const day = Number(match[3]);
   const utcDate = new Date(Date.UTC(year, month, day));
   if (Number.isNaN(utcDate.getTime())) return isoDate;
-  return new Intl.DateTimeFormat('en-US', {
+  return new Intl.DateTimeFormat(locale === 'vi' ? 'vi-VN' : 'en-US', {
     month: 'long',
     day: 'numeric',
     year: 'numeric',
@@ -112,8 +114,11 @@ function navigateSpa(url: string): void {
   window.dispatchEvent(new PopStateEvent('popstate'));
 }
 
-async function fetchGuideDetail(cleanSlug: string): Promise<GuideDetailData> {
-  const data = await apiClient.getGuide(cleanSlug);
+async function fetchGuideDetail(
+  cleanSlug: string,
+  locale: 'vi' | 'en'
+): Promise<GuideDetailData> {
+  const data = await apiClient.getGuide(cleanSlug, { locale });
   if (!data || !data.slug) {
     throw new Error(`Invalid guide data: ${cleanSlug}`);
   }
@@ -293,12 +298,21 @@ export interface GuideDetailPageProps {
 }
 
 export const GuideDetailPage: React.FC<GuideDetailPageProps> = ({ slug }) => {
+  const { locale } = useLocale();
+  const isVi = locale === 'vi';
   const cleanSlug = useMemo(() => slug.replace(/^\/+|\/+$/g, '').trim(), [slug]);
 
-  const { data: guide, isLoading, isError } = useQuery({
-    queryKey: ['guide-detail', cleanSlug],
-    queryFn: () => fetchGuideDetail(cleanSlug),
+  const {
+    data: guide,
+    isLoading,
+    isError,
+    isFetching,
+    isPlaceholderData,
+  } = useQuery({
+    queryKey: ['guide-detail', cleanSlug, locale],
+    queryFn: () => fetchGuideDetail(cleanSlug, locale),
     enabled: Boolean(cleanSlug),
+    placeholderData: (prev) => (prev?.slug === cleanSlug ? prev : undefined),
     staleTime: 30 * 60 * 1000,
     retry: (failureCount, err) => {
       if (err instanceof ApiHttpError && err.status === 404) return false;
@@ -308,11 +322,13 @@ export const GuideDetailPage: React.FC<GuideDetailPageProps> = ({ slug }) => {
 
   useEffect(() => {
     if (guide?.title) {
-      document.title = `${guide.title} — TIE Guides`;
+      document.title = isVi
+        ? `${guide.title} — ${GUIDES_UI_VI.detailTitleSuffix}`
+        : `${guide.title} — TIE Guides`;
     } else if (cleanSlug && isLoading) {
-      document.title = 'TIE Guides — TIE';
+      document.title = isVi ? GUIDES_UI_VI.pageTitle : 'TIE Guides — TIE';
     }
-  }, [guide?.title, cleanSlug, isLoading]);
+  }, [guide?.title, cleanSlug, isLoading, isVi]);
 
   const relatedGuides = useMemo(() => {
     if (!guide) return [];
@@ -356,7 +372,7 @@ export const GuideDetailPage: React.FC<GuideDetailPageProps> = ({ slug }) => {
     return <NotFoundPage />;
   }
 
-  const formattedDate = formatGuideDate(guide.date);
+  const formattedDate = formatGuideDate(guide.date, locale);
   const heroUrl = buildGuideImageUrl(guide.heroImage, 1800, 85);
 
   return (
@@ -369,7 +385,7 @@ export const GuideDetailPage: React.FC<GuideDetailPageProps> = ({ slug }) => {
             onClick={(e) => handleGoGuides(e)}
             className="text-[13px] leading-none text-[#57772E] hover:text-[#0C310A] transition-colors no-underline mr-2"
           >
-            ← All Guides
+            {isVi ? GUIDES_UI_VI.backAllGuidesLabel : '← All Guides'}
           </a>
 
           {(guide.categories || []).map((cat) => (
@@ -379,16 +395,26 @@ export const GuideDetailPage: React.FC<GuideDetailPageProps> = ({ slug }) => {
               onClick={(e) => handleGoGuides(e, cat.slug)}
               className="tag px-3.5 py-1 rounded-full bg-[#FFFDF6]/60 border border-[#D0D4C8] text-[11.5px] leading-[1.35] text-[#1E1414] hover:bg-[#D5E798] hover:border-[#57772E] transition-colors no-underline whitespace-nowrap"
             >
-              {cat.title}
+              {isVi ? translateGuideCategoryVi(cat.slug, cat.title) : cat.title}
             </a>
           ))}
+
+          {isVi && isFetching && isPlaceholderData && (
+            <span className="text-[12px] text-[#57772E] bg-[#F5FFD5] border border-[#D0D4C8] rounded-full px-3 py-1">
+              {GUIDES_UI_VI.translatingHint}
+            </span>
+          )}
         </div>
 
         <h1 className="huts-h2 mt-5 text-[#0C310A]">{guide.title}</h1>
 
         {(guide.author || formattedDate) && (
           <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-1 text-[14px] text-[#664A42]/75">
-            {guide.author && <span>By {guide.author}</span>}
+            {guide.author && (
+              <span>
+                {isVi ? `${GUIDES_UI_VI.byAuthorPrefix}: ${guide.author}` : `By ${guide.author}`}
+              </span>
+            )}
             {guide.author && formattedDate && <span aria-hidden="true">·</span>}
             {formattedDate && <time dateTime={guide.date}>{formattedDate}</time>}
           </div>
@@ -524,7 +550,9 @@ export const GuideDetailPage: React.FC<GuideDetailPageProps> = ({ slug }) => {
       {/* 4. More Guides (Related 3 cards) */}
       {relatedGuides.length > 0 && (
         <section className="mx-[clamp(1.5rem,3.75587vw+0.619718rem,4rem)] pt-[clamp(3rem,2.2rem+3vw,5rem)] pb-[clamp(5rem,4rem+4vw,8rem)] border-t border-[#D0D4C8]">
-          <h3 className="huts-h3 text-[#0C310A] mb-10">More Guides</h3>
+          <h3 className="huts-h3 text-[#0C310A] mb-10">
+            {isVi ? GUIDES_UI_VI.moreGuidesHeading : 'More Guides'}
+          </h3>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-x-[clamp(1rem,0.823944rem+0.751174vw,1.5rem)] gap-y-10">
             {relatedGuides.map((rel) => (
               <GuideCard
@@ -541,7 +569,7 @@ export const GuideDetailPage: React.FC<GuideDetailPageProps> = ({ slug }) => {
               href="/guides"
               onClick={(e) => handleGoGuides(e)}
             >
-              All Guides
+              {isVi ? GUIDES_UI_VI.allGuidesLabel : 'All Guides'}
             </HutsButton>
           </div>
         </section>

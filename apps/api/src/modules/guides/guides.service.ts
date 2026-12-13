@@ -1,6 +1,8 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import { Injectable, NotFoundException, Optional } from '@nestjs/common';
 import { Prisma } from '@prisma/client';
 import { PrismaService } from '../../prisma/prisma.service';
+import { TranslationService } from '../translation/translation.service';
+import type { SupportedLocale } from '../translation/translation.types';
 import { GuidesFilterDto } from './dto/guides-filter.dto';
 
 const OFFLINE_GUIDE_CATEGORIES = [
@@ -40,7 +42,10 @@ const OFFLINE_GUIDE_ARTICLES = [
 
 @Injectable()
 export class GuidesService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    @Optional() private readonly translationService?: TranslationService
+  ) {}
 
   private serializeSummary(row: any) {
     const categories = Array.isArray(row.categories)
@@ -157,8 +162,29 @@ export class GuidesService {
       ]);
 
       const totalPages = Math.max(1, Math.ceil(total / limit));
+      let items = rows.map((r) => this.serializeSummary(r));
+
+      if (filter.locale && this.translationService && items.length > 0) {
+        const overrides = await this.translationService.getCachedSummaryOverrides(
+          'guide',
+          items.map((item) => item.slug),
+          filter.locale
+        );
+        if (overrides.size > 0) {
+          items = items.map((item) => {
+            const ov = overrides.get(item.slug);
+            if (!ov) return item;
+            return {
+              ...item,
+              title: ov.title || item.title,
+              excerpt: ov.excerpt || item.excerpt,
+            };
+          });
+        }
+      }
+
       return {
-        items: rows.map((r) => this.serializeSummary(r)),
+        items,
         meta: {
           total,
           page,
@@ -193,7 +219,7 @@ export class GuidesService {
     };
   }
 
-  async getGuideBySlug(slug: string) {
+  async getGuideBySlug(slug: string, locale?: SupportedLocale) {
     if (this.prisma.isConnected) {
       const found = await this.prisma.guideArticle.findUnique({
         where: { slug },
@@ -247,11 +273,53 @@ export class GuidesService {
           : [];
 
       const blocks = Array.isArray(found.contentBlocks) ? found.contentBlocks : [];
+      const baseSummary = this.serializeSummary(found);
+      let relatedArticles = relatedRows.map((r) => this.serializeSummary(r));
+
+      if (locale && this.translationService) {
+        const localized = await this.translationService.resolveGuideLocalization({
+          slug: found.slug,
+          title: found.title,
+          excerpt: found.excerpt,
+          contentBlocks: blocks,
+          targetLocale: locale,
+        });
+
+        if (relatedArticles.length > 0) {
+          const relOverrides = await this.translationService.getCachedSummaryOverrides(
+            'guide',
+            relatedArticles.map((r) => r.slug),
+            locale
+          );
+          if (relOverrides.size > 0) {
+            relatedArticles = relatedArticles.map((r) => {
+              const ov = relOverrides.get(r.slug);
+              if (!ov) return r;
+              return {
+                ...r,
+                title: ov.title || r.title,
+                excerpt: ov.excerpt || r.excerpt,
+              };
+            });
+          }
+        }
+
+        return {
+          ...baseSummary,
+          title: localized.title,
+          excerpt: localized.excerpt ?? baseSummary.excerpt,
+          contentBlocks: localized.contentBlocks,
+          content: localized.contentBlocks,
+          relatedArticles,
+          translationMeta: localized.translationMeta,
+        };
+      }
+
       return {
-        ...this.serializeSummary(found),
+        ...baseSummary,
         contentBlocks: blocks,
         content: blocks,
-        relatedArticles: relatedRows.map((r) => this.serializeSummary(r)),
+        relatedArticles,
       };
     }
 

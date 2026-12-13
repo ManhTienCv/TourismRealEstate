@@ -1,6 +1,8 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import { Injectable, NotFoundException, Optional } from '@nestjs/common';
 import { LandReportKind, Prisma } from '@prisma/client';
 import { PrismaService } from '../../prisma/prisma.service';
+import { TranslationService } from '../translation/translation.service';
+import type { SupportedLocale } from '../translation/translation.types';
 import {
   LandReportFilterDto,
   LandReportSortOption,
@@ -64,7 +66,10 @@ const OFFLINE_LAND_NOTES = [
 
 @Injectable()
 export class LandReportService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    @Optional() private readonly translationService?: TranslationService
+  ) {}
 
   private serializeArticleSummary(row: any) {
     const kindLabel = row.kind === LandReportKind.TOWN_GUIDE ? 'Town Guides' : 'Land Report';
@@ -158,7 +163,29 @@ export class LandReportService {
         orderBy,
       });
 
-      return rows.map((r) => this.serializeArticleSummary(r));
+      let serialized = rows.map((r) => this.serializeArticleSummary(r));
+
+      if (filter.locale && this.translationService && serialized.length > 0) {
+        const overrides = await this.translationService.getCachedSummaryOverrides(
+          'land_report',
+          serialized.map((item) => item.slug),
+          filter.locale
+        );
+        if (overrides.size > 0) {
+          serialized = serialized.map((item) => {
+            const ov = overrides.get(item.slug);
+            if (!ov) return item;
+            return {
+              ...item,
+              title: ov.title || item.title,
+              subtitle: ov.subtitle || item.subtitle,
+              categoryLabel: ov.categoryLabel || item.categoryLabel,
+            };
+          });
+        }
+      }
+
+      return serialized;
     }
 
     let items = OFFLINE_LAND_REPORTS.filter((r) => {
@@ -227,7 +254,7 @@ export class LandReportService {
     }).map((n) => this.serializeNote(n));
   }
 
-  async getArticleBySlugOrId(slugOrId: string) {
+  async getArticleBySlugOrId(slugOrId: string, locale?: SupportedLocale) {
     const key = slugOrId.trim();
     if (this.prisma.isConnected) {
       const found = await this.prisma.landReportArticle.findFirst({
@@ -247,9 +274,49 @@ export class LandReportService {
         );
       }
 
+      const baseSummary = this.serializeArticleSummary(found);
+      const rawSections = Array.isArray(found.sections) ? found.sections : [];
+      const rawTakeaways = Array.isArray(found.keyTakeaways) ? found.keyTakeaways : [];
+
+      if (locale && this.translationService) {
+        // Strictly use canonical found.slug so id vs slug lookups share a single cache row & single-flight lock
+        const localized = await this.translationService.resolveLandReportLocalization({
+          canonicalSlug: found.slug,
+          title: found.title,
+          subtitle: found.subtitle,
+          categoryLabel: found.categoryLabel,
+          keyTakeaways: rawTakeaways,
+          sections: rawSections,
+          targetLocale: locale,
+        });
+
+        return {
+          ...baseSummary,
+          title: localized.title,
+          subtitle: localized.subtitle,
+          categoryLabel: localized.categoryLabel,
+          keyTakeaways: localized.keyTakeaways,
+          sections: localized.sections,
+          notes: found.notes.map((n) =>
+            this.serializeNote({
+              ...n,
+              article: {
+                id: found.id,
+                slug: found.slug,
+                title: localized.title,
+                coverImageUrl: found.coverImageUrl,
+                categoryLabel: localized.categoryLabel,
+                kind: found.kind,
+              },
+            })
+          ),
+          translationMeta: localized.translationMeta,
+        };
+      }
+
       return {
-        ...this.serializeArticleSummary(found),
-        sections: Array.isArray(found.sections) ? found.sections : [],
+        ...baseSummary,
+        sections: rawSections,
         notes: found.notes.map((n) =>
           this.serializeNote({
             ...n,

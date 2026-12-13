@@ -1,5 +1,6 @@
 import { Controller, Get, Param, Query } from '@nestjs/common';
 import { ApiOperation, ApiParam, ApiResponse, ApiTags } from '@nestjs/swagger';
+import { LocaleQueryDto } from '../translation/dto/locale-query.dto';
 import { GuidesFilterDto } from './dto/guides-filter.dto';
 import { GuidesService } from './guides.service';
 
@@ -42,7 +43,7 @@ export class GuidesController {
   })
   @ApiResponse({ status: 200, description: 'Full guide article with contentBlocks and relatedArticles' })
   @ApiResponse({ status: 404, description: 'Guide article not found' })
-  async getGuideBySlug(@Param('slug') slug: string) {
-    return this.guidesService.getGuideBySlug(slug);
+  async getGuideBySlug(@Param('slug') slug: string, @Query() query: LocaleQueryDto) {
+    return this.guidesService.getGuideBySlug(slug, query?.locale);
   }
 }

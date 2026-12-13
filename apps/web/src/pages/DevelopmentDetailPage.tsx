@@ -14,6 +14,9 @@ import { PreFooterBanner } from '../components/home/PreFooterBanner';
 import { Footer } from '../components/common/Footer';
 import { getLenis } from '../utils/smoothScroll';
 import { NotFoundPage } from './NotFoundPage';
+import { useLocale } from '../i18n';
+import { DEVELOPMENTS_UI_VI } from '../i18n/resourcesVi';
+import { translateCatalogTagVi } from '../i18n/solutionsVi';
 
 interface RawTabbedNav {
   active?: boolean;
@@ -89,8 +92,11 @@ function getTextBlockPlainTitle(mod: TextBlockModule): string {
     .trim();
 }
 
-async function fetchDevelopmentDetail(cleanSlug: string): Promise<DevelopmentDetailData> {
-  const data = await apiClient.getDevelopment(cleanSlug);
+async function fetchDevelopmentDetail(
+  cleanSlug: string,
+  locale: 'vi' | 'en'
+): Promise<DevelopmentDetailData> {
+  const data = await apiClient.getDevelopment(cleanSlug, { locale });
   if (!data || !data.slug) {
     throw new Error(`Invalid development data: ${cleanSlug}`);
   }
@@ -119,12 +125,15 @@ export interface DevelopmentDetailPageProps {
 }
 
 export const DevelopmentDetailPage: React.FC<DevelopmentDetailPageProps> = ({ slug }) => {
+  const { locale } = useLocale();
+  const isVi = locale === 'vi';
   const cleanSlug = useMemo(() => slug.replace(/^\/+|\/+$/g, '').trim(), [slug]);
 
   const { data: dev, isLoading, isError } = useQuery({
-    queryKey: ['development-detail', cleanSlug],
-    queryFn: () => fetchDevelopmentDetail(cleanSlug),
+    queryKey: ['development-detail', cleanSlug, locale],
+    queryFn: () => fetchDevelopmentDetail(cleanSlug, locale),
     enabled: Boolean(cleanSlug),
+    placeholderData: (prev) => (prev?.slug === cleanSlug ? prev : undefined),
     staleTime: 30 * 60 * 1000,
     retry: (failureCount, err) => {
       if (err instanceof ApiHttpError && err.status === 404) return false;
@@ -134,11 +143,13 @@ export const DevelopmentDetailPage: React.FC<DevelopmentDetailPageProps> = ({ sl
 
   useEffect(() => {
     if (dev?.title) {
-      document.title = `${dev.title} — Development Opportunities — TIE`;
+      document.title = isVi
+        ? `${dev.title} — ${DEVELOPMENTS_UI_VI.detailTitleSuffix}`
+        : `${dev.title} — Development Opportunities — TIE`;
     } else if (cleanSlug && isLoading) {
-      document.title = 'Development Opportunities — TIE';
+      document.title = isVi ? DEVELOPMENTS_UI_VI.pageTitle : 'Development Opportunities — TIE';
     }
-  }, [dev?.title, cleanSlug, isLoading]);
+  }, [dev?.title, cleanSlug, isLoading, isVi]);
 
   const claudeBlocks = useMemo(
     () =>
@@ -304,7 +315,7 @@ export const DevelopmentDetailPage: React.FC<DevelopmentDetailPageProps> = ({ sl
                   key={cat.id || cat.title}
                   className="tag dark px-[clamp(0.5rem,0.323944rem+0.751174vw,1rem)] py-[clamp(0.25rem,0.161972rem+0.375587vw,0.5rem)] rounded-full !bg-[#1E1414]/35 backdrop-blur-[8px] border border-[#534E4A] text-[#FFFDF6] text-[clamp(0.625rem,0.580986rem+0.187793vw,0.75rem)] leading-[1.5] whitespace-nowrap"
                 >
-                  {cat.title}
+                  {isVi ? translateCatalogTagVi(cat.title) : cat.title}
                 </span>
               ))}
             </div>
