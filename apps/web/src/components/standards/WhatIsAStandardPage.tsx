@@ -1,5 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
+import { useLocale } from '../../i18n';
+import { localizeWhatIsAStandard, STANDARDS_UI_VI } from '../../i18n/standardsVi';
 import { HutsButton } from '../common/HutsButton';
 import {
   WHAT_IS_A_STANDARD_DATA,
@@ -9,15 +11,22 @@ import { StandardsHorizontalSlider } from './StandardsHorizontalSlider';
 import { navigateSpa } from '../portfolio/PortfolioDetailModules';
 
 export const WhatIsAStandardPage: React.FC = () => {
-  const data = WHAT_IS_A_STANDARD_DATA;
+  const { locale } = useLocale();
+  const isVi = locale === 'vi';
+  const data = localizeWhatIsAStandard(WHAT_IS_A_STANDARD_DATA, locale);
   const allStandards = getAllStandards();
 
   const [activeStepIndex, setActiveStepIndex] = useState(0);
 
   useEffect(() => {
     if (typeof document !== 'undefined') {
-      document.title = 'What is a Standard? — TIE';
+      document.title = isVi
+        ? STANDARDS_UI_VI.whatIsAStandardPageTitle
+        : 'What is a Standard? — TIE';
     }
+  }, [isVi]);
+
+  useEffect(() => {
     if (typeof window !== 'undefined') {
       window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
     }
@@ -56,7 +65,9 @@ export const WhatIsAStandardPage: React.FC = () => {
 
           <h1 className="font-serif font-normal text-[#0C310A] text-[38px] md:text-[56px] lg:text-[64px] leading-[1.12] tracking-[-0.03em] mb-8">
             <span className="relative inline-block">
-              <span className="relative z-10">Designed to balance</span>
+              <span className="relative z-10">
+                {isVi ? STANDARDS_UI_VI.heroHighlightText : 'Designed to balance'}
+              </span>
               <svg
                 viewBox="0 0 412 26"
                 className="absolute left-0 right-0 -bottom-2 w-full h-[14px] pointer-events-none overflow-visible z-0"
@@ -76,7 +87,7 @@ export const WhatIsAStandardPage: React.FC = () => {
                 />
               </svg>
             </span>
-            {' high design with ease of construction'}
+            {isVi ? STANDARDS_UI_VI.heroRestText : ' high design with ease of construction'}
           </h1>
 
           {/* Nút CTA dẫn tới /get-started hoặc mở wizard */}
@@ -107,7 +118,7 @@ export const WhatIsAStandardPage: React.FC = () => {
       {/* 2. OVERVIEW (section.text-block) */}
       <section className="text-block px-[clamp(1.5rem,3.75587vw+0.619718rem,4rem)] py-16 md:py-24 max-w-[960px] mx-auto text-center">
         <p className="label text-[#57772E] text-[15.5px] font-sans mb-5 font-normal tracking-wide">
-          Overview
+          {isVi ? STANDARDS_UI_VI.overviewLabel : 'Overview'}
         </p>
         <h5 className="font-serif font-normal text-[#0C310A] text-[22px] md:text-[32px] leading-[1.35] tracking-[-0.02em]">
           {data.overview}
@@ -169,7 +180,9 @@ export const WhatIsAStandardPage: React.FC = () => {
             {data.stepByStepAccordion.title}
           </h3>
           <p className="text-[15.5px] text-[#664A42] leading-[1.5] font-sans">
-            A transparent, turnkey process designed to deliver your project on time and within budget.
+            {isVi
+              ? STANDARDS_UI_VI.stepByStepSubtitle
+              : 'A transparent, turnkey process designed to deliver your project on time and within budget.'}
           </p>
         </div>
 
@@ -248,7 +261,7 @@ export const WhatIsAStandardPage: React.FC = () => {
 
       {/* 5. KHỐI OUR STANDARDS CATALOG (Sticky Horizontal Scroll + 3D Flip Cards) */}
       <StandardsHorizontalSlider
-        title="Our Standards Catalog"
+        title={isVi ? STANDARDS_UI_VI.ourStandardsCatalogTitle : 'Our Standards Catalog'}
         items={allStandards}
       />
     </div>

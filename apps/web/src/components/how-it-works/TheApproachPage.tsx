@@ -14,6 +14,12 @@ import {
   PrincipleBgTheme,
   PrincipleCardItem,
 } from './howItWorksData';
+import { useLocale } from '../../i18n';
+import {
+  APPROACH_TESTIMONIALS_VI,
+  HOW_IT_WORKS_UI_VI,
+  localizeApproachData,
+} from '../../i18n/howItWorksVi';
 
 const SPINE = 24;
 // Khi thẻ sau tiến vào ở tốc độ 100%, thẻ trước tiếp tục trôi sang trái ở 82% tốc độ (~18% độ đè nhẹ)
@@ -98,13 +104,16 @@ const StackedCard: React.FC<StackedCardProps> = ({
   );
 };
 
-const PrincipleCardContent: React.FC<{ card: PrincipleCardItem; index: number }> = ({
-  card,
-  index,
-}) => {
+const PrincipleCardContent: React.FC<{
+  card: PrincipleCardItem;
+  index: number;
+  locale: 'en' | 'vi';
+}> = ({ card, index, locale }) => {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
   const testimonial = card.testimonialAuthor
-    ? APPROACH_TESTIMONIALS[card.testimonialAuthor]
+    ? locale === 'vi'
+      ? APPROACH_TESTIMONIALS_VI[card.testimonialAuthor]
+      : APPROACH_TESTIMONIALS[card.testimonialAuthor]
     : null;
   const formattedNumber = String(index + 1).padStart(2, '0');
 
@@ -245,7 +254,8 @@ const EditorialChecklistSection: React.FC<{
   section: EditorialListSection;
   withTopBorder?: boolean;
   splitDontDoHeading?: boolean;
-}> = ({ section, withTopBorder = false, splitDontDoHeading = false }) => {
+  isVi?: boolean;
+}> = ({ section, withTopBorder = false, splitDontDoHeading = false, isVi = false }) => {
   return (
     <section
       className={`max-w-[1360px] mx-auto px-6 md:px-14 py-16 md:py-[76px] flex flex-col lg:flex-row gap-10 lg:gap-16 items-start ${
@@ -256,10 +266,17 @@ const EditorialChecklistSection: React.FC<{
       <div className="w-full lg:w-[37%] lg:sticky lg:top-[84px]">
         <h3 className="font-serif font-normal text-[#0C310A] text-[clamp(2.25rem,3vw+1rem,3.15rem)] leading-[1.1] tracking-[-0.025em]">
           {splitDontDoHeading ? (
-            <>
-              What We
-              <br className="hidden lg:block" /> Don&apos;t Do
-            </>
+            isVi ? (
+              <>
+                {HOW_IT_WORKS_UI_VI.whatWeDontDoLine1}
+                <br className="hidden lg:block" /> {HOW_IT_WORKS_UI_VI.whatWeDontDoLine2}
+              </>
+            ) : (
+              <>
+                What We
+                <br className="hidden lg:block" /> Don&apos;t Do
+              </>
+            )
           ) : (
             section.title
           )}
@@ -298,6 +315,9 @@ const EditorialChecklistSection: React.FC<{
 };
 
 export const TheApproachPage: React.FC = () => {
+  const { locale } = useLocale();
+  const isVi = locale === 'vi';
+  const approachData = useMemo(() => localizeApproachData(APPROACH_DATA, locale), [locale]);
   const sectionRef = useRef<HTMLElement>(null);
   const viewportRef = useRef<HTMLDivElement>(null);
   const cardRefs = useRef<Array<HTMLDivElement | null>>([
@@ -329,8 +349,11 @@ export const TheApproachPage: React.FC = () => {
 
   useEffect(() => {
     if (typeof document !== 'undefined') {
-      document.title = 'The TIE Approach — TIE';
+      document.title = isVi ? HOW_IT_WORKS_UI_VI.approachPageTitle : 'The TIE Approach — TIE';
     }
+  }, [isVi]);
+
+  useEffect(() => {
     if (typeof window !== 'undefined') {
       window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
     }
@@ -384,7 +407,7 @@ export const TheApproachPage: React.FC = () => {
       ro.disconnect();
       window.removeEventListener('resize', measure);
     };
-  }, [isDesktop]);
+  }, [isDesktop, locale]);
 
   // Tính các mốc phân đoạn enterStart / enterEnd / internalEnd cho từng thẻ k = 1..6 và keyframes 7 thẻ
   const { totalScroll, card0Keyframes, cardKeyframes } = useMemo(() => {
@@ -490,9 +513,19 @@ export const TheApproachPage: React.FC = () => {
             <div className="relative h-full w-full px-6 sm:px-10 lg:px-12 pt-24 lg:pt-[118px] pb-12 lg:pb-14 flex flex-col">
               {/* Khối trên trái: H1 3 dòng cân đối chuẩn HUTS */}
               <h1 className="font-serif font-normal text-[#0C310A] text-[clamp(2.75rem,4.5vw+0.8rem,4.75rem)] leading-[1.06] tracking-[-0.03em] max-w-[640px]">
-                Perfecting the craft
-                <br className="hidden lg:block" /> of home design
-                <br className="hidden lg:block" /> and development.
+                {isVi ? (
+                  <>
+                    {HOW_IT_WORKS_UI_VI.approachHeroLine1}
+                    <br className="hidden lg:block" /> {HOW_IT_WORKS_UI_VI.approachHeroLine2}
+                    <br className="hidden lg:block" /> {HOW_IT_WORKS_UI_VI.approachHeroLine3}
+                  </>
+                ) : (
+                  <>
+                    Perfecting the craft
+                    <br className="hidden lg:block" /> of home design
+                    <br className="hidden lg:block" /> and development.
+                  </>
+                )}
               </h1>
 
               {/* Mũi tên uốn vòng SVG thật của HUTS */}
@@ -523,7 +556,7 @@ export const TheApproachPage: React.FC = () => {
 
               {/* Khối văn bản phải ngang tầm mũi tên: Font Serif cỡ lớn màu #0C310A */}
               <div className="mt-8 lg:mt-6 lg:ml-[50%] xl:ml-[52%] w-full lg:w-[44%] max-w-[440px] space-y-5">
-                {APPROACH_DATA.intro.paragraphs.map((para, idx) => (
+                {approachData.intro.paragraphs.map((para, idx) => (
                   <p
                     key={idx}
                     className="font-serif font-normal text-[20px] lg:text-[clamp(1.3rem,1.25vw+0.7rem,1.6rem)] leading-[1.36] tracking-[-0.015em] text-[#0C310A]"
@@ -548,8 +581,8 @@ export const TheApproachPage: React.FC = () => {
           >
             <div className="w-full lg:w-[calc(100%+24px)] h-full rounded-l-[22px] overflow-hidden bg-[#555835]">
               <img
-                src={`${APPROACH_DATA.intro.image}?w=1600&q=85&auto=format`}
-                alt="TIE Studio craft and development"
+                src={`${approachData.intro.image}?w=1600&q=85&auto=format`}
+                alt={isVi ? 'Studio TIE thiết kế và phát triển công trình' : 'TIE Studio craft and development'}
                 className="w-full h-full object-cover select-none"
                 loading="eager"
                 decoding="async"
@@ -558,7 +591,7 @@ export const TheApproachPage: React.FC = () => {
           </StackedCard>
 
           {/* Card 2 -> Card 6: 5 Tấm Nguyên lý (zIndex = 2..6, đỗ tại W - 120 .. W - 24) */}
-          {APPROACH_DATA.principleCards.map((card, idx) => {
+          {approachData.principleCards.map((card, idx) => {
             const k = idx + 2;
             return (
               <StackedCard
@@ -572,7 +605,7 @@ export const TheApproachPage: React.FC = () => {
                 }}
                 className={`lg:absolute lg:inset-y-0 lg:left-0 lg:h-full lg:w-max lg:min-w-[calc(100vw-48px)] rounded-l-[22px] relative will-change-transform ${THEME_BG_MAP[card.bgTheme]}`}
               >
-                <PrincipleCardContent card={card} index={idx} />
+                <PrincipleCardContent card={card} index={idx} locale={locale} />
               </StackedCard>
             );
           })}
@@ -580,13 +613,14 @@ export const TheApproachPage: React.FC = () => {
       </section>
 
       {/* Section 2: What We Do */}
-      <EditorialChecklistSection section={APPROACH_DATA.whatWeDo} />
+      <EditorialChecklistSection section={approachData.whatWeDo} isVi={isVi} />
 
       {/* Section 3: What We Don't Do */}
       <EditorialChecklistSection
-        section={APPROACH_DATA.whatWeDontDo}
+        section={approachData.whatWeDontDo}
         withTopBorder
         splitDontDoHeading
+        isVi={isVi}
       />
     </div>
   );

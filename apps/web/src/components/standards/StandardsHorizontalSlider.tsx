@@ -1,6 +1,8 @@
 import React, { useRef, useState, useEffect } from 'react';
 import { motion, useScroll, useTransform, useSpring } from 'framer-motion';
 import { navigateSpa } from '../portfolio/PortfolioDetailModules';
+import { useLocale } from '../../i18n';
+import { translateCatalogTagVi } from '../../i18n/solutionsVi';
 
 export interface StandardsSliderItem {
   slug: string;
@@ -19,6 +21,8 @@ export const StandardsHorizontalSlider: React.FC<StandardsHorizontalSliderProps>
   title,
   items,
 }) => {
+  const { locale } = useLocale();
+  const isVi = locale === 'vi';
   const sectionRef = useRef<HTMLDivElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
@@ -80,7 +84,7 @@ export const StandardsHorizontalSlider: React.FC<StandardsHorizontalSliderProps>
       ro.disconnect();
       window.removeEventListener('resize', updateDistance);
     };
-  }, [items]);
+  }, [items, locale]);
 
   // Cuộn dọc điều khiển trượt ngang sticky
   const { scrollYProgress } = useScroll({
@@ -203,7 +207,7 @@ export const StandardsHorizontalSlider: React.FC<StandardsHorizontalSliderProps>
                               key={tIdx}
                               className="bg-[#FFFDF6]/80 border border-[#D0D4C8] rounded-full px-3 py-1 text-[12px] text-[#1E1414] font-sans font-medium"
                             >
-                              {tag}
+                              {isVi ? translateCatalogTagVi(tag) : tag}
                             </span>
                           ))}
                         </div>

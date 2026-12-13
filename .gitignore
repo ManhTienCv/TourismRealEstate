@@ -57,7 +57,7 @@ build/
 .DS_Store
 
 # Media & Recordings
-
+*.mp4
 *.mov
 *.webm
 *.avi
@@ -65,6 +65,13 @@ brain/
 *.jpg
 *.png
 !apps/web/public/**
+
+# Office & thesis draft documents (local only)
+*.doc
+*.docx
+*.pdf
+*.pptx
+*.xlsx
 
 # Student folders & lists
 list student/
@@ -98,13 +105,11 @@ scripts/build-resources-data.mjs
 scripts/test-tie-platform.js
 scripts/test-v1-api.ts
 
-# Internal AI agent configuration & internal audit comparison docs (local only)
+# Internal AI agent configuration, plans, reports & audit docs (local only)
 .agent/
 .gemini/
 GEMINI.md
-docs/HUTS_VS_TIE_COMPARISON.md
-docs/FE_AUDIT_AND_FIX_PLAN.md
-docs/BE_ML_FULL_AUDIT_AND_FIX_PLAN.md
+docs/
 
 # Python & ML Microservice local environments/caches
 services/ml/.venv/

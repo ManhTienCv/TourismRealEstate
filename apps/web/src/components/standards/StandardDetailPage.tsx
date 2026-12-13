@@ -10,6 +10,12 @@ import {
 import { ProjectFeatureSection } from '../solutions/ProjectFeatureSection';
 import { StandardsHorizontalSlider } from './StandardsHorizontalSlider';
 import { useConfiguratorStore } from '../../store/useConfiguratorStore';
+import { useLocale } from '../../i18n';
+import {
+  localizeGraphicCards,
+  localizeStandardDetail,
+  STANDARDS_UI_VI,
+} from '../../i18n/standardsVi';
 
 interface StandardDetailPageProps {
   slug?: string;
@@ -26,6 +32,8 @@ interface StandardImageSliderProps {
 const SLIDER_CLICK_COOLDOWN_MS = 420;
 
 const StandardImageSlider: React.FC<StandardImageSliderProps> = ({ title, items, isADUs, slug }) => {
+  const { locale } = useLocale();
+  const isVi = locale === 'vi';
   const [activeIndex, setActiveIndex] = useState(0);
   const [cursorVisible, setCursorVisible] = useState(false);
   const [direction, setDirection] = useState<'prev' | 'next'>('next');
@@ -253,7 +261,7 @@ const StandardImageSlider: React.FC<StandardImageSliderProps> = ({ title, items,
                 e.stopPropagation();
                 setActiveIndex(idx);
               }}
-              aria-label={`Go to slide ${idx + 1}`}
+              aria-label={isVi ? STANDARDS_UI_VI.goToSlideAria(idx) : `Go to slide ${idx + 1}`}
               className={`h-2 rounded-full transition-all duration-300 ${
                 safeIndex === idx ? 'w-6 bg-[#0C310A]' : 'w-2 bg-[#0C310A]/20'
               }`}
@@ -267,23 +275,33 @@ const StandardImageSlider: React.FC<StandardImageSliderProps> = ({ title, items,
 
 export const StandardDetailPage: React.FC<StandardDetailPageProps> = ({ slug: propSlug }) => {
   const storeSlug = useConfiguratorStore((s) => s.selectedStandardSlug);
+  const { locale } = useLocale();
+  const isVi = locale === 'vi';
 
   const rawSlug = propSlug || storeSlug || 'small-bar';
   const activeSlug = rawSlug === 'adu' ? 'adus' : rawSlug;
-  const data: StandardDetailData = getStandardDetail(activeSlug) || getStandardDetail('small-bar')!;
+  const rawData: StandardDetailData = getStandardDetail(activeSlug) || getStandardDetail('small-bar')!;
+  const data: StandardDetailData = localizeStandardDetail(rawData, locale);
+  const graphicCards = localizeGraphicCards(COMMON_GRAPHIC_CARDS, locale);
 
   const [activeRowIndex, setActiveRowIndex] = useState(0);
 
-  // Tự động cuộn lên đỉnh và cập nhật tiêu đề tab khi đổi slug
+  // Đồng bộ tiêu đề tab khi đổi slug hoặc ngôn ngữ
   useEffect(() => {
     if (typeof document !== 'undefined') {
-      document.title = `${data.title} — Standards — TIE`;
+      document.title = isVi
+        ? `${data.title} — ${STANDARDS_UI_VI.standardPageTitleSuffix}`
+        : `${data.title} — Standards — TIE`;
     }
+  }, [data.title, isVi]);
+
+  // Tự động cuộn lên đỉnh khi đổi slug
+  useEffect(() => {
     if (typeof window !== 'undefined') {
       window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
     }
     setActiveRowIndex(0);
-  }, [activeSlug, data.title]);
+  }, [activeSlug]);
 
   const allStandards = getAllStandards();
   const otherStandards = allStandards.filter(
@@ -340,7 +358,7 @@ export const StandardDetailPage: React.FC<StandardDetailPageProps> = ({ slug: pr
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
           <div className="lg:col-span-7">
             <p className="label text-[#57772E] text-[15.5px] mb-5 font-normal tracking-wide">
-              Overview
+              {isVi ? STANDARDS_UI_VI.overviewLabel : 'Overview'}
             </p>
             <h5 className="font-serif font-normal text-[#0C310A] text-[22px] md:text-[29.6px] leading-[1.35]">
               {data.overview}
@@ -736,11 +754,11 @@ export const StandardDetailPage: React.FC<StandardDetailPageProps> = ({ slug: pr
       {/* GRAPHIC CARDS ("Designed with you in mind" - 2 cột) */}
       <section className="graphic-cards px-6 md:px-16 py-24 bg-[#FAF7ED] max-w-[1584px] mx-auto w-full">
         <h3 className="text-[34px] lg:text-[50px] font-serif font-normal text-[#0C310A] mb-14 text-center leading-[1.1] tracking-[-0.03em]">
-          Designed with you in mind
+          {isVi ? STANDARDS_UI_VI.designedWithYouTitle : 'Designed with you in mind'}
         </h3>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-[1280px] mx-auto">
-          {COMMON_GRAPHIC_CARDS.map((card, cIdx) => (
+          {graphicCards.map((card, cIdx) => (
             <div
               key={cIdx}
               className="bg-[#FFFDF6] border border-[#D0D4C8] rounded-[22px] p-8 md:p-12 flex flex-col shadow-sm"
@@ -776,7 +794,7 @@ export const StandardDetailPage: React.FC<StandardDetailPageProps> = ({ slug: pr
       {/* MORE STANDARDS SLIDER (Cuộn dọc trượt ngang sticky + Lật thẻ 3D) */}
       <StandardsHorizontalSlider
         key={activeSlug}
-        title="More Standards"
+        title={isVi ? STANDARDS_UI_VI.moreStandardsTitle : 'More Standards'}
         items={otherStandards}
       />
     </div>

@@ -2,6 +2,8 @@ import React, { useCallback, useEffect, useMemo } from 'react';
 import corePagesRaw from '../data/corePagesData.json';
 import { PreFooterBanner } from '../components/home/PreFooterBanner';
 import { Footer } from '../components/common/Footer';
+import { useLocale } from '../i18n';
+import { LEGAL_PAGE_VI } from '../i18n/aboutLegalVi';
 
 export interface LegalPageProps {
   type: 'privacy' | 'terms';
@@ -118,13 +120,20 @@ function renderSpans(block: LegalBlock, blockIdx: number): React.ReactNode {
 }
 
 export const LegalPage: React.FC<LegalPageProps> = ({ type }) => {
+  const { locale } = useLocale();
+  const isVi = locale === 'vi';
   const doc =
     type === 'privacy' ? corePagesData.privacyPolicy : corePagesData.termsOfUse;
 
   useEffect(() => {
-    document.title =
-      type === 'privacy' ? 'Privacy Policy — TIE' : 'Terms of Use — TIE';
-  }, [type]);
+    document.title = isVi
+      ? type === 'privacy'
+        ? LEGAL_PAGE_VI.privacyDocTitle
+        : LEGAL_PAGE_VI.termsDocTitle
+      : type === 'privacy'
+        ? 'Privacy Policy — TIE'
+        : 'Terms of Use — TIE';
+  }, [type, isVi]);
 
   const handleTabNavigate = useCallback(
     (e: React.MouseEvent<HTMLAnchorElement>, targetPath: string) => {
@@ -181,7 +190,7 @@ export const LegalPage: React.FC<LegalPageProps> = ({ type }) => {
       {/* Phần đầu trang + thanh chuyển nhanh giữa Privacy Policy & Terms of Use */}
       <header className="pt-[clamp(8.5rem,7rem+4vw,11rem)] pb-8 px-[clamp(1.5rem,3.75587vw+0.619718rem,4rem)] max-w-[880px] mx-auto">
         <nav
-          aria-label="Legal documents"
+          aria-label={isVi ? LEGAL_PAGE_VI.navAriaLabel : 'Legal documents'}
           className="inline-flex items-center p-1 rounded-full bg-[#F1ECE0] border border-[#D0D4C8] gap-1"
         >
           <a
@@ -194,7 +203,7 @@ export const LegalPage: React.FC<LegalPageProps> = ({ type }) => {
                 : 'text-[#664A42] hover:text-[#0C310A]'
             }`}
           >
-            Privacy Policy
+            {isVi ? LEGAL_PAGE_VI.privacyTabLabel : 'Privacy Policy'}
           </a>
           <a
             href="/legal/terms-of-use"
@@ -206,72 +215,117 @@ export const LegalPage: React.FC<LegalPageProps> = ({ type }) => {
                 : 'text-[#664A42] hover:text-[#0C310A]'
             }`}
           >
-            Terms of Use
+            {isVi ? LEGAL_PAGE_VI.termsTabLabel : 'Terms of Use'}
           </a>
         </nav>
 
-        <h1 className="huts-h2 text-[#0C310A] mt-6">{headingTitle}</h1>
+        <h1 className="huts-h2 text-[#0C310A] mt-6">
+          {isVi
+            ? type === 'privacy'
+              ? LEGAL_PAGE_VI.privacyHeading
+              : LEGAL_PAGE_VI.termsHeading
+            : headingTitle}
+        </h1>
       </header>
 
-      {/* Phần thân PortableText */}
+      {/* Phần thân tài liệu pháp lý */}
       <article className="pb-[clamp(5rem,4rem+4vw,8rem)] px-[clamp(1.5rem,3.75587vw+0.619718rem,4rem)] max-w-[880px] mx-auto">
-        {groupedNodes.map((node, idx) => {
-          if (node.kind === 'bulletList') {
-            return (
-              <ul
-                key={`ul-${idx}`}
-                className="my-5 flex flex-col gap-y-2.5 pl-5 list-none"
-              >
-                {node.items.map((itemBlock, itemIdx) => (
-                  <li
-                    key={`li-${idx}-${itemIdx}`}
-                    className="relative huts-p leading-[1.7] text-[#664A42] pl-1"
-                  >
-                    <span
-                      aria-hidden="true"
-                      className="absolute -left-5 top-0 text-[#57772E] select-none font-sans"
-                    >
-                      →
-                    </span>
-                    {renderSpans(itemBlock, idx * 100 + itemIdx)}
-                  </li>
-                ))}
-              </ul>
-            );
-          }
-
-          const { block } = node;
-          if (block.style === 'h3') {
-            return (
-              <h3
-                key={`h3-${idx}`}
-                className="huts-h4 mt-12 mb-4 text-[#0C310A]"
-              >
-                {renderSpans(block, idx)}
+        {isVi ? (
+          (type === 'privacy'
+            ? LEGAL_PAGE_VI.privacySections
+            : LEGAL_PAGE_VI.termsSections
+          ).map((section, sIdx) => (
+            <section key={`vi-sec-${sIdx}`} className="mb-8 last:mb-0">
+              <h3 className="huts-h4 mt-10 first:mt-2 mb-4 text-[#0C310A]">
+                {section.heading}
               </h3>
-            );
-          }
+              {section.paragraphs.map((para, pIdx) => (
+                <p
+                  key={`vi-p-${sIdx}-${pIdx}`}
+                  className="huts-p mb-4 leading-[1.75] text-[#664A42]"
+                >
+                  {para}
+                </p>
+              ))}
+              {section.bullets && section.bullets.length > 0 && (
+                <ul className="my-5 flex flex-col gap-y-2.5 pl-5 list-none">
+                  {section.bullets.map((item, bIdx) => (
+                    <li
+                      key={`vi-li-${sIdx}-${bIdx}`}
+                      className="relative huts-p leading-[1.7] text-[#664A42] pl-1"
+                    >
+                      <span
+                        aria-hidden="true"
+                        className="absolute -left-5 top-0 text-[#57772E] select-none font-sans"
+                      >
+                        →
+                      </span>
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </section>
+          ))
+        ) : (
+          groupedNodes.map((node, idx) => {
+            if (node.kind === 'bulletList') {
+              return (
+                <ul
+                  key={`ul-${idx}`}
+                  className="my-5 flex flex-col gap-y-2.5 pl-5 list-none"
+                >
+                  {node.items.map((itemBlock, itemIdx) => (
+                    <li
+                      key={`li-${idx}-${itemIdx}`}
+                      className="relative huts-p leading-[1.7] text-[#664A42] pl-1"
+                    >
+                      <span
+                        aria-hidden="true"
+                        className="absolute -left-5 top-0 text-[#57772E] select-none font-sans"
+                      >
+                        →
+                      </span>
+                      {renderSpans(itemBlock, idx * 100 + itemIdx)}
+                    </li>
+                  ))}
+                </ul>
+              );
+            }
 
-          if (block.style === 'h4') {
+            const { block } = node;
+            if (block.style === 'h3') {
+              return (
+                <h3
+                  key={`h3-${idx}`}
+                  className="huts-h4 mt-12 mb-4 text-[#0C310A]"
+                >
+                  {renderSpans(block, idx)}
+                </h3>
+              );
+            }
+
+            if (block.style === 'h4') {
+              return (
+                <h4
+                  key={`h4-${idx}`}
+                  className="huts-h5 mt-10 mb-3 text-[#0C310A]"
+                >
+                  {renderSpans(block, idx)}
+                </h4>
+              );
+            }
+
             return (
-              <h4
-                key={`h4-${idx}`}
-                className="huts-h5 mt-10 mb-3 text-[#0C310A]"
+              <p
+                key={`p-${idx}`}
+                className="huts-p mb-4 leading-[1.75] text-[#664A42]"
               >
                 {renderSpans(block, idx)}
-              </h4>
+              </p>
             );
-          }
-
-          return (
-            <p
-              key={`p-${idx}`}
-              className="huts-p mb-4 leading-[1.75] text-[#664A42]"
-            >
-              {renderSpans(block, idx)}
-            </p>
-          );
-        })}
+          })
+        )}
       </article>
 
       {/* Cuối trang chuẩn HUTS */}

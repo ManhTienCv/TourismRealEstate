@@ -1,6 +1,8 @@
 import React, { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import portfolioIndexRaw from '../../data/portfolioIndex.json';
+import { useLocale } from '../../i18n';
+import { translateCatalogTagVi } from '../../i18n/solutionsVi';
 
 export interface ProjectFeatureItemData {
   _ref?: string;
@@ -73,6 +75,8 @@ const ProjectCurtainItem: React.FC<ProjectCurtainItemProps> = ({
   includeInterior = false,
 }) => {
   const itemRef = useRef<HTMLAnchorElement>(null);
+  const { locale } = useLocale();
+  const isVi = locale === 'vi';
 
   // Parallax độc lập cho từng ảnh dự án
   const { scrollYProgress } = useScroll({
@@ -148,7 +152,7 @@ const ProjectCurtainItem: React.FC<ProjectCurtainItemProps> = ({
                   key={tIdx}
                   className="px-3.5 py-1.5 rounded-full text-[12px] leading-[1.4] text-[#FFFDF6] bg-[#1E1414]/45 backdrop-blur-md border border-[#534E4A] font-sans"
                 >
-                  {tag}
+                  {isVi ? translateCatalogTagVi(tag) : tag}
                 </span>
               ))}
             </div>
@@ -159,7 +163,7 @@ const ProjectCurtainItem: React.FC<ProjectCurtainItemProps> = ({
             <div className="w-full lg:w-[42vw] max-w-[560px] aspect-video rounded-[16px] overflow-hidden shadow-2xl shrink-0 pointer-events-auto">
               <img
                 src={`${project.interiorImage}?w=1200&q=85&auto=format`}
-                alt={`${project.title} interior`}
+                alt={isVi ? `Nội thất ${project.title}` : `${project.title} interior`}
                 className="w-full h-full object-cover"
                 decoding="async"
                 loading="lazy"

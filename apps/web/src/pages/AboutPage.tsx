@@ -4,6 +4,8 @@ import corePagesRaw from '../data/corePagesData.json';
 import { PreFooterBanner } from '../components/home/PreFooterBanner';
 import { Footer } from '../components/common/Footer';
 import { getLenis } from '../utils/smoothScroll';
+import { useLocale } from '../i18n';
+import { ABOUT_PAGE_VI } from '../i18n/aboutLegalVi';
 
 interface PortableSpan {
   _type?: string;
@@ -87,15 +89,17 @@ function buildPortraitUrl(url: string | undefined, width = 720): string {
 }
 
 export const AboutPage: React.FC = () => {
-  const [selectedMember, setSelectedMember] = useState<TeamMember | null>(null);
+  const { locale } = useLocale();
+  const isVi = locale === 'vi';
+  const [selectedMemberId, setSelectedMemberId] = useState<string | null>(null);
 
   useEffect(() => {
-    document.title = 'About Us — TIE';
-  }, []);
+    document.title = isVi ? ABOUT_PAGE_VI.pageTitle : 'About Us — TIE';
+  }, [isVi]);
 
   // Khóa cuộn nền + đóng modal tiểu sử khi nhấn phím Escape, dọn sạch trong cleanup
   useEffect(() => {
-    if (!selectedMember) return;
+    if (!selectedMemberId) return;
 
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
@@ -104,7 +108,7 @@ export const AboutPage: React.FC = () => {
 
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
-        setSelectedMember(null);
+        setSelectedMemberId(null);
       }
     };
 
@@ -114,7 +118,7 @@ export const AboutPage: React.FC = () => {
       document.body.style.overflow = prevOverflow;
       lenis?.start();
     };
-  }, [selectedMember]);
+  }, [selectedMemberId]);
 
   const {
     heroHeadline,
@@ -169,18 +173,43 @@ export const AboutPage: React.FC = () => {
       .filter((item) => item.title || item.body);
 
     return {
-      heroHeadline: getBlockPlainText(h1Block),
+      heroHeadline: isVi ? ABOUT_PAGE_VI.heroHeadline : getBlockPlainText(h1Block),
       heroIlloUrl: headerMod?.illo?.asset?.url || '',
       showHeroArrow: Boolean(headerMod?.wArrow),
-      whyTitle: getBlockPlainText(titleBlock) || 'Why Does TIE Exist?',
-      whyParagraphs: paragraphs,
-      teamHeadline: teamMod?.headline || 'Senior Team',
-      beliefsHeadline: getBlockPlainText(listTitleBlock) || 'What We Believe',
-      beliefsItems: items,
+      whyTitle: isVi
+        ? ABOUT_PAGE_VI.whyTitle
+        : getBlockPlainText(titleBlock) || 'Why Does TIE Exist?',
+      whyParagraphs: isVi ? ABOUT_PAGE_VI.whyParagraphs : paragraphs,
+      teamHeadline: isVi
+        ? ABOUT_PAGE_VI.teamHeadline
+        : teamMod?.headline || 'Senior Team',
+      beliefsHeadline: isVi
+        ? ABOUT_PAGE_VI.beliefsHeadline
+        : getBlockPlainText(listTitleBlock) || 'What We Believe',
+      beliefsItems: isVi ? ABOUT_PAGE_VI.beliefsItems : items,
     };
-  }, []);
+  }, [isVi]);
 
-  const teamMembers = corePagesData.team || [];
+  const teamMembers = useMemo(
+    () =>
+      (corePagesData.team || []).map((person) => {
+        const viEntry = isVi ? ABOUT_PAGE_VI.teamById[person.id] : undefined;
+        const rawBio = (person.blockText || [])
+          .map((block) => getBlockPlainText(block))
+          .filter(Boolean);
+        return {
+          ...person,
+          position: viEntry?.position ?? person.position,
+          bioParagraphs: viEntry?.bio ?? rawBio,
+        };
+      }),
+    [isVi]
+  );
+
+  const selectedMember = useMemo(
+    () => (selectedMemberId ? teamMembers.find((m) => m.id === selectedMemberId) ?? null : null),
+    [selectedMemberId, teamMembers]
+  );
 
   return (
     <div className="bg-[#FAF7ED] text-[#1E1414] min-h-screen font-sans selection:bg-[#CBE282] selection:text-[#0C310A]">
@@ -256,7 +285,7 @@ export const AboutPage: React.FC = () => {
             <button
               key={person.id}
               type="button"
-              onClick={() => setSelectedMember(person)}
+              onClick={() => setSelectedMemberId(person.id)}
               className="group text-left flex flex-col gap-y-4 cursor-pointer"
             >
               <figure className="w-full aspect-square rounded-[clamp(16px,13.1831px+0.751174vw,24px)] group-hover:rounded-[calc(1.5*clamp(16px,13.1831px+0.751174vw,24px))] [overflow:clip] bg-[#E9E4D4] transition-[border-radius,filter] duration-400 group-hover:brightness-[0.88] m-0">
@@ -275,7 +304,7 @@ export const AboutPage: React.FC = () => {
               </h5>
               <p className="huts-p text-[#664A42] -mt-2">{person.position}</p>
               <span className="text-[13px] text-[#57772E] inline-flex items-center gap-1.5">
-                Read bio{' '}
+                {isVi ? ABOUT_PAGE_VI.readBioLabel : 'Read bio'}{' '}
                 <span
                   aria-hidden="true"
                   className="transition-transform duration-200 group-hover:translate-x-0.5"
@@ -326,7 +355,7 @@ export const AboutPage: React.FC = () => {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.22, ease: [0.33, 1, 0.68, 1] }}
-            onClick={() => setSelectedMember(null)}
+            onClick={() => setSelectedMemberId(null)}
             className="fixed inset-0 z-[120] flex items-center justify-center p-4 sm:p-6 bg-[#1E1414]/60 backdrop-blur-[10px]"
           >
             <motion.div
@@ -340,8 +369,8 @@ export const AboutPage: React.FC = () => {
             >
               <button
                 type="button"
-                onClick={() => setSelectedMember(null)}
-                aria-label="Close biography"
+                onClick={() => setSelectedMemberId(null)}
+                aria-label={isVi ? ABOUT_PAGE_VI.closeBioAria : 'Close biography'}
                 className="absolute top-5 right-5 w-10 h-10 rounded-full border border-[#D0D4C8] bg-[#FAF7ED] text-[#0C310A] hover:border-[#57772E] hover:text-[#57772E] transition-colors flex items-center justify-center text-[22px] leading-none cursor-pointer"
               >
                 ×
@@ -371,17 +400,14 @@ export const AboutPage: React.FC = () => {
               </div>
 
               <div className="space-y-4">
-                {(selectedMember.blockText || [])
-                  .map((block) => getBlockPlainText(block))
-                  .filter(Boolean)
-                  .map((para, idx) => (
-                    <p
-                      key={idx}
-                      className="huts-p leading-[1.72] text-[#664A42]"
-                    >
-                      {para}
-                    </p>
-                  ))}
+                {selectedMember.bioParagraphs.map((para, idx) => (
+                  <p
+                    key={idx}
+                    className="huts-p leading-[1.72] text-[#664A42]"
+                  >
+                    {para}
+                  </p>
+                ))}
               </div>
             </motion.div>
           </motion.div>

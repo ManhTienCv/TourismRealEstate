@@ -1,6 +1,12 @@
 import React, { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { useConfiguratorStore } from '../../store/useConfiguratorStore';
+import { useLocale } from '../../i18n';
+import {
+  HOUSING_SOLUTION_UI_VI,
+  localizeHousingSolution,
+  translateCatalogTagVi,
+} from '../../i18n/solutionsVi';
 import { HutsButton } from '../common/HutsButton';
 import {
   STANDARDS_LOOKUP,
@@ -18,21 +24,31 @@ interface HousingSolutionPageProps {
 
 export const HousingSolutionPage: React.FC<HousingSolutionPageProps> = ({ slug: propSlug }) => {
   const storeSlug = useConfiguratorStore((s) => s.selectedSolutionSlug);
+  const { locale } = useLocale();
+  const isVi = locale === 'vi';
 
   const activeSlug = propSlug || storeSlug || 'starter-home';
-  const data: HousingSolutionDetailData = getHousingSolution(activeSlug);
+  const data: HousingSolutionDetailData = localizeHousingSolution(
+    getHousingSolution(activeSlug),
+    locale
+  );
 
-  // Cuộn lên đầu trang và đồng bộ tiêu đề tab khi đổi slug
+  // Cuộn lên đầu trang và đồng bộ tiêu đề tab khi đổi slug hoặc ngôn ngữ
   useEffect(() => {
     if (typeof document !== 'undefined') {
-      document.title = `${data.label} — Housing Solutions — TIE`;
+      document.title = isVi
+        ? `${data.label} — ${HOUSING_SOLUTION_UI_VI.pageTitleSuffix}`
+        : `${data.label} — Housing Solutions — TIE`;
     }
+  }, [data.label, isVi]);
+
+  useEffect(() => {
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior });
     const lenis = getLenis();
     if (lenis) {
       lenis.scrollTo(0, { immediate: true });
     }
-  }, [activeSlug, data.label]);
+  }, [activeSlug]);
 
   // Phân tích tiêu đề h1 có chứa [cụm từ gạch chân]
   const renderUnderlinedTitle = (title: string) => {
@@ -133,7 +149,7 @@ export const HousingSolutionPage: React.FC<HousingSolutionPageProps> = ({ slug: 
       {/* 2. KHỐI DẪN NHẬP (section.text-block) */}
       <section className="text-block max-w-[820px] mx-auto px-6 py-20 md:py-28 text-left">
         <p className="label text-[#57772E] text-[15.5px] mb-5 font-sans font-normal">
-          We get it.
+          {isVi ? HOUSING_SOLUTION_UI_VI.introEyebrow : 'We get it.'}
         </p>
         <h5 className="font-serif font-normal text-[#0C310A] text-[22px] md:text-[29.6px] leading-[1.35] tracking-[-0.025em]">
           {data.intro}
@@ -153,7 +169,7 @@ export const HousingSolutionPage: React.FC<HousingSolutionPageProps> = ({ slug: 
         <section className="list grid grid-cols-1 lg:grid-cols-12 gap-10 px-[clamp(1.5rem,3.75587vw+0.619718rem,4rem)] py-12 max-w-[1584px] mx-auto">
           <div className="lg:col-span-5">
             <h3 className="text-[34px] lg:text-[50px] leading-[1.1] tracking-[-0.03em] font-serif font-normal text-[#0C310A] lg:sticky lg:top-28">
-              Design Considerations
+              {isVi ? HOUSING_SOLUTION_UI_VI.designConsiderationsHeading : 'Design Considerations'}
             </h3>
           </div>
           <div className="lg:col-span-7 divide-y divide-[#D0D4C8]">
@@ -172,7 +188,7 @@ export const HousingSolutionPage: React.FC<HousingSolutionPageProps> = ({ slug: 
                 </div>
                 <img
                   src="https://cdn.sanity.io/images/xi1ruvdt/production/cf0a2a952429e843d70e2de7a1fef98abbc8aa83-32x32.svg"
-                  alt="Checkmark"
+                  alt={isVi ? HOUSING_SOLUTION_UI_VI.checkmarkAlt : 'Checkmark'}
                   className="w-8 h-8 shrink-0 mt-1 select-none pointer-events-none"
                   loading="lazy"
                 />
@@ -185,7 +201,7 @@ export const HousingSolutionPage: React.FC<HousingSolutionPageProps> = ({ slug: 
         <section className="list grid grid-cols-1 lg:grid-cols-12 gap-10 px-[clamp(1.5rem,3.75587vw+0.619718rem,4rem)] py-12 max-w-[1584px] mx-auto">
           <div className="lg:col-span-5">
             <h3 className="text-[34px] lg:text-[50px] leading-[1.1] tracking-[-0.03em] font-serif font-normal text-[#0C310A] lg:sticky lg:top-28">
-              Financial Conditions
+              {isVi ? HOUSING_SOLUTION_UI_VI.financialConditionsHeading : 'Financial Conditions'}
             </h3>
           </div>
           <div className="lg:col-span-7 divide-y divide-[#D0D4C8]">
@@ -232,7 +248,10 @@ export const HousingSolutionPage: React.FC<HousingSolutionPageProps> = ({ slug: 
             {data.standardsSlider.cards.map((cardKey) => {
               const card = STANDARDS_LOOKUP[cardKey];
               if (!card) return null;
-              return <StandardDetailCard key={cardKey} card={card} />;
+              const localizedCard = isVi
+                ? { ...card, tags: card.tags.map(translateCatalogTagVi) }
+                : card;
+              return <StandardDetailCard key={cardKey} card={localizedCard} />;
             })}
           </div>
         </section>

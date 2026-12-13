@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   AnimatePresence,
   motion,
@@ -12,6 +12,8 @@ import { StandardsHorizontalSlider } from '../standards/StandardsHorizontalSlide
 import { getAllStandards } from '../solutions/standardsData';
 import { navigateSpa } from '../portfolio/PortfolioDetailModules';
 import { SERVICES_DATA, ServicePhaseItem } from './howItWorksData';
+import { useLocale } from '../../i18n';
+import { HOW_IT_WORKS_UI_VI, localizeServicesData } from '../../i18n/howItWorksVi';
 
 interface ParallaxFullMediaProps {
   mediaType: 'video' | 'image';
@@ -154,7 +156,10 @@ const ScrollDrawArrow: React.FC<{ variant: 'wide' | 'loop' }> = ({ variant }) =>
   );
 };
 
-const PhaseAccordion: React.FC<{ phase: ServicePhaseItem }> = ({ phase }) => {
+const PhaseAccordion: React.FC<{ phase: ServicePhaseItem; isVi: boolean }> = ({
+  phase,
+  isVi,
+}) => {
   // Đóng mặc định toàn bộ hàng khi tải trang
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
@@ -210,7 +215,7 @@ const PhaseAccordion: React.FC<{ phase: ServicePhaseItem }> = ({ phase }) => {
                     <div className="pb-6 pr-6 text-[15.5px] leading-[1.65] text-[#664A42] font-sans">
                       <p>{row.summary}</p>
                       <p className="font-medium text-[#0C310A] mt-4 mb-2">
-                        Key Deliverables:
+                        {isVi ? HOW_IT_WORKS_UI_VI.keyDeliverablesLabel : 'Key Deliverables:'}
                       </p>
                       <ul className="list-disc pl-5 space-y-1.5">
                         {row.deliverables.map((item, dIdx) => (
@@ -230,12 +235,18 @@ const PhaseAccordion: React.FC<{ phase: ServicePhaseItem }> = ({ phase }) => {
 };
 
 export const OurServicesPage: React.FC = () => {
+  const { locale } = useLocale();
+  const isVi = locale === 'vi';
+  const servicesData = useMemo(() => localizeServicesData(SERVICES_DATA, locale), [locale]);
   const all8Standards = getAllStandards();
 
   useEffect(() => {
     if (typeof document !== 'undefined') {
-      document.title = 'Our Services — TIE';
+      document.title = isVi ? HOW_IT_WORKS_UI_VI.servicesPageTitle : 'Our Services — TIE';
     }
+  }, [isVi]);
+
+  useEffect(() => {
     if (typeof window !== 'undefined') {
       window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
     }
@@ -246,35 +257,35 @@ export const OurServicesPage: React.FC = () => {
       {/* Section 1: Hero căn giữa */}
       <section className="relative z-0 pt-24 md:pt-[108px] pb-16 md:pb-24 px-6 text-center max-w-[1000px] mx-auto flex flex-col items-center justify-start">
         <img
-          src={SERVICES_DATA.hero.illustration}
-          alt="TIE home design and development sherpas"
+          src={servicesData.hero.illustration}
+          alt={isVi ? 'Dịch vụ thiết kế và phát triển nhà ở TIE' : 'TIE home design and development sherpas'}
           className="w-[240px] sm:w-[290px] md:w-[360px] lg:w-[400px] h-auto object-contain select-none pointer-events-none"
           draggable={false}
         />
 
         <span className="mt-8 md:mt-10 mb-4 md:mb-5 text-[15px] md:text-[16px] tracking-[0.01em] text-[#664A42] font-normal">
-          {SERVICES_DATA.hero.label}
+          {servicesData.hero.label}
         </span>
 
         <h1 className="font-serif font-normal text-[#0C310A] text-[clamp(2.5rem,4.2vw+1.2rem,4.75rem)] leading-[1.06] tracking-[-0.03em] mb-7 md:mb-9">
-          {SERVICES_DATA.hero.titlePrefix}
-          {SERVICES_DATA.hero.titleHighlight}
+          {servicesData.hero.titlePrefix}
+          {servicesData.hero.titleHighlight}
         </h1>
 
         <div>
           <HutsButton
             variant="primary"
             withArrow
-            to={SERVICES_DATA.hero.ctaLink}
+            to={servicesData.hero.ctaLink}
             onClick={(e) => {
               if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
                 return;
               }
               e.preventDefault();
-              navigateSpa(SERVICES_DATA.hero.ctaLink);
+              navigateSpa(servicesData.hero.ctaLink);
             }}
           >
-            {SERVICES_DATA.hero.ctaText}
+            {servicesData.hero.ctaText}
           </HutsButton>
         </div>
       </section>
@@ -282,13 +293,13 @@ export const OurServicesPage: React.FC = () => {
       {/* Section 2: Đoạn dẫn căn trái */}
       <section className="max-w-[820px] mx-auto px-6 md:px-10 py-14 md:py-20">
         <h4 className="font-serif font-normal text-[#0C310A] text-[clamp(1.6rem,2.1vw+0.9rem,2.5rem)] leading-[1.32] tracking-[-0.02em] text-left">
-          {SERVICES_DATA.leadStatement}
+          {servicesData.leadStatement}
         </h4>
       </section>
 
       {/* Section 3: Chuỗi 5 Giai đoạn (Phase 01 -> Phase 05) */}
       <section className="w-full">
-        {SERVICES_DATA.phases.map((phase) => (
+        {servicesData.phases.map((phase) => (
           <div key={phase.id} className="w-full">
             <ParallaxFullMedia
               mediaType={phase.mediaType}
@@ -296,7 +307,7 @@ export const OurServicesPage: React.FC = () => {
               title={`${phase.phaseLabel} — ${phase.title}`}
             />
 
-            <PhaseAccordion phase={phase} />
+            <PhaseAccordion phase={phase} isVi={isVi} />
 
             {phase.arrowVariant !== null && (
               <ScrollDrawArrow variant={phase.arrowVariant} />
@@ -307,12 +318,12 @@ export const OurServicesPage: React.FC = () => {
 
       {/* Section 4: Testimonials Carousel vòng lặp vô tận chuẩn HUTS */}
       <section className="py-16 md:py-24 w-full [overflow:clip] bg-[#FAF7ED]">
-        <TestimonialsCarousel items={SERVICES_DATA.testimonials} />
+        <TestimonialsCarousel items={servicesData.testimonials} />
       </section>
 
       {/* Section 5: Our Standards Catalog (Sticky Horizontal Scroll + 3D Flip Cards) */}
       <StandardsHorizontalSlider
-        title="Our Standards Catalog"
+        title={isVi ? HOW_IT_WORKS_UI_VI.ourStandardsCatalogTitle : 'Our Standards Catalog'}
         items={all8Standards}
       />
     </div>
