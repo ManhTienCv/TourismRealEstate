@@ -3,45 +3,34 @@
  * Strictly scoped to [data-tie-locale="vi"] so English mode ([data-tie-locale="en"] or unset)
  * preserves 100% Visual Freeze v1 typography (HW Cigars & ABC Walter Neue) untouched.
  */
+
+/*
+ * 1. Base Vietnamese UI, body copy, forms, non-serif subheadings & tables: Be Vietnam Pro.
+ *    Wrapped in :where(...) to keep specificity at (0, 1, 0) so .font-serif, .huts-h*,
+ *    and .font-mono overrides below win cleanly with zero specificity conflict.
+ */
 [data-tie-locale="vi"],
-[data-tie-locale="vi"] *:not(.font-mono):not(code):not(pre):not(svg):not(svg *) {
+[data-tie-locale="vi"] :where(*:not(.font-mono):not(code):not(pre):not(svg):not(svg *)) {
   font-family: 'Be Vietnam Pro', system-ui, -apple-system, BlinkMacSystemFont, sans-serif !important;
 }
 
-[data-tie-locale="vi"] .font-mono,
-[data-tie-locale="vi"] code,
-[data-tie-locale="vi"] pre {
-  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace !important;
-}
-
-[data-tie-locale="vi"] h1,
-[data-tie-locale="vi"] h2,
-[data-tie-locale="vi"] h3,
-[data-tie-locale="vi"] h4,
-[data-tie-locale="vi"] h5,
+/*
+ * 2. Unified Vietnamese Editorial Serif (Cormorant Garamond) across ALL @tie/web pages
+ *    for elements explicitly styled with .font-serif or .huts-h1..h6 (Home, Space Planner,
+ *    Land Evaluator, My Dossier, Get Started, Tools, Auth, Contact, Portfolio, MegaMenu).
+ *    - font-weight: 500 keeps strokes crisp on Windows screens while matching HW Cigars' slim silhouette.
+ *    - font-variant-numeric: lining-nums keeps digits ("1.", "m²", scores) aligned on the baseline.
+ *    - Subheadings & table labels without .font-serif / .huts-h* remain Be Vietnam Pro.
+ */
+[data-tie-locale="vi"] .font-serif,
+[data-tie-locale="vi"] .font-serif :where(*:not(svg):not(svg *):not(.font-mono)),
 [data-tie-locale="vi"] .huts-h1,
+[data-tie-locale="vi"] .huts-h1-h2,
 [data-tie-locale="vi"] .huts-h2,
 [data-tie-locale="vi"] .huts-h3,
 [data-tie-locale="vi"] .huts-h4,
-[data-tie-locale="vi"] .huts-h5 {
-  font-weight: 600;
-  letter-spacing: -0.02em;
-}
-
-/*
- * Editorial Serif Vietnamese headings (Homepage, MegaMenu, PreFooter, Portfolio editorial)
- * Uses Cormorant Garamond + Playfair Display with full Vietnamese diacritics while keeping
- * technical tool/dashboard views in crisp Be Vietnam Pro.
- */
-[data-tie-locale="vi"][data-tie-editorial="true"] .font-serif,
-[data-tie-locale="vi"][data-tie-editorial="true"] .font-serif *:not(svg):not(svg *),
-[data-tie-locale="vi"] [data-tie-editorial="true"] .font-serif,
-[data-tie-locale="vi"] [data-tie-editorial="true"] .font-serif *:not(svg):not(svg *),
-[data-tie-locale="vi"][data-tie-editorial="true"] .huts-h1,
-[data-tie-locale="vi"][data-tie-editorial="true"] .huts-h2,
-[data-tie-locale="vi"][data-tie-editorial="true"] .huts-h3,
-[data-tie-locale="vi"][data-tie-editorial="true"] .huts-h4,
-[data-tie-locale="vi"][data-tie-editorial="true"] .huts-h5,
+[data-tie-locale="vi"] .huts-h5,
+[data-tie-locale="vi"] .huts-h6,
 #solutions-section[data-tie-locale="vi"] .heading-wrapper h3,
 #solutions-section[data-tie-locale="vi"] .card.illustration .card-front .text-wrapper h5,
 #solutions-section[data-tie-locale="vi"] .card.illustration .card-back .text-wrapper h5,
@@ -50,10 +39,41 @@
 #standards-section[data-tie-locale="vi"] .card-wrapper > h5 a {
   font-family: 'Cormorant Garamond', 'Playfair Display', Georgia, serif !important;
   font-weight: 500 !important;
+  font-variant-numeric: lining-nums !important;
   letter-spacing: -0.015em;
 }
 
-/* Subtle line-height breathing room for stacked Vietnamese diacritics on hero display title */
-[data-tie-locale="vi"][data-tie-editorial="true"] h1.font-serif {
-  line-height: 1.14;
+/* Preserve tabular alignment alongside lining-nums for serif metric counters */
+[data-tie-locale="vi"] .font-serif.tabular-nums {
+  font-variant-numeric: lining-nums tabular-nums !important;
+}
+
+/*
+ * 3. Comfortable line-height (>= 1.16–1.24) so stacked Vietnamese diacritics never clip.
+ */
+[data-tie-locale="vi"] h1.font-serif,
+[data-tie-locale="vi"] .huts-h1,
+[data-tie-locale="vi"] .huts-h1-h2,
+[data-tie-locale="vi"] .huts-h2,
+[data-tie-locale="vi"] .huts-h3 {
+  line-height: 1.16 !important;
+}
+
+[data-tie-locale="vi"] .huts-h4,
+[data-tie-locale="vi"] .huts-h5,
+[data-tie-locale="vi"] .huts-h6,
+[data-tie-locale="vi"] h2.font-serif,
+[data-tie-locale="vi"] h3.font-serif,
+[data-tie-locale="vi"] h4.font-serif,
+[data-tie-locale="vi"] h5.font-serif {
+  line-height: 1.24;
+}
+
+/*
+ * 4. Monospace data, coordinates, parcel & reference codes.
+ */
+[data-tie-locale="vi"] .font-mono,
+[data-tie-locale="vi"] code,
+[data-tie-locale="vi"] pre {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace !important;
 }
