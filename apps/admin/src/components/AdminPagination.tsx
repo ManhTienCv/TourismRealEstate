@@ -6,7 +6,7 @@ import { ADMIN_I18N, useAdminLocale } from '../i18n';
 export interface AdminPaginationProps {
   meta: PaginationMeta;
   loading?: boolean;
-  itemLabel?: 'leads' | 'estimates' | 'evaluations' | 'parcels' | 'items';
+  itemLabel?: 'leads' | 'estimates' | 'evaluations' | 'parcels' | 'translations' | 'items';
   pageSizeOptions?: number[];
   onPageChange: (nextPage: number) => void;
   onPageSizeChange: (nextLimit: number) => void;

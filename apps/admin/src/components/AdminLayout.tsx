@@ -6,6 +6,7 @@ import {
   Cpu,
   Database,
   ExternalLink,
+  Languages,
   LayoutDashboard,
   LogOut,
   MapPin,
@@ -37,6 +38,7 @@ const TAB_ICONS: Record<AdminTabId, React.ComponentType<{ className?: string }>>
   estimates: Calculator,
   evaluations: Activity,
   parcels: MapPin,
+  translations: Languages,
 };
 
 function getInitials(fullName?: string | null, email?: string): string {

@@ -51,7 +51,10 @@ export interface AdminDictionary {
     navAria: string;
     previous: string;
     next: string;
-    items: Record<'leads' | 'estimates' | 'evaluations' | 'parcels' | 'items', string>;
+    items: Record<
+      'leads' | 'estimates' | 'evaluations' | 'parcels' | 'translations' | 'items',
+      string
+    >;
   };
   grades: Record<string, string>;
   overview: {
@@ -249,6 +252,76 @@ export interface AdminDictionary {
     deleteLinkedGuard: (count: number) => string;
     confirmDeleteBtn: string;
   };
+  translations: {
+    kpiTotal: string;
+    kpiTotalSub: (manual: number, ai: number) => string;
+    kpiVerified: string;
+    kpiVerifiedSub: string;
+    kpiPendingUs: string;
+    kpiPendingUsSub: (totalUs: number) => string;
+    kpiProvider: string;
+    kpiProviderSub: string;
+    providerOffline: string;
+    providerManual: string;
+    providerGemini: string;
+    dismissNoticeAria: string;
+    loadError: string;
+    detailLoadError: string;
+    triggerError: string;
+    saveError: string;
+    deleteError: string;
+    translatedNotice: (slug: string, locale: string, count: number) => string;
+    savedNotice: (slug: string, locale: string) => string;
+    deletedNotice: (slug: string, locale: string) => string;
+    quickTranslateTitle: string;
+    quickTranslateDesc: string;
+    selectProjectLabel: string;
+    targetLocaleLabel: string;
+    forceOverwriteLabel: string;
+    triggerBtn: string;
+    translatingBtn: string;
+    filterLocaleAria: string;
+    allLocales: string;
+    filterVerifiedAria: string;
+    allStatuses: string;
+    statusVerified: string;
+    statusUnverified: string;
+    filterProviderAria: string;
+    allProviders: string;
+    searchPlaceholder: string;
+    filterBtn: string;
+    colProject: string;
+    colLocale: string;
+    colProvider: string;
+    colStatus: string;
+    colStrings: string;
+    colUpdated: string;
+    colActions: string;
+    loading: string;
+    empty: string;
+    openWebTitle: string;
+    editBtn: string;
+    deleteBtn: string;
+    editorModalTitle: string;
+    closeModalAria: string;
+    loadingDetail: string;
+    fieldTitle: string;
+    fieldLocation: string;
+    verifyCheckboxLabel: string;
+    entriesCount: (count: number) => string;
+    filterEntriesPlaceholder: string;
+    noMatchingEntries: string;
+    sourceColumnLabel: string;
+    targetColumnLabel: string;
+    safePatchHint: string;
+    cancelBtn: string;
+    saveBtn: string;
+    deleteModalTitle: string;
+    deleteConfirmBefore: string;
+    deleteConfirmAfter: string;
+    deleteVerifiedWarning: string;
+    confirmDeleteBtn: string;
+  };
 }
 
 export const ADMIN_I18N: Record<AdminLocale, AdminDictionary> = {
@@ -286,6 +359,11 @@ export const ADMIN_I18N: Record<AdminLocale, AdminDictionary> = {
         label: 'Thửa đất',
         title: 'Quản lý Thửa đất PostGIS',
         subtitle: 'Quản trị danh mục thửa đất quy hoạch và đồng bộ hình học Point / Polygon WGS84',
+      },
+      translations: {
+        label: 'Bản dịch',
+        title: 'Quản trị Bản dịch 2 Chiều (VI ↔ EN)',
+        subtitle: 'Kiểm soát cache PostgreSQL, kích hoạt dịch Gemini và duyệt câu chữ chuyên ngành',
       },
     },
     layout: {
@@ -334,6 +412,7 @@ export const ADMIN_I18N: Record<AdminLocale, AdminDictionary> = {
         estimates: 'dự toán',
         evaluations: 'đánh giá',
         parcels: 'thửa đất',
+        translations: 'bản dịch',
         items: 'bản ghi',
       },
     },
@@ -550,6 +629,78 @@ export const ADMIN_I18N: Record<AdminLocale, AdminDictionary> = {
         `Thửa đất này hiện đang có ${count} báo cáo đánh giá AI liên kết. Hệ thống bảo vệ toàn vẹn dữ liệu bằng mã lỗi 409 Conflict.`,
       confirmDeleteBtn: 'Xác nhận xóa',
     },
+    translations: {
+      kpiTotal: 'Tổng bản dịch trong CSDL',
+      kpiTotalSub: (manual, ai) => `${manual} biên tập tay · ${ai} cache Gemini`,
+      kpiVerified: 'Đã duyệt (Verified)',
+      kpiVerifiedSub: 'Khóa an toàn, máy dịch không tự ghi đè',
+      kpiPendingUs: 'Dự án Mỹ chưa có bản VI',
+      kpiPendingUsSub: (totalUs) => `Trên tổng ${totalUs} dự án đối chứng Mỹ có trang chi tiết`,
+      kpiProvider: 'Trạng thái bộ dịch',
+      kpiProviderSub: 'Đọc cache PostgreSQL < 5 ms kể cả khi offline',
+      providerOffline: 'Ngoại tuyến (Chỉ đọc DB)',
+      providerManual: 'Biên tập tay',
+      providerGemini: 'Gemini AI',
+      dismissNoticeAria: 'Đóng thông báo',
+      loadError: 'Không thể tải danh sách bản dịch.',
+      detailLoadError: 'Không thể tải chi tiết các câu dịch.',
+      triggerError: 'Không thể kích hoạt dịch tự động lúc này.',
+      saveError: 'Không thể lưu chỉnh sửa bản dịch.',
+      deleteError: 'Không thể xóa bản ghi dịch.',
+      translatedNotice: (slug, loc, count) =>
+        `Đã dịch tự động ${slug} sang ${loc} (${count} chuỗi) và lưu vào PostgreSQL.`,
+      savedNotice: (slug, loc) => `Đã lưu chỉnh sửa và cập nhật trạng thái cho ${slug} (${loc}).`,
+      deletedNotice: (slug, loc) => `Đã xóa bản cache dịch của ${slug} (${loc}).`,
+      quickTranslateTitle: 'Dịch tự động 2 chiều (VI ↔ EN)',
+      quickTranslateDesc: 'Dịch 1 lần qua Glossary kiến trúc và lưu vĩnh viễn vào PostgreSQL',
+      selectProjectLabel: 'Chọn dự án Portfolio',
+      targetLocaleLabel: 'Ngôn ngữ đích',
+      forceOverwriteLabel: 'Cho phép ghi đè bản đã duyệt (is_verified = true)',
+      triggerBtn: 'Dịch tự động',
+      translatingBtn: 'Đang dịch...',
+      filterLocaleAria: 'Lọc theo ngôn ngữ đích',
+      allLocales: 'Tất cả ngôn ngữ',
+      filterVerifiedAria: 'Lọc theo trạng thái duyệt',
+      allStatuses: 'Mọi trạng thái',
+      statusVerified: 'Đã duyệt',
+      statusUnverified: 'Máy dịch (Chờ duyệt)',
+      filterProviderAria: 'Lọc theo nguồn dịch',
+      allProviders: 'Mọi nguồn',
+      searchPlaceholder: 'Tìm theo slug hoặc tên mô hình...',
+      filterBtn: 'Lọc',
+      colProject: 'Công trình & Slug',
+      colLocale: 'Chiều dịch',
+      colProvider: 'Nguồn / Mô hình',
+      colStatus: 'Trạng thái',
+      colStrings: 'Số chuỗi',
+      colUpdated: 'Cập nhật',
+      colActions: 'Thao tác',
+      loading: 'Đang tải danh sách bản dịch từ PostgreSQL...',
+      empty: 'Không có bản dịch nào khớp bộ lọc hiện tại.',
+      openWebTitle: 'Mở trang chi tiết trên TIE Web',
+      editBtn: 'Sửa & Duyệt',
+      deleteBtn: 'Xóa',
+      editorModalTitle: 'Chỉnh sửa & Duyệt bản dịch',
+      closeModalAria: 'Đóng hộp thoại',
+      loadingDetail: 'Đang tải cặp câu gốc và bản dịch...',
+      fieldTitle: 'Tiêu đề hiển thị',
+      fieldLocation: 'Địa điểm hiển thị',
+      verifyCheckboxLabel: 'Đánh dấu Đã duyệt (is_verified = true — khóa chống máy dịch ghi đè)',
+      entriesCount: (count) => `${count} cặp chuỗi văn bản`,
+      filterEntriesPlaceholder: 'Lọc nhanh theo từ khóa trong câu gốc hoặc bản dịch...',
+      noMatchingEntries: 'Không có đoạn văn bản nào khớp từ khóa lọc.',
+      sourceColumnLabel: 'Bản gốc',
+      targetColumnLabel: 'Bản dịch',
+      safePatchHint: 'Chỉ cập nhật chuỗi văn bản; ảnh, video, tọa độ và liên kết được bảo toàn 100%.',
+      cancelBtn: 'Hủy',
+      saveBtn: 'Lưu bản dịch',
+      deleteModalTitle: 'Xóa bản dịch khỏi PostgreSQL',
+      deleteConfirmBefore: 'Bạn có chắc chắn muốn xóa bản dịch của',
+      deleteConfirmAfter: '?',
+      deleteVerifiedWarning:
+        'Cảnh báo: Đây là bản dịch biên tập tay (manual) hoặc đã được duyệt khóa (is_verified = true). Xóa bản ghi này có thể làm mất nội dung đã chuẩn hóa cho dự án!',
+      confirmDeleteBtn: 'Xác nhận xóa',
+    },
   },
   en: {
     app: {
@@ -585,6 +736,11 @@ export const ADMIN_I18N: Record<AdminLocale, AdminDictionary> = {
         label: 'Land Parcels',
         title: 'GIS Land Parcels',
         subtitle: 'Catalog parcel CRUD with atomic PostGIS WGS84 Point & Polygon sync',
+      },
+      translations: {
+        label: 'Translations',
+        title: 'Two-Way Content Translations (VI ↔ EN)',
+        subtitle: 'Manage PostgreSQL translation cache, run Gemini translation & verify copy',
       },
     },
     layout: {
@@ -633,6 +789,7 @@ export const ADMIN_I18N: Record<AdminLocale, AdminDictionary> = {
         estimates: 'estimates',
         evaluations: 'evaluations',
         parcels: 'parcels',
+        translations: 'translations',
         items: 'items',
       },
     },
@@ -847,6 +1004,78 @@ export const ADMIN_I18N: Record<AdminLocale, AdminDictionary> = {
       deleteConfirmAfter: '?',
       deleteLinkedGuard: (count) =>
         `This parcel currently has ${count} linked AI evaluation report(s). The backend protects referenced parcels with a 409 Conflict guard.`,
+      confirmDeleteBtn: 'Confirm Delete',
+    },
+    translations: {
+      kpiTotal: 'Cached Translations',
+      kpiTotalSub: (manual, ai) => `${manual} curated manual · ${ai} Gemini cached`,
+      kpiVerified: 'Verified (Locked)',
+      kpiVerifiedSub: 'Protected against accidental AI overwrite',
+      kpiPendingUs: 'US Projects Pending VI',
+      kpiPendingUsSub: (totalUs) => `Out of ${totalUs} visible US benchmark projects`,
+      kpiProvider: 'Translation Engine',
+      kpiProviderSub: 'PostgreSQL cache reads < 5 ms even offline',
+      providerOffline: 'Offline (DB Cache Only)',
+      providerManual: 'Manual Curated',
+      providerGemini: 'Gemini AI',
+      dismissNoticeAria: 'Dismiss notification',
+      loadError: 'Failed to load content translations.',
+      detailLoadError: 'Failed to load translation string pairs.',
+      triggerError: 'Failed to trigger automatic translation.',
+      saveError: 'Failed to save translation changes.',
+      deleteError: 'Failed to delete translation record.',
+      translatedNotice: (slug, loc, count) =>
+        `Translated ${slug} to ${loc} (${count} strings) and cached in PostgreSQL.`,
+      savedNotice: (slug, loc) => `Saved edits and verification status for ${slug} (${loc}).`,
+      deletedNotice: (slug, loc) => `Deleted cached translation for ${slug} (${loc}).`,
+      quickTranslateTitle: 'Two-Way Auto Translate (VI ↔ EN)',
+      quickTranslateDesc: 'Runs once with architecture Glossary and caches permanently in PostgreSQL',
+      selectProjectLabel: 'Select Portfolio Project',
+      targetLocaleLabel: 'Target Locale',
+      forceOverwriteLabel: 'Allow overwriting verified translation (is_verified = true)',
+      triggerBtn: 'Auto Translate',
+      translatingBtn: 'Translating...',
+      filterLocaleAria: 'Filter by target locale',
+      allLocales: 'All Locales',
+      filterVerifiedAria: 'Filter by verification status',
+      allStatuses: 'All Statuses',
+      statusVerified: 'Verified',
+      statusUnverified: 'AI Cached (Unverified)',
+      filterProviderAria: 'Filter by provider',
+      allProviders: 'All Providers',
+      searchPlaceholder: 'Search by slug or model name...',
+      filterBtn: 'Filter',
+      colProject: 'Project & Slug',
+      colLocale: 'Direction',
+      colProvider: 'Provider / Model',
+      colStatus: 'Status',
+      colStrings: 'Strings',
+      colUpdated: 'Updated',
+      colActions: 'Actions',
+      loading: 'Loading PostgreSQL translations...',
+      empty: 'No translations match the current filter.',
+      openWebTitle: 'Open detail page on TIE Web',
+      editBtn: 'Edit & Verify',
+      deleteBtn: 'Delete',
+      editorModalTitle: 'Edit & Verify Translation',
+      closeModalAria: 'Close modal',
+      loadingDetail: 'Loading paired source & translated strings...',
+      fieldTitle: 'Localized Title',
+      fieldLocation: 'Localized Location',
+      verifyCheckboxLabel: 'Mark as Verified (is_verified = true — blocks auto overwrite)',
+      entriesCount: (count) => `${count} text string pairs`,
+      filterEntriesPlaceholder: 'Filter source or translated strings...',
+      noMatchingEntries: 'No text entries match your filter.',
+      sourceColumnLabel: 'Source',
+      targetColumnLabel: 'Translated',
+      safePatchHint: 'Text strings only; media assets, coordinates, and links are preserved 100%.',
+      cancelBtn: 'Cancel',
+      saveBtn: 'Save Translation',
+      deleteModalTitle: 'Delete Cached Translation',
+      deleteConfirmBefore: 'Are you sure you want to delete the cached translation for',
+      deleteConfirmAfter: '?',
+      deleteVerifiedWarning:
+        'Warning: This is a manual curated or verified (is_verified = true) translation. Deleting it will permanently remove curated copy for this project.',
       confirmDeleteBtn: 'Confirm Delete',
     },
   },

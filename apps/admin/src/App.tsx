@@ -15,6 +15,7 @@ import { EvaluationsPage } from './pages/EvaluationsPage';
 import { LeadsPage } from './pages/LeadsPage';
 import { OverviewPage } from './pages/OverviewPage';
 import { ParcelsPage } from './pages/ParcelsPage';
+import { TranslationsPage } from './pages/TranslationsPage';
 
 function readPathname(): string {
   if (typeof window === 'undefined') return '/';
@@ -199,6 +200,7 @@ export const App: React.FC = () => {
       {activeTab === 'estimates' && <EstimatesPage />}
       {activeTab === 'evaluations' && <EvaluationsPage />}
       {activeTab === 'parcels' && <ParcelsPage onMutated={() => void loadOverview()} />}
+      {activeTab === 'translations' && <TranslationsPage />}
     </AdminLayout>
   );
 };

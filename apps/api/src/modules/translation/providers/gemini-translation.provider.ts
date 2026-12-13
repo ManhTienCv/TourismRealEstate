@@ -177,7 +177,11 @@ export class GeminiTranslationProvider implements TranslationProvider {
       if (err instanceof Error && err.name === 'AbortError') {
         throw new Error(`Gemini request timed out after ${this.getTimeoutMs()}ms`);
       }
-      throw err instanceof Error ? err : new Error('Gemini request failed');
+      const rawMsg = err instanceof Error ? err.message : 'Gemini request failed';
+      const redacted = rawMsg
+        .replace(/([?&]key=)[^&\s]+/gi, '$1[REDACTED]')
+        .replace(apiKey, '[REDACTED]');
+      throw new Error(redacted);
     } finally {
       clearTimeout(timeoutId);
     }

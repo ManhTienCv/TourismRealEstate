@@ -1,4 +1,10 @@
-import { Injectable, Logger } from '@nestjs/common';
+import {
+  BadRequestException,
+  ConflictException,
+  Injectable,
+  Logger,
+  NotFoundException,
+} from '@nestjs/common';
 import { Prisma } from '@prisma/client';
 import { PrismaService } from '../../prisma/prisma.service';
 import {
@@ -48,6 +54,177 @@ export class TranslationService {
       return this.geminiProvider;
     }
     return this.noopProvider;
+  }
+
+  getProviderStatus(): {
+    activeProvider: 'none' | 'gemini';
+    configured: boolean;
+    primaryModel: string | null;
+    fallbackModel: string | null;
+  } {
+    const provider = this.getActiveProvider();
+    const isGemini = provider.name === 'gemini' && provider.isConfigured();
+    return {
+      activeProvider: provider.name,
+      configured: provider.isConfigured(),
+      primaryModel: isGemini
+        ? (process.env.GEMINI_TRANSLATION_MODEL || 'gemini-flash-lite-latest').trim()
+        : null,
+      fallbackModel: isGemini
+        ? (process.env.GEMINI_TRANSLATION_FALLBACK_MODEL || 'gemini-3.1-flash-lite').trim()
+        : null,
+    };
+  }
+
+  /**
+   * Explicit Admin-triggered 2-way translation (VI <-> EN) for a portfolio project.
+   * Refuses to overwrite isVerified=true records unless force=true (409 Conflict).
+   */
+  async translatePortfolioForAdmin(params: {
+    slug: string;
+    targetLocale: SupportedLocale;
+    force?: boolean;
+  }) {
+    const cleanSlug = params.slug.trim();
+    const project = await this.prisma.portfolioProject.findUnique({
+      where: { slug: cleanSlug },
+    });
+    if (!project) {
+      throw new NotFoundException(`Portfolio project "${cleanSlug}" was not found.`);
+    }
+
+    const provider = this.getActiveProvider();
+    if (provider.name === 'none' || !provider.isConfigured()) {
+      throw new BadRequestException(
+        'Translation provider is disabled (TRANSLATION_PROVIDER=none) or API key is not configured.'
+      );
+    }
+
+    const sourceLocale = this.detectSourceLocale(project.slug, project.country);
+    if (params.targetLocale === sourceLocale) {
+      throw new BadRequestException(
+        `Project "${project.slug}" already uses "${sourceLocale}" as its native source language.`
+      );
+    }
+
+    const existing = await this.prisma.contentTranslation.findUnique({
+      where: {
+        entityType_entitySlug_locale: {
+          entityType: 'portfolio',
+          entitySlug: project.slug,
+          locale: params.targetLocale,
+        },
+      },
+    });
+
+    if (existing && existing.isVerified && !params.force) {
+      throw new ConflictException(
+        `Translation for "${project.slug}" (${params.targetLocale}) is already verified. Enable force=true to overwrite.`
+      );
+    }
+
+    // Prefer curated source-locale translation payload if available (e.g. 13 VN projects rich 8-module source)
+    let sourceTitle = project.title;
+    let sourceLocation = project.location;
+    let sourceModules: unknown[] = Array.isArray(project.pageModulesJson)
+      ? (project.pageModulesJson as unknown[])
+      : [];
+
+    const sourceRow = await this.prisma.contentTranslation.findUnique({
+      where: {
+        entityType_entitySlug_locale: {
+          entityType: 'portfolio',
+          entitySlug: project.slug,
+          locale: sourceLocale,
+        },
+      },
+    });
+    if (sourceRow) {
+      const sourcePayload = (sourceRow.payloadJson || {}) as ContentTranslationPayload;
+      if (typeof sourcePayload.title === 'string' && sourcePayload.title.trim()) {
+        sourceTitle = sourcePayload.title.trim();
+      }
+      if (
+        typeof sourcePayload.readableLocation === 'string' &&
+        sourcePayload.readableLocation.trim()
+      ) {
+        sourceLocation = sourcePayload.readableLocation.trim();
+      }
+      if (Array.isArray(sourcePayload.pageModules) && sourcePayload.pageModules.length > 0) {
+        sourceModules = sourcePayload.pageModules;
+      }
+    }
+
+    const extractedStrings = extractTranslatableStrings(sourceModules);
+    if (extractedStrings.length === 0) {
+      throw new BadRequestException(
+        `Portfolio project "${project.slug}" has no translatable text blocks.`
+      );
+    }
+
+    const sourceHash = computeContentSourceHash({
+      title: sourceTitle,
+      readableLocation: sourceLocation,
+      pageModules: sourceModules,
+    });
+
+    const batchResult = await provider.translateBatch({
+      strings: extractedStrings,
+      sourceLocale,
+      targetLocale: params.targetLocale,
+      entityType: 'portfolio',
+      entityTitle: sourceTitle,
+    });
+
+    const stringMap: Record<string, string> = {};
+    for (let i = 0; i < extractedStrings.length; i++) {
+      stringMap[extractedStrings[i]] = batchResult.translations[i];
+    }
+
+    const payloadToStore: ContentTranslationPayload =
+      sourceRow && Array.isArray((sourceRow.payloadJson as ContentTranslationPayload)?.pageModules)
+        ? {
+            title: sourceTitle,
+            readableLocation: sourceLocation,
+            pageModules: applyStringTranslationsToModules(sourceModules, stringMap),
+          }
+        : {
+            strings: stringMap,
+          };
+
+    const saved = await this.prisma.contentTranslation.upsert({
+      where: {
+        entityType_entitySlug_locale: {
+          entityType: 'portfolio',
+          entitySlug: project.slug,
+          locale: params.targetLocale,
+        },
+      },
+      update: {
+        sourceLocale,
+        sourceHash,
+        provider: batchResult.provider,
+        modelName: batchResult.modelName,
+        isVerified: false,
+        payloadJson: payloadToStore as unknown as Prisma.InputJsonValue,
+      },
+      create: {
+        entityType: 'portfolio',
+        entitySlug: project.slug,
+        locale: params.targetLocale,
+        sourceLocale,
+        sourceHash,
+        provider: batchResult.provider,
+        modelName: batchResult.modelName,
+        isVerified: false,
+        payloadJson: payloadToStore as unknown as Prisma.InputJsonValue,
+      },
+    });
+
+    return {
+      record: saved,
+      translatedStringCount: extractedStrings.length,
+    };
   }
 
   private detectSourceLocale(slug: string, country?: string | null): SupportedLocale {

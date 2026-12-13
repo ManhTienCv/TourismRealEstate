@@ -2,7 +2,7 @@
 
 - **Đề tài Khóa luận Tốt nghiệp:** *"Xây dựng nền tảng PropTech ứng dụng học máy, dữ liệu không gian để đánh giá thửa đất và đề xuất bất động sản nghỉ dưỡng"*
 - **Thương hiệu giao diện:** **TIE** (*Turnkey Country Property & Productized Architecture Platform*)
-- **Cập nhật lần cuối:** `2026-12-13` (Đợt 10A — Lõi Dịch 2 Chiều CSDL `TranslationModule` + `content_translations` & Codeclear Portfolio)
+- **Cập nhật lần cuối:** `2026-12-13` (Đợt 10B — Quản trị Bản dịch 2 Chiều `@tie/admin` & CLI Làm nóng Cache `i18n:warm`)
 - **Trạng thái hiện tại:** Đã hoàn thiện trọn vẹn **Kiến trúc 4 dịch vụ chạy thực tế** (`@tie/web` `:3000` + `@tie/admin` `:3002` <-> `@tie/api` `:3001` PostGIS <-> `services/ml` `:8000` Python FastAPI), đầy đủ **Tính năng Demo Khóa luận** (So sánh 2–3 thửa đất, Xuất PDF A4 song ngữ, Tủ hồ sơ cá nhân `/my-evaluations`, Operations Console `@tie/admin`) và lớp **Song ngữ `EN | VI` + Quy đổi `USD | VNĐ` + Bối cảnh 5 Cụm đất Việt Nam** với toàn bộ pipeline CI & test xanh 100%.
 
 ---
@@ -29,8 +29,8 @@
 | **Lượt A — Bao quát Dự án, Bảo mật GitHub & Codeclear An toàn** | `839053e` | Chụp X-quang toàn bộ 4 workspace + `services/ml`, phân loại tuyến trang lõi KLTN vs. showroom Mỹ dư thừa, dọn mã chết (`PlusCrossIcon.tsx`, `FieldReportPortal.tsx`, thư mục rỗng, import thừa), siết `.gitignore` & gỡ file scrape/nội bộ khỏi GitHub, chuẩn hóa link tương đối chuẩn GitHub và xuất báo cáo chuẩn bị cho Lượt B. | **HOÀN THÀNH** |
 | **Lượt B — Nạp 13 Dự án Thật Việt Nam, Ảnh Cục bộ & Ưu tiên Bản đồ VN** | `a8821ba` | Thêm 4 cột phân vùng/ưu tiên cho `PortfolioProject`, migration + seed idempotent 13 công trình nghỉ dưỡng thật tại Việt Nam (giữ nguyên 112 dự án Mỹ đối chứng), tối ưu 42 ảnh cục bộ `< 300 KB` tại `apps/web/public/vn-portfolio/`, chuyển camera bản đồ `/portfolio` về Việt Nam kèm bộ lọc `Vietnam \| All \| US`, và vi phẫu Top 3 Trang chủ (`Quin Pavilion`, `Up House`, `Bao Loc House`) giữ nguyên Visual Freeze v1. | **HOÀN THÀNH** |
 | **Lượt C — Song ngữ Toàn cục `VI \| EN`, Editorial Serif & Header Tủ Hồ sơ** | `fcad4c8` | Mặc định `VI / VNĐ`, cụm chữ trần `VI / EN · Đăng nhập / Hồ sơ` trên Navbar/Drawer/Footer, font `Cormorant Garamond` toàn cục tiếng Việt (giữ 100% Visual Freeze `EN`), song ngữ `@tie/admin`, tách header tối giản cho `/my-evaluations` & `/account`, và làm giàu 8 khối mô-đun kiến trúc cho 13 công trình Việt Nam. | **HOÀN THÀNH** |
-| **Đợt 10A — Lõi Dịch 2 Chiều CSDL (`TranslationModule`) & Codeclear Portfolio** | *Đang nghiệm thu* | Thêm bảng PostgreSQL `content_translations` (`26` bản ghi VN đã duyệt + cache động `gemini-flash-lite-latest` `< 5 ms` khi cache hit, chạy offline hoàn toàn với `TRANSLATION_PROVIDER=none`), API `GET /portfolio/:slug?locale=vi\|en`, xóa `vnPortfolioDetails.ts` (`1.762` dòng), tách gọn `PortfolioDetailModules.tsx` (`1.826` → `84` dòng + 7 mô-đun `< 340` dòng), giảm `-103.8 kB` bundle chính `@tie/web`. | **HOÀN THÀNH** |
-| **Đợt 10B — Quản trị Bản dịch 2 Chiều trên `@tie/admin` & CLI `i18n:warm`** | *Kế hoạch* | Bổ sung 4 API `/api/v1/admin/translations/*`, tab **Bản dịch / Translations** trên `@tie/admin` (`:3002`) hỗ trợ dịch tự động `VI ↔ EN`, sửa tay khóa `is_verified = true`, và script CLI làm nóng cache trước bảo vệ. | **KẾ HOẠCH** |
+| **Đợt 10A — Lõi Dịch 2 Chiều CSDL (`TranslationModule`) & Codeclear Portfolio** | `0612bdc` | Thêm bảng PostgreSQL `content_translations` (`26` bản ghi VN đã duyệt + cache động `gemini-flash-lite-latest` `< 5 ms` khi cache hit, chạy offline hoàn toàn với `TRANSLATION_PROVIDER=none`), API `GET /portfolio/:slug?locale=vi\|en`, xóa `vnPortfolioDetails.ts` (`1.762` dòng), tách gọn `PortfolioDetailModules.tsx` (`1.826` → `84` dòng + 7 mô-đun `< 340` dòng), giảm `-103.8 kB` bundle chính `@tie/web`. | **HOÀN THÀNH** |
+| **Đợt 10B — Quản trị Bản dịch 2 Chiều trên `@tie/admin` & CLI `i18n:warm`** | *Đang nghiệm thu* | Bổ sung 6 API `/api/v1/admin/translations/*` (RBAC `ADMIN`, list metadata gọn, `GET /:id` ghép cặp 1-1 câu gốc–dịch, bảo vệ `409` bản đã duyệt, `PATCH` thuần chuỗi bảo toàn media/`markDefs`, `DELETE` `$transaction`), tab **Bản dịch / Translations** song ngữ `VI \| EN` + modal `TranslationEditorModal` trên `@tie/admin` (`:3002`), và CLI `npm run i18n:warm` có `--dry-run`, dừng sớm `429`/3 lỗi và che key `[REDACTED]`. | **HOÀN THÀNH** |
 
 ---
 
@@ -121,6 +121,10 @@
 - **Kế hoạch kiến trúc Đợt 10:** [docs/PHASE_10_TRANSLATION_AND_CODECLEAR_PLAN.md](./PHASE_10_TRANSLATION_AND_CODECLEAR_PLAN.md)
 - **Báo cáo thực nghiệm chi tiết:** [docs/reports/PHASE_10A_TRANSLATION_ENGINE_CODECLEAR_REPORT.md](./reports/PHASE_10A_TRANSLATION_ENGINE_CODECLEAR_REPORT.md)
 
+### Đợt 10B — Quản trị Bản dịch 2 Chiều trên `@tie/admin` & CLI `i18n:warm` — *ĐÃ HOÀN THÀNH*
+- **Mục tiêu:** Đưa trọn vẹn vòng đời quản trị bản dịch 2 chiều `VI ↔ EN` lên `@tie/admin` (`:3002`, tab `/translations` + modal sửa tay ghép cặp 1-1 `TranslationEditorModal` + cảnh báo xóa bản đã duyệt/thủ công) kết nối 6 API RBAC `/api/v1/admin/translations/*` và bổ sung CLI làm nóng cache an toàn `npm run i18n:warm`, giữ nguyên `0` thay đổi trên `apps/web/**`.
+- **Báo cáo thực nghiệm chi tiết:** [docs/reports/PHASE_10B_ADMIN_TRANSLATIONS_UI_REPORT.md](./reports/PHASE_10B_ADMIN_TRANSLATIONS_UI_REPORT.md)
+
 ---
 
 ## 4. Danh mục Tài liệu Tham chiếu Liên quan
@@ -139,3 +143,4 @@
 - Báo cáo nghiệm thu Lượt C (Song ngữ Toàn cục `VI | EN`, Font Editorial Serif & Lối vào Tài khoản): [docs/reports/PHASE_C_GLOBAL_BILINGUAL_AUTH_ENTRY_REPORT.md](./reports/PHASE_C_GLOBAL_BILINGUAL_AUTH_ENTRY_REPORT.md)
 - Kế hoạch Kiến trúc Đợt 10 (`TranslationModule` & Codeclear Portfolio): [docs/PHASE_10_TRANSLATION_AND_CODECLEAR_PLAN.md](./PHASE_10_TRANSLATION_AND_CODECLEAR_PLAN.md)
 - Báo cáo nghiệm thu Đợt 10A (Lõi Dịch 2 Chiều CSDL & Codeclear Portfolio): [docs/reports/PHASE_10A_TRANSLATION_ENGINE_CODECLEAR_REPORT.md](./reports/PHASE_10A_TRANSLATION_ENGINE_CODECLEAR_REPORT.md)
+- Báo cáo nghiệm thu Đợt 10B (Quản trị Bản dịch 2 Chiều `@tie/admin` & CLI `i18n:warm`): [docs/reports/PHASE_10B_ADMIN_TRANSLATIONS_UI_REPORT.md](./reports/PHASE_10B_ADMIN_TRANSLATIONS_UI_REPORT.md)

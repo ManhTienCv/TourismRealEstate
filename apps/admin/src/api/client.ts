@@ -10,6 +10,9 @@ import type {
   AdminLeadItem,
   AdminOverviewDto,
   AdminParcelItem,
+  AdminTranslationCandidate,
+  AdminTranslationDetail,
+  AdminTranslationsListResponse,
   AuthMeResponse,
   AuthSessionResponse,
   CreateAdminParcelInput,
@@ -368,5 +371,123 @@ export const adminApi = {
       );
     }
     return (await res.json()) as { deleted: boolean; id: string };
+  },
+
+  async getTranslations(filters?: {
+    entityType?: string;
+    locale?: 'vi' | 'en';
+    provider?: 'manual' | 'gemini' | 'none';
+    isVerified?: 'true' | 'false';
+    q?: string;
+    page?: number;
+    limit?: number;
+  }): Promise<AdminTranslationsListResponse> {
+    const qs = buildQueryString(filters as Record<string, unknown>);
+    const res = await fetchWithAuth(`${API_BASE}/v1/admin/translations${qs}`, {
+      method: 'GET',
+    });
+    if (!res.ok) {
+      throw new ApiHttpError(
+        res.status,
+        await extractErrorMessage(res, 'Failed to load content translations')
+      );
+    }
+    return (await res.json()) as AdminTranslationsListResponse;
+  },
+
+  async getTranslationCandidates(): Promise<{ items: AdminTranslationCandidate[] }> {
+    const res = await fetchWithAuth(`${API_BASE}/v1/admin/translations/candidates`, {
+      method: 'GET',
+    });
+    if (!res.ok) {
+      throw new ApiHttpError(
+        res.status,
+        await extractErrorMessage(res, 'Failed to load translation candidates')
+      );
+    }
+    return (await res.json()) as { items: AdminTranslationCandidate[] };
+  },
+
+  async getTranslationDetail(id: string): Promise<AdminTranslationDetail> {
+    const res = await fetchWithAuth(
+      `${API_BASE}/v1/admin/translations/${encodeURIComponent(id)}`,
+      { method: 'GET' }
+    );
+    if (!res.ok) {
+      throw new ApiHttpError(
+        res.status,
+        await extractErrorMessage(res, 'Failed to load translation detail')
+      );
+    }
+    return (await res.json()) as AdminTranslationDetail;
+  },
+
+  async triggerTranslation(dto: {
+    entitySlug: string;
+    targetLocale: 'vi' | 'en';
+    force?: boolean;
+  }): Promise<{
+    id: string;
+    entitySlug: string;
+    locale: 'vi' | 'en';
+    provider: string;
+    modelName: string | null;
+    isVerified: boolean;
+    stringCount: number;
+  }> {
+    const res = await fetchWithAuth(`${API_BASE}/v1/admin/translations/translate`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(dto),
+    });
+    if (!res.ok) {
+      throw new ApiHttpError(
+        res.status,
+        await extractErrorMessage(res, 'Failed to run auto translation')
+      );
+    }
+    return await res.json();
+  },
+
+  async updateTranslation(
+    id: string,
+    dto: {
+      title?: string;
+      readableLocation?: string;
+      strings?: Record<string, string>;
+      isVerified?: boolean;
+    }
+  ): Promise<AdminTranslationDetail> {
+    const res = await fetchWithAuth(
+      `${API_BASE}/v1/admin/translations/${encodeURIComponent(id)}`,
+      {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(dto),
+      }
+    );
+    if (!res.ok) {
+      throw new ApiHttpError(
+        res.status,
+        await extractErrorMessage(res, 'Failed to save translation changes')
+      );
+    }
+    return (await res.json()) as AdminTranslationDetail;
+  },
+
+  async deleteTranslation(
+    id: string
+  ): Promise<{ deleted: boolean; id: string; entitySlug: string; locale: string }> {
+    const res = await fetchWithAuth(
+      `${API_BASE}/v1/admin/translations/${encodeURIComponent(id)}`,
+      { method: 'DELETE' }
+    );
+    if (!res.ok) {
+      throw new ApiHttpError(
+        res.status,
+        await extractErrorMessage(res, 'Failed to delete translation record')
+      );
+    }
+    return await res.json();
   },
 };

@@ -223,12 +223,90 @@ export interface CreateAdminParcelInput {
 
 export type UpdateAdminParcelInput = Partial<CreateAdminParcelInput>;
 
+export interface AdminTranslationItem {
+  id: string;
+  entityType: string;
+  entitySlug: string;
+  locale: 'vi' | 'en';
+  sourceLocale: 'vi' | 'en';
+  sourceHash: string;
+  provider: string;
+  modelName: string | null;
+  isVerified: boolean;
+  title: string;
+  readableLocation: string;
+  projectCountry: string;
+  payloadMode: 'pageModules' | 'strings';
+  stringCount: number;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface AdminTranslationsSummary {
+  total: number;
+  verifiedCount: number;
+  aiCachedCount: number;
+  manualCount: number;
+  missingUsViCount: number;
+  visibleUsTotal: number;
+  activeProvider: 'none' | 'gemini';
+  configured: boolean;
+  primaryModel: string | null;
+  fallbackModel: string | null;
+}
+
+export interface AdminTranslationsListResponse extends PaginatedResponse<AdminTranslationItem> {
+  summary: AdminTranslationsSummary;
+}
+
+export interface AdminTranslationCandidate {
+  slug: string;
+  title: string;
+  location: string;
+  country: string;
+  sourceLocale: 'vi' | 'en';
+  hasVi: boolean;
+  viVerified: boolean;
+  viTranslationId: string | null;
+  hasEn: boolean;
+  enVerified: boolean;
+  enTranslationId: string | null;
+}
+
+export interface AdminTranslationEntryPair {
+  key: string;
+  sourceText: string;
+  translatedText: string;
+}
+
+export interface AdminTranslationDetail {
+  id: string;
+  entityType: string;
+  entitySlug: string;
+  locale: 'vi' | 'en';
+  sourceLocale: 'vi' | 'en';
+  sourceHash: string;
+  provider: string;
+  modelName: string | null;
+  isVerified: boolean;
+  title: string;
+  readableLocation: string;
+  projectTitle: string;
+  projectLocation: string;
+  projectCountry: string;
+  payloadMode: 'pageModules' | 'strings';
+  entries: AdminTranslationEntryPair[];
+  createdAt: string;
+  updatedAt: string;
+}
+
 export type AdminTabId =
   | 'overview'
   | 'leads'
   | 'estimates'
   | 'evaluations'
-  | 'parcels';
+  | 'parcels'
+  | 'translations';
 
 export interface AdminTabDef {
   id: AdminTabId;
@@ -273,6 +351,13 @@ export const ADMIN_TABS: AdminTabDef[] = [
     label: 'Land Parcels GIS',
     title: 'Curated Land Parcels (PostGIS)',
     subtitle: 'Manage rural catalog parcels synchronized with WGS84 Point & Polygon geometry.',
+  },
+  {
+    id: 'translations',
+    path: '/translations',
+    label: 'Translations',
+    title: 'Content Translations (VI / EN)',
+    subtitle: 'Manage PostgreSQL translation cache, trigger 2-way Gemini translation, and verify copy.',
   },
 ];
 
@@ -328,6 +413,7 @@ export function resolveAdminTab(pathname: string): AdminTabId | null {
   if (clean === '/estimates') return 'estimates';
   if (clean === '/evaluations') return 'evaluations';
   if (clean === '/parcels') return 'parcels';
+  if (clean === '/translations') return 'translations';
   return null;
 }
 
