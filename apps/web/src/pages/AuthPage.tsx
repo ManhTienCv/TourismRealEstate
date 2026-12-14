@@ -193,16 +193,44 @@ export const AuthPage: React.FC<AuthPageProps> = ({ mode, redirectContext }) => 
               : err.message ||
                   'An account with this email already exists. Please sign in instead.'
           );
+        } else if (err.status === 502 || err.status === 503 || err.status === 504) {
+          setErrorMessage(
+            isVi
+              ? 'Máy chủ API đang khởi động (cold start ~20–30 giây). Vui lòng bấm lại sau giây lát.'
+              : err.message
+          );
+        } else if (err.status === 400) {
+          const msg = err.message || '';
+          if (isVi) {
+            const lower = msg.toLowerCase();
+            if (lower.includes('password') && lower.includes('8')) {
+              setErrorMessage('Mật khẩu phải có tối thiểu 8 ký tự.');
+            } else if (lower.includes('email')) {
+              setErrorMessage('Địa chỉ email không hợp lệ.');
+            } else if (lower.includes('fullname')) {
+              setErrorMessage('Vui lòng nhập họ và tên hợp lệ.');
+            } else {
+              setErrorMessage(msg || 'Thông tin đăng ký chưa hợp lệ. Vui lòng kiểm tra lại.');
+            }
+          } else {
+            setErrorMessage(msg || 'Please review your registration details and try again.');
+          }
         } else {
           setErrorMessage(
             err.message ||
               (isVi ? 'Không thể hoàn tất xác thực lúc này.' : 'Unable to complete authentication.')
           );
         }
+      } else if (err instanceof Error && err.name === 'AbortError') {
+        setErrorMessage(
+          isVi
+            ? 'Máy chủ TIE đang khởi động lâu hơn dự kiến (cold start). Vui lòng thử bấm lại ngay.'
+            : 'The TIE server took longer than expected to wake up (cold start). Please try again.'
+        );
       } else {
         setErrorMessage(
           isVi
-            ? 'Không thể kết nối máy chủ TIE. Vui lòng thử lại sau giây lát.'
+            ? 'Không thể kết nối máy chủ TIE. Vui lòng kiểm tra mạng hoặc thử lại sau giây lát.'
             : 'Unable to connect to the TIE server. Please try again in a moment.'
         );
       }

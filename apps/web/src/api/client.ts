@@ -53,10 +53,8 @@ export * from './normalizers';
 export * from './types';
 
 function resolveApiBase(): string {
-  const envUrl = (
-    import.meta as unknown as { env?: Record<string, string | undefined> }
-  )?.env?.VITE_API_URL;
-  const raw = (envUrl || '/api').trim().replace(/\/+$/, '');
+  const envUrl = import.meta.env.VITE_API_URL;
+  const raw = (typeof envUrl === 'string' ? envUrl : '/api').trim().replace(/\/+$/, '');
   if (!raw) return '/api';
   if (raw.endsWith('/api/v1')) return raw.slice(0, -3);
   if (raw.endsWith('/api')) return raw;
@@ -64,6 +62,24 @@ function resolveApiBase(): string {
 }
 
 const API_BASE = resolveApiBase();
+const AUTH_TIMEOUT_MS = 45000;
+
+async function fetchWithTimeout(
+  input: RequestInfo | URL,
+  init: RequestInit = {},
+  timeoutMs = AUTH_TIMEOUT_MS
+): Promise<Response> {
+  if (typeof AbortController === 'undefined') {
+    return fetch(input, init);
+  }
+  const controller = new AbortController();
+  const timerId = globalThis.setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    return await fetch(input, { ...init, signal: controller.signal });
+  } finally {
+    globalThis.clearTimeout(timerId);
+  }
+}
 
 export class ApiHttpError extends Error {
   public readonly status: number;
@@ -76,6 +92,9 @@ export class ApiHttpError extends Error {
 }
 
 async function extractErrorMessage(res: Response, fallback: string): Promise<string> {
+  if (res.status === 502 || res.status === 503 || res.status === 504) {
+    return 'The TIE API server is starting up (cold start). Please wait a few seconds and try again.';
+  }
   try {
     const errBody = await res.json();
     if (Array.isArray(errBody?.message)) {
@@ -217,7 +236,7 @@ export const apiClient = {
     password: string;
     phone?: string;
   }): Promise<AuthSessionResponse> {
-    const res = await fetch(`${API_BASE}/v1/auth/register`, {
+    const res = await fetchWithTimeout(`${API_BASE}/v1/auth/register`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(dto),
@@ -240,7 +259,7 @@ export const apiClient = {
   },
 
   async login(dto: { email: string; password: string }): Promise<AuthSessionResponse> {
-    const res = await fetch(`${API_BASE}/v1/auth/login`, {
+    const res = await fetchWithTimeout(`${API_BASE}/v1/auth/login`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(dto),
