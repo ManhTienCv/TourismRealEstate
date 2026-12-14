@@ -1,0 +1,50 @@
+# Secrets & local environment files (NEVER enter Docker build context)
+.env
+.env.*
+*.env
+!.env.example
+
+# Version control & IDE/Agent metadata
+.git
+.gitignore
+.github
+.agent
+.gemini
+.vscode
+brain
+
+# Dependencies & local build caches
+node_modules
+**/node_modules
+dist
+**/dist
+.turbo
+.vite
+
+# Frontend workspaces (deployed separately on Vercel; excluded from backend Docker builds)
+apps/web
+apps/admin
+
+# Python local venv & caches
+services/ml/.venv
+services/ml/venv
+**/__pycache__
+**/*.pyc
+**/*.pyo
+.pytest_cache
+
+# Documentation, logs & heavy local media
+docs
+*.log
+npm-debug.log*
+*.mp4
+*.mov
+*.pdf
+*.doc
+*.docx
+*.pptx
+*.xlsx
+huts-resources-full.json
+start-tie.bat
+README.md
+GEMINI.md

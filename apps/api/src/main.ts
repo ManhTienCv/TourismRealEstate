@@ -23,15 +23,17 @@ async function bootstrap() {
     'http://localhost:3002',
     'http://127.0.0.1:3002',
   ];
-  const extraOrigins = (process.env.CORS_ORIGINS || '')
+  const extraOrigins = [process.env.CORS_ORIGINS || '', process.env.CORS_ORIGIN || '']
+    .join(',')
     .split(',')
-    .map((origin) => origin.trim())
+    .map((origin) => origin.trim().replace(/\/+$/, ''))
     .filter(Boolean);
   const allowedOrigins = Array.from(new Set([...defaultOrigins, ...extraOrigins]));
 
   app.enableCors({
     origin: (origin, callback) => {
-      if (!origin || allowedOrigins.includes(origin)) {
+      const normalizedOrigin = origin ? origin.replace(/\/+$/, '') : '';
+      if (!normalizedOrigin || allowedOrigins.includes(normalizedOrigin)) {
         callback(null, true);
         return;
       }
@@ -83,8 +85,8 @@ async function bootstrap() {
     `,
   });
 
-  const port = process.env.PORT || 3001;
-  await app.listen(port);
+  const port = Number(process.env.PORT) || 3001;
+  await app.listen(port, '0.0.0.0');
   console.log(`====================================================`);
   console.log(`🌲 TIE PropTech API is running on: http://localhost:${port}/api/v1`);
   console.log(`📐 Interactive Swagger UI is available at: http://localhost:${port}/api/docs`);

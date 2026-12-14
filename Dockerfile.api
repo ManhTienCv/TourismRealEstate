@@ -1,0 +1,62 @@
+# ==============================================================================
+# Stage 1: Builder — Build @tie/shared, generate Prisma Client, build @tie/api
+# ==============================================================================
+FROM node:20-slim AS builder
+
+WORKDIR /app
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends openssl ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
+
+# Copy root & backend workspace manifests first for layer caching
+COPY package.json package-lock.json ./
+COPY packages/shared/package.json ./packages/shared/package.json
+COPY apps/api/package.json ./apps/api/package.json
+
+# Install workspace dependencies deterministically without running postinstall prematurely
+RUN npm ci --ignore-scripts --workspace=@tie/shared --workspace=@tie/api --include-workspace-root
+
+# Copy backend & shared source + Prisma schema
+COPY packages/shared ./packages/shared
+COPY apps/api ./apps/api
+
+# Build @tie/shared -> generate Prisma Client -> build @tie/api
+RUN npm run build --workspace=@tie/shared \
+    && npm run db:generate \
+    && npm exec --workspace=@tie/api -- nest build
+
+# Snapshot generated Prisma engines before pruning devDependencies, then restore cleanly
+RUN cp -a /app/node_modules/.prisma /tmp/.prisma-backup \
+    && npm prune --omit=dev --workspace=@tie/shared --workspace=@tie/api --include-workspace-root \
+    && rm -rf /app/node_modules/.prisma \
+    && mv /tmp/.prisma-backup /app/node_modules/.prisma
+
+# ==============================================================================
+# Stage 2: Slim Production Runtime (Debian node:20-slim + OpenSSL for Prisma)
+# ==============================================================================
+FROM node:20-slim AS runner
+
+WORKDIR /app
+
+ENV NODE_ENV=production \
+    PORT=3001
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends openssl ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY --from=builder /app/package.json ./package.json
+COPY --from=builder /app/node_modules ./node_modules
+COPY --from=builder /app/packages/shared/package.json ./packages/shared/package.json
+COPY --from=builder /app/packages/shared/dist ./packages/shared/dist
+COPY --from=builder /app/apps/api/package.json ./apps/api/package.json
+COPY --from=builder /app/apps/api/dist ./apps/api/dist
+COPY --from=builder /app/apps/api/prisma ./apps/api/prisma
+
+# Optional fallback metrics artifact so /land-evaluations/model-benchmark works even if ML is sleeping
+COPY services/ml/artifacts/metrics.json ./services/ml/artifacts/metrics.json
+
+EXPOSE 3001
+
+CMD ["node", "apps/api/dist/src/main.js"]
