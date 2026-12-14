@@ -26,6 +26,14 @@ enum LeadSubmissionType {
   NEWSLETTER
 }
 
+enum LeadStatus {
+  NEW
+  CONTACTED
+  EVALUATING
+  PROPOSAL_SENT
+  CLOSED
+}
+
 enum LandReportKind {
   LAND_REPORT
   TOWN_GUIDE
@@ -312,6 +320,9 @@ model LeadSubmission {
   phone           String?
   locationText    String?            @map("location_text")
   partnershipType String?            @map("partnership_type")
+  status          LeadStatus         @default(NEW)
+  adminNotes      String?            @map("admin_notes")
+  assignedTo      String?            @map("assigned_to")
   payload         Json               @default("{}")
   userId          String?            @map("user_id")
   createdAt       DateTime           @default(now()) @map("created_at")
@@ -320,6 +331,7 @@ model LeadSubmission {
   user User? @relation(fields: [userId], references: [id], onDelete: SetNull)
 
   @@index([type, email])
+  @@index([status, createdAt])
   @@map("lead_submissions")
 }
 

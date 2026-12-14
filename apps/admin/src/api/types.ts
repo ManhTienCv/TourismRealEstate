@@ -95,9 +95,14 @@ export interface AdminOverviewDto {
   };
 }
 
+export type LeadStatus = 'NEW' | 'CONTACTED' | 'EVALUATING' | 'PROPOSAL_SENT' | 'CLOSED';
+
 export interface AdminLeadItem {
   id: string;
   type: 'QUIZ' | 'CONTACT' | 'NEWSLETTER';
+  status: LeadStatus;
+  adminNotes: string | null;
+  assignedTo: string | null;
   referenceCode: string | null;
   email: string;
   fullName: string | null;
@@ -113,6 +118,13 @@ export interface AdminLeadItem {
     role: 'CLIENT' | 'ADMIN';
   } | null;
   createdAt: string;
+  updatedAt: string;
+}
+
+export interface UpdateAdminLeadInput {
+  status?: LeadStatus;
+  adminNotes?: string | null;
+  assignedTo?: string | null;
 }
 
 export interface AdminEstimateItem {

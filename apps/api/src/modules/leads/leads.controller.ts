@@ -1,17 +1,52 @@
-import { Body, Controller, HttpCode, HttpStatus, Post, UseGuards } from '@nestjs/common';
+import { Body, Controller, Get, HttpCode, HttpStatus, Param, Post, Query, UseGuards } from '@nestjs/common';
 import { ApiBearerAuth, ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
 import { JwtUserPayload } from '../auth/auth.constants';
 import { CurrentUser } from '../auth/current-user.decorator';
+import { JwtAuthGuard } from '../auth/jwt-auth.guard';
 import { OptionalJwtAuthGuard } from '../auth/optional-jwt-auth.guard';
+import { LocaleQueryDto } from '../translation/dto/locale-query.dto';
 import { CreateContactLeadDto } from './dto/create-contact-lead.dto';
 import { CreateNewsletterLeadDto } from './dto/create-newsletter-lead.dto';
 import { CreateQuizLeadDto } from './dto/create-quiz-lead.dto';
+import { MyLeadsQueryDto } from './dto/my-leads-query.dto';
 import { LeadsService } from './leads.service';
 
 @ApiTags('Leads (Onboarding Quiz, Contact & Newsletter)')
 @Controller('leads')
 export class LeadsController {
   constructor(private readonly leadsService: LeadsService) {}
+
+  @Get('mine')
+  @UseGuards(JwtAuthGuard)
+  @ApiBearerAuth()
+  @ApiOperation({
+    summary: 'List authenticated client quiz & contact inquiries with synced CRM status',
+    description:
+      'Matches submissions by userId OR case-insensitive email so guests who registered after completing /get-started immediately see their profile. Excludes internal adminNotes.',
+  })
+  @ApiResponse({ status: 200, description: 'Paginated client lead submissions' })
+  @ApiResponse({ status: 401, description: 'Authentication required' })
+  async getMyLeads(
+    @CurrentUser() user: JwtUserPayload,
+    @Query() query: MyLeadsQueryDto
+  ) {
+    return this.leadsService.getMyLeads(user, query);
+  }
+
+  @Get('quiz/:referenceCode/briefing')
+  @ApiOperation({
+    summary: 'Get personalized AI/GIS Smart Briefing for a submitted Onboarding Quiz',
+    description:
+      'Returns non-PII structured preferences, top 2-3 matching PostGIS land parcels (with Vietnam fallback), top 2 recommended StandardPlans, and 2 real Vietnamese reference projects. Never returns email, phone, fullName, or adminNotes.',
+  })
+  @ApiResponse({ status: 200, description: 'Personalized Smart Briefing payload' })
+  @ApiResponse({ status: 404, description: 'Quiz reference code not found' })
+  async getQuizBriefing(
+    @Param('referenceCode') referenceCode: string,
+    @Query() query: LocaleQueryDto
+  ) {
+    return this.leadsService.getQuizBriefing(referenceCode, query.locale);
+  }
 
   @Post('quiz')
   @HttpCode(HttpStatus.CREATED)

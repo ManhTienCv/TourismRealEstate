@@ -38,8 +38,10 @@ import type {
   LandReportNoteDto,
   ModelBenchmarkResponseDto,
   MyEstimateItemDto,
+  MyLeadItemDto,
   PaginatedResponse,
   PortfolioQueryParams,
+  QuizBriefingResponseDto,
   SpacePlanItem,
   SpatialExtractionResponseDto,
   SpatialFilterParams,
@@ -1169,5 +1171,40 @@ export const apiClient = {
       );
     }
     return (await res.json()) as PaginatedResponse<MyEstimateItemDto>;
+  },
+
+  async getQuizBriefing(
+    referenceCode: string,
+    locale?: 'vi' | 'en'
+  ): Promise<QuizBriefingResponseDto> {
+    const cleanCode = referenceCode.trim().toUpperCase();
+    const qs = locale ? `?locale=${encodeURIComponent(locale)}` : '';
+    const res = await fetch(
+      `${API_BASE}/v1/leads/quiz/${encodeURIComponent(cleanCode)}/briefing${qs}`
+    );
+    if (!res.ok) {
+      throw new ApiHttpError(
+        res.status,
+        await extractErrorMessage(res, 'Quiz briefing not found')
+      );
+    }
+    return (await res.json()) as QuizBriefingResponseDto;
+  },
+
+  async getMyLeads(filters?: {
+    page?: number;
+    limit?: number;
+  }): Promise<PaginatedResponse<MyLeadItemDto>> {
+    const qs = buildQueryString(filters as Record<string, unknown>);
+    const res = await fetchWithAuth(`${API_BASE}/v1/leads/mine${qs}`, {
+      method: 'GET',
+    });
+    if (!res.ok) {
+      throw new ApiHttpError(
+        res.status,
+        await extractErrorMessage(res, 'Failed to load your quiz and consultation history')
+      );
+    }
+    return (await res.json()) as PaginatedResponse<MyLeadItemDto>;
   },
 };

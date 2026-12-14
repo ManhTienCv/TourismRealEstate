@@ -109,12 +109,17 @@ export interface AdminDictionary {
   };
   leads: {
     filters: Record<'ALL' | 'QUIZ' | 'CONTACT' | 'NEWSLETTER', string>;
+    statusFilterAria: string;
+    statusOptions: Record<'ALL' | 'NEW' | 'CONTACTED' | 'EVALUATING' | 'PROPOSAL_SENT' | 'CLOSED', string>;
     searchPlaceholder: string;
     filterBtn: string;
     exportCsv: string;
     loadError: string;
     exportError: string;
+    saveError: string;
+    savedNotice: string;
     colType: string;
+    colStatus: string;
     colContact: string;
     colLocationPartner: string;
     colRefAccount: string;
@@ -128,6 +133,16 @@ export interface AdminDictionary {
     closeModalAria: string;
     fullName: string;
     phoneRef: string;
+    structuredSummaryTitle: string;
+    crmSectionTitle: string;
+    crmStatusLabel: string;
+    crmAssigneeLabel: string;
+    crmAssigneePlaceholder: string;
+    crmNotesLabel: string;
+    crmNotesPlaceholder: string;
+    crmSaveBtn: string;
+    crmSavingBtn: string;
+    openWebGisBtn: string;
     capturedPayload: string;
     closeBtn: string;
   };
@@ -479,26 +494,48 @@ export const ADMIN_I18N: Record<AdminLocale, AdminDictionary> = {
         CONTACT: 'Liên hệ',
         NEWSLETTER: 'Bản tin',
       },
+      statusFilterAria: 'Lọc theo trạng thái xử lý CRM',
+      statusOptions: {
+        ALL: 'Mọi trạng thái',
+        NEW: 'Mới tiếp nhận',
+        CONTACTED: 'Đã liên hệ',
+        EVALUATING: 'Đang thẩm định đất',
+        PROPOSAL_SENT: 'Đã gửi phương án',
+        CLOSED: 'Hoàn tất',
+      },
       searchPlaceholder: 'Tìm email, họ tên, khu vực...',
       filterBtn: 'Lọc',
       exportCsv: 'Xuất CSV',
       loadError: 'Không thể tải danh sách khách hàng.',
       exportError: 'Không thể xuất tệp CSV khách hàng.',
+      saveError: 'Không thể cập nhật trạng thái CRM.',
+      savedNotice: 'Đã lưu cập nhật trạng thái xử lý & ghi chú tư vấn viên.',
       colType: 'Kênh',
+      colStatus: 'Trạng thái CRM',
       colContact: 'Liên hệ',
       colLocationPartner: 'Khu vực / Đối tác',
       colRefAccount: 'Mã hồ sơ / Tài khoản',
       colSubmitted: 'Ngày gửi',
-      colInspect: 'Chi tiết',
+      colInspect: 'Xử lý',
       loading: 'Đang tải danh sách khách hàng...',
       empty: 'Không có hồ sơ khách hàng nào khớp bộ lọc hiện tại.',
       linkedPrefix: 'Liên kết:',
-      payloadBtn: 'Xem dữ liệu',
-      modalTitle: 'Chi tiết hồ sơ khách hàng',
+      payloadBtn: 'Hồ sơ & CRM',
+      modalTitle: 'Chi tiết hồ sơ & Xử lý Mini-CRM',
       closeModalAria: 'Đóng hộp thoại chi tiết',
       fullName: 'Họ và tên',
       phoneRef: 'Điện thoại / Mã hồ sơ',
-      capturedPayload: 'Dữ liệu JSON đã ghi nhận',
+      structuredSummaryTitle: '1. Tóm tắt nhu cầu khảo sát có cấu trúc',
+      crmSectionTitle: '2. Bảng điều khiển xử lý Mini-CRM',
+      crmStatusLabel: 'Trạng thái xử lý',
+      crmAssigneeLabel: 'Người phụ trách',
+      crmAssigneePlaceholder: 'VD: KTS. Trần Minh Khoa',
+      crmNotesLabel: 'Ghi chú nội bộ tư vấn viên (chỉ hiển thị trong Admin)',
+      crmNotesPlaceholder: 'Ghi nhận trao đổi, pháp lý đất, lịch khảo sát thực địa...',
+      crmSaveBtn: 'Lưu cập nhật CRM',
+      crmSavingBtn: 'Đang lưu...',
+      openWebGisBtn: 'Mở WebGIS thẩm định theo hồ sơ khách',
+      capturedPayload: '3. Dữ liệu JSON gốc (kiểm tra kỹ thuật)',
       closeBtn: 'Đóng',
     },
     estimates: {
@@ -856,26 +893,48 @@ export const ADMIN_I18N: Record<AdminLocale, AdminDictionary> = {
         CONTACT: 'CONTACT',
         NEWSLETTER: 'NEWSLETTER',
       },
+      statusFilterAria: 'Filter by CRM status',
+      statusOptions: {
+        ALL: 'All Statuses',
+        NEW: 'New',
+        CONTACTED: 'Contacted',
+        EVALUATING: 'Evaluating Site',
+        PROPOSAL_SENT: 'Proposal Sent',
+        CLOSED: 'Closed',
+      },
       searchPlaceholder: 'Search email, name, location...',
       filterBtn: 'Filter',
       exportCsv: 'Export CSV',
       loadError: 'Failed to load leads.',
       exportError: 'Failed to export leads CSV.',
+      saveError: 'Failed to update CRM lead status.',
+      savedNotice: 'Saved CRM status and advisor notes.',
       colType: 'Type',
+      colStatus: 'CRM Status',
       colContact: 'Contact',
       colLocationPartner: 'Location / Partner',
       colRefAccount: 'Ref / Account',
       colSubmitted: 'Submitted',
-      colInspect: 'Inspect',
+      colInspect: 'Manage',
       loading: 'Loading lead submissions...',
       empty: 'No lead submissions match the current filter.',
       linkedPrefix: 'Linked:',
-      payloadBtn: 'Payload',
-      modalTitle: 'Lead Submission Detail',
+      payloadBtn: 'Manage CRM',
+      modalTitle: 'Lead Brief & Mini-CRM Workspace',
       closeModalAria: 'Close detail dialog',
       fullName: 'Full Name',
       phoneRef: 'Phone / Reference',
-      capturedPayload: 'Captured JSON Payload',
+      structuredSummaryTitle: '1. Structured Client Brief Summary',
+      crmSectionTitle: '2. Advisor Mini-CRM Controls',
+      crmStatusLabel: 'Processing Status',
+      crmAssigneeLabel: 'Assigned Advisor',
+      crmAssigneePlaceholder: 'e.g. Arch. Minh Khoa',
+      crmNotesLabel: 'Internal Advisor Notes (Admin-only)',
+      crmNotesPlaceholder: 'Call log, zoning notes, site visit schedule...',
+      crmSaveBtn: 'Save CRM Update',
+      crmSavingBtn: 'Saving...',
+      openWebGisBtn: 'Open WebGIS Evaluator for Brief',
+      capturedPayload: '3. Raw JSON Payload (Technical)',
       closeBtn: 'Close',
     },
     estimates: {

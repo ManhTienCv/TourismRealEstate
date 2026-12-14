@@ -44,6 +44,7 @@ import {
   EvaluationInputMode,
   extractOverridesFromParcel,
   GisOverrideValues,
+  INTENDED_USE_OPTIONS,
   REGION_OPTIONS,
   STANDARD_PLAN_LABELS,
 } from '../components/land-evaluator/types';
@@ -79,6 +80,74 @@ function readInitialCompareRefs(): string[] {
   ).slice(0, MAX_COMPARE_REFS);
 }
 
+interface LandEvaluatorPrefillParams {
+  regionCode: string;
+  parcelCode: string;
+  intendedUseSlug: string;
+  targetBedrooms: number;
+  budgetUsd: number | null;
+  drawMode: boolean;
+  hasPrefill: boolean;
+}
+
+function readInitialPrefillParams(): LandEvaluatorPrefillParams {
+  if (typeof window === 'undefined') {
+    return {
+      regionCode: 'ALL',
+      parcelCode: '',
+      intendedUseSlug: 'second-home',
+      targetBedrooms: 2,
+      budgetUsd: null,
+      drawMode: false,
+      hasPrefill: false,
+    };
+  }
+  const params = new URLSearchParams(window.location.search);
+  const rawRegion = (params.get('region') || '').trim().toUpperCase();
+  const validRegion = REGION_OPTIONS.some((r) => r.code === rawRegion) ? rawRegion : 'ALL';
+
+  const rawParcel = (params.get('parcel') || '').trim().toUpperCase();
+
+  const rawUse = (params.get('use') || '').trim().toLowerCase().replace(/_/g, '-');
+  const validUse = INTENDED_USE_OPTIONS.some((u) => u.slug === rawUse) ? rawUse : 'second-home';
+
+  const parsedBeds = Number(params.get('beds'));
+  const validBeds =
+    Number.isFinite(parsedBeds) && parsedBeds >= 1 && parsedBeds <= 6
+      ? Math.round(parsedBeds)
+      : 2;
+
+  const parsedBudget = Number(params.get('budget'));
+  const validBudget =
+    Number.isFinite(parsedBudget) && parsedBudget >= 50000 && parsedBudget <= 20000000
+      ? Math.round(parsedBudget)
+      : null;
+
+  const rawMode = (params.get('mode') || '').trim().toLowerCase();
+  const hasRef = Boolean((params.get('ref') || '').trim());
+  const drawMode = !hasRef && rawMode === 'draw';
+
+  const hasPrefill = Boolean(
+    !hasRef &&
+      (validRegion !== 'ALL' ||
+        rawParcel ||
+        params.get('use') ||
+        params.get('beds') ||
+        validBudget !== null ||
+        drawMode)
+  );
+
+  return {
+    regionCode: validRegion,
+    parcelCode: rawParcel,
+    intendedUseSlug: validUse,
+    targetBedrooms: validBeds,
+    budgetUsd: validBudget,
+    drawMode,
+    hasPrefill,
+  };
+}
+
 function buildClosedPolygonGeoJson(vertices: [number, number][]): GeoJsonPolygon {
   const cleaned = vertices.map(([lng, lat]) => [
     Number(lng.toFixed(6)),
@@ -110,8 +179,9 @@ export const LandEvaluatorPage: React.FC = () => {
   const isVi = locale === 'vi';
   const initialRef = useMemo(() => readInitialRefCode(), []);
   const initialCompareRefs = useMemo(() => readInitialCompareRefs(), []);
+  const initialPrefill = useMemo(() => readInitialPrefillParams(), []);
 
-  const [activeRegionCode, setActiveRegionCode] = useState<string>('ALL');
+  const [activeRegionCode, setActiveRegionCode] = useState<string>(initialPrefill.regionCode);
   const [maxSlopeDeg, setMaxSlopeDeg] = useState<string>('');
   const [minAreaM2, setMinAreaM2] = useState<string>('');
   const [radiusKm, setRadiusKm] = useState<string>('');
@@ -120,10 +190,15 @@ export const LandEvaluatorPage: React.FC = () => {
   const [isLoadingParcels, setIsLoadingParcels] = useState<boolean>(true);
   const [selectedParcel, setSelectedParcel] = useState<LandParcelDto | null>(null);
 
-  const [inputMode, setInputMode] = useState<EvaluationInputMode>('catalog');
-  const [customCoords, setCustomCoords] = useState<{ lat: number; lng: number } | null>({
-    lat: 21.0835,
-    lng: 105.3672,
+  const [inputMode, setInputMode] = useState<EvaluationInputMode>(
+    initialPrefill.drawMode ? 'custom' : 'catalog'
+  );
+  const [customCoords, setCustomCoords] = useState<{ lat: number; lng: number } | null>(() => {
+    const regionCfg = REGION_OPTIONS.find((r) => r.code === initialPrefill.regionCode);
+    if (regionCfg && regionCfg.code !== 'ALL') {
+      return { lat: regionCfg.center[1], lng: regionCfg.center[0] };
+    }
+    return { lat: 21.0835, lng: 105.3672 };
   });
 
   const [useOverrides, setUseOverrides] = useState<boolean>(false);
@@ -131,8 +206,9 @@ export const LandEvaluatorPage: React.FC = () => {
     extractOverridesFromParcel(null)
   );
 
-  const [intendedUseSlug, setIntendedUseSlug] = useState<string>('second-home');
-  const [targetBedrooms, setTargetBedrooms] = useState<number>(2);
+  const [intendedUseSlug, setIntendedUseSlug] = useState<string>(initialPrefill.intendedUseSlug);
+  const [targetBedrooms, setTargetBedrooms] = useState<number>(initialPrefill.targetBedrooms);
+  const [prefillBudgetUsd] = useState<number | null>(initialPrefill.budgetUsd);
   const [finishTier, setFinishTier] = useState<'essential' | 'signature' | 'bespoke'>(
     'signature'
   );
@@ -144,7 +220,8 @@ export const LandEvaluatorPage: React.FC = () => {
   const [errorMessage, setErrorMessage] = useState<string>('');
 
   // Phase 9.2 — WebGIS Draw Polygon & PostGIS Spatial Feature Extraction
-  const [isDrawingPolygon, setIsDrawingPolygon] = useState<boolean>(false);
+  const [isDrawingPolygon, setIsDrawingPolygon] = useState<boolean>(initialPrefill.drawMode);
+  const pendingParcelCodeRef = useRef<string>(initialPrefill.parcelCode);
   const [drawnVertices, setDrawnVertices] = useState<[number, number][]>([]);
   const [drawnPolygonGeoJson, setDrawnPolygonGeoJson] = useState<GeoJsonPolygon | null>(null);
   const [extractedSpatial, setExtractedSpatial] = useState<SpatialExtractionResponseDto | null>(
@@ -248,6 +325,18 @@ export const LandEvaluatorPage: React.FC = () => {
         if (cancelled) return;
         const list = Array.isArray(res) ? res : res?.items || [];
         setParcels(list);
+        const pendingCode = pendingParcelCodeRef.current;
+        if (pendingCode) {
+          pendingParcelCodeRef.current = '';
+          const matchedPending = list.find(
+            (p) => p.parcelCode.toUpperCase() === pendingCode
+          );
+          if (matchedPending) {
+            setSelectedParcel(matchedPending);
+            setOverrides(extractOverridesFromParcel(matchedPending));
+            return;
+          }
+        }
         setSelectedParcel((prev) => {
           if (prev && list.some((p) => p.parcelCode === prev.parcelCode)) {
             return list.find((p) => p.parcelCode === prev.parcelCode) || prev;
@@ -555,6 +644,7 @@ export const LandEvaluatorPage: React.FC = () => {
         intendedUseSlug,
         targetBedrooms,
         finishTier,
+        ...(prefillBudgetUsd !== null ? { budgetUsd: prefillBudgetUsd } : {}),
       };
 
       const shouldUseDrawnPolygon =

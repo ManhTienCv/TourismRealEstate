@@ -215,10 +215,47 @@ function navigateSpa(targetPath: string, replace = false): void {
   window.dispatchEvent(new PopStateEvent('popstate'));
 }
 
+function readInitialPlannerPrefill(): {
+  standardSlug: string;
+  planName: string;
+  bedrooms: string;
+  hasPrefill: boolean;
+} {
+  if (typeof window === 'undefined') {
+    return {
+      standardSlug: 'medium-bar',
+      planName: 'Medium Bar Concept',
+      bedrooms: '2 Beds',
+      hasPrefill: false,
+    };
+  }
+  const params = new URLSearchParams(window.location.search);
+  const rawStandard = (params.get('standard') || '').trim().toLowerCase().replace(/_/g, '-');
+  const rawBeds = (params.get('beds') || '').trim();
+  const matchedStd = PLANNER_STANDARDS.find((s) => s.slug === rawStandard);
+  const targetStd = matchedStd || PLANNER_STANDARDS[2];
+  const hasPrefill = Boolean(matchedStd || rawBeds);
+  return {
+    standardSlug: targetStd.slug,
+    planName: `${targetStd.title} Concept`,
+    bedrooms: rawBeds
+      ? normalizeBedroomOption(rawBeds, targetStd.baseBeds)
+      : normalizeBedroomOption(String(targetStd.baseBeds), targetStd.baseBeds),
+    hasPrefill,
+  };
+}
+
+function getCurrentPlannerReturnTo(): string {
+  if (typeof window === 'undefined') return '/space-planner';
+  const current = `${window.location.pathname}${window.location.search}`;
+  return current.startsWith('/space-planner') ? current : '/space-planner';
+}
+
 export const SpacePlannerPage: React.FC = () => {
   const { locale, currency } = useLocale();
   const isVi = locale === 'vi';
   const numLocale = isVi ? 'vi-VN' : 'en-US';
+  const initialPrefill = useMemo(() => readInitialPlannerPrefill(), []);
   const [authUser, setAuthUser] = useState<StoredAuthUser | null>(() =>
     hasAuthTokens() ? getStoredAuthUser() : null
   );
@@ -226,10 +263,10 @@ export const SpacePlannerPage: React.FC = () => {
 
   const [savedPlans, setSavedPlans] = useState<SpacePlanItem[]>([]);
   const [activePlanId, setActivePlanId] = useState<string | null>(null);
-  const [planName, setPlanName] = useState<string>('Medium Bar Concept');
-  const [selectedSlug, setSelectedSlug] = useState<string>('medium-bar');
+  const [planName, setPlanName] = useState<string>(initialPrefill.planName);
+  const [selectedSlug, setSelectedSlug] = useState<string>(initialPrefill.standardSlug);
   const [previewMode, setPreviewMode] = useState<'axon' | 'cover'>('axon');
-  const [selectedBedrooms, setSelectedBedrooms] = useState<string>('2 Beds');
+  const [selectedBedrooms, setSelectedBedrooms] = useState<string>(initialPrefill.bedrooms);
   const [selectedAddons, setSelectedAddons] = useState<string[]>(['mudroom', 'screened-porch']);
   const [changeNotes, setChangeNotes] = useState('');
   const [latitudeInput, setLatitudeInput] = useState('');
@@ -283,12 +320,13 @@ export const SpacePlannerPage: React.FC = () => {
     let cancelled = false;
 
     const verifyAndLoad = async () => {
+      const loginRedirect = `/auth/login?return_to=${encodeURIComponent(getCurrentPlannerReturnTo())}`;
       if (!hasAuthTokens()) {
         clearAuthTokens();
         if (!cancelled) {
           setAuthUser(null);
           setIsCheckingAuth(false);
-          navigateSpa('/auth/login?return_to=%2Fspace-planner', true);
+          navigateSpa(loginRedirect, true);
         }
         return;
       }
@@ -312,14 +350,14 @@ export const SpacePlannerPage: React.FC = () => {
           const plans = await apiClient.getSpacePlans();
           if (cancelled) return;
           setSavedPlans(plans);
-          if (plans.length > 0) {
+          if (plans.length > 0 && !initialPrefill.hasPrefill) {
             hydrateFromPlan(plans[0]);
           }
         } catch (plansErr) {
           if (!cancelled) {
             if (plansErr instanceof ApiHttpError && plansErr.status === 401) {
               clearAuthTokens();
-              navigateSpa('/auth/login?return_to=%2Fspace-planner', true);
+              navigateSpa(loginRedirect, true);
               return;
             }
             setErrorMessage(
@@ -337,7 +375,7 @@ export const SpacePlannerPage: React.FC = () => {
           clearAuthTokens();
           setAuthUser(null);
           setIsCheckingAuth(false);
-          navigateSpa('/auth/login?return_to=%2Fspace-planner', true);
+          navigateSpa(loginRedirect, true);
           return;
         }
         // Network error when offline: keep stored user if present, otherwise redirect

@@ -528,3 +528,98 @@ export interface MyEstimateItemDto {
   totalCost: number;
   createdAt: string;
 }
+
+// =========================================================================
+// Phase D — Smart Briefing & Client Lead CRM Tracking Types
+// =========================================================================
+export type LeadStatus = 'NEW' | 'CONTACTED' | 'EVALUATING' | 'PROPOSAL_SENT' | 'CLOSED';
+
+export interface QuizBriefingProfileDto {
+  intendedUseSlug: string;
+  rawUseCase: string | null;
+  targetBedrooms: number;
+  rawBedroom: string | null;
+  estimatedBudgetUsd: number | null;
+  budgetRangeKey: string | null;
+  hasLand: 'owned' | 'looking' | 'unknown';
+  timeline: string | null;
+  preferredStandardSlug: string | null;
+  isCustomDesignRequested: boolean;
+  hasInspirationLinks: boolean;
+  primaryConcern: string | null;
+  matchedRegionCode: string | null;
+  matchedRegionLabelVi: string;
+  matchedRegionLabelEn: string;
+  locationText: string | null;
+}
+
+export interface QuizBriefingParcelDto {
+  parcelCode: string;
+  title: string;
+  regionCode: string;
+  addressText: string | null;
+  areaM2: number;
+  slopeDeg: number;
+  elevationM: number;
+  ndvi: number;
+  distRoadM: number;
+  latitude: number;
+  longitude: number;
+  isExactRegionMatch: boolean;
+  matchReasonVi: string;
+  matchReasonEn: string;
+}
+
+export interface QuizBriefingStandardDto {
+  slug: string;
+  name: string;
+  tagline: string;
+  bedrooms: number;
+  bathrooms: number;
+  sqftArea: number;
+  areaM2: number;
+  baseCostLow: number;
+  baseCostHigh: number;
+  exteriorImageUrl: string;
+  axon3dImageUrl: string;
+  matchReasonVi: string;
+  matchReasonEn: string;
+}
+
+export interface QuizBriefingVnProjectDto {
+  slug: string;
+  title: string;
+  location: string;
+  regionCode: string | null;
+  heroImageUrl: string;
+  actualSqft: number;
+  areaM2: number | null;
+  standardSlug: string | null;
+  standardName: string | null;
+  architect: string | null;
+  year: string | null;
+}
+
+export interface QuizBriefingResponseDto {
+  referenceCode: string;
+  status: LeadStatus;
+  createdAt: string;
+  locationText: string | null;
+  extractedProfile: QuizBriefingProfileDto;
+  isRegionFallback: boolean;
+  recommendedParcels: QuizBriefingParcelDto[];
+  recommendedStandards: QuizBriefingStandardDto[];
+  referenceVnProjects: QuizBriefingVnProjectDto[];
+}
+
+export interface MyLeadItemDto {
+  id: string;
+  referenceCode: string | null;
+  type: 'QUIZ' | 'CONTACT' | 'NEWSLETTER';
+  status: LeadStatus;
+  locationText: string | null;
+  partnershipType: string | null;
+  summary: Record<string, unknown>;
+  createdAt: string;
+  updatedAt: string;
+}

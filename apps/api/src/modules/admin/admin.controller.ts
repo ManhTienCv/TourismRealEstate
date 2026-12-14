@@ -35,6 +35,7 @@ import {
   UpdateAdminTranslationDto,
 } from './dto/admin-translation.dto';
 import { CreateAdminParcelDto } from './dto/create-admin-parcel.dto';
+import { UpdateAdminLeadDto } from './dto/update-admin-lead.dto';
 import { UpdateAdminParcelDto } from './dto/update-admin-parcel.dto';
 
 @ApiTags('Admin')
@@ -69,6 +70,15 @@ export class AdminController {
   async exportLeads(@Query() query: AdminLeadsExportQueryDto): Promise<StreamableFile> {
     const buffer = await this.adminService.exportLeadsCsv(query);
     return new StreamableFile(buffer);
+  }
+
+  @Patch('leads/:id')
+  @ApiOperation({ summary: 'Update lead CRM processing status, advisor notes, and assignee' })
+  async updateLead(
+    @Param('id', ParseUUIDPipe) id: string,
+    @Body() dto: UpdateAdminLeadDto
+  ) {
+    return this.adminService.updateLead(id, dto);
   }
 
   @Get('estimates')

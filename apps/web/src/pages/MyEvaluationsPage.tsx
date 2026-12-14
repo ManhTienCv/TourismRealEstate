@@ -4,6 +4,7 @@ import {
   ArrowRight,
   Calculator,
   Check,
+  ClipboardList,
   Compass,
   Cpu,
   Eye,
@@ -21,7 +22,9 @@ import {
   ApiHttpError,
   AuthMeResponse,
   LandEvaluationReportDto,
+  LeadStatus,
   MyEstimateItemDto,
+  MyLeadItemDto,
   SpacePlanItem,
   apiClient,
   clearAuthTokens,
@@ -44,7 +47,58 @@ import {
 import { printSingleDossier } from '../components/land-evaluator/printableDossier';
 import { STANDARD_PLAN_LABELS } from '../components/land-evaluator/types';
 
-type DossierTabId = 'evaluations' | 'space-plans' | 'estimates';
+type DossierTabId = 'evaluations' | 'space-plans' | 'estimates' | 'inquiries';
+
+const INQUIRY_STATUS_META: Record<
+  LeadStatus,
+  { vi: string; en: string; badgeClass: string }
+> = {
+  NEW: {
+    vi: 'Mới tiếp nhận',
+    en: 'New',
+    badgeClass: 'bg-[#EDF4D4] border-[#57772E]/35 text-[#0C310A]',
+  },
+  CONTACTED: {
+    vi: 'Đã liên hệ',
+    en: 'Contacted',
+    badgeClass: 'bg-[#E3EEF8] border-[#2E628E]/30 text-[#1D4466]',
+  },
+  EVALUATING: {
+    vi: 'Đang thẩm định đất',
+    en: 'Evaluating Site',
+    badgeClass: 'bg-[#FEF3C7] border-[#B45309]/30 text-[#92400E]',
+  },
+  PROPOSAL_SENT: {
+    vi: 'Đã gửi phương án',
+    en: 'Proposal Sent',
+    badgeClass: 'bg-[#EDE9FE] border-[#6D28D9]/30 text-[#5B21B6]',
+  },
+  CLOSED: {
+    vi: 'Hoàn tất',
+    en: 'Closed',
+    badgeClass: 'bg-[#E5E7EB] border-[#4B5563]/30 text-[#1F2937]',
+  },
+};
+
+const INQUIRY_USE_CASE_VI: Record<string, string> = {
+  'starter-home': 'Nhà ở khởi đầu',
+  'forever-home': 'Tổ ấm lâu dài',
+  'second-home': 'Nhà nghỉ cuối tuần',
+  'hybrid-home': 'Nhà ở kết hợp cho thuê',
+  adu: 'Nhà phụ trợ ADU',
+  'investment-property': 'BĐS đầu tư cho thuê',
+  'micro-hospitality': 'Lưu trú sinh thái',
+  'multi-generational-compound': 'Tổ hợp đa thế hệ',
+};
+
+function readInitialDossierTab(): DossierTabId {
+  if (typeof window === 'undefined') return 'evaluations';
+  const raw = (new URLSearchParams(window.location.search).get('tab') || '').trim().toLowerCase();
+  if (raw === 'space-plans' || raw === 'estimates' || raw === 'inquiries') {
+    return raw;
+  }
+  return 'evaluations';
+}
 
 function navigateSpa(targetPath: string): void {
   if (typeof window === 'undefined') return;
@@ -79,13 +133,14 @@ export const MyEvaluationsPage: React.FC = () => {
   const isVi = locale === 'vi';
   const numLocale = isVi ? 'vi-VN' : 'en-US';
 
-  const [activeTab, setActiveTab] = useState<DossierTabId>('evaluations');
+  const [activeTab, setActiveTab] = useState<DossierTabId>(() => readInitialDossierTab());
   const [checkingAuth, setCheckingAuth] = useState(true);
   const [me, setMe] = useState<AuthMeResponse | null>(null);
 
   const [evaluations, setEvaluations] = useState<LandEvaluationReportDto[]>([]);
   const [spacePlans, setSpacePlans] = useState<SpacePlanItem[]>([]);
   const [estimates, setEstimates] = useState<MyEstimateItemDto[]>([]);
+  const [inquiries, setInquiries] = useState<MyLeadItemDto[]>([]);
   const [loadingData, setLoadingData] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [noticeMessage, setNoticeMessage] = useState<string | null>(null);
@@ -116,14 +171,16 @@ export const MyEvaluationsPage: React.FC = () => {
       setCheckingAuth(false);
 
       setLoadingData(true);
-      const [evalRes, plansRes, estRes] = await Promise.all([
+      const [evalRes, plansRes, estRes, leadsRes] = await Promise.all([
         apiClient.getMyLandEvaluations({ page: 1, limit: 50 }),
         apiClient.getSpacePlans(),
         apiClient.getMyEstimates({ page: 1, limit: 50 }),
+        apiClient.getMyLeads({ page: 1, limit: 50 }),
       ]);
       setEvaluations(evalRes.items || []);
       setSpacePlans(Array.isArray(plansRes) ? plansRes : []);
       setEstimates(estRes.items || []);
+      setInquiries(leadsRes.items || []);
     } catch (err) {
       if (err instanceof ApiHttpError && err.status === 401) {
         clearAuthTokens();
@@ -131,6 +188,7 @@ export const MyEvaluationsPage: React.FC = () => {
         setEvaluations([]);
         setSpacePlans([]);
         setEstimates([]);
+        setInquiries([]);
         setErrorMessage(null);
       } else {
         setErrorMessage(
@@ -459,6 +517,12 @@ export const MyEvaluationsPage: React.FC = () => {
       count: estimates.length,
       icon: Calculator,
     },
+    {
+      id: 'inquiries',
+      label: isVi ? 'Khảo sát & Tư vấn' : 'Quiz & Inquiries',
+      count: inquiries.length,
+      icon: ClipboardList,
+    },
   ];
 
   return (
@@ -507,8 +571,8 @@ export const MyEvaluationsPage: React.FC = () => {
             </div>
           </div>
 
-          {/* 3 Summary Stat Cards */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 pt-4 border-t border-[#D0D4C8]">
+          {/* 4 Summary Stat Cards */}
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5 pt-4 border-t border-[#D0D4C8]">
             <div className="rounded-[16px] bg-[#FAF7ED] border border-[#D0D4C8] px-4 py-3.5">
               <span className="block text-[12px] uppercase tracking-[0.06em] text-[#664A42]">
                 {isVi ? 'Hồ sơ thẩm định đất' : 'Saved Land Evaluations'}
@@ -531,6 +595,14 @@ export const MyEvaluationsPage: React.FC = () => {
               </span>
               <span className="font-serif text-[30px] leading-tight text-[#0C310A] tabular-nums">
                 {estimates.length}
+              </span>
+            </div>
+            <div className="rounded-[16px] bg-[#FAF7ED] border border-[#D0D4C8] px-4 py-3.5">
+              <span className="block text-[12px] uppercase tracking-[0.06em] text-[#664A42]">
+                {isVi ? 'Hồ sơ Khảo sát & Tư vấn' : 'Quiz & Inquiries'}
+              </span>
+              <span className="font-serif text-[30px] leading-tight text-[#0C310A] tabular-nums">
+                {inquiries.length}
               </span>
             </div>
           </div>
@@ -1020,6 +1092,185 @@ export const MyEvaluationsPage: React.FC = () => {
                         </tbody>
                       </table>
                     </div>
+                  </div>
+                )}
+              </section>
+            )}
+
+            {/* TAB 4: QUIZ & INQUIRIES (Synced with Admin Mini-CRM status) */}
+            {activeTab === 'inquiries' && (
+              <section aria-label={isVi ? 'Hồ sơ Khảo sát & Tư vấn' : 'Quiz & Inquiries'}>
+                {inquiries.length === 0 ? (
+                  <div className="rounded-[20px] border border-[#D0D4C8] bg-[#FFFDF6] p-10 text-center space-y-3">
+                    <p className="font-serif text-[22px] text-[#0C310A]">
+                      {isVi
+                        ? 'Chưa có hồ sơ khảo sát hay yêu cầu tư vấn nào.'
+                        : 'No quiz briefs or consultation inquiries yet.'}
+                    </p>
+                    <p className="text-[14px] text-[#664A42] max-w-md mx-auto">
+                      {isVi
+                        ? 'Hoàn tất khảo sát 21 bước Get Started để nhận gợi ý thửa đất PostGIS, mẫu nhà Standard và theo dõi trực tiếp tiến độ tư vấn từ kiến trúc sư TIE.'
+                        : 'Complete our 21-step Get Started quiz to receive instant PostGIS parcel matches, Standard archetype recommendations, and live advisor status updates.'}
+                    </p>
+                    <div className="pt-2">
+                      <a
+                        href="/get-started"
+                        onClick={(e) => handleLinkClick(e, '/get-started')}
+                        className="inline-flex items-center gap-2 rounded-[104px] bg-[#0C310A] hover:bg-[#174814] px-5 py-2.5 text-[13.5px] font-medium text-[#FAF7ED] no-underline"
+                      >
+                        <span>
+                          {isVi ? 'Bắt đầu Khảo sát 21 bước →' : 'Start 21-Step Quiz →'}
+                        </span>
+                      </a>
+                    </div>
+                  </div>
+                ) : (
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    {inquiries.map((item) => {
+                      const statusMeta =
+                        INQUIRY_STATUS_META[item.status] || INQUIRY_STATUS_META.NEW;
+                      const summary = item.summary || {};
+                      const isQuiz = item.type === 'QUIZ';
+                      const useSlug =
+                        typeof summary.intendedUseSlug === 'string'
+                          ? summary.intendedUseSlug
+                          : '';
+                      const targetBeds =
+                        typeof summary.targetBedrooms === 'number'
+                          ? summary.targetBedrooms
+                          : null;
+                      const budgetUsd =
+                        typeof summary.estimatedBudgetUsd === 'number'
+                          ? summary.estimatedBudgetUsd
+                          : null;
+                      const regionLabel = isVi
+                        ? typeof summary.matchedRegionLabelVi === 'string'
+                          ? summary.matchedRegionLabelVi
+                          : item.locationText || 'Việt Nam'
+                        : typeof summary.matchedRegionLabelEn === 'string'
+                          ? summary.matchedRegionLabelEn
+                          : item.locationText || 'Vietnam';
+                      const budgetDual = budgetUsd
+                        ? formatDualCurrency(budgetUsd, currency, locale, { compact: true })
+                        : null;
+                      const messagePreview =
+                        typeof summary.messagePreview === 'string' ? summary.messagePreview : '';
+                      const briefingHref =
+                        isQuiz && item.referenceCode
+                          ? `/results/success?ref=${encodeURIComponent(item.referenceCode)}`
+                          : null;
+
+                      return (
+                        <article
+                          key={item.id}
+                          className="rounded-[20px] border border-[#D0D4C8] bg-[#FFFDF6] p-5 flex flex-col justify-between gap-4"
+                        >
+                          <div className="space-y-3">
+                            <div className="flex flex-wrap items-center justify-between gap-2">
+                              <div className="inline-flex items-center gap-2">
+                                <span className="rounded-full border border-[#D0D4C8] bg-[#FAF7ED] px-2.5 py-0.5 text-[11.5px] font-semibold text-[#0C310A]">
+                                  {isQuiz
+                                    ? isVi
+                                      ? 'Khảo sát Get Started'
+                                      : 'Onboarding Quiz'
+                                    : isVi
+                                      ? 'Yêu cầu Liên hệ'
+                                      : 'Contact Inquiry'}
+                                </span>
+                                {item.referenceCode && (
+                                  <span className="font-mono text-[12px] font-semibold text-[#664A42]">
+                                    {item.referenceCode}
+                                  </span>
+                                )}
+                              </div>
+
+                              <span
+                                className={`inline-flex items-center rounded-full border px-3 py-0.5 text-[11.5px] font-semibold ${statusMeta.badgeClass}`}
+                              >
+                                {isVi ? statusMeta.vi : statusMeta.en}
+                              </span>
+                            </div>
+
+                            {isQuiz ? (
+                              <div className="space-y-2">
+                                <h3 className="font-serif text-[21px] leading-snug text-[#0C310A]">
+                                  {isVi
+                                    ? INQUIRY_USE_CASE_VI[useSlug] || 'Hồ sơ dự án nghỉ dưỡng'
+                                    : useSlug
+                                        .split('-')
+                                        .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+                                        .join(' ') || 'Project Brief'}
+                                </h3>
+                                <div className="flex flex-wrap gap-2 text-[12.5px] text-[#664A42]">
+                                  <span className="rounded-[10px] bg-[#FAF7ED] border border-[#D0D4C8]/80 px-2.5 py-1">
+                                    {isVi ? 'Khu vực:' : 'Region:'}{' '}
+                                    <strong className="text-[#0C310A] font-medium">
+                                      {regionLabel}
+                                    </strong>
+                                  </span>
+                                  {targetBeds && (
+                                    <span className="rounded-[10px] bg-[#FAF7ED] border border-[#D0D4C8]/80 px-2.5 py-1">
+                                      {targetBeds} {isVi ? 'phòng ngủ' : 'beds'}
+                                    </span>
+                                  )}
+                                  {budgetDual && (
+                                    <span className="rounded-[10px] bg-[#FAF7ED] border border-[#D0D4C8]/80 px-2.5 py-1 tabular-nums">
+                                      {budgetDual.primary}
+                                    </span>
+                                  )}
+                                </div>
+                              </div>
+                            ) : (
+                              <div className="space-y-1.5">
+                                <h3 className="font-serif text-[20px] leading-snug text-[#0C310A]">
+                                  {item.partnershipType ||
+                                    (isVi ? 'Yêu cầu tư vấn trực tiếp' : 'Direct Consultation')}
+                                </h3>
+                                {messagePreview && (
+                                  <p className="text-[13.5px] leading-[1.55] text-[#664A42]">
+                                    {messagePreview}
+                                  </p>
+                                )}
+                              </div>
+                            )}
+
+                            <p className="text-[12px] text-[#664A42]">
+                              {isVi ? 'Gửi lúc:' : 'Submitted:'}{' '}
+                              {formatDateTime(item.createdAt, locale)}
+                              {item.updatedAt && item.updatedAt !== item.createdAt
+                                ? ` · ${isVi ? 'Cập nhật:' : 'Updated:'} ${formatDateTime(
+                                    item.updatedAt,
+                                    locale
+                                  )}`
+                                : ''}
+                            </p>
+                          </div>
+
+                          <div className="pt-3 border-t border-[#D0D4C8]/70 flex flex-wrap items-center justify-between gap-2">
+                            {briefingHref ? (
+                              <a
+                                href={briefingHref}
+                                onClick={(e) => handleLinkClick(e, briefingHref)}
+                                className="inline-flex items-center gap-1.5 rounded-[104px] bg-[#0C310A] hover:bg-[#174814] px-4 py-2 text-[12.5px] font-medium text-[#FAF7ED] transition-colors no-underline"
+                              >
+                                <span>
+                                  {isVi
+                                    ? 'Mở lại Hồ sơ Gợi ý AI & GIS'
+                                    : 'Reopen AI & GIS Briefing'}
+                                </span>
+                                <ArrowRight className="w-3.5 h-3.5 text-[#D5E798]" aria-hidden="true" />
+                              </a>
+                            ) : (
+                              <span className="text-[12px] text-[#664A42]">
+                                {isVi
+                                  ? 'Đội ngũ TIE sẽ phản hồi qua email đã đăng ký.'
+                                  : 'Our TIE advisors will follow up via your registered email.'}
+                              </span>
+                            )}
+                          </div>
+                        </article>
+                      );
+                    })}
                   </div>
                 )}
               </section>

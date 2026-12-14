@@ -16,7 +16,9 @@ import type {
   AuthMeResponse,
   AuthSessionResponse,
   CreateAdminParcelInput,
+  LeadStatus,
   PaginatedResponse,
+  UpdateAdminLeadInput,
   UpdateAdminParcelInput,
 } from './types';
 
@@ -224,6 +226,7 @@ export const adminApi = {
 
   async getLeads(filters?: {
     type?: 'QUIZ' | 'CONTACT' | 'NEWSLETTER';
+    status?: LeadStatus;
     q?: string;
     page?: number;
     limit?: number;
@@ -239,8 +242,24 @@ export const adminApi = {
     return (await res.json()) as PaginatedResponse<AdminLeadItem>;
   },
 
+  async updateLead(id: string, dto: UpdateAdminLeadInput): Promise<AdminLeadItem> {
+    const res = await fetchWithAuth(`${API_BASE}/v1/admin/leads/${encodeURIComponent(id)}`, {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(dto),
+    });
+    if (!res.ok) {
+      throw new ApiHttpError(
+        res.status,
+        await extractErrorMessage(res, 'Failed to update lead CRM status')
+      );
+    }
+    return (await res.json()) as AdminLeadItem;
+  },
+
   async downloadLeadsCsv(filters?: {
     type?: 'QUIZ' | 'CONTACT' | 'NEWSLETTER';
+    status?: LeadStatus;
     q?: string;
   }): Promise<{ blob: Blob; filename: string }> {
     const qs = buildQueryString(filters as Record<string, unknown>);

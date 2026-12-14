@@ -500,7 +500,11 @@ export const GetStartedQuizPage: React.FC = () => {
       // Bỏ qua lỗi quota / privacy mode khi ghi sessionStorage
     }
     setIsSubmitting(false);
-    navigateSpa('/results/success');
+    navigateSpa(
+      referenceCode
+        ? `/results/success?ref=${encodeURIComponent(referenceCode)}`
+        : '/results/success'
+    );
   }, [answers, authUser, initialSolution, isSubmitting, isVi]);
 
   const handleNext = useCallback(() => {

@@ -4,7 +4,7 @@ import {
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
-import { LeadSubmissionType, Prisma, UserRole } from '@prisma/client';
+import { LeadStatus, LeadSubmissionType, Prisma, UserRole } from '@prisma/client';
 import { PrismaService } from '../../prisma/prisma.service';
 import { buildCsvBuffer } from './csv.util';
 import {
@@ -16,6 +16,7 @@ import {
   AdminParcelsQueryDto,
 } from './dto/admin-query.dto';
 import { CreateAdminParcelDto } from './dto/create-admin-parcel.dto';
+import { UpdateAdminLeadDto } from './dto/update-admin-lead.dto';
 import { UpdateAdminParcelDto } from './dto/update-admin-parcel.dto';
 
 @Injectable()
@@ -418,15 +419,19 @@ export class AdminService {
   }
 
   // =========================================================================
-  // 2. Leads Listing & CSV Export
+  // 2. Leads Listing, Mini-CRM Update & CSV Export
   // =========================================================================
   private buildLeadsWhere(filter: {
     type?: LeadSubmissionType;
+    status?: LeadStatus;
     q?: string;
   }): Prisma.LeadSubmissionWhereInput {
     const where: Prisma.LeadSubmissionWhereInput = {};
     if (filter.type) {
       where.type = filter.type;
+    }
+    if (filter.status) {
+      where.status = filter.status;
     }
     if (filter.q?.trim()) {
       const q = filter.q.trim();
@@ -437,6 +442,52 @@ export class AdminService {
       ];
     }
     return where;
+  }
+
+  private serializeAdminLead(row: {
+    id: string;
+    type: LeadSubmissionType;
+    status: LeadStatus;
+    adminNotes: string | null;
+    assignedTo: string | null;
+    email: string;
+    fullName: string | null;
+    phone: string | null;
+    locationText: string | null;
+    partnershipType: string | null;
+    payload: Prisma.JsonValue;
+    userId: string | null;
+    user?: {
+      id: string;
+      email: string;
+      fullName: string;
+      role: UserRole;
+    } | null;
+    createdAt: Date;
+    updatedAt: Date;
+  }) {
+    const payload =
+      row.payload && typeof row.payload === 'object'
+        ? (row.payload as Record<string, unknown>)
+        : {};
+    return {
+      id: row.id,
+      type: row.type,
+      status: row.status,
+      adminNotes: row.adminNotes ?? null,
+      assignedTo: row.assignedTo ?? null,
+      referenceCode: typeof payload.referenceCode === 'string' ? payload.referenceCode : null,
+      email: row.email,
+      fullName: row.fullName,
+      phone: row.phone,
+      locationText: row.locationText,
+      partnershipType: row.partnershipType,
+      payload,
+      userId: row.userId,
+      user: row.user ?? null,
+      createdAt: row.createdAt,
+      updatedAt: row.updatedAt,
+    };
   }
 
   async getLeads(query: AdminLeadsQueryDto = {}) {
@@ -464,27 +515,7 @@ export class AdminService {
     ]);
 
     return {
-      items: rows.map((row) => {
-        const payload =
-          row.payload && typeof row.payload === 'object'
-            ? (row.payload as Record<string, unknown>)
-            : {};
-        return {
-          id: row.id,
-          type: row.type,
-          referenceCode:
-            typeof payload.referenceCode === 'string' ? payload.referenceCode : null,
-          email: row.email,
-          fullName: row.fullName,
-          phone: row.phone,
-          locationText: row.locationText,
-          partnershipType: row.partnershipType,
-          payload,
-          userId: row.userId,
-          user: row.user,
-          createdAt: row.createdAt,
-        };
-      }),
+      items: rows.map((row) => this.serializeAdminLead(row)),
       meta: {
         total,
         page,
@@ -492,6 +523,43 @@ export class AdminService {
         totalPages: Math.max(1, Math.ceil(total / limit)),
       },
     };
+  }
+
+  async updateLead(id: string, dto: UpdateAdminLeadDto) {
+    if (!this.prisma.isConnected) {
+      throw new NotFoundException(`Lead "${id}" is unavailable offline.`);
+    }
+
+    const existing = await this.prisma.leadSubmission.findUnique({
+      where: { id },
+      select: { id: true },
+    });
+    if (!existing) {
+      throw new NotFoundException(`Lead "${id}" not found.`);
+    }
+
+    const updateData: Prisma.LeadSubmissionUpdateInput = {};
+    if (dto.status !== undefined) {
+      updateData.status = dto.status;
+    }
+    if (dto.adminNotes !== undefined) {
+      updateData.adminNotes = dto.adminNotes;
+    }
+    if (dto.assignedTo !== undefined) {
+      updateData.assignedTo = dto.assignedTo;
+    }
+
+    const updated = await this.prisma.leadSubmission.update({
+      where: { id },
+      data: updateData,
+      include: {
+        user: {
+          select: { id: true, email: true, fullName: true, role: true },
+        },
+      },
+    });
+
+    return this.serializeAdminLead(updated);
   }
 
   async exportLeadsCsv(query: AdminLeadsExportQueryDto = {}): Promise<Buffer> {
@@ -506,12 +574,15 @@ export class AdminService {
     const headers = [
       'ID',
       'Type',
+      'Status',
       'Reference Code',
       'Email',
       'Full Name',
       'Phone',
       'Location',
       'Partnership Type',
+      'Assigned To',
+      'Admin Notes',
       'User ID',
       'Created At',
     ];
@@ -524,12 +595,15 @@ export class AdminService {
       return [
         r.id,
         r.type,
+        r.status,
         typeof payload.referenceCode === 'string' ? payload.referenceCode : '',
         r.email,
         r.fullName || '',
         r.phone || '',
         r.locationText || '',
         r.partnershipType || '',
+        r.assignedTo || '',
+        r.adminNotes || '',
         r.userId || '',
         r.createdAt,
       ];

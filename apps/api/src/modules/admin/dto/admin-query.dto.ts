@@ -1,5 +1,5 @@
 import { ApiPropertyOptional } from '@nestjs/swagger';
-import { LeadSubmissionType } from '@prisma/client';
+import { LeadStatus, LeadSubmissionType } from '@prisma/client';
 import { Transform } from 'class-transformer';
 import {
   IsBoolean,
@@ -29,6 +29,18 @@ export class AdminLeadsQueryDto {
   )
   @IsEnum(LeadSubmissionType)
   type?: LeadSubmissionType;
+
+  @ApiPropertyOptional({ enum: LeadStatus })
+  @IsOptional()
+  @Transform(({ value }) =>
+    typeof value === 'string' && value.trim() === ''
+      ? undefined
+      : typeof value === 'string'
+        ? value.trim().toUpperCase()
+        : value
+  )
+  @IsEnum(LeadStatus)
+  status?: LeadStatus;
 
   @ApiPropertyOptional({ description: 'Search by email, fullName, or locationText' })
   @IsOptional()
@@ -65,6 +77,18 @@ export class AdminLeadsExportQueryDto {
   )
   @IsEnum(LeadSubmissionType)
   type?: LeadSubmissionType;
+
+  @ApiPropertyOptional({ enum: LeadStatus })
+  @IsOptional()
+  @Transform(({ value }) =>
+    typeof value === 'string' && value.trim() === ''
+      ? undefined
+      : typeof value === 'string'
+        ? value.trim().toUpperCase()
+        : value
+  )
+  @IsEnum(LeadStatus)
+  status?: LeadStatus;
 
   @ApiPropertyOptional({ description: 'Search by email, fullName, or locationText' })
   @IsOptional()
