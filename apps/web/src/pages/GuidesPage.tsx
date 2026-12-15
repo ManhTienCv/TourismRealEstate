@@ -326,8 +326,13 @@ export const GuidesPage: React.FC = () => {
       {/* 2. Lưới bài viết Guides (guides-index-grid) */}
       <section className="guides-index-grid min-h-[66dvh] pt-[clamp(1.5rem,1.32394rem+0.751174vw,2rem)] pb-[clamp(6rem,4.59155rem+6.00939vw,10rem)] px-[clamp(1.5rem,3.75587vw+0.619718rem,4rem)] flex flex-col">
         {guidesIndex.introText && (
-          <div className="intro-wrapper w-full min-[940px]:w-[42%] huts-p mb-[clamp(2.5rem,2rem+2vw,4rem)]">
-            {isVi ? GUIDES_UI_VI.introText : guidesIndex.introText}
+          <div className="intro-wrapper w-full min-[940px]:w-[46%] mb-[clamp(2.5rem,2rem+2vw,4rem)] space-y-2.5">
+            <p className="huts-p m-0">{isVi ? GUIDES_UI_VI.introText : guidesIndex.introText}</p>
+            {isVi && (
+              <p className="text-[13px] leading-[1.5] text-[#57772E] m-0">
+                {GUIDES_UI_VI.bilingualNote}
+              </p>
+            )}
           </div>
         )}
 

@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { Loader2 } from 'lucide-react';
 import { hasAuthTokens } from './api/authToken';
-import { adminApi, ApiHttpError } from './api/client';
+import { adminApi, ApiHttpError, subscribeSlowRequest } from './api/client';
 import {
   AdminOverviewDto,
   AuthUserDto,
@@ -32,6 +32,11 @@ export const App: React.FC = () => {
   const [overview, setOverview] = useState<AdminOverviewDto | null>(null);
   const [overviewLoading, setOverviewLoading] = useState(false);
   const [overviewError, setOverviewError] = useState<string | null>(null);
+  const [isSlowRequest, setIsSlowRequest] = useState(false);
+
+  useEffect(() => {
+    return subscribeSlowRequest(setIsSlowRequest);
+  }, []);
 
   // Single source of truth for navigation & active tab highlight
   const navigate = useCallback((to: string, replace = false) => {
@@ -163,45 +168,66 @@ export const App: React.FC = () => {
     );
   }
 
+  const slowNoticeBanner = isSlowRequest ? (
+    <div
+      role="status"
+      aria-live="polite"
+      className="fixed bottom-4 right-4 z-[60] max-w-sm rounded-xl border border-[#2F5D28]/35 bg-[#0C310A] text-[#FAF8F1] px-4 py-2.5 shadow-lg flex items-center gap-2.5 text-xs"
+    >
+      <Loader2 className="h-4 w-4 animate-spin text-[#CBE282] shrink-0" aria-hidden="true" />
+      <span>
+        {locale === 'vi'
+          ? 'Hệ thống đang khởi động máy chủ (~15–30 giây), vui lòng chờ trong giây lát...'
+          : 'Server is waking up (~15–30s), please wait a moment...'}
+      </span>
+    </div>
+  ) : null;
+
   if (!authUser || authUser.role !== 'ADMIN') {
     return (
-      <AdminLoginGate
-        currentUser={authUser}
-        onAuthenticated={(user) => {
-          setAuthUser(user);
-        }}
-        onSignedOut={() => {
-          setAuthUser(null);
-          setOverview(null);
-          setOverviewError(null);
-        }}
-      />
+      <>
+        <AdminLoginGate
+          currentUser={authUser}
+          onAuthenticated={(user) => {
+            setAuthUser(user);
+          }}
+          onSignedOut={() => {
+            setAuthUser(null);
+            setOverview(null);
+            setOverviewError(null);
+          }}
+        />
+        {slowNoticeBanner}
+      </>
     );
   }
 
   return (
-    <AdminLayout
-      activeTab={activeTab}
-      user={authUser}
-      systemHealth={overview?.systemHealth ?? null}
-      onSelectPath={(path) => navigate(path)}
-      onSignOut={handleSignOut}
-    >
-      {activeTab === 'overview' && (
-        <OverviewPage
-          overview={overview}
-          loading={overviewLoading}
-          error={overviewError}
-          onRefresh={() => void loadOverview()}
-          onNavigate={(path) => navigate(path)}
-        />
-      )}
-      {activeTab === 'leads' && <LeadsPage />}
-      {activeTab === 'estimates' && <EstimatesPage />}
-      {activeTab === 'evaluations' && <EvaluationsPage />}
-      {activeTab === 'parcels' && <ParcelsPage onMutated={() => void loadOverview()} />}
-      {activeTab === 'translations' && <TranslationsPage />}
-    </AdminLayout>
+    <>
+      <AdminLayout
+        activeTab={activeTab}
+        user={authUser}
+        systemHealth={overview?.systemHealth ?? null}
+        onSelectPath={(path) => navigate(path)}
+        onSignOut={handleSignOut}
+      >
+        {activeTab === 'overview' && (
+          <OverviewPage
+            overview={overview}
+            loading={overviewLoading}
+            error={overviewError}
+            onRefresh={() => void loadOverview()}
+            onNavigate={(path) => navigate(path)}
+          />
+        )}
+        {activeTab === 'leads' && <LeadsPage />}
+        {activeTab === 'estimates' && <EstimatesPage />}
+        {activeTab === 'evaluations' && <EvaluationsPage />}
+        {activeTab === 'parcels' && <ParcelsPage onMutated={() => void loadOverview()} />}
+        {activeTab === 'translations' && <TranslationsPage />}
+      </AdminLayout>
+      {slowNoticeBanner}
+    </>
   );
 };
 

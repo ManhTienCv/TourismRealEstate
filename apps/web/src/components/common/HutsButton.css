@@ -39,6 +39,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  pointer-events: none;
   transition: box-shadow 0.35s cubic-bezier(0.33, 1, 0.68, 1), background-color 0.35s cubic-bezier(0.33, 1, 0.68, 1);
 }
 
@@ -67,6 +68,7 @@
   position: relative;
   overflow: hidden;
   flex-shrink: 0;
+  pointer-events: none;
   transition: box-shadow 0.35s cubic-bezier(0.33, 1, 0.68, 1), background-color 0.35s cubic-bezier(0.33, 1, 0.68, 1);
 }
 
@@ -275,5 +277,28 @@
 
 .huts-btn.button-sock:hover .btn-icon-svg .stroke {
   stroke: #FFFDF6;
+}
+
+/* ==========================================================================
+   MOBILE RESPONSIVE OVERFLOW GUARD (<= 640px)
+   Cho phép các nút CTA tiếng Việt dài co giãn gọn trong khung 390px, giữ nguyên Desktop
+   ========================================================================== */
+@media (max-width: 640px) {
+  .huts-btn:not(.button-nav) {
+    max-width: 100%;
+    align-items: center;
+  }
+
+  .huts-btn:not(.button-nav) .text-wrapper {
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+
+  .huts-btn:not(.button-nav) .text-wrapper span {
+    white-space: normal;
+    text-align: center;
+    line-height: 1.28;
+    padding: 0.85rem 1.35rem;
+  }
 }
 

@@ -160,7 +160,7 @@ export interface AdminEvaluationItem {
   referenceCode: string;
   suitabilityScore: number;
   grade: string;
-  engineMode: 'ml-random-forest' | 'deterministic-fallback' | string;
+  engineMode: 'ml-lightgbm' | 'ml-random-forest' | 'deterministic-fallback' | string;
   modelVersion: string;
   parcel: {
     id: string;

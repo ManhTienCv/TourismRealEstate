@@ -150,6 +150,11 @@ export const FieldReportPage: React.FC = () => {
         <h1 className="huts-h1 mx-auto">
           {localizedFieldReport.title || (isVi ? FIELD_REPORT_UI_VI.heading : 'The Field Report')}
         </h1>
+        {isVi && (
+          <p className="mt-4 max-w-[760px] mx-auto rounded-[16px] border border-[#D0D4C8] bg-[#FFFDF6] px-4 py-2.5 text-[13px] leading-[1.55] text-[#664A42]">
+            {FIELD_REPORT_UI_VI.benchmarkContextNote}
+          </p>
+        )}
         {reportNotFoundCode && (
           <p
             role="alert"

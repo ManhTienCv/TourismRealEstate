@@ -127,20 +127,20 @@ export const LandComparisonPanel: React.FC<LandComparisonPanelProps> = ({
         <div
           data-tie-locale={locale}
           aria-label={isVi ? 'Khay ghim so sánh thửa đất' : 'Pinned parcels comparison tray'}
-          className="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 w-[calc(100%-1.5rem)] max-w-[920px] rounded-[20px] border border-[#0C310A]/25 bg-[#FFFDF6]/95 backdrop-blur-md shadow-lg px-4 py-3 sm:px-5"
+          className="fixed bottom-3 sm:bottom-4 left-1/2 -translate-x-1/2 z-40 w-[calc(100%-1.25rem)] max-w-[920px] rounded-[16px] sm:rounded-[20px] border border-[#0C310A]/25 bg-[#FFFDF6]/95 backdrop-blur-md shadow-lg px-3 py-2 sm:px-5 sm:py-3"
         >
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
-            <div className="flex flex-wrap items-center gap-2 min-w-0">
-              <span className="inline-flex items-center gap-1.5 text-[12.5px] font-semibold text-[#0C310A] shrink-0">
-                <GitCompareArrows className="w-4 h-4 text-[#57772E]" aria-hidden="true" />
+          <div className="flex flex-wrap sm:flex-nowrap items-center justify-between gap-2 sm:gap-3">
+            <div className="flex items-center gap-1.5 sm:gap-2 min-w-0 overflow-x-auto max-w-full py-0.5">
+              <span className="inline-flex items-center gap-1.5 text-[12px] sm:text-[12.5px] font-semibold text-[#0C310A] shrink-0">
+                <GitCompareArrows className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#57772E]" aria-hidden="true" />
                 <span>
-                  {isVi ? 'Khay so sánh' : 'Compare Tray'} ({pinnedRefs.length}/{MAX_COMPARE_REFS}):
+                  {isVi ? 'So sánh' : 'Compare'} ({pinnedRefs.length}/{MAX_COMPARE_REFS}):
                 </span>
               </span>
               {pinnedRefs.map((code) => (
                 <span
                   key={code}
-                  className="inline-flex items-center gap-1.5 rounded-full bg-[#EDF4D4] border border-[#57772E]/35 px-3 py-1 text-[12px] font-medium text-[#0C310A] font-mono"
+                  className="inline-flex items-center gap-1 rounded-full bg-[#EDF4D4] border border-[#57772E]/35 px-2.5 py-0.5 sm:px-3 sm:py-1 text-[11.5px] sm:text-[12px] font-medium text-[#0C310A] font-mono shrink-0"
                 >
                   <span>{code}</span>
                   <button
@@ -154,7 +154,7 @@ export const LandComparisonPanel: React.FC<LandComparisonPanelProps> = ({
                 </span>
               ))}
               {pinnedRefs.length < 2 && (
-                <span className="text-[12px] text-[#664A42]">
+                <span className="hidden md:inline text-[12px] text-[#664A42] shrink-0">
                   {isVi
                     ? 'Ghim thêm 1 hồ sơ nữa để mở bảng so sánh song song.'
                     : 'Pin 1 more report to unlock side-by-side comparison.'}
@@ -162,12 +162,12 @@ export const LandComparisonPanel: React.FC<LandComparisonPanelProps> = ({
               )}
             </div>
 
-            <div className="flex flex-wrap items-center gap-2 shrink-0">
+            <div className="flex items-center gap-1.5 sm:gap-2 shrink-0 ml-auto">
               {pinnedRefs.length >= 2 && (
                 <button
                   type="button"
                   onClick={() => void handleCopyCompareLink(pinnedRefs)}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-[#D0D4C8] bg-[#FAF7ED] hover:bg-[#EDF4D4] px-3.5 py-1.5 text-[12px] font-medium text-[#0C310A] transition-colors cursor-pointer"
+                  className="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-[#D0D4C8] bg-[#FAF7ED] hover:bg-[#EDF4D4] px-3.5 py-1.5 text-[12px] font-medium text-[#0C310A] transition-colors cursor-pointer"
                 >
                   {copiedLink ? (
                     <>
@@ -317,7 +317,9 @@ export const LandComparisonPanel: React.FC<LandComparisonPanelProps> = ({
                           {isVi ? 'Tiêu chí đánh giá' : 'Evaluation Criterion'}
                         </th>
                         {comparison.items.map((item) => {
-                          const isMl = item.engineMode === 'ml-random-forest';
+                          const isMl =
+                            item.engineMode === 'ml-lightgbm' ||
+                            item.engineMode === 'ml-random-forest';
                           return (
                             <th
                               key={item.referenceCode}
@@ -342,7 +344,7 @@ export const LandComparisonPanel: React.FC<LandComparisonPanelProps> = ({
                                     }`}
                                   >
                                     {isMl
-                                      ? 'Random Forest + GBR'
+                                      ? 'LightGBM + SHAP + GBR'
                                       : isVi
                                         ? 'Dự phòng Địa kỹ thuật'
                                         : 'Geotech Fallback'}
@@ -692,10 +694,20 @@ export const LandComparisonPanel: React.FC<LandComparisonPanelProps> = ({
                                 </div>
                               )}
                               <div className="text-[12px] text-[#664A42] mt-1">
-                                {formatMoney(item.costEstimate.pricePerSqft, currency, locale, {
-                                  compact: false,
-                                })}{' '}
-                                / sqft · ±{item.costEstimate.expectedVariancePct.toFixed(1)}%
+                                {isVi
+                                  ? `${formatMoney(
+                                      Math.round(item.costEstimate.pricePerSqft / 0.092903),
+                                      currency,
+                                      locale,
+                                      { compact: false }
+                                    )} / m²`
+                                  : `${formatMoney(
+                                      item.costEstimate.pricePerSqft,
+                                      currency,
+                                      locale,
+                                      { compact: false }
+                                    )} / sqft`}{' '}
+                                · ±{item.costEstimate.expectedVariancePct.toFixed(1)}%
                               </div>
                               {onSelectSingleReport && (
                                 <button

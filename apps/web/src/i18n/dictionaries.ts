@@ -478,12 +478,12 @@ export const QUIZ_TRANSLATIONS_VI: Record<string, QuizQuestionTranslation> = {
     label: 'Quy mô diện tích',
     headline: 'Ước tính diện tích sàn mong muốn của bạn?',
     options: {
-      '<500sqft': '< 46 m² (< 500 sqft)',
-      '500-1000sqft': '46 – 93 m² (500 – 1.000 sqft)',
-      '1000-1500sqft': '93 – 140 m² (1.000 – 1.500 sqft)',
-      '1500-2000sqft': '140 – 186 m² (1.500 – 2.000 sqft)',
-      '2000-3000sqft': '186 – 279 m² (2.000 – 3.000 sqft)',
-      '3000+sqft': 'Trên 279 m² (3.000+ sqft)',
+      '<500sqft': 'Dưới 46 m²',
+      '500-1000sqft': '46 – 93 m²',
+      '1000-1500sqft': '93 – 140 m²',
+      '1500-2000sqft': '140 – 186 m²',
+      '2000-3000sqft': '186 – 279 m²',
+      '3000+sqft': 'Trên 279 m²',
     },
   },
   standard_base: {

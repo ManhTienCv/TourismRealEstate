@@ -197,7 +197,7 @@ describe('TIE Backend Phase 4 E2E Suite (PostGIS Land Parcels + Live FastAPI ML 
     expect(radiusRes.body[0].distanceKm).toBeLessThanOrEqual(0.05);
   });
 
-  it('evaluates parcels via LIVE Python FastAPI ML service (engineMode="ml-random-forest") and persists report', async () => {
+  it('evaluates parcels via LIVE Python FastAPI ML service (engineMode="ml-lightgbm") and persists report', async () => {
     process.env.ML_SERVICE_URL = liveMlUrl;
 
     const evalRes = await request(app.getHttpServer())
@@ -212,7 +212,7 @@ describe('TIE Backend Phase 4 E2E Suite (PostGIS Land Parcels + Live FastAPI ML 
 
     createdEvalIds.push(evalRes.body.id);
 
-    expect(evalRes.body.engineMode).toBe('ml-random-forest');
+    expect(evalRes.body.engineMode).toBe('ml-lightgbm');
     expect(evalRes.body.modelVersion).toMatch(/^tie-ml-v2\./);
     expect(evalRes.body.suitability.overallScore).toBeGreaterThanOrEqual(75);
     expect(evalRes.body.recommendations).toHaveLength(3);
@@ -225,7 +225,7 @@ describe('TIE Backend Phase 4 E2E Suite (PostGIS Land Parcels + Live FastAPI ML 
       .expect(200);
 
     expect(getReportRes.body.referenceCode).toBe(evalRes.body.referenceCode);
-    expect(getReportRes.body.engineMode).toBe('ml-random-forest');
+    expect(getReportRes.body.engineMode).toBe('ml-lightgbm');
     expect(getReportRes.body.parcel.boundaryGeoJson?.type).toBe('Polygon');
 
     // Evaluate custom map pin coordinates (PostGIS nearest interpolation + custom parcel creation)
@@ -246,7 +246,7 @@ describe('TIE Backend Phase 4 E2E Suite (PostGIS Land Parcels + Live FastAPI ML 
       createdCustomParcelCodes.push(customCoordRes.body.parcel.parcelCode);
     }
 
-    expect(customCoordRes.body.engineMode).toBe('ml-random-forest');
+    expect(customCoordRes.body.engineMode).toBe('ml-lightgbm');
     expect(customCoordRes.body.parcel.boundaryGeoJson?.type).toBe('Polygon');
   });
 

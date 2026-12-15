@@ -95,15 +95,16 @@ export const LandEvaluationReport: React.FC<LandEvaluationReportProps> = ({
         </h2>
         <p className="text-[14.5px] leading-[1.6] text-[#664A42]">
           {isVi
-            ? 'Hệ thống 3 tầng tự động trích xuất địa hình DEM & viễn thám Sentinel-2 từ PostGIS, chạy mô hình Random Forest chấm điểm + đề xuất mẫu nhà kết hợp Gradient Boosting dự toán mặt bằng (sai số mục tiêu < 5%).'
-            : 'Our 3-tier engine extracts PostGIS topography & Sentinel-2 metrics, runs Random Forest suitability + Standard classification alongside Gradient Boosting site-prep regression (< 5% target variance), and returns an explainable build recommendation.'}
+            ? 'Hệ thống 3 tầng tự động trích xuất địa hình DEM & viễn thám Sentinel-2 từ PostGIS, chạy mô hình LightGBM + SHAP chấm điểm & đề xuất mẫu nhà kết hợp Gradient Boosting dự toán mặt bằng (sai số mục tiêu < 5%).'
+            : 'Our 3-tier engine extracts PostGIS topography & Sentinel-2 metrics, runs LightGBM + SHAP suitability & Standard classification alongside Gradient Boosting site-prep regression (< 5% target variance), and returns an explainable build recommendation.'}
         </p>
       </aside>
     );
   }
 
-  const isLiveMl = report.engineMode === 'ml-random-forest';
-  const algorithmName = report.selectedSuitabilityAlgorithm || 'Random Forest';
+  const isLiveMl =
+    report.engineMode === 'ml-lightgbm' || report.engineMode === 'ml-random-forest';
+  const algorithmName = report.selectedSuitabilityAlgorithm || 'LightGBM';
   const gradeInfo = getGradeMetaLocalized(report.suitability.grade, locale);
   const applied = report.appliedGisFeatures || report.parcel;
   const shapItems = [...(report.suitability.shapExplanations || [])]
@@ -560,7 +561,9 @@ export const LandEvaluationReport: React.FC<LandEvaluationReportProps> = ({
                         <span className="font-semibold text-[12px] uppercase tracking-[0.04em]">
                           {style.label}
                         </span>
-                        <span className="text-[12px] opacity-80 font-mono">· {flag.code}</span>
+                        {!isVi && (
+                          <span className="text-[12px] opacity-80 font-mono">· {flag.code}</span>
+                        )}
                       </div>
                       <p className="mt-0.5 leading-snug">{msg}</p>
                     </div>
@@ -778,9 +781,14 @@ export const LandEvaluationReport: React.FC<LandEvaluationReportProps> = ({
               {isVi ? 'Bảng Dự toán Pro-Forma Thực địa' : 'Site-Adjusted Cost Pro-Forma'}
             </h3>
             <p className="text-[13px] text-[#664A42] mt-0.5">
-              {isVi ? 'Theo mẫu' : 'Based on'} {report.costEstimate.recommendedPlanName} ·{' '}
-              {report.costEstimate.sqft.toLocaleString(numLocale)} sqft ·{' '}
-              {getFinishTierLabel(report.costEstimate.finishTier, locale)}
+              {isVi ? 'Theo mẫu' : 'Based on'}{' '}
+              {STANDARD_PLAN_LABELS[report.recommendedPlan?.slug] ||
+                report.costEstimate.recommendedPlanName}{' '}
+              ·{' '}
+              {isVi
+                ? `${Math.round(report.costEstimate.sqft * 0.092903).toLocaleString(numLocale)} m²`
+                : `${report.costEstimate.sqft.toLocaleString(numLocale)} sqft`}{' '}
+              · {getFinishTierLabel(report.costEstimate.finishTier, locale)}
             </p>
           </div>
 
@@ -837,10 +845,16 @@ export const LandEvaluationReport: React.FC<LandEvaluationReportProps> = ({
               </span>
               <span className="text-[12.5px] text-[#664A42]">
                 {isVi ? 'Đơn giá bình quân:' : 'Effective rate:'}{' '}
-                {formatMoney(report.costEstimate.pricePerSqft, currency, locale, {
-                  compact: false,
-                })}{' '}
-                / sqft
+                {isVi
+                  ? `${formatMoney(
+                      Math.round(report.costEstimate.pricePerSqft / 0.092903),
+                      currency,
+                      locale,
+                      { compact: false }
+                    )} / m²`
+                  : `${formatMoney(report.costEstimate.pricePerSqft, currency, locale, {
+                      compact: false,
+                    })} / sqft`}
               </span>
             </div>
             <div className="text-right">

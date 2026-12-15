@@ -171,7 +171,9 @@ export class AdminEvaluationsQueryDto {
   @MaxLength(40)
   regionCode?: string;
 
-  @ApiPropertyOptional({ enum: ['ml-random-forest', 'deterministic-fallback'] })
+  @ApiPropertyOptional({
+    enum: ['ml-lightgbm', 'ml-random-forest', 'deterministic-fallback'],
+  })
   @IsOptional()
   @Transform(({ value }) =>
     typeof value === 'string' && value.trim() === ''
@@ -180,8 +182,8 @@ export class AdminEvaluationsQueryDto {
         ? value.trim()
         : value
   )
-  @IsIn(['ml-random-forest', 'deterministic-fallback'])
-  engineMode?: 'ml-random-forest' | 'deterministic-fallback';
+  @IsIn(['ml-lightgbm', 'ml-random-forest', 'deterministic-fallback'])
+  engineMode?: 'ml-lightgbm' | 'ml-random-forest' | 'deterministic-fallback';
 
   @ApiPropertyOptional({
     enum: ['A_EXCELLENT', 'B_GOOD', 'C_MODERATE_PREP', 'D_HIGH_RISK'],

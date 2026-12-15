@@ -544,7 +544,8 @@ export function buildSingleDossierHtml(
 ): string {
   const { locale, currency } = resolveOptions(options);
   const isVi = locale === 'vi';
-  const isLiveMl = report.engineMode === 'ml-random-forest';
+  const isLiveMl =
+    report.engineMode === 'ml-lightgbm' || report.engineMode === 'ml-random-forest';
   const gradeInfo = getGradeMetaLocalized(report.suitability.grade, locale);
   const applied = report.appliedGisFeatures || report.parcel;
 
@@ -570,9 +571,13 @@ export function buildSingleDossierHtml(
               distRoadM: applied.distRoadM,
               distPowerM: applied.distPowerM,
             });
-            return `<div class="${cls}"><strong>${escapeHtml(flag.code)}</strong> (${escapeHtml(
-              sevLabel
-            )}): ${escapeHtml(localizedMsg)}</div>`;
+            return isVi
+              ? `<div class="${cls}"><strong>${escapeHtml(sevLabel)}:</strong> ${escapeHtml(
+                  localizedMsg
+                )}</div>`
+              : `<div class="${cls}"><strong>${escapeHtml(flag.code)}</strong> (${escapeHtml(
+                  sevLabel
+                )}): ${escapeHtml(localizedMsg)}</div>`;
           })
           .join('');
 
@@ -598,7 +603,7 @@ export function buildSingleDossierHtml(
   const hasShap =
     Array.isArray(report.suitability.shapExplanations) &&
     report.suitability.shapExplanations.length > 0;
-  const algoName = report.selectedSuitabilityAlgorithm || 'Random Forest';
+  const algoName = report.selectedSuitabilityAlgorithm || 'LightGBM';
   const engineLabel = isLiveMl
     ? isVi
       ? `AI Học máy: ${algoName}${hasShap ? ' + SHAP' : ''} + GBR`
@@ -613,6 +618,15 @@ export function buildSingleDossierHtml(
   const pricePerSqftDisplay = formatMoney(report.costEstimate.pricePerSqft, currency, locale, {
     compact: false,
   });
+  const pricePerM2Display = formatMoney(
+    Math.round(report.costEstimate.pricePerSqft / 0.092903),
+    currency,
+    locale,
+    { compact: false }
+  );
+  const planDisplayName =
+    STANDARD_PLAN_LABELS[report.recommendedPlan?.slug] || report.costEstimate.recommendedPlanName;
+  const areaM2Rounded = Math.round(report.costEstimate.sqft * 0.092903);
   const finishLabel = getFinishTierLabel(report.costEstimate.finishTier, locale);
   const numberLocale = isVi ? 'vi-VN' : 'en-US';
 
@@ -853,7 +867,7 @@ export function buildSingleDossierHtml(
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:8px;">
         <h2 class="section-title" style="margin:0;">${escapeHtml(
           isVi
-            ? `Dự toán Chi phí Pro-Forma Điều chỉnh Thực địa (${report.costEstimate.recommendedPlanName} · ${report.costEstimate.sqft.toLocaleString(numberLocale)} sqft · ${finishLabel})`
+            ? `Dự toán Chi phí Pro-Forma Điều chỉnh Thực địa (${planDisplayName} · ${areaM2Rounded.toLocaleString(numberLocale)} m² · ${finishLabel})`
             : `Site-Adjusted Cost Pro-Forma (${report.costEstimate.recommendedPlanName} · ${report.costEstimate.sqft.toLocaleString('en-US')} sqft · ${finishLabel})`
         )}</h2>
         <span class="badge">${escapeHtml(
@@ -905,7 +919,7 @@ export function buildSingleDossierHtml(
           <tr class="total-row">
             <td>${escapeHtml(
               isVi
-                ? `Tổng mức đầu tư ước tính trọn gói (${pricePerSqftDisplay} / sqft)`
+                ? `Tổng mức đầu tư ước tính trọn gói (${pricePerM2Display} / m²)`
                 : `Estimated All-In Project Cost (${pricePerSqftDisplay} / sqft)`
             )}</td>
             <td class="num">${renderMoneyCellHtml(report.costEstimate.grandTotalCost, currency, locale, false, true)}</td>
@@ -1049,8 +1063,8 @@ export function buildComparisonDossierHtml(
             isVi ? 'Mô hình AI / Phiên bản' : 'AI Engine / Version',
             (it) =>
               `${escapeHtml(
-                it.engineMode === 'ml-random-forest'
-                  ? 'Random Forest + GBR'
+                it.engineMode === 'ml-lightgbm' || it.engineMode === 'ml-random-forest'
+                  ? 'LightGBM + SHAP + GBR'
                   : isVi
                     ? 'Dự phòng Địa kỹ thuật'
                     : 'Geotech Fallback'

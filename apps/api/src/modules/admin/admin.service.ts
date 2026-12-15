@@ -174,11 +174,15 @@ export class AdminService {
       /\/+$/,
       ''
     );
+    const timeoutMs = Math.max(
+      500,
+      Number(process.env.ML_HEALTH_TIMEOUT_MS || process.env.ML_TIMEOUT_MS || 15000)
+    );
     const start = Date.now();
     try {
       const res = await fetch(`${baseUrl}/health`, {
         method: 'GET',
-        signal: AbortSignal.timeout(1500),
+        signal: AbortSignal.timeout(timeoutMs),
       });
       if (!res.ok) {
         return { status: 'offline', modelVersion: null, latencyMs: null };
@@ -258,6 +262,7 @@ export class AdminService {
         },
         leadsByType: { QUIZ: 0, CONTACT: 0, NEWSLETTER: 0 },
         evaluationsByEngine: {
+          'ml-lightgbm': 0,
           'ml-random-forest': 0,
           'deterministic-fallback': 0,
         },
@@ -366,13 +371,21 @@ export class AdminService {
     const leadsTotal = leadsByType.QUIZ + leadsByType.CONTACT + leadsByType.NEWSLETTER;
 
     const evaluationsByEngine: Record<string, number> = {
+      'ml-lightgbm': 0,
       'ml-random-forest': 0,
       'deterministic-fallback': 0,
     };
+    let liveMlTotal = 0;
     for (const row of evalsGrouped) {
-      evaluationsByEngine[row.engineMode] =
-        (evaluationsByEngine[row.engineMode] || 0) + row._count._all;
+      if (row.engineMode === 'ml-lightgbm' || row.engineMode === 'ml-random-forest') {
+        liveMlTotal += row._count._all;
+      } else {
+        evaluationsByEngine[row.engineMode] =
+          (evaluationsByEngine[row.engineMode] || 0) + row._count._all;
+      }
     }
+    evaluationsByEngine['ml-lightgbm'] = liveMlTotal;
+    evaluationsByEngine['ml-random-forest'] = liveMlTotal;
 
     return {
       counts: {
@@ -754,7 +767,13 @@ export class AdminService {
       });
     }
     if (query.engineMode) {
-      andConditions.push({ engineMode: query.engineMode });
+      if (query.engineMode === 'ml-lightgbm' || query.engineMode === 'ml-random-forest') {
+        andConditions.push({
+          engineMode: { in: ['ml-lightgbm', 'ml-random-forest'] },
+        });
+      } else {
+        andConditions.push({ engineMode: query.engineMode });
+      }
     }
     if (query.grade) {
       andConditions.push({ grade: query.grade });

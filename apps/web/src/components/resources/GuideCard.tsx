@@ -1,6 +1,10 @@
 import React from 'react';
 import { useLocale } from '../../i18n';
-import { translateGuideCategoryVi } from '../../i18n/resourcesVi';
+import {
+  GUIDES_UI_VI,
+  resolveGuideCardTitleVi,
+  translateGuideCategoryVi,
+} from '../../i18n/resourcesVi';
 
 export interface GuideCategoryRef {
   id: string;
@@ -66,6 +70,8 @@ export const GuideCard: React.FC<GuideCardProps> = ({ guide, onNavigate }) => {
   const uniqueCategories = getUniqueGuideCategories(guide.categories);
   const href = `/guides/${guide.slug}`;
   const imageSrc = buildGuideImageUrl(guide.heroImage, 900, 82);
+  const resolvedVi = isVi ? resolveGuideCardTitleVi(guide.slug, guide.title) : null;
+  const displayTitle = resolvedVi ? resolvedVi.title : guide.title;
 
   const handleClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
@@ -93,7 +99,7 @@ export const GuideCard: React.FC<GuideCardProps> = ({ guide, onNavigate }) => {
         {imageSrc && (
           <img
             src={imageSrc}
-            alt={guide.title}
+            alt={displayTitle}
             loading="lazy"
             decoding="async"
             draggable={false}
@@ -112,10 +118,15 @@ export const GuideCard: React.FC<GuideCardProps> = ({ guide, onNavigate }) => {
               {isVi ? translateGuideCategoryVi(cat.slug, cat.title) : cat.title}
             </span>
           ))}
+          {isVi && resolvedVi && !resolvedVi.isStaticOrDbLocalized && (
+            <span className="tag px-2.5 py-1 rounded-full bg-[#EDF4D4] border border-[#57772E]/35 !text-[11px] leading-[1.35] text-[#0C310A] whitespace-nowrap shrink-0">
+              {GUIDES_UI_VI.onDemandBadge}
+            </span>
+          )}
         </div>
 
         <h5 className="huts-h5 mt-3 line-clamp-2 min-h-[2.6em] transition-colors duration-300 group-hover:!text-[#57772E]">
-          {guide.title}
+          {displayTitle}
         </h5>
       </div>
     </a>

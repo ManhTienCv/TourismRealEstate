@@ -61,8 +61,15 @@ export interface MlPlanRecommendation {
   rationale: string;
 }
 
+export type LiveMlEngineMode = 'ml-lightgbm' | 'ml-random-forest';
+export type MlEngineMode = LiveMlEngineMode | 'deterministic-fallback';
+
+export function isLiveMlEngineMode(mode?: string | null): mode is LiveMlEngineMode {
+  return mode === 'ml-lightgbm' || mode === 'ml-random-forest';
+}
+
 export interface MlEvaluateParcelOutput {
-  engineMode: 'ml-random-forest' | 'deterministic-fallback';
+  engineMode: MlEngineMode;
   modelVersion: string;
   selectedSuitabilityAlgorithm?: string;
   suitability: {

@@ -69,6 +69,32 @@ const successPage = (
   }
 ).successPage;
 
+const STANDARD_DISPLAY_LABELS: Record<string, string> = {
+  adu: 'ADU',
+  'small-bar': 'Small Bar',
+  'medium-bar': 'Medium Bar',
+  'big-bar': 'Big Bar',
+  dogtrot: 'Dogtrot',
+  'small-l': 'Small L',
+  'big-l': 'Big L',
+  village: 'Village',
+};
+
+function formatStandardArchetypeName(
+  rawName?: string | null,
+  slug?: string | null
+): string {
+  const cleanSlug = (slug || '').trim().toLowerCase();
+  if (cleanSlug && STANDARD_DISPLAY_LABELS[cleanSlug]) {
+    return STANDARD_DISPLAY_LABELS[cleanSlug];
+  }
+  if (!rawName) return 'TIE Standard';
+  return rawName
+    .replace(/^TIE\s+(Catskills|Hudson|Adirondack|Berkshires|Blue Ridge|Sonoma|Cascade|Ozarks)\s+/i, '')
+    .replace(/\s+\d{3,4}$/, '')
+    .trim();
+}
+
 const USE_CASE_LABELS: Record<string, { vi: string; en: string }> = {
   'starter-home': { vi: 'Nhà ở khởi đầu', en: 'Starter Home' },
   'forever-home': { vi: 'Tổ ấm lâu dài', en: 'Forever Home' },
@@ -675,7 +701,7 @@ export const QuizSuccessPage: React.FC = () => {
                             <div className="p-5 space-y-3">
                               <div className="flex items-baseline justify-between gap-3">
                                 <h3 className="font-serif text-[24px] leading-tight text-[#0C310A]">
-                                  {std.name}
+                                  {formatStandardArchetypeName(std.name, std.slug)}
                                 </h3>
                                 <span className="text-[13px] font-medium text-[#57772E] tabular-nums">
                                   {std.areaM2} m² · {std.bedrooms} {isVi ? 'PN' : 'Bed'} ·{' '}
@@ -816,7 +842,12 @@ export const QuizSuccessPage: React.FC = () => {
                               <div>
                                 <p className="text-[11.5px] font-medium text-[#57772E] uppercase tracking-[0.05em]">
                                   {proj.location}
-                                  {proj.standardName ? ` · ${proj.standardName}` : ''}
+                                  {proj.standardName
+                                    ? ` · ${formatStandardArchetypeName(
+                                        proj.standardName,
+                                        proj.standardSlug
+                                      )}`
+                                    : ''}
                                 </p>
                                 <h4 className="font-serif text-[20px] leading-snug text-[#0C310A] group-hover:text-[#57772E] transition-colors mt-1">
                                   {proj.title}

@@ -289,9 +289,26 @@ export const MyEvaluationsPage: React.FC = () => {
     setSelectedCompareRefs([]);
   };
 
+  const formatStandardDisplay = (rawName?: string | null, slug?: string | null): string => {
+    const cleanSlug = (slug || '').trim().toLowerCase();
+    if (cleanSlug && STANDARD_PLAN_LABELS[cleanSlug]) {
+      return STANDARD_PLAN_LABELS[cleanSlug];
+    }
+    if (!rawName) return 'TIE Standard';
+    return isVi
+      ? rawName
+          .replace(
+            /^TIE\s+(Catskills|Hudson|Adirondack|Berkshires|Blue Ridge|Sonoma|Cascade|Ozarks)\s+/i,
+            ''
+          )
+          .replace(/\s+\d{3,4}$/, '')
+          .trim()
+      : rawName;
+  };
+
   const renderStandaloneHeader = (showSignedInControls: boolean) => (
     <header className="border-b border-[#D0D4C8] bg-[#FAF7ED]/95 backdrop-blur-sm sticky top-0 z-30">
-      <div className="max-w-[1320px] mx-auto px-[clamp(1.25rem,3vw,3.5rem)] py-4 flex flex-wrap items-center justify-between gap-3 sm:gap-4">
+      <div className="max-w-[1320px] mx-auto px-[clamp(1rem,3vw,3.5rem)] py-2.5 sm:py-3.5 flex items-center justify-between gap-2 sm:gap-4">
         <div className="flex items-center gap-5 md:gap-6 min-w-0">
           <a
             href="/"
@@ -341,7 +358,7 @@ export const MyEvaluationsPage: React.FC = () => {
           </nav>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 text-[13.5px]">
+        <div className="flex items-center gap-2 sm:gap-3 text-[13px] sm:text-[13.5px] shrink-0">
           <LocaleCurrencySwitcher compact />
           {showSignedInControls && me ? (
             <>
@@ -351,7 +368,7 @@ export const MyEvaluationsPage: React.FC = () => {
               <button
                 type="button"
                 onClick={handleSignOut}
-                className="inline-flex items-center gap-1.5 text-[#664A42] hover:text-[#8A2616] underline underline-offset-4 cursor-pointer"
+                className="hidden sm:inline-flex items-center gap-1.5 text-[#664A42] hover:text-[#8A2616] underline underline-offset-4 cursor-pointer"
               >
                 <LogOut className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>{isVi ? 'Đăng xuất' : 'Sign out'}</span>
@@ -363,7 +380,7 @@ export const MyEvaluationsPage: React.FC = () => {
               onClick={(e) =>
                 handleLinkClick(e, '/auth/login?return_to=%2Fmy-evaluations')
               }
-              className="text-[#0C310A] hover:text-[#57772E] font-medium underline underline-offset-4 no-underline"
+              className="hidden sm:inline text-[#0C310A] hover:text-[#57772E] font-medium underline underline-offset-4 no-underline"
             >
               {isVi ? 'Đăng nhập' : 'Sign in'}
             </a>
@@ -371,7 +388,7 @@ export const MyEvaluationsPage: React.FC = () => {
         </div>
       </div>
 
-      <div className="md:hidden border-t border-[#D0D4C8]/60 px-[clamp(1.25rem,3vw,3.5rem)] py-2 flex items-center gap-4 overflow-x-auto text-[12.5px] whitespace-nowrap">
+      <div className="md:hidden border-t border-[#D0D4C8]/60 px-[clamp(1rem,3vw,3.5rem)] py-1.5 flex items-center gap-4 overflow-x-auto text-[12px] whitespace-nowrap">
         <a
           href="/tools/land-evaluator"
           onClick={(e) => handleLinkClick(e, '/tools/land-evaluator')}
@@ -400,6 +417,16 @@ export const MyEvaluationsPage: React.FC = () => {
         >
           TIE.com
         </a>
+        {showSignedInControls && me && (
+          <button
+            type="button"
+            onClick={handleSignOut}
+            className="sm:hidden ml-auto inline-flex items-center gap-1 text-[#8A2616] font-medium shrink-0 cursor-pointer"
+          >
+            <LogOut className="w-3 h-3" aria-hidden="true" />
+            <span>{isVi ? 'Đăng xuất' : 'Sign out'}</span>
+          </button>
+        )}
       </div>
     </header>
   );
@@ -737,7 +764,9 @@ export const MyEvaluationsPage: React.FC = () => {
                       const isSelected = selectedCompareRefs.includes(codeUpper);
                       const disableNewSelect =
                         !isSelected && selectedCompareRefs.length >= MAX_COMPARE_REFS;
-                      const isLiveMl = item.engineMode === 'ml-random-forest';
+                      const isLiveMl =
+                        item.engineMode === 'ml-lightgbm' ||
+                        item.engineMode === 'ml-random-forest';
                       const gradeInfo = getGradeMetaLocalized(item.suitability.grade, locale);
                       const topPlanSlug =
                         item.recommendations[0]?.standardPlanSlug || item.recommendedPlan.slug;
@@ -789,7 +818,7 @@ export const MyEvaluationsPage: React.FC = () => {
                             >
                               <Cpu className="w-3 h-3" aria-hidden="true" />
                               <span>
-                                {isLiveMl ? 'ML RF + GBR' : isVi ? 'Dự phòng' : 'Fallback'}
+                                {isLiveMl ? 'ML LightGBM + GBR' : isVi ? 'Dự phòng' : 'Fallback'}
                               </span>
                             </span>
                           </div>
@@ -907,7 +936,10 @@ export const MyEvaluationsPage: React.FC = () => {
                         <div className="flex items-start justify-between gap-3">
                           <div className="min-w-0">
                             <span className="inline-block rounded-full bg-[#EDF4D4] border border-[#57772E]/30 px-2.5 py-0.5 text-[12px] font-medium text-[#0C310A]">
-                              {plan.standardPlan?.name || 'TIE Standard'}
+                              {formatStandardDisplay(
+                                plan.standardPlan?.name,
+                                plan.standardPlan?.slug
+                              )}
                             </span>
                             <h2 className="font-serif text-[22px] text-[#0C310A] mt-1.5">
                               {plan.name}
@@ -920,7 +952,11 @@ export const MyEvaluationsPage: React.FC = () => {
 
                           <div className="text-right shrink-0">
                             <span className="block font-serif text-[20px] text-[#0C310A] tabular-nums">
-                              {plan.computedSqft.toLocaleString(numLocale)} sqft
+                              {isVi
+                                ? `${Math.round(plan.computedSqft * 0.092903).toLocaleString(
+                                    numLocale
+                                  )} m²`
+                                : `${plan.computedSqft.toLocaleString(numLocale)} sqft`}
                             </span>
                             <span className="block text-[12px] text-[#57772E] font-medium tabular-nums">
                               {formatMoneyRange(
@@ -1055,7 +1091,12 @@ export const MyEvaluationsPage: React.FC = () => {
                                 </td>
                                 <td className="px-4 py-3">
                                   <p className="font-medium text-[#0C310A]">
-                                    {est.standardPlan?.name || '—'}
+                                    {est.standardPlan?.name
+                                      ? formatStandardDisplay(
+                                          est.standardPlan.name,
+                                          est.standardPlan.slug
+                                        )
+                                      : '—'}
                                   </p>
                                   <p className="text-[12px] text-[#664A42]">
                                     {est.housingSolution?.name ||
@@ -1355,7 +1396,11 @@ export const MyEvaluationsPage: React.FC = () => {
                   Pro-Forma {inspectingEstimate.referenceCode}
                 </h3>
                 <p className="text-[12.5px] text-[#664A42]">
-                  {inspectingEstimate.standardPlan?.name || 'TIE Standard'} ·{' '}
+                  {formatStandardDisplay(
+                    inspectingEstimate.standardPlan?.name,
+                    inspectingEstimate.standardPlan?.slug
+                  )}{' '}
+                  ·{' '}
                   {inspectingEstimate.housingSolution?.name ||
                     translateLandStatus(inspectingEstimate.landStatus, locale)}
                 </p>

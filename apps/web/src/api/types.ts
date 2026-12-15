@@ -426,7 +426,7 @@ export interface ModelBenchmarkResponseDto {
 export interface LandEvaluationReportDto {
   id: string;
   referenceCode: string;
-  engineMode: 'ml-random-forest' | 'deterministic-fallback';
+  engineMode: 'ml-lightgbm' | 'ml-random-forest' | 'deterministic-fallback';
   modelVersion: string;
   selectedSuitabilityAlgorithm?: string | null;
   userId: string | null;

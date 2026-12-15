@@ -62,22 +62,77 @@ function resolveApiBase(): string {
 }
 
 const API_BASE = resolveApiBase();
-const AUTH_TIMEOUT_MS = 45000;
+const DEFAULT_REQUEST_TIMEOUT_MS = 45000;
+const SLOW_REQUEST_THRESHOLD_MS = 4000;
+export const SLOW_REQUEST_EVENT = 'tie-slow-request';
+
+let activeSlowRequests = 0;
+
+function emitSlowRequestState(): void {
+  if (typeof window === 'undefined') return;
+  window.dispatchEvent(
+    new CustomEvent<boolean>(SLOW_REQUEST_EVENT, {
+      detail: activeSlowRequests > 0,
+    })
+  );
+}
+
+function readCurrentWebLocale(): 'vi' | 'en' {
+  if (typeof window === 'undefined') return 'vi';
+  try {
+    return window.localStorage.getItem('tie_locale') === 'en' ? 'en' : 'vi';
+  } catch {
+    return 'vi';
+  }
+}
+
+function getColdStartErrorMessage(): string {
+  return readCurrentWebLocale() === 'vi'
+    ? 'Hệ thống máy chủ TIE đang khởi động (cold start ~15–30 giây). Vui lòng chờ giây lát rồi thử lại.'
+    : 'The TIE API server is starting up (cold start ~15–30s). Please wait a moment and try again.';
+}
 
 async function fetchWithTimeout(
   input: RequestInfo | URL,
   init: RequestInit = {},
-  timeoutMs = AUTH_TIMEOUT_MS
+  timeoutMs = DEFAULT_REQUEST_TIMEOUT_MS
 ): Promise<Response> {
+  let markedSlow = false;
+  const slowTimerId = globalThis.setTimeout(() => {
+    markedSlow = true;
+    activeSlowRequests += 1;
+    emitSlowRequestState();
+  }, SLOW_REQUEST_THRESHOLD_MS);
+
+  const cleanupSlow = () => {
+    globalThis.clearTimeout(slowTimerId);
+    if (markedSlow) {
+      markedSlow = false;
+      activeSlowRequests = Math.max(0, activeSlowRequests - 1);
+      emitSlowRequestState();
+    }
+  };
+
   if (typeof AbortController === 'undefined') {
-    return fetch(input, init);
+    try {
+      return await fetch(input, init);
+    } finally {
+      cleanupSlow();
+    }
   }
+
   const controller = new AbortController();
   const timerId = globalThis.setTimeout(() => controller.abort(), timeoutMs);
   try {
     return await fetch(input, { ...init, signal: controller.signal });
+  } catch (err) {
+    if (err && typeof err === 'object' && (err as { name?: string }).name === 'AbortError') {
+      throw new Error(getColdStartErrorMessage());
+    }
+    throw err;
   } finally {
     globalThis.clearTimeout(timerId);
+    cleanupSlow();
   }
 }
 
@@ -93,7 +148,7 @@ export class ApiHttpError extends Error {
 
 async function extractErrorMessage(res: Response, fallback: string): Promise<string> {
   if (res.status === 502 || res.status === 503 || res.status === 504) {
-    return 'The TIE API server is starting up (cold start). Please wait a few seconds and try again.';
+    return getColdStartErrorMessage();
   }
   try {
     const errBody = await res.json();
@@ -144,7 +199,7 @@ async function runSingleFlightRefresh(): Promise<AuthSessionResponse | null> {
 
   refreshSessionPromise = (async () => {
     try {
-      const res = await fetch(`${API_BASE}/v1/auth/refresh`, {
+      const res = await fetchWithTimeout(`${API_BASE}/v1/auth/refresh`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ refreshToken: currentRefresh }),
@@ -188,7 +243,7 @@ async function fetchWithAuth(
     headers.set('Authorization', `Bearer ${token}`);
   }
 
-  const firstRes = await fetch(inputPath, {
+  const firstRes = await fetchWithTimeout(inputPath, {
     ...init,
     headers,
   });
@@ -204,7 +259,7 @@ async function fetchWithAuth(
     if (newAccessToken) {
       const retryHeaders = new Headers(init.headers || {});
       retryHeaders.set('Authorization', `Bearer ${newAccessToken}`);
-      return fetch(inputPath, {
+      return fetchWithTimeout(inputPath, {
         ...init,
         headers: retryHeaders,
       });
@@ -324,7 +379,7 @@ export const apiClient = {
   // =========================================================================
   async getHousingSolutions(): Promise<HousingSolution[]> {
     try {
-      const res = await fetch(`${API_BASE}/v1/solutions`);
+      const res = await fetchWithTimeout(`${API_BASE}/v1/solutions`);
       if (await assertOkOrThrowIfNotGatewayError(res, 'Failed to load housing solutions')) {
         return await res.json();
       }
@@ -336,7 +391,7 @@ export const apiClient = {
 
   async getHousingSolution(slug: string): Promise<HousingSolution> {
     try {
-      const res = await fetch(`${API_BASE}/v1/solutions/${encodeURIComponent(slug)}`);
+      const res = await fetchWithTimeout(`${API_BASE}/v1/solutions/${encodeURIComponent(slug)}`);
       if (await assertOkOrThrowIfNotGatewayError(res, 'Housing solution not found')) {
         return await res.json();
       }
@@ -359,7 +414,7 @@ export const apiClient = {
   }): Promise<StandardPlan[]> {
     try {
       const qs = buildQueryString(filters as Record<string, unknown>);
-      const res = await fetch(`${API_BASE}/v1/standards${qs}`);
+      const res = await fetchWithTimeout(`${API_BASE}/v1/standards${qs}`);
       if (await assertOkOrThrowIfNotGatewayError(res, 'Failed to load standard plans')) {
         return await res.json();
       }
@@ -382,7 +437,7 @@ export const apiClient = {
 
   async getStandardPlan(slug: string): Promise<StandardPlan> {
     try {
-      const res = await fetch(`${API_BASE}/v1/standards/${encodeURIComponent(slug)}`);
+      const res = await fetchWithTimeout(`${API_BASE}/v1/standards/${encodeURIComponent(slug)}`);
       if (await assertOkOrThrowIfNotGatewayError(res, 'Standard plan not found')) {
         return await res.json();
       }
@@ -402,7 +457,7 @@ export const apiClient = {
   ): Promise<PortfolioProject[] | PaginatedResponse<PortfolioProject>> {
     try {
       const qs = buildQueryString(filters as Record<string, unknown>);
-      const res = await fetch(`${API_BASE}/v1/portfolio${qs}`);
+      const res = await fetchWithTimeout(`${API_BASE}/v1/portfolio${qs}`);
       if (await assertOkOrThrowIfNotGatewayError(res, 'Failed to load portfolio projects')) {
         return await res.json();
       }
@@ -429,7 +484,7 @@ export const apiClient = {
   async getPortfolioProjects(filters?: Omit<PortfolioQueryParams, 'page' | 'limit'>): Promise<PortfolioProject[]> {
     try {
       const qs = buildQueryString(filters as Record<string, unknown>);
-      const res = await fetch(`${API_BASE}/v1/portfolio${qs}`);
+      const res = await fetchWithTimeout(`${API_BASE}/v1/portfolio${qs}`);
       if (await assertOkOrThrowIfNotGatewayError(res, 'Failed to load portfolio projects')) {
         const data = await res.json();
         return Array.isArray(data) ? data : data.items || [];
@@ -446,7 +501,7 @@ export const apiClient = {
   ): Promise<PortfolioProject & Record<string, any>> {
     try {
       const qs = locale ? `?locale=${encodeURIComponent(locale)}` : '';
-      const res = await fetch(`${API_BASE}/v1/portfolio/${encodeURIComponent(slug)}${qs}`);
+      const res = await fetchWithTimeout(`${API_BASE}/v1/portfolio/${encodeURIComponent(slug)}${qs}`);
       if (await assertOkOrThrowIfNotGatewayError(res, 'Portfolio project not found')) {
         return await res.json();
       }
@@ -486,7 +541,7 @@ export const apiClient = {
       },
     };
     try {
-      const res = await fetch(`${API_BASE}/v1/estimator/calculate`, {
+      const res = await fetchWithTimeout(`${API_BASE}/v1/estimator/calculate`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(normalizedDto),
@@ -588,7 +643,7 @@ export const apiClient = {
   // =========================================================================
   async getFieldReport(projectCode: string): Promise<FieldReportProject> {
     try {
-      const res = await fetch(
+      const res = await fetchWithTimeout(
         `${API_BASE}/v1/field-reports/${encodeURIComponent(projectCode)}`
       );
       if (await assertOkOrThrowIfNotGatewayError(res, 'Field report not found')) {
@@ -613,7 +668,7 @@ export const apiClient = {
   ): Promise<DevelopmentParcelItem[] | PaginatedResponse<DevelopmentParcelItem>> {
     try {
       const qs = buildQueryString(filters as Record<string, unknown>);
-      const res = await fetch(`${API_BASE}/v1/developments${qs}`);
+      const res = await fetchWithTimeout(`${API_BASE}/v1/developments${qs}`);
       if (await assertOkOrThrowIfNotGatewayError(res, 'Failed to load development opportunities')) {
         return await res.json();
       }
@@ -675,7 +730,7 @@ export const apiClient = {
   ): Promise<DevelopmentDetailItem> {
     try {
       const qs = options?.locale ? `?locale=${encodeURIComponent(options.locale)}` : '';
-      const res = await fetch(`${API_BASE}/v1/developments/${encodeURIComponent(slug)}${qs}`);
+      const res = await fetchWithTimeout(`${API_BASE}/v1/developments/${encodeURIComponent(slug)}${qs}`);
       if (await assertOkOrThrowIfNotGatewayError(res, 'Development opportunity not found')) {
         return await res.json();
       }
@@ -692,7 +747,7 @@ export const apiClient = {
   // =========================================================================
   async getGuideCategories(): Promise<GuideCategoryItem[]> {
     try {
-      const res = await fetch(`${API_BASE}/v1/guides/categories`);
+      const res = await fetchWithTimeout(`${API_BASE}/v1/guides/categories`);
       if (await assertOkOrThrowIfNotGatewayError(res, 'Failed to load guide categories')) {
         return await res.json();
       }
@@ -721,7 +776,7 @@ export const apiClient = {
   }): Promise<PaginatedResponse<GuideArticleSummary>> {
     try {
       const qs = buildQueryString(filters as Record<string, unknown>);
-      const res = await fetch(`${API_BASE}/v1/guides${qs}`);
+      const res = await fetchWithTimeout(`${API_BASE}/v1/guides${qs}`);
       if (await assertOkOrThrowIfNotGatewayError(res, 'Failed to load guide articles')) {
         return await res.json();
       }
@@ -762,7 +817,7 @@ export const apiClient = {
   ): Promise<GuideArticleDetail> {
     try {
       const qs = options?.locale ? `?locale=${encodeURIComponent(options.locale)}` : '';
-      const res = await fetch(`${API_BASE}/v1/guides/${encodeURIComponent(slug)}${qs}`);
+      const res = await fetchWithTimeout(`${API_BASE}/v1/guides/${encodeURIComponent(slug)}${qs}`);
       if (await assertOkOrThrowIfNotGatewayError(res, 'Guide article not found')) {
         return await res.json();
       }
@@ -801,7 +856,7 @@ export const apiClient = {
   }): Promise<LandReportArticleDto[]> {
     try {
       const qs = buildQueryString(filters as Record<string, unknown>);
-      const res = await fetch(`${API_BASE}/v1/land-reports${qs}`);
+      const res = await fetchWithTimeout(`${API_BASE}/v1/land-reports${qs}`);
       if (await assertOkOrThrowIfNotGatewayError(res, 'Failed to load land reports')) {
         return await res.json();
       }
@@ -837,7 +892,7 @@ export const apiClient = {
   }): Promise<LandReportNoteDto[]> {
     try {
       const qs = buildQueryString(filters as Record<string, unknown>);
-      const res = await fetch(`${API_BASE}/v1/land-reports/notes${qs}`);
+      const res = await fetchWithTimeout(`${API_BASE}/v1/land-reports/notes${qs}`);
       if (await assertOkOrThrowIfNotGatewayError(res, 'Failed to load land report notes')) {
         return await res.json();
       }
@@ -862,7 +917,7 @@ export const apiClient = {
   ): Promise<LandReportArticleDto> {
     try {
       const qs = options?.locale ? `?locale=${encodeURIComponent(options.locale)}` : '';
-      const res = await fetch(
+      const res = await fetchWithTimeout(
         `${API_BASE}/v1/land-reports/${encodeURIComponent(slugOrId)}${qs}`
       );
       if (await assertOkOrThrowIfNotGatewayError(res, 'Land Report article not found')) {
@@ -1047,7 +1102,7 @@ export const apiClient = {
     alreadySubscribed: boolean;
     createdAt?: string;
   }> {
-    const res = await fetch(`${API_BASE}/v1/leads/newsletter`, {
+    const res = await fetchWithTimeout(`${API_BASE}/v1/leads/newsletter`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(dto),
@@ -1075,7 +1130,7 @@ export const apiClient = {
     }
   ): Promise<LandParcelDto[] | PaginatedResponse<LandParcelDto>> {
     const qs = buildQueryString(filters as Record<string, unknown>);
-    const res = await fetch(`${API_BASE}/v1/land-evaluations/parcels${qs}`);
+    const res = await fetchWithTimeout(`${API_BASE}/v1/land-evaluations/parcels${qs}`);
     if (!res.ok) {
       throw new ApiHttpError(
         res.status,
@@ -1088,7 +1143,7 @@ export const apiClient = {
   async extractSpatialFeatures(
     dto: ExtractSpatialFeaturesInput
   ): Promise<SpatialExtractionResponseDto> {
-    const res = await fetch(`${API_BASE}/v1/land-evaluations/extract-spatial-features`, {
+    const res = await fetchWithTimeout(`${API_BASE}/v1/land-evaluations/extract-spatial-features`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(dto),
@@ -1103,7 +1158,7 @@ export const apiClient = {
   },
 
   async getModelBenchmark(): Promise<ModelBenchmarkResponseDto> {
-    const res = await fetch(`${API_BASE}/v1/land-evaluations/model-benchmark`);
+    const res = await fetchWithTimeout(`${API_BASE}/v1/land-evaluations/model-benchmark`);
     if (!res.ok) {
       throw new ApiHttpError(
         res.status,
@@ -1133,7 +1188,7 @@ export const apiClient = {
   async getLandEvaluation(
     referenceCode: string
   ): Promise<LandEvaluationReportDto> {
-    const res = await fetch(
+    const res = await fetchWithTimeout(
       `${API_BASE}/v1/land-evaluations/${encodeURIComponent(referenceCode)}`
     );
     if (!res.ok) {
@@ -1165,7 +1220,7 @@ export const apiClient = {
   async compareLandEvaluations(refs: string[]): Promise<LandComparisonResponseDto> {
     const normalized = refs.map((r) => r.trim().toUpperCase()).filter(Boolean);
     const qs = buildQueryString({ refs: normalized.join(',') });
-    const res = await fetch(`${API_BASE}/v1/land-evaluations/compare${qs}`);
+    const res = await fetchWithTimeout(`${API_BASE}/v1/land-evaluations/compare${qs}`);
     if (!res.ok) {
       throw new ApiHttpError(
         res.status,
@@ -1198,7 +1253,7 @@ export const apiClient = {
   ): Promise<QuizBriefingResponseDto> {
     const cleanCode = referenceCode.trim().toUpperCase();
     const qs = locale ? `?locale=${encodeURIComponent(locale)}` : '';
-    const res = await fetch(
+    const res = await fetchWithTimeout(
       `${API_BASE}/v1/leads/quiz/${encodeURIComponent(cleanCode)}/briefing${qs}`
     );
     if (!res.ok) {

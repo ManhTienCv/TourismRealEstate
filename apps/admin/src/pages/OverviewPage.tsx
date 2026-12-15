@@ -100,7 +100,7 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
       label: copy.kpiEvaluations,
       value: counts.landEvaluations,
       sub: copy.kpiEvaluationsSub(
-        evaluationsByEngine['ml-random-forest'] || 0,
+        evaluationsByEngine['ml-lightgbm'] ?? evaluationsByEngine['ml-random-forest'] ?? 0,
         evaluationsByEngine['deterministic-fallback'] || 0
       ),
       icon: Activity,
@@ -310,7 +310,11 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
           </div>
 
           <div className="mt-4 pt-3 border-t border-[#E5E0D5] flex items-center justify-between text-xs text-[#5C655B] tabular-nums">
-            <span>{copy.mlRuns(evaluationsByEngine['ml-random-forest'] || 0)}</span>
+            <span>
+              {copy.mlRuns(
+                evaluationsByEngine['ml-lightgbm'] ?? evaluationsByEngine['ml-random-forest'] ?? 0
+              )}
+            </span>
             <span>{copy.fallbackRuns(evaluationsByEngine['deterministic-fallback'] || 0)}</span>
           </div>
         </section>

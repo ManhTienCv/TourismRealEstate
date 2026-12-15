@@ -187,7 +187,9 @@ const StandardImageSlider: React.FC<StandardImageSliderProps> = ({ title, items,
           transition={{ duration: 0.6, ease: [0.45, 0, 0.2, 1] }}
           className="flex gap-6 w-max px-6 md:px-16 will-change-transform"
         >
-          {items.map((item, idx) => (
+          {items
+            .filter((item) => Boolean(item.image))
+            .map((item, idx) => (
             <div
               key={idx}
               ref={idx === 0 ? firstSlideRef : undefined}
@@ -197,7 +199,11 @@ const StandardImageSlider: React.FC<StandardImageSliderProps> = ({ title, items,
             >
               <div className="w-full h-[340px] md:h-[460px] rounded-[20px] overflow-hidden bg-[#EAE6DF]">
                 <img
-                  src={`${item.image}?w=1200&q=85&auto=format`}
+                  src={
+                    item.image.includes('?')
+                      ? item.image
+                      : `${item.image}?w=1200&q=85&auto=format`
+                  }
                   alt={item.title || ''}
                   className="w-full h-full object-cover select-none pointer-events-none"
                   draggable={false}
@@ -425,12 +431,14 @@ export const StandardDetailPage: React.FC<StandardDetailPageProps> = ({ slug: pr
                         isLeft ? 'lg:order-1' : 'lg:order-2'
                       }`}
                     >
-                      <img
-                        src={item.image || item.url}
-                        alt={item.title}
-                        className="w-full h-full object-cover select-none"
-                        loading="lazy"
-                      />
+                      {(item.image || item.url) && (
+                        <img
+                          src={item.image || item.url}
+                          alt={item.title}
+                          className="w-full h-full object-cover select-none"
+                          loading="lazy"
+                        />
+                      )}
                     </div>
 
                     <div className={`flex flex-col ${isLeft ? 'lg:order-2' : 'lg:order-1'}`}>
@@ -480,12 +488,14 @@ export const StandardDetailPage: React.FC<StandardDetailPageProps> = ({ slug: pr
                   {leftColImages.map((imgItem, idx) => (
                     <div key={idx} className="flex flex-col">
                       <div className="aspect-[4/3] w-full rounded-2xl overflow-hidden bg-[#EAE6DF] border border-[#D0D4C8]/50 shadow-sm">
-                        <img
-                          src={imgItem.image}
-                          alt={imgItem.caption || ''}
-                          className="w-full h-full object-cover block select-none"
-                          loading="lazy"
-                        />
+                        {imgItem.image && (
+                          <img
+                            src={imgItem.image}
+                            alt={imgItem.caption || ''}
+                            className="w-full h-full object-cover block select-none"
+                            loading="lazy"
+                          />
+                        )}
                       </div>
                       {imgItem.caption && (
                         <p className="caption text-[14px] text-[#664A42] mt-3 font-sans leading-relaxed">
@@ -499,12 +509,14 @@ export const StandardDetailPage: React.FC<StandardDetailPageProps> = ({ slug: pr
                   {rightColImages.map((imgItem, idx) => (
                     <div key={idx} className="flex flex-col">
                       <div className="aspect-[4/3] w-full rounded-2xl overflow-hidden bg-[#EAE6DF] border border-[#D0D4C8]/50 shadow-sm">
-                        <img
-                          src={imgItem.image}
-                          alt={imgItem.caption || ''}
-                          className="w-full h-full object-cover block select-none"
-                          loading="lazy"
-                        />
+                        {imgItem.image && (
+                          <img
+                            src={imgItem.image}
+                            alt={imgItem.caption || ''}
+                            className="w-full h-full object-cover block select-none"
+                            loading="lazy"
+                          />
+                        )}
                       </div>
                       {imgItem.caption && (
                         <p className="caption text-[14px] text-[#664A42] mt-3 font-sans leading-relaxed">
@@ -538,6 +550,7 @@ export const StandardDetailPage: React.FC<StandardDetailPageProps> = ({ slug: pr
                   <div className="multi-media-wrapper relative w-full aspect-[4/3] rounded-[20px] bg-white border border-[#D0D4C8]/70 p-6 flex items-center justify-center overflow-hidden shadow-sm">
                     {data.accordion.rows.map((row, rIdx) => {
                       const mediaSrc = row.svgUrl || row.image || '';
+                      if (!mediaSrc) return null;
                       return (
                         <img
                           key={rIdx}
@@ -621,12 +634,14 @@ export const StandardDetailPage: React.FC<StandardDetailPageProps> = ({ slug: pr
                         isLeft ? 'lg:order-1' : 'lg:order-2'
                       }`}
                     >
-                      <img
-                        src={item.image || item.url}
-                        alt={item.title}
-                        className="w-full h-full object-cover select-none"
-                        loading="lazy"
-                      />
+                      {(item.image || item.url) && (
+                        <img
+                          src={item.image || item.url}
+                          alt={item.title}
+                          className="w-full h-full object-cover select-none"
+                          loading="lazy"
+                        />
+                      )}
                     </div>
 
                     <div className={`flex flex-col ${isLeft ? 'lg:order-2' : 'lg:order-1'}`}>
@@ -665,12 +680,14 @@ export const StandardDetailPage: React.FC<StandardDetailPageProps> = ({ slug: pr
                   {leftColImages.map((imgItem, idx) => (
                     <div key={idx} className="flex flex-col">
                       <div className="aspect-[4/3] w-full rounded-2xl overflow-hidden bg-[#EAE6DF] border border-[#D0D4C8]/50 shadow-sm">
-                        <img
-                          src={imgItem.image}
-                          alt={imgItem.caption || ''}
-                          className="w-full h-full object-cover block select-none"
-                          loading="lazy"
-                        />
+                        {imgItem.image && (
+                          <img
+                            src={imgItem.image}
+                            alt={imgItem.caption || ''}
+                            className="w-full h-full object-cover block select-none"
+                            loading="lazy"
+                          />
+                        )}
                       </div>
                       {imgItem.caption && (
                         <p className="caption text-[14px] text-[#664A42] mt-3 font-sans leading-relaxed">
@@ -684,12 +701,14 @@ export const StandardDetailPage: React.FC<StandardDetailPageProps> = ({ slug: pr
                   {rightColImages.map((imgItem, idx) => (
                     <div key={idx} className="flex flex-col">
                       <div className="aspect-[4/3] w-full rounded-2xl overflow-hidden bg-[#EAE6DF] border border-[#D0D4C8]/50 shadow-sm">
-                        <img
-                          src={imgItem.image}
-                          alt={imgItem.caption || ''}
-                          className="w-full h-full object-cover block select-none"
-                          loading="lazy"
-                        />
+                        {imgItem.image && (
+                          <img
+                            src={imgItem.image}
+                            alt={imgItem.caption || ''}
+                            className="w-full h-full object-cover block select-none"
+                            loading="lazy"
+                          />
+                        )}
                       </div>
                       {imgItem.caption && (
                         <p className="caption text-[14px] text-[#664A42] mt-3 font-sans leading-relaxed">
@@ -718,12 +737,14 @@ export const StandardDetailPage: React.FC<StandardDetailPageProps> = ({ slug: pr
                         isLeft ? 'lg:order-1' : 'lg:order-2'
                       }`}
                     >
-                      <img
-                        src={item.image || item.url}
-                        alt={item.title}
-                        className="w-full h-full object-cover select-none"
-                        loading="lazy"
-                      />
+                      {(item.image || item.url) && (
+                        <img
+                          src={item.image || item.url}
+                          alt={item.title}
+                          className="w-full h-full object-cover select-none"
+                          loading="lazy"
+                        />
+                      )}
                     </div>
 
                     <div className={`flex flex-col ${isLeft ? 'lg:order-2' : 'lg:order-1'}`}>

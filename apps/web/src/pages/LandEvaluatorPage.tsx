@@ -786,8 +786,12 @@ export const LandEvaluatorPage: React.FC = () => {
       data-tie-locale={locale}
       className="min-h-screen bg-[#FAF7ED] text-[#1E1414] font-sans [overflow-x:clip] selection:bg-[#CBE282] selection:text-[#0C310A]"
     >
-      {/* Safe top padding below fixed 86px MegaMenuNavbar (>= 22px clearance) */}
-      <div className="max-w-[1400px] mx-auto px-[clamp(1.25rem,3vw,3.5rem)] pt-[108px] md:pt-[118px] pb-16">
+      {/* Safe top padding below fixed MegaMenuNavbar + extra bottom clearance when Compare Tray is pinned */}
+      <div
+        className={`max-w-[1400px] mx-auto px-[clamp(1.25rem,3vw,3.5rem)] pt-[96px] md:pt-[118px] ${
+          pinnedRefs.length > 0 ? 'pb-28' : 'pb-16'
+        }`}
+      >
         {/* Page Header */}
         <header className="mb-8 flex flex-col lg:flex-row lg:items-end justify-between gap-5 pb-7 border-b border-[#D0D4C8]">
           <div className="max-w-[760px] space-y-2.5">

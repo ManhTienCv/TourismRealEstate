@@ -39,22 +39,81 @@ export function getWebAppUrl(): string {
 }
 
 const API_BASE = resolveApiBase();
-const AUTH_TIMEOUT_MS = 45000;
+const DEFAULT_REQUEST_TIMEOUT_MS = 45000;
+const SLOW_REQUEST_THRESHOLD_MS = 4000;
+
+let activeSlowRequests = 0;
+const slowRequestListeners = new Set<(isSlow: boolean) => void>();
+
+function notifySlowRequestListeners(): void {
+  const isSlow = activeSlowRequests > 0;
+  slowRequestListeners.forEach((fn) => fn(isSlow));
+}
+
+export function subscribeSlowRequest(listener: (isSlow: boolean) => void): () => void {
+  slowRequestListeners.add(listener);
+  listener(activeSlowRequests > 0);
+  return () => {
+    slowRequestListeners.delete(listener);
+  };
+}
+
+function readCurrentAdminLocale(): 'vi' | 'en' {
+  if (typeof window === 'undefined') return 'vi';
+  try {
+    return window.localStorage.getItem('tie_admin_locale') === 'en' ? 'en' : 'vi';
+  } catch {
+    return 'vi';
+  }
+}
+
+function getColdStartErrorMessage(): string {
+  return readCurrentAdminLocale() === 'vi'
+    ? 'Hệ thống máy chủ TIE đang khởi động (cold start ~15–30 giây). Vui lòng đợi giây lát rồi thử lại.'
+    : 'The TIE API server is starting up (cold start ~15–30s). Please wait a moment and try again.';
+}
 
 async function fetchWithTimeout(
   input: RequestInfo | URL,
   init: RequestInit = {},
-  timeoutMs = AUTH_TIMEOUT_MS
+  timeoutMs = DEFAULT_REQUEST_TIMEOUT_MS
 ): Promise<Response> {
+  let markedSlow = false;
+  const slowTimerId = globalThis.setTimeout(() => {
+    markedSlow = true;
+    activeSlowRequests += 1;
+    notifySlowRequestListeners();
+  }, SLOW_REQUEST_THRESHOLD_MS);
+
+  const cleanupSlow = () => {
+    globalThis.clearTimeout(slowTimerId);
+    if (markedSlow) {
+      markedSlow = false;
+      activeSlowRequests = Math.max(0, activeSlowRequests - 1);
+      notifySlowRequestListeners();
+    }
+  };
+
   if (typeof AbortController === 'undefined') {
-    return fetch(input, init);
+    try {
+      return await fetch(input, init);
+    } finally {
+      cleanupSlow();
+    }
   }
+
   const controller = new AbortController();
   const timerId = globalThis.setTimeout(() => controller.abort(), timeoutMs);
   try {
     return await fetch(input, { ...init, signal: controller.signal });
+  } catch (err) {
+    if (err && typeof err === 'object' && (err as { name?: string }).name === 'AbortError') {
+      throw new Error(getColdStartErrorMessage());
+    }
+    throw err;
   } finally {
     globalThis.clearTimeout(timerId);
+    cleanupSlow();
   }
 }
 
@@ -70,7 +129,7 @@ export class ApiHttpError extends Error {
 
 async function extractErrorMessage(res: Response, fallback: string): Promise<string> {
   if (res.status === 502 || res.status === 503 || res.status === 504) {
-    return 'The TIE API server is starting up (cold start). Please wait a few seconds and try again.';
+    return getColdStartErrorMessage();
   }
   try {
     const errBody = await res.json();
@@ -95,7 +154,7 @@ async function runSingleFlightRefresh(): Promise<AuthSessionResponse | null> {
 
   refreshSessionPromise = (async () => {
     try {
-      const res = await fetch(`${API_BASE}/v1/auth/refresh`, {
+      const res = await fetchWithTimeout(`${API_BASE}/v1/auth/refresh`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ refreshToken: currentRefresh }),
@@ -136,7 +195,7 @@ async function fetchWithAuth(
     headers.set('Authorization', `Bearer ${token}`);
   }
 
-  const firstRes = await fetch(inputPath, { ...init, headers });
+  const firstRes = await fetchWithTimeout(inputPath, { ...init, headers });
 
   if (
     firstRes.status === 401 &&
@@ -148,7 +207,7 @@ async function fetchWithAuth(
     if (refreshed?.accessToken) {
       const retryHeaders = new Headers(init.headers || {});
       retryHeaders.set('Authorization', `Bearer ${refreshed.accessToken}`);
-      return fetch(inputPath, { ...init, headers: retryHeaders });
+      return fetchWithTimeout(inputPath, { ...init, headers: retryHeaders });
     }
   }
 
@@ -322,7 +381,7 @@ export const adminApi = {
 
   async getEvaluations(filters?: {
     regionCode?: string;
-    engineMode?: 'ml-random-forest' | 'deterministic-fallback';
+    engineMode?: 'ml-lightgbm' | 'ml-random-forest' | 'deterministic-fallback';
     grade?: string;
     q?: string;
     page?: number;

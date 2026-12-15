@@ -803,7 +803,10 @@ export const SpacePlannerPage: React.FC = () => {
                     >
                       <span className="font-medium">{plan.name}</span>
                       <span className="text-[#664A42] ml-1.5">
-                        · {plan.computedSqft.toLocaleString(numLocale)} sqft
+                        ·{' '}
+                        {isVi
+                          ? `${Math.round(plan.computedSqft * 0.092903).toLocaleString(numLocale)} m²`
+                          : `${plan.computedSqft.toLocaleString(numLocale)} sqft`}
                       </span>
                     </button>
                     <button
@@ -863,7 +866,9 @@ export const SpacePlannerPage: React.FC = () => {
                         {std.title}
                       </div>
                       <div className="text-[12px] text-[#664A42] mt-0.5">
-                        {std.baseSqft.toLocaleString(numLocale)} sqft
+                        {isVi
+                          ? `${Math.round(std.baseSqft * 0.092903).toLocaleString(numLocale)} m²`
+                          : `${std.baseSqft.toLocaleString(numLocale)} sqft`}
                       </div>
                     </button>
                   );
@@ -924,7 +929,11 @@ export const SpacePlannerPage: React.FC = () => {
                             {isVi && viAddon ? viAddon.label : addon.label}
                           </span>
                           <span className="text-[12px] text-[#57772E] font-medium">
-                            {addon.extraSqft > 0 ? `+${addon.extraSqft} sqft` : 'Net-Zero'}
+                            {addon.extraSqft > 0
+                              ? isVi
+                                ? `+${Math.round(addon.extraSqft * 0.092903)} m²`
+                                : `+${addon.extraSqft} sqft`
+                              : 'Net-Zero'}
                           </span>
                         </div>
                         <p className="text-[12.5px] text-[#664A42] mt-1 leading-[1.45]">
@@ -1076,7 +1085,9 @@ export const SpacePlannerPage: React.FC = () => {
                   {isVi ? 'Diện tích ước tính' : 'Estimated Area'}
                 </span>
                 <span className="font-serif text-[22px] sm:text-[24px] text-[#0C310A] tabular-nums">
-                  {totalSqft.toLocaleString(numLocale)} sqft
+                  {isVi
+                    ? `${Math.round(totalSqft * 0.092903).toLocaleString(numLocale)} m²`
+                    : `${totalSqft.toLocaleString(numLocale)} sqft`}
                 </span>
               </div>
               <div>

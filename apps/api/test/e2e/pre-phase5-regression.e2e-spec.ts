@@ -421,7 +421,7 @@ describe('Pre-Phase 5 Stabilization Adversarial Regression E2E Suite (AUDIT-01..
       .expect(400);
   });
 
-  it('AUDIT-09 & AUDIT-14: verifies ml-random-forest vs deterministic-fallback parity (high_efficiency_grid & dynamic featureContributions)', async () => {
+  it('AUDIT-09 & AUDIT-14: verifies ml-lightgbm vs deterministic-fallback parity (high_efficiency_grid & dynamic featureContributions)', async () => {
     // Live FastAPI mode
     process.env.ML_SERVICE_URL = liveMlUrl;
     const mlDalat = await request(app.getHttpServer())
@@ -434,7 +434,7 @@ describe('Pre-Phase 5 Stabilization Adversarial Regression E2E Suite (AUDIT-01..
       })
       .expect(201);
     createdEvalIds.add(mlDalat.body.id);
-    expect(mlDalat.body.engineMode).toBe('ml-random-forest');
+    expect(mlDalat.body.engineMode).toBe('ml-lightgbm');
     expect(mlDalat.body.recommendations[0].recommendedEnergyPackage).toBe(
       'high_efficiency_grid'
     );

@@ -76,7 +76,7 @@ export class MlScoringService {
   }
 
   private getMlTimeoutMs(): number {
-    return Math.max(250, Number(process.env.ML_TIMEOUT_MS || 2500));
+    return Math.max(250, Number(process.env.ML_TIMEOUT_MS || 15000));
   }
 
   async getModelMetrics(): Promise<MlModelBenchmarkResponse> {
@@ -142,7 +142,7 @@ export class MlScoringService {
         const data = (await res.json()) as Omit<MlEvaluateParcelOutput, 'engineMode'>;
         return {
           ...data,
-          engineMode: 'ml-random-forest',
+          engineMode: 'ml-lightgbm',
         };
       }
 

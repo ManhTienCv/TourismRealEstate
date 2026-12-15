@@ -47,6 +47,7 @@ const LocaleContext = createContext<LocaleContextValue | undefined>(undefined);
 export const LocaleProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [locale, setLocaleState] = useState<Locale>(() => readStoredLocale());
   const [currency, setCurrencyState] = useState<Currency>(() => readStoredCurrency());
+  const [isSlowRequest, setIsSlowRequest] = useState<boolean>(false);
 
   const setLocale = useCallback((next: Locale) => {
     const clean: Locale = next === 'vi' ? 'vi' : 'en';
@@ -91,8 +92,16 @@ export const LocaleProvider: React.FC<{ children: React.ReactNode }> = ({ childr
         setCurrencyState(e.newValue === 'USD' ? 'USD' : 'VND');
       }
     };
+    const handleSlowRequest = (e: Event) => {
+      const custom = e as CustomEvent<boolean>;
+      setIsSlowRequest(Boolean(custom.detail));
+    };
     window.addEventListener('storage', handleStorage);
-    return () => window.removeEventListener('storage', handleStorage);
+    window.addEventListener('tie-slow-request', handleSlowRequest);
+    return () => {
+      window.removeEventListener('storage', handleStorage);
+      window.removeEventListener('tie-slow-request', handleSlowRequest);
+    };
   }, []);
 
   const value = useMemo<LocaleContextValue>(
@@ -107,7 +116,28 @@ export const LocaleProvider: React.FC<{ children: React.ReactNode }> = ({ childr
     [locale, currency, setLocale, setCurrency, toggleLocale, toggleCurrency]
   );
 
-  return <LocaleContext.Provider value={value}>{children}</LocaleContext.Provider>;
+  return (
+    <LocaleContext.Provider value={value}>
+      {children}
+      {isSlowRequest && (
+        <div
+          role="status"
+          aria-live="polite"
+          className="fixed bottom-4 right-4 z-[70] max-w-[340px] rounded-[16px] border border-[#57772E]/40 bg-[#0C310A] text-[#FAF7ED] px-4 py-2.5 shadow-lg flex items-center gap-2.5 text-[12.5px] font-sans leading-snug pointer-events-none"
+        >
+          <span
+            aria-hidden="true"
+            className="inline-block w-3.5 h-3.5 rounded-full border-2 border-[#CBE282] border-t-transparent animate-spin shrink-0"
+          />
+          <span>
+            {locale === 'vi'
+              ? 'Hệ thống đang khởi động máy chủ (~15–30 giây), vui lòng chờ trong giây lát...'
+              : 'Server is waking up (~15–30s), please wait a moment...'}
+          </span>
+        </div>
+      )}
+    </LocaleContext.Provider>
+  );
 };
 
 export function useLocale(): LocaleContextValue {

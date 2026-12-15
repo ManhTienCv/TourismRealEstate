@@ -46,7 +46,7 @@ describe('TIE Backend Phase 4 Unit Suite (MlScoringService & LandEvaluationServi
   });
 
   describe('MlScoringService (HTTP FastAPI + Deterministic Fallback)', () => {
-    it('returns engineMode="ml-random-forest" when FastAPI responds 200 OK', async () => {
+    it('returns engineMode="ml-lightgbm" when FastAPI responds 200 OK', async () => {
       global.fetch = jest.fn().mockResolvedValue({
         ok: true,
         json: async () => ({
@@ -81,7 +81,7 @@ describe('TIE Backend Phase 4 Unit Suite (MlScoringService & LandEvaluationServi
       } as any);
 
       const res = await mlScoringService.evaluateParcel(SAMPLE_ML_INPUT);
-      expect(res.engineMode).toBe('ml-random-forest');
+      expect(res.engineMode).toBe('ml-lightgbm');
       expect(res.suitability.overallScore).toBe(89.2);
       expect(res.costPrediction.expectedVariancePct).toBeLessThan(5.0);
     });

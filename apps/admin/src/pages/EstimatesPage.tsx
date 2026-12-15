@@ -207,7 +207,9 @@ export const EstimatesPage: React.FC = () => {
                         </p>
                         {pricePerSqft !== undefined && (
                           <p className="font-mono text-xs tabular-nums text-[#5C655B]">
-                            {formatUsd(pricePerSqft)} / sqft
+                            {locale === 'vi'
+                              ? `${formatUsd(Math.round(Number(pricePerSqft) / 0.092903))} / m²`
+                              : `${formatUsd(pricePerSqft)} / sqft`}
                           </p>
                         )}
                       </td>

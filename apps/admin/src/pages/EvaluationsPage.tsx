@@ -18,7 +18,7 @@ export const EvaluationsPage: React.FC = () => {
   const copy = t.evaluations;
   const [regionCode, setRegionCode] = useState('');
   const [engineMode, setEngineMode] = useState<
-    '' | 'ml-random-forest' | 'deterministic-fallback'
+    '' | 'ml-lightgbm' | 'ml-random-forest' | 'deterministic-fallback'
   >('');
   const [grade, setGrade] = useState('');
   const [searchInput, setSearchInput] = useState('');
@@ -96,14 +96,14 @@ export const EvaluationsPage: React.FC = () => {
             value={engineMode}
             onChange={(e) => {
               setEngineMode(
-                e.target.value as '' | 'ml-random-forest' | 'deterministic-fallback'
+                e.target.value as '' | 'ml-lightgbm' | 'ml-random-forest' | 'deterministic-fallback'
               );
               setPage(1);
             }}
             className="rounded-xl border border-[#E5E0D5] bg-[#FAF8F1] px-3 py-2 text-xs font-medium text-[#182218] focus:border-[#0C310A] focus:bg-white focus:outline-none cursor-pointer"
           >
             <option value="">{copy.allEngines}</option>
-            <option value="ml-random-forest">{copy.engineMl}</option>
+            <option value="ml-lightgbm">{copy.engineMl}</option>
             <option value="deterministic-fallback">{copy.engineFallback}</option>
           </select>
 
@@ -189,7 +189,8 @@ export const EvaluationsPage: React.FC = () => {
                     className: 'bg-[#FAF8F1] text-[#182218] border-[#E5E0D5]',
                   };
                   const gradeLabel = t.grades[item.grade] || gradeInfo.label;
-                  const isMl = item.engineMode === 'ml-random-forest';
+                  const isMl =
+                    item.engineMode === 'ml-lightgbm' || item.engineMode === 'ml-random-forest';
                   return (
                     <tr key={item.id} className="hover:bg-[#FAF8F1]/80 transition-colors">
                       <td className="px-4 py-3 font-mono text-xs font-semibold text-[#0C310A] whitespace-nowrap">

@@ -149,14 +149,14 @@ export const WhatIsAStandardPage: React.FC = () => {
                     playsInline
                     className="w-full h-full object-cover select-none"
                   />
-                ) : (
+                ) : (item.image || item.url) ? (
                   <img
                     src={item.image || item.url}
                     alt={item.title}
                     className="w-full h-full object-cover select-none"
                     loading="lazy"
                   />
-                )}
+                ) : null}
               </div>
 
               {/* Text */}
@@ -190,16 +190,18 @@ export const WhatIsAStandardPage: React.FC = () => {
           {/* Cột trái: Crossfade project images */}
           <div className="lg:col-span-6">
             <div className="relative w-full aspect-[4/3] rounded-[20px] bg-white border border-[#D0D4C8]/70 overflow-hidden shadow-sm">
-              {data.stepByStepAccordion.rows.map((step, sIdx) => (
-                <img
-                  key={sIdx}
-                  src={step.image}
-                  alt={step.title}
-                  className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-500 ease-[cubic-bezier(0.33,1,0.68,1)] select-none ${
-                    activeStepIndex === sIdx ? 'opacity-100 z-10' : 'opacity-0 z-0'
-                  }`}
-                />
-              ))}
+              {data.stepByStepAccordion.rows.map((step, sIdx) =>
+                step.image ? (
+                  <img
+                    key={sIdx}
+                    src={step.image}
+                    alt={step.title}
+                    className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-500 ease-[cubic-bezier(0.33,1,0.68,1)] select-none ${
+                      activeStepIndex === sIdx ? 'opacity-100 z-10' : 'opacity-0 z-0'
+                    }`}
+                  />
+                ) : null
+              )}
             </div>
           </div>
 

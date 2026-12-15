@@ -133,7 +133,7 @@ export const PortfolioDetailPage: React.FC<PortfolioDetailPageProps> = ({ slug }
     return (
       <div data-tie-locale={locale} className="bg-[#FAF7ED]">
         <section className="relative w-full h-[100dvh] [overflow:clip] bg-[#484631]">
-          <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/0 to-black/40" />
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/45 via-transparent to-black/45" />
           <div className="absolute bottom-0 left-0 right-0 z-10 px-[clamp(1.5rem,3.75587vw+0.619718rem,4rem)] py-[clamp(3rem,4.35211rem-1.50235vw,4rem)] max-w-[1060px] space-y-5 animate-pulse">
             <div className="h-14 md:h-20 w-72 md:w-[460px] rounded-xl bg-[#FFFDF6]/20" />
             <div className="flex flex-wrap gap-2">
@@ -180,7 +180,7 @@ export const PortfolioDetailPage: React.FC<PortfolioDetailPageProps> = ({ slug }
           />
         </picture>
 
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/0 to-black/40" />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/45 via-transparent to-black/45" />
 
         <div className="content-wrapper absolute bottom-0 left-0 right-0 z-10 px-[clamp(1.5rem,3.75587vw+0.619718rem,4rem)] py-[clamp(3rem,4.35211rem-1.50235vw,4rem)] max-w-[1060px]">
           <h1 className="huts-h1 !text-[#FFFDF6]">{displayTitle}</h1>

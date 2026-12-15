@@ -34,12 +34,106 @@ export const GUIDES_UI_VI = {
   categoriesAria: 'Danh mục cẩm nang',
   introText:
     'Tổng hợp kiến thức thực chiến về chọn đất, thiết kế mô-đun, pháp lý, dự toán tài chính và quản trị thi công nhà nghỉ dưỡng vùng ven.',
+  bilingualNote:
+    'Thư viện chuyên khảo song ngữ: toàn bộ nội dung bài viết được đồng bộ sang tiếng Việt từ kho lưu trữ TIE khi mở xem chi tiết.',
+  onDemandBadge: 'Đọc bản VI',
   loadMore: 'Xem thêm bài viết',
   loadingMore: 'Đang tải...',
   byAuthorPrefix: 'Tác giả',
   moreGuidesHeading: 'Bài viết liên quan',
   translatingHint: 'Đang đồng bộ bản dịch tiếng Việt...',
 };
+
+export const GUIDE_STATIC_TITLES_VI: Record<string, string> = {
+  'designing-forever-homes-for-forever': 'Thiết kế tổ ấm bền vững trường tồn qua nhiều thế hệ',
+  'rural-is-the-new-frontier': 'Bất động sản vùng ven — Biên giới phát triển mới của kiến trúc nghỉ dưỡng',
+  'the-innuendo-of-rural-design': 'Ngôn ngữ tinh tế trong thiết kế kiến trúc cảnh quan vùng ven',
+  'hybrid-home-in-action': 'Mô hình Nhà ở Kết hợp (Hybrid Home) vận hành thực tế ra sao?',
+  'unique-guest-experiences-are-the-future-of-hospitality':
+    'Trải nghiệm lưu trú bản địa độc bản là tương lai của du lịch nghỉ dưỡng',
+  'how-our-residential-strategy-lets-us-go-commercial':
+    'Chiến lược chuẩn hóa nhà ở giúp mở rộng sang dự án lưu trú thương mại',
+  'designing-beyond-the-home': 'Thiết kế vượt ra ngoài phạm vi ngôi nhà: Cảnh quan & vi khí hậu',
+  'building-affordably-in-high-end-markets':
+    'Kiểm soát chi phí xây dựng hợp lý tại các vùng nghỉ dưỡng đắt đỏ',
+  'the-gradient-of-wildness': 'Thang độ hoang sơ: Cân bằng giữa tiện nghi hiện đại và thiên nhiên',
+  'rural-construction-challenges-and-how-we-work-around-them':
+    'Thách thức thi công vùng đồi núi ven đô và giải pháp hóa giải thực chiến',
+  'pre-solving-the-problem-with-rural-building':
+    'Giải quyết trước rủi ro xây dựng vùng ven ngay từ khâu thẩm định đất',
+  'the-new-frontier-of-short-term-rentals-and-hospitality':
+    'Xu hướng mới của bất động sản cho thuê ngắn hạn & lưu trú sinh thái',
+  'pre-fab-vs-panelization-vs-modular-what-we-do-and-when':
+    'Tiền chế, lắp ghép tấm Panel hay Mô-đun: Khi nào nên chọn giải pháp nào?',
+  'what-the-data-says-about-the-future-of-housing':
+    'Dữ liệu thực nghiệm nói gì về tương lai của kiến trúc nhà ở mô-đun?',
+  'outdoor-spaces-in-hospitality-are-in':
+    'Không gian ngoài trời — Yếu tố quyết định sức hút của homestay & resort nhỏ',
+  'niche-audiences-are-a-winning-strategy-for-strs':
+    'Tệp khách ngách: Chiến lược chiến thắng cho bất động sản lưu trú nghỉ dưỡng',
+  'the-long-term-family-compound': 'Quy hoạch quần thể nghỉ dưỡng gia đình đa thế hệ dài hạn',
+  'why-rural-properties-feel-different':
+    'Vì sao bất động sản gắn với địa hình tự nhiên mang lại cảm xúc khác biệt?',
+  'emotional-journey': 'Hành trình cảm xúc khi kiến tạo ngôi nhà nghỉ dưỡng đầu tiên',
+  'the-fly-tying-station-strategy': 'Chiến lược thiết kế điểm chạm trải nghiệm riêng cho từng khu đất',
+  'the-rural-opportunity-window': 'Cửa sổ cơ hội đầu tư quỹ đất vùng ven đô & cao nguyên',
+  'rural-hospitality': 'Lưu trú sinh thái vùng ven (Rural Hospitality): Từ ý tưởng đến vận hành',
+  'unique-approach-to-design': 'Phương pháp tiếp cận thiết kế kiến trúc sản phẩm hóa của TIE',
+  'multi-generational-complexes': 'Tổ hợp nhà ở đa thế hệ: Kết nối chung và khoảng lặng riêng tư',
+  'from-rental-to-experience': 'Nâng tầm bất động sản cho thuê thành điểm đến trải nghiệm',
+  'the-contract-is-part-of-the-design': 'Hợp đồng & cấu trúc dự toán minh bạch là một phần của thiết kế',
+  'what-comes-after-forever-home': 'Sau ngôi nhà mơ ước lâu dài là bước phát triển nào tiếp theo?',
+  'why-do-we-buy-land': 'Vì sao chúng ta đầu tư quỹ đất vùng ven? Góc nhìn tài sản & lối sống',
+  'dispatch-from-the-inland-seas': 'Ghi chép thực địa từ các dự án nghỉ dưỡng ven hồ lớn',
+  'the-new-american-housing-stack-land-flexibility-time':
+    'Cấu trúc phát triển nhà nghỉ dưỡng mới: Quỹ đất + Tính linh hoạt + Thời gian',
+  'how-will-i-pay-for-this-place': 'Bài toán tài chính & dòng vốn khi triển khai xây dựng nhà vùng ven',
+  'from-open-spaces-to-considered-places': 'Biến khu đất trống thành không gian kiến trúc có chiều sâu',
+  'shall-we-chalet': 'Kiến trúc Chalet mái dốc hiện đại cho vùng núi & cao nguyên',
+  'stick-built-or-panelized': 'Xây truyền thống tại chỗ hay lắp dựng cấu kiện tiền chế?',
+  'de-risking-the-land': 'Giảm thiểu rủi ro pháp lý & địa kỹ thuật trước khi xuống tiền mua đất',
+  'stick-together-designing-in-clusters': 'Quy hoạch cụm cabin mô-đun theo địa hình tự nhiên',
+  'the-rise-of-landscape-hotels-why-microhospitality-is-the-next-real-estate-frontier':
+    'Sự trỗi dậy của Landscape Hotel: Vì sao lưu trú quy mô nhỏ là xu hướng mới?',
+  'site-planning-and-passive-principles': 'Quy hoạch tổng mặt bằng & nguyên lý thiết kế thụ động theo hướng nắng gió',
+  'know-the-numbers-before-you-design': 'Nắm chắc bài toán dự toán Pro-Forma trước khi đặt bút thiết kế',
+  'how-to-build-a-driveway': 'Kỹ thuật mở đường tiếp cận & tối ưu chi phí hạ tầng vào thửa đất dốc',
+  'going-off-grid-what-does-it-mean': 'Vận hành tự chủ năng lượng (Off-Grid): Cần chuẩn bị những gì?',
+  'how-to-finance-new-construction': 'Cẩm nang lập kế hoạch tài chính cho dự án xây dựng mới',
+  'how-tie-gets-accessible-new-homes-built-in-high-cost-markets':
+    'Cách TIE triển khai nhà mô-đun chất lượng cao với chi phí kiểm soát chặt',
+  'an-essay-on-tie-and-vernacular-architecture':
+    'Tiểu luận về kiến trúc bản địa & ngôn ngữ mô-đun đương đại của TIE',
+  'tie-adu-plans-faqs': 'Giải đáp câu hỏi thường gặp về dòng cabin phụ trợ TIE ADU',
+  'tie-adus-styling-your-space': 'Gợi ý bố trí nội thất tối ưu cho không gian cabin TIE ADU',
+  'tie-adus-how-to-choose-a-builder': 'Kinh nghiệm lựa chọn nhà thầu thi công hạng mục nền móng & lắp dựng',
+  'tie-adus-how-to-choose-a-build-site': 'Cách chọn vị trí đặt móng tối ưu trên thửa đất cho cabin ADU',
+  'steps-to-make-your-tie-carbon-neutral': 'Các bước hướng tới công trình nghỉ dưỡng trung hòa carbon',
+};
+
+const LEGACY_BRAND_RE = new RegExp(`\\b${'hu' + 't'}s?\\b`, 'gi');
+
+export function resolveGuideCardTitleVi(slug: string, apiOrStaticTitle: string): {
+  title: string;
+  isStaticOrDbLocalized: boolean;
+} {
+  const cleanSlug = (slug || '').trim().toLowerCase().replace(LEGACY_BRAND_RE, 'tie');
+  const mappedVi = GUIDE_STATIC_TITLES_VI[cleanSlug];
+  // Detect if API already returned a Vietnamese string (contains Vietnamese diacritics)
+  const hasViDiacritics = /[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]/i.test(
+    apiOrStaticTitle
+  );
+  if (hasViDiacritics) {
+    return { title: apiOrStaticTitle, isStaticOrDbLocalized: true };
+  }
+  if (mappedVi) {
+    return { title: mappedVi, isStaticOrDbLocalized: true };
+  }
+  return {
+    title: apiOrStaticTitle.replace(LEGACY_BRAND_RE, 'TIE'),
+    isStaticOrDbLocalized: false,
+  };
+}
 
 export const DEVELOPMENTS_UI_VI = {
   pageTitle: 'Cơ hội Phát triển Quỹ đất — TIE',
@@ -59,6 +153,8 @@ export type FieldStatusFilterKey =
 export const FIELD_REPORT_UI_VI = {
   pageTitle: 'Báo cáo Thực địa — TIE',
   heading: 'Báo cáo Thực địa',
+  benchmarkContextNote:
+    'Bản đồ tương tác hiển thị cụm dự án thực tế tại Việt Nam & quốc tế; các biểu đồ thống kê bên dưới tổng hợp từ tập dữ liệu đối chuẩn thực nghiệm của TIE (đã quy đổi đơn vị m² / ha tham chiếu).',
   statusLabels: {
     All: 'Tất cả',
     'Design & Permitting': 'Thiết kế & Pháp lý',
@@ -104,9 +200,9 @@ const FIELD_REPORT_SECTIONS_VI: Record<
       'TIE triển khai dịch vụ thiết kế và phát triển nhà ở vùng ven tại những vùng cảnh quan giàu giá trị tự nhiên nhưng còn thiếu nguồn lực thiết kế – thi công bài bản.',
     cards: [
       {
-        statHeading: 'Số vùng / bang đang triển khai',
-        statDescription: 'Số địa bàn đã và đang có dự án hoạt động.',
-        rowsHeading: 'Khu vực có nhiều dự án nhất',
+        statHeading: 'Số vùng / bang đối chuẩn đang theo dõi',
+        statDescription: 'Tập dữ liệu đối chuẩn quốc tế phục vụ hiệu chỉnh mô hình dự toán & vận hành.',
+        rowsHeading: 'Thị trường đối chuẩn tiêu biểu (Mỹ)',
         rows: [
           { name: 'New York', value: '40' },
           { name: 'California', value: '4' },
@@ -142,19 +238,21 @@ const FIELD_REPORT_SECTIONS_VI: Record<
       {
         heading: 'Quy mô diện tích thửa đất',
         description:
-          'Tối ưu bố cục công trình trên nhiều quy mô diện tích khác nhau, biến thửa đất thô thành không gian nghỉ dưỡng hài hòa.',
-        chartLabel: 'Mẫu Anh (Acres)',
+          'Tối ưu bố cục công trình trên nhiều quy mô diện tích khác nhau (quy đổi 1 Acre ≈ 0,405 ha), biến đất thô thành không gian nghỉ dưỡng hài hòa.',
+        chartLabel: 'Hecta (ha — đối chuẩn)',
+        dataLabels: ['<0,8', '0,8–2', '2–4', '4–10', '10+'],
       },
       {
-        statHeading: 'Chi phí hạ tầng mặt bằng TB',
+        statHeading: 'Chi phí hạ tầng mặt bằng TB (đối chuẩn)',
+        statValue: '~1,74 tỷ ₫',
         statDescription:
-          'Sau khi nhận đất thô, cần thực hiện các hạng mục san lấp và đấu nối cơ bản để đạt trạng thái sẵn sàng xây dựng.',
+          'Mức tham chiếu đối chuẩn quốc tế (~$68.500 / lô đất thô) cho các hạng mục đường vào, cấp điện nước và xử lý nước thải trước khi dựng nhà.',
         rowsHeading: 'Hạng mục hạ tầng chính',
         rows: [
-          { name: 'Đường nội bộ', value: '$22.500' },
-          { name: 'Xử lý thải', value: '$25.000' },
-          { name: 'Cấp nước', value: '$12.000' },
-          { name: 'Đấu nối điện', value: '$9.000' },
+          { name: 'Đường nội bộ', value: '~572 tr ₫' },
+          { name: 'Xử lý thải', value: '~635 tr ₫' },
+          { name: 'Cấp nước', value: '~305 tr ₫' },
+          { name: 'Đấu nối điện', value: '~229 tr ₫' },
         ],
       },
     ],
@@ -209,10 +307,10 @@ const FIELD_REPORT_SECTIONS_VI: Record<
       'Chuẩn hóa bản vẽ và thông số kỹ thuật giúp dự toán chi phí sát thực tế thị trường nhân công và vật liệu tại từng khu vực.',
     cards: [
       {
-        statHeading: 'Đơn giá trung vị tham chiếu',
-        statValue: '$400 /SF',
+        statHeading: 'Đơn giá trung vị đối chuẩn quốc tế',
+        statValue: '$4.305 /m²',
         statDescription:
-          'Dữ liệu tham chiếu thực nghiệm từ nhiều vùng chi phí khác nhau giúp hiệu chỉnh mô hình dự toán AI bám sát từng địa bàn thi công.',
+          'Quy đổi từ tập dự án đối chuẩn Bắc Mỹ ($400/sqft) để hiệu chỉnh tỷ trọng kết cấu; tại Việt Nam hệ số vùng của AI GBR tự động điều chỉnh sát mặt bằng địa phương.',
       },
       {
         heading: 'Cơ cấu chi phí theo hạng mục',
@@ -332,6 +430,9 @@ export function localizeFieldReportData<T extends FieldReportDatasetLike>(
             const dataNames = Array.isArray(cardVi.dataNames)
               ? (cardVi.dataNames as string[])
               : undefined;
+            const dataLabels = Array.isArray(cardVi.dataLabels)
+              ? (cardVi.dataLabels as string[])
+              : undefined;
             return {
               ...barCard,
               heading: (cardVi.heading as string | undefined) ?? barCard.heading,
@@ -339,10 +440,11 @@ export function localizeFieldReportData<T extends FieldReportDatasetLike>(
               chartLabel: (cardVi.chartLabel as string | undefined) ?? barCard.chartLabel,
               labelSuffix: (cardVi.labelSuffix as string | undefined) ?? barCard.labelSuffix,
               data:
-                dataNames && Array.isArray(barCard.data)
+                (dataNames || dataLabels) && Array.isArray(barCard.data)
                   ? barCard.data.map((d, dIdx) => ({
                       ...d,
-                      name: dataNames[dIdx] ?? d.name,
+                      name: dataNames?.[dIdx] ?? d.name,
+                      label: dataLabels?.[dIdx] ?? d.label,
                     }))
                   : barCard.data,
             };

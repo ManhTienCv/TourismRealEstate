@@ -279,7 +279,7 @@ describe('Phase 9.1 E2E Suite (PostGIS Reference Layers + 4-Model tie-ml-v2.0.0 
       createdCustomParcelCodes.push(evalRes.body.parcel.parcelCode);
     }
 
-    expect(evalRes.body.engineMode).toBe('ml-random-forest');
+    expect(evalRes.body.engineMode).toBe('ml-lightgbm');
     expect(evalRes.body.modelVersion).toBe('tie-ml-v2.0.0');
     expect(evalRes.body.parcel.boundaryGeoJson?.type).toBe('Polygon');
     expect(evalRes.body.spatialExtraction?.nearestRoad?.featureCode).toMatch(
