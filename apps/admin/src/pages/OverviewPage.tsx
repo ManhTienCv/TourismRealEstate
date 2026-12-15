@@ -163,7 +163,7 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
               key={card.label}
               type="button"
               onClick={() => onNavigate(card.path)}
-              className="group text-left rounded-2xl border border-[#E5E0D5] bg-white p-5 flex flex-col justify-between min-h-[132px] hover:border-[#0C310A]/40 hover:shadow-sm transition-all cursor-pointer"
+              className="group text-left rounded-2xl border border-[#E5E0D5] bg-white p-5 flex flex-col justify-between min-h-[8.25rem] hover:border-[#0C310A]/40 hover:shadow-sm transition-all cursor-pointer"
             >
               <div className="flex items-center justify-between gap-2 w-full">
                 <span className="text-xs font-semibold uppercase tracking-wider text-[#5C655B]">
@@ -174,7 +174,7 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
                 </span>
               </div>
               <div className="mt-3">
-                <p className="text-[28px] font-bold tabular-nums leading-tight text-[#182218]">
+                <p className="text-[1.75rem] font-bold tabular-nums leading-tight text-[#182218]">
                   {card.value.toLocaleString('en-US')}
                 </p>
                 <p className="text-xs text-[#5C655B] mt-1.5 truncate">{card.sub}</p>
@@ -187,7 +187,7 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
       {/* Analytics + Live 3-Tier Health */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
         <section className="rounded-2xl border border-[#E5E0D5] bg-white p-5">
-          <h2 className="text-[15px] font-semibold text-[#182218]">{copy.leadsByChannelTitle}</h2>
+          <h2 className="text-[0.9375rem] font-semibold text-[#182218]">{copy.leadsByChannelTitle}</h2>
           <p className="text-xs text-[#5C655B] mt-0.5 mb-5">{copy.leadsByChannelDesc}</p>
           <div className="space-y-4">
             {leadBars.map((item) => {
@@ -216,7 +216,7 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
         </section>
 
         <section className="rounded-2xl border border-[#E5E0D5] bg-white p-5">
-          <h2 className="text-[15px] font-semibold text-[#182218]">{copy.avgByRegionTitle}</h2>
+          <h2 className="text-[0.9375rem] font-semibold text-[#182218]">{copy.avgByRegionTitle}</h2>
           <p className="text-xs text-[#5C655B] mt-0.5 mb-5">{copy.avgByRegionDesc}</p>
           {averageSuitabilityByRegion.length === 0 ? (
             <div className="rounded-xl border border-dashed border-[#E5E0D5] bg-[#FAF8F1] p-5 text-xs text-[#5C655B] text-center leading-relaxed">
@@ -260,7 +260,7 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
 
         <section className="rounded-2xl border border-[#E5E0D5] bg-white p-5 flex flex-col justify-between">
           <div>
-            <h2 className="text-[15px] font-semibold text-[#182218]">{copy.healthTitle}</h2>
+            <h2 className="text-[0.9375rem] font-semibold text-[#182218]">{copy.healthTitle}</h2>
             <p className="text-xs text-[#5C655B] mt-0.5 mb-5">{copy.healthDesc}</p>
             <div className="space-y-3">
               <div className="rounded-xl border border-[#E5E0D5] bg-[#FAF8F1] p-3.5 flex items-center justify-between gap-3">
@@ -324,7 +324,7 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
       <div className="grid grid-cols-1 xl:grid-cols-2 gap-5">
         <section className="rounded-2xl border border-[#E5E0D5] bg-white p-5">
           <div className="flex items-center justify-between gap-2 mb-4">
-            <h2 className="text-[15px] font-semibold text-[#182218]">{copy.recentLeadsTitle}</h2>
+            <h2 className="text-[0.9375rem] font-semibold text-[#182218]">{copy.recentLeadsTitle}</h2>
             <button
               type="button"
               onClick={() => onNavigate('/leads')}
@@ -348,7 +348,7 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
                     <th className="py-2 text-right">{copy.colCreated}</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#E5E0D5]/70 text-[13.5px]">
+                <tbody className="divide-y divide-[#E5E0D5]/70 text-[0.84375rem]">
                   {recentActivity.leads.map((lead) => (
                     <tr key={lead.id}>
                       <td className="py-2.5 pr-3 whitespace-nowrap">
@@ -358,10 +358,10 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
                         </span>
                       </td>
                       <td className="py-2.5 pr-3">
-                        <p className="font-medium text-[#182218] truncate max-w-[220px]">
+                        <p className="font-medium text-[#182218] truncate max-w-[13.75rem]">
                           {lead.fullName || lead.email}
                         </p>
-                        <p className="text-xs text-[#5C655B] truncate max-w-[220px]">
+                        <p className="text-xs text-[#5C655B] truncate max-w-[13.75rem]">
                           {lead.email}
                         </p>
                       </td>
@@ -378,7 +378,7 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
 
         <section className="rounded-2xl border border-[#E5E0D5] bg-white p-5">
           <div className="flex items-center justify-between gap-2 mb-4">
-            <h2 className="text-[15px] font-semibold text-[#182218]">
+            <h2 className="text-[0.9375rem] font-semibold text-[#182218]">
               {copy.recentEvaluationsTitle}
             </h2>
             <button
@@ -405,7 +405,7 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
                     <th className="py-2 text-right">{copy.colReport}</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#E5E0D5]/70 text-[13.5px]">
+                <tbody className="divide-y divide-[#E5E0D5]/70 text-[0.84375rem]">
                   {recentActivity.evaluations.map((ev) => {
                     const gradeBadge = GRADE_BADGES[ev.grade] || {
                       label: ev.grade,
@@ -418,7 +418,7 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
                           {ev.referenceCode}
                         </td>
                         <td className="py-2.5 pr-3">
-                          <p className="font-mono text-xs font-semibold text-[#182218] truncate max-w-[170px]">
+                          <p className="font-mono text-xs font-semibold text-[#182218] truncate max-w-[10.625rem]">
                             {ev.parcelCode}
                           </p>
                           <p className="text-xs text-[#5C655B]">{ev.regionCode}</p>

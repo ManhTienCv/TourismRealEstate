@@ -154,7 +154,7 @@ export const EstimatesPage: React.FC = () => {
       {/* Table */}
       <div className="rounded-2xl border border-[#E5E0D5] bg-white overflow-hidden">
         <div className="overflow-x-auto">
-          <table className="w-full text-left border-collapse min-w-[760px]">
+          <table className="w-full text-left border-collapse min-w-[47.5rem]">
             <thead>
               <tr className="border-b border-[#E5E0D5] bg-[#FAF8F1] text-xs uppercase tracking-wider font-semibold text-[#5C655B]">
                 <th className="px-4 py-3">{copy.colRefCode}</th>
@@ -165,7 +165,7 @@ export const EstimatesPage: React.FC = () => {
                 <th className="px-4 py-3 text-right">{copy.colProForma}</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#E5E0D5]/70 text-[13.5px]">
+            <tbody className="divide-y divide-[#E5E0D5]/70 text-[0.84375rem]">
               {loading ? (
                 <tr>
                   <td colSpan={6} className="px-4 py-12 text-center text-xs text-[#5C655B]">

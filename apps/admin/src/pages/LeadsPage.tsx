@@ -406,7 +406,7 @@ export const LeadsPage: React.FC = () => {
       {/* Table Card */}
       <div className="rounded-2xl border border-[#E5E0D5] bg-white overflow-hidden">
         <div className="overflow-x-auto">
-          <table className="w-full text-left border-collapse min-w-[820px]">
+          <table className="w-full text-left border-collapse min-w-[51.25rem]">
             <thead>
               <tr className="border-b border-[#E5E0D5] bg-[#FAF8F1] text-xs uppercase tracking-wider font-semibold text-[#5C655B]">
                 <th className="px-4 py-3">{copy.colType}</th>
@@ -418,7 +418,7 @@ export const LeadsPage: React.FC = () => {
                 <th className="px-4 py-3 text-right">{copy.colInspect}</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#E5E0D5]/70 text-[13.5px]">
+            <tbody className="divide-y divide-[#E5E0D5]/70 text-[0.84375rem]">
               {loading ? (
                 <tr>
                   <td colSpan={7} className="px-4 py-12 text-center text-xs text-[#5C655B]">
@@ -451,7 +451,7 @@ export const LeadsPage: React.FC = () => {
                           {copy.statusOptions[status] || status}
                         </span>
                         {item.assignedTo && (
-                          <p className="text-[11px] text-[#5C655B] mt-0.5 truncate max-w-[140px]">
+                          <p className="text-[0.6875rem] text-[#5C655B] mt-0.5 truncate max-w-[8.75rem]">
                             {item.assignedTo}
                           </p>
                         )}
@@ -566,7 +566,7 @@ export const LeadsPage: React.FC = () => {
                         field.wide ? 'sm:col-span-2' : ''
                       }`}
                     >
-                      <p className="text-[11px] uppercase tracking-wide text-[#5C655B]">
+                      <p className="text-[0.6875rem] uppercase tracking-wide text-[#5C655B]">
                         {field.label}
                       </p>
                       <p className="font-medium text-[#182218] mt-0.5 break-words">{field.value}</p>
@@ -678,7 +678,7 @@ export const LeadsPage: React.FC = () => {
                 <summary className="cursor-pointer text-xs font-semibold uppercase tracking-wider text-[#5C655B] select-none">
                   {copy.capturedPayload}
                 </summary>
-                <pre className="mt-3 rounded-xl border border-[#E5E0D5] bg-[#0C310A] text-[#FAF8F1] p-4 overflow-x-auto text-[11.5px] leading-relaxed font-mono">
+                <pre className="mt-3 rounded-xl border border-[#E5E0D5] bg-[#0C310A] text-[#FAF8F1] p-4 overflow-x-auto text-[0.71875rem] leading-relaxed font-mono">
                   {JSON.stringify(selectedLead.payload, null, 2)}
                 </pre>
               </details>

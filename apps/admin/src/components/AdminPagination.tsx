@@ -103,7 +103,7 @@ export const AdminPagination: React.FC<AdminPaginationProps> = ({
               aria-current={entry === safePage ? 'page' : undefined}
               disabled={loading}
               onClick={() => onPageChange(entry)}
-              className={`min-w-[30px] h-[30px] px-2 rounded-lg text-xs font-semibold tabular-nums transition-colors cursor-pointer ${
+              className={`min-w-[1.875rem] h-[1.875rem] px-2 rounded-lg text-xs font-semibold tabular-nums transition-colors cursor-pointer ${
                 entry === safePage
                   ? 'bg-[#0C310A] text-[#CBE282]'
                   : 'border border-[#E5E0D5] bg-white text-[#182218] hover:bg-[#EEF6DA]'

@@ -248,7 +248,7 @@ export const ParcelsPage: React.FC<ParcelsPageProps> = ({ onMutated }) => {
   };
 
   const inputClass =
-    'w-full rounded-xl border border-[#E5E0D5] bg-[#FAF8F1] px-3 py-2 text-[13.5px] text-[#182218] placeholder:text-[#5C655B]/60 focus:border-[#0C310A] focus:bg-white focus:outline-none';
+    'w-full rounded-xl border border-[#E5E0D5] bg-[#FAF8F1] px-3 py-2 text-[0.84375rem] text-[#182218] placeholder:text-[#5C655B]/60 focus:border-[#0C310A] focus:bg-white focus:outline-none';
 
   return (
     <div className="space-y-5">
@@ -343,7 +343,7 @@ export const ParcelsPage: React.FC<ParcelsPageProps> = ({ onMutated }) => {
       {/* Parcels Table */}
       <div className="rounded-2xl border border-[#E5E0D5] bg-white overflow-hidden">
         <div className="overflow-x-auto">
-          <table className="w-full text-left border-collapse min-w-[880px]">
+          <table className="w-full text-left border-collapse min-w-[55rem]">
             <thead>
               <tr className="border-b border-[#E5E0D5] bg-[#FAF8F1] text-xs uppercase tracking-wider font-semibold text-[#5C655B]">
                 <th className="px-4 py-3">{copy.colCodeName}</th>
@@ -355,7 +355,7 @@ export const ParcelsPage: React.FC<ParcelsPageProps> = ({ onMutated }) => {
                 <th className="px-4 py-3 text-right">{copy.colActions}</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#E5E0D5]/70 text-[13.5px]">
+            <tbody className="divide-y divide-[#E5E0D5]/70 text-[0.84375rem]">
               {loading ? (
                 <tr>
                   <td colSpan={7} className="px-4 py-12 text-center text-xs text-[#5C655B]">
@@ -376,7 +376,7 @@ export const ParcelsPage: React.FC<ParcelsPageProps> = ({ onMutated }) => {
                       <p className="font-mono text-xs font-semibold text-[#0C310A]">
                         {p.parcelCode}
                       </p>
-                      <p className="text-[13.5px] font-medium text-[#182218] truncate max-w-[260px] mt-0.5">
+                      <p className="text-[0.84375rem] font-medium text-[#182218] truncate max-w-[16.25rem] mt-0.5">
                         {p.title}
                       </p>
                     </td>

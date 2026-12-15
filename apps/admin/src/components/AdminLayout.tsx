@@ -133,7 +133,7 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({
               data-admin-tab={tab.id}
               data-active={isActive ? 'true' : 'false'}
               onClick={() => handleNavClick(tab.path)}
-              className={`w-full flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-[14px] transition-colors text-left cursor-pointer ${
+              className={`w-full flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm transition-colors text-left cursor-pointer ${
                 isActive
                   ? 'bg-[#CBE282] text-[#0C310A] font-semibold shadow-sm'
                   : 'text-[#D7E2D4] font-medium hover:bg-white/10 hover:text-white'
@@ -161,7 +161,7 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({
           </div>
           <div className="min-w-0 flex-1">
             <div className="flex items-center gap-1.5">
-              <p className="text-[13.5px] font-semibold text-white truncate">
+              <p className="text-[0.84375rem] font-semibold text-white truncate">
                 {user.fullName}
               </p>
               <span className="shrink-0 rounded bg-[#CBE282]/20 border border-[#CBE282]/40 px-1.5 py-0.5 text-xs font-semibold text-[#CBE282]">
@@ -192,7 +192,7 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({
       {/* Desktop Locked Left Sidebar */}
       <aside
         data-testid="admin-sidebar"
-        className="hidden lg:flex lg:flex-col w-[260px] shrink-0 h-screen"
+        className="hidden lg:flex lg:flex-col w-[16.25rem] shrink-0 h-screen"
       >
         {renderSidebarContent(false)}
       </aside>
@@ -204,7 +204,7 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({
             className="fixed inset-0 bg-black/50"
             onClick={() => setMobileMenuOpen(false)}
           />
-          <aside className="relative z-10 w-[272px] max-w-[85vw] h-screen shadow-2xl">
+          <aside className="relative z-10 w-[17rem] max-w-[85vw] h-screen shadow-2xl">
             {renderSidebarContent(true)}
           </aside>
         </div>
@@ -285,7 +285,7 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({
           data-testid="admin-main-scroll"
           className="flex-1 min-w-0 overflow-y-auto p-4 sm:p-6 lg:p-8"
         >
-          <div className="max-w-[1440px] mx-auto">{children}</div>
+          <div className="max-w-[90rem] mx-auto">{children}</div>
         </main>
       </div>
     </div>

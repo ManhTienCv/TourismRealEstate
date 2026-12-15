@@ -132,7 +132,7 @@ export const AdminLoginGate: React.FC<AdminLoginGateProps> = ({
 
   return (
     <div className="min-h-screen w-full bg-[#F6F4EC] text-[#182218] flex items-center justify-center p-4 sm:p-6">
-      <div className="w-full max-w-[460px] rounded-2xl border border-[#E5E0D5] bg-white shadow-sm overflow-hidden">
+      <div className="w-full max-w-[28.75rem] rounded-2xl border border-[#E5E0D5] bg-white shadow-sm overflow-hidden">
         <div className="bg-[#0C310A] px-5 sm:px-6 py-5 sm:py-6 text-[#FAF8F1]">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-3 min-w-0">

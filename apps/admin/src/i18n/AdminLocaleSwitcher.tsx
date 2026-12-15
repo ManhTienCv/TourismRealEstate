@@ -13,7 +13,7 @@ export const AdminLocaleSwitcher: React.FC<AdminLocaleSwitcherProps> = ({ varian
       <div
         role="group"
         aria-label={locale === 'vi' ? 'Chuyển ngôn ngữ quản trị' : 'Switch admin language'}
-        className="inline-flex items-center rounded-lg border border-white/20 bg-white/10 p-0.5 text-[11px] font-semibold shrink-0"
+        className="inline-flex items-center rounded-lg border border-white/20 bg-white/10 p-0.5 text-[0.6875rem] font-semibold shrink-0"
       >
         <button
           type="button"
@@ -53,7 +53,7 @@ export const AdminLocaleSwitcher: React.FC<AdminLocaleSwitcherProps> = ({ varian
         type="button"
         aria-pressed={locale === 'vi'}
         onClick={() => setLocale('vi')}
-        className={`px-2.5 py-1 rounded-[9px] transition-colors cursor-pointer ${
+        className={`px-2.5 py-1 rounded-[0.5625rem] transition-colors cursor-pointer ${
           locale === 'vi'
             ? 'bg-[#0C310A] text-[#CBE282]'
             : 'text-[#5C655B] hover:text-[#182218]'
@@ -65,7 +65,7 @@ export const AdminLocaleSwitcher: React.FC<AdminLocaleSwitcherProps> = ({ varian
         type="button"
         aria-pressed={locale === 'en'}
         onClick={() => setLocale('en')}
-        className={`px-2.5 py-1 rounded-[9px] transition-colors cursor-pointer ${
+        className={`px-2.5 py-1 rounded-[0.5625rem] transition-colors cursor-pointer ${
           locale === 'en'
             ? 'bg-[#0C310A] text-[#CBE282]'
             : 'text-[#5C655B] hover:text-[#182218]'

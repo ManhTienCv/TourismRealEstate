@@ -251,7 +251,7 @@ export const TranslationEditorModal: React.FC<TranslationEditorModalProps> = ({
                         className="grid grid-cols-1 md:grid-cols-2 gap-3 rounded-xl border border-[#E5E0D5] bg-white p-3.5"
                       >
                         <div className="space-y-1">
-                          <span className="block text-[11px] font-semibold uppercase tracking-wide text-[#664A42]">
+                          <span className="block text-[0.6875rem] font-semibold uppercase tracking-wide text-[#664A42]">
                             {copy.sourceColumnLabel} ({detail.sourceLocale.toUpperCase()}) #{idx + 1}
                           </span>
                           <div className="rounded-lg bg-[#FAF8F1] border border-[#ECE7D9] px-3 py-2 text-xs sm:text-sm text-[#384638] leading-relaxed whitespace-pre-wrap break-words">
@@ -260,7 +260,7 @@ export const TranslationEditorModal: React.FC<TranslationEditorModalProps> = ({
                         </div>
 
                         <div className="space-y-1">
-                          <span className="block text-[11px] font-semibold uppercase tracking-wide text-[#2F5D28]">
+                          <span className="block text-[0.6875rem] font-semibold uppercase tracking-wide text-[#2F5D28]">
                             {copy.targetColumnLabel} ({detail.locale.toUpperCase()})
                           </span>
                           {isLong ? (

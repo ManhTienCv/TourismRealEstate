@@ -415,7 +415,7 @@ export const TranslationsPage: React.FC = () => {
             <option value="gemini">{copy.providerGemini}</option>
           </select>
 
-          <div className="relative flex-1 min-w-[180px]">
+          <div className="relative flex-1 min-w-[11.25rem]">
             <Search className="h-4 w-4 text-[#748074] absolute left-3 top-1/2 -translate-y-1/2" />
             <input
               type="text"
@@ -435,9 +435,9 @@ export const TranslationsPage: React.FC = () => {
         </form>
 
         <div className="overflow-x-auto">
-          <table className="w-full text-left border-collapse min-w-[760px]">
+          <table className="w-full text-left border-collapse min-w-[47.5rem]">
             <thead>
-              <tr className="border-b border-[#E5E0D5] bg-[#FAF8F1] text-[11px] font-semibold uppercase tracking-wider text-[#664A42]">
+              <tr className="border-b border-[#E5E0D5] bg-[#FAF8F1] text-[0.6875rem] font-semibold uppercase tracking-wider text-[#664A42]">
                 <th className="py-3 px-4">{copy.colProject}</th>
                 <th className="py-3 px-4">{copy.colLocale}</th>
                 <th className="py-3 px-4">{copy.colProvider}</th>
@@ -482,7 +482,7 @@ export const TranslationsPage: React.FC = () => {
                         {item.provider === 'manual' ? copy.providerManual : copy.providerGemini}
                       </p>
                       {item.modelName && (
-                        <p className="text-[11px] font-mono text-[#664A42]">{item.modelName}</p>
+                        <p className="text-[0.6875rem] font-mono text-[#664A42]">{item.modelName}</p>
                       )}
                     </td>
                     <td className="py-3 px-4">
