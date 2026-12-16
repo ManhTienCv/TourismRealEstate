@@ -50,6 +50,11 @@ export interface AdminOverviewDto {
     landEvaluations: number;
     leadsTotal: number;
   };
+  pendingBadges?: {
+    newLeads: number;
+    unverifiedTranslations: number;
+    customParcels: number;
+  };
   leadsByType: {
     QUIZ: number;
     CONTACT: number;

@@ -207,6 +207,7 @@ export const App: React.FC = () => {
       <AdminLayout
         activeTab={activeTab}
         user={authUser}
+        overview={overview}
         systemHealth={overview?.systemHealth ?? null}
         onSelectPath={(path) => navigate(path)}
         onSignOut={handleSignOut}
@@ -220,11 +221,11 @@ export const App: React.FC = () => {
             onNavigate={(path) => navigate(path)}
           />
         )}
-        {activeTab === 'leads' && <LeadsPage />}
+        {activeTab === 'leads' && <LeadsPage onMutated={() => void loadOverview()} />}
         {activeTab === 'estimates' && <EstimatesPage />}
         {activeTab === 'evaluations' && <EvaluationsPage />}
         {activeTab === 'parcels' && <ParcelsPage onMutated={() => void loadOverview()} />}
-        {activeTab === 'translations' && <TranslationsPage />}
+        {activeTab === 'translations' && <TranslationsPage onMutated={() => void loadOverview()} />}
       </AdminLayout>
       {slowNoticeBanner}
     </>

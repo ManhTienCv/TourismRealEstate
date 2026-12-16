@@ -260,6 +260,11 @@ export class AdminService {
           landEvaluations: 0,
           leadsTotal: 0,
         },
+        pendingBadges: {
+          newLeads: 0,
+          unverifiedTranslations: 0,
+          customParcels: 0,
+        },
         leadsByType: { QUIZ: 0, CONTACT: 0, NEWSLETTER: 0 },
         evaluationsByEngine: {
           'ml-lightgbm': 0,
@@ -287,6 +292,9 @@ export class AdminService {
       spacePlansCount,
       projectEstimatesCount,
       landEvaluationsCount,
+      newLeadsCount,
+      unverifiedTranslationsCount,
+      customParcelsCount,
       leadsGrouped,
       evalsGrouped,
       recentLeads,
@@ -307,6 +315,13 @@ export class AdminService {
       this.prisma.spacePlan.count(),
       this.prisma.projectEstimate.count(),
       this.prisma.landSuitabilityEvaluation.count(),
+      this.prisma.leadSubmission.count({ where: { status: LeadStatus.NEW } }),
+      this.prisma.contentTranslation?.count
+        ? this.prisma.contentTranslation.count({ where: { isVerified: false } })
+        : Promise.resolve(0),
+      this.prisma.landParcel.count({
+        where: { parcelCode: { startsWith: 'TIE-CUSTOM-' } },
+      }),
       this.prisma.leadSubmission.groupBy({
         by: ['type'],
         _count: { _all: true },
@@ -400,6 +415,11 @@ export class AdminService {
         projectEstimates: projectEstimatesCount,
         landEvaluations: landEvaluationsCount,
         leadsTotal,
+      },
+      pendingBadges: {
+        newLeads: newLeadsCount,
+        unverifiedTranslations: unverifiedTranslationsCount,
+        customParcels: customParcelsCount,
       },
       leadsByType,
       evaluationsByEngine,

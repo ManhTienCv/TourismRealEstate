@@ -20,6 +20,11 @@ export interface AdminDictionary {
     mlOnline: string;
     mlOffline: string;
     openWebGis: string;
+    healthCardTitle: string;
+    statusOnline: string;
+    statusOffline: string;
+    statusDegraded: string;
+    newItemsAria: (count: number) => string;
   };
   login: {
     consoleTitle: string;
@@ -390,6 +395,11 @@ export const ADMIN_I18N: Record<AdminLocale, AdminDictionary> = {
       mlOnline: 'ML Trực tuyến',
       mlOffline: 'ML Ngoại tuyến',
       openWebGis: 'Mở WebGIS',
+      healthCardTitle: 'Sức khỏe Hạ tầng',
+      statusOnline: 'Trực tuyến',
+      statusOffline: 'Ngoại tuyến',
+      statusDegraded: 'Gián đoạn',
+      newItemsAria: (count) => `${count} mục mới cần chú ý`,
     },
     login: {
       consoleTitle: 'Bảng điều hành',
@@ -789,6 +799,11 @@ export const ADMIN_I18N: Record<AdminLocale, AdminDictionary> = {
       mlOnline: 'ML Online',
       mlOffline: 'ML Offline',
       openWebGis: 'Open WebGIS',
+      healthCardTitle: 'System Health',
+      statusOnline: 'Online',
+      statusOffline: 'Offline',
+      statusDegraded: 'Degraded',
+      newItemsAria: (count) => `${count} new or pending items`,
     },
     login: {
       consoleTitle: 'Operations Console',

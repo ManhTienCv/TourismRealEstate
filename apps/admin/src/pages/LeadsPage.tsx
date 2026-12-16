@@ -137,7 +137,11 @@ function buildWebGisUrlForLead(lead: AdminLeadItem): string {
   return query ? `${baseUrl}?${query}` : baseUrl;
 }
 
-export const LeadsPage: React.FC = () => {
+export interface LeadsPageProps {
+  onMutated?: () => void;
+}
+
+export const LeadsPage: React.FC<LeadsPageProps> = ({ onMutated }) => {
   const { locale } = useAdminLocale();
   const isVi = locale === 'vi';
   const copy = ADMIN_I18N[locale].leads;
@@ -217,6 +221,7 @@ export const LeadsPage: React.FC = () => {
       setSelectedLead(updated);
       setItems((prev) => prev.map((item) => (item.id === updated.id ? updated : item)));
       setCrmNotice(copy.savedNotice);
+      onMutated?.();
     } catch (err) {
       setCrmError(err instanceof Error ? err.message : copy.saveError);
     } finally {

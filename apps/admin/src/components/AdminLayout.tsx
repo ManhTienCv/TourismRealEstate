@@ -26,10 +26,51 @@ import { ADMIN_I18N, AdminLocaleSwitcher, useAdminLocale } from '../i18n';
 export interface AdminLayoutProps {
   activeTab: AdminTabId;
   user: AuthUserDto;
+  overview?: AdminOverviewDto | null;
   systemHealth?: AdminOverviewDto['systemHealth'] | null;
   onSelectPath: (path: string) => void;
   onSignOut: () => void;
   children: React.ReactNode;
+}
+
+const SEEN_COUNTS_STORAGE_KEY = 'tie_admin_seen_counts_v1';
+
+interface SeenTabCounts {
+  estimates: number;
+  evaluations: number;
+  parcels: number;
+}
+
+function readSeenCounts(): SeenTabCounts | null {
+  if (typeof window === 'undefined') return null;
+  try {
+    const raw = window.localStorage.getItem(SEEN_COUNTS_STORAGE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as Partial<SeenTabCounts>;
+    if (
+      typeof parsed.estimates === 'number' &&
+      typeof parsed.evaluations === 'number' &&
+      typeof parsed.parcels === 'number'
+    ) {
+      return {
+        estimates: parsed.estimates,
+        evaluations: parsed.evaluations,
+        parcels: parsed.parcels,
+      };
+    }
+    return null;
+  } catch {
+    return null;
+  }
+}
+
+function writeSeenCounts(next: SeenTabCounts): void {
+  if (typeof window === 'undefined') return;
+  try {
+    window.localStorage.setItem(SEEN_COUNTS_STORAGE_KEY, JSON.stringify(next));
+  } catch {
+    // Ignore storage restrictions
+  }
 }
 
 const TAB_ICONS: Record<AdminTabId, React.ComponentType<{ className?: string }>> = {
@@ -41,18 +82,10 @@ const TAB_ICONS: Record<AdminTabId, React.ComponentType<{ className?: string }>>
   translations: Languages,
 };
 
-function getInitials(fullName?: string | null, email?: string): string {
-  const source = (fullName || email || 'TA').trim();
-  const parts = source.split(/\s+/).filter(Boolean);
-  if (parts.length >= 2) {
-    return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase();
-  }
-  return source.slice(0, 2).toUpperCase();
-}
-
 export const AdminLayout: React.FC<AdminLayoutProps> = ({
   activeTab,
   user,
+  overview,
   systemHealth,
   onSelectPath,
   onSignOut,
@@ -61,14 +94,105 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({
   const { locale } = useAdminLocale();
   const t = ADMIN_I18N[locale];
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [seenCounts, setSeenCounts] = useState<SeenTabCounts | null>(() => readSeenCounts());
   const mainScrollRef = useRef<HTMLElement | null>(null);
 
   const currentTabCopy = t.tabs[activeTab];
+  const resolvedHealth = systemHealth ?? overview?.systemHealth ?? null;
 
-  const dbHealthy = systemHealth?.database === 'ok';
-  const mlOnline = systemHealth?.mlService?.status === 'online';
+  const dbHealthy = resolvedHealth?.database === 'ok';
+  const mlOnline = resolvedHealth?.mlService?.status === 'online';
   const webEvaluatorUrl = `${getWebAppUrl()}/tools/land-evaluator`;
-  const avatarText = getInitials(user.fullName, user.email);
+
+  const postgisShortLabel = (() => {
+    const ver = resolvedHealth?.postgisVersion;
+    if (!ver) return 'PostGIS';
+    const shortVer = ver.split('.').slice(0, 2).join('.');
+    return `PostGIS ${shortVer}`;
+  })();
+
+  const mlEngineShortLabel = (() => {
+    const rawVer = resolvedHealth?.mlService?.modelVersion || '';
+    const match = rawVer.match(/v(\d+\.\d+)/i);
+    return match ? `LightGBM v${match[1]}` : 'LightGBM v2.0';
+  })();
+
+  // Initialize baseline seen totals on first session & mark active event-log tab as seen
+  useEffect(() => {
+    if (!overview) return;
+    const totalEstimates = overview.counts.projectEstimates;
+    const totalEvaluations = overview.counts.landEvaluations;
+    const totalParcels =
+      overview.counts.catalogLandParcels + (overview.pendingBadges?.customParcels ?? 0);
+
+    setSeenCounts((prev) => {
+      if (!prev) {
+        const initial: SeenTabCounts = {
+          estimates: totalEstimates,
+          evaluations: totalEvaluations,
+          parcels: totalParcels,
+        };
+        writeSeenCounts(initial);
+        return initial;
+      }
+
+      const next: SeenTabCounts = {
+        estimates: activeTab === 'estimates' ? totalEstimates : Math.min(prev.estimates, totalEstimates),
+        evaluations:
+          activeTab === 'evaluations'
+            ? totalEvaluations
+            : Math.min(prev.evaluations, totalEvaluations),
+        parcels: activeTab === 'parcels' ? totalParcels : Math.min(prev.parcels, totalParcels),
+      };
+
+      if (
+        next.estimates !== prev.estimates ||
+        next.evaluations !== prev.evaluations ||
+        next.parcels !== prev.parcels
+      ) {
+        writeSeenCounts(next);
+        return next;
+      }
+      return prev;
+    });
+  }, [overview, activeTab]);
+
+  const tabBadges: Record<AdminTabId, number> = (() => {
+    if (!overview) {
+      return {
+        overview: 0,
+        leads: 0,
+        estimates: 0,
+        evaluations: 0,
+        parcels: 0,
+        translations: 0,
+      };
+    }
+    const leadsPending = overview.pendingBadges?.newLeads ?? 0;
+    const translationsPending = overview.pendingBadges?.unverifiedTranslations ?? 0;
+    const totalParcels =
+      overview.counts.catalogLandParcels + (overview.pendingBadges?.customParcels ?? 0);
+
+    const estimatesNew = seenCounts
+      ? Math.max(0, overview.counts.projectEstimates - seenCounts.estimates)
+      : 0;
+    const evaluationsNew = seenCounts
+      ? Math.max(0, overview.counts.landEvaluations - seenCounts.evaluations)
+      : 0;
+    const parcelsNew = seenCounts ? Math.max(0, totalParcels - seenCounts.parcels) : 0;
+
+    const totalAttention =
+      leadsPending + translationsPending + estimatesNew + evaluationsNew + parcelsNew;
+
+    return {
+      overview: totalAttention,
+      leads: leadsPending,
+      estimates: estimatesNew,
+      evaluations: evaluationsNew,
+      parcels: parcelsNew,
+      translations: translationsPending,
+    };
+  })();
 
   // Reset independent content scroll container to top whenever route/tab switches
   useEffect(() => {
@@ -125,6 +249,7 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({
           const Icon = TAB_ICONS[tab.id];
           const isActive = tab.id === activeTab;
           const tabCopy = t.tabs[tab.id];
+          const badgeCount = tabBadges[tab.id] || 0;
           return (
             <button
               key={tab.id}
@@ -144,45 +269,89 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({
                   isActive ? 'text-[#0C310A]' : 'text-[#CBE282]'
                 }`}
               />
-              <span className="truncate">{tabCopy.label}</span>
+              <span className="truncate flex-1">{tabCopy.label}</span>
+              {badgeCount > 0 && (
+                <span
+                  aria-label={t.layout.newItemsAria(badgeCount)}
+                  className={`ml-auto inline-flex items-center justify-center min-w-[1.375rem] h-5 px-1.5 rounded-full text-[0.6875rem] font-mono font-semibold tabular-nums shrink-0 ${
+                    isActive
+                      ? 'bg-[#0C310A] text-[#CBE282]'
+                      : 'bg-[#CBE282] text-[#0C310A]'
+                  }`}
+                >
+                  {badgeCount > 99 ? '99+' : badgeCount}
+                </span>
+              )}
             </button>
           );
         })}
       </nav>
 
-      {/* Bottom Pinned Admin Profile & Sign Out (Always visible inside viewport) */}
+      {/* Bottom Pinned Infrastructure Health & Compact Admin Account Card */}
       <div
         data-testid="admin-sidebar-profile"
-        className="shrink-0 border-t border-white/15 p-4 space-y-3 bg-[#092607]"
+        className="shrink-0 px-3 pb-3 pt-2.5 space-y-2.5 border-t border-white/10 bg-[#092607]/60"
       >
-        <div className="flex items-center gap-3 min-w-0">
-          <div className="h-10 w-10 rounded-full bg-[#CBE282] text-[#0C310A] font-bold text-sm flex items-center justify-center shrink-0">
-            {avatarText}
+        <div className="rounded-xl bg-white/[0.04] border border-white/10 p-3 space-y-2">
+          <div className="flex items-center gap-1.5 text-[0.6875rem] font-semibold uppercase tracking-wider text-[#CBE282]">
+            <Activity className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+            <span className="truncate">{t.layout.healthCardTitle}</span>
           </div>
-          <div className="min-w-0 flex-1">
-            <div className="flex items-center gap-1.5">
-              <p className="text-[0.84375rem] font-semibold text-white truncate">
-                {user.fullName}
-              </p>
-              <span className="shrink-0 rounded bg-[#CBE282]/20 border border-[#CBE282]/40 px-1.5 py-0.5 text-xs font-semibold text-[#CBE282]">
-                {user.role}
+
+          <div className="space-y-1.5 text-xs">
+            <div className="flex items-center justify-between gap-2">
+              <span className="font-mono text-[#D7E2D4]/85 truncate">{postgisShortLabel}</span>
+              <span className="inline-flex items-center gap-1.5 font-medium text-[#FAF8F1] shrink-0">
+                <span
+                  aria-hidden="true"
+                  className={`h-1.5 w-1.5 rounded-full ${
+                    dbHealthy ? 'bg-[#CBE282]' : 'bg-amber-400'
+                  }`}
+                />
+                <span>{dbHealthy ? t.layout.statusOnline : t.layout.statusDegraded}</span>
               </span>
             </div>
-            <p className="text-xs text-[#D7E2D4] truncate mt-0.5">{user.email}</p>
+
+            <div className="flex items-center justify-between gap-2">
+              <span className="font-mono text-[#D7E2D4]/85 truncate">{mlEngineShortLabel}</span>
+              <span
+                className={`font-mono shrink-0 tabular-nums ${
+                  mlOnline ? 'text-[#CBE282]' : 'text-[#D7E2D4]/60'
+                }`}
+              >
+                {mlOnline
+                  ? resolvedHealth?.mlService?.latencyMs != null
+                    ? `${resolvedHealth.mlService.latencyMs} ms`
+                    : t.layout.statusOnline
+                  : t.layout.statusOffline}
+              </span>
+            </div>
           </div>
         </div>
 
-        <button
-          type="button"
-          onClick={() => {
-            setMobileMenuOpen(false);
-            onSignOut();
-          }}
-          className="w-full inline-flex items-center justify-center gap-2 rounded-xl border border-white/20 bg-white/10 px-3 py-2 text-xs font-semibold text-white hover:bg-[#9B2C1B] hover:border-[#9B2C1B] transition-colors cursor-pointer"
-        >
-          <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
-          <span>{t.layout.signOut}</span>
-        </button>
+        <div className="rounded-xl bg-white/[0.04] border border-white/10 px-3 py-2.5 flex items-center justify-between gap-2.5">
+          <div className="min-w-0 flex-1" title={user.fullName || user.email}>
+            <p className="font-mono text-xs font-medium text-white truncate">
+              {user.email}
+            </p>
+            <p className="text-[0.6875rem] font-semibold uppercase tracking-wider text-[#CBE282] mt-0.5">
+              {user.role}
+            </p>
+          </div>
+
+          <button
+            type="button"
+            aria-label={t.layout.signOut}
+            title={t.layout.signOut}
+            onClick={() => {
+              setMobileMenuOpen(false);
+              onSignOut();
+            }}
+            className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-[#D7E2D4] hover:bg-[#9B2C1B] hover:text-white transition-colors shrink-0 cursor-pointer"
+          >
+            <LogOut className="h-4 w-4" aria-hidden="true" />
+          </button>
+        </div>
       </div>
     </div>
   );

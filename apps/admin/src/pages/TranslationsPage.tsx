@@ -23,7 +23,11 @@ import { AdminPagination } from '../components/AdminPagination';
 import { TranslationEditorModal } from '../components/TranslationEditorModal';
 import { ADMIN_I18N, useAdminLocale } from '../i18n';
 
-export const TranslationsPage: React.FC = () => {
+export interface TranslationsPageProps {
+  onMutated?: () => void;
+}
+
+export const TranslationsPage: React.FC<TranslationsPageProps> = ({ onMutated }) => {
   const { locale } = useAdminLocale();
   const copy = ADMIN_I18N[locale].translations;
   const webAppUrl = getWebAppUrl();
@@ -142,6 +146,7 @@ export const TranslationsPage: React.FC = () => {
       );
       setForceOverwrite(false);
       await Promise.all([loadTranslations(), loadCandidates()]);
+      onMutated?.();
     } catch (err) {
       setError(
         err instanceof ApiHttpError || err instanceof Error
@@ -165,6 +170,7 @@ export const TranslationsPage: React.FC = () => {
       );
       setDeletingItem(null);
       await Promise.all([loadTranslations(), loadCandidates()]);
+      onMutated?.();
     } catch (err) {
       setError(
         err instanceof ApiHttpError || err instanceof Error ? err.message : copy.deleteError
@@ -563,6 +569,7 @@ export const TranslationsPage: React.FC = () => {
               copy.savedNotice(updated.entitySlug, updated.locale.toUpperCase())
             );
             void Promise.all([loadTranslations(), loadCandidates()]);
+            onMutated?.();
           }}
         />
       )}
